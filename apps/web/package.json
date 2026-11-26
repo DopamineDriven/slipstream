@@ -24,9 +24,12 @@
     "@aws-sdk/client-secrets-manager": "catalog:aws",
     "@base-ui/react": "catalog:bui",
     "@d0paminedriven/audiodown": "catalog:dd",
+    "@d0paminedriven/fs": "catalog:dd",
     "@d0paminedriven/iso-3166-1": "catalog:dd",
     "@d0paminedriven/metadata": "catalog:dd",
     "@d0paminedriven/stt-worklet": "catalog:dd",
+    "@d0paminedriven/pdfdown": "catalog:dd",
+    "@d0paminedriven/videodown": "catalog:dd",
     "@paralleldrive/cuid2": "catalog:cuid2",
     "@radix-ui/react-avatar": "catalog:radix",
     "@radix-ui/react-dialog": "catalog:radix",
@@ -52,6 +55,7 @@
     "@slipstream/storage-s3": "workspace:*",
     "@slipstream/types": "workspace:*",
     "@slipstream/ui": "workspace:*",
+    "@slipstream/video-gen": "workspace:*",
     "@tanstack/react-virtual": "catalog:tanstack",
     "@vercel/analytics": "catalog:vercel",
     "better-auth": "catalog:auth",
@@ -94,7 +98,6 @@
     "vfile": "catalog:vfile"
   },
   "devDependencies": {
-    "@d0paminedriven/fs": "catalog:dd",
     "@playwright/test": "catalog:test",
     "@slipstream/eslint-config": "workspace:*",
     "@slipstream/prettier-config": "workspace:*",

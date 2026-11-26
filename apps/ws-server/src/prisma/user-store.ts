@@ -1,4 +1,5 @@
 import type { ExtractService } from "@/extract/index.ts";
+import type { LoggerService } from "@/logger/index.ts";
 import type {
   CreateUserStoreChunkParams,
   CreateUserStoreParams,
@@ -8,6 +9,7 @@ import type { Voyage } from "@/voyage/types.ts";
 import { PrismaSTTService } from "@/prisma/stt.ts";
 import type { PrismaDbService } from "@slipstream/db/factory";
 import type { $Enums } from "@slipstream/db/node/generated/client";
+import type { VideoGenValidation } from "@slipstream/video-gen";
 import {
   searchUserStoreChunksByStore,
   searchUserStoreChunksByStoreAndModel,
@@ -15,16 +17,16 @@ import {
   updateUserStoreChunkState,
   updateUserStoreDocState
 } from "@slipstream/db/sql-node";
-import type { LoggerService } from "@/logger/index.ts";
 
 export class PrismaUserStoreService extends PrismaSTTService {
   constructor(
     prisma: PrismaDbService,
     extractor: ExtractService,
     logger: LoggerService,
+    videoGen: VideoGenValidation,
     isProd: boolean
   ) {
-    super(prisma, extractor, logger, isProd);
+    super(prisma, extractor, logger, videoGen, isProd);
   }
 
   public async hasUserStoreDocs(userId: string) {

@@ -6,6 +6,7 @@ import type {
   AudioGenJob,
   AudioGenOutput,
   AudioMetadata,
+  AudioRef,
   CliConfig,
   CliConversationActivity,
   Conversation,
@@ -15,12 +16,20 @@ import type {
   ConversationSettings,
   Dictation,
   DocumentMetadata,
+  DocumentRef,
   ImageGenJob,
   ImageGenOutput,
   ImageMetadata,
+  ImageRef,
   InlineImageGenOutput,
+  Keyframe,
   Message,
   MessageBlock,
+  OriginalAudioMetadata,
+  OriginalDocumentMetadata,
+  OriginalImageMetadata,
+  OriginalVideoMetadata,
+  Poster,
   Profile,
   ProviderStore,
   ProviderStoreDocument,
@@ -33,7 +42,11 @@ import type {
   UserStoreDoc,
   UserStoreDocAnnot,
   UserStoreDocChunk,
-  VideoMetadata
+  VideoGenJob,
+  VideoGenOutput,
+  VideoMetadata,
+  VideoRef,
+  VideoTrim
 } from "@slipstream/db/node/generated/client";
 
 export interface UserSingleton<T extends boolean = false> extends User {
@@ -52,6 +65,48 @@ export interface UserSingleton<T extends boolean = false> extends User {
   dictationJobs?: DictationSingleton<T>[];
 }
 
+export interface AudioRefSingleton<T extends boolean = false> extends AudioRef {
+  attachment?: AttachmentSingleton<T>;
+  videoGenJob?: VideoGenJobSingleton<T>;
+}
+
+export interface ImageRefSingleton<T extends boolean = false> extends ImageRef {
+  attachment?: AttachmentSingleton<T>;
+  audioGenJob?: AudioGenJobSinglton<T>;
+  firstFrameForVideoGenJob?: VideoGenJobSingleton<T>;
+  imageGenJob?: ImageGenJobSingleton<T>;
+  lastFrameForVideoGenJob?: VideoGenJobSingleton<T>;
+  sourceForVideoGenJob?: VideoGenJobSingleton<T>;
+  videoGenJob?: VideoGenJobSingleton<T>;
+}
+
+export interface KeyframeSingleton<T extends boolean = false> extends Keyframe {
+  attachment?: AttachmentSingleton<T>;
+  videoGenJob?: VideoGenJobSingleton<T>;
+}
+
+export interface VideoTrimSingleton<
+  T extends boolean = false
+> extends VideoTrim {
+  attachment?: AttachmentSingleton<T>;
+}
+
+export interface DocumentRefSingleton<
+  T extends boolean = false
+> extends DocumentRef {
+  attachment?: AttachmentSingleton<T>;
+  audioGenJob?: AudioGenJobSinglton<T>;
+  imageGenJob?: ImageGenJobSingleton<T>;
+  videoGenJob?: VideoGenJobSingleton<T>;
+}
+
+export interface VideoRefSingleton<T extends boolean = false> extends VideoRef {
+  sourceForVideoGenJob?: VideoGenJobSingleton<T>;
+  attachment?: AttachmentSingleton<T>;
+  imageGenJob?: ImageGenJobSingleton<T>;
+  videoGenJob?: VideoGenJobSingleton<T>;
+}
+
 export interface CliConfigSingleton<
   T extends boolean = false
 > extends CliConfig {
@@ -63,6 +118,11 @@ export interface CliConversationActivitySingleton<
 > extends CliConversationActivity {
   user?: UserSingleton<T>;
   conversation?: ConversationSingleton<T>;
+}
+
+export interface PosterSingleton<T extends boolean = false> extends Poster {
+  attachment?: AttachmentSingleton<T>;
+  videoGenOutput?: VideoGenOutputSingleton<T>;
 }
 
 export interface SessionSingleton<T extends boolean = false> extends Session {
@@ -93,6 +153,31 @@ export interface DictationSingleton<
   user?: UserSingleton<T>;
   conversation?: ConversationSingleton<T>;
   message?: MessageSingleton<T>;
+}
+
+export interface VideoGenOutputSingleton<
+  T extends boolean = false
+> extends VideoGenOutput {
+  job?: VideoGenJobSingleton<T>;
+  attachment?: AttachmentSingleton<T>;
+  poster?: PosterSingleton<T>;
+}
+
+export interface VideoGenJobSingleton<
+  T extends boolean = false
+> extends SerializeBigInt<VideoGenJob, T> {
+  audioRefs?: AudioRefSingleton<T>[];
+  documentRefs?: DocumentRefSingleton<T>[];
+  keyframes?: KeyframeSingleton<T>[];
+  requestMessage?: MessageSingleton<T>;
+  userKey?: UserKeySingleton<T>;
+  output?: VideoGenOutputSingleton<T>;
+  imageRefs?: ImageRefSingleton<T>[];
+  sourceImage?: ImageRefSingleton<T>;
+  lastFrame?: ImageRefSingleton<T>;
+  firstFrame?: ImageRefSingleton<T>;
+  sourceVideo?: VideoRefSingleton<T>;
+  videoRefs?: VideoRefSingleton<T>[];
 }
 
 export interface UserStoreSingleton<
@@ -132,10 +217,14 @@ export interface UserStoreDocChunkSingleton<
   doc?: UserStoreDocSingleton<T>;
 }
 
-export interface ImageSingleton extends ImageMetadata {}
-export interface DocumentSingleton extends DocumentMetadata {}
-export interface VideoSingleton extends VideoMetadata {}
 export interface AudioSingleton extends AudioMetadata {}
+export interface OriginalAudioSingleton extends OriginalAudioMetadata {}
+export interface DocumentSingleton extends DocumentMetadata {}
+export interface OriginalDocumentSingleton extends OriginalDocumentMetadata {}
+export interface ImageSingleton extends ImageMetadata {}
+export interface OriginalImageSingleton extends OriginalImageMetadata {}
+export interface VideoSingleton extends VideoMetadata {}
+export interface OriginalVideoSingleton extends OriginalVideoMetadata {}
 
 export interface AttachmentProviderSingleton<
   T extends boolean = false
@@ -195,6 +284,9 @@ export interface ImageGenJobSingleton<
   outputs?: ImageGenOutputSingleton<T>[];
   userKey?: UserKeySingleton<T>;
   requestMessage?: MessageSingleton<T>;
+  documentRefs?: DocumentRefSingleton<T>[];
+  imageRefs?: ImageRefSingleton<T>[];
+  videoRefs?: VideoRefSingleton<T>[];
 }
 
 export interface AudioGenOutputSingleton<
@@ -209,6 +301,8 @@ export interface AudioGenJobSinglton<
   output?: AudioGenOutputSingleton<T>;
   userKey?: UserKeySingleton<T>;
   requestMessage?: MessageSingleton<T>;
+  imageRefs?: ImageRefSingleton<T>[];
+  documentRefs?: DocumentRefSingleton<T>[];
 }
 
 export interface ImageGenOutputSingleton<
@@ -223,15 +317,32 @@ export interface AttachmentSingleton<
   providerLinks?: AttachmentProviderSingleton<T>[];
   providerStoreDocs?: ProviderStoreDocumentSingleton<T>[];
   image: ImageSingleton | null;
+  originalImage: OriginalImageSingleton | null;
   document: DocumentSingleton | null;
+  originalDocument: OriginalDocumentSingleton | null;
   audio: AudioSingleton | null;
+  originalAudio: OriginalAudioSingleton | null;
+  video: VideoSingleton | null;
+  originalVideo: OriginalVideoSingleton | null;
   imageGenOutput: ImageGenOutputSingleton<T> | null;
   audioGenOutput: AudioGenOutputSingleton<T> | null;
+  videoGenOutput: VideoGenOutputSingleton<T> | null;
   userStoreDoc?: UserStoreDocSingleton<T>;
   ttsJob?: TTSJobSingleton<T>;
   dictationJobs?: DictationSingleton<T>[];
   inlineImageGenOutput?: InlineImageGenOutputSingleton<T>;
   messageBlock?: MessageBlockSingleton<T>;
+  poster?: PosterSingleton<T>;
+  imageRefs?: ImageRefSingleton<T>[];
+  videoRefs?: VideoRefSingleton<T>[];
+  audioRefs?: AudioRefSingleton<T>[];
+  documentRefs?: DocumentRefSingleton<T>[];
+  keyframes?: KeyframeSingleton<T>[];
+  videoTrim?: VideoTrimSingleton<T>;
+  parentAttachment?: AttachmentSingleton<T>;
+  childAttachments?: AttachmentSingleton<T>[];
+  derivedAttachments?: AttachmentSingleton<T>[];
+  rootAttachment?: AttachmentSingleton<T>;
 }
 
 export interface UserKeySingleton<T extends boolean = false> extends UserKey {
@@ -239,12 +350,14 @@ export interface UserKeySingleton<T extends boolean = false> extends UserKey {
   messages?: MessageSingleton<T>[];
   imageGenJobs?: ImageGenJobSingleton<T>[];
   audioGenJobs?: AudioGenJobSinglton<T>[];
+  videoGenJobs?: VideoGenJobSingleton<T>[];
   attachmentProviders?: AttachmentProviderSingleton<T>[];
 }
 
 export interface MessageSingleton<T extends boolean = false> extends Message {
   imageGenJob?: ImageGenJobSingleton<T> | null;
   audioGenJob?: AudioGenJobSinglton<T> | null;
+  videoGenJob?: VideoGenJobSingleton<T> | null;
   userKey?: UserKeySingleton<T> | null;
   attachments: AttachmentSingleton<T>[];
   conversationMemoryChunk?: ConversationMemoryChunkSingleton<T>;
@@ -263,6 +376,7 @@ export interface ConversationSingleton<
   cliConversationActivity?: CliConversationActivitySingleton<T>[];
   dictationJobs?: DictationSingleton<T>[];
 }
+
 export interface ConversationSingletonOneOff<
   T extends boolean = false
 > extends ConversationSingleton<T> {

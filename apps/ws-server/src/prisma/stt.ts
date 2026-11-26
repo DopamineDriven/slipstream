@@ -8,6 +8,7 @@ import type {
   STTTypes,
   STTUserRehydrated
 } from "@slipstream/types";
+import type { VideoGenValidation } from "@slipstream/video-gen";
 
 export type DictationCoupleParams = {
   messageId: string;
@@ -22,9 +23,10 @@ export class PrismaSTTService extends PrismaTTSService {
     prisma: PrismaDbService,
     extractor: ExtractService,
     logger: LoggerService,
+    videoGen: VideoGenValidation,
     isProd: boolean
   ) {
-    super(prisma, extractor, logger, isProd);
+    super(prisma, extractor, logger, videoGen, isProd);
   }
   private recoveryExpiresAt() {
     return new Date(Date.now() + this.RECOVERY_WINDOW_MS);

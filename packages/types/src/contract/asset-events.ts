@@ -5,10 +5,12 @@ import type {
   AssetUploadInstructionsMethod,
   AttachmentMetadata,
   MetadataUnion,
+  MetadataUnioned,
   S3ObjectId,
   WithExpiry
 } from "@/contract/workup.ts";
 import type { DX, UTR } from "@/utils.ts";
+import { $Enums } from "@slipstream/db/node/generated/client";
 
 /**
  * Server notifies client that an asset was uploaded server-side
@@ -31,8 +33,8 @@ export type AssetUploadedNotification = DX<
     s3ObjectId: S3ObjectId;
   } & WithExpiry<"downloadUrl"> &
     WithExpiry<"uploadUrl"> & {
-      origin: AssetOrigin;
-      status: AssetStatus;
+      origin: $Enums.AssetOrigin;
+      status: $Enums.AssetStatus;
       etag?: string;
       /** @deprecated use downloadUrl */
       url?: string;
@@ -52,7 +54,7 @@ export type AssetPasteEvent = {
   size: number;
   width?: number;
   height?: number;
-  metadata?: MetadataUnion;
+  metadata?: MetadataUnioned;
 };
 
 export type AssetReady = DX<
@@ -78,8 +80,8 @@ export type AssetReady = DX<
      */
     size: number;
     mime: string;
-    origin: AssetOrigin;
-    status: Extract<AssetStatus, "READY">;
+    origin: $Enums.AssetOrigin;
+    status: $Enums.AssetStatus;
     metadata?: AttachmentMetadata;
   } & WithExpiry<"downloadUrl"> &
     Partial<WithExpiry<"thumbnailUrl">>

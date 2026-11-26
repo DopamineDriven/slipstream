@@ -36,7 +36,7 @@ export default defineConfig(
       watch: process.env.NODE_ENV === "development",
       format: ["esm"],
       cwd: process.cwd(),
-      sourcemap: true,
+      sourcemap: false,
       tsconfig: relative(process.cwd(), "tsconfig.json"),
       clean: true,
       outDir: "dist"

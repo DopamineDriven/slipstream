@@ -5,7 +5,10 @@ export class TsDownAuto {
 
   private exclusion(s: string) {
     return (
-      s === "src/codegen/index.ts" || s === "src/services/automate-tsdown.ts"
+      s === "src/codegen/index.ts" ||
+      s === "src/services/automate-tsdown.ts" ||
+      s === "src/codegen/__out__/anthropic-results.json" ||
+      s === "src/codegen/__out__/gemini-results.json"
     );
   }
   private fileArr() {

@@ -297,8 +297,8 @@ export type InlineImageGenOutputWhereInput = {
   seriesId?: Prisma.StringFilter<"InlineImageGenOutput"> | string
   seriesOrdinal?: Prisma.IntFilter<"InlineImageGenOutput"> | number
   attachmentId?: Prisma.StringFilter<"InlineImageGenOutput"> | string
-  width?: Prisma.IntFilter<"InlineImageGenOutput"> | number
-  height?: Prisma.IntFilter<"InlineImageGenOutput"> | number
+  width?: Prisma.FloatFilter<"InlineImageGenOutput"> | number
+  height?: Prisma.FloatFilter<"InlineImageGenOutput"> | number
   mime?: Prisma.StringFilter<"InlineImageGenOutput"> | string
   ext?: Prisma.StringFilter<"InlineImageGenOutput"> | string
   revisedPrompt?: Prisma.StringNullableFilter<"InlineImageGenOutput"> | string | null
@@ -339,8 +339,8 @@ export type InlineImageGenOutputWhereUniqueInput = Prisma.AtLeast<{
   generatingModel?: Prisma.StringFilter<"InlineImageGenOutput"> | string
   seriesId?: Prisma.StringFilter<"InlineImageGenOutput"> | string
   seriesOrdinal?: Prisma.IntFilter<"InlineImageGenOutput"> | number
-  width?: Prisma.IntFilter<"InlineImageGenOutput"> | number
-  height?: Prisma.IntFilter<"InlineImageGenOutput"> | number
+  width?: Prisma.FloatFilter<"InlineImageGenOutput"> | number
+  height?: Prisma.FloatFilter<"InlineImageGenOutput"> | number
   mime?: Prisma.StringFilter<"InlineImageGenOutput"> | string
   ext?: Prisma.StringFilter<"InlineImageGenOutput"> | string
   revisedPrompt?: Prisma.StringNullableFilter<"InlineImageGenOutput"> | string | null
@@ -384,8 +384,8 @@ export type InlineImageGenOutputScalarWhereWithAggregatesInput = {
   seriesId?: Prisma.StringWithAggregatesFilter<"InlineImageGenOutput"> | string
   seriesOrdinal?: Prisma.IntWithAggregatesFilter<"InlineImageGenOutput"> | number
   attachmentId?: Prisma.StringWithAggregatesFilter<"InlineImageGenOutput"> | string
-  width?: Prisma.IntWithAggregatesFilter<"InlineImageGenOutput"> | number
-  height?: Prisma.IntWithAggregatesFilter<"InlineImageGenOutput"> | number
+  width?: Prisma.FloatWithAggregatesFilter<"InlineImageGenOutput"> | number
+  height?: Prisma.FloatWithAggregatesFilter<"InlineImageGenOutput"> | number
   mime?: Prisma.StringWithAggregatesFilter<"InlineImageGenOutput"> | string
   ext?: Prisma.StringWithAggregatesFilter<"InlineImageGenOutput"> | string
   revisedPrompt?: Prisma.StringNullableWithAggregatesFilter<"InlineImageGenOutput"> | string | null
@@ -437,8 +437,8 @@ export type InlineImageGenOutputUpdateInput = {
   generatingModel?: Prisma.StringFieldUpdateOperationsInput | string
   seriesId?: Prisma.StringFieldUpdateOperationsInput | string
   seriesOrdinal?: Prisma.IntFieldUpdateOperationsInput | number
-  width?: Prisma.IntFieldUpdateOperationsInput | number
-  height?: Prisma.IntFieldUpdateOperationsInput | number
+  width?: Prisma.FloatFieldUpdateOperationsInput | number
+  height?: Prisma.FloatFieldUpdateOperationsInput | number
   mime?: Prisma.StringFieldUpdateOperationsInput | string
   ext?: Prisma.StringFieldUpdateOperationsInput | string
   revisedPrompt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -456,8 +456,8 @@ export type InlineImageGenOutputUncheckedUpdateInput = {
   seriesId?: Prisma.StringFieldUpdateOperationsInput | string
   seriesOrdinal?: Prisma.IntFieldUpdateOperationsInput | number
   attachmentId?: Prisma.StringFieldUpdateOperationsInput | string
-  width?: Prisma.IntFieldUpdateOperationsInput | number
-  height?: Prisma.IntFieldUpdateOperationsInput | number
+  width?: Prisma.FloatFieldUpdateOperationsInput | number
+  height?: Prisma.FloatFieldUpdateOperationsInput | number
   mime?: Prisma.StringFieldUpdateOperationsInput | string
   ext?: Prisma.StringFieldUpdateOperationsInput | string
   revisedPrompt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -491,8 +491,8 @@ export type InlineImageGenOutputUpdateManyMutationInput = {
   generatingModel?: Prisma.StringFieldUpdateOperationsInput | string
   seriesId?: Prisma.StringFieldUpdateOperationsInput | string
   seriesOrdinal?: Prisma.IntFieldUpdateOperationsInput | number
-  width?: Prisma.IntFieldUpdateOperationsInput | number
-  height?: Prisma.IntFieldUpdateOperationsInput | number
+  width?: Prisma.FloatFieldUpdateOperationsInput | number
+  height?: Prisma.FloatFieldUpdateOperationsInput | number
   mime?: Prisma.StringFieldUpdateOperationsInput | string
   ext?: Prisma.StringFieldUpdateOperationsInput | string
   revisedPrompt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -509,8 +509,8 @@ export type InlineImageGenOutputUncheckedUpdateManyInput = {
   seriesId?: Prisma.StringFieldUpdateOperationsInput | string
   seriesOrdinal?: Prisma.IntFieldUpdateOperationsInput | number
   attachmentId?: Prisma.StringFieldUpdateOperationsInput | string
-  width?: Prisma.IntFieldUpdateOperationsInput | number
-  height?: Prisma.IntFieldUpdateOperationsInput | number
+  width?: Prisma.FloatFieldUpdateOperationsInput | number
+  height?: Prisma.FloatFieldUpdateOperationsInput | number
   mime?: Prisma.StringFieldUpdateOperationsInput | string
   ext?: Prisma.StringFieldUpdateOperationsInput | string
   revisedPrompt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -684,8 +684,8 @@ export type InlineImageGenOutputUpdateWithoutAttachmentInput = {
   generatingModel?: Prisma.StringFieldUpdateOperationsInput | string
   seriesId?: Prisma.StringFieldUpdateOperationsInput | string
   seriesOrdinal?: Prisma.IntFieldUpdateOperationsInput | number
-  width?: Prisma.IntFieldUpdateOperationsInput | number
-  height?: Prisma.IntFieldUpdateOperationsInput | number
+  width?: Prisma.FloatFieldUpdateOperationsInput | number
+  height?: Prisma.FloatFieldUpdateOperationsInput | number
   mime?: Prisma.StringFieldUpdateOperationsInput | string
   ext?: Prisma.StringFieldUpdateOperationsInput | string
   revisedPrompt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -701,8 +701,8 @@ export type InlineImageGenOutputUncheckedUpdateWithoutAttachmentInput = {
   generatingModel?: Prisma.StringFieldUpdateOperationsInput | string
   seriesId?: Prisma.StringFieldUpdateOperationsInput | string
   seriesOrdinal?: Prisma.IntFieldUpdateOperationsInput | number
-  width?: Prisma.IntFieldUpdateOperationsInput | number
-  height?: Prisma.IntFieldUpdateOperationsInput | number
+  width?: Prisma.FloatFieldUpdateOperationsInput | number
+  height?: Prisma.FloatFieldUpdateOperationsInput | number
   mime?: Prisma.StringFieldUpdateOperationsInput | string
   ext?: Prisma.StringFieldUpdateOperationsInput | string
   revisedPrompt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1257,8 +1257,8 @@ export interface InlineImageGenOutputFieldRefs {
   readonly seriesId: Prisma.FieldRef<"InlineImageGenOutput", 'String'>
   readonly seriesOrdinal: Prisma.FieldRef<"InlineImageGenOutput", 'Int'>
   readonly attachmentId: Prisma.FieldRef<"InlineImageGenOutput", 'String'>
-  readonly width: Prisma.FieldRef<"InlineImageGenOutput", 'Int'>
-  readonly height: Prisma.FieldRef<"InlineImageGenOutput", 'Int'>
+  readonly width: Prisma.FieldRef<"InlineImageGenOutput", 'Float'>
+  readonly height: Prisma.FieldRef<"InlineImageGenOutput", 'Float'>
   readonly mime: Prisma.FieldRef<"InlineImageGenOutput", 'String'>
   readonly ext: Prisma.FieldRef<"InlineImageGenOutput", 'String'>
   readonly revisedPrompt: Prisma.FieldRef<"InlineImageGenOutput", 'String'>

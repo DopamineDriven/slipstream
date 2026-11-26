@@ -1,10 +1,11 @@
 import type { ExtractService } from "@/extract/index.ts";
+import type { LoggerService } from "@/logger/index.ts";
 import type {
   UpdateAttachment,
   UpdateAttachmentCompatProps,
   UpdateAttachmentMetadata
 } from "@/types/index.ts";
-import type { ExpandedDocSpecs, ExpandedImgSpecs } from "@d0paminedriven/fs";
+import type { ExpandedDocSpecs } from "@d0paminedriven/fs";
 import { PrismaUserStoreService } from "@/prisma/user-store.ts";
 import type { PrismaDbService } from "@slipstream/db/factory";
 import type {
@@ -15,137 +16,130 @@ import type {
   ImageMetadata,
   VideoMetadata
 } from "@slipstream/db/node/generated/client";
-import type { CTR, Rm, RTC, XOR } from "@slipstream/types";
-import type { LoggerService } from "@/logger/index.ts";
+import type { AttachmentSingleton, CTR, Rm, RTC, XOR } from "@slipstream/types";
+import type { VideoGenValidation } from "@slipstream/video-gen";
+
 export class PrismaAttachmentService extends PrismaUserStoreService {
   constructor(
     prisma: PrismaDbService,
     extractor: ExtractService,
     logger: LoggerService,
+    videoGen: VideoGenValidation,
     isProd: boolean
   ) {
-    super(prisma, extractor, logger, isProd);
+    super(prisma, extractor, logger, videoGen, isProd);
   }
 
   async createAttachment({
     conversationId,
     ...data
-  }: CTR<Partial<Attachment>, "userId" | "bucket" | "key"> &
-    XOR<
-      XOR<
-        { image?: Partial<ImageMetadata> },
-        { document?: Partial<DocumentMetadata> }
-      >,
-      XOR<
-        { audio?: Partial<AudioMetadata> },
-        { video?: Partial<VideoMetadata> }
-      >
+  }: Rm<
+    RTC<Attachment>,
+    "cdnUrl" | "checksumAlgo" | "userId" | "bucket" | "key"
+  > & {
+    key: string;
+    bucket: string;
+    userId: string;
+    cdnUrl?: string;
+    checksumAlgo?: $Enums.ChecksumAlgo;
+  } & XOR<
+      XOR<{ image?: ImageMetadata }, { document?: DocumentMetadata }>,
+      XOR<{ audio?: AudioMetadata }, { video?: VideoMetadata }>
     >) {
-    const mime = data.mime ?? "application/octet-stream";
     const assetType = data.assetType ?? "UNKNOWN";
-    const extension = this.contentTypeToExt(mime) ?? data.ext ?? "bin";
-    if (this.isSupportedType(assetType, extension)) {
-      if (assetType === "IMAGE" && data.image) {
-        const { image } = data;
-        return await this.prismaClient.attachment.create({
-          include: { image: true },
-          data: {
-            ...data,
-            assetType,
-            document: undefined,
-            audio: undefined,
-            video: undefined,
-            conversationId: this.convoId(conversationId),
-            image: {
-              create: {
-                ...image,
-                aspectRatio: image.width ?? 1 / (image?.height ?? 1),
-                width: image.width ?? 0,
-                height: image.height ?? 0
-              }
-            }
-          }
-        });
-      } else if (assetType === "DOCUMENT" && data.document) {
-        const { document, image: _image } = data;
-        return await this.prismaClient.attachment.create({
-          data: {
-            ...data,
-            assetType,
-            image: undefined,
-            video: undefined,
-            audio: undefined,
-            conversationId: this.convoId(conversationId),
-            document: {
-              create: {
-                format: document?.format ?? "application/pdf",
-                ...document
-              }
-            }
-          }
-        });
-      } else if (assetType === "AUDIO" && data.audio) {
-        const {
-          audio,
-          video: _video,
-          document: _document,
-          image: _image
-        } = data;
-        return await this.prismaClient.attachment.create({
-          data: {
-            ...data,
-            assetType,
-            image: undefined,
-            video: undefined,
-            document: undefined,
-            conversationId: this.convoId(conversationId),
-            audio: {
-              create: {
-                format: audio?.format ?? "audio/mpeg",
-                duration: audio?.duration ?? 0,
-                ...data.audio
-              }
-            }
-          }
-        });
-      } else if (assetType === "VIDEO" && data.video) {
-        const {
-          video,
-          audio: _audio,
-          document: _document,
-          image: _image
-        } = data;
-        return await this.prismaClient.attachment.create({
-          data: {
-            ...data,
-            assetType,
-            image: undefined,
-            audio: undefined,
-            document: undefined,
-            conversationId: this.convoId(conversationId),
-            video: {
-              create: {
-                format: video?.format ?? "video/mp4",
-                duration: video?.duration ?? 0,
-                width: video.width ?? 0,
-                height: video.height ?? 0,
-                ...data.video
-              }
-            }
-          }
-        });
-      }
+    const extension = data.ext;
+    if (
+      assetType === "IMAGE" &&
+      data.ext &&
+      this.isImageExtDb(data.ext) &&
+      data.cdnUrl &&
+      data.image
+    ) {
+      const { image } = data;
+      const createImg = {
+        create: {
+          ...image,
+          format: data.ext,
+          aspectRatio: image.width / image?.height,
+          width: image.width,
+          height: image.height
+        }
+      } as const;
+      return await this.prismaClient.attachment.create({
+        include: { originalImage: true },
+        data: {
+          ...data,
+          assetType,
+          ext: extension,
+          conversationId: this.convoId(conversationId),
+          originalImage: createImg,
+          image: data.compatStatus === "ALIASED" ? createImg : undefined
+        }
+      });
+    } else if (assetType === "DOCUMENT" && data.document) {
+      const { document, image: _image } = data;
+      const docCreate = {
+        create: {
+          ...document
+        }
+      } as const;
+      return await this.prismaClient.attachment.create({
+        data: {
+          ...data,
+          assetType,
+          conversationId: this.convoId(conversationId),
+          originalDocument: docCreate,
+          document: data.compatStatus === "ALIASED" ? docCreate : undefined
+        }
+      });
+    } else if (assetType === "AUDIO" && data.audio) {
+      const { audio, video: _video, document: _document, image: _image } = data;
+      const audioCreate = {
+        create: {
+          ...audio
+        }
+      } as const;
+      return await this.prismaClient.attachment.create({
+        data: {
+          ...data,
+          assetType,
+          conversationId: this.convoId(conversationId),
+          originalAudio: audioCreate,
+          audio: data.compatStatus === "ALIASED" ? audioCreate : undefined
+        }
+      });
+    } else if (assetType === "VIDEO" && data.video) {
+      const { video, audio: _audio, document: _document, image: _image } = data;
+      const videoCreate = {
+        create: {
+          ...video
+        }
+      } as const;
+      return await this.prismaClient.attachment.create({
+        data: {
+          ...data,
+          assetType,
+          conversationId: this.convoId(conversationId),
+          video: data.compatStatus === "ALIASED" ? videoCreate : undefined,
+          originalVideo: videoCreate
+        }
+      });
+    } else {
+      return await this.prismaClient.attachment.create({
+        data: {
+          ...data,
+          originalAudio: undefined,
+          originalDocument: undefined,
+          originalImage: undefined,
+          originalVideo: undefined,
+          document: undefined,
+          image: undefined,
+          video: undefined,
+          audio: undefined,
+          conversationId: this.convoId(conversationId)
+        }
+      });
     }
-    return await this.prismaClient.attachment.create({
-      data: {
-        ...data,
-        document: undefined,
-        video: undefined,
-        audio: undefined,
-        image: undefined,
-        conversationId: this.convoId(conversationId)
-      }
-    });
   }
 
   /**
@@ -183,7 +177,13 @@ export class PrismaAttachmentService extends PrismaUserStoreService {
       where: {
         id: rest.id
       },
-      include: { image: true, document: true, audio: true },
+      include: {
+        image: true,
+        document: true,
+        audio: true,
+        video: true,
+        videoGenOutput: true
+      },
       data: {
         ...rest,
         image: imgMeta
@@ -275,6 +275,28 @@ export class PrismaAttachmentService extends PrismaUserStoreService {
   }
 
   /**
+   * every attachment a video request names, in one read, user-scoped — with
+   * the clip metadata the source-length gates read
+   */
+  public async attachmentsByIds(userId: string, ids: readonly string[]) {
+    const rows = await this.prismaClient.attachment.findMany({
+      where: { id: { in: [...ids] }, userId, ...this.attWhere },
+      include: this.attachmentInclude
+    });
+    return rows.map(t => {
+      const { inlineImageGenOutput, compatSize, messageBlock, size, ...rest } =
+        t;
+      return {
+        ...rest,
+        compatSize: compatSize ? Number(compatSize) : null,
+        size: size ? Number(size) : null,
+        inlineImageGenOutput: inlineImageGenOutput ?? undefined,
+        messageBlock: messageBlock ?? undefined
+      } satisfies AttachmentSingleton<true>;
+    });
+  }
+
+  /**
    * Get user's total storage usage
    */
   async getUserStorageUsage(userId: string): Promise<{
@@ -301,6 +323,7 @@ export class PrismaAttachmentService extends PrismaUserStoreService {
       GENERATED: { size: 0n, count: 0 },
       IMPORTED: { size: 0n, count: 0 },
       PASTED: { size: 0n, count: 0 },
+      USER_EDITED: { size: 0n, count: 0 },
       REMOTE: { size: 0n, count: 0 },
       SCRAPED: { size: 0n, count: 0 },
       SCREENSHOT: { size: 0n, count: 0 },
@@ -528,88 +551,21 @@ export class PrismaAttachmentService extends PrismaUserStoreService {
     });
   }
 
-  public async updateImgAttachmentCompat({
-    attachmentId,
-    compatCdnUrl,
-    compatKey,
-    compatReadyAt,
-    compatStatus,
-    compatExt,
-    compatMime,
-    compatS3ObjectId,
-    checksumSha256,
-    checksumAlgo,
-    compatVersionId,
-    cacheControl,
-    contentDisposition,
-    s3LastModified
-  }: UpdateAttachmentCompatProps & {
-    cacheControl?: string | null;
-    contentDisposition?: string | null;
-    s3LastModified?: string | Date | null;
-    checksumAlgo?: $Enums.ChecksumAlgo;
-    checksumSha256?: string | null;
-  }) {
-    const meta = (await this.extractor.extractRemote(
-      compatCdnUrl,
-      4096 * 32
-    )) as ExpandedImgSpecs;
+  public async updateImgAttachmentCompat(d: UpdateAttachmentCompatProps) {
+    const { image, attachmentId, ...rest } = d;
     return await this.prismaClient.attachment.update({
       where: { id: attachmentId },
       data: {
-        compatCdnUrl,
-        compatStatus,
-        compatReadyAt,
-        compatKey,
-        compatExt,
-        compatMime,
-        compatVersionId,
-        compatS3ObjectId,
-        checksumAlgo,
-        checksumSha256,
-        cacheControl,
-        contentDisposition,
-        s3LastModified,
-        size: meta.byteSize ? BigInt(meta.byteSize) : undefined,
-        image: {
-          upsert: {
-            where: { attachmentId },
-            update: {
-              height: meta.height,
-              width: meta.width,
-              animated: meta.animated,
-              aspectRatio: meta.aspectRatio,
-              colorModel:
-                meta.colorModel === "grayscale-alpha"
-                  ? "grayscale_alpha"
-                  : meta.colorModel,
-              colorSpace: meta.colorSpace,
-              format: meta.format,
-              exifDateTimeOriginal: meta.exifDateTimeOriginal,
-              frames: meta.frames,
-              hasAlpha: meta.hasAlpha,
-              iccProfile: meta.iccProfile,
-              orientation: meta.orientation
-            },
-            create: {
-              height: meta.height,
-              width: meta.width,
-              animated: meta.animated,
-              aspectRatio: meta.aspectRatio,
-              colorModel:
-                meta.colorModel === "grayscale-alpha"
-                  ? "grayscale_alpha"
-                  : meta.colorModel,
-              colorSpace: meta.colorSpace,
-              format: meta.format,
-              exifDateTimeOriginal: meta.exifDateTimeOriginal,
-              frames: meta.frames,
-              hasAlpha: meta.hasAlpha,
-              iccProfile: meta.iccProfile,
-              orientation: meta.orientation
+        ...rest,
+        image: image
+          ? {
+              upsert: {
+                create: { ...image },
+                where: { attachmentId },
+                update: { ...image }
+              }
             }
-          }
-        }
+          : undefined
       }
     });
   }

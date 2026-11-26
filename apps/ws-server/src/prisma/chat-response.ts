@@ -12,18 +12,22 @@ import type {
 import type {
   AIChatResponse,
   AIChatResponseDb,
+  AttachmentSingleton,
   CTR,
-  Rm
+  Rm,
+  VideoGenJobSingleton
 } from "@slipstream/types";
+import type { VideoGenValidation } from "@slipstream/video-gen";
 
 export class PrismaChatResponseService extends PrismaChatRequestService {
   constructor(
     prisma: PrismaDbService,
     extractor: ExtractService,
     logger: LoggerService,
+    videoGen: VideoGenValidation,
     isProd: boolean
   ) {
-    super(prisma, extractor, logger, isProd);
+    super(prisma, extractor, logger, videoGen, isProd);
   }
 
   protected inlineImageGenAggWorkup({
@@ -37,21 +41,17 @@ export class PrismaChatResponseService extends PrismaChatRequestService {
     const links = Array.of<{ cdnUrl: string; ordinal: number }>();
     if (!inlineImageGenAgg || !messageBlocks) return;
     for (const inlineGen of inlineImageGenAgg) {
-      const {
-        image,
-        inlineImageGenOutput,
-        size,
-        audio: _a,
-        document: _d,
-        ...rest
-      } = inlineGen;
+      const { image, inlineImageGenOutput, size, compatSize, ...rest } =
+        inlineGen;
 
       createArr.push({
         ...rest,
-        size: size ? BigInt(size) : undefined,
+        originalImage: { create: image },
+        compatSize: compatSize ? BigInt(compatSize) : null,
+        size: size ? BigInt(size) : null,
         image: { create: image },
         inlineImageGenOutput: { create: inlineImageGenOutput }
-      } as const satisfies AttachmentUncheckedCreateWithoutMessageInput);
+      } as const);
 
       for (const block of messageBlocks) {
         if (block.type !== "IMAGE_GEN" || !block.inlineImageData) continue;
@@ -72,6 +72,14 @@ export class PrismaChatResponseService extends PrismaChatRequestService {
       }
     }
     return { creates: createArr, links };
+  }
+
+  /** a failed video turn is not QUEUED forever: stage FAILED + the message */
+  public async videoGenJobFailed(jobId: string, error: string) {
+    return await this.prismaClient.videoGenJob.update({
+      where: { id: jobId },
+      data: { stage: "FAILED", error }
+    });
   }
 
   public async handleAiChatResponse({
@@ -131,6 +139,7 @@ export class PrismaChatResponseService extends PrismaChatRequestService {
           // whole job lane
           publicUrl: t.publicUrl,
           sourceUrl: t.sourceUrl,
+          userId,
           expiresAt: t.expiresAt,
           assetType: "IMAGE",
           storageClass: t.storageClass ?? undefined,
@@ -201,7 +210,7 @@ export class PrismaChatResponseService extends PrismaChatRequestService {
                   }
                 } satisfies ImageGenOutputCreateNestedOneWithoutAttachmentInput)
               : undefined
-        } as const;
+        } as const satisfies AttachmentUncheckedCreateWithoutMessageInput;
         return {
           ...da,
           user: { connect: { id: userId } }
@@ -238,7 +247,7 @@ export class PrismaChatResponseService extends PrismaChatRequestService {
           cacheControl: a.cacheControl,
           ext: a.ext,
           mime: a.mime,
-          seriesId: a.itemId,
+          seriesId: a.seriesId,
           region: a.region,
           status: "READY",
           uploadMethod: "GENERATED",
@@ -282,11 +291,19 @@ export class PrismaChatResponseService extends PrismaChatRequestService {
             take: 2,
             include: {
               ttsJob: true,
+              videoGenJob: true,
+              audioGenJob: true,
               messageBlocks: true,
               imageGenJob: true,
               attachments: {
                 include: {
+                  video: true,
+                  videoGenOutput: { include: { poster: true } },
                   imageGenOutput: true,
+                  originalAudio: true,
+                  originalDocument: true,
+                  originalImage: true,
+                  originalVideo: true,
                   audioGenOutput: true,
                   inlineImageGenOutput: true,
                   image: true,
@@ -340,10 +357,22 @@ export class PrismaChatResponseService extends PrismaChatRequestService {
       });
       const { messages, ...c } = persist;
       const s = messages.map(p => {
-        const { attachments, ttsJob, ...rest } = p;
+        const { attachments, videoGenJob, ttsJob, ...rest } = p;
+        let vidGenJob: null | VideoGenJobSingleton<true>;
+
+        if (videoGenJob) {
+          const { costUsdTicks, ...rest } = videoGenJob;
+          vidGenJob = {
+            costUsdTicks: costUsdTicks ? Number(costUsdTicks) : null,
+            ...rest
+          };
+        } else {
+          vidGenJob = null;
+        }
         const att = attachments.map(v => {
           return {
             ...v,
+            compatSize: v.compatSize ? Number(v.compatSize) : null,
             size: v.size ? Number(v.size) : null,
             inlineImageGenOutput: v.inlineImageGenOutput ?? undefined
           };
@@ -357,6 +386,7 @@ export class PrismaChatResponseService extends PrismaChatRequestService {
           : undefined;
         return {
           ...rest,
+          videoGenJob: vidGenJob,
           attachments: att,
           ttsJob: tts
         };
@@ -389,8 +419,18 @@ export class PrismaChatResponseService extends PrismaChatRequestService {
         }
         const { messages, ...e } = persist;
         const msgs = messages.map(t => {
+          const attachments = t.attachments.map((v) =>{
+       return {...v,size:v.size ? Number(v.size) : null, compatSize: v.compatSize ? Number(v.compatSize) : null, inlineImageGenOutput: v.inlineImageGenOutput??undefined} satisfies AttachmentSingleton<true>;
+          })
           return {
             ...t,
+            attachments,
+            videoGenJob: {
+              ...t.videoGenJob,
+              costUsdTicks: t.videoGenJob?.costUsdTicks
+                ? Number(t.videoGenJob.costUsdTicks)
+                : null
+            },
             ttsJob: {
               ...t.ttsJob,
               sizeBytes: t.ttsJob?.sizeBytes ? Number(t.ttsJob.sizeBytes) : null
@@ -459,6 +499,12 @@ export class PrismaChatResponseService extends PrismaChatRequestService {
         const msgs = messages.map(t => {
           return {
             ...t,
+            videoGenJob: {
+              ...t.videoGenJob,
+              costUsdTicks: t.videoGenJob?.costUsdTicks
+                ? Number(t.videoGenJob.costUsdTicks)
+                : null
+            },
             ttsJob: {
               ...t.ttsJob,
               sizeBytes: t.ttsJob?.sizeBytes ? Number(t.ttsJob.sizeBytes) : null
@@ -480,6 +526,12 @@ export class PrismaChatResponseService extends PrismaChatRequestService {
         const msgs = messages.map(t => {
           return {
             ...t,
+            videoGenJob: {
+              ...t.videoGenJob,
+              costUsdTicks: t.videoGenJob?.costUsdTicks
+                ? Number(t.videoGenJob.costUsdTicks)
+                : null
+            },
             ttsJob: {
               ...t.ttsJob,
               sizeBytes: t.ttsJob?.sizeBytes ? Number(t.ttsJob.sizeBytes) : null
@@ -524,10 +576,17 @@ export class PrismaChatResponseService extends PrismaChatRequestService {
             include: {
               ttsJob: true,
               messageBlocks: true,
+              videoGenJob: true,
               imageGenJob: true,
               attachments: {
                 include: {
+                  video: true,
+                  videoGenOutput: { include: { poster: true } },
                   imageGenOutput: true,
+                  originalAudio: true,
+                  originalVideo: true,
+                  originalDocument: true,
+                  originalImage: true,
                   audioGenOutput: true,
                   inlineImageGenOutput: true,
                   image: true,
@@ -543,10 +602,22 @@ export class PrismaChatResponseService extends PrismaChatRequestService {
       });
       const { messages, ...c } = fresh;
       const s = messages.map(p => {
-        const { attachments, ttsJob, ...rest } = p;
+        const { attachments, ttsJob, videoGenJob, ...rest } = p;
+        let vidGenJob: null | VideoGenJobSingleton<true>;
+
+        if (videoGenJob) {
+          const { costUsdTicks, ...rest } = videoGenJob;
+          vidGenJob = {
+            costUsdTicks: costUsdTicks ? Number(costUsdTicks) : null,
+            ...rest
+          };
+        } else {
+          vidGenJob = null;
+        }
         const att = attachments.map(v => {
           return {
             ...v,
+            compatSize: v.compatSize ? Number(v.compatSize) : null,
             size: v.size ? Number(v.size) : null,
             inlineImageGenOutput: v.inlineImageGenOutput ?? undefined
           };
@@ -560,6 +631,7 @@ export class PrismaChatResponseService extends PrismaChatRequestService {
           : undefined;
         return {
           ...rest,
+          videoGenJob: vidGenJob,
           attachments: att,
           ttsJob: tts
         };

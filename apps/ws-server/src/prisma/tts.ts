@@ -1,9 +1,11 @@
 import type { ExtractService } from "@/extract/index.ts";
+import type { LoggerService } from "@/logger/index.ts";
 import { PrismaProviderStoreService } from "@/prisma/provider-store.ts";
 import type { PrismaDbService } from "@slipstream/db/factory";
 import type { $Enums } from "@slipstream/db/node/generated/client";
 import type { Rm, TTSJobSingleton, TTSTypes } from "@slipstream/types";
-import type { LoggerService } from "@/logger/index.ts";
+import type { VideoGenValidation } from "@slipstream/video-gen";
+
 export type CreateTTSJobParams = {
   conversationId: string;
   sourceMessageId: string;
@@ -31,9 +33,10 @@ export class PrismaTTSService extends PrismaProviderStoreService {
     prisma: PrismaDbService,
     extractor: ExtractService,
     logger: LoggerService,
+    videoGen: VideoGenValidation,
     isProd: boolean
   ) {
-    super(prisma, extractor, logger, isProd);
+    super(prisma, extractor, logger, videoGen, isProd);
   }
 
   private ttsJobBigIntToNum(job: TTSJobSingleton<true | false>) {

@@ -445,7 +445,7 @@ export type DictationWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"Dictation"> | Date | string
   draftId?: Prisma.StringFilter<"Dictation"> | string
   batchId?: Prisma.StringFilter<"Dictation"> | string
-  durationMs?: Prisma.IntFilter<"Dictation"> | number
+  durationMs?: Prisma.FloatFilter<"Dictation"> | number
   content?: Prisma.StringFilter<"Dictation"> | string
   updatedAt?: Prisma.DateTimeFilter<"Dictation"> | Date | string
   inputSampleRate?: Prisma.IntNullableFilter<"Dictation"> | number | null
@@ -525,7 +525,7 @@ export type DictationWhereUniqueInput = Prisma.AtLeast<{
   ordinal?: Prisma.IntFilter<"Dictation"> | number
   createdAt?: Prisma.DateTimeFilter<"Dictation"> | Date | string
   batchId?: Prisma.StringFilter<"Dictation"> | string
-  durationMs?: Prisma.IntFilter<"Dictation"> | number
+  durationMs?: Prisma.FloatFilter<"Dictation"> | number
   content?: Prisma.StringFilter<"Dictation"> | string
   updatedAt?: Prisma.DateTimeFilter<"Dictation"> | Date | string
   inputSampleRate?: Prisma.IntNullableFilter<"Dictation"> | number | null
@@ -606,7 +606,7 @@ export type DictationScalarWhereWithAggregatesInput = {
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Dictation"> | Date | string
   draftId?: Prisma.StringWithAggregatesFilter<"Dictation"> | string
   batchId?: Prisma.StringWithAggregatesFilter<"Dictation"> | string
-  durationMs?: Prisma.IntWithAggregatesFilter<"Dictation"> | number
+  durationMs?: Prisma.FloatWithAggregatesFilter<"Dictation"> | number
   content?: Prisma.StringWithAggregatesFilter<"Dictation"> | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Dictation"> | Date | string
   inputSampleRate?: Prisma.IntNullableWithAggregatesFilter<"Dictation"> | number | null
@@ -708,7 +708,7 @@ export type DictationUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   draftId?: Prisma.StringFieldUpdateOperationsInput | string
   batchId?: Prisma.StringFieldUpdateOperationsInput | string
-  durationMs?: Prisma.IntFieldUpdateOperationsInput | number
+  durationMs?: Prisma.FloatFieldUpdateOperationsInput | number
   content?: Prisma.StringFieldUpdateOperationsInput | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   inputSampleRate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -746,7 +746,7 @@ export type DictationUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   draftId?: Prisma.StringFieldUpdateOperationsInput | string
   batchId?: Prisma.StringFieldUpdateOperationsInput | string
-  durationMs?: Prisma.IntFieldUpdateOperationsInput | number
+  durationMs?: Prisma.FloatFieldUpdateOperationsInput | number
   content?: Prisma.StringFieldUpdateOperationsInput | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   inputSampleRate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -813,7 +813,7 @@ export type DictationUpdateManyMutationInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   draftId?: Prisma.StringFieldUpdateOperationsInput | string
   batchId?: Prisma.StringFieldUpdateOperationsInput | string
-  durationMs?: Prisma.IntFieldUpdateOperationsInput | number
+  durationMs?: Prisma.FloatFieldUpdateOperationsInput | number
   content?: Prisma.StringFieldUpdateOperationsInput | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   inputSampleRate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -848,7 +848,7 @@ export type DictationUncheckedUpdateManyInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   draftId?: Prisma.StringFieldUpdateOperationsInput | string
   batchId?: Prisma.StringFieldUpdateOperationsInput | string
-  durationMs?: Prisma.IntFieldUpdateOperationsInput | number
+  durationMs?: Prisma.FloatFieldUpdateOperationsInput | number
   content?: Prisma.StringFieldUpdateOperationsInput | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   inputSampleRate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1065,14 +1065,6 @@ export type EnumDictationEncodingFieldUpdateOperationsInput = {
   set?: $Enums.DictationEncoding
 }
 
-export type FloatFieldUpdateOperationsInput = {
-  set?: number
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
-}
-
 export type EnumDictationTerminationReasonFieldUpdateOperationsInput = {
   set?: $Enums.DictationTerminationReason
 }
@@ -1280,7 +1272,7 @@ export type DictationScalarWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"Dictation"> | Date | string
   draftId?: Prisma.StringFilter<"Dictation"> | string
   batchId?: Prisma.StringFilter<"Dictation"> | string
-  durationMs?: Prisma.IntFilter<"Dictation"> | number
+  durationMs?: Prisma.FloatFilter<"Dictation"> | number
   content?: Prisma.StringFilter<"Dictation"> | string
   updatedAt?: Prisma.DateTimeFilter<"Dictation"> | Date | string
   inputSampleRate?: Prisma.IntNullableFilter<"Dictation"> | number | null
@@ -1534,7 +1526,7 @@ export type DictationUpdateWithoutConversationInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   draftId?: Prisma.StringFieldUpdateOperationsInput | string
   batchId?: Prisma.StringFieldUpdateOperationsInput | string
-  durationMs?: Prisma.IntFieldUpdateOperationsInput | number
+  durationMs?: Prisma.FloatFieldUpdateOperationsInput | number
   content?: Prisma.StringFieldUpdateOperationsInput | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   inputSampleRate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1570,7 +1562,7 @@ export type DictationUncheckedUpdateWithoutConversationInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   draftId?: Prisma.StringFieldUpdateOperationsInput | string
   batchId?: Prisma.StringFieldUpdateOperationsInput | string
-  durationMs?: Prisma.IntFieldUpdateOperationsInput | number
+  durationMs?: Prisma.FloatFieldUpdateOperationsInput | number
   content?: Prisma.StringFieldUpdateOperationsInput | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   inputSampleRate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1604,7 +1596,7 @@ export type DictationUncheckedUpdateManyWithoutConversationInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   draftId?: Prisma.StringFieldUpdateOperationsInput | string
   batchId?: Prisma.StringFieldUpdateOperationsInput | string
-  durationMs?: Prisma.IntFieldUpdateOperationsInput | number
+  durationMs?: Prisma.FloatFieldUpdateOperationsInput | number
   content?: Prisma.StringFieldUpdateOperationsInput | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   inputSampleRate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1670,7 +1662,7 @@ export type DictationUpdateWithoutMessageInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   draftId?: Prisma.StringFieldUpdateOperationsInput | string
   batchId?: Prisma.StringFieldUpdateOperationsInput | string
-  durationMs?: Prisma.IntFieldUpdateOperationsInput | number
+  durationMs?: Prisma.FloatFieldUpdateOperationsInput | number
   content?: Prisma.StringFieldUpdateOperationsInput | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   inputSampleRate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1706,7 +1698,7 @@ export type DictationUncheckedUpdateWithoutMessageInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   draftId?: Prisma.StringFieldUpdateOperationsInput | string
   batchId?: Prisma.StringFieldUpdateOperationsInput | string
-  durationMs?: Prisma.IntFieldUpdateOperationsInput | number
+  durationMs?: Prisma.FloatFieldUpdateOperationsInput | number
   content?: Prisma.StringFieldUpdateOperationsInput | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   inputSampleRate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1740,7 +1732,7 @@ export type DictationUncheckedUpdateManyWithoutMessageInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   draftId?: Prisma.StringFieldUpdateOperationsInput | string
   batchId?: Prisma.StringFieldUpdateOperationsInput | string
-  durationMs?: Prisma.IntFieldUpdateOperationsInput | number
+  durationMs?: Prisma.FloatFieldUpdateOperationsInput | number
   content?: Prisma.StringFieldUpdateOperationsInput | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   inputSampleRate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1806,7 +1798,7 @@ export type DictationUpdateWithoutUserInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   draftId?: Prisma.StringFieldUpdateOperationsInput | string
   batchId?: Prisma.StringFieldUpdateOperationsInput | string
-  durationMs?: Prisma.IntFieldUpdateOperationsInput | number
+  durationMs?: Prisma.FloatFieldUpdateOperationsInput | number
   content?: Prisma.StringFieldUpdateOperationsInput | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   inputSampleRate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1842,7 +1834,7 @@ export type DictationUncheckedUpdateWithoutUserInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   draftId?: Prisma.StringFieldUpdateOperationsInput | string
   batchId?: Prisma.StringFieldUpdateOperationsInput | string
-  durationMs?: Prisma.IntFieldUpdateOperationsInput | number
+  durationMs?: Prisma.FloatFieldUpdateOperationsInput | number
   content?: Prisma.StringFieldUpdateOperationsInput | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   inputSampleRate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1876,7 +1868,7 @@ export type DictationUncheckedUpdateManyWithoutUserInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   draftId?: Prisma.StringFieldUpdateOperationsInput | string
   batchId?: Prisma.StringFieldUpdateOperationsInput | string
-  durationMs?: Prisma.IntFieldUpdateOperationsInput | number
+  durationMs?: Prisma.FloatFieldUpdateOperationsInput | number
   content?: Prisma.StringFieldUpdateOperationsInput | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   inputSampleRate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -2592,7 +2584,7 @@ export interface DictationFieldRefs {
   readonly createdAt: Prisma.FieldRef<"Dictation", 'DateTime'>
   readonly draftId: Prisma.FieldRef<"Dictation", 'String'>
   readonly batchId: Prisma.FieldRef<"Dictation", 'String'>
-  readonly durationMs: Prisma.FieldRef<"Dictation", 'Int'>
+  readonly durationMs: Prisma.FieldRef<"Dictation", 'Float'>
   readonly content: Prisma.FieldRef<"Dictation", 'String'>
   readonly updatedAt: Prisma.FieldRef<"Dictation", 'DateTime'>
   readonly inputSampleRate: Prisma.FieldRef<"Dictation", 'Int'>

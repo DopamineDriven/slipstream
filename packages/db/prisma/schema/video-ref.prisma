@@ -1,0 +1,46 @@
+enum VideoRefDesignation {
+  SOURCE
+  REFERENCE
+}
+
+model VideoRef {
+  id                   String              @id @default(cuid(2))
+  createdAt            DateTime            @default(now())
+  updatedAt            DateTime            @updatedAt
+  videoGenJobId        String?
+  imageGenJobId        String?
+  ordinal              Int
+  start_offset         Float?
+  end_offset           Float?
+  cdnUrl               String
+  width                Float
+  height               Float
+  compatCdnUrl         String?
+  compatWidth          Float?
+  compatHeight         Float?
+  compatMime           String?
+  compatAspectRatio    Float?
+  attachmentId         String?
+  sourceBatchId        String?
+  name                 String?
+  aspectRatio          Float?
+  resolution           String?
+  mime                 String?
+  /// ms
+  playbackDuration     Float?
+  designation          VideoRefDesignation @default(REFERENCE)
+  /// gemini accepts (0.0..24.0]
+  fps                  Float?
+  generatingModel      String?
+  generatingProvider   Provider?
+  facilitatingProvider Provider?
+  facilitatingModel    String?
+  sourceForVideoGenJob VideoGenJob?        @relation("VideoGenSourceVideo")
+  attachment           Attachment?         @relation("VideoRefAttachment", fields: [attachmentId], references: [id], onDelete: Cascade)
+  videoGenJob          VideoGenJob?        @relation("VideoRefToVideoGenJob", fields: [videoGenJobId], references: [id], onDelete: Cascade)
+  imageGenJob          ImageGenJob?        @relation("VideoRefToImageGenJob", fields: [imageGenJobId], references: [id], onDelete: Cascade)
+
+  @@unique([imageGenJobId, designation, ordinal])
+  @@unique([videoGenJobId, designation, ordinal])
+  @@index([attachmentId])
+}

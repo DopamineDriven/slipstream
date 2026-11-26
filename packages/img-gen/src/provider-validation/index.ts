@@ -1,5 +1,4 @@
 import type {
-  AIChatRequest,
   AllModelsUnion,
   BaseNanoBananaOutputAR,
   BaseOpenAISize,
@@ -25,8 +24,7 @@ import type {
   OpenAIGptImage2Point5Quality,
   OpenAIImgCapableModels,
   OpenAIImgGenModels,
-  Provider,
-  Rm
+  Provider
 } from "@slipstream/types";
 
 export type AllPureImgGenModelsUnion =
@@ -48,6 +46,11 @@ export type AllNonImgGenCapableUnion = Exclude<
   AllModelsUnion,
   AllImgGenCapableModelUnion
 >;
+export type OutputQualityRT =
+OpenAIGptImage2Point5Quality | GrokQualityAnd2Resolution |GeminiImageQuality['gemini-3.1-flash-image-preview']
+  | undefined;
+
+export type OutputSizeRT = GPTImage2Size | NanoBanana2OutputAR | GrokImagine2ARUnion | undefined;
 
 export type ModelToAspectRatioOpts<T extends AllModelsUnion> =
   T extends AllNonImgGenCapableUnion
@@ -392,7 +395,7 @@ export class ProviderValidation {
     return b === "auto" || b === "transparent" || b === "opaque";
   }
   public isValidMetaOututFormat(f: string) {
-    return f === "png" || f === "jpeg" || f === "webp";
+    return this.isValidOpenAIOutputFormat(f);
   }
   public handleImgGenOutputFormat(
     model: AllModelsUnion = "gpt-6-astra",
@@ -725,37 +728,9 @@ export class ProviderValidation {
   public handleImgGenOutputQuality(
     model: AllModelsUnion,
     data?: {
-      output_quality:
-        | "0.5K"
-        | "1K"
-        | "1k"
-        | "1.5k"
-        | "2K"
-        | "2k"
-        | "4K"
-        | "auto"
-        | "high"
-        | "low"
-        | "max"
-        | "medium"
-        | "xhigh"
-        | undefined;
+      output_quality: OutputQualityRT;
     }
-  ):
-    | "0.5K"
-    | "1K"
-    | "1k"
-    | "1.5k"
-    | "2K"
-    | "2k"
-    | "4K"
-    | "auto"
-    | "high"
-    | "low"
-    | "max"
-    | "medium"
-    | "xhigh"
-    | undefined;
+  ): OutputQualityRT;
   public handleImgGenOutputQuality(
     model: AllModelsUnion,
     data?: { output_quality: ModelToQuality<typeof model> }
@@ -763,10 +738,13 @@ export class ProviderValidation {
     const q = data?.output_quality;
     const m = model;
     if (this.geminiNanoBananasModel(m) && m !== "gemini-2.5-flash-image") {
-      if (m==="gemini-nano-banana-2.1" && q) {
-        return this.isValidNanoBananaProAndTwoOutputQuality(q);
-      }
-      else if (
+      if (
+        m === "gemini-nano-banana-2.1" &&
+        q &&
+        this.isValidNanoBananaProAndTwoOutputQuality(q)
+      ) {
+        return q;
+      } else if (
         m === "gemini-3.1-flash-lite-image" &&
         q &&
         this.isValidNanoBananaTwoLiteOutputQuality(q)
@@ -778,10 +756,7 @@ export class ProviderValidation {
         this.isValidNanoBananaTwoOutputQuality(q)
       ) {
         return q;
-      }
-
-      else if (q && this.isValidNanoBananaProAndTwoOutputQuality(q)) {
-
+      } else if (q && this.isValidNanoBananaProAndTwoOutputQuality(q)) {
         return q;
       } else return "2K";
     } else if (this.geminiNanoBananaTwo(m)) {
@@ -1006,7 +981,7 @@ export class ProviderValidation {
       }
     } else if (this.geminiImgGenCapable(m)) {
       if (
-        m==="gemini-nano-banana-2.1" ||
+        m === "gemini-nano-banana-2.1" ||
         m === "gemini-3.1-flash-image-preview" ||
         m === "gemini-3.1-flash-lite-image"
       ) {
@@ -1035,239 +1010,23 @@ export class ProviderValidation {
     return props.toUpperCase() as Uppercase<typeof props>;
   }
 
-  public handleAiChatRequestImgGenWorkup({
-    userId,
-    batchId,
-    provider,
-    conversationId,
-    ...data
-  }: Rm<AIChatRequest, "type"> & {
-    userId: string;
-    apiKey: string | null;
-    keyId: string | null;
-  }) {
-    const model =
-      data?.model ??
-      this.fallbackImgGenModelByProvider(provider) ??
-      "gpt-6.1-sol";
-    const outputCompression = this.handleImgGenCompression(model, {
-        output_compression: data.imgGenFields?.output_compression,
-        output_format: data.imgGenFields?.output_format
-      }),
-      outputBackground = this.handleImgGenBg(model, {
-        background: data.imgGenFields?.output_background,
-        format:
-          (data.imgGenFields?.output_format as
-            "jpeg" | "png" | "webp" | undefined) ?? "png"
-      }),
-      moderation = this.handleModeration(model, {
-        moderation: data.imgGenFields?.moderation
-      }),
-      negativePrompt = data?.imgGenFields?.negativePrompt ?? undefined,
-      seed = data?.imgGenFields?.seed ?? undefined,
-      nRequested = this.handleImgGenCount(model, {
-        n: data.imgGenFields?.n
-      }),
-      inputFidelity = this.handleInputFidelity(provider, model, {
-        input_fidelity: data.imgGenFields?.input_fidelity
-      }),
-      personGeneration = undefined,
-      progress = 0,
-      partialImagesRequested = this.handlePartialImgGen(model, {
-        partialImagesRequested: data.imgGenFields?.output_partial_images
-      }),
-      outputFormat =
-        provider === "grok"
-          ? "png"
-          : (data?.imgGenFields?.output_format ?? "png"),
-      outputSize = this.handleOutputSize(
-        model,
-        data.imgGenFields?.output_size as Parameters<
-          typeof this.handleOutputSize
-        >["1"]
-      ),
-      stage = "QUEUED",
-      temperature = data.temperature,
-      systemPrompt = data.systemPrompt,
-      maxTokens = data.maxTokens,
-      prompt = data?.prompt,
-      topP = data?.topP,
-      nCompleted = 0,
-      outputQuality = this.handleImgGenOutputQuality(
-        model,
-        data.imgGenFields?.output_quality as Parameters<
-          typeof this.handleImgGenOutputQuality
-        >["1"]
-      ),
-      apiKey = data.apiKey,
-      keyId = data.keyId,
-      userKeyId = keyId,
-      isImageGen = true,
-      imageGenJob = {
-        create: {
-          userKeyId,
-          userId,
-          inputFidelity,
-          moderation,
-          negativePrompt,
-          nRequested,
-          nCompleted,
-          outputBackground,
-          outputCompression,
-          outputFormat,
-          partialImagesRequested,
-          outputSize,
-          progress,
-          seed,
-          personGeneration,
-          stage,
-          outputQuality,
-          topP,
-          model:
-            model ??
-            this.fallbackImgGenModelByProvider(provider) ??
-            "gpt-image-2",
-          prompt,
-          provider: this.providerToPrismaFormat(provider)
-        }
-      } as const,
-      messageBlocks = {
-        create: [
-          {
-            content: prompt,
-            durationMs: 0,
-            type: "TEXT",
-            conversationId,
-            ordinal: 0
-          }
-        ]
-      } as const,
-      messageData = {
-        content: prompt,
-        provider: this.providerToPrismaFormat(provider),
-        senderType: "USER",
-        model: model ?? "gpt-image-2.5-sunburst",
-        messageType: "IMAGE_GEN",
-        userId,
-        userKeyId,
-        isImageGen,
-        imageGenJob,
-        messageBlocks
-      } as const,
-      includeWithAttachments = {
-        conversationSettings: true,
-        messages: {
-          // ordinal is the authoritative dense sequence — createdAt can tie
-          orderBy: { ordinal: "asc" },
-          include: {
-            imageGenJob: true,
-            audioGenJob: true,
-            messageBlocks: { orderBy: { ordinal: "asc" } },
-            attachments: {
-              where: {
-                OR: [
-                  { origin: { not: "GENERATED" } },
-                  {
-                    AND: [
-                      { origin: "GENERATED" },
-                      { imageGenOutput: { kind: "FINAL" } }
-                    ]
-                  },
-                  {
-                    AND: [
-                      { origin: "GENERATED" },
-                      { inlineImageGenOutput: { kind: "FINAL" } }
-                    ]
-                  }
-                ]
-              },
-              orderBy: { createdAt: "asc" },
-              include: {
-                image: true,
-                document: true,
-                audio: true,
-                imageGenOutput: true,
-                audioGenOutput: true,
-                inlineImageGenOutput: true,
-                messageBlock: true
-              }
-            }
-          }
-        }
-      } as const,
-      includeSansAttachments = {
-        conversationSettings: true,
-        messages: {
-          // ordinal is the authoritative dense sequence — createdAt can tie
-          orderBy: { ordinal: "asc" },
-          include: {
-            imageGenJob: true,
-            audioGenJob: true,
-            messageBlocks: { orderBy: { ordinal: "asc" } },
-            attachments: {
-              where: {
-                OR: [
-                  { origin: { not: "GENERATED" } },
-                  {
-                    AND: [
-                      { origin: "GENERATED" },
-                      { imageGenOutput: { kind: "FINAL" } }
-                    ]
-                  },
-                  {
-                    AND: [
-                      { origin: "GENERATED" },
-                      { inlineImageGenOutput: { kind: "FINAL" } }
-                    ]
-                  }
-                ]
-              },
-              orderBy: { createdAt: "asc" },
-              include: {
-                image: true,
-                document: true,
-                audio: true,
-                imageGenOutput: true,
-                audioGenOutput: true,
-                inlineImageGenOutput: true,
-                messageBlock: true
-              }
-            }
-          }
-        }
-      } as const;
-    return {
-      outputBackground,
-      outputCompression,
-      outputFormat,
-      outputQuality,
-      outputSize,
-      partialImagesRequested,
-      personGeneration,
-      progress,
-      prompt,
-      provider,
-      model,
-      moderation,
-      imageGenJob,
-      nCompleted,
-      nRequested,
-      topP,
-      negativePrompt,
-      seed,
-      temperature,
-      stage,
-      userId,
-      userKeyId,
-      systemPrompt,
-      messageData,
-      includeSansAttachments,
-      includeWithAttachments,
-      inputFidelity,
-      maxTokens,
-      conversationId,
-      batchId,
-      apiKey
-    };
+  public handleOutputQualityCheck(s: string) {
+    return (
+      this.isValidGrok2Resolution(s) ||
+      this.isValidNanoBananaTwoOutputQuality(s) ||
+      this.isValidOpenAI2Dot5Quality(s)
+    );
+  }
+
+  public handleOutputFormatCheck(s: string) {
+    return this.isValidOpenAIOutputFormat(s);
+  }
+
+  public handleOutputSizeCheck(s: string) {
+    return (
+      this.isValidGPTImage2Size(s) ||
+      this.isValidGrokAR(s) ||
+      this.isValidNanoBananaGenTwoAR(s)
+    );
   }
 }

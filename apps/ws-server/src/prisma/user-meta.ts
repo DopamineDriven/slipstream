@@ -1,7 +1,7 @@
 import type { ExtractService } from "@/extract/index.ts";
 import type { LoggerService } from "@/logger/index.ts";
 import type { UserData } from "@/types/index.ts";
-import { PrismaUtilsService } from "@/prisma/utils.ts";
+import { PrismaDtoService } from "@/prisma/dto.ts";
 import * as dotenv from "dotenv";
 import type { PrismaDbService } from "@slipstream/db/factory";
 import type { $Enums, UserKey } from "@slipstream/db/node/generated/client";
@@ -9,19 +9,21 @@ import type {
   ClientContextWorkupProps,
   RecordCountsProps
 } from "@slipstream/types";
+import type { VideoGenValidation } from "@slipstream/video-gen";
 import { EncryptionService } from "@slipstream/encryption";
 
 dotenv.config({ quiet: true });
 
-export class PrismaUserMetaService extends PrismaUtilsService {
+export class PrismaUserMetaService extends PrismaDtoService {
   protected encryption: EncryptionService;
   constructor(
     prisma: PrismaDbService,
     extractor: ExtractService,
     logger: LoggerService,
+    videoGen: VideoGenValidation,
     isProd: boolean
   ) {
-    super(prisma, extractor, logger, isProd);
+    super(prisma, extractor, logger, videoGen, isProd);
     this.encryption = new EncryptionService(process.env.ENCRYPTION_KEY);
   }
 

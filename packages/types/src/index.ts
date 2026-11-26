@@ -1,8 +1,5 @@
 import type { Socket } from "net";
 
-/**
- * api-handling types for codegen
- */
 export type {
   AnthropicError,
   AnthropicModel,
@@ -90,6 +87,7 @@ export type {
 export type {
   AnyEvent,
   AnyEventTypeUnion,
+  AttachmentExcludeUnion,
   ChatWsEvent,
   ChatWsEventTypeUnion,
   EventMap,
@@ -103,13 +101,11 @@ export type {
   AIChatEventUnion,
   AIChatInlineData,
   AIChatRequest,
+  AIChatRequestExtended,
+  AIChatRequestFlexi,
   AIChatResEntity,
   AIChatResponse,
-  AIChatResponseDb,
-  ChatChunkAndResBlock,
-  ChatChunkAndResInlineImageData,
-  ChatChunkAndResMsgBlock,
-  InlineImageGenAggProps
+  AIChatResponseDb
 } from "@/contract/ai-chat-events.ts";
 
 export type {
@@ -181,6 +177,11 @@ export type {
 } from "@/contract/image-gen-events.ts";
 
 export type {
+  ChatChunkAndResInlineImageData,
+  InlineImageGenAggProps
+} from "@/contract/inline-image-gen.ts";
+
+export type {
   CanonicalSchemaProperty,
   CanonicalToolDefinition,
   ListDirectoryEntry,
@@ -197,6 +198,11 @@ export type {
   RepoSearchOutput
 } from "@/contract/local-tool-events.ts";
 
+export type {
+  ChatChunkAndResBlock,
+  ChatChunkAndResMsgBlock
+} from "@/contract/message-blocks.ts";
+
 export {
   LOCAL_TOOL_DEFINITIONS,
   LOCAL_TOOL_NAMES,
@@ -204,6 +210,8 @@ export {
 } from "@/contract/local-tool-events.ts";
 
 export type { PingMessage } from "@/contract/ping.ts";
+
+export type { AIChatResponsePosterSubFields } from "@/contract/poster.ts";
 
 export type {
   ConnectionEstablished,
@@ -249,6 +257,24 @@ export type {
   UserTTSResponse,
   UserTTSResponsePreexisting
 } from "@/contract/tts-events.ts";
+
+export type {
+  AIChatRequestVideoGenFields,
+  AIChatResponseVideoGenFields,
+  AIChatResponseVideoGenSubFields,
+  AudioRefWireExtended,
+  AudioRefWireProps,
+  DocumentRefWireExtended,
+  DocumentRefWireProps,
+  ImageRefWireExtended,
+  ImageRefWireProps,
+  KeyframeWireProps,
+  RefWireExtendedUnion,
+  RefWireMap,
+  RefWireObject,
+  VideoRefWireExtended,
+  VideoRefWireProps
+} from "@/contract/video.ts";
 
 export type { TypingIndicator } from "@/contract/typing-indicator.ts";
 
@@ -359,9 +385,14 @@ export type {
 
 export { GPT_IMAGE_2_EXTENDED_OPTIONS } from "@/image-gen/openai.ts";
 
-/**
- * model/provider types
- */
+export {
+  audioMimeSupportByProvider,
+  docMimeSupportByProvider,
+  imgMimeSupportByProvider,
+  videoMimeSupportByProvider
+} from "@/formats.ts";
+
+
 export type {
   AllAudioGenModels,
   AlibabaChatModels,
@@ -491,7 +522,6 @@ export {
   allImgGenProviders,
   allImgSupportingProviderModels,
   allVideoGenProviders,
-  audioMimeSupportByProvider,
   defaultModelDisplayNameByProvider,
   defaultModelIdByProvider,
   displayNameModelsByProvider,
@@ -502,7 +532,6 @@ export {
   displayNameModelsByProviderVideoGen,
   displayNameToModelIdImgGen,
   displayNameToModelIdVideoGen,
-  docMimeSupportByProvider,
   getAllProviders,
   getAllAudioGenProviders,
   getAllImgGenProviders,
@@ -519,7 +548,6 @@ export {
   getModelsForProviderVideoGen,
   imageGenFacilitatingProviders,
   imageGenProviders,
-  imgMimeSupportByProvider,
   imageModelFacilitatorSets,
   imageModelSets,
   isProvider,
@@ -536,7 +564,6 @@ export {
   providerModelImageGenFacilitatingApi,
   providerModelVideoGenApi,
   toPrismaFormat,
-  videoMimeSupportByProvider,
   videoModelSets
 } from "@/models.ts";
 
@@ -545,6 +572,7 @@ export {
  */
 export type {
   ArrFieldReplacer,
+  AtLeastOne,
   BigIntKeys,
   BigIntOrNumber,
   CommonDiscriminants,
@@ -566,9 +594,13 @@ export type {
   IsOptional,
   LiteralUnion,
   NormalizeAndInject,
+  NumRange,
+  NumUnion,
   OnlyOptional,
   OnlyRequired,
   RTC,
+  Repeat,
+  Repeater,
   RequireNested,
   Rm,
   SerializeBigInt,
@@ -602,6 +634,7 @@ export type {
   AudioGenOutputSingleton,
   AttachmentProviderSingleton,
   AttachmentSingleton,
+  AudioRefSingleton,
   AudioSingleton,
   CliConfigSingleton,
   CliConversationActivitySingleton,
@@ -612,13 +645,21 @@ export type {
   ConversationSingletonOneOff,
   ConvoSettingsSingleton,
   DictationSingleton,
+  DocumentRefSingleton,
   DocumentSingleton,
   ImageGenJobSingleton,
   ImageGenOutputSingleton,
+  ImageRefSingleton,
   ImageSingleton,
   InlineImageGenOutputSingleton,
+  KeyframeSingleton,
   MessageBlockSingleton,
   MessageSingleton,
+  OriginalAudioSingleton,
+  OriginalDocumentSingleton,
+  OriginalImageSingleton,
+  OriginalVideoSingleton,
+  PosterSingleton,
   ProfileSingleton,
   ProviderStoreDocumentSingleton,
   ProviderStoreSingleton,
@@ -631,8 +672,14 @@ export type {
   UserStoreDocChunkSingleton,
   UserStoreDocSingleton,
   UserStoreSingleton,
-  VideoSingleton
+  VideoGenJobSingleton,
+  VideoGenOutputSingleton,
+  VideoRefSingleton,
+  VideoSingleton,
+  VideoTrimSingleton
 } from "@/types.ts";
+
+export type { VideoGen } from "@/video/index.ts";
 
 declare global {
   interface JSON {

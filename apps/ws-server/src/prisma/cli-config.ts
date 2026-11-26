@@ -1,4 +1,5 @@
 import type { ExtractService } from "@/extract/index.ts";
+import type { LoggerService } from "@/logger/index.ts";
 import { PrismaConvoListService } from "@/prisma/convo-list.ts";
 import type { PrismaDbService } from "@slipstream/db/factory";
 import type { $Enums } from "@slipstream/db/node/generated/client";
@@ -7,8 +8,9 @@ import type {
   CliConfigSingleton,
   Provider
 } from "@slipstream/types";
+import type { VideoGenValidation } from "@slipstream/video-gen";
 import { modelIdsByProvider } from "@slipstream/types";
-import type { LoggerService } from "@/logger/index.ts";
+
 /**
  * identity-plane knobs a client may patch — everything else is
  * server-owned. Provider arrives in the wire's lowercase format (the CLI
@@ -32,9 +34,10 @@ export class PrismaCliConfigService extends PrismaConvoListService {
     prisma: PrismaDbService,
     extractor: ExtractService,
     logger: LoggerService,
+    videoGen: VideoGenValidation,
     isProd: boolean
   ) {
-    super(prisma, extractor, logger, isProd);
+    super(prisma, extractor, logger, videoGen, isProd);
   }
 
   protected cliConfigRegistry = new Map<string, CliConfigSingleton>();

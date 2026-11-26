@@ -399,7 +399,7 @@ export type ConversationMemoryContextWhereInput = {
   rollingSummaryUpdatedAt?: Prisma.DateTimeNullableFilter<"ConversationMemoryContext"> | Date | string | null
   rollingSummaryState?: Prisma.EnumMemorySummaryStateFilter<"ConversationMemoryContext"> | $Enums.MemorySummaryState
   rollingSummaryReasoningVersion?: Prisma.EnumMemoryRollingSummaryReasoningVersionFilter<"ConversationMemoryContext"> | $Enums.MemoryRollingSummaryReasoningVersion
-  rollingSummaryReasoningDuration?: Prisma.IntFilter<"ConversationMemoryContext"> | number
+  rollingSummaryReasoningDuration?: Prisma.FloatFilter<"ConversationMemoryContext"> | number
   rollingSummaryReasoningText?: Prisma.StringNullableFilter<"ConversationMemoryContext"> | string | null
   rollingSummaryReasoningToolUseRaw?: Prisma.StringNullableFilter<"ConversationMemoryContext"> | string | null
   lastIndexedOrdinalExclusive?: Prisma.IntFilter<"ConversationMemoryContext"> | number
@@ -468,7 +468,7 @@ export type ConversationMemoryContextWhereUniqueInput = Prisma.AtLeast<{
   rollingSummaryUpdatedAt?: Prisma.DateTimeNullableFilter<"ConversationMemoryContext"> | Date | string | null
   rollingSummaryState?: Prisma.EnumMemorySummaryStateFilter<"ConversationMemoryContext"> | $Enums.MemorySummaryState
   rollingSummaryReasoningVersion?: Prisma.EnumMemoryRollingSummaryReasoningVersionFilter<"ConversationMemoryContext"> | $Enums.MemoryRollingSummaryReasoningVersion
-  rollingSummaryReasoningDuration?: Prisma.IntFilter<"ConversationMemoryContext"> | number
+  rollingSummaryReasoningDuration?: Prisma.FloatFilter<"ConversationMemoryContext"> | number
   rollingSummaryReasoningText?: Prisma.StringNullableFilter<"ConversationMemoryContext"> | string | null
   rollingSummaryReasoningToolUseRaw?: Prisma.StringNullableFilter<"ConversationMemoryContext"> | string | null
   lastIndexedOrdinalExclusive?: Prisma.IntFilter<"ConversationMemoryContext"> | number
@@ -539,7 +539,7 @@ export type ConversationMemoryContextScalarWhereWithAggregatesInput = {
   rollingSummaryUpdatedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"ConversationMemoryContext"> | Date | string | null
   rollingSummaryState?: Prisma.EnumMemorySummaryStateWithAggregatesFilter<"ConversationMemoryContext"> | $Enums.MemorySummaryState
   rollingSummaryReasoningVersion?: Prisma.EnumMemoryRollingSummaryReasoningVersionWithAggregatesFilter<"ConversationMemoryContext"> | $Enums.MemoryRollingSummaryReasoningVersion
-  rollingSummaryReasoningDuration?: Prisma.IntWithAggregatesFilter<"ConversationMemoryContext"> | number
+  rollingSummaryReasoningDuration?: Prisma.FloatWithAggregatesFilter<"ConversationMemoryContext"> | number
   rollingSummaryReasoningText?: Prisma.StringNullableWithAggregatesFilter<"ConversationMemoryContext"> | string | null
   rollingSummaryReasoningToolUseRaw?: Prisma.StringNullableWithAggregatesFilter<"ConversationMemoryContext"> | string | null
   lastIndexedOrdinalExclusive?: Prisma.IntWithAggregatesFilter<"ConversationMemoryContext"> | number
@@ -629,7 +629,7 @@ export type ConversationMemoryContextUpdateInput = {
   rollingSummaryUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rollingSummaryState?: Prisma.EnumMemorySummaryStateFieldUpdateOperationsInput | $Enums.MemorySummaryState
   rollingSummaryReasoningVersion?: Prisma.EnumMemoryRollingSummaryReasoningVersionFieldUpdateOperationsInput | $Enums.MemoryRollingSummaryReasoningVersion
-  rollingSummaryReasoningDuration?: Prisma.IntFieldUpdateOperationsInput | number
+  rollingSummaryReasoningDuration?: Prisma.FloatFieldUpdateOperationsInput | number
   rollingSummaryReasoningText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rollingSummaryReasoningToolUseRaw?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastIndexedOrdinalExclusive?: Prisma.IntFieldUpdateOperationsInput | number
@@ -662,7 +662,7 @@ export type ConversationMemoryContextUncheckedUpdateInput = {
   rollingSummaryUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rollingSummaryState?: Prisma.EnumMemorySummaryStateFieldUpdateOperationsInput | $Enums.MemorySummaryState
   rollingSummaryReasoningVersion?: Prisma.EnumMemoryRollingSummaryReasoningVersionFieldUpdateOperationsInput | $Enums.MemoryRollingSummaryReasoningVersion
-  rollingSummaryReasoningDuration?: Prisma.IntFieldUpdateOperationsInput | number
+  rollingSummaryReasoningDuration?: Prisma.FloatFieldUpdateOperationsInput | number
   rollingSummaryReasoningText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rollingSummaryReasoningToolUseRaw?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastIndexedOrdinalExclusive?: Prisma.IntFieldUpdateOperationsInput | number
@@ -721,7 +721,7 @@ export type ConversationMemoryContextUpdateManyMutationInput = {
   rollingSummaryUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rollingSummaryState?: Prisma.EnumMemorySummaryStateFieldUpdateOperationsInput | $Enums.MemorySummaryState
   rollingSummaryReasoningVersion?: Prisma.EnumMemoryRollingSummaryReasoningVersionFieldUpdateOperationsInput | $Enums.MemoryRollingSummaryReasoningVersion
-  rollingSummaryReasoningDuration?: Prisma.IntFieldUpdateOperationsInput | number
+  rollingSummaryReasoningDuration?: Prisma.FloatFieldUpdateOperationsInput | number
   rollingSummaryReasoningText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rollingSummaryReasoningToolUseRaw?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastIndexedOrdinalExclusive?: Prisma.IntFieldUpdateOperationsInput | number
@@ -751,7 +751,7 @@ export type ConversationMemoryContextUncheckedUpdateManyInput = {
   rollingSummaryUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rollingSummaryState?: Prisma.EnumMemorySummaryStateFieldUpdateOperationsInput | $Enums.MemorySummaryState
   rollingSummaryReasoningVersion?: Prisma.EnumMemoryRollingSummaryReasoningVersionFieldUpdateOperationsInput | $Enums.MemoryRollingSummaryReasoningVersion
-  rollingSummaryReasoningDuration?: Prisma.IntFieldUpdateOperationsInput | number
+  rollingSummaryReasoningDuration?: Prisma.FloatFieldUpdateOperationsInput | number
   rollingSummaryReasoningText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rollingSummaryReasoningToolUseRaw?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastIndexedOrdinalExclusive?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1079,7 +1079,7 @@ export type ConversationMemoryContextUpdateWithoutConversationInput = {
   rollingSummaryUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rollingSummaryState?: Prisma.EnumMemorySummaryStateFieldUpdateOperationsInput | $Enums.MemorySummaryState
   rollingSummaryReasoningVersion?: Prisma.EnumMemoryRollingSummaryReasoningVersionFieldUpdateOperationsInput | $Enums.MemoryRollingSummaryReasoningVersion
-  rollingSummaryReasoningDuration?: Prisma.IntFieldUpdateOperationsInput | number
+  rollingSummaryReasoningDuration?: Prisma.FloatFieldUpdateOperationsInput | number
   rollingSummaryReasoningText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rollingSummaryReasoningToolUseRaw?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastIndexedOrdinalExclusive?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1110,7 +1110,7 @@ export type ConversationMemoryContextUncheckedUpdateWithoutConversationInput = {
   rollingSummaryUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rollingSummaryState?: Prisma.EnumMemorySummaryStateFieldUpdateOperationsInput | $Enums.MemorySummaryState
   rollingSummaryReasoningVersion?: Prisma.EnumMemoryRollingSummaryReasoningVersionFieldUpdateOperationsInput | $Enums.MemoryRollingSummaryReasoningVersion
-  rollingSummaryReasoningDuration?: Prisma.IntFieldUpdateOperationsInput | number
+  rollingSummaryReasoningDuration?: Prisma.FloatFieldUpdateOperationsInput | number
   rollingSummaryReasoningText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rollingSummaryReasoningToolUseRaw?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastIndexedOrdinalExclusive?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1230,7 +1230,7 @@ export type ConversationMemoryContextScalarWhereInput = {
   rollingSummaryUpdatedAt?: Prisma.DateTimeNullableFilter<"ConversationMemoryContext"> | Date | string | null
   rollingSummaryState?: Prisma.EnumMemorySummaryStateFilter<"ConversationMemoryContext"> | $Enums.MemorySummaryState
   rollingSummaryReasoningVersion?: Prisma.EnumMemoryRollingSummaryReasoningVersionFilter<"ConversationMemoryContext"> | $Enums.MemoryRollingSummaryReasoningVersion
-  rollingSummaryReasoningDuration?: Prisma.IntFilter<"ConversationMemoryContext"> | number
+  rollingSummaryReasoningDuration?: Prisma.FloatFilter<"ConversationMemoryContext"> | number
   rollingSummaryReasoningText?: Prisma.StringNullableFilter<"ConversationMemoryContext"> | string | null
   rollingSummaryReasoningToolUseRaw?: Prisma.StringNullableFilter<"ConversationMemoryContext"> | string | null
   lastIndexedOrdinalExclusive?: Prisma.IntFilter<"ConversationMemoryContext"> | number
@@ -1334,7 +1334,7 @@ export type ConversationMemoryContextUpdateWithoutMemoryChunksInput = {
   rollingSummaryUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rollingSummaryState?: Prisma.EnumMemorySummaryStateFieldUpdateOperationsInput | $Enums.MemorySummaryState
   rollingSummaryReasoningVersion?: Prisma.EnumMemoryRollingSummaryReasoningVersionFieldUpdateOperationsInput | $Enums.MemoryRollingSummaryReasoningVersion
-  rollingSummaryReasoningDuration?: Prisma.IntFieldUpdateOperationsInput | number
+  rollingSummaryReasoningDuration?: Prisma.FloatFieldUpdateOperationsInput | number
   rollingSummaryReasoningText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rollingSummaryReasoningToolUseRaw?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastIndexedOrdinalExclusive?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1366,7 +1366,7 @@ export type ConversationMemoryContextUncheckedUpdateWithoutMemoryChunksInput = {
   rollingSummaryUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rollingSummaryState?: Prisma.EnumMemorySummaryStateFieldUpdateOperationsInput | $Enums.MemorySummaryState
   rollingSummaryReasoningVersion?: Prisma.EnumMemoryRollingSummaryReasoningVersionFieldUpdateOperationsInput | $Enums.MemoryRollingSummaryReasoningVersion
-  rollingSummaryReasoningDuration?: Prisma.IntFieldUpdateOperationsInput | number
+  rollingSummaryReasoningDuration?: Prisma.FloatFieldUpdateOperationsInput | number
   rollingSummaryReasoningText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rollingSummaryReasoningToolUseRaw?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastIndexedOrdinalExclusive?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1423,7 +1423,7 @@ export type ConversationMemoryContextUpdateWithoutMemoryStoreInput = {
   rollingSummaryUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rollingSummaryState?: Prisma.EnumMemorySummaryStateFieldUpdateOperationsInput | $Enums.MemorySummaryState
   rollingSummaryReasoningVersion?: Prisma.EnumMemoryRollingSummaryReasoningVersionFieldUpdateOperationsInput | $Enums.MemoryRollingSummaryReasoningVersion
-  rollingSummaryReasoningDuration?: Prisma.IntFieldUpdateOperationsInput | number
+  rollingSummaryReasoningDuration?: Prisma.FloatFieldUpdateOperationsInput | number
   rollingSummaryReasoningText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rollingSummaryReasoningToolUseRaw?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastIndexedOrdinalExclusive?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1454,7 +1454,7 @@ export type ConversationMemoryContextUncheckedUpdateWithoutMemoryStoreInput = {
   rollingSummaryUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rollingSummaryState?: Prisma.EnumMemorySummaryStateFieldUpdateOperationsInput | $Enums.MemorySummaryState
   rollingSummaryReasoningVersion?: Prisma.EnumMemoryRollingSummaryReasoningVersionFieldUpdateOperationsInput | $Enums.MemoryRollingSummaryReasoningVersion
-  rollingSummaryReasoningDuration?: Prisma.IntFieldUpdateOperationsInput | number
+  rollingSummaryReasoningDuration?: Prisma.FloatFieldUpdateOperationsInput | number
   rollingSummaryReasoningText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rollingSummaryReasoningToolUseRaw?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastIndexedOrdinalExclusive?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1484,7 +1484,7 @@ export type ConversationMemoryContextUncheckedUpdateManyWithoutMemoryStoreInput 
   rollingSummaryUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rollingSummaryState?: Prisma.EnumMemorySummaryStateFieldUpdateOperationsInput | $Enums.MemorySummaryState
   rollingSummaryReasoningVersion?: Prisma.EnumMemoryRollingSummaryReasoningVersionFieldUpdateOperationsInput | $Enums.MemoryRollingSummaryReasoningVersion
-  rollingSummaryReasoningDuration?: Prisma.IntFieldUpdateOperationsInput | number
+  rollingSummaryReasoningDuration?: Prisma.FloatFieldUpdateOperationsInput | number
   rollingSummaryReasoningText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rollingSummaryReasoningToolUseRaw?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastIndexedOrdinalExclusive?: Prisma.IntFieldUpdateOperationsInput | number
@@ -2169,7 +2169,7 @@ export interface ConversationMemoryContextFieldRefs {
   readonly rollingSummaryUpdatedAt: Prisma.FieldRef<"ConversationMemoryContext", 'DateTime'>
   readonly rollingSummaryState: Prisma.FieldRef<"ConversationMemoryContext", 'MemorySummaryState'>
   readonly rollingSummaryReasoningVersion: Prisma.FieldRef<"ConversationMemoryContext", 'MemoryRollingSummaryReasoningVersion'>
-  readonly rollingSummaryReasoningDuration: Prisma.FieldRef<"ConversationMemoryContext", 'Int'>
+  readonly rollingSummaryReasoningDuration: Prisma.FieldRef<"ConversationMemoryContext", 'Float'>
   readonly rollingSummaryReasoningText: Prisma.FieldRef<"ConversationMemoryContext", 'String'>
   readonly rollingSummaryReasoningToolUseRaw: Prisma.FieldRef<"ConversationMemoryContext", 'String'>
   readonly lastIndexedOrdinalExclusive: Prisma.FieldRef<"ConversationMemoryContext", 'Int'>

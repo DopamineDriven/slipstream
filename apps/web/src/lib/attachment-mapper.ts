@@ -4,6 +4,7 @@ import { parseDraftId } from "@slipstream/types";
 
 export type UploadLookup = {
   draftId?: string | null;
+  attachmentId?: string | null;
   cdnUrl?: string | null;
   publicUrl?: string | null;
   filename?: string | null;
@@ -157,8 +158,11 @@ export function buildOptimisticAttachment(
   const now = new Date();
 
   return {
-    // Required identifiers
-    id: `draft-${Date.now()}-${Math.random()}`,
+    // Required identifiers — the real id when the upload task carries it
+    // (finalize already pushed the row to the registry under that id, so the
+    // lightbox resolves it immediately); the placeholder only for a row the
+    // send gate never lets through
+    id: lookup?.attachmentId ?? `draft-${Date.now()}-${Math.random()}`,
     conversationId,
     draftId: lookup?.draftId ?? null,
     batchId,

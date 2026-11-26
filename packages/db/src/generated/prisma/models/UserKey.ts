@@ -226,6 +226,7 @@ export type UserKeyWhereInput = {
   messages?: Prisma.MessageListRelationFilter
   imageGenJobs?: Prisma.ImageGenJobListRelationFilter
   audioGenJobs?: Prisma.AudioGenJobListRelationFilter
+  videoGenJobs?: Prisma.VideoGenJobListRelationFilter
   attachmentProviders?: Prisma.AttachmentProviderListRelationFilter
 }
 
@@ -244,6 +245,7 @@ export type UserKeyOrderByWithRelationInput = {
   messages?: Prisma.MessageOrderByRelationAggregateInput
   imageGenJobs?: Prisma.ImageGenJobOrderByRelationAggregateInput
   audioGenJobs?: Prisma.AudioGenJobOrderByRelationAggregateInput
+  videoGenJobs?: Prisma.VideoGenJobOrderByRelationAggregateInput
   attachmentProviders?: Prisma.AttachmentProviderOrderByRelationAggregateInput
 }
 
@@ -266,6 +268,7 @@ export type UserKeyWhereUniqueInput = Prisma.AtLeast<{
   messages?: Prisma.MessageListRelationFilter
   imageGenJobs?: Prisma.ImageGenJobListRelationFilter
   audioGenJobs?: Prisma.AudioGenJobListRelationFilter
+  videoGenJobs?: Prisma.VideoGenJobListRelationFilter
   attachmentProviders?: Prisma.AttachmentProviderListRelationFilter
 }, "id" | "userId_provider">
 
@@ -315,6 +318,7 @@ export type UserKeyCreateInput = {
   messages?: Prisma.MessageCreateNestedManyWithoutUserKeyInput
   imageGenJobs?: Prisma.ImageGenJobCreateNestedManyWithoutUserKeyInput
   audioGenJobs?: Prisma.AudioGenJobCreateNestedManyWithoutUserKeyInput
+  videoGenJobs?: Prisma.VideoGenJobCreateNestedManyWithoutUserKeyInput
   attachmentProviders?: Prisma.AttachmentProviderCreateNestedManyWithoutUserKeyInput
 }
 
@@ -332,6 +336,7 @@ export type UserKeyUncheckedCreateInput = {
   messages?: Prisma.MessageUncheckedCreateNestedManyWithoutUserKeyInput
   imageGenJobs?: Prisma.ImageGenJobUncheckedCreateNestedManyWithoutUserKeyInput
   audioGenJobs?: Prisma.AudioGenJobUncheckedCreateNestedManyWithoutUserKeyInput
+  videoGenJobs?: Prisma.VideoGenJobUncheckedCreateNestedManyWithoutUserKeyInput
   attachmentProviders?: Prisma.AttachmentProviderUncheckedCreateNestedManyWithoutUserKeyInput
 }
 
@@ -349,6 +354,7 @@ export type UserKeyUpdateInput = {
   messages?: Prisma.MessageUpdateManyWithoutUserKeyNestedInput
   imageGenJobs?: Prisma.ImageGenJobUpdateManyWithoutUserKeyNestedInput
   audioGenJobs?: Prisma.AudioGenJobUpdateManyWithoutUserKeyNestedInput
+  videoGenJobs?: Prisma.VideoGenJobUpdateManyWithoutUserKeyNestedInput
   attachmentProviders?: Prisma.AttachmentProviderUpdateManyWithoutUserKeyNestedInput
 }
 
@@ -366,6 +372,7 @@ export type UserKeyUncheckedUpdateInput = {
   messages?: Prisma.MessageUncheckedUpdateManyWithoutUserKeyNestedInput
   imageGenJobs?: Prisma.ImageGenJobUncheckedUpdateManyWithoutUserKeyNestedInput
   audioGenJobs?: Prisma.AudioGenJobUncheckedUpdateManyWithoutUserKeyNestedInput
+  videoGenJobs?: Prisma.VideoGenJobUncheckedUpdateManyWithoutUserKeyNestedInput
   attachmentProviders?: Prisma.AttachmentProviderUncheckedUpdateManyWithoutUserKeyNestedInput
 }
 
@@ -572,6 +579,22 @@ export type UserKeyUncheckedUpdateManyWithoutUserNestedInput = {
   deleteMany?: Prisma.UserKeyScalarWhereInput | Prisma.UserKeyScalarWhereInput[]
 }
 
+export type UserKeyCreateNestedOneWithoutVideoGenJobsInput = {
+  create?: Prisma.XOR<Prisma.UserKeyCreateWithoutVideoGenJobsInput, Prisma.UserKeyUncheckedCreateWithoutVideoGenJobsInput>
+  connectOrCreate?: Prisma.UserKeyCreateOrConnectWithoutVideoGenJobsInput
+  connect?: Prisma.UserKeyWhereUniqueInput
+}
+
+export type UserKeyUpdateOneWithoutVideoGenJobsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserKeyCreateWithoutVideoGenJobsInput, Prisma.UserKeyUncheckedCreateWithoutVideoGenJobsInput>
+  connectOrCreate?: Prisma.UserKeyCreateOrConnectWithoutVideoGenJobsInput
+  upsert?: Prisma.UserKeyUpsertWithoutVideoGenJobsInput
+  disconnect?: Prisma.UserKeyWhereInput | boolean
+  delete?: Prisma.UserKeyWhereInput | boolean
+  connect?: Prisma.UserKeyWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserKeyUpdateToOneWithWhereWithoutVideoGenJobsInput, Prisma.UserKeyUpdateWithoutVideoGenJobsInput>, Prisma.UserKeyUncheckedUpdateWithoutVideoGenJobsInput>
+}
+
 export type UserKeyCreateWithoutAudioGenJobsInput = {
   id?: string
   provider: $Enums.Provider
@@ -585,6 +608,7 @@ export type UserKeyCreateWithoutAudioGenJobsInput = {
   user: Prisma.UserCreateNestedOneWithoutKeysInput
   messages?: Prisma.MessageCreateNestedManyWithoutUserKeyInput
   imageGenJobs?: Prisma.ImageGenJobCreateNestedManyWithoutUserKeyInput
+  videoGenJobs?: Prisma.VideoGenJobCreateNestedManyWithoutUserKeyInput
   attachmentProviders?: Prisma.AttachmentProviderCreateNestedManyWithoutUserKeyInput
 }
 
@@ -601,6 +625,7 @@ export type UserKeyUncheckedCreateWithoutAudioGenJobsInput = {
   isDefault?: boolean
   messages?: Prisma.MessageUncheckedCreateNestedManyWithoutUserKeyInput
   imageGenJobs?: Prisma.ImageGenJobUncheckedCreateNestedManyWithoutUserKeyInput
+  videoGenJobs?: Prisma.VideoGenJobUncheckedCreateNestedManyWithoutUserKeyInput
   attachmentProviders?: Prisma.AttachmentProviderUncheckedCreateNestedManyWithoutUserKeyInput
 }
 
@@ -633,6 +658,7 @@ export type UserKeyUpdateWithoutAudioGenJobsInput = {
   user?: Prisma.UserUpdateOneRequiredWithoutKeysNestedInput
   messages?: Prisma.MessageUpdateManyWithoutUserKeyNestedInput
   imageGenJobs?: Prisma.ImageGenJobUpdateManyWithoutUserKeyNestedInput
+  videoGenJobs?: Prisma.VideoGenJobUpdateManyWithoutUserKeyNestedInput
   attachmentProviders?: Prisma.AttachmentProviderUpdateManyWithoutUserKeyNestedInput
 }
 
@@ -649,6 +675,7 @@ export type UserKeyUncheckedUpdateWithoutAudioGenJobsInput = {
   isDefault?: Prisma.BoolFieldUpdateOperationsInput | boolean
   messages?: Prisma.MessageUncheckedUpdateManyWithoutUserKeyNestedInput
   imageGenJobs?: Prisma.ImageGenJobUncheckedUpdateManyWithoutUserKeyNestedInput
+  videoGenJobs?: Prisma.VideoGenJobUncheckedUpdateManyWithoutUserKeyNestedInput
   attachmentProviders?: Prisma.AttachmentProviderUncheckedUpdateManyWithoutUserKeyNestedInput
 }
 
@@ -665,6 +692,7 @@ export type UserKeyCreateWithoutImageGenJobsInput = {
   user: Prisma.UserCreateNestedOneWithoutKeysInput
   messages?: Prisma.MessageCreateNestedManyWithoutUserKeyInput
   audioGenJobs?: Prisma.AudioGenJobCreateNestedManyWithoutUserKeyInput
+  videoGenJobs?: Prisma.VideoGenJobCreateNestedManyWithoutUserKeyInput
   attachmentProviders?: Prisma.AttachmentProviderCreateNestedManyWithoutUserKeyInput
 }
 
@@ -681,6 +709,7 @@ export type UserKeyUncheckedCreateWithoutImageGenJobsInput = {
   isDefault?: boolean
   messages?: Prisma.MessageUncheckedCreateNestedManyWithoutUserKeyInput
   audioGenJobs?: Prisma.AudioGenJobUncheckedCreateNestedManyWithoutUserKeyInput
+  videoGenJobs?: Prisma.VideoGenJobUncheckedCreateNestedManyWithoutUserKeyInput
   attachmentProviders?: Prisma.AttachmentProviderUncheckedCreateNestedManyWithoutUserKeyInput
 }
 
@@ -713,6 +742,7 @@ export type UserKeyUpdateWithoutImageGenJobsInput = {
   user?: Prisma.UserUpdateOneRequiredWithoutKeysNestedInput
   messages?: Prisma.MessageUpdateManyWithoutUserKeyNestedInput
   audioGenJobs?: Prisma.AudioGenJobUpdateManyWithoutUserKeyNestedInput
+  videoGenJobs?: Prisma.VideoGenJobUpdateManyWithoutUserKeyNestedInput
   attachmentProviders?: Prisma.AttachmentProviderUpdateManyWithoutUserKeyNestedInput
 }
 
@@ -729,6 +759,7 @@ export type UserKeyUncheckedUpdateWithoutImageGenJobsInput = {
   isDefault?: Prisma.BoolFieldUpdateOperationsInput | boolean
   messages?: Prisma.MessageUncheckedUpdateManyWithoutUserKeyNestedInput
   audioGenJobs?: Prisma.AudioGenJobUncheckedUpdateManyWithoutUserKeyNestedInput
+  videoGenJobs?: Prisma.VideoGenJobUncheckedUpdateManyWithoutUserKeyNestedInput
   attachmentProviders?: Prisma.AttachmentProviderUncheckedUpdateManyWithoutUserKeyNestedInput
 }
 
@@ -745,6 +776,7 @@ export type UserKeyCreateWithoutMessagesInput = {
   user: Prisma.UserCreateNestedOneWithoutKeysInput
   imageGenJobs?: Prisma.ImageGenJobCreateNestedManyWithoutUserKeyInput
   audioGenJobs?: Prisma.AudioGenJobCreateNestedManyWithoutUserKeyInput
+  videoGenJobs?: Prisma.VideoGenJobCreateNestedManyWithoutUserKeyInput
   attachmentProviders?: Prisma.AttachmentProviderCreateNestedManyWithoutUserKeyInput
 }
 
@@ -761,6 +793,7 @@ export type UserKeyUncheckedCreateWithoutMessagesInput = {
   isDefault?: boolean
   imageGenJobs?: Prisma.ImageGenJobUncheckedCreateNestedManyWithoutUserKeyInput
   audioGenJobs?: Prisma.AudioGenJobUncheckedCreateNestedManyWithoutUserKeyInput
+  videoGenJobs?: Prisma.VideoGenJobUncheckedCreateNestedManyWithoutUserKeyInput
   attachmentProviders?: Prisma.AttachmentProviderUncheckedCreateNestedManyWithoutUserKeyInput
 }
 
@@ -793,6 +826,7 @@ export type UserKeyUpdateWithoutMessagesInput = {
   user?: Prisma.UserUpdateOneRequiredWithoutKeysNestedInput
   imageGenJobs?: Prisma.ImageGenJobUpdateManyWithoutUserKeyNestedInput
   audioGenJobs?: Prisma.AudioGenJobUpdateManyWithoutUserKeyNestedInput
+  videoGenJobs?: Prisma.VideoGenJobUpdateManyWithoutUserKeyNestedInput
   attachmentProviders?: Prisma.AttachmentProviderUpdateManyWithoutUserKeyNestedInput
 }
 
@@ -809,6 +843,7 @@ export type UserKeyUncheckedUpdateWithoutMessagesInput = {
   isDefault?: Prisma.BoolFieldUpdateOperationsInput | boolean
   imageGenJobs?: Prisma.ImageGenJobUncheckedUpdateManyWithoutUserKeyNestedInput
   audioGenJobs?: Prisma.AudioGenJobUncheckedUpdateManyWithoutUserKeyNestedInput
+  videoGenJobs?: Prisma.VideoGenJobUncheckedUpdateManyWithoutUserKeyNestedInput
   attachmentProviders?: Prisma.AttachmentProviderUncheckedUpdateManyWithoutUserKeyNestedInput
 }
 
@@ -826,6 +861,7 @@ export type UserKeyCreateWithoutAttachmentProvidersInput = {
   messages?: Prisma.MessageCreateNestedManyWithoutUserKeyInput
   imageGenJobs?: Prisma.ImageGenJobCreateNestedManyWithoutUserKeyInput
   audioGenJobs?: Prisma.AudioGenJobCreateNestedManyWithoutUserKeyInput
+  videoGenJobs?: Prisma.VideoGenJobCreateNestedManyWithoutUserKeyInput
 }
 
 export type UserKeyUncheckedCreateWithoutAttachmentProvidersInput = {
@@ -842,6 +878,7 @@ export type UserKeyUncheckedCreateWithoutAttachmentProvidersInput = {
   messages?: Prisma.MessageUncheckedCreateNestedManyWithoutUserKeyInput
   imageGenJobs?: Prisma.ImageGenJobUncheckedCreateNestedManyWithoutUserKeyInput
   audioGenJobs?: Prisma.AudioGenJobUncheckedCreateNestedManyWithoutUserKeyInput
+  videoGenJobs?: Prisma.VideoGenJobUncheckedCreateNestedManyWithoutUserKeyInput
 }
 
 export type UserKeyCreateOrConnectWithoutAttachmentProvidersInput = {
@@ -874,6 +911,7 @@ export type UserKeyUpdateWithoutAttachmentProvidersInput = {
   messages?: Prisma.MessageUpdateManyWithoutUserKeyNestedInput
   imageGenJobs?: Prisma.ImageGenJobUpdateManyWithoutUserKeyNestedInput
   audioGenJobs?: Prisma.AudioGenJobUpdateManyWithoutUserKeyNestedInput
+  videoGenJobs?: Prisma.VideoGenJobUpdateManyWithoutUserKeyNestedInput
 }
 
 export type UserKeyUncheckedUpdateWithoutAttachmentProvidersInput = {
@@ -890,6 +928,7 @@ export type UserKeyUncheckedUpdateWithoutAttachmentProvidersInput = {
   messages?: Prisma.MessageUncheckedUpdateManyWithoutUserKeyNestedInput
   imageGenJobs?: Prisma.ImageGenJobUncheckedUpdateManyWithoutUserKeyNestedInput
   audioGenJobs?: Prisma.AudioGenJobUncheckedUpdateManyWithoutUserKeyNestedInput
+  videoGenJobs?: Prisma.VideoGenJobUncheckedUpdateManyWithoutUserKeyNestedInput
 }
 
 export type UserKeyCreateWithoutUserInput = {
@@ -905,6 +944,7 @@ export type UserKeyCreateWithoutUserInput = {
   messages?: Prisma.MessageCreateNestedManyWithoutUserKeyInput
   imageGenJobs?: Prisma.ImageGenJobCreateNestedManyWithoutUserKeyInput
   audioGenJobs?: Prisma.AudioGenJobCreateNestedManyWithoutUserKeyInput
+  videoGenJobs?: Prisma.VideoGenJobCreateNestedManyWithoutUserKeyInput
   attachmentProviders?: Prisma.AttachmentProviderCreateNestedManyWithoutUserKeyInput
 }
 
@@ -921,6 +961,7 @@ export type UserKeyUncheckedCreateWithoutUserInput = {
   messages?: Prisma.MessageUncheckedCreateNestedManyWithoutUserKeyInput
   imageGenJobs?: Prisma.ImageGenJobUncheckedCreateNestedManyWithoutUserKeyInput
   audioGenJobs?: Prisma.AudioGenJobUncheckedCreateNestedManyWithoutUserKeyInput
+  videoGenJobs?: Prisma.VideoGenJobUncheckedCreateNestedManyWithoutUserKeyInput
   attachmentProviders?: Prisma.AttachmentProviderUncheckedCreateNestedManyWithoutUserKeyInput
 }
 
@@ -966,6 +1007,90 @@ export type UserKeyScalarWhereInput = {
   isDefault?: Prisma.BoolFilter<"UserKey"> | boolean
 }
 
+export type UserKeyCreateWithoutVideoGenJobsInput = {
+  id?: string
+  provider: $Enums.Provider
+  apiKey: string
+  iv: string
+  authTag: string
+  label?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  isDefault?: boolean
+  user: Prisma.UserCreateNestedOneWithoutKeysInput
+  messages?: Prisma.MessageCreateNestedManyWithoutUserKeyInput
+  imageGenJobs?: Prisma.ImageGenJobCreateNestedManyWithoutUserKeyInput
+  audioGenJobs?: Prisma.AudioGenJobCreateNestedManyWithoutUserKeyInput
+  attachmentProviders?: Prisma.AttachmentProviderCreateNestedManyWithoutUserKeyInput
+}
+
+export type UserKeyUncheckedCreateWithoutVideoGenJobsInput = {
+  id?: string
+  userId: string
+  provider: $Enums.Provider
+  apiKey: string
+  iv: string
+  authTag: string
+  label?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  isDefault?: boolean
+  messages?: Prisma.MessageUncheckedCreateNestedManyWithoutUserKeyInput
+  imageGenJobs?: Prisma.ImageGenJobUncheckedCreateNestedManyWithoutUserKeyInput
+  audioGenJobs?: Prisma.AudioGenJobUncheckedCreateNestedManyWithoutUserKeyInput
+  attachmentProviders?: Prisma.AttachmentProviderUncheckedCreateNestedManyWithoutUserKeyInput
+}
+
+export type UserKeyCreateOrConnectWithoutVideoGenJobsInput = {
+  where: Prisma.UserKeyWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserKeyCreateWithoutVideoGenJobsInput, Prisma.UserKeyUncheckedCreateWithoutVideoGenJobsInput>
+}
+
+export type UserKeyUpsertWithoutVideoGenJobsInput = {
+  update: Prisma.XOR<Prisma.UserKeyUpdateWithoutVideoGenJobsInput, Prisma.UserKeyUncheckedUpdateWithoutVideoGenJobsInput>
+  create: Prisma.XOR<Prisma.UserKeyCreateWithoutVideoGenJobsInput, Prisma.UserKeyUncheckedCreateWithoutVideoGenJobsInput>
+  where?: Prisma.UserKeyWhereInput
+}
+
+export type UserKeyUpdateToOneWithWhereWithoutVideoGenJobsInput = {
+  where?: Prisma.UserKeyWhereInput
+  data: Prisma.XOR<Prisma.UserKeyUpdateWithoutVideoGenJobsInput, Prisma.UserKeyUncheckedUpdateWithoutVideoGenJobsInput>
+}
+
+export type UserKeyUpdateWithoutVideoGenJobsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  provider?: Prisma.EnumProviderFieldUpdateOperationsInput | $Enums.Provider
+  apiKey?: Prisma.StringFieldUpdateOperationsInput | string
+  iv?: Prisma.StringFieldUpdateOperationsInput | string
+  authTag?: Prisma.StringFieldUpdateOperationsInput | string
+  label?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isDefault?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  user?: Prisma.UserUpdateOneRequiredWithoutKeysNestedInput
+  messages?: Prisma.MessageUpdateManyWithoutUserKeyNestedInput
+  imageGenJobs?: Prisma.ImageGenJobUpdateManyWithoutUserKeyNestedInput
+  audioGenJobs?: Prisma.AudioGenJobUpdateManyWithoutUserKeyNestedInput
+  attachmentProviders?: Prisma.AttachmentProviderUpdateManyWithoutUserKeyNestedInput
+}
+
+export type UserKeyUncheckedUpdateWithoutVideoGenJobsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  provider?: Prisma.EnumProviderFieldUpdateOperationsInput | $Enums.Provider
+  apiKey?: Prisma.StringFieldUpdateOperationsInput | string
+  iv?: Prisma.StringFieldUpdateOperationsInput | string
+  authTag?: Prisma.StringFieldUpdateOperationsInput | string
+  label?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isDefault?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  messages?: Prisma.MessageUncheckedUpdateManyWithoutUserKeyNestedInput
+  imageGenJobs?: Prisma.ImageGenJobUncheckedUpdateManyWithoutUserKeyNestedInput
+  audioGenJobs?: Prisma.AudioGenJobUncheckedUpdateManyWithoutUserKeyNestedInput
+  attachmentProviders?: Prisma.AttachmentProviderUncheckedUpdateManyWithoutUserKeyNestedInput
+}
+
 export type UserKeyCreateManyUserInput = {
   id?: string
   provider: $Enums.Provider
@@ -991,6 +1116,7 @@ export type UserKeyUpdateWithoutUserInput = {
   messages?: Prisma.MessageUpdateManyWithoutUserKeyNestedInput
   imageGenJobs?: Prisma.ImageGenJobUpdateManyWithoutUserKeyNestedInput
   audioGenJobs?: Prisma.AudioGenJobUpdateManyWithoutUserKeyNestedInput
+  videoGenJobs?: Prisma.VideoGenJobUpdateManyWithoutUserKeyNestedInput
   attachmentProviders?: Prisma.AttachmentProviderUpdateManyWithoutUserKeyNestedInput
 }
 
@@ -1007,6 +1133,7 @@ export type UserKeyUncheckedUpdateWithoutUserInput = {
   messages?: Prisma.MessageUncheckedUpdateManyWithoutUserKeyNestedInput
   imageGenJobs?: Prisma.ImageGenJobUncheckedUpdateManyWithoutUserKeyNestedInput
   audioGenJobs?: Prisma.AudioGenJobUncheckedUpdateManyWithoutUserKeyNestedInput
+  videoGenJobs?: Prisma.VideoGenJobUncheckedUpdateManyWithoutUserKeyNestedInput
   attachmentProviders?: Prisma.AttachmentProviderUncheckedUpdateManyWithoutUserKeyNestedInput
 }
 
@@ -1031,6 +1158,7 @@ export type UserKeyCountOutputType = {
   messages: number
   imageGenJobs: number
   audioGenJobs: number
+  videoGenJobs: number
   attachmentProviders: number
 }
 
@@ -1038,6 +1166,7 @@ export type UserKeyCountOutputTypeSelect<ExtArgs extends runtime.Types.Extension
   messages?: boolean | UserKeyCountOutputTypeCountMessagesArgs
   imageGenJobs?: boolean | UserKeyCountOutputTypeCountImageGenJobsArgs
   audioGenJobs?: boolean | UserKeyCountOutputTypeCountAudioGenJobsArgs
+  videoGenJobs?: boolean | UserKeyCountOutputTypeCountVideoGenJobsArgs
   attachmentProviders?: boolean | UserKeyCountOutputTypeCountAttachmentProvidersArgs
 }
 
@@ -1075,6 +1204,13 @@ export type UserKeyCountOutputTypeCountAudioGenJobsArgs<ExtArgs extends runtime.
 /**
  * UserKeyCountOutputType without action
  */
+export type UserKeyCountOutputTypeCountVideoGenJobsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.VideoGenJobWhereInput
+}
+
+/**
+ * UserKeyCountOutputType without action
+ */
 export type UserKeyCountOutputTypeCountAttachmentProvidersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.AttachmentProviderWhereInput
 }
@@ -1095,6 +1231,7 @@ export type UserKeySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   messages?: boolean | Prisma.UserKey$messagesArgs<ExtArgs>
   imageGenJobs?: boolean | Prisma.UserKey$imageGenJobsArgs<ExtArgs>
   audioGenJobs?: boolean | Prisma.UserKey$audioGenJobsArgs<ExtArgs>
+  videoGenJobs?: boolean | Prisma.UserKey$videoGenJobsArgs<ExtArgs>
   attachmentProviders?: boolean | Prisma.UserKey$attachmentProvidersArgs<ExtArgs>
   _count?: boolean | Prisma.UserKeyCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["userKey"]>
@@ -1146,6 +1283,7 @@ export type UserKeyInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
   messages?: boolean | Prisma.UserKey$messagesArgs<ExtArgs>
   imageGenJobs?: boolean | Prisma.UserKey$imageGenJobsArgs<ExtArgs>
   audioGenJobs?: boolean | Prisma.UserKey$audioGenJobsArgs<ExtArgs>
+  videoGenJobs?: boolean | Prisma.UserKey$videoGenJobsArgs<ExtArgs>
   attachmentProviders?: boolean | Prisma.UserKey$attachmentProvidersArgs<ExtArgs>
   _count?: boolean | Prisma.UserKeyCountOutputTypeDefaultArgs<ExtArgs>
 }
@@ -1163,6 +1301,7 @@ export type $UserKeyPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     messages: Prisma.$MessagePayload<ExtArgs>[]
     imageGenJobs: Prisma.$ImageGenJobPayload<ExtArgs>[]
     audioGenJobs: Prisma.$AudioGenJobPayload<ExtArgs>[]
+    videoGenJobs: Prisma.$VideoGenJobPayload<ExtArgs>[]
     attachmentProviders: Prisma.$AttachmentProviderPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -1574,6 +1713,7 @@ export interface Prisma__UserKeyClient<T, Null = never, ExtArgs extends runtime.
   messages<T extends Prisma.UserKey$messagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserKey$messagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MessagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   imageGenJobs<T extends Prisma.UserKey$imageGenJobsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserKey$imageGenJobsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ImageGenJobPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   audioGenJobs<T extends Prisma.UserKey$audioGenJobsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserKey$audioGenJobsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AudioGenJobPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  videoGenJobs<T extends Prisma.UserKey$videoGenJobsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserKey$videoGenJobsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$VideoGenJobPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   attachmentProviders<T extends Prisma.UserKey$attachmentProvidersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserKey$attachmentProvidersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AttachmentProviderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -2093,6 +2233,30 @@ export type UserKey$audioGenJobsArgs<ExtArgs extends runtime.Types.Extensions.In
   take?: number
   skip?: number
   distinct?: Prisma.AudioGenJobScalarFieldEnum | Prisma.AudioGenJobScalarFieldEnum[]
+}
+
+/**
+ * UserKey.videoGenJobs
+ */
+export type UserKey$videoGenJobsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the VideoGenJob
+   */
+  select?: Prisma.VideoGenJobSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the VideoGenJob
+   */
+  omit?: Prisma.VideoGenJobOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.VideoGenJobInclude<ExtArgs> | null
+  where?: Prisma.VideoGenJobWhereInput
+  orderBy?: Prisma.VideoGenJobOrderByWithRelationInput | Prisma.VideoGenJobOrderByWithRelationInput[]
+  cursor?: Prisma.VideoGenJobWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.VideoGenJobScalarFieldEnum | Prisma.VideoGenJobScalarFieldEnum[]
 }
 
 /**

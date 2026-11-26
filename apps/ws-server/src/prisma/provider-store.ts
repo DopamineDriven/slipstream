@@ -1,5 +1,6 @@
 import type { ExtractService } from "@/extract/index.ts";
 import type { FssDoc, StoreDocDbRegistryProps } from "@/gemini/types.ts";
+import type { LoggerService } from "@/logger/index.ts";
 import type {
   CreateGeminiDocParams,
   CreateManyGeminiDocsAgg,
@@ -18,15 +19,17 @@ import type {
   ProviderStoreDocumentSingleton,
   ProviderStoreSingleton
 } from "@slipstream/types";
-import type { LoggerService } from "@/logger/index.ts";
+import type { VideoGenValidation } from "@slipstream/video-gen";
+
 export class PrismaProviderStoreService extends PrismaAttachmentProviderService {
   constructor(
     prisma: PrismaDbService,
     extractor: ExtractService,
     logger: LoggerService,
+    videoGen: VideoGenValidation,
     isProd: boolean
   ) {
-    super(prisma, extractor, logger, isProd);
+    super(prisma, extractor, logger, videoGen, isProd);
   }
   private convertProviderStoreDocBigInt(
     obj: ProviderStoreDocumentSingleton<true | false>

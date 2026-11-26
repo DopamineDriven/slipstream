@@ -9,7 +9,9 @@ export type {
   ModelToOutputFormatOpts,
   ModelToOutputFormatOptsProps,
   ModelToQuality as ModelToQualityOpts,
-  ModelToQualityOptsProps
+  ModelToQualityOptsProps,
+  OutputQualityRT,
+  OutputSizeRT
 } from "@/provider-validation/index.ts";
 
 declare global {

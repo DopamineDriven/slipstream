@@ -349,8 +349,8 @@ export type ImageMetadataWhereInput = {
   NOT?: Prisma.ImageMetadataWhereInput | Prisma.ImageMetadataWhereInput[]
   attachmentId?: Prisma.StringFilter<"ImageMetadata"> | string
   format?: Prisma.EnumImageFormatFilter<"ImageMetadata"> | $Enums.ImageFormat
-  width?: Prisma.IntFilter<"ImageMetadata"> | number
-  height?: Prisma.IntFilter<"ImageMetadata"> | number
+  width?: Prisma.FloatFilter<"ImageMetadata"> | number
+  height?: Prisma.FloatFilter<"ImageMetadata"> | number
   aspectRatio?: Prisma.FloatNullableFilter<"ImageMetadata"> | number | null
   frames?: Prisma.IntFilter<"ImageMetadata"> | number
   hasAlpha?: Prisma.BoolNullableFilter<"ImageMetadata"> | boolean | null
@@ -402,8 +402,8 @@ export type ImageMetadataWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.ImageMetadataWhereInput[]
   NOT?: Prisma.ImageMetadataWhereInput | Prisma.ImageMetadataWhereInput[]
   format?: Prisma.EnumImageFormatFilter<"ImageMetadata"> | $Enums.ImageFormat
-  width?: Prisma.IntFilter<"ImageMetadata"> | number
-  height?: Prisma.IntFilter<"ImageMetadata"> | number
+  width?: Prisma.FloatFilter<"ImageMetadata"> | number
+  height?: Prisma.FloatFilter<"ImageMetadata"> | number
   aspectRatio?: Prisma.FloatNullableFilter<"ImageMetadata"> | number | null
   frames?: Prisma.IntFilter<"ImageMetadata"> | number
   hasAlpha?: Prisma.BoolNullableFilter<"ImageMetadata"> | boolean | null
@@ -459,8 +459,8 @@ export type ImageMetadataScalarWhereWithAggregatesInput = {
   NOT?: Prisma.ImageMetadataScalarWhereWithAggregatesInput | Prisma.ImageMetadataScalarWhereWithAggregatesInput[]
   attachmentId?: Prisma.StringWithAggregatesFilter<"ImageMetadata"> | string
   format?: Prisma.EnumImageFormatWithAggregatesFilter<"ImageMetadata"> | $Enums.ImageFormat
-  width?: Prisma.IntWithAggregatesFilter<"ImageMetadata"> | number
-  height?: Prisma.IntWithAggregatesFilter<"ImageMetadata"> | number
+  width?: Prisma.FloatWithAggregatesFilter<"ImageMetadata"> | number
+  height?: Prisma.FloatWithAggregatesFilter<"ImageMetadata"> | number
   aspectRatio?: Prisma.FloatNullableWithAggregatesFilter<"ImageMetadata"> | number | null
   frames?: Prisma.IntWithAggregatesFilter<"ImageMetadata"> | number
   hasAlpha?: Prisma.BoolNullableWithAggregatesFilter<"ImageMetadata"> | boolean | null
@@ -530,8 +530,8 @@ export type ImageMetadataUncheckedCreateInput = {
 
 export type ImageMetadataUpdateInput = {
   format?: Prisma.EnumImageFormatFieldUpdateOperationsInput | $Enums.ImageFormat
-  width?: Prisma.IntFieldUpdateOperationsInput | number
-  height?: Prisma.IntFieldUpdateOperationsInput | number
+  width?: Prisma.FloatFieldUpdateOperationsInput | number
+  height?: Prisma.FloatFieldUpdateOperationsInput | number
   aspectRatio?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   frames?: Prisma.IntFieldUpdateOperationsInput | number
   hasAlpha?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
@@ -555,8 +555,8 @@ export type ImageMetadataUpdateInput = {
 export type ImageMetadataUncheckedUpdateInput = {
   attachmentId?: Prisma.StringFieldUpdateOperationsInput | string
   format?: Prisma.EnumImageFormatFieldUpdateOperationsInput | $Enums.ImageFormat
-  width?: Prisma.IntFieldUpdateOperationsInput | number
-  height?: Prisma.IntFieldUpdateOperationsInput | number
+  width?: Prisma.FloatFieldUpdateOperationsInput | number
+  height?: Prisma.FloatFieldUpdateOperationsInput | number
   aspectRatio?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   frames?: Prisma.IntFieldUpdateOperationsInput | number
   hasAlpha?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
@@ -602,8 +602,8 @@ export type ImageMetadataCreateManyInput = {
 
 export type ImageMetadataUpdateManyMutationInput = {
   format?: Prisma.EnumImageFormatFieldUpdateOperationsInput | $Enums.ImageFormat
-  width?: Prisma.IntFieldUpdateOperationsInput | number
-  height?: Prisma.IntFieldUpdateOperationsInput | number
+  width?: Prisma.FloatFieldUpdateOperationsInput | number
+  height?: Prisma.FloatFieldUpdateOperationsInput | number
   aspectRatio?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   frames?: Prisma.IntFieldUpdateOperationsInput | number
   hasAlpha?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
@@ -626,8 +626,8 @@ export type ImageMetadataUpdateManyMutationInput = {
 export type ImageMetadataUncheckedUpdateManyInput = {
   attachmentId?: Prisma.StringFieldUpdateOperationsInput | string
   format?: Prisma.EnumImageFormatFieldUpdateOperationsInput | $Enums.ImageFormat
-  width?: Prisma.IntFieldUpdateOperationsInput | number
-  height?: Prisma.IntFieldUpdateOperationsInput | number
+  width?: Prisma.FloatFieldUpdateOperationsInput | number
+  height?: Prisma.FloatFieldUpdateOperationsInput | number
   aspectRatio?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   frames?: Prisma.IntFieldUpdateOperationsInput | number
   hasAlpha?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
@@ -780,7 +780,7 @@ export type EnumImageFormatFieldUpdateOperationsInput = {
   set?: $Enums.ImageFormat
 }
 
-export type IntFieldUpdateOperationsInput = {
+export type FloatFieldUpdateOperationsInput = {
   set?: number
   increment?: number
   decrement?: number
@@ -788,8 +788,8 @@ export type IntFieldUpdateOperationsInput = {
   divide?: number
 }
 
-export type NullableFloatFieldUpdateOperationsInput = {
-  set?: number | null
+export type IntFieldUpdateOperationsInput = {
+  set?: number
   increment?: number
   decrement?: number
   multiply?: number
@@ -876,8 +876,8 @@ export type ImageMetadataUpdateToOneWithWhereWithoutAttachmentInput = {
 
 export type ImageMetadataUpdateWithoutAttachmentInput = {
   format?: Prisma.EnumImageFormatFieldUpdateOperationsInput | $Enums.ImageFormat
-  width?: Prisma.IntFieldUpdateOperationsInput | number
-  height?: Prisma.IntFieldUpdateOperationsInput | number
+  width?: Prisma.FloatFieldUpdateOperationsInput | number
+  height?: Prisma.FloatFieldUpdateOperationsInput | number
   aspectRatio?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   frames?: Prisma.IntFieldUpdateOperationsInput | number
   hasAlpha?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
@@ -899,8 +899,8 @@ export type ImageMetadataUpdateWithoutAttachmentInput = {
 
 export type ImageMetadataUncheckedUpdateWithoutAttachmentInput = {
   format?: Prisma.EnumImageFormatFieldUpdateOperationsInput | $Enums.ImageFormat
-  width?: Prisma.IntFieldUpdateOperationsInput | number
-  height?: Prisma.IntFieldUpdateOperationsInput | number
+  width?: Prisma.FloatFieldUpdateOperationsInput | number
+  height?: Prisma.FloatFieldUpdateOperationsInput | number
   aspectRatio?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   frames?: Prisma.IntFieldUpdateOperationsInput | number
   hasAlpha?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
@@ -1485,8 +1485,8 @@ export interface Prisma__ImageMetadataClient<T, Null = never, ExtArgs extends ru
 export interface ImageMetadataFieldRefs {
   readonly attachmentId: Prisma.FieldRef<"ImageMetadata", 'String'>
   readonly format: Prisma.FieldRef<"ImageMetadata", 'ImageFormat'>
-  readonly width: Prisma.FieldRef<"ImageMetadata", 'Int'>
-  readonly height: Prisma.FieldRef<"ImageMetadata", 'Int'>
+  readonly width: Prisma.FieldRef<"ImageMetadata", 'Float'>
+  readonly height: Prisma.FieldRef<"ImageMetadata", 'Float'>
   readonly aspectRatio: Prisma.FieldRef<"ImageMetadata", 'Float'>
   readonly frames: Prisma.FieldRef<"ImageMetadata", 'Int'>
   readonly hasAlpha: Prisma.FieldRef<"ImageMetadata", 'Boolean'>

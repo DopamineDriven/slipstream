@@ -140,6 +140,7 @@ export function useSendChat(store: ChatStore, userId?: string) {
         const info = getByPreviewId(preview.id);
         return buildOptimisticAttachment(preview, conversationId, {
           draftId: info?.draftId ?? undefined,
+          attachmentId: info?.attachmentId ?? undefined,
           cdnUrl: info?.cdnUrl ?? undefined,
           publicUrl: info?.publicUrl ?? undefined,
           filename: info?.filename ?? undefined,

@@ -536,10 +536,6 @@ export type EnumAudioGenOutputKindFieldUpdateOperationsInput = {
   set?: $Enums.AudioGenOutputKind
 }
 
-export type NullableEnumProviderFieldUpdateOperationsInput = {
-  set?: $Enums.Provider | null
-}
-
 export type AudioGenOutputCreateWithoutAttachmentInput = {
   id?: string
   mime?: string | null

@@ -349,8 +349,8 @@ export type TTSJobWhereInput = {
   cdnUrl?: Prisma.StringNullableFilter<"TTSJob"> | string | null
   charCount?: Prisma.IntFilter<"TTSJob"> | number
   status?: Prisma.EnumTTSStatusFilter<"TTSJob"> | $Enums.TTSStatus
-  durationMs?: Prisma.IntNullableFilter<"TTSJob"> | number | null
-  generationMs?: Prisma.IntNullableFilter<"TTSJob"> | number | null
+  durationMs?: Prisma.FloatNullableFilter<"TTSJob"> | number | null
+  generationMs?: Prisma.FloatNullableFilter<"TTSJob"> | number | null
   sizeBytes?: Prisma.BigIntNullableFilter<"TTSJob"> | bigint | number | null
   error?: Prisma.StringNullableFilter<"TTSJob"> | string | null
   attachmentId?: Prisma.StringNullableFilter<"TTSJob"> | string | null
@@ -404,8 +404,8 @@ export type TTSJobWhereUniqueInput = Prisma.AtLeast<{
   cdnUrl?: Prisma.StringNullableFilter<"TTSJob"> | string | null
   charCount?: Prisma.IntFilter<"TTSJob"> | number
   status?: Prisma.EnumTTSStatusFilter<"TTSJob"> | $Enums.TTSStatus
-  durationMs?: Prisma.IntNullableFilter<"TTSJob"> | number | null
-  generationMs?: Prisma.IntNullableFilter<"TTSJob"> | number | null
+  durationMs?: Prisma.FloatNullableFilter<"TTSJob"> | number | null
+  generationMs?: Prisma.FloatNullableFilter<"TTSJob"> | number | null
   sizeBytes?: Prisma.BigIntNullableFilter<"TTSJob"> | bigint | number | null
   error?: Prisma.StringNullableFilter<"TTSJob"> | string | null
   createdAt?: Prisma.DateTimeFilter<"TTSJob"> | Date | string
@@ -459,8 +459,8 @@ export type TTSJobScalarWhereWithAggregatesInput = {
   cdnUrl?: Prisma.StringNullableWithAggregatesFilter<"TTSJob"> | string | null
   charCount?: Prisma.IntWithAggregatesFilter<"TTSJob"> | number
   status?: Prisma.EnumTTSStatusWithAggregatesFilter<"TTSJob"> | $Enums.TTSStatus
-  durationMs?: Prisma.IntNullableWithAggregatesFilter<"TTSJob"> | number | null
-  generationMs?: Prisma.IntNullableWithAggregatesFilter<"TTSJob"> | number | null
+  durationMs?: Prisma.FloatNullableWithAggregatesFilter<"TTSJob"> | number | null
+  generationMs?: Prisma.FloatNullableWithAggregatesFilter<"TTSJob"> | number | null
   sizeBytes?: Prisma.BigIntNullableWithAggregatesFilter<"TTSJob"> | bigint | number | null
   error?: Prisma.StringNullableWithAggregatesFilter<"TTSJob"> | string | null
   attachmentId?: Prisma.StringNullableWithAggregatesFilter<"TTSJob"> | string | null
@@ -527,8 +527,8 @@ export type TTSJobUpdateInput = {
   cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   charCount?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumTTSStatusFieldUpdateOperationsInput | $Enums.TTSStatus
-  durationMs?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  generationMs?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  durationMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  generationMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   sizeBytes?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -551,8 +551,8 @@ export type TTSJobUncheckedUpdateInput = {
   cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   charCount?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumTTSStatusFieldUpdateOperationsInput | $Enums.TTSStatus
-  durationMs?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  generationMs?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  durationMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  generationMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   sizeBytes?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   attachmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -596,8 +596,8 @@ export type TTSJobUpdateManyMutationInput = {
   cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   charCount?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumTTSStatusFieldUpdateOperationsInput | $Enums.TTSStatus
-  durationMs?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  generationMs?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  durationMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  generationMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   sizeBytes?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -618,8 +618,8 @@ export type TTSJobUncheckedUpdateManyInput = {
   cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   charCount?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumTTSStatusFieldUpdateOperationsInput | $Enums.TTSStatus
-  durationMs?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  generationMs?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  durationMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  generationMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   sizeBytes?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   attachmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -865,8 +865,8 @@ export type TTSJobUpdateWithoutAttachmentInput = {
   cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   charCount?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumTTSStatusFieldUpdateOperationsInput | $Enums.TTSStatus
-  durationMs?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  generationMs?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  durationMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  generationMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   sizeBytes?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -888,8 +888,8 @@ export type TTSJobUncheckedUpdateWithoutAttachmentInput = {
   cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   charCount?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumTTSStatusFieldUpdateOperationsInput | $Enums.TTSStatus
-  durationMs?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  generationMs?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  durationMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  generationMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   sizeBytes?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -969,8 +969,8 @@ export type TTSJobUpdateWithoutSourceMessageInput = {
   cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   charCount?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumTTSStatusFieldUpdateOperationsInput | $Enums.TTSStatus
-  durationMs?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  generationMs?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  durationMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  generationMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   sizeBytes?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -991,8 +991,8 @@ export type TTSJobUncheckedUpdateWithoutSourceMessageInput = {
   cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   charCount?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumTTSStatusFieldUpdateOperationsInput | $Enums.TTSStatus
-  durationMs?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  generationMs?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  durationMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  generationMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   sizeBytes?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   attachmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1597,8 +1597,8 @@ export interface TTSJobFieldRefs {
   readonly cdnUrl: Prisma.FieldRef<"TTSJob", 'String'>
   readonly charCount: Prisma.FieldRef<"TTSJob", 'Int'>
   readonly status: Prisma.FieldRef<"TTSJob", 'TTSStatus'>
-  readonly durationMs: Prisma.FieldRef<"TTSJob", 'Int'>
-  readonly generationMs: Prisma.FieldRef<"TTSJob", 'Int'>
+  readonly durationMs: Prisma.FieldRef<"TTSJob", 'Float'>
+  readonly generationMs: Prisma.FieldRef<"TTSJob", 'Float'>
   readonly sizeBytes: Prisma.FieldRef<"TTSJob", 'BigInt'>
   readonly error: Prisma.FieldRef<"TTSJob", 'String'>
   readonly attachmentId: Prisma.FieldRef<"TTSJob", 'String'>

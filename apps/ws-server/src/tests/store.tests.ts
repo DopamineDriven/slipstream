@@ -17,9 +17,11 @@ import { UserStoreWorkupService } from "@/store/workup.ts";
 import { VoyageEmbeddingService } from "@/voyage/index.ts";
 import { AudioService } from "@d0paminedriven/audiodown";
 import { Fs } from "@d0paminedriven/fs";
+import { VideoService } from "@d0paminedriven/videodown";
 import * as dotenv from "dotenv";
 import { Client } from "pg";
 import { PrismaDbService } from "@slipstream/db/factory";
+import { VideoGenValidation } from "@slipstream/video-gen";
 
 dotenv.config({ quiet: true });
 
@@ -31,7 +33,8 @@ const logger = LoggerService.getLoggerInstance({
   isProd: false
 });
 const audioService = new AudioService();
-const extract = new ExtractService(audioService);
+const videoDown = new VideoService();
+const extract = new ExtractService(audioService, videoDown);
 
 const db = new PrismaDbService({
   connectionString: process.env.DATABASE_URL ?? "",
@@ -39,7 +42,8 @@ const db = new PrismaDbService({
   idleTimeoutMs: 30000
 });
 
-const prisma = new PrismaService(db, extract, logger, false);
+const videoGen = new VideoGenValidation();
+const prisma = new PrismaService(db, extract, logger, videoGen, false);
 const voyage = new VoyageEmbeddingService(process.env.VOYAGE_API_KEY ?? "");
 const sharp = new SharpService();
 const vectorStore = new UserStoreVectorService(

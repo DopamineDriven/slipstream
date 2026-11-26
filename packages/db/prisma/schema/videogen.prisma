@@ -1,0 +1,107 @@
+enum VideoGenOutputKind {
+  PARTIAL
+  FINAL
+}
+
+enum VideoGenStage {
+  QUEUED
+  PROCESSING
+  PERSISTING
+  FINALIZING
+  COMPLETED
+  REFUSAL
+  FAILED
+  ABORTED
+}
+
+enum VideoGenMode {
+  TEXT_TO_VIDEO
+  IMAGE_TO_VIDEO
+  REFERENCE_TO_VIDEO
+  EDIT
+  EXTENSION
+}
+
+model VideoGenJob {
+  id                       String          @id @default(cuid(2))
+  requestMessageId         String          @unique
+  provider                 Provider
+  requestedModel           String
+  actualModel              String?
+  userId                   String
+  userKeyId                String?
+  keyFingerprint           String?
+  prompt                   String
+  systemPrompt             String?
+  /// the user's operation toggle, always persisted
+  requestedMode            VideoGenMode    @default(TEXT_TO_VIDEO)
+  /// whether the intent reached the provider: true on grok always (the endpoint IS the intent, setting is a prerequisite); gemini omni = the setIntent checkbox (`task` on the wire)
+  setIntent                Boolean         @default(false)
+  actualMode               VideoGenMode?
+  sourceBatchId            String?
+  sourceVideoRefId         String?         @unique
+  sourceImageRefId         String?         @unique
+  firstFrameRefId          String?         @unique
+  lastFrameRefId           String?         @unique
+  requestedAspectRatio     Float?
+  actualAspectRatio        Float?
+  requestedResolution      String?
+  actualResolution         String?
+  requestedDurationSeconds Float?
+  playbackDurationMs       Float?
+  generationDurationMs     Float?
+  uploadDurationMs         Float?
+  stage                    VideoGenStage   @default(QUEUED)
+  progress                 Int             @default(0)
+  usage                    Int?
+  costUsdTicks             BigInt?
+  providerJobId            String?
+  error                    String?
+  createdAt                DateTime        @default(now())
+  updatedAt                DateTime        @updatedAt
+  requestMessage           Message         @relation("VideoGenJobToMessage", fields: [requestMessageId], references: [id], onDelete: Cascade)
+  userKey                  UserKey?        @relation("VideoGenJobToUserKey", fields: [userKeyId], references: [id], onDelete: SetNull)
+  output                   VideoGenOutput?
+  sourceImage              ImageRef?       @relation("VideoGenSourceImage", fields: [sourceImageRefId], references: [id], onDelete: SetNull)
+  firstFrame               ImageRef?       @relation("VideoGenFirstFrame", fields: [firstFrameRefId], references: [id], onDelete: SetNull)
+  lastFrame                ImageRef?       @relation("VideoGenLastFrame", fields: [lastFrameRefId], references: [id], onDelete: SetNull)
+  sourceVideo              VideoRef?       @relation("VideoGenSourceVideo", fields: [sourceVideoRefId], references: [id], onDelete: SetNull)
+  audioRefs                AudioRef[]      @relation("AudioRefToVideoGenJob")
+  imageRefs                ImageRef[]      @relation("ImageRefToVideoGenJob")
+  videoRefs                VideoRef[]      @relation("VideoRefToVideoGenJob")
+  documentRefs             DocumentRef[]   @relation("DocumentRefToVideoGenJob")
+  keyframes                Keyframe[]      @relation("KeyframeToVideoGenJob")
+
+  @@index([requestMessageId, createdAt])
+  @@index([provider, requestedModel, createdAt])
+  @@index([stage, createdAt])
+  @@index([userId, createdAt])
+  @@index([userKeyId])
+  @@index([providerJobId])
+  @@index([sourceBatchId, userId])
+}
+
+model VideoGenOutput {
+  id                String             @id @default(cuid(2))
+  jobId             String             @unique
+  attachmentId      String             @unique
+  posterId          String             @unique
+  kind              VideoGenOutputKind @default(FINAL)
+  mime              String?
+  ext               String?
+  content           String?
+  provider          Provider?
+  cdnUrl            String
+  width             Float
+  height            Float
+  posterCdnUrl      String
+  posterWidth       Float
+  posterHeight      Float
+  generatingModel   String?
+  facilitatingModel String?
+  createdAt         DateTime           @default(now())
+  updatedAt         DateTime           @updatedAt
+  job               VideoGenJob        @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  attachment        Attachment         @relation("VideoGenOutputToAttachment", fields: [attachmentId], references: [id], onDelete: Cascade)
+  poster            Poster             @relation(fields: [posterId], references: [id])
+}

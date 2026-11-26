@@ -4,11 +4,12 @@ import type { ExpandedDocSpecs, ExpandedImgSpecs } from "@d0paminedriven/fs";
 import { ModelToolDefsService } from "@/models/tool-defs.ts";
 import type { $Enums } from "@slipstream/db/node/generated/client";
 import type { GetModelUtilRT, Provider } from "@slipstream/types";
+import type { VideoGenValidation } from "@slipstream/video-gen";
 import { providerModelChatApi } from "@slipstream/types";
 
 export class ModelService extends ModelToolDefsService {
-  constructor() {
-    super();
+  constructor(videoGen: VideoGenValidation) {
+    super(videoGen);
   }
 
   private DRAFT_ID_RE =
@@ -187,13 +188,7 @@ export class ModelService extends ModelToolDefsService {
   }
 
   public isGeminiVideoModel(m: string) {
-    return (
-      m === "gemini-omni-1.1-flash" ||
-      m === "gemini-omni-flash-preview" ||
-      m === "veo-3.1-lite-generate-preview" ||
-      m === "veo-3.1-fast-generate-preview" ||
-      m === "veo-3.1-generate-preview"
-    );
+    return m === "gemini-omni-1.1-flash" || m === "gemini-omni-flash-preview";
   }
 
   public isGeminiDeepResearchModel(m: string) {
@@ -320,7 +315,7 @@ export class ModelService extends ModelToolDefsService {
 
   public isMetaModel(m: string) {
     return (
-      m=== "muse-wonder-1.0" ||
+      m === "muse-wonder-1.0" ||
       this.isMetaImgModel(m) ||
       m === "muse-spark-1.1" ||
       m === "muse-spark-1.2" ||

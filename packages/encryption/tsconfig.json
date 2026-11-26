@@ -5,6 +5,8 @@
       "@/*": ["./src/*"]
     },
     "tsBuildInfoFile": "node_modules/.cache/tsbuildinfo.json",
+    "sourceMap": false,
+    "declarationMap": false,
     "types": ["*"]
   },
   "include": [

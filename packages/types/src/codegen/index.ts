@@ -116,16 +116,8 @@ export class ModelServiceVideo extends ModelServiceImage {
     return ["gemini-omni-1.1-flash", "gemini-omni-flash-preview"] as const;
   }
 
-  public get videoVeoGemini() {
-    return [
-      "veo-3.1-generate-preview",
-      "veo-3.1-fast-generate-preview",
-      "veo-3.1-lite-generate-preview"
-    ] as const;
-  }
-
   public get videoGemini() {
-    return [...this.videoOmniGemini, ...this.videoVeoGemini] as const;
+    return [...this.videoOmniGemini] as const;
   }
 
   public get videoImagineGrok() {

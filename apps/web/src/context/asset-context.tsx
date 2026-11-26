@@ -35,6 +35,7 @@ interface AssetContextValue {
     UploadTask,
     | "draftId"
     | "batchId"
+    | "attachmentId"
     | "status"
     | "progress"
     | "cdnUrl"
@@ -51,6 +52,7 @@ interface AssetContextValue {
         UploadTask,
         | "draftId"
         | "batchId"
+        | "attachmentId"
         | "status"
         | "progress"
         | "cdnUrl"
@@ -491,6 +493,7 @@ export function AssetProvider({
       .map(t => ({
         draftId: t.draftId,
         batchId: t.batchId,
+        attachmentId: t.attachmentId,
         status: t.status,
         progress: t.progress,
         cdnUrl: t.cdnUrl ?? null,
@@ -510,6 +513,7 @@ export function AssetProvider({
     return {
       draftId: t.draftId,
       batchId: t.batchId,
+      attachmentId: t.attachmentId,
       status: t.status,
       progress: t.progress,
       cdnUrl: t.cdnUrl ?? null,

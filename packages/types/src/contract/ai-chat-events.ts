@@ -1,79 +1,19 @@
 import type { AIChatResponseAudioGenFields } from "@/contract/audio.ts";
+import type { InlineImageGenAggProps } from "@/contract/inline-image-gen.ts";
 import type { LocalToolCapabilities } from "@/contract/local-tool-events.ts";
+import type { ChatChunkAndResMsgBlock } from "@/contract/message-blocks.ts";
+import type {
+  AIChatRequestVideoGenFields,
+  AIChatResponseVideoGenFields
+} from "@/contract/video.ts";
 import type { AIChatEventTypeUnion, UserMetadata } from "@/contract/workup.ts";
 import type {
   AIChatRequestImgGenFields,
   AIChatResponseImgGenFieldsFinal
 } from "@/image-gen/index.ts";
 import type { AllModelsUnion, Provider } from "@/models.ts";
-import type {
-  AttachmentSingleton,
-  ConversationSingleton,
-  ImageSingleton,
-  InlineImageGenOutputSingleton
-} from "@/types.ts";
+import type { ConversationSingleton } from "@/types.ts";
 import type { CTR, DX, Rm, UTR } from "@/utils.ts";
-import type { $Enums } from "@slipstream/db/node/generated/client";
-
-export type InlineImageGenAggProps = DX<
-  CTR<
-    Rm<
-      AttachmentSingleton<true>,
-      | "id"
-      | "createdAt"
-      | "updatedAt"
-      | "inlineImageGenOutput"
-      | "image"
-      | "imageGenOutput"
-      | "ttsJob"
-      | "userStoreDoc"
-      | "audioGenOutput"
-      | "dictationJobs"
-      | "generationGroupId"
-      | "providerStoreDocs"
-      | "providerLinks"
-      | "messageBlockId"
-      | "messageId"
-      | "messageBlock"
-    >
-  > & {
-    image: Rm<ImageSingleton, "attachmentId" | "createdAt" | "updatedAt">;
-    inlineImageGenOutput: Rm<
-      InlineImageGenOutputSingleton<true>,
-      "id" | "attachmentId" | "createdAt" | "updatedAt" | "attachment"
-    >;
-  }
->;
-
-export type ChatChunkAndResInlineImageData = {
-  width: number;
-  height: number;
-  cdnUrl: string;
-  kind: $Enums.ImageGenOutputKind;
-};
-
-export type ChatChunkAndResMsgBlock<
-  T extends $Enums.MessageBlockType = $Enums.MessageBlockType
-> = {
-  type: T;
-  content: string;
-  ordinal: number;
-  conversationId: string;
-  durationMs: number;
-  inlineImageData?: ChatChunkAndResInlineImageData;
-};
-
-export type ChatChunkAndResBlock<
-  T extends $Enums.MessageBlockType = $Enums.MessageBlockType
-> = T extends "IMAGE_GEN"
-  ? {
-      [
-        Q in keyof ChatChunkAndResMsgBlock<"IMAGE_GEN">
-      ]-?: ChatChunkAndResMsgBlock<"IMAGE_GEN">[Q];
-    }
-  : {
-      [Q in keyof ChatChunkAndResMsgBlock<T>]: ChatChunkAndResMsgBlock<T>[Q];
-    };
 
 export interface AIChatResEntity<T extends `ai_chat_${AIChatEventTypeUnion}`> {
   type: T;
@@ -96,6 +36,8 @@ export interface AIChatResEntity<T extends `ai_chat_${AIChatEventTypeUnion}`> {
   imgGenAttachmentId?: string;
   imgGenEnabled?: boolean;
   imgGenFields?: AIChatResponseImgGenFieldsFinal;
+  videoGenEnabled?: boolean;
+  videoGenFields?: AIChatResponseVideoGenFields;
   audioGenEnabled?: boolean;
   audioGenFields?: AIChatResponseAudioGenFields;
   inlineImgGenData?: T extends "ai_chat_chunk"
@@ -118,12 +60,12 @@ export type AIChatRequest = {
   metadata?: UserMetadata;
   batchId?: string;
   sttBatchId?: string;
-  // TODO
-  // enableVideoGen?: boolean
+  videoGenEnabled?: boolean;
   imgGenEnabled?: boolean;
   audioGenEnabled?: boolean;
   imgGenFields?: AIChatRequestImgGenFields;
   localTools?: LocalToolCapabilities;
+  videoGenFields?: AIChatRequestVideoGenFields;
 };
 
 export type AIChatInlineData = DX<
@@ -158,6 +100,7 @@ export type AIChatResponseDb = DX<
     responseOutput?: string;
     imgGenFields?: AIChatResponseImgGenFieldsFinal;
     audioGenFields?: AIChatResponseAudioGenFields;
+    videoGenFields?: AIChatResponseVideoGenFields;
     inlineImageGenAgg?: InlineImageGenAggProps[];
   }
 >;
@@ -178,3 +121,13 @@ export type AIChatEventRecord<T extends boolean = false> = UTR<
   "type",
   T
 >;
+
+export type AIChatRequestExtended = DX<
+  Rm<AIChatRequest, "type"> & {
+    userId: string;
+    apiKey: string | null;
+    keyId: string | null;
+  }
+>;
+
+export type AIChatRequestFlexi<T> = Rm<AIChatRequest, "type"> & T;

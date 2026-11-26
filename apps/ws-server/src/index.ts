@@ -39,10 +39,18 @@ async function exe() {
       logLevel: typeof process.env.IS_PROD === "undefined" ? "info" : "debug",
       isProd
     };
+
     const { AudioService } = await import("@d0paminedriven/audiodown");
+
+    const audioDown = new AudioService();
+
+    const { VideoService } = await import("@d0paminedriven/videodown");
+
+    const videoDown = new VideoService();
+
     const { ExtractService } = await import("@/extract/index.ts");
 
-    const extract = new ExtractService(new AudioService());
+    const extract = new ExtractService(audioDown, videoDown);
 
     const logger = LoggerService.getLoggerInstance(loggerConfig),
       log = logger.getPinoInstance();
@@ -78,7 +86,11 @@ async function exe() {
 
     const { PrismaService } = await import("@/prisma/index.ts");
 
-    const prisma = new PrismaService(db, extract, logger, isProd);
+    const { VideoGenValidation } = await import("@slipstream/video-gen");
+
+    const videoGen = new VideoGenValidation();
+
+    const prisma = new PrismaService(db, extract, logger, videoGen, isProd);
 
     const port = cfg.PORT ? Number.parseInt(cfg.PORT) : 4000;
 

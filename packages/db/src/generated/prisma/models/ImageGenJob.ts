@@ -473,8 +473,8 @@ export type ImageGenJobWhereInput = {
   moderation?: Prisma.StringNullableFilter<"ImageGenJob"> | string | null
   stage?: Prisma.EnumImageGenStageFilter<"ImageGenJob"> | $Enums.ImageGenStage
   progress?: Prisma.IntFilter<"ImageGenJob"> | number
-  etaSeconds?: Prisma.IntNullableFilter<"ImageGenJob"> | number | null
-  durationMs?: Prisma.IntNullableFilter<"ImageGenJob"> | number | null
+  etaSeconds?: Prisma.FloatNullableFilter<"ImageGenJob"> | number | null
+  durationMs?: Prisma.FloatNullableFilter<"ImageGenJob"> | number | null
   usage?: Prisma.IntNullableFilter<"ImageGenJob"> | number | null
   revisedPrompt?: Prisma.StringNullableFilter<"ImageGenJob"> | string | null
   error?: Prisma.StringNullableFilter<"ImageGenJob"> | string | null
@@ -483,6 +483,9 @@ export type ImageGenJobWhereInput = {
   requestMessage?: Prisma.XOR<Prisma.MessageScalarRelationFilter, Prisma.MessageWhereInput>
   userKey?: Prisma.XOR<Prisma.UserKeyNullableScalarRelationFilter, Prisma.UserKeyWhereInput> | null
   outputs?: Prisma.ImageGenOutputListRelationFilter
+  imageRefs?: Prisma.ImageRefListRelationFilter
+  videoRefs?: Prisma.VideoRefListRelationFilter
+  documentRefs?: Prisma.DocumentRefListRelationFilter
 }
 
 export type ImageGenJobOrderByWithRelationInput = {
@@ -522,6 +525,9 @@ export type ImageGenJobOrderByWithRelationInput = {
   requestMessage?: Prisma.MessageOrderByWithRelationInput
   userKey?: Prisma.UserKeyOrderByWithRelationInput
   outputs?: Prisma.ImageGenOutputOrderByRelationAggregateInput
+  imageRefs?: Prisma.ImageRefOrderByRelationAggregateInput
+  videoRefs?: Prisma.VideoRefOrderByRelationAggregateInput
+  documentRefs?: Prisma.DocumentRefOrderByRelationAggregateInput
 }
 
 export type ImageGenJobWhereUniqueInput = Prisma.AtLeast<{
@@ -554,8 +560,8 @@ export type ImageGenJobWhereUniqueInput = Prisma.AtLeast<{
   moderation?: Prisma.StringNullableFilter<"ImageGenJob"> | string | null
   stage?: Prisma.EnumImageGenStageFilter<"ImageGenJob"> | $Enums.ImageGenStage
   progress?: Prisma.IntFilter<"ImageGenJob"> | number
-  etaSeconds?: Prisma.IntNullableFilter<"ImageGenJob"> | number | null
-  durationMs?: Prisma.IntNullableFilter<"ImageGenJob"> | number | null
+  etaSeconds?: Prisma.FloatNullableFilter<"ImageGenJob"> | number | null
+  durationMs?: Prisma.FloatNullableFilter<"ImageGenJob"> | number | null
   usage?: Prisma.IntNullableFilter<"ImageGenJob"> | number | null
   revisedPrompt?: Prisma.StringNullableFilter<"ImageGenJob"> | string | null
   error?: Prisma.StringNullableFilter<"ImageGenJob"> | string | null
@@ -564,6 +570,9 @@ export type ImageGenJobWhereUniqueInput = Prisma.AtLeast<{
   requestMessage?: Prisma.XOR<Prisma.MessageScalarRelationFilter, Prisma.MessageWhereInput>
   userKey?: Prisma.XOR<Prisma.UserKeyNullableScalarRelationFilter, Prisma.UserKeyWhereInput> | null
   outputs?: Prisma.ImageGenOutputListRelationFilter
+  imageRefs?: Prisma.ImageRefListRelationFilter
+  videoRefs?: Prisma.VideoRefListRelationFilter
+  documentRefs?: Prisma.DocumentRefListRelationFilter
 }, "id" | "requestMessageId">
 
 export type ImageGenJobOrderByWithAggregationInput = {
@@ -637,8 +646,8 @@ export type ImageGenJobScalarWhereWithAggregatesInput = {
   moderation?: Prisma.StringNullableWithAggregatesFilter<"ImageGenJob"> | string | null
   stage?: Prisma.EnumImageGenStageWithAggregatesFilter<"ImageGenJob"> | $Enums.ImageGenStage
   progress?: Prisma.IntWithAggregatesFilter<"ImageGenJob"> | number
-  etaSeconds?: Prisma.IntNullableWithAggregatesFilter<"ImageGenJob"> | number | null
-  durationMs?: Prisma.IntNullableWithAggregatesFilter<"ImageGenJob"> | number | null
+  etaSeconds?: Prisma.FloatNullableWithAggregatesFilter<"ImageGenJob"> | number | null
+  durationMs?: Prisma.FloatNullableWithAggregatesFilter<"ImageGenJob"> | number | null
   usage?: Prisma.IntNullableWithAggregatesFilter<"ImageGenJob"> | number | null
   revisedPrompt?: Prisma.StringNullableWithAggregatesFilter<"ImageGenJob"> | string | null
   error?: Prisma.StringNullableWithAggregatesFilter<"ImageGenJob"> | string | null
@@ -681,6 +690,9 @@ export type ImageGenJobCreateInput = {
   requestMessage: Prisma.MessageCreateNestedOneWithoutImageGenJobInput
   userKey?: Prisma.UserKeyCreateNestedOneWithoutImageGenJobsInput
   outputs?: Prisma.ImageGenOutputCreateNestedManyWithoutJobInput
+  imageRefs?: Prisma.ImageRefCreateNestedManyWithoutImageGenJobInput
+  videoRefs?: Prisma.VideoRefCreateNestedManyWithoutImageGenJobInput
+  documentRefs?: Prisma.DocumentRefCreateNestedManyWithoutImageGenJobInput
 }
 
 export type ImageGenJobUncheckedCreateInput = {
@@ -718,6 +730,9 @@ export type ImageGenJobUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   outputs?: Prisma.ImageGenOutputUncheckedCreateNestedManyWithoutJobInput
+  imageRefs?: Prisma.ImageRefUncheckedCreateNestedManyWithoutImageGenJobInput
+  videoRefs?: Prisma.VideoRefUncheckedCreateNestedManyWithoutImageGenJobInput
+  documentRefs?: Prisma.DocumentRefUncheckedCreateNestedManyWithoutImageGenJobInput
 }
 
 export type ImageGenJobUpdateInput = {
@@ -745,8 +760,8 @@ export type ImageGenJobUpdateInput = {
   moderation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stage?: Prisma.EnumImageGenStageFieldUpdateOperationsInput | $Enums.ImageGenStage
   progress?: Prisma.IntFieldUpdateOperationsInput | number
-  etaSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  durationMs?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  etaSeconds?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  durationMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   usage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   revisedPrompt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -755,6 +770,9 @@ export type ImageGenJobUpdateInput = {
   requestMessage?: Prisma.MessageUpdateOneRequiredWithoutImageGenJobNestedInput
   userKey?: Prisma.UserKeyUpdateOneWithoutImageGenJobsNestedInput
   outputs?: Prisma.ImageGenOutputUpdateManyWithoutJobNestedInput
+  imageRefs?: Prisma.ImageRefUpdateManyWithoutImageGenJobNestedInput
+  videoRefs?: Prisma.VideoRefUpdateManyWithoutImageGenJobNestedInput
+  documentRefs?: Prisma.DocumentRefUpdateManyWithoutImageGenJobNestedInput
 }
 
 export type ImageGenJobUncheckedUpdateInput = {
@@ -784,14 +802,17 @@ export type ImageGenJobUncheckedUpdateInput = {
   moderation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stage?: Prisma.EnumImageGenStageFieldUpdateOperationsInput | $Enums.ImageGenStage
   progress?: Prisma.IntFieldUpdateOperationsInput | number
-  etaSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  durationMs?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  etaSeconds?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  durationMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   usage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   revisedPrompt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   outputs?: Prisma.ImageGenOutputUncheckedUpdateManyWithoutJobNestedInput
+  imageRefs?: Prisma.ImageRefUncheckedUpdateManyWithoutImageGenJobNestedInput
+  videoRefs?: Prisma.VideoRefUncheckedUpdateManyWithoutImageGenJobNestedInput
+  documentRefs?: Prisma.DocumentRefUncheckedUpdateManyWithoutImageGenJobNestedInput
 }
 
 export type ImageGenJobCreateManyInput = {
@@ -855,8 +876,8 @@ export type ImageGenJobUpdateManyMutationInput = {
   moderation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stage?: Prisma.EnumImageGenStageFieldUpdateOperationsInput | $Enums.ImageGenStage
   progress?: Prisma.IntFieldUpdateOperationsInput | number
-  etaSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  durationMs?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  etaSeconds?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  durationMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   usage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   revisedPrompt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -891,13 +912,18 @@ export type ImageGenJobUncheckedUpdateManyInput = {
   moderation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stage?: Prisma.EnumImageGenStageFieldUpdateOperationsInput | $Enums.ImageGenStage
   progress?: Prisma.IntFieldUpdateOperationsInput | number
-  etaSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  durationMs?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  etaSeconds?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  durationMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   usage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   revisedPrompt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type ImageGenJobNullableScalarRelationFilter = {
+  is?: Prisma.ImageGenJobWhereInput | null
+  isNot?: Prisma.ImageGenJobWhereInput | null
 }
 
 export type ImageGenJobCountOrderByAggregateInput = {
@@ -1041,11 +1067,6 @@ export type ImageGenJobScalarRelationFilter = {
   isNot?: Prisma.ImageGenJobWhereInput
 }
 
-export type ImageGenJobNullableScalarRelationFilter = {
-  is?: Prisma.ImageGenJobWhereInput | null
-  isNot?: Prisma.ImageGenJobWhereInput | null
-}
-
 export type ImageGenJobListRelationFilter = {
   every?: Prisma.ImageGenJobWhereInput
   some?: Prisma.ImageGenJobWhereInput
@@ -1054,6 +1075,38 @@ export type ImageGenJobListRelationFilter = {
 
 export type ImageGenJobOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type ImageGenJobCreateNestedOneWithoutDocumentRefsInput = {
+  create?: Prisma.XOR<Prisma.ImageGenJobCreateWithoutDocumentRefsInput, Prisma.ImageGenJobUncheckedCreateWithoutDocumentRefsInput>
+  connectOrCreate?: Prisma.ImageGenJobCreateOrConnectWithoutDocumentRefsInput
+  connect?: Prisma.ImageGenJobWhereUniqueInput
+}
+
+export type ImageGenJobUpdateOneWithoutDocumentRefsNestedInput = {
+  create?: Prisma.XOR<Prisma.ImageGenJobCreateWithoutDocumentRefsInput, Prisma.ImageGenJobUncheckedCreateWithoutDocumentRefsInput>
+  connectOrCreate?: Prisma.ImageGenJobCreateOrConnectWithoutDocumentRefsInput
+  upsert?: Prisma.ImageGenJobUpsertWithoutDocumentRefsInput
+  disconnect?: Prisma.ImageGenJobWhereInput | boolean
+  delete?: Prisma.ImageGenJobWhereInput | boolean
+  connect?: Prisma.ImageGenJobWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ImageGenJobUpdateToOneWithWhereWithoutDocumentRefsInput, Prisma.ImageGenJobUpdateWithoutDocumentRefsInput>, Prisma.ImageGenJobUncheckedUpdateWithoutDocumentRefsInput>
+}
+
+export type ImageGenJobCreateNestedOneWithoutImageRefsInput = {
+  create?: Prisma.XOR<Prisma.ImageGenJobCreateWithoutImageRefsInput, Prisma.ImageGenJobUncheckedCreateWithoutImageRefsInput>
+  connectOrCreate?: Prisma.ImageGenJobCreateOrConnectWithoutImageRefsInput
+  connect?: Prisma.ImageGenJobWhereUniqueInput
+}
+
+export type ImageGenJobUpdateOneWithoutImageRefsNestedInput = {
+  create?: Prisma.XOR<Prisma.ImageGenJobCreateWithoutImageRefsInput, Prisma.ImageGenJobUncheckedCreateWithoutImageRefsInput>
+  connectOrCreate?: Prisma.ImageGenJobCreateOrConnectWithoutImageRefsInput
+  upsert?: Prisma.ImageGenJobUpsertWithoutImageRefsInput
+  disconnect?: Prisma.ImageGenJobWhereInput | boolean
+  delete?: Prisma.ImageGenJobWhereInput | boolean
+  connect?: Prisma.ImageGenJobWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ImageGenJobUpdateToOneWithWhereWithoutImageRefsInput, Prisma.ImageGenJobUpdateWithoutImageRefsInput>, Prisma.ImageGenJobUncheckedUpdateWithoutImageRefsInput>
 }
 
 export type EnumImageGenStageFieldUpdateOperationsInput = {
@@ -1148,6 +1201,366 @@ export type ImageGenJobUncheckedUpdateManyWithoutUserKeyNestedInput = {
   deleteMany?: Prisma.ImageGenJobScalarWhereInput | Prisma.ImageGenJobScalarWhereInput[]
 }
 
+export type ImageGenJobCreateNestedOneWithoutVideoRefsInput = {
+  create?: Prisma.XOR<Prisma.ImageGenJobCreateWithoutVideoRefsInput, Prisma.ImageGenJobUncheckedCreateWithoutVideoRefsInput>
+  connectOrCreate?: Prisma.ImageGenJobCreateOrConnectWithoutVideoRefsInput
+  connect?: Prisma.ImageGenJobWhereUniqueInput
+}
+
+export type ImageGenJobUpdateOneWithoutVideoRefsNestedInput = {
+  create?: Prisma.XOR<Prisma.ImageGenJobCreateWithoutVideoRefsInput, Prisma.ImageGenJobUncheckedCreateWithoutVideoRefsInput>
+  connectOrCreate?: Prisma.ImageGenJobCreateOrConnectWithoutVideoRefsInput
+  upsert?: Prisma.ImageGenJobUpsertWithoutVideoRefsInput
+  disconnect?: Prisma.ImageGenJobWhereInput | boolean
+  delete?: Prisma.ImageGenJobWhereInput | boolean
+  connect?: Prisma.ImageGenJobWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ImageGenJobUpdateToOneWithWhereWithoutVideoRefsInput, Prisma.ImageGenJobUpdateWithoutVideoRefsInput>, Prisma.ImageGenJobUncheckedUpdateWithoutVideoRefsInput>
+}
+
+export type ImageGenJobCreateWithoutDocumentRefsInput = {
+  id?: string
+  provider: $Enums.Provider
+  model: string
+  userId: string
+  keyFingerprint?: string | null
+  prompt: string
+  systemPrompt?: string | null
+  temperature?: number | null
+  topP?: number | null
+  nRequested?: number
+  nCompleted?: number
+  seed?: number | null
+  negativePrompt?: string | null
+  outputSize?: string | null
+  outputQuality?: string | null
+  outputFormat?: string | null
+  outputBackground?: string | null
+  outputCompression?: number | null
+  partialImagesRequested?: number | null
+  inputFidelity?: string | null
+  personGeneration?: string | null
+  moderation?: string | null
+  stage?: $Enums.ImageGenStage
+  progress?: number
+  etaSeconds?: number | null
+  durationMs?: number | null
+  usage?: number | null
+  revisedPrompt?: string | null
+  error?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  requestMessage: Prisma.MessageCreateNestedOneWithoutImageGenJobInput
+  userKey?: Prisma.UserKeyCreateNestedOneWithoutImageGenJobsInput
+  outputs?: Prisma.ImageGenOutputCreateNestedManyWithoutJobInput
+  imageRefs?: Prisma.ImageRefCreateNestedManyWithoutImageGenJobInput
+  videoRefs?: Prisma.VideoRefCreateNestedManyWithoutImageGenJobInput
+}
+
+export type ImageGenJobUncheckedCreateWithoutDocumentRefsInput = {
+  id?: string
+  requestMessageId: string
+  provider: $Enums.Provider
+  model: string
+  userId: string
+  userKeyId?: string | null
+  keyFingerprint?: string | null
+  prompt: string
+  systemPrompt?: string | null
+  temperature?: number | null
+  topP?: number | null
+  nRequested?: number
+  nCompleted?: number
+  seed?: number | null
+  negativePrompt?: string | null
+  outputSize?: string | null
+  outputQuality?: string | null
+  outputFormat?: string | null
+  outputBackground?: string | null
+  outputCompression?: number | null
+  partialImagesRequested?: number | null
+  inputFidelity?: string | null
+  personGeneration?: string | null
+  moderation?: string | null
+  stage?: $Enums.ImageGenStage
+  progress?: number
+  etaSeconds?: number | null
+  durationMs?: number | null
+  usage?: number | null
+  revisedPrompt?: string | null
+  error?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  outputs?: Prisma.ImageGenOutputUncheckedCreateNestedManyWithoutJobInput
+  imageRefs?: Prisma.ImageRefUncheckedCreateNestedManyWithoutImageGenJobInput
+  videoRefs?: Prisma.VideoRefUncheckedCreateNestedManyWithoutImageGenJobInput
+}
+
+export type ImageGenJobCreateOrConnectWithoutDocumentRefsInput = {
+  where: Prisma.ImageGenJobWhereUniqueInput
+  create: Prisma.XOR<Prisma.ImageGenJobCreateWithoutDocumentRefsInput, Prisma.ImageGenJobUncheckedCreateWithoutDocumentRefsInput>
+}
+
+export type ImageGenJobUpsertWithoutDocumentRefsInput = {
+  update: Prisma.XOR<Prisma.ImageGenJobUpdateWithoutDocumentRefsInput, Prisma.ImageGenJobUncheckedUpdateWithoutDocumentRefsInput>
+  create: Prisma.XOR<Prisma.ImageGenJobCreateWithoutDocumentRefsInput, Prisma.ImageGenJobUncheckedCreateWithoutDocumentRefsInput>
+  where?: Prisma.ImageGenJobWhereInput
+}
+
+export type ImageGenJobUpdateToOneWithWhereWithoutDocumentRefsInput = {
+  where?: Prisma.ImageGenJobWhereInput
+  data: Prisma.XOR<Prisma.ImageGenJobUpdateWithoutDocumentRefsInput, Prisma.ImageGenJobUncheckedUpdateWithoutDocumentRefsInput>
+}
+
+export type ImageGenJobUpdateWithoutDocumentRefsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  provider?: Prisma.EnumProviderFieldUpdateOperationsInput | $Enums.Provider
+  model?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  keyFingerprint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  prompt?: Prisma.StringFieldUpdateOperationsInput | string
+  systemPrompt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  temperature?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  topP?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  nRequested?: Prisma.IntFieldUpdateOperationsInput | number
+  nCompleted?: Prisma.IntFieldUpdateOperationsInput | number
+  seed?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  negativePrompt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  outputSize?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  outputQuality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  outputFormat?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  outputBackground?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  outputCompression?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  partialImagesRequested?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  inputFidelity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  personGeneration?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  moderation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stage?: Prisma.EnumImageGenStageFieldUpdateOperationsInput | $Enums.ImageGenStage
+  progress?: Prisma.IntFieldUpdateOperationsInput | number
+  etaSeconds?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  durationMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  usage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  revisedPrompt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  requestMessage?: Prisma.MessageUpdateOneRequiredWithoutImageGenJobNestedInput
+  userKey?: Prisma.UserKeyUpdateOneWithoutImageGenJobsNestedInput
+  outputs?: Prisma.ImageGenOutputUpdateManyWithoutJobNestedInput
+  imageRefs?: Prisma.ImageRefUpdateManyWithoutImageGenJobNestedInput
+  videoRefs?: Prisma.VideoRefUpdateManyWithoutImageGenJobNestedInput
+}
+
+export type ImageGenJobUncheckedUpdateWithoutDocumentRefsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  requestMessageId?: Prisma.StringFieldUpdateOperationsInput | string
+  provider?: Prisma.EnumProviderFieldUpdateOperationsInput | $Enums.Provider
+  model?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  userKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  keyFingerprint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  prompt?: Prisma.StringFieldUpdateOperationsInput | string
+  systemPrompt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  temperature?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  topP?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  nRequested?: Prisma.IntFieldUpdateOperationsInput | number
+  nCompleted?: Prisma.IntFieldUpdateOperationsInput | number
+  seed?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  negativePrompt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  outputSize?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  outputQuality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  outputFormat?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  outputBackground?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  outputCompression?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  partialImagesRequested?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  inputFidelity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  personGeneration?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  moderation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stage?: Prisma.EnumImageGenStageFieldUpdateOperationsInput | $Enums.ImageGenStage
+  progress?: Prisma.IntFieldUpdateOperationsInput | number
+  etaSeconds?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  durationMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  usage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  revisedPrompt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  outputs?: Prisma.ImageGenOutputUncheckedUpdateManyWithoutJobNestedInput
+  imageRefs?: Prisma.ImageRefUncheckedUpdateManyWithoutImageGenJobNestedInput
+  videoRefs?: Prisma.VideoRefUncheckedUpdateManyWithoutImageGenJobNestedInput
+}
+
+export type ImageGenJobCreateWithoutImageRefsInput = {
+  id?: string
+  provider: $Enums.Provider
+  model: string
+  userId: string
+  keyFingerprint?: string | null
+  prompt: string
+  systemPrompt?: string | null
+  temperature?: number | null
+  topP?: number | null
+  nRequested?: number
+  nCompleted?: number
+  seed?: number | null
+  negativePrompt?: string | null
+  outputSize?: string | null
+  outputQuality?: string | null
+  outputFormat?: string | null
+  outputBackground?: string | null
+  outputCompression?: number | null
+  partialImagesRequested?: number | null
+  inputFidelity?: string | null
+  personGeneration?: string | null
+  moderation?: string | null
+  stage?: $Enums.ImageGenStage
+  progress?: number
+  etaSeconds?: number | null
+  durationMs?: number | null
+  usage?: number | null
+  revisedPrompt?: string | null
+  error?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  requestMessage: Prisma.MessageCreateNestedOneWithoutImageGenJobInput
+  userKey?: Prisma.UserKeyCreateNestedOneWithoutImageGenJobsInput
+  outputs?: Prisma.ImageGenOutputCreateNestedManyWithoutJobInput
+  videoRefs?: Prisma.VideoRefCreateNestedManyWithoutImageGenJobInput
+  documentRefs?: Prisma.DocumentRefCreateNestedManyWithoutImageGenJobInput
+}
+
+export type ImageGenJobUncheckedCreateWithoutImageRefsInput = {
+  id?: string
+  requestMessageId: string
+  provider: $Enums.Provider
+  model: string
+  userId: string
+  userKeyId?: string | null
+  keyFingerprint?: string | null
+  prompt: string
+  systemPrompt?: string | null
+  temperature?: number | null
+  topP?: number | null
+  nRequested?: number
+  nCompleted?: number
+  seed?: number | null
+  negativePrompt?: string | null
+  outputSize?: string | null
+  outputQuality?: string | null
+  outputFormat?: string | null
+  outputBackground?: string | null
+  outputCompression?: number | null
+  partialImagesRequested?: number | null
+  inputFidelity?: string | null
+  personGeneration?: string | null
+  moderation?: string | null
+  stage?: $Enums.ImageGenStage
+  progress?: number
+  etaSeconds?: number | null
+  durationMs?: number | null
+  usage?: number | null
+  revisedPrompt?: string | null
+  error?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  outputs?: Prisma.ImageGenOutputUncheckedCreateNestedManyWithoutJobInput
+  videoRefs?: Prisma.VideoRefUncheckedCreateNestedManyWithoutImageGenJobInput
+  documentRefs?: Prisma.DocumentRefUncheckedCreateNestedManyWithoutImageGenJobInput
+}
+
+export type ImageGenJobCreateOrConnectWithoutImageRefsInput = {
+  where: Prisma.ImageGenJobWhereUniqueInput
+  create: Prisma.XOR<Prisma.ImageGenJobCreateWithoutImageRefsInput, Prisma.ImageGenJobUncheckedCreateWithoutImageRefsInput>
+}
+
+export type ImageGenJobUpsertWithoutImageRefsInput = {
+  update: Prisma.XOR<Prisma.ImageGenJobUpdateWithoutImageRefsInput, Prisma.ImageGenJobUncheckedUpdateWithoutImageRefsInput>
+  create: Prisma.XOR<Prisma.ImageGenJobCreateWithoutImageRefsInput, Prisma.ImageGenJobUncheckedCreateWithoutImageRefsInput>
+  where?: Prisma.ImageGenJobWhereInput
+}
+
+export type ImageGenJobUpdateToOneWithWhereWithoutImageRefsInput = {
+  where?: Prisma.ImageGenJobWhereInput
+  data: Prisma.XOR<Prisma.ImageGenJobUpdateWithoutImageRefsInput, Prisma.ImageGenJobUncheckedUpdateWithoutImageRefsInput>
+}
+
+export type ImageGenJobUpdateWithoutImageRefsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  provider?: Prisma.EnumProviderFieldUpdateOperationsInput | $Enums.Provider
+  model?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  keyFingerprint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  prompt?: Prisma.StringFieldUpdateOperationsInput | string
+  systemPrompt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  temperature?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  topP?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  nRequested?: Prisma.IntFieldUpdateOperationsInput | number
+  nCompleted?: Prisma.IntFieldUpdateOperationsInput | number
+  seed?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  negativePrompt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  outputSize?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  outputQuality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  outputFormat?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  outputBackground?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  outputCompression?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  partialImagesRequested?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  inputFidelity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  personGeneration?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  moderation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stage?: Prisma.EnumImageGenStageFieldUpdateOperationsInput | $Enums.ImageGenStage
+  progress?: Prisma.IntFieldUpdateOperationsInput | number
+  etaSeconds?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  durationMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  usage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  revisedPrompt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  requestMessage?: Prisma.MessageUpdateOneRequiredWithoutImageGenJobNestedInput
+  userKey?: Prisma.UserKeyUpdateOneWithoutImageGenJobsNestedInput
+  outputs?: Prisma.ImageGenOutputUpdateManyWithoutJobNestedInput
+  videoRefs?: Prisma.VideoRefUpdateManyWithoutImageGenJobNestedInput
+  documentRefs?: Prisma.DocumentRefUpdateManyWithoutImageGenJobNestedInput
+}
+
+export type ImageGenJobUncheckedUpdateWithoutImageRefsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  requestMessageId?: Prisma.StringFieldUpdateOperationsInput | string
+  provider?: Prisma.EnumProviderFieldUpdateOperationsInput | $Enums.Provider
+  model?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  userKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  keyFingerprint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  prompt?: Prisma.StringFieldUpdateOperationsInput | string
+  systemPrompt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  temperature?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  topP?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  nRequested?: Prisma.IntFieldUpdateOperationsInput | number
+  nCompleted?: Prisma.IntFieldUpdateOperationsInput | number
+  seed?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  negativePrompt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  outputSize?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  outputQuality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  outputFormat?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  outputBackground?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  outputCompression?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  partialImagesRequested?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  inputFidelity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  personGeneration?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  moderation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stage?: Prisma.EnumImageGenStageFieldUpdateOperationsInput | $Enums.ImageGenStage
+  progress?: Prisma.IntFieldUpdateOperationsInput | number
+  etaSeconds?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  durationMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  usage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  revisedPrompt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  outputs?: Prisma.ImageGenOutputUncheckedUpdateManyWithoutJobNestedInput
+  videoRefs?: Prisma.VideoRefUncheckedUpdateManyWithoutImageGenJobNestedInput
+  documentRefs?: Prisma.DocumentRefUncheckedUpdateManyWithoutImageGenJobNestedInput
+}
+
 export type ImageGenJobCreateWithoutOutputsInput = {
   id?: string
   provider: $Enums.Provider
@@ -1182,6 +1595,9 @@ export type ImageGenJobCreateWithoutOutputsInput = {
   updatedAt?: Date | string
   requestMessage: Prisma.MessageCreateNestedOneWithoutImageGenJobInput
   userKey?: Prisma.UserKeyCreateNestedOneWithoutImageGenJobsInput
+  imageRefs?: Prisma.ImageRefCreateNestedManyWithoutImageGenJobInput
+  videoRefs?: Prisma.VideoRefCreateNestedManyWithoutImageGenJobInput
+  documentRefs?: Prisma.DocumentRefCreateNestedManyWithoutImageGenJobInput
 }
 
 export type ImageGenJobUncheckedCreateWithoutOutputsInput = {
@@ -1218,6 +1634,9 @@ export type ImageGenJobUncheckedCreateWithoutOutputsInput = {
   error?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  imageRefs?: Prisma.ImageRefUncheckedCreateNestedManyWithoutImageGenJobInput
+  videoRefs?: Prisma.VideoRefUncheckedCreateNestedManyWithoutImageGenJobInput
+  documentRefs?: Prisma.DocumentRefUncheckedCreateNestedManyWithoutImageGenJobInput
 }
 
 export type ImageGenJobCreateOrConnectWithoutOutputsInput = {
@@ -1261,8 +1680,8 @@ export type ImageGenJobUpdateWithoutOutputsInput = {
   moderation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stage?: Prisma.EnumImageGenStageFieldUpdateOperationsInput | $Enums.ImageGenStage
   progress?: Prisma.IntFieldUpdateOperationsInput | number
-  etaSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  durationMs?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  etaSeconds?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  durationMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   usage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   revisedPrompt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1270,6 +1689,9 @@ export type ImageGenJobUpdateWithoutOutputsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestMessage?: Prisma.MessageUpdateOneRequiredWithoutImageGenJobNestedInput
   userKey?: Prisma.UserKeyUpdateOneWithoutImageGenJobsNestedInput
+  imageRefs?: Prisma.ImageRefUpdateManyWithoutImageGenJobNestedInput
+  videoRefs?: Prisma.VideoRefUpdateManyWithoutImageGenJobNestedInput
+  documentRefs?: Prisma.DocumentRefUpdateManyWithoutImageGenJobNestedInput
 }
 
 export type ImageGenJobUncheckedUpdateWithoutOutputsInput = {
@@ -1299,13 +1721,16 @@ export type ImageGenJobUncheckedUpdateWithoutOutputsInput = {
   moderation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stage?: Prisma.EnumImageGenStageFieldUpdateOperationsInput | $Enums.ImageGenStage
   progress?: Prisma.IntFieldUpdateOperationsInput | number
-  etaSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  durationMs?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  etaSeconds?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  durationMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   usage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   revisedPrompt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  imageRefs?: Prisma.ImageRefUncheckedUpdateManyWithoutImageGenJobNestedInput
+  videoRefs?: Prisma.VideoRefUncheckedUpdateManyWithoutImageGenJobNestedInput
+  documentRefs?: Prisma.DocumentRefUncheckedUpdateManyWithoutImageGenJobNestedInput
 }
 
 export type ImageGenJobCreateWithoutRequestMessageInput = {
@@ -1342,6 +1767,9 @@ export type ImageGenJobCreateWithoutRequestMessageInput = {
   updatedAt?: Date | string
   userKey?: Prisma.UserKeyCreateNestedOneWithoutImageGenJobsInput
   outputs?: Prisma.ImageGenOutputCreateNestedManyWithoutJobInput
+  imageRefs?: Prisma.ImageRefCreateNestedManyWithoutImageGenJobInput
+  videoRefs?: Prisma.VideoRefCreateNestedManyWithoutImageGenJobInput
+  documentRefs?: Prisma.DocumentRefCreateNestedManyWithoutImageGenJobInput
 }
 
 export type ImageGenJobUncheckedCreateWithoutRequestMessageInput = {
@@ -1378,6 +1806,9 @@ export type ImageGenJobUncheckedCreateWithoutRequestMessageInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   outputs?: Prisma.ImageGenOutputUncheckedCreateNestedManyWithoutJobInput
+  imageRefs?: Prisma.ImageRefUncheckedCreateNestedManyWithoutImageGenJobInput
+  videoRefs?: Prisma.VideoRefUncheckedCreateNestedManyWithoutImageGenJobInput
+  documentRefs?: Prisma.DocumentRefUncheckedCreateNestedManyWithoutImageGenJobInput
 }
 
 export type ImageGenJobCreateOrConnectWithoutRequestMessageInput = {
@@ -1421,8 +1852,8 @@ export type ImageGenJobUpdateWithoutRequestMessageInput = {
   moderation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stage?: Prisma.EnumImageGenStageFieldUpdateOperationsInput | $Enums.ImageGenStage
   progress?: Prisma.IntFieldUpdateOperationsInput | number
-  etaSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  durationMs?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  etaSeconds?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  durationMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   usage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   revisedPrompt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1430,6 +1861,9 @@ export type ImageGenJobUpdateWithoutRequestMessageInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   userKey?: Prisma.UserKeyUpdateOneWithoutImageGenJobsNestedInput
   outputs?: Prisma.ImageGenOutputUpdateManyWithoutJobNestedInput
+  imageRefs?: Prisma.ImageRefUpdateManyWithoutImageGenJobNestedInput
+  videoRefs?: Prisma.VideoRefUpdateManyWithoutImageGenJobNestedInput
+  documentRefs?: Prisma.DocumentRefUpdateManyWithoutImageGenJobNestedInput
 }
 
 export type ImageGenJobUncheckedUpdateWithoutRequestMessageInput = {
@@ -1458,14 +1892,17 @@ export type ImageGenJobUncheckedUpdateWithoutRequestMessageInput = {
   moderation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stage?: Prisma.EnumImageGenStageFieldUpdateOperationsInput | $Enums.ImageGenStage
   progress?: Prisma.IntFieldUpdateOperationsInput | number
-  etaSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  durationMs?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  etaSeconds?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  durationMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   usage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   revisedPrompt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   outputs?: Prisma.ImageGenOutputUncheckedUpdateManyWithoutJobNestedInput
+  imageRefs?: Prisma.ImageRefUncheckedUpdateManyWithoutImageGenJobNestedInput
+  videoRefs?: Prisma.VideoRefUncheckedUpdateManyWithoutImageGenJobNestedInput
+  documentRefs?: Prisma.DocumentRefUncheckedUpdateManyWithoutImageGenJobNestedInput
 }
 
 export type ImageGenJobCreateWithoutUserKeyInput = {
@@ -1502,6 +1939,9 @@ export type ImageGenJobCreateWithoutUserKeyInput = {
   updatedAt?: Date | string
   requestMessage: Prisma.MessageCreateNestedOneWithoutImageGenJobInput
   outputs?: Prisma.ImageGenOutputCreateNestedManyWithoutJobInput
+  imageRefs?: Prisma.ImageRefCreateNestedManyWithoutImageGenJobInput
+  videoRefs?: Prisma.VideoRefCreateNestedManyWithoutImageGenJobInput
+  documentRefs?: Prisma.DocumentRefCreateNestedManyWithoutImageGenJobInput
 }
 
 export type ImageGenJobUncheckedCreateWithoutUserKeyInput = {
@@ -1538,6 +1978,9 @@ export type ImageGenJobUncheckedCreateWithoutUserKeyInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   outputs?: Prisma.ImageGenOutputUncheckedCreateNestedManyWithoutJobInput
+  imageRefs?: Prisma.ImageRefUncheckedCreateNestedManyWithoutImageGenJobInput
+  videoRefs?: Prisma.VideoRefUncheckedCreateNestedManyWithoutImageGenJobInput
+  documentRefs?: Prisma.DocumentRefUncheckedCreateNestedManyWithoutImageGenJobInput
 }
 
 export type ImageGenJobCreateOrConnectWithoutUserKeyInput = {
@@ -1596,13 +2039,185 @@ export type ImageGenJobScalarWhereInput = {
   moderation?: Prisma.StringNullableFilter<"ImageGenJob"> | string | null
   stage?: Prisma.EnumImageGenStageFilter<"ImageGenJob"> | $Enums.ImageGenStage
   progress?: Prisma.IntFilter<"ImageGenJob"> | number
-  etaSeconds?: Prisma.IntNullableFilter<"ImageGenJob"> | number | null
-  durationMs?: Prisma.IntNullableFilter<"ImageGenJob"> | number | null
+  etaSeconds?: Prisma.FloatNullableFilter<"ImageGenJob"> | number | null
+  durationMs?: Prisma.FloatNullableFilter<"ImageGenJob"> | number | null
   usage?: Prisma.IntNullableFilter<"ImageGenJob"> | number | null
   revisedPrompt?: Prisma.StringNullableFilter<"ImageGenJob"> | string | null
   error?: Prisma.StringNullableFilter<"ImageGenJob"> | string | null
   createdAt?: Prisma.DateTimeFilter<"ImageGenJob"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ImageGenJob"> | Date | string
+}
+
+export type ImageGenJobCreateWithoutVideoRefsInput = {
+  id?: string
+  provider: $Enums.Provider
+  model: string
+  userId: string
+  keyFingerprint?: string | null
+  prompt: string
+  systemPrompt?: string | null
+  temperature?: number | null
+  topP?: number | null
+  nRequested?: number
+  nCompleted?: number
+  seed?: number | null
+  negativePrompt?: string | null
+  outputSize?: string | null
+  outputQuality?: string | null
+  outputFormat?: string | null
+  outputBackground?: string | null
+  outputCompression?: number | null
+  partialImagesRequested?: number | null
+  inputFidelity?: string | null
+  personGeneration?: string | null
+  moderation?: string | null
+  stage?: $Enums.ImageGenStage
+  progress?: number
+  etaSeconds?: number | null
+  durationMs?: number | null
+  usage?: number | null
+  revisedPrompt?: string | null
+  error?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  requestMessage: Prisma.MessageCreateNestedOneWithoutImageGenJobInput
+  userKey?: Prisma.UserKeyCreateNestedOneWithoutImageGenJobsInput
+  outputs?: Prisma.ImageGenOutputCreateNestedManyWithoutJobInput
+  imageRefs?: Prisma.ImageRefCreateNestedManyWithoutImageGenJobInput
+  documentRefs?: Prisma.DocumentRefCreateNestedManyWithoutImageGenJobInput
+}
+
+export type ImageGenJobUncheckedCreateWithoutVideoRefsInput = {
+  id?: string
+  requestMessageId: string
+  provider: $Enums.Provider
+  model: string
+  userId: string
+  userKeyId?: string | null
+  keyFingerprint?: string | null
+  prompt: string
+  systemPrompt?: string | null
+  temperature?: number | null
+  topP?: number | null
+  nRequested?: number
+  nCompleted?: number
+  seed?: number | null
+  negativePrompt?: string | null
+  outputSize?: string | null
+  outputQuality?: string | null
+  outputFormat?: string | null
+  outputBackground?: string | null
+  outputCompression?: number | null
+  partialImagesRequested?: number | null
+  inputFidelity?: string | null
+  personGeneration?: string | null
+  moderation?: string | null
+  stage?: $Enums.ImageGenStage
+  progress?: number
+  etaSeconds?: number | null
+  durationMs?: number | null
+  usage?: number | null
+  revisedPrompt?: string | null
+  error?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  outputs?: Prisma.ImageGenOutputUncheckedCreateNestedManyWithoutJobInput
+  imageRefs?: Prisma.ImageRefUncheckedCreateNestedManyWithoutImageGenJobInput
+  documentRefs?: Prisma.DocumentRefUncheckedCreateNestedManyWithoutImageGenJobInput
+}
+
+export type ImageGenJobCreateOrConnectWithoutVideoRefsInput = {
+  where: Prisma.ImageGenJobWhereUniqueInput
+  create: Prisma.XOR<Prisma.ImageGenJobCreateWithoutVideoRefsInput, Prisma.ImageGenJobUncheckedCreateWithoutVideoRefsInput>
+}
+
+export type ImageGenJobUpsertWithoutVideoRefsInput = {
+  update: Prisma.XOR<Prisma.ImageGenJobUpdateWithoutVideoRefsInput, Prisma.ImageGenJobUncheckedUpdateWithoutVideoRefsInput>
+  create: Prisma.XOR<Prisma.ImageGenJobCreateWithoutVideoRefsInput, Prisma.ImageGenJobUncheckedCreateWithoutVideoRefsInput>
+  where?: Prisma.ImageGenJobWhereInput
+}
+
+export type ImageGenJobUpdateToOneWithWhereWithoutVideoRefsInput = {
+  where?: Prisma.ImageGenJobWhereInput
+  data: Prisma.XOR<Prisma.ImageGenJobUpdateWithoutVideoRefsInput, Prisma.ImageGenJobUncheckedUpdateWithoutVideoRefsInput>
+}
+
+export type ImageGenJobUpdateWithoutVideoRefsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  provider?: Prisma.EnumProviderFieldUpdateOperationsInput | $Enums.Provider
+  model?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  keyFingerprint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  prompt?: Prisma.StringFieldUpdateOperationsInput | string
+  systemPrompt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  temperature?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  topP?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  nRequested?: Prisma.IntFieldUpdateOperationsInput | number
+  nCompleted?: Prisma.IntFieldUpdateOperationsInput | number
+  seed?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  negativePrompt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  outputSize?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  outputQuality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  outputFormat?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  outputBackground?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  outputCompression?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  partialImagesRequested?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  inputFidelity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  personGeneration?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  moderation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stage?: Prisma.EnumImageGenStageFieldUpdateOperationsInput | $Enums.ImageGenStage
+  progress?: Prisma.IntFieldUpdateOperationsInput | number
+  etaSeconds?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  durationMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  usage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  revisedPrompt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  requestMessage?: Prisma.MessageUpdateOneRequiredWithoutImageGenJobNestedInput
+  userKey?: Prisma.UserKeyUpdateOneWithoutImageGenJobsNestedInput
+  outputs?: Prisma.ImageGenOutputUpdateManyWithoutJobNestedInput
+  imageRefs?: Prisma.ImageRefUpdateManyWithoutImageGenJobNestedInput
+  documentRefs?: Prisma.DocumentRefUpdateManyWithoutImageGenJobNestedInput
+}
+
+export type ImageGenJobUncheckedUpdateWithoutVideoRefsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  requestMessageId?: Prisma.StringFieldUpdateOperationsInput | string
+  provider?: Prisma.EnumProviderFieldUpdateOperationsInput | $Enums.Provider
+  model?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  userKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  keyFingerprint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  prompt?: Prisma.StringFieldUpdateOperationsInput | string
+  systemPrompt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  temperature?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  topP?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  nRequested?: Prisma.IntFieldUpdateOperationsInput | number
+  nCompleted?: Prisma.IntFieldUpdateOperationsInput | number
+  seed?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  negativePrompt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  outputSize?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  outputQuality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  outputFormat?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  outputBackground?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  outputCompression?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  partialImagesRequested?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  inputFidelity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  personGeneration?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  moderation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stage?: Prisma.EnumImageGenStageFieldUpdateOperationsInput | $Enums.ImageGenStage
+  progress?: Prisma.IntFieldUpdateOperationsInput | number
+  etaSeconds?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  durationMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  usage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  revisedPrompt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  outputs?: Prisma.ImageGenOutputUncheckedUpdateManyWithoutJobNestedInput
+  imageRefs?: Prisma.ImageRefUncheckedUpdateManyWithoutImageGenJobNestedInput
+  documentRefs?: Prisma.DocumentRefUncheckedUpdateManyWithoutImageGenJobNestedInput
 }
 
 export type ImageGenJobCreateManyUserKeyInput = {
@@ -1665,8 +2280,8 @@ export type ImageGenJobUpdateWithoutUserKeyInput = {
   moderation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stage?: Prisma.EnumImageGenStageFieldUpdateOperationsInput | $Enums.ImageGenStage
   progress?: Prisma.IntFieldUpdateOperationsInput | number
-  etaSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  durationMs?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  etaSeconds?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  durationMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   usage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   revisedPrompt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1674,6 +2289,9 @@ export type ImageGenJobUpdateWithoutUserKeyInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestMessage?: Prisma.MessageUpdateOneRequiredWithoutImageGenJobNestedInput
   outputs?: Prisma.ImageGenOutputUpdateManyWithoutJobNestedInput
+  imageRefs?: Prisma.ImageRefUpdateManyWithoutImageGenJobNestedInput
+  videoRefs?: Prisma.VideoRefUpdateManyWithoutImageGenJobNestedInput
+  documentRefs?: Prisma.DocumentRefUpdateManyWithoutImageGenJobNestedInput
 }
 
 export type ImageGenJobUncheckedUpdateWithoutUserKeyInput = {
@@ -1702,14 +2320,17 @@ export type ImageGenJobUncheckedUpdateWithoutUserKeyInput = {
   moderation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stage?: Prisma.EnumImageGenStageFieldUpdateOperationsInput | $Enums.ImageGenStage
   progress?: Prisma.IntFieldUpdateOperationsInput | number
-  etaSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  durationMs?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  etaSeconds?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  durationMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   usage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   revisedPrompt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   outputs?: Prisma.ImageGenOutputUncheckedUpdateManyWithoutJobNestedInput
+  imageRefs?: Prisma.ImageRefUncheckedUpdateManyWithoutImageGenJobNestedInput
+  videoRefs?: Prisma.VideoRefUncheckedUpdateManyWithoutImageGenJobNestedInput
+  documentRefs?: Prisma.DocumentRefUncheckedUpdateManyWithoutImageGenJobNestedInput
 }
 
 export type ImageGenJobUncheckedUpdateManyWithoutUserKeyInput = {
@@ -1738,8 +2359,8 @@ export type ImageGenJobUncheckedUpdateManyWithoutUserKeyInput = {
   moderation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stage?: Prisma.EnumImageGenStageFieldUpdateOperationsInput | $Enums.ImageGenStage
   progress?: Prisma.IntFieldUpdateOperationsInput | number
-  etaSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  durationMs?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  etaSeconds?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  durationMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   usage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   revisedPrompt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1754,10 +2375,16 @@ export type ImageGenJobUncheckedUpdateManyWithoutUserKeyInput = {
 
 export type ImageGenJobCountOutputType = {
   outputs: number
+  imageRefs: number
+  videoRefs: number
+  documentRefs: number
 }
 
 export type ImageGenJobCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   outputs?: boolean | ImageGenJobCountOutputTypeCountOutputsArgs
+  imageRefs?: boolean | ImageGenJobCountOutputTypeCountImageRefsArgs
+  videoRefs?: boolean | ImageGenJobCountOutputTypeCountVideoRefsArgs
+  documentRefs?: boolean | ImageGenJobCountOutputTypeCountDocumentRefsArgs
 }
 
 /**
@@ -1775,6 +2402,27 @@ export type ImageGenJobCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.
  */
 export type ImageGenJobCountOutputTypeCountOutputsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.ImageGenOutputWhereInput
+}
+
+/**
+ * ImageGenJobCountOutputType without action
+ */
+export type ImageGenJobCountOutputTypeCountImageRefsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ImageRefWhereInput
+}
+
+/**
+ * ImageGenJobCountOutputType without action
+ */
+export type ImageGenJobCountOutputTypeCountVideoRefsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.VideoRefWhereInput
+}
+
+/**
+ * ImageGenJobCountOutputType without action
+ */
+export type ImageGenJobCountOutputTypeCountDocumentRefsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.DocumentRefWhereInput
 }
 
 
@@ -1815,6 +2463,9 @@ export type ImageGenJobSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   requestMessage?: boolean | Prisma.MessageDefaultArgs<ExtArgs>
   userKey?: boolean | Prisma.ImageGenJob$userKeyArgs<ExtArgs>
   outputs?: boolean | Prisma.ImageGenJob$outputsArgs<ExtArgs>
+  imageRefs?: boolean | Prisma.ImageGenJob$imageRefsArgs<ExtArgs>
+  videoRefs?: boolean | Prisma.ImageGenJob$videoRefsArgs<ExtArgs>
+  documentRefs?: boolean | Prisma.ImageGenJob$documentRefsArgs<ExtArgs>
   _count?: boolean | Prisma.ImageGenJobCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["imageGenJob"]>
 
@@ -1935,6 +2586,9 @@ export type ImageGenJobInclude<ExtArgs extends runtime.Types.Extensions.Internal
   requestMessage?: boolean | Prisma.MessageDefaultArgs<ExtArgs>
   userKey?: boolean | Prisma.ImageGenJob$userKeyArgs<ExtArgs>
   outputs?: boolean | Prisma.ImageGenJob$outputsArgs<ExtArgs>
+  imageRefs?: boolean | Prisma.ImageGenJob$imageRefsArgs<ExtArgs>
+  videoRefs?: boolean | Prisma.ImageGenJob$videoRefsArgs<ExtArgs>
+  documentRefs?: boolean | Prisma.ImageGenJob$documentRefsArgs<ExtArgs>
   _count?: boolean | Prisma.ImageGenJobCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ImageGenJobIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1952,6 +2606,9 @@ export type $ImageGenJobPayload<ExtArgs extends runtime.Types.Extensions.Interna
     requestMessage: Prisma.$MessagePayload<ExtArgs>
     userKey: Prisma.$UserKeyPayload<ExtArgs> | null
     outputs: Prisma.$ImageGenOutputPayload<ExtArgs>[]
+    imageRefs: Prisma.$ImageRefPayload<ExtArgs>[]
+    videoRefs: Prisma.$VideoRefPayload<ExtArgs>[]
+    documentRefs: Prisma.$DocumentRefPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2384,6 +3041,9 @@ export interface Prisma__ImageGenJobClient<T, Null = never, ExtArgs extends runt
   requestMessage<T extends Prisma.MessageDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MessageDefaultArgs<ExtArgs>>): Prisma.Prisma__MessageClient<runtime.Types.Result.GetResult<Prisma.$MessagePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   userKey<T extends Prisma.ImageGenJob$userKeyArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ImageGenJob$userKeyArgs<ExtArgs>>): Prisma.Prisma__UserKeyClient<runtime.Types.Result.GetResult<Prisma.$UserKeyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   outputs<T extends Prisma.ImageGenJob$outputsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ImageGenJob$outputsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ImageGenOutputPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  imageRefs<T extends Prisma.ImageGenJob$imageRefsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ImageGenJob$imageRefsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ImageRefPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  videoRefs<T extends Prisma.ImageGenJob$videoRefsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ImageGenJob$videoRefsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$VideoRefPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  documentRefs<T extends Prisma.ImageGenJob$documentRefsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ImageGenJob$documentRefsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DocumentRefPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2439,8 +3099,8 @@ export interface ImageGenJobFieldRefs {
   readonly moderation: Prisma.FieldRef<"ImageGenJob", 'String'>
   readonly stage: Prisma.FieldRef<"ImageGenJob", 'ImageGenStage'>
   readonly progress: Prisma.FieldRef<"ImageGenJob", 'Int'>
-  readonly etaSeconds: Prisma.FieldRef<"ImageGenJob", 'Int'>
-  readonly durationMs: Prisma.FieldRef<"ImageGenJob", 'Int'>
+  readonly etaSeconds: Prisma.FieldRef<"ImageGenJob", 'Float'>
+  readonly durationMs: Prisma.FieldRef<"ImageGenJob", 'Float'>
   readonly usage: Prisma.FieldRef<"ImageGenJob", 'Int'>
   readonly revisedPrompt: Prisma.FieldRef<"ImageGenJob", 'String'>
   readonly error: Prisma.FieldRef<"ImageGenJob", 'String'>
@@ -2896,6 +3556,78 @@ export type ImageGenJob$outputsArgs<ExtArgs extends runtime.Types.Extensions.Int
   take?: number
   skip?: number
   distinct?: Prisma.ImageGenOutputScalarFieldEnum | Prisma.ImageGenOutputScalarFieldEnum[]
+}
+
+/**
+ * ImageGenJob.imageRefs
+ */
+export type ImageGenJob$imageRefsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ImageRef
+   */
+  select?: Prisma.ImageRefSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ImageRef
+   */
+  omit?: Prisma.ImageRefOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ImageRefInclude<ExtArgs> | null
+  where?: Prisma.ImageRefWhereInput
+  orderBy?: Prisma.ImageRefOrderByWithRelationInput | Prisma.ImageRefOrderByWithRelationInput[]
+  cursor?: Prisma.ImageRefWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ImageRefScalarFieldEnum | Prisma.ImageRefScalarFieldEnum[]
+}
+
+/**
+ * ImageGenJob.videoRefs
+ */
+export type ImageGenJob$videoRefsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the VideoRef
+   */
+  select?: Prisma.VideoRefSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the VideoRef
+   */
+  omit?: Prisma.VideoRefOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.VideoRefInclude<ExtArgs> | null
+  where?: Prisma.VideoRefWhereInput
+  orderBy?: Prisma.VideoRefOrderByWithRelationInput | Prisma.VideoRefOrderByWithRelationInput[]
+  cursor?: Prisma.VideoRefWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.VideoRefScalarFieldEnum | Prisma.VideoRefScalarFieldEnum[]
+}
+
+/**
+ * ImageGenJob.documentRefs
+ */
+export type ImageGenJob$documentRefsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the DocumentRef
+   */
+  select?: Prisma.DocumentRefSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the DocumentRef
+   */
+  omit?: Prisma.DocumentRefOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DocumentRefInclude<ExtArgs> | null
+  where?: Prisma.DocumentRefWhereInput
+  orderBy?: Prisma.DocumentRefOrderByWithRelationInput | Prisma.DocumentRefOrderByWithRelationInput[]
+  cursor?: Prisma.DocumentRefWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.DocumentRefScalarFieldEnum | Prisma.DocumentRefScalarFieldEnum[]
 }
 
 /**

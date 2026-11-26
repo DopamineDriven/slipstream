@@ -26,8 +26,8 @@ model TTSJob {
   /// input character count
   charCount       Int
   status          TTSStatus @default(QUEUED)
-  durationMs      Int?
-  generationMs    Int?
+  durationMs      Float?
+  generationMs    Float?
   sizeBytes       BigInt?
   error           String?
 

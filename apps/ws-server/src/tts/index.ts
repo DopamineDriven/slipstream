@@ -70,12 +70,35 @@ export class TTSService {
 
   public isValidVoice(v: string) {
     return (
-      v === "eve" ||
+      v === "altair" ||
       v === "ara" ||
+      v === "atlas" ||
+      v === "aurora" ||
+      v === "carina" ||
+      v === "castor" ||
+      v === "celeste" ||
+      v === "cosmo" ||
+      v === "eve" ||
+      v === "helios" ||
+      v === "helix" ||
+      v === "iris" ||
+      v === "kepler" ||
       v === "leo" ||
+      v === "liora" ||
+      v === "lumen" ||
+      v === "luna" ||
+      v === "lux" ||
+      v === "nakash" ||
+      v === "orion" ||
+      v === "perseus" ||
       v === "rex" ||
       v === "sal" ||
-      v === "una"
+      v === "sirius" ||
+      v === "una" ||
+      v === "ursa" ||
+      v === "zagan" ||
+      v === "zenith" ||
+      v === "zigel"
     );
   }
 

@@ -89,7 +89,7 @@ model ConversationMemoryContext {
   /// fold-prompt era that produced the current rolling summary
   rollingSummaryReasoningVersion    MemoryRollingSummaryReasoningVersion @default(v1_0)
   /// wall-clock ms spent inside adaptive-thinking blocks across the fold call (stream-event timed)
-  rollingSummaryReasoningDuration   Int                @default(0)
+  rollingSummaryReasoningDuration   Float                @default(0)
   /// captured thinking-block text — visibility into how the fold reaches its conclusions
   rollingSummaryReasoningText       String?            @db.Text
   /// JSON trace of in-house tool calls (file_search) during the fold: name, input, output per round
@@ -176,7 +176,7 @@ model ConversationMemoryChunk {
   summaryState             MemorySummaryState              @default(QUEUED)
   summaryModel             String?
   /// wall-clock ms spent inside adaptive-thinking blocks across the summary call (stream-event timed)
-  summaryReasoningDuration Int                             @default(0)
+  summaryReasoningDuration Float                             @default(0)
   /// captured thinking-block text — visibility into how the summarizer reaches its conclusions
   summaryReasoningText     String?                         @db.Text
   /// JSON trace of in-house tool calls (file_search) during summarization: name, input, output per round

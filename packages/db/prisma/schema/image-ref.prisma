@@ -1,0 +1,47 @@
+enum ImageRefDesignation {
+  SOURCE
+  REFERENCE
+  FIRST_FRAME
+  LAST_FRAME
+}
+
+model ImageRef {
+  id                       String              @id @default(cuid(2))
+  createdAt                DateTime            @default(now())
+  updatedAt                DateTime            @updatedAt
+  videoGenJobId            String?
+  imageGenJobId            String?
+  audioGenJobId            String?
+  ordinal                  Int
+  cdnUrl                   String
+  width                    Float
+  height                   Float
+  compatCdnUrl             String?
+  compatWidth              Float?
+  compatHeight             Float?
+  compatMime               String?
+  compatAspectRatio        Float?
+  designation              ImageRefDesignation @default(REFERENCE)
+  attachmentId             String?
+  sourceBatchId            String?
+  name                     String?
+  aspectRatio              Float?
+  resolution               String?
+  mime                     String?
+  generatingModel          String?
+  generatingProvider       Provider?
+  facilitatingProvider     Provider?
+  facilitatingModel        String?
+  sourceForVideoGenJob     VideoGenJob?        @relation("VideoGenSourceImage")
+  firstFrameForVideoGenJob VideoGenJob?        @relation("VideoGenFirstFrame")
+  lastFrameForVideoGenJob  VideoGenJob?        @relation("VideoGenLastFrame")
+  attachment               Attachment?         @relation("ImageRefAttachment", fields: [attachmentId], references: [id], onDelete: Cascade)
+  audioGenJob              AudioGenJob?        @relation("ImageRefToAudioGenJob", fields: [audioGenJobId], references: [id], onDelete: Cascade)
+  imageGenJob              ImageGenJob?        @relation("ImageRefToImageGenJob", fields: [imageGenJobId], references: [id], onDelete: Cascade)
+  videoGenJob              VideoGenJob?        @relation("ImageRefToVideoGenJob", fields: [videoGenJobId], references: [id], onDelete: Cascade)
+
+  @@unique([audioGenJobId, designation, ordinal])
+  @@unique([imageGenJobId, designation, ordinal])
+  @@unique([videoGenJobId, designation, ordinal])
+  @@index([attachmentId])
+}

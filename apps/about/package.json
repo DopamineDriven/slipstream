@@ -31,7 +31,7 @@
     "geist": "catalog:geist",
     "js-cookie": "catalog:cookies",
     "motion": "catalog:motion",
-    "motion-plus": "npm:@motionplus/core@^3.0.0",
+    "motion-plus": "npm:@motionplus/core@^5.0.0",
     "motion-plus-dom": "catalog:motion",
     "motion-utils": "catalog:motion",
     "next": "catalog:next",

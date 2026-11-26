@@ -75,6 +75,8 @@
   "devDependencies": {
     "@d0paminedriven/audiodown": "catalog:dd",
     "@d0paminedriven/fs": "catalog:dd",
+    "@d0paminedriven/pdfdown": "catalog:dd",
+    "@d0paminedriven/videodown": "catalog:dd",
     "@paralleldrive/cuid2": "catalog:cuid2",
     "@slipstream/credentials": "workspace:*",
     "@slipstream/eslint-config": "workspace:*",

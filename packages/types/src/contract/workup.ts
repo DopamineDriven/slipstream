@@ -1,5 +1,10 @@
 import type { Provider } from "@/models.ts";
 import type {
+  OriginalAudioSingleton,
+  OriginalVideoSingleton
+} from "@/types.ts";
+import type { UTR } from "@/utils.ts";
+import type {
   ExpandedDocSpecs,
   ExpandedImgSpecs,
   PdfDocSpecs as PdfSpecs,
@@ -93,7 +98,9 @@ export type ImgColorModel = $Enums.ColorModel;
 
 export type ImgFormat = $Enums.ImageFormat;
 
-export interface ImageSpecs extends ExpandedImgSpecs {}
+export interface ImageSpecs extends ExpandedImgSpecs {
+  __type: "IMAGE";
+}
 
 export interface PdfDocSpecs extends PdfSpecs {}
 
@@ -101,24 +108,38 @@ export interface SpreadSheetDocSpecs extends SpreadSheetSpecs {}
 
 export interface PresentationDocSpecs extends PresentationSpecs {}
 
-export interface DocSpecs extends ExpandedDocSpecs {}
+export interface DocSpecs extends ExpandedDocSpecs {
+  __type: "DOCUMENT";
+}
+
+export interface VideoSpecs extends OriginalVideoSingleton {
+  __type: "VIDEO";
+}
+
+export interface AudioSpecs extends OriginalAudioSingleton {
+  __type: "AUDIO";
+}
 
 export type UnknownSpecs = {
   type: "UNKNOWN";
   [record: string | number | symbol]: unknown;
 };
 
-export type MetadataUnion = ImageSpecs | DocSpecs;
+export type MetadataUnion = ImageSpecs | DocSpecs | VideoSpecs | AudioSpecs;
 
-export type MetadataTypeUnion = MetadataUnion["type"];
+export type MetadataTypeUnion = MetadataUnion["__type"];
+
+export type MetadataMapper = UTR<MetadataUnion, "__type", true>;
+
+export type MetadataUnioned = MetadataMapper[keyof MetadataMapper];
 
 export type MetadataTypeMap = {
   image_specs: ImageSpecs;
   doc_specs: DocSpecs;
 };
 
-export type MetadataMap<T extends keyof MetadataTypeMap> = {
-  [P in T]: MetadataTypeMap[P];
+export type MetadataMap<T extends keyof MetadataMapper> = {
+  [P in T]: MetadataMapper[P];
 }[T];
 
 export type AttachmentMetadata = {
@@ -139,18 +160,22 @@ export type AttachmentMetadata = {
 };
 
 export type UserMetadata = {
-  city?: string;
-  region?: string;
+  providerContext?: ClientContextWorkupProps;
   ip?: string;
   ua?: string;
+  email?: string;
+  city?: string;
   country?: string;
-  lat?: number;
-  lng?: number;
-  tz?: string;
+  region?: string;
+  latlng?: string;
   postalCode?: string;
+  tz?: string;
   locale?: string;
-  via?: "web" | "cli" | (string & {});
-  providerContext?: ClientContextWorkupProps;
+  browserName?: string;
+  browserVersion?: string;
+  viewport?: string;
+  via?: "web" | "cli";
+  "client-tz"?: string;
 };
 
 export type AIChatEventTypeUnion =

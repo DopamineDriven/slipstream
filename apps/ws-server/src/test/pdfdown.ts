@@ -517,11 +517,14 @@ async function readAndExtract(path: Unenumerate<typeof pdfChoiceArr>) {
     pdfDown.imagesPerPageAsync(),
     pdfDown.annotationsPerPageAsync(),
     pdfDown.metadataAsync()
-    // pdfDown.renderPagesAsync({
-    //   mode: "Always"
-    // })
   ]);
-
+  let summary: string;
+  const s = structuredText.find((t) => t.page ===1 && t.body)?.body;
+  if (s && s.length > 500) {
+    summary = s.slice(0,500);
+  } else {
+    summary =structuredText.map((t) => t.body).join("\n").slice(0,500);
+  }
   // for (const r of rendered) {
   //   fs.withWs(
   //     `src/test/__out__/pdfdown/${filename}/rendered/${r.page}.png`,
@@ -610,7 +613,7 @@ async function readAndExtract(path: Unenumerate<typeof pdfChoiceArr>) {
 
 const perf = performance.now();
 
-const x = "Oedipal-Loop-in-Cherokee-Dirt.pdf" as const satisfies Unenumerate<
+const x = "Grokina-Suprema---A-Sardonic-Ode-to-a-Cosmic-Guac-Brandishing-Goddess.pdf" as const satisfies Unenumerate<
   typeof pdfChoiceArr
 >;
 
@@ -639,7 +642,7 @@ readAndExtract(x).then(v => {
 
     const annotRects = annots.map(t => t.rect);
     const offsets = Object.fromEntries(
-      body.map(t => [t.page, [t.offsets[0], t.offsets[1]]] as const).slice(0,100)
+      body.map(t => [t.page, [t.offsets[0], t.offsets[1]]] as const)
     );
     console.log({
       creationDate,

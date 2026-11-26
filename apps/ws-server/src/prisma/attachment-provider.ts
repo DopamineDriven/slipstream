@@ -4,15 +4,17 @@ import { PrismaAttachmentHydrationService } from "@/prisma/attachment-hydration.
 import type { PrismaDbService } from "@slipstream/db/factory";
 import type { $Enums } from "@slipstream/db/node/generated/client";
 import type { AttachmentProviderSingleton } from "@slipstream/types";
+import type { VideoGenValidation } from "@slipstream/video-gen";
 
 export class PrismaAttachmentProviderService extends PrismaAttachmentHydrationService {
   constructor(
     prisma: PrismaDbService,
     extractor: ExtractService,
     logger: LoggerService,
+    videoGen: VideoGenValidation,
     isProd: boolean
   ) {
-    super(prisma, extractor, logger, isProd);
+    super(prisma, extractor, logger, videoGen, isProd);
     this.extractor = extractor;
   }
 
@@ -472,6 +474,7 @@ export class PrismaAttachmentProviderService extends PrismaAttachmentHydrationSe
         image: true,
         document: true,
         imageGenOutput: true,
+        videoGenOutput: true,
         video: true,
         audioGenOutput: true,
         audio: true
@@ -493,6 +496,7 @@ export class PrismaAttachmentProviderService extends PrismaAttachmentHydrationSe
         audio: true,
         imageGenOutput: true,
         video: true,
+        videoGenOutput: true,
         audioGenOutput: true
       }
     });

@@ -39,10 +39,7 @@ export type VideoGenModels =
   | "gemini-omni-flash-preview"
   | "grok-imagine-video"
   | "grok-imagine-video-1.5"
-  | "grok-imagine-video-1.5-lite"
-  | "veo-3.1-fast-generate-preview"
-  | "veo-3.1-generate-preview"
-  | "veo-3.1-lite-generate-preview";
+  | "grok-imagine-video-1.5-lite";
 
 export type PureImageGenModelsByProvider<
   P extends "gpt" | "gemini" | "grok" | "meta",
@@ -111,13 +108,7 @@ export const providerModelImageGenApi = {
 } as const;
 
 export const providerModelVideoGenApi = {
-  gemini: [
-    "gemini-omni-1.1-flash",
-    "gemini-omni-flash-preview",
-    "veo-3.1-generate-preview",
-    "veo-3.1-fast-generate-preview",
-    "veo-3.1-lite-generate-preview"
-  ],
+  gemini: ["gemini-omni-1.1-flash", "gemini-omni-flash-preview"],
   grok: [
     "grok-imagine-video-1.5",
     "grok-imagine-video-1.5-lite",
@@ -1359,103 +1350,3 @@ export function getAllVideoGenProviders() {
 export function getAllAudioGenProviders() {
   return allAudioGenProviders();
 }
-
-export const imgMimeSupportByProvider = {
-  meta: ["image/jpeg", "image/png", "image/webp", "image/gif", "image/x-icon"],
-  grok: ["image/jpeg", "image/png", "image/webp"],
-  openai: ["image/jpeg", "image/png", "image/webp"],
-  vercel: ["image/jpeg", "image/png", "image/webp", "image/svg", "image/gif"],
-  /**
-   * https://ai.google.dev/gemini-api/docs/image-understanding#supported-formats
-   */
-  gemini: ["image/png", "image/jpeg", "image/webp", "image/heic", "image/heif"],
-  anthropic: ["image/jpeg", "image/png", "image/webp", "image/gif"],
-  mistral: ["image/jpeg", "image/png", "image/webp"],
-  cohere: ["image/jpeg", "image/png", "image/webp"],
-  moonshotai: ["image/jpeg", "image/png", "image/webp"],
-  deepseek: ["image/jpeg", "image/png", "image/webp"],
-  zai: ["image/jpeg", "image/png", "image/webp"],
-  alibaba: ["image/jpeg", "image/png", "image/webp"],
-  minimax: ["image/jpeg", "image/png", "image/webp"],
-  sakana: ["image/jpeg", "image/png", "image/webp"]
-} as const;
-
-// direct input -- I have a document conversion pipeline set up
-// that handles office docs -> pdf as a background post-processing task
-// to be handed off to models on the backend, for example
-export const docMimeSupportByProvider = {
-  meta: ["application/pdf"],
-  grok: ["application/pdf", "text/markdown", "text/plain"],
-  openai: ["application/pdf"],
-  vercel: ["application/pdf"],
-  mistral: ["application/pdf"],
-  cohere: ["application/pdf"],
-  moonshotai: ["application/pdf"],
-  deepseek: ["application/pdf"],
-  zai: ["application/pdf"],
-  alibaba: ["application/pdf"],
-  minimax: ["application/pdf"],
-  sakana: ["application/pdf"],
-  /**
-   * https://ai.google.dev/gemini-api/docs/document-processing#technical-details
-   */
-  gemini: ["application/pdf"],
-  anthropic: ["application/pdf", "text/plain", "text/rtf", "text/csv"]
-} as const;
-
-export const audioMimeSupportByProvider = {
-  meta: ["audio/wav", "audio/mpeg"],
-  grok: [],
-  openai: [],
-  vercel: [],
-  mistral: [],
-  cohere: [],
-  moonshotai: [],
-  deepseek: [],
-  zai: [],
-  alibaba: [],
-  minimax: [],
-  sakana: [],
-  /**
-   * https://ai.google.dev/gemini-api/docs/audio#supported-formats
-   */
-  gemini: [
-    "audio/wav",
-    "audio/mp3",
-    "audio/aiff",
-    "audio/aac",
-    "audio/ogg",
-    "audio/flac"
-  ],
-  anthropic: []
-} as const;
-
-export const videoMimeSupportByProvider = {
-  meta: ["video/mp4"],
-  grok: [],
-  mistral: [],
-  cohere: [],
-  openai: ["video/mp4"],
-  vercel: ["video/mp4", "video/mov", "video/avi", "video/webm"],
-  /**
-   * https://ai.google.dev/gemini-api/docs/video-understanding
-   */
-  gemini: [
-    "video/mp4",
-    "video/mpeg",
-    "video/mov",
-    "video/avi",
-    "video/x-flv",
-    "video/mpg",
-    "video/webm",
-    "video/wmv",
-    "video/3gpp"
-  ],
-  moonshotai: ["video/mpeg", "video/mp4"],
-  deepseek: [],
-  zai: [],
-  anthropic: [],
-  alibaba: [],
-  minimax: [],
-  sakana: []
-} as const;

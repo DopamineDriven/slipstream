@@ -2,7 +2,9 @@
   "extends": "@slipstream/tsconfig/node-pkg.json",
   "compilerOptions": {
     "tsBuildInfoFile": "node_modules/.cache/tsbuildinfo.json",
-    "types": ["*"]
+    "types": ["*"],
+    "sourceMap": false,
+    "declarationMap": false
   },
   "include": ["**/*.ts"],
   "exclude": ["node_modules"]

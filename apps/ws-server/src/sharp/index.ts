@@ -1,7 +1,7 @@
-type SharpFactory = typeof import("sharp").default;
+import type { SharpConstructor } from "sharp";
 
 export class SharpService {
-  public readonly sharp: Promise<SharpFactory>;
+  public readonly sharp: Promise<SharpConstructor>;
 
   constructor() {
     this.sharp = import("sharp").then(d => d.default);
@@ -10,12 +10,12 @@ export class SharpService {
   public calcDims(width: number, height: number, maxDimension = 1920) {
     const maxSide = Math.max(width, height);
     if (maxSide <= maxDimension) {
-      return [Math.round(width), Math.round(height)] as const;
+      return [width,height] as const;
     }
     const scaleFactor = maxDimension / maxSide;
     return [
-      Math.max(1, Math.round(width * scaleFactor)),
-      Math.max(1, Math.round(height * scaleFactor))
+      Math.max(1, (width * scaleFactor)),
+      Math.max(1, (height * scaleFactor))
     ] as const;
   }
 

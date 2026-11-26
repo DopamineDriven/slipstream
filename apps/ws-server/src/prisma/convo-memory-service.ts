@@ -1,4 +1,5 @@
 import type { ExtractService } from "@/extract/index.ts";
+import type { LoggerService } from "@/logger/index.ts";
 import type {
   CreateMemoryContextParams,
   CreateMemoryStoreParams,
@@ -12,6 +13,7 @@ import { createId } from "@paralleldrive/cuid2";
 import type { PrismaDbService } from "@slipstream/db/factory";
 import type { $Enums } from "@slipstream/db/node/generated/client";
 import type { ConversationMemoryStoreSingleton, Rm } from "@slipstream/types";
+import type { VideoGenValidation } from "@slipstream/video-gen";
 import {
   claimMemorySection,
   findStaleMemoryClaims,
@@ -26,7 +28,7 @@ import {
   updateMemoryChunkSummary,
   updateMemoryChunkSummaryState
 } from "@slipstream/db/sql-node";
-import type { LoggerService } from "@/logger/index.ts";
+
 /**
  * Rollback vehicle for the claim transaction — throwing is Prisma's only
  * mechanism to abort an interactive transaction. This leg is unreachable
@@ -45,9 +47,10 @@ export class PrismaConversationMemoryService extends PrismaConvoHydrationService
     prisma: PrismaDbService,
     extractor: ExtractService,
     logger: LoggerService,
+    videoGen: VideoGenValidation,
     isProd: boolean
   ) {
-    super(prisma, extractor, logger, isProd);
+    super(prisma, extractor, logger, videoGen, isProd);
   }
 
   // ── BigInt Normalization ─────────────────────────────────────────────

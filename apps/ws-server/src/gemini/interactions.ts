@@ -1,7 +1,10 @@
 import type {
+  GenerationConfig,
   InteractionConfigProps,
+  InteractionConfigVideoGenProps,
   InteractionsInputProps,
-  InteractionStepMap
+  InteractionStepMap,
+  ResponseFormat
 } from "@/gemini/types.ts";
 import type { LoggerService } from "@/logger/index.ts";
 import type { ConversationMemoryVectorService } from "@/memory/vector-store.ts";
@@ -9,7 +12,12 @@ import type { PrismaService } from "@/prisma/index.ts";
 import type { UserStoreVectorService } from "@/store/vector-store.ts";
 import type { Interactions } from "@google/genai";
 import { GeminiWorkupService } from "@/gemini/workup.ts";
-import type { GeminiImgGenModels, MessageSingleton } from "@slipstream/types";
+import { FileState } from "@google/genai";
+import type {
+  GeminiImgGenModels,
+  MessageSingleton,
+  VideoGen
+} from "@slipstream/types";
 
 export class GeminiInteractionsService extends GeminiWorkupService {
   constructor(
@@ -131,7 +139,9 @@ export class GeminiInteractionsService extends GeminiWorkupService {
                     contentArr.push({
                       type: "video",
                       resolution: "ultra_high",
+                      processing: "static",
                       mime_type: mimeType,
+                      name: attachment.filename ?? undefined,
                       uri: fileUri
                     } as const);
                   } else {
@@ -402,6 +412,13 @@ export class GeminiInteractionsService extends GeminiWorkupService {
     } as const;
   }
 
+  protected get omniFamTokenMax() {
+    return {
+      "gemini-omni-1.1-flash": 1048576,
+      "gemini-omni-flash-preview": 1048576
+    } as const;
+  }
+
   private async interactionChat({
     msgs,
     apiKey,
@@ -447,6 +464,138 @@ export class GeminiInteractionsService extends GeminiWorkupService {
     } else if (s === "gemini-3.1-flash-image-preview") {
       return "gemini-3.1-flash-image" as const;
     } else return s;
+  }
+
+  /**
+   * 📹 📹 📹 📹 📹
+   */
+
+  protected async interactionOmni({
+    msgs,
+    apiKey = this.apiKey,
+    keyId,
+    model,
+    videoCounts: _videoCounts,
+    previous_interaction_id,
+    imageCounts: _imgCounts,
+    max_tokens,
+    systemPrompt,
+    videoGenFields: v
+  }: InteractionConfigVideoGenProps) {
+    if (!model || !this.prisma.isGeminiVideoModel(model)) {
+      throw new Error(
+        `incorrect or absent model passed to interactionOmni ${model}`
+      );
+    }
+    let aspect_ratio: VideoGen.Google.Params.AspectRatio;
+    let resolution: VideoGen.Google.Params.Resolution;
+    let duration: VideoGen.Google.Params.Duration;
+    const { counts, intent, setIntent, provider, isConsistent } =
+      this.prisma.videoGen.videoGenJobHelper("gemini", model, v);
+
+    const ar = this.prisma.videoGen.epimerizeAR(
+      this.prisma.videoGen.aspectRatioValidation(provider, model, v)
+    );
+    const reso = this.prisma.videoGen.resolutionValidation(provider, model, v);
+    const dur = this.prisma.videoGen.durationValidation(provider, model, v);
+
+    if (this.prisma.videoGen.geminiValidAspectRatio(ar)) {
+      aspect_ratio = ar;
+    } else {
+      aspect_ratio = "16:9";
+    }
+    if (reso && this.prisma.videoGen.geminiOmniResolution(reso)) {
+      resolution = reso;
+    } else {
+      resolution = "1080p";
+    }
+    if (dur && this.prisma.videoGen.geminiDuration(dur)) {
+      duration = `${dur}` as const;
+    } else {
+      duration = "10";
+    }
+
+    const keyFingerprint = keyId ?? "server";
+
+    const { input } = await this.formatInteractionsHistory(
+      msgs,
+      keyFingerprint,
+      systemPrompt,
+      keyId ?? undefined,
+      apiKey
+    );
+
+    // if (usrMsg) {
+    //   for (const a of usrMsg.attachments) {
+    //     // check cache, pull with `files/${attachmentId}`key, if ACTIVE reconcile video refs, image refs, sourceImage, sourceVideo, etc that way using intent to guide you (100% present and reliable even if unset)
+    //     const f = this.fileRegistry.get(`files/${a.id}`);
+    //     if (f?.uri && f.displayName) {
+    //       if (a.assetType === "VIDEO") {
+    //         if (
+    //           (intent === "edit" || intent === "extend") &&
+    //           counts.sourceVideo === 1 &&
+    //           f.state === FileState.ACTIVE
+    //         ) {
+    //           f;
+    //         }
+    //       }
+    //     }
+    //   }
+    // }
+    // for (const s of input) {
+    //   if (s.type === "user_input" && s.content) {
+    //     for (const v of s.content) {
+    //       if (v.type === "video") {
+    //         v.uri;
+    //       }
+    //     }
+    //   }
+    // }
+    let generation_config: GenerationConfig;
+    if (isConsistent && setIntent) {
+      generation_config = {
+        video_config: { task: intent },
+        tool_choice: "auto",
+        max_output_tokens: max_tokens,
+        thinking_summaries: "auto",
+        thinking_level: this.interactionsThinkingConfig(model)
+      } as const;
+    } else {
+      generation_config = {
+        tool_choice: "auto",
+        max_output_tokens: max_tokens,
+        thinking_summaries: "auto",
+        thinking_level: this.interactionsThinkingConfig(model)
+      };
+    }
+
+    const response_format = [
+      {
+        type: "video",
+        aspect_ratio,
+        resolution,
+        duration,
+        delivery: "inline"
+      },
+      { type: "text", mime_type: "text/plain" },
+      {
+        type: "image",
+        delivery: "inline",
+        aspect_ratio,
+        image_size: "2K",
+        mime_type: "image/jpeg"
+      }
+    ] as const satisfies ResponseFormat;
+
+    return {
+      input,
+      model,
+      store: true,
+      response_format,
+      previous_interaction_id,
+      stream: true,
+      generation_config
+    } satisfies Interactions.CreateModelInteractionParamsStreaming;
   }
 
   /**
@@ -607,7 +756,8 @@ export class GeminiInteractionsService extends GeminiWorkupService {
     imgGenFields,
     ...rest
   }: InteractionConfigProps) {
-    if (!this.prisma.isGeminiModel(model)) throw new Error("non-gemini model passed to interactions api");
+    if (!this.prisma.isGeminiModel(model))
+      throw new Error("non-gemini model passed to interactions api");
     const m = model;
     if (this.isNanoBananaFam(m) && typeof imgGenFields !== "undefined") {
       return await this.interactionNanoBananas({

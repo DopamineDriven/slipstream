@@ -120,6 +120,9 @@
     "ws": "catalog:ws"
   },
   "devDependencies": {
+    "@d0paminedriven/audiodown": "catalog:dd",
+    "@d0paminedriven/pdfdown": "catalog:dd",
+    "@d0paminedriven/videodown": "catalog:dd",
     "@slipstream/eslint-config": "workspace:*",
     "@slipstream/prettier-config": "workspace:*",
     "@slipstream/tsconfig": "workspace:*",

@@ -54,9 +54,14 @@ export const ModelName = {
   Account: 'Account',
   Attachment: 'Attachment',
   ImageMetadata: 'ImageMetadata',
+  OriginalImageMetadata: 'OriginalImageMetadata',
   VideoMetadata: 'VideoMetadata',
+  OriginalVideoMetadata: 'OriginalVideoMetadata',
   AudioMetadata: 'AudioMetadata',
+  OriginalAudioMetadata: 'OriginalAudioMetadata',
   DocumentMetadata: 'DocumentMetadata',
+  OriginalDocumentMetadata: 'OriginalDocumentMetadata',
+  AudioRef: 'AudioRef',
   AudioGenJob: 'AudioGenJob',
   AudioGenOutput: 'AudioGenOutput',
   CliConfig: 'CliConfig',
@@ -64,14 +69,18 @@ export const ModelName = {
   Conversation: 'Conversation',
   ConversationSettings: 'ConversationSettings',
   Dictation: 'Dictation',
+  DocumentRef: 'DocumentRef',
+  ImageRef: 'ImageRef',
   ImageGenJob: 'ImageGenJob',
   ImageGenOutput: 'ImageGenOutput',
   InlineImageGenOutput: 'InlineImageGenOutput',
+  Keyframe: 'Keyframe',
   ConversationMemoryStore: 'ConversationMemoryStore',
   ConversationMemoryContext: 'ConversationMemoryContext',
   ConversationMemoryChunk: 'ConversationMemoryChunk',
   Message: 'Message',
   MessageBlock: 'MessageBlock',
+  Poster: 'Poster',
   Profile: 'Profile',
   AttachmentProvider: 'AttachmentProvider',
   ProviderStore: 'ProviderStore',
@@ -85,7 +94,11 @@ export const ModelName = {
   UserStoreDoc: 'UserStoreDoc',
   UserStoreDocAnnot: 'UserStoreDocAnnot',
   UserStoreDocChunk: 'UserStoreDocChunk',
-  Verification: 'Verification'
+  Verification: 'Verification',
+  VideoRef: 'VideoRef',
+  VideoTrim: 'VideoTrim',
+  VideoGenJob: 'VideoGenJob',
+  VideoGenOutput: 'VideoGenOutput'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -163,6 +176,8 @@ export const AttachmentScalarFieldEnum = {
   compatStatus: 'compatStatus',
   compatReadyAt: 'compatReadyAt',
   compatCdnUrl: 'compatCdnUrl',
+  compatFilename: 'compatFilename',
+  compatSize: 'compatSize',
   bucket: 'bucket',
   key: 'key',
   versionId: 'versionId',
@@ -185,7 +200,9 @@ export const AttachmentScalarFieldEnum = {
   deletedAt: 'deletedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
-  messageBlockId: 'messageBlockId'
+  messageBlockId: 'messageBlockId',
+  parentAttachmentId: 'parentAttachmentId',
+  rootAttachmentId: 'rootAttachmentId'
 } as const
 
 export type AttachmentScalarFieldEnum = (typeof AttachmentScalarFieldEnum)[keyof typeof AttachmentScalarFieldEnum]
@@ -218,6 +235,33 @@ export const ImageMetadataScalarFieldEnum = {
 export type ImageMetadataScalarFieldEnum = (typeof ImageMetadataScalarFieldEnum)[keyof typeof ImageMetadataScalarFieldEnum]
 
 
+export const OriginalImageMetadataScalarFieldEnum = {
+  attachmentId: 'attachmentId',
+  format: 'format',
+  width: 'width',
+  height: 'height',
+  aspectRatio: 'aspectRatio',
+  frames: 'frames',
+  hasAlpha: 'hasAlpha',
+  animated: 'animated',
+  orientation: 'orientation',
+  colorSpace: 'colorSpace',
+  colorModel: 'colorModel',
+  exifDateTimeOriginal: 'exifDateTimeOriginal',
+  cameraMake: 'cameraMake',
+  cameraModel: 'cameraModel',
+  lensModel: 'lensModel',
+  gpsLat: 'gpsLat',
+  gpsLon: 'gpsLon',
+  dominantColorHex: 'dominantColorHex',
+  iccProfile: 'iccProfile',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type OriginalImageMetadataScalarFieldEnum = (typeof OriginalImageMetadataScalarFieldEnum)[keyof typeof OriginalImageMetadataScalarFieldEnum]
+
+
 export const VideoMetadataScalarFieldEnum = {
   attachmentId: 'attachmentId',
   format: 'format',
@@ -232,6 +276,7 @@ export const VideoMetadataScalarFieldEnum = {
   resolution: 'resolution',
   orientation: 'orientation',
   rotation: 'rotation',
+  waveformPeaks: 'waveformPeaks',
   thumbnailCount: 'thumbnailCount',
   keyframeTimes: 'keyframeTimes',
   createdAt: 'createdAt',
@@ -239,6 +284,30 @@ export const VideoMetadataScalarFieldEnum = {
 } as const
 
 export type VideoMetadataScalarFieldEnum = (typeof VideoMetadataScalarFieldEnum)[keyof typeof VideoMetadataScalarFieldEnum]
+
+
+export const OriginalVideoMetadataScalarFieldEnum = {
+  attachmentId: 'attachmentId',
+  format: 'format',
+  width: 'width',
+  height: 'height',
+  aspectRatio: 'aspectRatio',
+  duration: 'duration',
+  frameRate: 'frameRate',
+  bitrate: 'bitrate',
+  codec: 'codec',
+  hasAudio: 'hasAudio',
+  resolution: 'resolution',
+  orientation: 'orientation',
+  rotation: 'rotation',
+  waveformPeaks: 'waveformPeaks',
+  thumbnailCount: 'thumbnailCount',
+  keyframeTimes: 'keyframeTimes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type OriginalVideoMetadataScalarFieldEnum = (typeof OriginalVideoMetadataScalarFieldEnum)[keyof typeof OriginalVideoMetadataScalarFieldEnum]
 
 
 export const AudioMetadataScalarFieldEnum = {
@@ -262,6 +331,27 @@ export const AudioMetadataScalarFieldEnum = {
 export type AudioMetadataScalarFieldEnum = (typeof AudioMetadataScalarFieldEnum)[keyof typeof AudioMetadataScalarFieldEnum]
 
 
+export const OriginalAudioMetadataScalarFieldEnum = {
+  attachmentId: 'attachmentId',
+  format: 'format',
+  duration: 'duration',
+  bitrate: 'bitrate',
+  sampleRate: 'sampleRate',
+  channels: 'channels',
+  codec: 'codec',
+  title: 'title',
+  artist: 'artist',
+  album: 'album',
+  year: 'year',
+  genre: 'genre',
+  waveformPeaks: 'waveformPeaks',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type OriginalAudioMetadataScalarFieldEnum = (typeof OriginalAudioMetadataScalarFieldEnum)[keyof typeof OriginalAudioMetadataScalarFieldEnum]
+
+
 export const DocumentMetadataScalarFieldEnum = {
   attachmentId: 'attachmentId',
   format: 'format',
@@ -279,11 +369,73 @@ export const DocumentMetadataScalarFieldEnum = {
   encoding: 'encoding',
   lineCount: 'lineCount',
   textPreview: 'textPreview',
+  pageWidth: 'pageWidth',
+  pageHeight: 'pageHeight',
+  paperSize: 'paperSize',
+  pageSizeUniform: 'pageSizeUniform',
+  imageCount: 'imageCount',
+  annotCount: 'annotCount',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type DocumentMetadataScalarFieldEnum = (typeof DocumentMetadataScalarFieldEnum)[keyof typeof DocumentMetadataScalarFieldEnum]
+
+
+export const OriginalDocumentMetadataScalarFieldEnum = {
+  attachmentId: 'attachmentId',
+  format: 'format',
+  pageCount: 'pageCount',
+  wordCount: 'wordCount',
+  language: 'language',
+  title: 'title',
+  author: 'author',
+  subject: 'subject',
+  keywords: 'keywords',
+  pdfVersion: 'pdfVersion',
+  isEncrypted: 'isEncrypted',
+  isSearchable: 'isSearchable',
+  isLinearized: 'isLinearized',
+  encoding: 'encoding',
+  lineCount: 'lineCount',
+  textPreview: 'textPreview',
+  pageWidth: 'pageWidth',
+  pageHeight: 'pageHeight',
+  paperSize: 'paperSize',
+  pageSizeUniform: 'pageSizeUniform',
+  imageCount: 'imageCount',
+  annotCount: 'annotCount',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type OriginalDocumentMetadataScalarFieldEnum = (typeof OriginalDocumentMetadataScalarFieldEnum)[keyof typeof OriginalDocumentMetadataScalarFieldEnum]
+
+
+export const AudioRefScalarFieldEnum = {
+  id: 'id',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  videoGenJobId: 'videoGenJobId',
+  ordinal: 'ordinal',
+  cdnUrl: 'cdnUrl',
+  compatCdnUrl: 'compatCdnUrl',
+  compatMime: 'compatMime',
+  designation: 'designation',
+  type: 'type',
+  attachmentId: 'attachmentId',
+  sourceBatchId: 'sourceBatchId',
+  name: 'name',
+  mime: 'mime',
+  generatingModel: 'generatingModel',
+  generatingProvider: 'generatingProvider',
+  facilitatingProvider: 'facilitatingProvider',
+  facilitatingModel: 'facilitatingModel',
+  voiceId: 'voiceId',
+  playbackDuration: 'playbackDuration'
+} as const
+
+export type AudioRefScalarFieldEnum = (typeof AudioRefScalarFieldEnum)[keyof typeof AudioRefScalarFieldEnum]
 
 
 export const AudioGenJobScalarFieldEnum = {
@@ -426,6 +578,63 @@ export const DictationScalarFieldEnum = {
 export type DictationScalarFieldEnum = (typeof DictationScalarFieldEnum)[keyof typeof DictationScalarFieldEnum]
 
 
+export const DocumentRefScalarFieldEnum = {
+  id: 'id',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  videoGenJobId: 'videoGenJobId',
+  audioGenJobId: 'audioGenJobId',
+  imageGenJobId: 'imageGenJobId',
+  ordinal: 'ordinal',
+  cdnUrl: 'cdnUrl',
+  compatCdnUrl: 'compatCdnUrl',
+  compatMime: 'compatMime',
+  designation: 'designation',
+  attachmentId: 'attachmentId',
+  sourceBatchId: 'sourceBatchId',
+  name: 'name',
+  mime: 'mime',
+  generatingModel: 'generatingModel',
+  generatingProvider: 'generatingProvider',
+  facilitatingProvider: 'facilitatingProvider',
+  facilitatingModel: 'facilitatingModel'
+} as const
+
+export type DocumentRefScalarFieldEnum = (typeof DocumentRefScalarFieldEnum)[keyof typeof DocumentRefScalarFieldEnum]
+
+
+export const ImageRefScalarFieldEnum = {
+  id: 'id',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  videoGenJobId: 'videoGenJobId',
+  imageGenJobId: 'imageGenJobId',
+  audioGenJobId: 'audioGenJobId',
+  ordinal: 'ordinal',
+  cdnUrl: 'cdnUrl',
+  width: 'width',
+  height: 'height',
+  compatCdnUrl: 'compatCdnUrl',
+  compatWidth: 'compatWidth',
+  compatHeight: 'compatHeight',
+  compatMime: 'compatMime',
+  compatAspectRatio: 'compatAspectRatio',
+  designation: 'designation',
+  attachmentId: 'attachmentId',
+  sourceBatchId: 'sourceBatchId',
+  name: 'name',
+  aspectRatio: 'aspectRatio',
+  resolution: 'resolution',
+  mime: 'mime',
+  generatingModel: 'generatingModel',
+  generatingProvider: 'generatingProvider',
+  facilitatingProvider: 'facilitatingProvider',
+  facilitatingModel: 'facilitatingModel'
+} as const
+
+export type ImageRefScalarFieldEnum = (typeof ImageRefScalarFieldEnum)[keyof typeof ImageRefScalarFieldEnum]
+
+
 export const ImageGenJobScalarFieldEnum = {
   id: 'id',
   requestMessageId: 'requestMessageId',
@@ -508,6 +717,31 @@ export const InlineImageGenOutputScalarFieldEnum = {
 } as const
 
 export type InlineImageGenOutputScalarFieldEnum = (typeof InlineImageGenOutputScalarFieldEnum)[keyof typeof InlineImageGenOutputScalarFieldEnum]
+
+
+export const KeyframeScalarFieldEnum = {
+  id: 'id',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  videoGenJobId: 'videoGenJobId',
+  ordinal: 'ordinal',
+  tick: 'tick',
+  cdnUrl: 'cdnUrl',
+  compatCdnUrl: 'compatCdnUrl',
+  width: 'width',
+  height: 'height',
+  compatWidth: 'compatWidth',
+  compatHeight: 'compatHeight',
+  aspectRatio: 'aspectRatio',
+  compatAspectRatio: 'compatAspectRatio',
+  mime: 'mime',
+  compatMime: 'compatMime',
+  attachmentId: 'attachmentId',
+  sourceBatchId: 'sourceBatchId',
+  name: 'name'
+} as const
+
+export type KeyframeScalarFieldEnum = (typeof KeyframeScalarFieldEnum)[keyof typeof KeyframeScalarFieldEnum]
 
 
 export const ConversationMemoryStoreScalarFieldEnum = {
@@ -653,6 +887,25 @@ export const MessageBlockScalarFieldEnum = {
 } as const
 
 export type MessageBlockScalarFieldEnum = (typeof MessageBlockScalarFieldEnum)[keyof typeof MessageBlockScalarFieldEnum]
+
+
+export const PosterScalarFieldEnum = {
+  id: 'id',
+  attachmentId: 'attachmentId',
+  purpose: 'purpose',
+  source: 'source',
+  timestampMs: 'timestampMs',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  cdnUrl: 'cdnUrl',
+  width: 'width',
+  height: 'height',
+  generatingModel: 'generatingModel',
+  generatingProvider: 'generatingProvider',
+  facilitatingModel: 'facilitatingModel'
+} as const
+
+export type PosterScalarFieldEnum = (typeof PosterScalarFieldEnum)[keyof typeof PosterScalarFieldEnum]
 
 
 export const ProfileScalarFieldEnum = {
@@ -934,6 +1187,118 @@ export const VerificationScalarFieldEnum = {
 } as const
 
 export type VerificationScalarFieldEnum = (typeof VerificationScalarFieldEnum)[keyof typeof VerificationScalarFieldEnum]
+
+
+export const VideoRefScalarFieldEnum = {
+  id: 'id',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  videoGenJobId: 'videoGenJobId',
+  imageGenJobId: 'imageGenJobId',
+  ordinal: 'ordinal',
+  start_offset: 'start_offset',
+  end_offset: 'end_offset',
+  cdnUrl: 'cdnUrl',
+  width: 'width',
+  height: 'height',
+  compatCdnUrl: 'compatCdnUrl',
+  compatWidth: 'compatWidth',
+  compatHeight: 'compatHeight',
+  compatMime: 'compatMime',
+  compatAspectRatio: 'compatAspectRatio',
+  attachmentId: 'attachmentId',
+  sourceBatchId: 'sourceBatchId',
+  name: 'name',
+  aspectRatio: 'aspectRatio',
+  resolution: 'resolution',
+  mime: 'mime',
+  playbackDuration: 'playbackDuration',
+  designation: 'designation',
+  fps: 'fps',
+  generatingModel: 'generatingModel',
+  generatingProvider: 'generatingProvider',
+  facilitatingProvider: 'facilitatingProvider',
+  facilitatingModel: 'facilitatingModel'
+} as const
+
+export type VideoRefScalarFieldEnum = (typeof VideoRefScalarFieldEnum)[keyof typeof VideoRefScalarFieldEnum]
+
+
+export const VideoTrimScalarFieldEnum = {
+  id: 'id',
+  attachmentId: 'attachmentId',
+  startOffsetUs: 'startOffsetUs',
+  endOffsetUs: 'endOffsetUs',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type VideoTrimScalarFieldEnum = (typeof VideoTrimScalarFieldEnum)[keyof typeof VideoTrimScalarFieldEnum]
+
+
+export const VideoGenJobScalarFieldEnum = {
+  id: 'id',
+  requestMessageId: 'requestMessageId',
+  provider: 'provider',
+  requestedModel: 'requestedModel',
+  actualModel: 'actualModel',
+  userId: 'userId',
+  userKeyId: 'userKeyId',
+  keyFingerprint: 'keyFingerprint',
+  prompt: 'prompt',
+  systemPrompt: 'systemPrompt',
+  requestedMode: 'requestedMode',
+  setIntent: 'setIntent',
+  actualMode: 'actualMode',
+  sourceBatchId: 'sourceBatchId',
+  sourceVideoRefId: 'sourceVideoRefId',
+  sourceImageRefId: 'sourceImageRefId',
+  firstFrameRefId: 'firstFrameRefId',
+  lastFrameRefId: 'lastFrameRefId',
+  requestedAspectRatio: 'requestedAspectRatio',
+  actualAspectRatio: 'actualAspectRatio',
+  requestedResolution: 'requestedResolution',
+  actualResolution: 'actualResolution',
+  requestedDurationSeconds: 'requestedDurationSeconds',
+  playbackDurationMs: 'playbackDurationMs',
+  generationDurationMs: 'generationDurationMs',
+  uploadDurationMs: 'uploadDurationMs',
+  stage: 'stage',
+  progress: 'progress',
+  usage: 'usage',
+  costUsdTicks: 'costUsdTicks',
+  providerJobId: 'providerJobId',
+  error: 'error',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type VideoGenJobScalarFieldEnum = (typeof VideoGenJobScalarFieldEnum)[keyof typeof VideoGenJobScalarFieldEnum]
+
+
+export const VideoGenOutputScalarFieldEnum = {
+  id: 'id',
+  jobId: 'jobId',
+  attachmentId: 'attachmentId',
+  posterId: 'posterId',
+  kind: 'kind',
+  mime: 'mime',
+  ext: 'ext',
+  content: 'content',
+  provider: 'provider',
+  cdnUrl: 'cdnUrl',
+  width: 'width',
+  height: 'height',
+  posterCdnUrl: 'posterCdnUrl',
+  posterWidth: 'posterWidth',
+  posterHeight: 'posterHeight',
+  generatingModel: 'generatingModel',
+  facilitatingModel: 'facilitatingModel',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type VideoGenOutputScalarFieldEnum = (typeof VideoGenOutputScalarFieldEnum)[keyof typeof VideoGenOutputScalarFieldEnum]
 
 
 export const SortOrder = {

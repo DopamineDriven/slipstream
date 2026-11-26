@@ -35,6 +35,7 @@ export type VideoMetadataAvgAggregateOutputType = {
   bitrate: number | null
   orientation: number | null
   rotation: number | null
+  waveformPeaks: number | null
   thumbnailCount: number | null
   keyframeTimes: number | null
 }
@@ -48,6 +49,7 @@ export type VideoMetadataSumAggregateOutputType = {
   bitrate: number | null
   orientation: number | null
   rotation: number | null
+  waveformPeaks: number[]
   thumbnailCount: number | null
   keyframeTimes: number[]
 }
@@ -104,6 +106,7 @@ export type VideoMetadataCountAggregateOutputType = {
   resolution: number
   orientation: number
   rotation: number
+  waveformPeaks: number
   thumbnailCount: number
   keyframeTimes: number
   createdAt: number
@@ -121,6 +124,7 @@ export type VideoMetadataAvgAggregateInputType = {
   bitrate?: true
   orientation?: true
   rotation?: true
+  waveformPeaks?: true
   thumbnailCount?: true
   keyframeTimes?: true
 }
@@ -134,6 +138,7 @@ export type VideoMetadataSumAggregateInputType = {
   bitrate?: true
   orientation?: true
   rotation?: true
+  waveformPeaks?: true
   thumbnailCount?: true
   keyframeTimes?: true
 }
@@ -190,6 +195,7 @@ export type VideoMetadataCountAggregateInputType = {
   resolution?: true
   orientation?: true
   rotation?: true
+  waveformPeaks?: true
   thumbnailCount?: true
   keyframeTimes?: true
   createdAt?: true
@@ -297,6 +303,7 @@ export type VideoMetadataGroupByOutputType = {
   resolution: string | null
   orientation: number | null
   rotation: number | null
+  waveformPeaks: number[]
   thumbnailCount: number | null
   keyframeTimes: number[]
   createdAt: Date
@@ -329,10 +336,10 @@ export type VideoMetadataWhereInput = {
   NOT?: Prisma.VideoMetadataWhereInput | Prisma.VideoMetadataWhereInput[]
   attachmentId?: Prisma.StringFilter<"VideoMetadata"> | string
   format?: Prisma.StringFilter<"VideoMetadata"> | string
-  width?: Prisma.IntFilter<"VideoMetadata"> | number
-  height?: Prisma.IntFilter<"VideoMetadata"> | number
+  width?: Prisma.FloatFilter<"VideoMetadata"> | number
+  height?: Prisma.FloatFilter<"VideoMetadata"> | number
   aspectRatio?: Prisma.FloatNullableFilter<"VideoMetadata"> | number | null
-  duration?: Prisma.IntFilter<"VideoMetadata"> | number
+  duration?: Prisma.FloatFilter<"VideoMetadata"> | number
   frameRate?: Prisma.FloatNullableFilter<"VideoMetadata"> | number | null
   bitrate?: Prisma.IntNullableFilter<"VideoMetadata"> | number | null
   codec?: Prisma.StringNullableFilter<"VideoMetadata"> | string | null
@@ -340,8 +347,9 @@ export type VideoMetadataWhereInput = {
   resolution?: Prisma.StringNullableFilter<"VideoMetadata"> | string | null
   orientation?: Prisma.IntNullableFilter<"VideoMetadata"> | number | null
   rotation?: Prisma.IntNullableFilter<"VideoMetadata"> | number | null
+  waveformPeaks?: Prisma.FloatNullableListFilter<"VideoMetadata">
   thumbnailCount?: Prisma.IntNullableFilter<"VideoMetadata"> | number | null
-  keyframeTimes?: Prisma.IntNullableListFilter<"VideoMetadata">
+  keyframeTimes?: Prisma.FloatNullableListFilter<"VideoMetadata">
   createdAt?: Prisma.DateTimeFilter<"VideoMetadata"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"VideoMetadata"> | Date | string
   attachment?: Prisma.XOR<Prisma.AttachmentScalarRelationFilter, Prisma.AttachmentWhereInput>
@@ -361,6 +369,7 @@ export type VideoMetadataOrderByWithRelationInput = {
   resolution?: Prisma.SortOrderInput | Prisma.SortOrder
   orientation?: Prisma.SortOrderInput | Prisma.SortOrder
   rotation?: Prisma.SortOrderInput | Prisma.SortOrder
+  waveformPeaks?: Prisma.SortOrder
   thumbnailCount?: Prisma.SortOrderInput | Prisma.SortOrder
   keyframeTimes?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -374,10 +383,10 @@ export type VideoMetadataWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.VideoMetadataWhereInput[]
   NOT?: Prisma.VideoMetadataWhereInput | Prisma.VideoMetadataWhereInput[]
   format?: Prisma.StringFilter<"VideoMetadata"> | string
-  width?: Prisma.IntFilter<"VideoMetadata"> | number
-  height?: Prisma.IntFilter<"VideoMetadata"> | number
+  width?: Prisma.FloatFilter<"VideoMetadata"> | number
+  height?: Prisma.FloatFilter<"VideoMetadata"> | number
   aspectRatio?: Prisma.FloatNullableFilter<"VideoMetadata"> | number | null
-  duration?: Prisma.IntFilter<"VideoMetadata"> | number
+  duration?: Prisma.FloatFilter<"VideoMetadata"> | number
   frameRate?: Prisma.FloatNullableFilter<"VideoMetadata"> | number | null
   bitrate?: Prisma.IntNullableFilter<"VideoMetadata"> | number | null
   codec?: Prisma.StringNullableFilter<"VideoMetadata"> | string | null
@@ -385,8 +394,9 @@ export type VideoMetadataWhereUniqueInput = Prisma.AtLeast<{
   resolution?: Prisma.StringNullableFilter<"VideoMetadata"> | string | null
   orientation?: Prisma.IntNullableFilter<"VideoMetadata"> | number | null
   rotation?: Prisma.IntNullableFilter<"VideoMetadata"> | number | null
+  waveformPeaks?: Prisma.FloatNullableListFilter<"VideoMetadata">
   thumbnailCount?: Prisma.IntNullableFilter<"VideoMetadata"> | number | null
-  keyframeTimes?: Prisma.IntNullableListFilter<"VideoMetadata">
+  keyframeTimes?: Prisma.FloatNullableListFilter<"VideoMetadata">
   createdAt?: Prisma.DateTimeFilter<"VideoMetadata"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"VideoMetadata"> | Date | string
   attachment?: Prisma.XOR<Prisma.AttachmentScalarRelationFilter, Prisma.AttachmentWhereInput>
@@ -406,6 +416,7 @@ export type VideoMetadataOrderByWithAggregationInput = {
   resolution?: Prisma.SortOrderInput | Prisma.SortOrder
   orientation?: Prisma.SortOrderInput | Prisma.SortOrder
   rotation?: Prisma.SortOrderInput | Prisma.SortOrder
+  waveformPeaks?: Prisma.SortOrder
   thumbnailCount?: Prisma.SortOrderInput | Prisma.SortOrder
   keyframeTimes?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -423,10 +434,10 @@ export type VideoMetadataScalarWhereWithAggregatesInput = {
   NOT?: Prisma.VideoMetadataScalarWhereWithAggregatesInput | Prisma.VideoMetadataScalarWhereWithAggregatesInput[]
   attachmentId?: Prisma.StringWithAggregatesFilter<"VideoMetadata"> | string
   format?: Prisma.StringWithAggregatesFilter<"VideoMetadata"> | string
-  width?: Prisma.IntWithAggregatesFilter<"VideoMetadata"> | number
-  height?: Prisma.IntWithAggregatesFilter<"VideoMetadata"> | number
+  width?: Prisma.FloatWithAggregatesFilter<"VideoMetadata"> | number
+  height?: Prisma.FloatWithAggregatesFilter<"VideoMetadata"> | number
   aspectRatio?: Prisma.FloatNullableWithAggregatesFilter<"VideoMetadata"> | number | null
-  duration?: Prisma.IntWithAggregatesFilter<"VideoMetadata"> | number
+  duration?: Prisma.FloatWithAggregatesFilter<"VideoMetadata"> | number
   frameRate?: Prisma.FloatNullableWithAggregatesFilter<"VideoMetadata"> | number | null
   bitrate?: Prisma.IntNullableWithAggregatesFilter<"VideoMetadata"> | number | null
   codec?: Prisma.StringNullableWithAggregatesFilter<"VideoMetadata"> | string | null
@@ -434,8 +445,9 @@ export type VideoMetadataScalarWhereWithAggregatesInput = {
   resolution?: Prisma.StringNullableWithAggregatesFilter<"VideoMetadata"> | string | null
   orientation?: Prisma.IntNullableWithAggregatesFilter<"VideoMetadata"> | number | null
   rotation?: Prisma.IntNullableWithAggregatesFilter<"VideoMetadata"> | number | null
+  waveformPeaks?: Prisma.FloatNullableListFilter<"VideoMetadata">
   thumbnailCount?: Prisma.IntNullableWithAggregatesFilter<"VideoMetadata"> | number | null
-  keyframeTimes?: Prisma.IntNullableListFilter<"VideoMetadata">
+  keyframeTimes?: Prisma.FloatNullableListFilter<"VideoMetadata">
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"VideoMetadata"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"VideoMetadata"> | Date | string
 }
@@ -453,6 +465,7 @@ export type VideoMetadataCreateInput = {
   resolution?: string | null
   orientation?: number | null
   rotation?: number | null
+  waveformPeaks?: Prisma.VideoMetadataCreatewaveformPeaksInput | number[]
   thumbnailCount?: number | null
   keyframeTimes?: Prisma.VideoMetadataCreatekeyframeTimesInput | number[]
   createdAt?: Date | string
@@ -474,6 +487,7 @@ export type VideoMetadataUncheckedCreateInput = {
   resolution?: string | null
   orientation?: number | null
   rotation?: number | null
+  waveformPeaks?: Prisma.VideoMetadataCreatewaveformPeaksInput | number[]
   thumbnailCount?: number | null
   keyframeTimes?: Prisma.VideoMetadataCreatekeyframeTimesInput | number[]
   createdAt?: Date | string
@@ -482,10 +496,10 @@ export type VideoMetadataUncheckedCreateInput = {
 
 export type VideoMetadataUpdateInput = {
   format?: Prisma.StringFieldUpdateOperationsInput | string
-  width?: Prisma.IntFieldUpdateOperationsInput | number
-  height?: Prisma.IntFieldUpdateOperationsInput | number
+  width?: Prisma.FloatFieldUpdateOperationsInput | number
+  height?: Prisma.FloatFieldUpdateOperationsInput | number
   aspectRatio?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  duration?: Prisma.IntFieldUpdateOperationsInput | number
+  duration?: Prisma.FloatFieldUpdateOperationsInput | number
   frameRate?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   bitrate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   codec?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -493,6 +507,7 @@ export type VideoMetadataUpdateInput = {
   resolution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   orientation?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   rotation?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  waveformPeaks?: Prisma.VideoMetadataUpdatewaveformPeaksInput | number[]
   thumbnailCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   keyframeTimes?: Prisma.VideoMetadataUpdatekeyframeTimesInput | number[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -503,10 +518,10 @@ export type VideoMetadataUpdateInput = {
 export type VideoMetadataUncheckedUpdateInput = {
   attachmentId?: Prisma.StringFieldUpdateOperationsInput | string
   format?: Prisma.StringFieldUpdateOperationsInput | string
-  width?: Prisma.IntFieldUpdateOperationsInput | number
-  height?: Prisma.IntFieldUpdateOperationsInput | number
+  width?: Prisma.FloatFieldUpdateOperationsInput | number
+  height?: Prisma.FloatFieldUpdateOperationsInput | number
   aspectRatio?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  duration?: Prisma.IntFieldUpdateOperationsInput | number
+  duration?: Prisma.FloatFieldUpdateOperationsInput | number
   frameRate?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   bitrate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   codec?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -514,6 +529,7 @@ export type VideoMetadataUncheckedUpdateInput = {
   resolution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   orientation?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   rotation?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  waveformPeaks?: Prisma.VideoMetadataUpdatewaveformPeaksInput | number[]
   thumbnailCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   keyframeTimes?: Prisma.VideoMetadataUpdatekeyframeTimesInput | number[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -534,6 +550,7 @@ export type VideoMetadataCreateManyInput = {
   resolution?: string | null
   orientation?: number | null
   rotation?: number | null
+  waveformPeaks?: Prisma.VideoMetadataCreatewaveformPeaksInput | number[]
   thumbnailCount?: number | null
   keyframeTimes?: Prisma.VideoMetadataCreatekeyframeTimesInput | number[]
   createdAt?: Date | string
@@ -542,10 +559,10 @@ export type VideoMetadataCreateManyInput = {
 
 export type VideoMetadataUpdateManyMutationInput = {
   format?: Prisma.StringFieldUpdateOperationsInput | string
-  width?: Prisma.IntFieldUpdateOperationsInput | number
-  height?: Prisma.IntFieldUpdateOperationsInput | number
+  width?: Prisma.FloatFieldUpdateOperationsInput | number
+  height?: Prisma.FloatFieldUpdateOperationsInput | number
   aspectRatio?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  duration?: Prisma.IntFieldUpdateOperationsInput | number
+  duration?: Prisma.FloatFieldUpdateOperationsInput | number
   frameRate?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   bitrate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   codec?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -553,6 +570,7 @@ export type VideoMetadataUpdateManyMutationInput = {
   resolution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   orientation?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   rotation?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  waveformPeaks?: Prisma.VideoMetadataUpdatewaveformPeaksInput | number[]
   thumbnailCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   keyframeTimes?: Prisma.VideoMetadataUpdatekeyframeTimesInput | number[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -562,10 +580,10 @@ export type VideoMetadataUpdateManyMutationInput = {
 export type VideoMetadataUncheckedUpdateManyInput = {
   attachmentId?: Prisma.StringFieldUpdateOperationsInput | string
   format?: Prisma.StringFieldUpdateOperationsInput | string
-  width?: Prisma.IntFieldUpdateOperationsInput | number
-  height?: Prisma.IntFieldUpdateOperationsInput | number
+  width?: Prisma.FloatFieldUpdateOperationsInput | number
+  height?: Prisma.FloatFieldUpdateOperationsInput | number
   aspectRatio?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  duration?: Prisma.IntFieldUpdateOperationsInput | number
+  duration?: Prisma.FloatFieldUpdateOperationsInput | number
   frameRate?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   bitrate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   codec?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -573,6 +591,7 @@ export type VideoMetadataUncheckedUpdateManyInput = {
   resolution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   orientation?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   rotation?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  waveformPeaks?: Prisma.VideoMetadataUpdatewaveformPeaksInput | number[]
   thumbnailCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   keyframeTimes?: Prisma.VideoMetadataUpdatekeyframeTimesInput | number[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -584,11 +603,11 @@ export type VideoMetadataNullableScalarRelationFilter = {
   isNot?: Prisma.VideoMetadataWhereInput | null
 }
 
-export type IntNullableListFilter<$PrismaModel = never> = {
-  equals?: number[] | Prisma.ListIntFieldRefInput<$PrismaModel> | null
-  has?: number | Prisma.IntFieldRefInput<$PrismaModel> | null
-  hasEvery?: number[] | Prisma.ListIntFieldRefInput<$PrismaModel>
-  hasSome?: number[] | Prisma.ListIntFieldRefInput<$PrismaModel>
+export type FloatNullableListFilter<$PrismaModel = never> = {
+  equals?: number[] | Prisma.ListFloatFieldRefInput<$PrismaModel> | null
+  has?: number | Prisma.FloatFieldRefInput<$PrismaModel> | null
+  hasEvery?: number[] | Prisma.ListFloatFieldRefInput<$PrismaModel>
+  hasSome?: number[] | Prisma.ListFloatFieldRefInput<$PrismaModel>
   isEmpty?: boolean
 }
 
@@ -606,6 +625,7 @@ export type VideoMetadataCountOrderByAggregateInput = {
   resolution?: Prisma.SortOrder
   orientation?: Prisma.SortOrder
   rotation?: Prisma.SortOrder
+  waveformPeaks?: Prisma.SortOrder
   thumbnailCount?: Prisma.SortOrder
   keyframeTimes?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -621,6 +641,7 @@ export type VideoMetadataAvgOrderByAggregateInput = {
   bitrate?: Prisma.SortOrder
   orientation?: Prisma.SortOrder
   rotation?: Prisma.SortOrder
+  waveformPeaks?: Prisma.SortOrder
   thumbnailCount?: Prisma.SortOrder
   keyframeTimes?: Prisma.SortOrder
 }
@@ -672,6 +693,7 @@ export type VideoMetadataSumOrderByAggregateInput = {
   bitrate?: Prisma.SortOrder
   orientation?: Prisma.SortOrder
   rotation?: Prisma.SortOrder
+  waveformPeaks?: Prisma.SortOrder
   thumbnailCount?: Prisma.SortOrder
   keyframeTimes?: Prisma.SortOrder
 }
@@ -708,8 +730,17 @@ export type VideoMetadataUncheckedUpdateOneWithoutAttachmentNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.VideoMetadataUpdateToOneWithWhereWithoutAttachmentInput, Prisma.VideoMetadataUpdateWithoutAttachmentInput>, Prisma.VideoMetadataUncheckedUpdateWithoutAttachmentInput>
 }
 
+export type VideoMetadataCreatewaveformPeaksInput = {
+  set: number[]
+}
+
 export type VideoMetadataCreatekeyframeTimesInput = {
   set: number[]
+}
+
+export type VideoMetadataUpdatewaveformPeaksInput = {
+  set?: number[]
+  push?: number | number[]
 }
 
 export type VideoMetadataUpdatekeyframeTimesInput = {
@@ -730,6 +761,7 @@ export type VideoMetadataCreateWithoutAttachmentInput = {
   resolution?: string | null
   orientation?: number | null
   rotation?: number | null
+  waveformPeaks?: Prisma.VideoMetadataCreatewaveformPeaksInput | number[]
   thumbnailCount?: number | null
   keyframeTimes?: Prisma.VideoMetadataCreatekeyframeTimesInput | number[]
   createdAt?: Date | string
@@ -749,6 +781,7 @@ export type VideoMetadataUncheckedCreateWithoutAttachmentInput = {
   resolution?: string | null
   orientation?: number | null
   rotation?: number | null
+  waveformPeaks?: Prisma.VideoMetadataCreatewaveformPeaksInput | number[]
   thumbnailCount?: number | null
   keyframeTimes?: Prisma.VideoMetadataCreatekeyframeTimesInput | number[]
   createdAt?: Date | string
@@ -773,10 +806,10 @@ export type VideoMetadataUpdateToOneWithWhereWithoutAttachmentInput = {
 
 export type VideoMetadataUpdateWithoutAttachmentInput = {
   format?: Prisma.StringFieldUpdateOperationsInput | string
-  width?: Prisma.IntFieldUpdateOperationsInput | number
-  height?: Prisma.IntFieldUpdateOperationsInput | number
+  width?: Prisma.FloatFieldUpdateOperationsInput | number
+  height?: Prisma.FloatFieldUpdateOperationsInput | number
   aspectRatio?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  duration?: Prisma.IntFieldUpdateOperationsInput | number
+  duration?: Prisma.FloatFieldUpdateOperationsInput | number
   frameRate?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   bitrate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   codec?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -784,6 +817,7 @@ export type VideoMetadataUpdateWithoutAttachmentInput = {
   resolution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   orientation?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   rotation?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  waveformPeaks?: Prisma.VideoMetadataUpdatewaveformPeaksInput | number[]
   thumbnailCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   keyframeTimes?: Prisma.VideoMetadataUpdatekeyframeTimesInput | number[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -792,10 +826,10 @@ export type VideoMetadataUpdateWithoutAttachmentInput = {
 
 export type VideoMetadataUncheckedUpdateWithoutAttachmentInput = {
   format?: Prisma.StringFieldUpdateOperationsInput | string
-  width?: Prisma.IntFieldUpdateOperationsInput | number
-  height?: Prisma.IntFieldUpdateOperationsInput | number
+  width?: Prisma.FloatFieldUpdateOperationsInput | number
+  height?: Prisma.FloatFieldUpdateOperationsInput | number
   aspectRatio?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  duration?: Prisma.IntFieldUpdateOperationsInput | number
+  duration?: Prisma.FloatFieldUpdateOperationsInput | number
   frameRate?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   bitrate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   codec?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -803,6 +837,7 @@ export type VideoMetadataUncheckedUpdateWithoutAttachmentInput = {
   resolution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   orientation?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   rotation?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  waveformPeaks?: Prisma.VideoMetadataUpdatewaveformPeaksInput | number[]
   thumbnailCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   keyframeTimes?: Prisma.VideoMetadataUpdatekeyframeTimesInput | number[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -825,6 +860,7 @@ export type VideoMetadataSelect<ExtArgs extends runtime.Types.Extensions.Interna
   resolution?: boolean
   orientation?: boolean
   rotation?: boolean
+  waveformPeaks?: boolean
   thumbnailCount?: boolean
   keyframeTimes?: boolean
   createdAt?: boolean
@@ -846,6 +882,7 @@ export type VideoMetadataSelectCreateManyAndReturn<ExtArgs extends runtime.Types
   resolution?: boolean
   orientation?: boolean
   rotation?: boolean
+  waveformPeaks?: boolean
   thumbnailCount?: boolean
   keyframeTimes?: boolean
   createdAt?: boolean
@@ -867,6 +904,7 @@ export type VideoMetadataSelectUpdateManyAndReturn<ExtArgs extends runtime.Types
   resolution?: boolean
   orientation?: boolean
   rotation?: boolean
+  waveformPeaks?: boolean
   thumbnailCount?: boolean
   keyframeTimes?: boolean
   createdAt?: boolean
@@ -888,13 +926,14 @@ export type VideoMetadataSelectScalar = {
   resolution?: boolean
   orientation?: boolean
   rotation?: boolean
+  waveformPeaks?: boolean
   thumbnailCount?: boolean
   keyframeTimes?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type VideoMetadataOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"attachmentId" | "format" | "width" | "height" | "aspectRatio" | "duration" | "frameRate" | "bitrate" | "codec" | "hasAudio" | "resolution" | "orientation" | "rotation" | "thumbnailCount" | "keyframeTimes" | "createdAt" | "updatedAt", ExtArgs["result"]["videoMetadata"]>
+export type VideoMetadataOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"attachmentId" | "format" | "width" | "height" | "aspectRatio" | "duration" | "frameRate" | "bitrate" | "codec" | "hasAudio" | "resolution" | "orientation" | "rotation" | "waveformPeaks" | "thumbnailCount" | "keyframeTimes" | "createdAt" | "updatedAt", ExtArgs["result"]["videoMetadata"]>
 export type VideoMetadataInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   attachment?: boolean | Prisma.AttachmentDefaultArgs<ExtArgs>
 }
@@ -924,6 +963,7 @@ export type $VideoMetadataPayload<ExtArgs extends runtime.Types.Extensions.Inter
     resolution: string | null
     orientation: number | null
     rotation: number | null
+    waveformPeaks: number[]
     thumbnailCount: number | null
     keyframeTimes: number[]
     createdAt: Date
@@ -1354,10 +1394,10 @@ export interface Prisma__VideoMetadataClient<T, Null = never, ExtArgs extends ru
 export interface VideoMetadataFieldRefs {
   readonly attachmentId: Prisma.FieldRef<"VideoMetadata", 'String'>
   readonly format: Prisma.FieldRef<"VideoMetadata", 'String'>
-  readonly width: Prisma.FieldRef<"VideoMetadata", 'Int'>
-  readonly height: Prisma.FieldRef<"VideoMetadata", 'Int'>
+  readonly width: Prisma.FieldRef<"VideoMetadata", 'Float'>
+  readonly height: Prisma.FieldRef<"VideoMetadata", 'Float'>
   readonly aspectRatio: Prisma.FieldRef<"VideoMetadata", 'Float'>
-  readonly duration: Prisma.FieldRef<"VideoMetadata", 'Int'>
+  readonly duration: Prisma.FieldRef<"VideoMetadata", 'Float'>
   readonly frameRate: Prisma.FieldRef<"VideoMetadata", 'Float'>
   readonly bitrate: Prisma.FieldRef<"VideoMetadata", 'Int'>
   readonly codec: Prisma.FieldRef<"VideoMetadata", 'String'>
@@ -1365,8 +1405,9 @@ export interface VideoMetadataFieldRefs {
   readonly resolution: Prisma.FieldRef<"VideoMetadata", 'String'>
   readonly orientation: Prisma.FieldRef<"VideoMetadata", 'Int'>
   readonly rotation: Prisma.FieldRef<"VideoMetadata", 'Int'>
+  readonly waveformPeaks: Prisma.FieldRef<"VideoMetadata", 'Float[]'>
   readonly thumbnailCount: Prisma.FieldRef<"VideoMetadata", 'Int'>
-  readonly keyframeTimes: Prisma.FieldRef<"VideoMetadata", 'Int[]'>
+  readonly keyframeTimes: Prisma.FieldRef<"VideoMetadata", 'Float[]'>
   readonly createdAt: Prisma.FieldRef<"VideoMetadata", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"VideoMetadata", 'DateTime'>
 }

@@ -29,7 +29,7 @@ model Message {
   /// deprecated, use messageBlocks instead
   thinkingText              String?
   /// deprecated, use messageBlocks instead
-  thinkingDuration          Int?
+  thinkingDuration          Float?
   responseOutput            String? // JSON serialized response output
   isImageGen                Boolean                  @default(false)
   messageType               MessageType              @default(TEXT)
@@ -44,6 +44,7 @@ model Message {
   attachments               Attachment[]
   imageGenJob               ImageGenJob?             @relation("ImageGenJobToMessage")
   audioGenJob               AudioGenJob?             @relation("AudioGenJobToMessage")
+  videoGenJob               VideoGenJob?             @relation("VideoGenJobToMessage")
   conversation              Conversation             @relation(fields: [conversationId], references: [id], onDelete: Cascade)
   conversationMemoryChunk   ConversationMemoryChunk? @relation(fields: [conversationMemoryChunkId], references: [id], onDelete: SetNull)
   dictationJobs             Dictation[]              @relation("MessageDictation")

@@ -472,14 +472,6 @@ export type UserStoreDocAnnotOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
-export type FloatNullableListFilter<$PrismaModel = never> = {
-  equals?: number[] | Prisma.ListFloatFieldRefInput<$PrismaModel> | null
-  has?: number | Prisma.FloatFieldRefInput<$PrismaModel> | null
-  hasEvery?: number[] | Prisma.ListFloatFieldRefInput<$PrismaModel>
-  hasSome?: number[] | Prisma.ListFloatFieldRefInput<$PrismaModel>
-  isEmpty?: boolean
-}
-
 export type UserStoreDocAnnotCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   docId?: Prisma.SortOrder

@@ -143,6 +143,7 @@ build_targeted() {
         "@slipstream/types"
         "@slipstream/audio-metadata"
         "@slipstream/cli"
+        "@slipstream/video-gen"
         "@slipstream/img-gen"
         "@slipstream/storage-s3"
         "@slipstream/ws-server"
