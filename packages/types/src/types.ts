@@ -2,7 +2,9 @@ import type { SerializeBigInt } from "@/utils.ts";
 import type {
   Account,
   Attachment,
+  AttachmentBlock,
   AttachmentProvider,
+  Audio,
   AudioGenJob,
   AudioGenOutput,
   AudioMetadata,
@@ -15,8 +17,10 @@ import type {
   ConversationMemoryStore,
   ConversationSettings,
   Dictation,
+  Document,
   DocumentMetadata,
   DocumentRef,
+  Image,
   ImageGenJob,
   ImageGenOutput,
   ImageMetadata,
@@ -42,6 +46,7 @@ import type {
   UserStoreDoc,
   UserStoreDocAnnot,
   UserStoreDocChunk,
+  Video,
   VideoGenJob,
   VideoGenOutput,
   VideoMetadata,
@@ -63,6 +68,34 @@ export interface UserSingleton<T extends boolean = false> extends User {
   cliConfig?: CliConfigSingleton<T>;
   cliConversationActivity?: CliConversationActivitySingleton<T>[];
   dictationJobs?: DictationSingleton<T>[];
+}
+
+export interface AttachmentBlockSingleton<
+  T extends boolean = false
+> extends SerializeBigInt<AttachmentBlock, T> {
+  attachment?: AttachmentSingleton<T>;
+  audio?: AudioSingleton<T>;
+  document?: DocumentSingleton<T>;
+  image?: ImageSingleton<T>;
+  video?: VideoSingleton<T>;
+}
+
+export interface AudioSingleton<T extends boolean = false> extends Audio {
+  attBlock?: AttachmentBlockSingleton<T>;
+  poster?: PosterSingleton<T>;
+}
+
+export interface DocumentSingleton<T extends boolean = false> extends Document {
+  attBlock?: AttachmentBlockSingleton<T>;
+}
+
+export interface ImageSingleton<T extends boolean = false> extends Image {
+  attBlock?: AttachmentBlockSingleton<T>;
+}
+
+export interface VideoSingleton<T extends boolean = false> extends Video {
+  attBlock?: AttachmentBlockSingleton<T>;
+  poster?: PosterSingleton<T>;
 }
 
 export interface AudioRefSingleton<T extends boolean = false> extends AudioRef {
@@ -123,6 +156,8 @@ export interface CliConversationActivitySingleton<
 export interface PosterSingleton<T extends boolean = false> extends Poster {
   attachment?: AttachmentSingleton<T>;
   videoGenOutput?: VideoGenOutputSingleton<T>;
+  video?: VideoSingleton<T>;
+  audio?: AudioSingleton<T>;
 }
 
 export interface SessionSingleton<T extends boolean = false> extends Session {
@@ -217,13 +252,13 @@ export interface UserStoreDocChunkSingleton<
   doc?: UserStoreDocSingleton<T>;
 }
 
-export interface AudioSingleton extends AudioMetadata {}
+export interface AudioMetadataSingleton extends AudioMetadata {}
 export interface OriginalAudioSingleton extends OriginalAudioMetadata {}
-export interface DocumentSingleton extends DocumentMetadata {}
+export interface DocumentMetadataSingleton extends DocumentMetadata {}
 export interface OriginalDocumentSingleton extends OriginalDocumentMetadata {}
-export interface ImageSingleton extends ImageMetadata {}
+export interface ImageMetadataSingleton extends ImageMetadata {}
 export interface OriginalImageSingleton extends OriginalImageMetadata {}
-export interface VideoSingleton extends VideoMetadata {}
+export interface VideoMetadataSingleton extends VideoMetadata {}
 export interface OriginalVideoSingleton extends OriginalVideoMetadata {}
 
 export interface AttachmentProviderSingleton<
@@ -316,13 +351,13 @@ export interface AttachmentSingleton<
 > extends SerializeBigInt<Attachment, T> {
   providerLinks?: AttachmentProviderSingleton<T>[];
   providerStoreDocs?: ProviderStoreDocumentSingleton<T>[];
-  image: ImageSingleton | null;
+  image: ImageMetadataSingleton | null;
   originalImage: OriginalImageSingleton | null;
-  document: DocumentSingleton | null;
+  document: DocumentMetadataSingleton | null;
   originalDocument: OriginalDocumentSingleton | null;
-  audio: AudioSingleton | null;
+  audio: AudioMetadataSingleton | null;
   originalAudio: OriginalAudioSingleton | null;
-  video: VideoSingleton | null;
+  video: VideoMetadataSingleton | null;
   originalVideo: OriginalVideoSingleton | null;
   imageGenOutput: ImageGenOutputSingleton<T> | null;
   audioGenOutput: AudioGenOutputSingleton<T> | null;
@@ -343,6 +378,7 @@ export interface AttachmentSingleton<
   childAttachments?: AttachmentSingleton<T>[];
   derivedAttachments?: AttachmentSingleton<T>[];
   rootAttachment?: AttachmentSingleton<T>;
+  attBlocks?: AttachmentBlockSingleton<T>[];
 }
 
 export interface UserKeySingleton<T extends boolean = false> extends UserKey {

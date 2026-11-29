@@ -47,6 +47,11 @@ export { Prisma }
  */
 export type Account = Prisma.AccountModel
 /**
+ * Model AttachmentBlock
+ * 
+ */
+export type AttachmentBlock = Prisma.AttachmentBlockModel
+/**
  * Model Attachment
  * 
  */
@@ -97,6 +102,11 @@ export type OriginalDocumentMetadata = Prisma.OriginalDocumentMetadataModel
  */
 export type AudioRef = Prisma.AudioRefModel
 /**
+ * Model Audio
+ * 
+ */
+export type Audio = Prisma.AudioModel
+/**
  * Model AudioGenJob
  * 
  */
@@ -137,10 +147,20 @@ export type Dictation = Prisma.DictationModel
  */
 export type DocumentRef = Prisma.DocumentRefModel
 /**
+ * Model Document
+ * 
+ */
+export type Document = Prisma.DocumentModel
+/**
  * Model ImageRef
  * 
  */
 export type ImageRef = Prisma.ImageRefModel
+/**
+ * Model Image
+ * 
+ */
+export type Image = Prisma.ImageModel
 /**
  * Model ImageGenJob
  * 
@@ -271,6 +291,11 @@ export type VideoRef = Prisma.VideoRefModel
  * 
  */
 export type VideoTrim = Prisma.VideoTrimModel
+/**
+ * Model Video
+ * 
+ */
+export type Video = Prisma.VideoModel
 /**
  * Model VideoGenJob
  * 

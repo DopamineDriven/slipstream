@@ -58,31 +58,24 @@ enum DocumentPaperSize {
 
 model Document {
   id           String  @id @default(cuid(2))
+  attBlockId      String          @unique
   attachmentId String?
   format       String
+    cdnUrl         String
   pageCount    Int?
   wordCount    Int?
   language     String? // ISO 639-1 code
-
-  /// Document-specific
   title    String?
   author   String?
   subject  String?
   keywords String[] // array of keywords
-
-  /// For PDFs
   pdfVersion   String? // "1.4", "1.7", etc.
   isEncrypted  Boolean  @default(false)
   isSearchable Boolean  @default(true) // has text layer
   isLinearized Boolean?
-
-  /// For text documents
   encoding  String? // UTF-8, etc.
   lineCount Int?
-
-  /// Extracted text preview (first ~500 chars)
   textPreview String? @db.Text
-
   pageWidth       Float?
   pageHeight      Float?
   paperSize       DocumentPaperSize @default(UNKNOWN)
@@ -92,8 +85,7 @@ model Document {
 
   createdAt  DateTime    @default(now())
   updatedAt  DateTime    @updatedAt
-  attachment Attachment? @relation("DocumentsToAttachment", fields: [attachmentId], references: [id], onDelete: SetNull)
-
+  attBlock        AttachmentBlock @relation(fields: [attBlockId], references: [id], onDelete: Cascade)
   @@index([pageCount])
   @@index([language])
   @@index([format])

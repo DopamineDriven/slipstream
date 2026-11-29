@@ -8,8 +8,8 @@ import type {
   KeyframeSingleton,
   OriginalVideoSingleton,
   VideoGenOutputSingleton,
-  VideoRefSingleton,
-  VideoSingleton
+  VideoMetadataSingleton,
+  VideoRefSingleton
 } from "@/types.ts";
 import type { DX, Repeater, Rm, UTR } from "@/utils.ts";
 import type { VideoGen } from "@/video/index.ts";
@@ -219,7 +219,7 @@ export type AIChatResponseVideoGenSubFields = DX<
       | "attachmentId"
     > | null;
     video: Rm<
-      VideoSingleton,
+      VideoMetadataSingleton,
       "attachmentId" | "createdAt" | "updatedAt"
     > | null;
     originalVideo: Rm<

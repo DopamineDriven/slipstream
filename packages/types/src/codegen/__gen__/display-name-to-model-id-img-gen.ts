@@ -1,8 +1,15 @@
 export const displayNameToModelIdImgGen = {
   openai: {
+    "GPT-6.2 Sol Healthcare": "gpt-6.2-sol-healthcare",
+    "GPT-6.2 Sol": "gpt-6.2-sol",
+    "GPT-6.2 Astra Healthcare": "gpt-6.2-astra-healthcare",
+    "GPT-6.2 Astra": "gpt-6.2-astra",
+    "GPT-6.1 Terra": "gpt-6.1-terra",
+    "GPT-6.1 Sol Healthcare": "gpt-6.1-sol-healthcare",
     "GPT-6.1 Sol": "gpt-6.1-sol",
     "GPT-6 Sol": "gpt-6-sol",
     "GPT-6 Luna": "gpt-6-luna",
+    "GPT-6 Astra Healthcare": "gpt-6-astra-healthcare",
     "GPT-6 Astra": "gpt-6-astra",
     "GPT-5.6 Sol": "gpt-5.6-sol",
     "GPT-5.6 Terra": "gpt-5.6-terra",
@@ -16,22 +23,19 @@ export const displayNameToModelIdImgGen = {
     "GPT-5.2": "gpt-5.2",
     "GPT-5.2 Pro": "gpt-5.2-pro",
     "GPT-5.1": "gpt-5.1",
+    "GPT-5 Pro": "gpt-5-pro",
     "GPT-5": "gpt-5",
     "GPT-5 Mini": "gpt-5-mini",
     "GPT-5 nano": "gpt-5-nano",
-    "GPT-5 Pro": "gpt-5-pro",
     "GPT-4.1": "gpt-4.1",
     "GPT-4.1 Mini": "gpt-4.1-mini",
-    "GPT-4.1 nano": "gpt-4.1-nano",
     "GPT-4o": "gpt-4o",
     "GPT-4o Mini": "gpt-4o-mini",
-    o3: "o3",
+    "GPT-Image-2.6 Sunburst": "gpt-image-2.6-sunburst",
+    "GPT-Image-2.6 Flare": "gpt-image-2.6-flare",
     "GPT-Image-2.5 Sunburst": "gpt-image-2.5-sunburst",
     "GPT-Image-2.5 Flare": "gpt-image-2.5-flare",
-    "GPT-Image-2": "gpt-image-2",
-    "GPT-Image-1.5": "gpt-image-1.5",
-    "GPT-Image-1": "gpt-image-1",
-    "GPT-Image-1 mini": "gpt-image-1-mini"
+    "GPT-Image-2": "gpt-image-2"
   },
   gemini: {
     "Nano Banana 2.1": "gemini-nano-banana-2.1",
@@ -47,8 +51,7 @@ export const displayNameToModelIdImgGen = {
     "Grok 4.7": "grok-4.7",
     "Grok 4.6": "grok-4.6",
     "Grok Imagine Image 2.0": "grok-imagine-image-2.0",
-    "Grok Imagine Image": "grok-imagine-image",
-    "Grok Imagine Image Quality": "grok-imagine-image-quality"
+    "Grok Imagine Image": "grok-imagine-image"
   },
   meta: {
     "Muse Image 1.0": "muse-image-1.0"

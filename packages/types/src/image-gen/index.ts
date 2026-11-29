@@ -1,17 +1,19 @@
 import type { GeminiModelAspectRatio } from "@/image-gen/google.ts";
 import type { GrokModelAspectRatio } from "@/image-gen/grok.ts";
 import type { MetaImgSizeMap } from "@/image-gen/meta.ts";
-import type { OpenAIAspectRatioRecord } from "@/image-gen/openai.ts";
-import type { GetModelUtilRT, Provider } from "@/models.ts";
+import type { OpenAIAspectRatioRecord, OpenAIGifFrameDurationMs, OpenAIGifFrames } from "@/image-gen/openai.ts";
+import type { GetModelUtilRT } from "@/models.ts";
 import type {
-  DocumentSingleton,
+  DocumentMetadataSingleton,
   ImageGenOutputSingleton,
-  ImageSingleton
+  ImageMetadataSingleton
 } from "@/types.ts";
 import type { Rm } from "@/utils.ts";
 import type { $Enums } from "@slipstream/db/node/generated/client";
 
-export type OutputSizeProps<P extends Provider = Provider> = {
+export type OutputSizeProps<
+  P extends Lowercase<$Enums.Provider> = Lowercase<$Enums.Provider>
+> = {
   openai?: OpenAIAspectRatioRecord[GetModelUtilRT<"openai">];
 
   minimax?: {
@@ -51,6 +53,9 @@ export type OutputSizeProps<P extends Provider = Provider> = {
 
 export type AIChatRequestImgGenFields = {
   pureImgGenModel?: boolean;
+
+  frame_count?: OpenAIGifFrames;
+  frame_duration_ms?: OpenAIGifFrameDurationMs | (number & {});
   /**
    * gpt-image-1 and gpt-image-1.5 only
    *
@@ -100,7 +105,7 @@ export type AIChatRequestImgGenFields = {
    * "image/png" (default) | "image/jpeg"
    *
    *
-   * "jpg" | "webp" | "png" (default)
+   * "jpg" | "webp" | "png" (default) | "gif" | "svg"
    */
   output_format?: string;
   /**
@@ -126,9 +131,8 @@ export type AIChatRequestImgGenFields = {
    */
   output_background?: "transparent" | "opaque" | "auto";
   /**
-   *  gpt-image-1.5, gpt-image-1, gpt-image-1-mini:
    *
-   * "auto" (default); "low" | "medium" | "high" | "auto"
+   * "auto" (default); "low" | "medium" | "high" | "xhigh" | "max" "auto"
    *
    *
    * imagen-4.0-generate-001, imagen-4.0-ultra-generate-001, imagen-4.0-fast-generate-001:
@@ -143,13 +147,7 @@ export type AIChatRequestImgGenFields = {
    */
   output_quality?: string;
   /**
-   *  gpt-image-1.5, gpt-image-1, gpt-image-1-mini:
    *
-   * "auto" (default); "1024x1024" | "1536x1024" | "1024x1536" | "auto"
-   *
-   *  imagen-4.0-generate-001, imagen-4.0-ultra-generate-001, imagen-4.0-fast-generate-001:
-   *
-   * "1:1"="1024x1024" (default) | "9:16"="768x1344" | "16:9"="1344x768" | "3:4"="864x1184" | "4:3"="1184x864"
    *
    * gemini-2.5-flash-image:
    *
@@ -386,9 +384,12 @@ export type AIChatResponseImgGenSubFields = {
   sseKmsKeyId: string | null;
   s3LastModified: Date | null;
   deletedAt: Date | null;
-  image: Rm<ImageSingleton, "attachmentId" | "createdAt" | "updatedAt"> | null;
+  image: Rm<
+    ImageMetadataSingleton,
+    "attachmentId" | "createdAt" | "updatedAt"
+  > | null;
   document: Rm<
-    DocumentSingleton,
+    DocumentMetadataSingleton,
     "attachmentId" | "createdAt" | "updatedAt"
   > | null;
   imageGenOutput: Rm<

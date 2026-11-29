@@ -80,12 +80,12 @@ export type PrismaVersion = {
 }
 
 /**
- * Prisma Client JS version: 7.10.0
- * Query Engine version: 0edf323efd1d98336f3f0a68684b56f689b900d3
+ * Prisma Client JS version: 7.10.1
+ * Query Engine version: d1b3f377ca835d73fd50954a5e22128b9ebdd6b8
  */
 export const prismaVersion: PrismaVersion = {
-  client: "7.10.0",
-  engine: "0edf323efd1d98336f3f0a68684b56f689b900d3"
+  client: "7.10.1",
+  engine: "d1b3f377ca835d73fd50954a5e22128b9ebdd6b8"
 }
 
 /**
@@ -398,6 +398,7 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 
 export const ModelName = {
   Account: 'Account',
+  AttachmentBlock: 'AttachmentBlock',
   Attachment: 'Attachment',
   ImageMetadata: 'ImageMetadata',
   OriginalImageMetadata: 'OriginalImageMetadata',
@@ -408,6 +409,7 @@ export const ModelName = {
   DocumentMetadata: 'DocumentMetadata',
   OriginalDocumentMetadata: 'OriginalDocumentMetadata',
   AudioRef: 'AudioRef',
+  Audio: 'Audio',
   AudioGenJob: 'AudioGenJob',
   AudioGenOutput: 'AudioGenOutput',
   CliConfig: 'CliConfig',
@@ -416,7 +418,9 @@ export const ModelName = {
   ConversationSettings: 'ConversationSettings',
   Dictation: 'Dictation',
   DocumentRef: 'DocumentRef',
+  Document: 'Document',
   ImageRef: 'ImageRef',
+  Image: 'Image',
   ImageGenJob: 'ImageGenJob',
   ImageGenOutput: 'ImageGenOutput',
   InlineImageGenOutput: 'InlineImageGenOutput',
@@ -443,6 +447,7 @@ export const ModelName = {
   Verification: 'Verification',
   VideoRef: 'VideoRef',
   VideoTrim: 'VideoTrim',
+  Video: 'Video',
   VideoGenJob: 'VideoGenJob',
   VideoGenOutput: 'VideoGenOutput'
 } as const
@@ -460,7 +465,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "account" | "attachment" | "imageMetadata" | "originalImageMetadata" | "videoMetadata" | "originalVideoMetadata" | "audioMetadata" | "originalAudioMetadata" | "documentMetadata" | "originalDocumentMetadata" | "audioRef" | "audioGenJob" | "audioGenOutput" | "cliConfig" | "cliConversationActivity" | "conversation" | "conversationSettings" | "dictation" | "documentRef" | "imageRef" | "imageGenJob" | "imageGenOutput" | "inlineImageGenOutput" | "keyframe" | "conversationMemoryStore" | "conversationMemoryContext" | "conversationMemoryChunk" | "message" | "messageBlock" | "poster" | "profile" | "attachmentProvider" | "providerStore" | "providerStoreDocument" | "user" | "session" | "tTSJob" | "userKey" | "settings" | "userStore" | "userStoreDoc" | "userStoreDocAnnot" | "userStoreDocChunk" | "verification" | "videoRef" | "videoTrim" | "videoGenJob" | "videoGenOutput"
+    modelProps: "account" | "attachmentBlock" | "attachment" | "imageMetadata" | "originalImageMetadata" | "videoMetadata" | "originalVideoMetadata" | "audioMetadata" | "originalAudioMetadata" | "documentMetadata" | "originalDocumentMetadata" | "audioRef" | "audio" | "audioGenJob" | "audioGenOutput" | "cliConfig" | "cliConversationActivity" | "conversation" | "conversationSettings" | "dictation" | "documentRef" | "document" | "imageRef" | "image" | "imageGenJob" | "imageGenOutput" | "inlineImageGenOutput" | "keyframe" | "conversationMemoryStore" | "conversationMemoryContext" | "conversationMemoryChunk" | "message" | "messageBlock" | "poster" | "profile" | "attachmentProvider" | "providerStore" | "providerStoreDocument" | "user" | "session" | "tTSJob" | "userKey" | "settings" | "userStore" | "userStoreDoc" | "userStoreDocAnnot" | "userStoreDocChunk" | "verification" | "videoRef" | "videoTrim" | "video" | "videoGenJob" | "videoGenOutput"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -535,6 +540,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.AccountCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.AccountCountAggregateOutputType> | number
+        }
+      }
+    }
+    AttachmentBlock: {
+      payload: Prisma.$AttachmentBlockPayload<ExtArgs>
+      fields: Prisma.AttachmentBlockFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.AttachmentBlockFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AttachmentBlockPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.AttachmentBlockFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AttachmentBlockPayload>
+        }
+        findFirst: {
+          args: Prisma.AttachmentBlockFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AttachmentBlockPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.AttachmentBlockFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AttachmentBlockPayload>
+        }
+        findMany: {
+          args: Prisma.AttachmentBlockFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AttachmentBlockPayload>[]
+        }
+        create: {
+          args: Prisma.AttachmentBlockCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AttachmentBlockPayload>
+        }
+        createMany: {
+          args: Prisma.AttachmentBlockCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.AttachmentBlockCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AttachmentBlockPayload>[]
+        }
+        delete: {
+          args: Prisma.AttachmentBlockDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AttachmentBlockPayload>
+        }
+        update: {
+          args: Prisma.AttachmentBlockUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AttachmentBlockPayload>
+        }
+        deleteMany: {
+          args: Prisma.AttachmentBlockDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.AttachmentBlockUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.AttachmentBlockUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AttachmentBlockPayload>[]
+        }
+        upsert: {
+          args: Prisma.AttachmentBlockUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AttachmentBlockPayload>
+        }
+        aggregate: {
+          args: Prisma.AttachmentBlockAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateAttachmentBlock>
+        }
+        groupBy: {
+          args: Prisma.AttachmentBlockGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AttachmentBlockGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.AttachmentBlockCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AttachmentBlockCountAggregateOutputType> | number
         }
       }
     }
@@ -1278,6 +1357,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    Audio: {
+      payload: Prisma.$AudioPayload<ExtArgs>
+      fields: Prisma.AudioFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.AudioFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AudioPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.AudioFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AudioPayload>
+        }
+        findFirst: {
+          args: Prisma.AudioFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AudioPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.AudioFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AudioPayload>
+        }
+        findMany: {
+          args: Prisma.AudioFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AudioPayload>[]
+        }
+        create: {
+          args: Prisma.AudioCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AudioPayload>
+        }
+        createMany: {
+          args: Prisma.AudioCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.AudioCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AudioPayload>[]
+        }
+        delete: {
+          args: Prisma.AudioDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AudioPayload>
+        }
+        update: {
+          args: Prisma.AudioUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AudioPayload>
+        }
+        deleteMany: {
+          args: Prisma.AudioDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.AudioUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.AudioUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AudioPayload>[]
+        }
+        upsert: {
+          args: Prisma.AudioUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AudioPayload>
+        }
+        aggregate: {
+          args: Prisma.AudioAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateAudio>
+        }
+        groupBy: {
+          args: Prisma.AudioGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AudioGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.AudioCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AudioCountAggregateOutputType> | number
+        }
+      }
+    }
     AudioGenJob: {
       payload: Prisma.$AudioGenJobPayload<ExtArgs>
       fields: Prisma.AudioGenJobFieldRefs
@@ -1870,6 +2023,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    Document: {
+      payload: Prisma.$DocumentPayload<ExtArgs>
+      fields: Prisma.DocumentFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.DocumentFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DocumentPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.DocumentFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DocumentPayload>
+        }
+        findFirst: {
+          args: Prisma.DocumentFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DocumentPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.DocumentFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DocumentPayload>
+        }
+        findMany: {
+          args: Prisma.DocumentFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DocumentPayload>[]
+        }
+        create: {
+          args: Prisma.DocumentCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DocumentPayload>
+        }
+        createMany: {
+          args: Prisma.DocumentCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.DocumentCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DocumentPayload>[]
+        }
+        delete: {
+          args: Prisma.DocumentDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DocumentPayload>
+        }
+        update: {
+          args: Prisma.DocumentUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DocumentPayload>
+        }
+        deleteMany: {
+          args: Prisma.DocumentDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.DocumentUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.DocumentUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DocumentPayload>[]
+        }
+        upsert: {
+          args: Prisma.DocumentUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DocumentPayload>
+        }
+        aggregate: {
+          args: Prisma.DocumentAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateDocument>
+        }
+        groupBy: {
+          args: Prisma.DocumentGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DocumentGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.DocumentCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DocumentCountAggregateOutputType> | number
+        }
+      }
+    }
     ImageRef: {
       payload: Prisma.$ImageRefPayload<ExtArgs>
       fields: Prisma.ImageRefFieldRefs
@@ -1941,6 +2168,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.ImageRefCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.ImageRefCountAggregateOutputType> | number
+        }
+      }
+    }
+    Image: {
+      payload: Prisma.$ImagePayload<ExtArgs>
+      fields: Prisma.ImageFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ImageFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ImagePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ImageFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ImagePayload>
+        }
+        findFirst: {
+          args: Prisma.ImageFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ImagePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ImageFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ImagePayload>
+        }
+        findMany: {
+          args: Prisma.ImageFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ImagePayload>[]
+        }
+        create: {
+          args: Prisma.ImageCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ImagePayload>
+        }
+        createMany: {
+          args: Prisma.ImageCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ImageCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ImagePayload>[]
+        }
+        delete: {
+          args: Prisma.ImageDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ImagePayload>
+        }
+        update: {
+          args: Prisma.ImageUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ImagePayload>
+        }
+        deleteMany: {
+          args: Prisma.ImageDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ImageUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ImageUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ImagePayload>[]
+        }
+        upsert: {
+          args: Prisma.ImageUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ImagePayload>
+        }
+        aggregate: {
+          args: Prisma.ImageAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateImage>
+        }
+        groupBy: {
+          args: Prisma.ImageGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ImageGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ImageCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ImageCountAggregateOutputType> | number
         }
       }
     }
@@ -3868,6 +4169,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    Video: {
+      payload: Prisma.$VideoPayload<ExtArgs>
+      fields: Prisma.VideoFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.VideoFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VideoPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.VideoFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VideoPayload>
+        }
+        findFirst: {
+          args: Prisma.VideoFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VideoPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.VideoFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VideoPayload>
+        }
+        findMany: {
+          args: Prisma.VideoFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VideoPayload>[]
+        }
+        create: {
+          args: Prisma.VideoCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VideoPayload>
+        }
+        createMany: {
+          args: Prisma.VideoCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.VideoCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VideoPayload>[]
+        }
+        delete: {
+          args: Prisma.VideoDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VideoPayload>
+        }
+        update: {
+          args: Prisma.VideoUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VideoPayload>
+        }
+        deleteMany: {
+          args: Prisma.VideoDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.VideoUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.VideoUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VideoPayload>[]
+        }
+        upsert: {
+          args: Prisma.VideoUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VideoPayload>
+        }
+        aggregate: {
+          args: Prisma.VideoAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateVideo>
+        }
+        groupBy: {
+          args: Prisma.VideoGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.VideoGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.VideoCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.VideoCountAggregateOutputType> | number
+        }
+      }
+    }
     VideoGenJob: {
       payload: Prisma.$VideoGenJobPayload<ExtArgs>
       fields: Prisma.VideoGenJobFieldRefs
@@ -4091,8 +4466,37 @@ export const RelationLoadStrategy = {
 export type RelationLoadStrategy = (typeof RelationLoadStrategy)[keyof typeof RelationLoadStrategy]
 
 
+export const AttachmentBlockScalarFieldEnum = {
+  id: 'id',
+  attachmentId: 'attachmentId',
+  kind: 'kind',
+  bucket: 'bucket',
+  key: 'key',
+  versionId: 'versionId',
+  s3ObjectId: 's3ObjectId',
+  region: 'region',
+  cdnUrl: 'cdnUrl',
+  filename: 'filename',
+  ext: 'ext',
+  mime: 'mime',
+  size: 'size',
+  etag: 'etag',
+  checksumAlgo: 'checksumAlgo',
+  checksum: 'checksum',
+  cacheControl: 'cacheControl',
+  contentDisposition: 'contentDisposition',
+  s3LastModified: 's3LastModified',
+  readyAt: 'readyAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AttachmentBlockScalarFieldEnum = (typeof AttachmentBlockScalarFieldEnum)[keyof typeof AttachmentBlockScalarFieldEnum]
+
+
 export const AttachmentScalarFieldEnum = {
   id: 'id',
+  ordinal: 'ordinal',
   conversationId: 'conversationId',
   draftId: 'draftId',
   batchId: 'batchId',
@@ -4380,6 +4784,31 @@ export const AudioRefScalarFieldEnum = {
 export type AudioRefScalarFieldEnum = (typeof AudioRefScalarFieldEnum)[keyof typeof AudioRefScalarFieldEnum]
 
 
+export const AudioScalarFieldEnum = {
+  id: 'id',
+  attBlockId: 'attBlockId',
+  posterId: 'posterId',
+  attachmentId: 'attachmentId',
+  format: 'format',
+  duration: 'duration',
+  bitrate: 'bitrate',
+  sampleRate: 'sampleRate',
+  channels: 'channels',
+  codec: 'codec',
+  cdnUrl: 'cdnUrl',
+  title: 'title',
+  artist: 'artist',
+  album: 'album',
+  year: 'year',
+  genre: 'genre',
+  waveformPeaks: 'waveformPeaks',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AudioScalarFieldEnum = (typeof AudioScalarFieldEnum)[keyof typeof AudioScalarFieldEnum]
+
+
 export const AudioGenJobScalarFieldEnum = {
   id: 'id',
   requestMessageId: 'requestMessageId',
@@ -4545,6 +4974,39 @@ export const DocumentRefScalarFieldEnum = {
 export type DocumentRefScalarFieldEnum = (typeof DocumentRefScalarFieldEnum)[keyof typeof DocumentRefScalarFieldEnum]
 
 
+export const DocumentScalarFieldEnum = {
+  id: 'id',
+  attBlockId: 'attBlockId',
+  attachmentId: 'attachmentId',
+  format: 'format',
+  cdnUrl: 'cdnUrl',
+  pageCount: 'pageCount',
+  wordCount: 'wordCount',
+  language: 'language',
+  title: 'title',
+  author: 'author',
+  subject: 'subject',
+  keywords: 'keywords',
+  pdfVersion: 'pdfVersion',
+  isEncrypted: 'isEncrypted',
+  isSearchable: 'isSearchable',
+  isLinearized: 'isLinearized',
+  encoding: 'encoding',
+  lineCount: 'lineCount',
+  textPreview: 'textPreview',
+  pageWidth: 'pageWidth',
+  pageHeight: 'pageHeight',
+  paperSize: 'paperSize',
+  pageSizeUniform: 'pageSizeUniform',
+  imageCount: 'imageCount',
+  annotCount: 'annotCount',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type DocumentScalarFieldEnum = (typeof DocumentScalarFieldEnum)[keyof typeof DocumentScalarFieldEnum]
+
+
 export const ImageRefScalarFieldEnum = {
   id: 'id',
   createdAt: 'createdAt',
@@ -4575,6 +5037,36 @@ export const ImageRefScalarFieldEnum = {
 } as const
 
 export type ImageRefScalarFieldEnum = (typeof ImageRefScalarFieldEnum)[keyof typeof ImageRefScalarFieldEnum]
+
+
+export const ImageScalarFieldEnum = {
+  id: 'id',
+  attBlockId: 'attBlockId',
+  attachmentId: 'attachmentId',
+  format: 'format',
+  cdnUrl: 'cdnUrl',
+  width: 'width',
+  height: 'height',
+  aspectRatio: 'aspectRatio',
+  frames: 'frames',
+  hasAlpha: 'hasAlpha',
+  isAnimated: 'isAnimated',
+  orientation: 'orientation',
+  colorSpace: 'colorSpace',
+  colorModel: 'colorModel',
+  exifDateTimeOriginal: 'exifDateTimeOriginal',
+  cameraMake: 'cameraMake',
+  cameraModel: 'cameraModel',
+  lensModel: 'lensModel',
+  gpsLat: 'gpsLat',
+  gpsLon: 'gpsLon',
+  dominantColorHex: 'dominantColorHex',
+  iccProfile: 'iccProfile',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ImageScalarFieldEnum = (typeof ImageScalarFieldEnum)[keyof typeof ImageScalarFieldEnum]
 
 
 export const ImageGenJobScalarFieldEnum = {
@@ -4835,7 +5327,10 @@ export const PosterScalarFieldEnum = {
   id: 'id',
   attachmentId: 'attachmentId',
   purpose: 'purpose',
+  driver: 'driver',
   source: 'source',
+  videoId: 'videoId',
+  audioId: 'audioId',
   timestampMs: 'timestampMs',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
@@ -5178,6 +5673,34 @@ export const VideoTrimScalarFieldEnum = {
 export type VideoTrimScalarFieldEnum = (typeof VideoTrimScalarFieldEnum)[keyof typeof VideoTrimScalarFieldEnum]
 
 
+export const VideoScalarFieldEnum = {
+  id: 'id',
+  attBlockId: 'attBlockId',
+  attachmentId: 'attachmentId',
+  format: 'format',
+  cdnUrl: 'cdnUrl',
+  width: 'width',
+  height: 'height',
+  aspectRatio: 'aspectRatio',
+  duration: 'duration',
+  frameRate: 'frameRate',
+  bitrate: 'bitrate',
+  codec: 'codec',
+  hasAudio: 'hasAudio',
+  resolution: 'resolution',
+  orientation: 'orientation',
+  rotation: 'rotation',
+  waveformPeaks: 'waveformPeaks',
+  thumbnailCount: 'thumbnailCount',
+  keyframeTimes: 'keyframeTimes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  posterId: 'posterId'
+} as const
+
+export type VideoScalarFieldEnum = (typeof VideoScalarFieldEnum)[keyof typeof VideoScalarFieldEnum]
+
+
 export const VideoGenJobScalarFieldEnum = {
   id: 'id',
   requestMessageId: 'requestMessageId',
@@ -5316,6 +5839,48 @@ export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel,
 
 
 /**
+ * Reference to a field of type 'AttachmentBlockKind'
+ */
+export type EnumAttachmentBlockKindFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AttachmentBlockKind'>
+    
+
+
+/**
+ * Reference to a field of type 'AttachmentBlockKind[]'
+ */
+export type ListEnumAttachmentBlockKindFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AttachmentBlockKind[]'>
+    
+
+
+/**
+ * Reference to a field of type 'BigInt'
+ */
+export type BigIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BigInt'>
+    
+
+
+/**
+ * Reference to a field of type 'BigInt[]'
+ */
+export type ListBigIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BigInt[]'>
+    
+
+
+/**
+ * Reference to a field of type 'ChecksumAlgo'
+ */
+export type EnumChecksumAlgoFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ChecksumAlgo'>
+    
+
+
+/**
+ * Reference to a field of type 'ChecksumAlgo[]'
+ */
+export type ListEnumChecksumAlgoFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ChecksumAlgo[]'>
+    
+
+
+/**
  * Reference to a field of type 'AssetOrigin'
  */
 export type EnumAssetOriginFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AssetOrigin'>
@@ -5396,34 +5961,6 @@ export type EnumCompatStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$Pri
  * Reference to a field of type 'CompatStatus[]'
  */
 export type ListEnumCompatStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CompatStatus[]'>
-    
-
-
-/**
- * Reference to a field of type 'BigInt'
- */
-export type BigIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BigInt'>
-    
-
-
-/**
- * Reference to a field of type 'BigInt[]'
- */
-export type ListBigIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BigInt[]'>
-    
-
-
-/**
- * Reference to a field of type 'ChecksumAlgo'
- */
-export type EnumChecksumAlgoFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ChecksumAlgo'>
-    
-
-
-/**
- * Reference to a field of type 'ChecksumAlgo[]'
- */
-export type ListEnumChecksumAlgoFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ChecksumAlgo[]'>
     
 
 
@@ -5687,6 +6224,20 @@ export type ListEnumDocumentRefDesignationFieldRefInput<$PrismaModel> = FieldRef
 
 
 /**
+ * Reference to a field of type 'DocumentPaperSize'
+ */
+export type EnumDocumentPaperSizeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DocumentPaperSize'>
+    
+
+
+/**
+ * Reference to a field of type 'DocumentPaperSize[]'
+ */
+export type ListEnumDocumentPaperSizeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DocumentPaperSize[]'>
+    
+
+
+/**
  * Reference to a field of type 'ImageRefDesignation'
  */
 export type EnumImageRefDesignationFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ImageRefDesignation'>
@@ -5879,6 +6430,20 @@ export type EnumPosterPurposeFieldRefInput<$PrismaModel> = FieldRefInputType<$Pr
  * Reference to a field of type 'PosterPurpose[]'
  */
 export type ListEnumPosterPurposeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PosterPurpose[]'>
+    
+
+
+/**
+ * Reference to a field of type 'PosterDriver'
+ */
+export type EnumPosterDriverFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PosterDriver'>
+    
+
+
+/**
+ * Reference to a field of type 'PosterDriver[]'
+ */
+export type ListEnumPosterDriverFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PosterDriver[]'>
     
 
 
@@ -6243,6 +6808,7 @@ export interface PrismaClientOptionsWithAdapter extends PrismaClientBaseOptions 
 export type PrismaClientOptions = PrismaClientOptionsWithAccelerateUrl | PrismaClientOptionsWithAdapter
 export type GlobalOmitConfig = {
   account?: Prisma.AccountOmit
+  attachmentBlock?: Prisma.AttachmentBlockOmit
   attachment?: Prisma.AttachmentOmit
   imageMetadata?: Prisma.ImageMetadataOmit
   originalImageMetadata?: Prisma.OriginalImageMetadataOmit
@@ -6253,6 +6819,7 @@ export type GlobalOmitConfig = {
   documentMetadata?: Prisma.DocumentMetadataOmit
   originalDocumentMetadata?: Prisma.OriginalDocumentMetadataOmit
   audioRef?: Prisma.AudioRefOmit
+  audio?: Prisma.AudioOmit
   audioGenJob?: Prisma.AudioGenJobOmit
   audioGenOutput?: Prisma.AudioGenOutputOmit
   cliConfig?: Prisma.CliConfigOmit
@@ -6261,7 +6828,9 @@ export type GlobalOmitConfig = {
   conversationSettings?: Prisma.ConversationSettingsOmit
   dictation?: Prisma.DictationOmit
   documentRef?: Prisma.DocumentRefOmit
+  document?: Prisma.DocumentOmit
   imageRef?: Prisma.ImageRefOmit
+  image?: Prisma.ImageOmit
   imageGenJob?: Prisma.ImageGenJobOmit
   imageGenOutput?: Prisma.ImageGenOutputOmit
   inlineImageGenOutput?: Prisma.InlineImageGenOutputOmit
@@ -6288,6 +6857,7 @@ export type GlobalOmitConfig = {
   verification?: Prisma.VerificationOmit
   videoRef?: Prisma.VideoRefOmit
   videoTrim?: Prisma.VideoTrimOmit
+  video?: Prisma.VideoOmit
   videoGenJob?: Prisma.VideoGenJobOmit
   videoGenOutput?: Prisma.VideoGenOutputOmit
 }

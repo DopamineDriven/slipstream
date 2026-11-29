@@ -1,33 +1,46 @@
-enum PosterSource {
-  COVER_ART // read out of the container (grok covr, mkv attachment)
-  FRAME // extracted from the clip (the frames superset, later)
-  PROVIDER // generated on request (an image model making art for a track)
-  USER // uploaded by the user
+enum PosterPurpose {
+  VIDEO_THUMBNAIL
+  ALBUM_ART
+  PROFILE_COVER
 }
 
-enum PosterPurpose {
+enum PosterSource {
+  EMBEDDED
+  FRAME
+  PROVIDER
+  USER
+}
+
+enum PosterDriver {
+  IMAGE_GEN
   VIDEO_GEN
   AUDIO_GEN
-  IMAGE_GEN
+  UPLOAD
 }
 
 model Poster {
-  id                 String          @id @default(cuid(2))
-  attachmentId       String          @unique
+  id                 String        @id @default(cuid(2))
+  attachmentId       String        @unique
   purpose            PosterPurpose
-  source             PosterSource    @default(COVER_ART)
+  driver             PosterDriver
+  source             PosterSource  @default(FRAME)
+  videoId            String?
+  audioId            String?
   /// FRAME: the frame's time; COVER_ART: null
   timestampMs        Float?
-  createdAt          DateTime        @default(now())
-  updatedAt          DateTime        @updatedAt
+  createdAt          DateTime      @default(now())
+  updatedAt          DateTime      @updatedAt
   cdnUrl             String
   width              Float
   height             Float
   generatingModel    String?
   generatingProvider Provider?
   facilitatingModel  String?
-  attachment         Attachment      @relation("PosterImage", fields: [attachmentId], references: [id], onDelete: Cascade)
-  videoGenOutput     VideoGenOutput?
+  attachment         Attachment    @relation("PosterImage", fields: [attachmentId], references: [id], onDelete: Cascade)
+  video              Video?        @relation("VideoToPoster")
+  audio              Audio?        @relation("AudioToPoster")
+
+  videoGenOutput VideoGenOutput?
 
   @@index([purpose, source])
 }

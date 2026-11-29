@@ -4,6 +4,7 @@
 // biome-ignore-all lint: generated file
 // @ts-nocheck 
 export interface $DbEnums {
+  AttachmentBlockKind: "ORIGINAL" | "COMPAT"
   AssetOrigin: "UPLOAD" | "REMOTE" | "GENERATED" | "USER_EDITED" | "PASTED" | "SCREENSHOT" | "IMPORTED" | "SCRAPED"
   AssetStatus: "REQUESTED" | "PLANNED" | "UPLOADING" | "STORED" | "SCANNING" | "READY" | "FAILED" | "QUARANTINED" | "ATTACHED" | "DELETED"
   CompatStatus: "PENDING" | "ACTIVE" | "FAILED" | "ALIASED"
@@ -27,6 +28,7 @@ export interface $DbEnums {
   DictationVersion: "v1_0"
   DictationEncoding: "PCM" | "ALAW" | "MULAW" | "OPUS"
   DocumentRefDesignation: "SOURCE" | "REFERENCE"
+  DocumentPaperSize: "A0" | "A1" | "A2" | "A3" | "A4" | "A5" | "A6" | "A7" | "A8" | "A9" | "A10" | "B0" | "B1" | "B2" | "B3" | "B4" | "B5" | "B6" | "B7" | "B8" | "B9" | "B10" | "LETTER" | "LEGAL" | "TABLOID" | "EXECUTIVE" | "STATEMENT" | "UNKNOWN"
   ImageRefDesignation: "SOURCE" | "REFERENCE" | "FIRST_FRAME" | "LAST_FRAME"
   ImageGenOutputKind: "PARTIAL" | "FINAL"
   ImageGenStage: "QUEUED" | "PROCESSING" | "PERSISTING" | "FINALIZING" | "COMPLETED" | "REFUSAL" | "FAILED" | "ABORTED"
@@ -40,8 +42,9 @@ export interface $DbEnums {
   MessageType: "AUDIO_GEN" | "COMPUTER_USE" | "IMAGE_GEN" | "DOC_GEN" | "DEEP_RESEARCH" | "TEXT" | "VIDEO_GEN"
   SenderType: "USER" | "AI" | "SYSTEM"
   MessageBlockType: "ENCRYPTED_THINKING" | "THINKING" | "TEXT" | "IMAGE_GEN"
-  PosterSource: "COVER_ART" | "FRAME" | "PROVIDER" | "USER"
-  PosterPurpose: "VIDEO_GEN" | "AUDIO_GEN" | "IMAGE_GEN"
+  PosterPurpose: "VIDEO_THUMBNAIL" | "ALBUM_ART" | "PROFILE_COVER"
+  PosterSource: "EMBEDDED" | "FRAME" | "PROVIDER" | "USER"
+  PosterDriver: "IMAGE_GEN" | "VIDEO_GEN" | "AUDIO_GEN" | "UPLOAD"
   ProviderAssetState: "PENDING" | "ACTIVE" | "EXPIRED" | "FAILED" | "DELETED"
   ProviderDocState: "PENDING" | "PROCESSING" | "ACTIVE" | "FAILED"
   Provider: "ALIBABA" | "ANTHROPIC" | "COHERE" | "DEEPSEEK" | "GEMINI" | "GROK" | "META" | "MINIMAX" | "MISTRAL" | "MOONSHOTAI" | "OPENAI" | "SAKANA" | "VERCEL" | "ZAI"

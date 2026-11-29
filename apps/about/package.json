@@ -61,7 +61,7 @@
     "@types/pg": "catalog:pg",
     "@types/react": "catalog:react",
     "@types/react-dom": "catalog:react",
-    "@typescript/native-preview": "catalog:tsgo",
+
     "@vercel/functions": "catalog:vercel",
     "autoprefixer": "catalog:styles",
     "babel-plugin-react-compiler": "catalog:babel",

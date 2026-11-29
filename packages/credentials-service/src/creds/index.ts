@@ -18,11 +18,7 @@ export class Credentials {
   constructor() {
     this.#client = new SecretsManagerClient([
       {
-        region: process.env.AWS_REGION,
-        credentials: {
-          accessKeyId: process.env.AWS_ACCESS_KEY ?? "",
-          secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY ?? ""
-        }
+        region: process.env.AWS_REGION
       }
     ]);
     this.#secretId = process.env.AWS_CREDENTIAL_SECRET_ID;
@@ -62,3 +58,4 @@ export class Credentials {
     return (await this.getAll())[target];
   }
 }
+

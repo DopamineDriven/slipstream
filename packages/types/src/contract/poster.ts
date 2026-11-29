@@ -1,7 +1,7 @@
 import type { AttachmentExcludeUnion } from "@/contract/index.ts";
 import type {
   AttachmentSingleton,
-  ImageSingleton,
+  ImageMetadataSingleton,
   OriginalImageSingleton,
   PosterSingleton
 } from "@/types.ts";
@@ -19,7 +19,7 @@ export type AIChatResponsePosterSubFields = DX<
       | "videoGenOutput"
     > | null;
     image: Rm<
-      ImageSingleton,
+      ImageMetadataSingleton,
       "attachmentId" | "createdAt" | "updatedAt"
     > | null;
     originalImage: Rm<

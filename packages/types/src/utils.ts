@@ -549,17 +549,39 @@ export type NumRange<
 
 export type NumUnion<A extends number> = Unenumerate<NumRange<A>>;
 
-export type Repeat<
+export type RepeatRO<
   T,
   N extends number,
   Result extends readonly T[] = readonly []
 > = N extends N
   ? Result["length"] extends N
     ? Result
-    : Repeat<T, N, readonly [...Result, T]>
+    : RepeatRO<T, N, readonly [...Result, T]>
   : never;
 
-export type Repeater<T, Min extends number, Max extends number> = Repeat<
+export type Repeat<T, N extends number, Result extends T[] = []> = N extends N
+  ? Result["length"] extends N
+    ? Result
+    : Repeat<T, N, [...Result, T]>
+  : never;
+/**
+ * generic args
+ *
+ * (1) the type &rarr; `T`
+ *
+ * (2) min (number; defaults to 1) &rarr; `Min`
+ *
+ * (3) max (number; defaults to 5) &rarr; `Max`
+ *
+ * (4) is readonly (boolean; defaults to false) &rarr; `RO`
+ *
+ * `FlexiRepeater<T, RO, Min, Max>`
+ */
+export type Repeater<
   T,
-  Exclude<NumUnion<Max> | Max, NumUnion<Min>>
->;
+  Min extends number = 1,
+  Max extends number = 5,
+  RO extends boolean = false
+> = RO extends true
+  ? RepeatRO<T, Exclude<NumUnion<Max> | Max, NumUnion<Min>>>
+  : Repeat<T, Exclude<NumUnion<Max> | Max, NumUnion<Min>>>;

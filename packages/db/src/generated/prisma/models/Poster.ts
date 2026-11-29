@@ -42,7 +42,10 @@ export type PosterMinAggregateOutputType = {
   id: string | null
   attachmentId: string | null
   purpose: $Enums.PosterPurpose | null
+  driver: $Enums.PosterDriver | null
   source: $Enums.PosterSource | null
+  videoId: string | null
+  audioId: string | null
   timestampMs: number | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -58,7 +61,10 @@ export type PosterMaxAggregateOutputType = {
   id: string | null
   attachmentId: string | null
   purpose: $Enums.PosterPurpose | null
+  driver: $Enums.PosterDriver | null
   source: $Enums.PosterSource | null
+  videoId: string | null
+  audioId: string | null
   timestampMs: number | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -74,7 +80,10 @@ export type PosterCountAggregateOutputType = {
   id: number
   attachmentId: number
   purpose: number
+  driver: number
   source: number
+  videoId: number
+  audioId: number
   timestampMs: number
   createdAt: number
   updatedAt: number
@@ -104,7 +113,10 @@ export type PosterMinAggregateInputType = {
   id?: true
   attachmentId?: true
   purpose?: true
+  driver?: true
   source?: true
+  videoId?: true
+  audioId?: true
   timestampMs?: true
   createdAt?: true
   updatedAt?: true
@@ -120,7 +132,10 @@ export type PosterMaxAggregateInputType = {
   id?: true
   attachmentId?: true
   purpose?: true
+  driver?: true
   source?: true
+  videoId?: true
+  audioId?: true
   timestampMs?: true
   createdAt?: true
   updatedAt?: true
@@ -136,7 +151,10 @@ export type PosterCountAggregateInputType = {
   id?: true
   attachmentId?: true
   purpose?: true
+  driver?: true
   source?: true
+  videoId?: true
+  audioId?: true
   timestampMs?: true
   createdAt?: true
   updatedAt?: true
@@ -239,7 +257,10 @@ export type PosterGroupByOutputType = {
   id: string
   attachmentId: string
   purpose: $Enums.PosterPurpose
+  driver: $Enums.PosterDriver
   source: $Enums.PosterSource
+  videoId: string | null
+  audioId: string | null
   timestampMs: number | null
   createdAt: Date
   updatedAt: Date
@@ -278,7 +299,10 @@ export type PosterWhereInput = {
   id?: Prisma.StringFilter<"Poster"> | string
   attachmentId?: Prisma.StringFilter<"Poster"> | string
   purpose?: Prisma.EnumPosterPurposeFilter<"Poster"> | $Enums.PosterPurpose
+  driver?: Prisma.EnumPosterDriverFilter<"Poster"> | $Enums.PosterDriver
   source?: Prisma.EnumPosterSourceFilter<"Poster"> | $Enums.PosterSource
+  videoId?: Prisma.StringNullableFilter<"Poster"> | string | null
+  audioId?: Prisma.StringNullableFilter<"Poster"> | string | null
   timestampMs?: Prisma.FloatNullableFilter<"Poster"> | number | null
   createdAt?: Prisma.DateTimeFilter<"Poster"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Poster"> | Date | string
@@ -289,6 +313,8 @@ export type PosterWhereInput = {
   generatingProvider?: Prisma.EnumProviderNullableFilter<"Poster"> | $Enums.Provider | null
   facilitatingModel?: Prisma.StringNullableFilter<"Poster"> | string | null
   attachment?: Prisma.XOR<Prisma.AttachmentScalarRelationFilter, Prisma.AttachmentWhereInput>
+  video?: Prisma.XOR<Prisma.VideoNullableScalarRelationFilter, Prisma.VideoWhereInput> | null
+  audio?: Prisma.XOR<Prisma.AudioNullableScalarRelationFilter, Prisma.AudioWhereInput> | null
   videoGenOutput?: Prisma.XOR<Prisma.VideoGenOutputNullableScalarRelationFilter, Prisma.VideoGenOutputWhereInput> | null
 }
 
@@ -296,7 +322,10 @@ export type PosterOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   attachmentId?: Prisma.SortOrder
   purpose?: Prisma.SortOrder
+  driver?: Prisma.SortOrder
   source?: Prisma.SortOrder
+  videoId?: Prisma.SortOrderInput | Prisma.SortOrder
+  audioId?: Prisma.SortOrderInput | Prisma.SortOrder
   timestampMs?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -307,6 +336,8 @@ export type PosterOrderByWithRelationInput = {
   generatingProvider?: Prisma.SortOrderInput | Prisma.SortOrder
   facilitatingModel?: Prisma.SortOrderInput | Prisma.SortOrder
   attachment?: Prisma.AttachmentOrderByWithRelationInput
+  video?: Prisma.VideoOrderByWithRelationInput
+  audio?: Prisma.AudioOrderByWithRelationInput
   videoGenOutput?: Prisma.VideoGenOutputOrderByWithRelationInput
 }
 
@@ -317,7 +348,10 @@ export type PosterWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.PosterWhereInput[]
   NOT?: Prisma.PosterWhereInput | Prisma.PosterWhereInput[]
   purpose?: Prisma.EnumPosterPurposeFilter<"Poster"> | $Enums.PosterPurpose
+  driver?: Prisma.EnumPosterDriverFilter<"Poster"> | $Enums.PosterDriver
   source?: Prisma.EnumPosterSourceFilter<"Poster"> | $Enums.PosterSource
+  videoId?: Prisma.StringNullableFilter<"Poster"> | string | null
+  audioId?: Prisma.StringNullableFilter<"Poster"> | string | null
   timestampMs?: Prisma.FloatNullableFilter<"Poster"> | number | null
   createdAt?: Prisma.DateTimeFilter<"Poster"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Poster"> | Date | string
@@ -328,6 +362,8 @@ export type PosterWhereUniqueInput = Prisma.AtLeast<{
   generatingProvider?: Prisma.EnumProviderNullableFilter<"Poster"> | $Enums.Provider | null
   facilitatingModel?: Prisma.StringNullableFilter<"Poster"> | string | null
   attachment?: Prisma.XOR<Prisma.AttachmentScalarRelationFilter, Prisma.AttachmentWhereInput>
+  video?: Prisma.XOR<Prisma.VideoNullableScalarRelationFilter, Prisma.VideoWhereInput> | null
+  audio?: Prisma.XOR<Prisma.AudioNullableScalarRelationFilter, Prisma.AudioWhereInput> | null
   videoGenOutput?: Prisma.XOR<Prisma.VideoGenOutputNullableScalarRelationFilter, Prisma.VideoGenOutputWhereInput> | null
 }, "id" | "attachmentId">
 
@@ -335,7 +371,10 @@ export type PosterOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   attachmentId?: Prisma.SortOrder
   purpose?: Prisma.SortOrder
+  driver?: Prisma.SortOrder
   source?: Prisma.SortOrder
+  videoId?: Prisma.SortOrderInput | Prisma.SortOrder
+  audioId?: Prisma.SortOrderInput | Prisma.SortOrder
   timestampMs?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -359,7 +398,10 @@ export type PosterScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"Poster"> | string
   attachmentId?: Prisma.StringWithAggregatesFilter<"Poster"> | string
   purpose?: Prisma.EnumPosterPurposeWithAggregatesFilter<"Poster"> | $Enums.PosterPurpose
+  driver?: Prisma.EnumPosterDriverWithAggregatesFilter<"Poster"> | $Enums.PosterDriver
   source?: Prisma.EnumPosterSourceWithAggregatesFilter<"Poster"> | $Enums.PosterSource
+  videoId?: Prisma.StringNullableWithAggregatesFilter<"Poster"> | string | null
+  audioId?: Prisma.StringNullableWithAggregatesFilter<"Poster"> | string | null
   timestampMs?: Prisma.FloatNullableWithAggregatesFilter<"Poster"> | number | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Poster"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Poster"> | Date | string
@@ -374,7 +416,10 @@ export type PosterScalarWhereWithAggregatesInput = {
 export type PosterCreateInput = {
   id?: string
   purpose: $Enums.PosterPurpose
+  driver: $Enums.PosterDriver
   source?: $Enums.PosterSource
+  videoId?: string | null
+  audioId?: string | null
   timestampMs?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -385,6 +430,8 @@ export type PosterCreateInput = {
   generatingProvider?: $Enums.Provider | null
   facilitatingModel?: string | null
   attachment: Prisma.AttachmentCreateNestedOneWithoutPosterInput
+  video?: Prisma.VideoCreateNestedOneWithoutPosterInput
+  audio?: Prisma.AudioCreateNestedOneWithoutPosterInput
   videoGenOutput?: Prisma.VideoGenOutputCreateNestedOneWithoutPosterInput
 }
 
@@ -392,7 +439,10 @@ export type PosterUncheckedCreateInput = {
   id?: string
   attachmentId: string
   purpose: $Enums.PosterPurpose
+  driver: $Enums.PosterDriver
   source?: $Enums.PosterSource
+  videoId?: string | null
+  audioId?: string | null
   timestampMs?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -402,13 +452,18 @@ export type PosterUncheckedCreateInput = {
   generatingModel?: string | null
   generatingProvider?: $Enums.Provider | null
   facilitatingModel?: string | null
+  video?: Prisma.VideoUncheckedCreateNestedOneWithoutPosterInput
+  audio?: Prisma.AudioUncheckedCreateNestedOneWithoutPosterInput
   videoGenOutput?: Prisma.VideoGenOutputUncheckedCreateNestedOneWithoutPosterInput
 }
 
 export type PosterUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   purpose?: Prisma.EnumPosterPurposeFieldUpdateOperationsInput | $Enums.PosterPurpose
+  driver?: Prisma.EnumPosterDriverFieldUpdateOperationsInput | $Enums.PosterDriver
   source?: Prisma.EnumPosterSourceFieldUpdateOperationsInput | $Enums.PosterSource
+  videoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  audioId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   timestampMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -419,6 +474,8 @@ export type PosterUpdateInput = {
   generatingProvider?: Prisma.NullableEnumProviderFieldUpdateOperationsInput | $Enums.Provider | null
   facilitatingModel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   attachment?: Prisma.AttachmentUpdateOneRequiredWithoutPosterNestedInput
+  video?: Prisma.VideoUpdateOneWithoutPosterNestedInput
+  audio?: Prisma.AudioUpdateOneWithoutPosterNestedInput
   videoGenOutput?: Prisma.VideoGenOutputUpdateOneWithoutPosterNestedInput
 }
 
@@ -426,7 +483,10 @@ export type PosterUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   attachmentId?: Prisma.StringFieldUpdateOperationsInput | string
   purpose?: Prisma.EnumPosterPurposeFieldUpdateOperationsInput | $Enums.PosterPurpose
+  driver?: Prisma.EnumPosterDriverFieldUpdateOperationsInput | $Enums.PosterDriver
   source?: Prisma.EnumPosterSourceFieldUpdateOperationsInput | $Enums.PosterSource
+  videoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  audioId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   timestampMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -436,6 +496,8 @@ export type PosterUncheckedUpdateInput = {
   generatingModel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   generatingProvider?: Prisma.NullableEnumProviderFieldUpdateOperationsInput | $Enums.Provider | null
   facilitatingModel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  video?: Prisma.VideoUncheckedUpdateOneWithoutPosterNestedInput
+  audio?: Prisma.AudioUncheckedUpdateOneWithoutPosterNestedInput
   videoGenOutput?: Prisma.VideoGenOutputUncheckedUpdateOneWithoutPosterNestedInput
 }
 
@@ -443,7 +505,10 @@ export type PosterCreateManyInput = {
   id?: string
   attachmentId: string
   purpose: $Enums.PosterPurpose
+  driver: $Enums.PosterDriver
   source?: $Enums.PosterSource
+  videoId?: string | null
+  audioId?: string | null
   timestampMs?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -458,7 +523,10 @@ export type PosterCreateManyInput = {
 export type PosterUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   purpose?: Prisma.EnumPosterPurposeFieldUpdateOperationsInput | $Enums.PosterPurpose
+  driver?: Prisma.EnumPosterDriverFieldUpdateOperationsInput | $Enums.PosterDriver
   source?: Prisma.EnumPosterSourceFieldUpdateOperationsInput | $Enums.PosterSource
+  videoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  audioId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   timestampMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -474,7 +542,10 @@ export type PosterUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   attachmentId?: Prisma.StringFieldUpdateOperationsInput | string
   purpose?: Prisma.EnumPosterPurposeFieldUpdateOperationsInput | $Enums.PosterPurpose
+  driver?: Prisma.EnumPosterDriverFieldUpdateOperationsInput | $Enums.PosterDriver
   source?: Prisma.EnumPosterSourceFieldUpdateOperationsInput | $Enums.PosterSource
+  videoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  audioId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   timestampMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -495,7 +566,10 @@ export type PosterCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   attachmentId?: Prisma.SortOrder
   purpose?: Prisma.SortOrder
+  driver?: Prisma.SortOrder
   source?: Prisma.SortOrder
+  videoId?: Prisma.SortOrder
+  audioId?: Prisma.SortOrder
   timestampMs?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -517,7 +591,10 @@ export type PosterMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   attachmentId?: Prisma.SortOrder
   purpose?: Prisma.SortOrder
+  driver?: Prisma.SortOrder
   source?: Prisma.SortOrder
+  videoId?: Prisma.SortOrder
+  audioId?: Prisma.SortOrder
   timestampMs?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -533,7 +610,10 @@ export type PosterMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   attachmentId?: Prisma.SortOrder
   purpose?: Prisma.SortOrder
+  driver?: Prisma.SortOrder
   source?: Prisma.SortOrder
+  videoId?: Prisma.SortOrder
+  audioId?: Prisma.SortOrder
   timestampMs?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -588,12 +668,48 @@ export type PosterUncheckedUpdateOneWithoutAttachmentNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.PosterUpdateToOneWithWhereWithoutAttachmentInput, Prisma.PosterUpdateWithoutAttachmentInput>, Prisma.PosterUncheckedUpdateWithoutAttachmentInput>
 }
 
+export type PosterCreateNestedOneWithoutAudioInput = {
+  create?: Prisma.XOR<Prisma.PosterCreateWithoutAudioInput, Prisma.PosterUncheckedCreateWithoutAudioInput>
+  connectOrCreate?: Prisma.PosterCreateOrConnectWithoutAudioInput
+  connect?: Prisma.PosterWhereUniqueInput
+}
+
+export type PosterUpdateOneWithoutAudioNestedInput = {
+  create?: Prisma.XOR<Prisma.PosterCreateWithoutAudioInput, Prisma.PosterUncheckedCreateWithoutAudioInput>
+  connectOrCreate?: Prisma.PosterCreateOrConnectWithoutAudioInput
+  upsert?: Prisma.PosterUpsertWithoutAudioInput
+  disconnect?: Prisma.PosterWhereInput | boolean
+  delete?: Prisma.PosterWhereInput | boolean
+  connect?: Prisma.PosterWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PosterUpdateToOneWithWhereWithoutAudioInput, Prisma.PosterUpdateWithoutAudioInput>, Prisma.PosterUncheckedUpdateWithoutAudioInput>
+}
+
 export type EnumPosterPurposeFieldUpdateOperationsInput = {
   set?: $Enums.PosterPurpose
 }
 
+export type EnumPosterDriverFieldUpdateOperationsInput = {
+  set?: $Enums.PosterDriver
+}
+
 export type EnumPosterSourceFieldUpdateOperationsInput = {
   set?: $Enums.PosterSource
+}
+
+export type PosterCreateNestedOneWithoutVideoInput = {
+  create?: Prisma.XOR<Prisma.PosterCreateWithoutVideoInput, Prisma.PosterUncheckedCreateWithoutVideoInput>
+  connectOrCreate?: Prisma.PosterCreateOrConnectWithoutVideoInput
+  connect?: Prisma.PosterWhereUniqueInput
+}
+
+export type PosterUpdateOneWithoutVideoNestedInput = {
+  create?: Prisma.XOR<Prisma.PosterCreateWithoutVideoInput, Prisma.PosterUncheckedCreateWithoutVideoInput>
+  connectOrCreate?: Prisma.PosterCreateOrConnectWithoutVideoInput
+  upsert?: Prisma.PosterUpsertWithoutVideoInput
+  disconnect?: Prisma.PosterWhereInput | boolean
+  delete?: Prisma.PosterWhereInput | boolean
+  connect?: Prisma.PosterWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PosterUpdateToOneWithWhereWithoutVideoInput, Prisma.PosterUpdateWithoutVideoInput>, Prisma.PosterUncheckedUpdateWithoutVideoInput>
 }
 
 export type PosterCreateNestedOneWithoutVideoGenOutputInput = {
@@ -613,7 +729,10 @@ export type PosterUpdateOneRequiredWithoutVideoGenOutputNestedInput = {
 export type PosterCreateWithoutAttachmentInput = {
   id?: string
   purpose: $Enums.PosterPurpose
+  driver: $Enums.PosterDriver
   source?: $Enums.PosterSource
+  videoId?: string | null
+  audioId?: string | null
   timestampMs?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -623,13 +742,18 @@ export type PosterCreateWithoutAttachmentInput = {
   generatingModel?: string | null
   generatingProvider?: $Enums.Provider | null
   facilitatingModel?: string | null
+  video?: Prisma.VideoCreateNestedOneWithoutPosterInput
+  audio?: Prisma.AudioCreateNestedOneWithoutPosterInput
   videoGenOutput?: Prisma.VideoGenOutputCreateNestedOneWithoutPosterInput
 }
 
 export type PosterUncheckedCreateWithoutAttachmentInput = {
   id?: string
   purpose: $Enums.PosterPurpose
+  driver: $Enums.PosterDriver
   source?: $Enums.PosterSource
+  videoId?: string | null
+  audioId?: string | null
   timestampMs?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -639,6 +763,8 @@ export type PosterUncheckedCreateWithoutAttachmentInput = {
   generatingModel?: string | null
   generatingProvider?: $Enums.Provider | null
   facilitatingModel?: string | null
+  video?: Prisma.VideoUncheckedCreateNestedOneWithoutPosterInput
+  audio?: Prisma.AudioUncheckedCreateNestedOneWithoutPosterInput
   videoGenOutput?: Prisma.VideoGenOutputUncheckedCreateNestedOneWithoutPosterInput
 }
 
@@ -661,7 +787,10 @@ export type PosterUpdateToOneWithWhereWithoutAttachmentInput = {
 export type PosterUpdateWithoutAttachmentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   purpose?: Prisma.EnumPosterPurposeFieldUpdateOperationsInput | $Enums.PosterPurpose
+  driver?: Prisma.EnumPosterDriverFieldUpdateOperationsInput | $Enums.PosterDriver
   source?: Prisma.EnumPosterSourceFieldUpdateOperationsInput | $Enums.PosterSource
+  videoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  audioId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   timestampMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -671,13 +800,18 @@ export type PosterUpdateWithoutAttachmentInput = {
   generatingModel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   generatingProvider?: Prisma.NullableEnumProviderFieldUpdateOperationsInput | $Enums.Provider | null
   facilitatingModel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  video?: Prisma.VideoUpdateOneWithoutPosterNestedInput
+  audio?: Prisma.AudioUpdateOneWithoutPosterNestedInput
   videoGenOutput?: Prisma.VideoGenOutputUpdateOneWithoutPosterNestedInput
 }
 
 export type PosterUncheckedUpdateWithoutAttachmentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   purpose?: Prisma.EnumPosterPurposeFieldUpdateOperationsInput | $Enums.PosterPurpose
+  driver?: Prisma.EnumPosterDriverFieldUpdateOperationsInput | $Enums.PosterDriver
   source?: Prisma.EnumPosterSourceFieldUpdateOperationsInput | $Enums.PosterSource
+  videoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  audioId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   timestampMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -687,13 +821,18 @@ export type PosterUncheckedUpdateWithoutAttachmentInput = {
   generatingModel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   generatingProvider?: Prisma.NullableEnumProviderFieldUpdateOperationsInput | $Enums.Provider | null
   facilitatingModel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  video?: Prisma.VideoUncheckedUpdateOneWithoutPosterNestedInput
+  audio?: Prisma.AudioUncheckedUpdateOneWithoutPosterNestedInput
   videoGenOutput?: Prisma.VideoGenOutputUncheckedUpdateOneWithoutPosterNestedInput
 }
 
-export type PosterCreateWithoutVideoGenOutputInput = {
+export type PosterCreateWithoutAudioInput = {
   id?: string
   purpose: $Enums.PosterPurpose
+  driver: $Enums.PosterDriver
   source?: $Enums.PosterSource
+  videoId?: string | null
+  audioId?: string | null
   timestampMs?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -704,13 +843,18 @@ export type PosterCreateWithoutVideoGenOutputInput = {
   generatingProvider?: $Enums.Provider | null
   facilitatingModel?: string | null
   attachment: Prisma.AttachmentCreateNestedOneWithoutPosterInput
+  video?: Prisma.VideoCreateNestedOneWithoutPosterInput
+  videoGenOutput?: Prisma.VideoGenOutputCreateNestedOneWithoutPosterInput
 }
 
-export type PosterUncheckedCreateWithoutVideoGenOutputInput = {
+export type PosterUncheckedCreateWithoutAudioInput = {
   id?: string
   attachmentId: string
   purpose: $Enums.PosterPurpose
+  driver: $Enums.PosterDriver
   source?: $Enums.PosterSource
+  videoId?: string | null
+  audioId?: string | null
   timestampMs?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -720,6 +864,208 @@ export type PosterUncheckedCreateWithoutVideoGenOutputInput = {
   generatingModel?: string | null
   generatingProvider?: $Enums.Provider | null
   facilitatingModel?: string | null
+  video?: Prisma.VideoUncheckedCreateNestedOneWithoutPosterInput
+  videoGenOutput?: Prisma.VideoGenOutputUncheckedCreateNestedOneWithoutPosterInput
+}
+
+export type PosterCreateOrConnectWithoutAudioInput = {
+  where: Prisma.PosterWhereUniqueInput
+  create: Prisma.XOR<Prisma.PosterCreateWithoutAudioInput, Prisma.PosterUncheckedCreateWithoutAudioInput>
+}
+
+export type PosterUpsertWithoutAudioInput = {
+  update: Prisma.XOR<Prisma.PosterUpdateWithoutAudioInput, Prisma.PosterUncheckedUpdateWithoutAudioInput>
+  create: Prisma.XOR<Prisma.PosterCreateWithoutAudioInput, Prisma.PosterUncheckedCreateWithoutAudioInput>
+  where?: Prisma.PosterWhereInput
+}
+
+export type PosterUpdateToOneWithWhereWithoutAudioInput = {
+  where?: Prisma.PosterWhereInput
+  data: Prisma.XOR<Prisma.PosterUpdateWithoutAudioInput, Prisma.PosterUncheckedUpdateWithoutAudioInput>
+}
+
+export type PosterUpdateWithoutAudioInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  purpose?: Prisma.EnumPosterPurposeFieldUpdateOperationsInput | $Enums.PosterPurpose
+  driver?: Prisma.EnumPosterDriverFieldUpdateOperationsInput | $Enums.PosterDriver
+  source?: Prisma.EnumPosterSourceFieldUpdateOperationsInput | $Enums.PosterSource
+  videoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  audioId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  timestampMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  cdnUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  width?: Prisma.FloatFieldUpdateOperationsInput | number
+  height?: Prisma.FloatFieldUpdateOperationsInput | number
+  generatingModel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  generatingProvider?: Prisma.NullableEnumProviderFieldUpdateOperationsInput | $Enums.Provider | null
+  facilitatingModel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachment?: Prisma.AttachmentUpdateOneRequiredWithoutPosterNestedInput
+  video?: Prisma.VideoUpdateOneWithoutPosterNestedInput
+  videoGenOutput?: Prisma.VideoGenOutputUpdateOneWithoutPosterNestedInput
+}
+
+export type PosterUncheckedUpdateWithoutAudioInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  attachmentId?: Prisma.StringFieldUpdateOperationsInput | string
+  purpose?: Prisma.EnumPosterPurposeFieldUpdateOperationsInput | $Enums.PosterPurpose
+  driver?: Prisma.EnumPosterDriverFieldUpdateOperationsInput | $Enums.PosterDriver
+  source?: Prisma.EnumPosterSourceFieldUpdateOperationsInput | $Enums.PosterSource
+  videoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  audioId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  timestampMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  cdnUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  width?: Prisma.FloatFieldUpdateOperationsInput | number
+  height?: Prisma.FloatFieldUpdateOperationsInput | number
+  generatingModel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  generatingProvider?: Prisma.NullableEnumProviderFieldUpdateOperationsInput | $Enums.Provider | null
+  facilitatingModel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  video?: Prisma.VideoUncheckedUpdateOneWithoutPosterNestedInput
+  videoGenOutput?: Prisma.VideoGenOutputUncheckedUpdateOneWithoutPosterNestedInput
+}
+
+export type PosterCreateWithoutVideoInput = {
+  id?: string
+  purpose: $Enums.PosterPurpose
+  driver: $Enums.PosterDriver
+  source?: $Enums.PosterSource
+  videoId?: string | null
+  audioId?: string | null
+  timestampMs?: number | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  cdnUrl: string
+  width: number
+  height: number
+  generatingModel?: string | null
+  generatingProvider?: $Enums.Provider | null
+  facilitatingModel?: string | null
+  attachment: Prisma.AttachmentCreateNestedOneWithoutPosterInput
+  audio?: Prisma.AudioCreateNestedOneWithoutPosterInput
+  videoGenOutput?: Prisma.VideoGenOutputCreateNestedOneWithoutPosterInput
+}
+
+export type PosterUncheckedCreateWithoutVideoInput = {
+  id?: string
+  attachmentId: string
+  purpose: $Enums.PosterPurpose
+  driver: $Enums.PosterDriver
+  source?: $Enums.PosterSource
+  videoId?: string | null
+  audioId?: string | null
+  timestampMs?: number | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  cdnUrl: string
+  width: number
+  height: number
+  generatingModel?: string | null
+  generatingProvider?: $Enums.Provider | null
+  facilitatingModel?: string | null
+  audio?: Prisma.AudioUncheckedCreateNestedOneWithoutPosterInput
+  videoGenOutput?: Prisma.VideoGenOutputUncheckedCreateNestedOneWithoutPosterInput
+}
+
+export type PosterCreateOrConnectWithoutVideoInput = {
+  where: Prisma.PosterWhereUniqueInput
+  create: Prisma.XOR<Prisma.PosterCreateWithoutVideoInput, Prisma.PosterUncheckedCreateWithoutVideoInput>
+}
+
+export type PosterUpsertWithoutVideoInput = {
+  update: Prisma.XOR<Prisma.PosterUpdateWithoutVideoInput, Prisma.PosterUncheckedUpdateWithoutVideoInput>
+  create: Prisma.XOR<Prisma.PosterCreateWithoutVideoInput, Prisma.PosterUncheckedCreateWithoutVideoInput>
+  where?: Prisma.PosterWhereInput
+}
+
+export type PosterUpdateToOneWithWhereWithoutVideoInput = {
+  where?: Prisma.PosterWhereInput
+  data: Prisma.XOR<Prisma.PosterUpdateWithoutVideoInput, Prisma.PosterUncheckedUpdateWithoutVideoInput>
+}
+
+export type PosterUpdateWithoutVideoInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  purpose?: Prisma.EnumPosterPurposeFieldUpdateOperationsInput | $Enums.PosterPurpose
+  driver?: Prisma.EnumPosterDriverFieldUpdateOperationsInput | $Enums.PosterDriver
+  source?: Prisma.EnumPosterSourceFieldUpdateOperationsInput | $Enums.PosterSource
+  videoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  audioId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  timestampMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  cdnUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  width?: Prisma.FloatFieldUpdateOperationsInput | number
+  height?: Prisma.FloatFieldUpdateOperationsInput | number
+  generatingModel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  generatingProvider?: Prisma.NullableEnumProviderFieldUpdateOperationsInput | $Enums.Provider | null
+  facilitatingModel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachment?: Prisma.AttachmentUpdateOneRequiredWithoutPosterNestedInput
+  audio?: Prisma.AudioUpdateOneWithoutPosterNestedInput
+  videoGenOutput?: Prisma.VideoGenOutputUpdateOneWithoutPosterNestedInput
+}
+
+export type PosterUncheckedUpdateWithoutVideoInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  attachmentId?: Prisma.StringFieldUpdateOperationsInput | string
+  purpose?: Prisma.EnumPosterPurposeFieldUpdateOperationsInput | $Enums.PosterPurpose
+  driver?: Prisma.EnumPosterDriverFieldUpdateOperationsInput | $Enums.PosterDriver
+  source?: Prisma.EnumPosterSourceFieldUpdateOperationsInput | $Enums.PosterSource
+  videoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  audioId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  timestampMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  cdnUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  width?: Prisma.FloatFieldUpdateOperationsInput | number
+  height?: Prisma.FloatFieldUpdateOperationsInput | number
+  generatingModel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  generatingProvider?: Prisma.NullableEnumProviderFieldUpdateOperationsInput | $Enums.Provider | null
+  facilitatingModel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  audio?: Prisma.AudioUncheckedUpdateOneWithoutPosterNestedInput
+  videoGenOutput?: Prisma.VideoGenOutputUncheckedUpdateOneWithoutPosterNestedInput
+}
+
+export type PosterCreateWithoutVideoGenOutputInput = {
+  id?: string
+  purpose: $Enums.PosterPurpose
+  driver: $Enums.PosterDriver
+  source?: $Enums.PosterSource
+  videoId?: string | null
+  audioId?: string | null
+  timestampMs?: number | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  cdnUrl: string
+  width: number
+  height: number
+  generatingModel?: string | null
+  generatingProvider?: $Enums.Provider | null
+  facilitatingModel?: string | null
+  attachment: Prisma.AttachmentCreateNestedOneWithoutPosterInput
+  video?: Prisma.VideoCreateNestedOneWithoutPosterInput
+  audio?: Prisma.AudioCreateNestedOneWithoutPosterInput
+}
+
+export type PosterUncheckedCreateWithoutVideoGenOutputInput = {
+  id?: string
+  attachmentId: string
+  purpose: $Enums.PosterPurpose
+  driver: $Enums.PosterDriver
+  source?: $Enums.PosterSource
+  videoId?: string | null
+  audioId?: string | null
+  timestampMs?: number | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  cdnUrl: string
+  width: number
+  height: number
+  generatingModel?: string | null
+  generatingProvider?: $Enums.Provider | null
+  facilitatingModel?: string | null
+  video?: Prisma.VideoUncheckedCreateNestedOneWithoutPosterInput
+  audio?: Prisma.AudioUncheckedCreateNestedOneWithoutPosterInput
 }
 
 export type PosterCreateOrConnectWithoutVideoGenOutputInput = {
@@ -741,7 +1087,10 @@ export type PosterUpdateToOneWithWhereWithoutVideoGenOutputInput = {
 export type PosterUpdateWithoutVideoGenOutputInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   purpose?: Prisma.EnumPosterPurposeFieldUpdateOperationsInput | $Enums.PosterPurpose
+  driver?: Prisma.EnumPosterDriverFieldUpdateOperationsInput | $Enums.PosterDriver
   source?: Prisma.EnumPosterSourceFieldUpdateOperationsInput | $Enums.PosterSource
+  videoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  audioId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   timestampMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -752,13 +1101,18 @@ export type PosterUpdateWithoutVideoGenOutputInput = {
   generatingProvider?: Prisma.NullableEnumProviderFieldUpdateOperationsInput | $Enums.Provider | null
   facilitatingModel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   attachment?: Prisma.AttachmentUpdateOneRequiredWithoutPosterNestedInput
+  video?: Prisma.VideoUpdateOneWithoutPosterNestedInput
+  audio?: Prisma.AudioUpdateOneWithoutPosterNestedInput
 }
 
 export type PosterUncheckedUpdateWithoutVideoGenOutputInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   attachmentId?: Prisma.StringFieldUpdateOperationsInput | string
   purpose?: Prisma.EnumPosterPurposeFieldUpdateOperationsInput | $Enums.PosterPurpose
+  driver?: Prisma.EnumPosterDriverFieldUpdateOperationsInput | $Enums.PosterDriver
   source?: Prisma.EnumPosterSourceFieldUpdateOperationsInput | $Enums.PosterSource
+  videoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  audioId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   timestampMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -768,6 +1122,8 @@ export type PosterUncheckedUpdateWithoutVideoGenOutputInput = {
   generatingModel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   generatingProvider?: Prisma.NullableEnumProviderFieldUpdateOperationsInput | $Enums.Provider | null
   facilitatingModel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  video?: Prisma.VideoUncheckedUpdateOneWithoutPosterNestedInput
+  audio?: Prisma.AudioUncheckedUpdateOneWithoutPosterNestedInput
 }
 
 
@@ -776,7 +1132,10 @@ export type PosterSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   id?: boolean
   attachmentId?: boolean
   purpose?: boolean
+  driver?: boolean
   source?: boolean
+  videoId?: boolean
+  audioId?: boolean
   timestampMs?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -787,6 +1146,8 @@ export type PosterSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   generatingProvider?: boolean
   facilitatingModel?: boolean
   attachment?: boolean | Prisma.AttachmentDefaultArgs<ExtArgs>
+  video?: boolean | Prisma.Poster$videoArgs<ExtArgs>
+  audio?: boolean | Prisma.Poster$audioArgs<ExtArgs>
   videoGenOutput?: boolean | Prisma.Poster$videoGenOutputArgs<ExtArgs>
 }, ExtArgs["result"]["poster"]>
 
@@ -794,7 +1155,10 @@ export type PosterSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extens
   id?: boolean
   attachmentId?: boolean
   purpose?: boolean
+  driver?: boolean
   source?: boolean
+  videoId?: boolean
+  audioId?: boolean
   timestampMs?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -811,7 +1175,10 @@ export type PosterSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
   id?: boolean
   attachmentId?: boolean
   purpose?: boolean
+  driver?: boolean
   source?: boolean
+  videoId?: boolean
+  audioId?: boolean
   timestampMs?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -828,7 +1195,10 @@ export type PosterSelectScalar = {
   id?: boolean
   attachmentId?: boolean
   purpose?: boolean
+  driver?: boolean
   source?: boolean
+  videoId?: boolean
+  audioId?: boolean
   timestampMs?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -840,9 +1210,11 @@ export type PosterSelectScalar = {
   facilitatingModel?: boolean
 }
 
-export type PosterOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "attachmentId" | "purpose" | "source" | "timestampMs" | "createdAt" | "updatedAt" | "cdnUrl" | "width" | "height" | "generatingModel" | "generatingProvider" | "facilitatingModel", ExtArgs["result"]["poster"]>
+export type PosterOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "attachmentId" | "purpose" | "driver" | "source" | "videoId" | "audioId" | "timestampMs" | "createdAt" | "updatedAt" | "cdnUrl" | "width" | "height" | "generatingModel" | "generatingProvider" | "facilitatingModel", ExtArgs["result"]["poster"]>
 export type PosterInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   attachment?: boolean | Prisma.AttachmentDefaultArgs<ExtArgs>
+  video?: boolean | Prisma.Poster$videoArgs<ExtArgs>
+  audio?: boolean | Prisma.Poster$audioArgs<ExtArgs>
   videoGenOutput?: boolean | Prisma.Poster$videoGenOutputArgs<ExtArgs>
 }
 export type PosterIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -856,13 +1228,18 @@ export type $PosterPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
   name: "Poster"
   objects: {
     attachment: Prisma.$AttachmentPayload<ExtArgs>
+    video: Prisma.$VideoPayload<ExtArgs> | null
+    audio: Prisma.$AudioPayload<ExtArgs> | null
     videoGenOutput: Prisma.$VideoGenOutputPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     attachmentId: string
     purpose: $Enums.PosterPurpose
+    driver: $Enums.PosterDriver
     source: $Enums.PosterSource
+    videoId: string | null
+    audioId: string | null
     /**
      * FRAME: the frame's time; COVER_ART: null
      */
@@ -1270,6 +1647,8 @@ readonly fields: PosterFieldRefs;
 export interface Prisma__PosterClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   attachment<T extends Prisma.AttachmentDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AttachmentDefaultArgs<ExtArgs>>): Prisma.Prisma__AttachmentClient<runtime.Types.Result.GetResult<Prisma.$AttachmentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  video<T extends Prisma.Poster$videoArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Poster$videoArgs<ExtArgs>>): Prisma.Prisma__VideoClient<runtime.Types.Result.GetResult<Prisma.$VideoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  audio<T extends Prisma.Poster$audioArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Poster$audioArgs<ExtArgs>>): Prisma.Prisma__AudioClient<runtime.Types.Result.GetResult<Prisma.$AudioPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   videoGenOutput<T extends Prisma.Poster$videoGenOutputArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Poster$videoGenOutputArgs<ExtArgs>>): Prisma.Prisma__VideoGenOutputClient<runtime.Types.Result.GetResult<Prisma.$VideoGenOutputPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -1303,7 +1682,10 @@ export interface PosterFieldRefs {
   readonly id: Prisma.FieldRef<"Poster", 'String'>
   readonly attachmentId: Prisma.FieldRef<"Poster", 'String'>
   readonly purpose: Prisma.FieldRef<"Poster", 'PosterPurpose'>
+  readonly driver: Prisma.FieldRef<"Poster", 'PosterDriver'>
   readonly source: Prisma.FieldRef<"Poster", 'PosterSource'>
+  readonly videoId: Prisma.FieldRef<"Poster", 'String'>
+  readonly audioId: Prisma.FieldRef<"Poster", 'String'>
   readonly timestampMs: Prisma.FieldRef<"Poster", 'Float'>
   readonly createdAt: Prisma.FieldRef<"Poster", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Poster", 'DateTime'>
@@ -1720,6 +2102,44 @@ export type PosterDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Intern
    * Limit how many Posters to delete.
    */
   limit?: number
+}
+
+/**
+ * Poster.video
+ */
+export type Poster$videoArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Video
+   */
+  select?: Prisma.VideoSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Video
+   */
+  omit?: Prisma.VideoOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.VideoInclude<ExtArgs> | null
+  where?: Prisma.VideoWhereInput
+}
+
+/**
+ * Poster.audio
+ */
+export type Poster$audioArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Audio
+   */
+  select?: Prisma.AudioSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Audio
+   */
+  omit?: Prisma.AudioOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AudioInclude<ExtArgs> | null
+  where?: Prisma.AudioWhereInput
 }
 
 /**

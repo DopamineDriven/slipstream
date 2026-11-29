@@ -52,6 +52,7 @@ export const AnyNull = runtime.AnyNull
 
 export const ModelName = {
   Account: 'Account',
+  AttachmentBlock: 'AttachmentBlock',
   Attachment: 'Attachment',
   ImageMetadata: 'ImageMetadata',
   OriginalImageMetadata: 'OriginalImageMetadata',
@@ -62,6 +63,7 @@ export const ModelName = {
   DocumentMetadata: 'DocumentMetadata',
   OriginalDocumentMetadata: 'OriginalDocumentMetadata',
   AudioRef: 'AudioRef',
+  Audio: 'Audio',
   AudioGenJob: 'AudioGenJob',
   AudioGenOutput: 'AudioGenOutput',
   CliConfig: 'CliConfig',
@@ -70,7 +72,9 @@ export const ModelName = {
   ConversationSettings: 'ConversationSettings',
   Dictation: 'Dictation',
   DocumentRef: 'DocumentRef',
+  Document: 'Document',
   ImageRef: 'ImageRef',
+  Image: 'Image',
   ImageGenJob: 'ImageGenJob',
   ImageGenOutput: 'ImageGenOutput',
   InlineImageGenOutput: 'InlineImageGenOutput',
@@ -97,6 +101,7 @@ export const ModelName = {
   Verification: 'Verification',
   VideoRef: 'VideoRef',
   VideoTrim: 'VideoTrim',
+  Video: 'Video',
   VideoGenJob: 'VideoGenJob',
   VideoGenOutput: 'VideoGenOutput'
 } as const
@@ -149,8 +154,37 @@ export const RelationLoadStrategy = {
 export type RelationLoadStrategy = (typeof RelationLoadStrategy)[keyof typeof RelationLoadStrategy]
 
 
+export const AttachmentBlockScalarFieldEnum = {
+  id: 'id',
+  attachmentId: 'attachmentId',
+  kind: 'kind',
+  bucket: 'bucket',
+  key: 'key',
+  versionId: 'versionId',
+  s3ObjectId: 's3ObjectId',
+  region: 'region',
+  cdnUrl: 'cdnUrl',
+  filename: 'filename',
+  ext: 'ext',
+  mime: 'mime',
+  size: 'size',
+  etag: 'etag',
+  checksumAlgo: 'checksumAlgo',
+  checksum: 'checksum',
+  cacheControl: 'cacheControl',
+  contentDisposition: 'contentDisposition',
+  s3LastModified: 's3LastModified',
+  readyAt: 'readyAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AttachmentBlockScalarFieldEnum = (typeof AttachmentBlockScalarFieldEnum)[keyof typeof AttachmentBlockScalarFieldEnum]
+
+
 export const AttachmentScalarFieldEnum = {
   id: 'id',
+  ordinal: 'ordinal',
   conversationId: 'conversationId',
   draftId: 'draftId',
   batchId: 'batchId',
@@ -438,6 +472,31 @@ export const AudioRefScalarFieldEnum = {
 export type AudioRefScalarFieldEnum = (typeof AudioRefScalarFieldEnum)[keyof typeof AudioRefScalarFieldEnum]
 
 
+export const AudioScalarFieldEnum = {
+  id: 'id',
+  attBlockId: 'attBlockId',
+  posterId: 'posterId',
+  attachmentId: 'attachmentId',
+  format: 'format',
+  duration: 'duration',
+  bitrate: 'bitrate',
+  sampleRate: 'sampleRate',
+  channels: 'channels',
+  codec: 'codec',
+  cdnUrl: 'cdnUrl',
+  title: 'title',
+  artist: 'artist',
+  album: 'album',
+  year: 'year',
+  genre: 'genre',
+  waveformPeaks: 'waveformPeaks',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AudioScalarFieldEnum = (typeof AudioScalarFieldEnum)[keyof typeof AudioScalarFieldEnum]
+
+
 export const AudioGenJobScalarFieldEnum = {
   id: 'id',
   requestMessageId: 'requestMessageId',
@@ -603,6 +662,39 @@ export const DocumentRefScalarFieldEnum = {
 export type DocumentRefScalarFieldEnum = (typeof DocumentRefScalarFieldEnum)[keyof typeof DocumentRefScalarFieldEnum]
 
 
+export const DocumentScalarFieldEnum = {
+  id: 'id',
+  attBlockId: 'attBlockId',
+  attachmentId: 'attachmentId',
+  format: 'format',
+  cdnUrl: 'cdnUrl',
+  pageCount: 'pageCount',
+  wordCount: 'wordCount',
+  language: 'language',
+  title: 'title',
+  author: 'author',
+  subject: 'subject',
+  keywords: 'keywords',
+  pdfVersion: 'pdfVersion',
+  isEncrypted: 'isEncrypted',
+  isSearchable: 'isSearchable',
+  isLinearized: 'isLinearized',
+  encoding: 'encoding',
+  lineCount: 'lineCount',
+  textPreview: 'textPreview',
+  pageWidth: 'pageWidth',
+  pageHeight: 'pageHeight',
+  paperSize: 'paperSize',
+  pageSizeUniform: 'pageSizeUniform',
+  imageCount: 'imageCount',
+  annotCount: 'annotCount',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type DocumentScalarFieldEnum = (typeof DocumentScalarFieldEnum)[keyof typeof DocumentScalarFieldEnum]
+
+
 export const ImageRefScalarFieldEnum = {
   id: 'id',
   createdAt: 'createdAt',
@@ -633,6 +725,36 @@ export const ImageRefScalarFieldEnum = {
 } as const
 
 export type ImageRefScalarFieldEnum = (typeof ImageRefScalarFieldEnum)[keyof typeof ImageRefScalarFieldEnum]
+
+
+export const ImageScalarFieldEnum = {
+  id: 'id',
+  attBlockId: 'attBlockId',
+  attachmentId: 'attachmentId',
+  format: 'format',
+  cdnUrl: 'cdnUrl',
+  width: 'width',
+  height: 'height',
+  aspectRatio: 'aspectRatio',
+  frames: 'frames',
+  hasAlpha: 'hasAlpha',
+  isAnimated: 'isAnimated',
+  orientation: 'orientation',
+  colorSpace: 'colorSpace',
+  colorModel: 'colorModel',
+  exifDateTimeOriginal: 'exifDateTimeOriginal',
+  cameraMake: 'cameraMake',
+  cameraModel: 'cameraModel',
+  lensModel: 'lensModel',
+  gpsLat: 'gpsLat',
+  gpsLon: 'gpsLon',
+  dominantColorHex: 'dominantColorHex',
+  iccProfile: 'iccProfile',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ImageScalarFieldEnum = (typeof ImageScalarFieldEnum)[keyof typeof ImageScalarFieldEnum]
 
 
 export const ImageGenJobScalarFieldEnum = {
@@ -893,7 +1015,10 @@ export const PosterScalarFieldEnum = {
   id: 'id',
   attachmentId: 'attachmentId',
   purpose: 'purpose',
+  driver: 'driver',
   source: 'source',
+  videoId: 'videoId',
+  audioId: 'audioId',
   timestampMs: 'timestampMs',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
@@ -1234,6 +1359,34 @@ export const VideoTrimScalarFieldEnum = {
 } as const
 
 export type VideoTrimScalarFieldEnum = (typeof VideoTrimScalarFieldEnum)[keyof typeof VideoTrimScalarFieldEnum]
+
+
+export const VideoScalarFieldEnum = {
+  id: 'id',
+  attBlockId: 'attBlockId',
+  attachmentId: 'attachmentId',
+  format: 'format',
+  cdnUrl: 'cdnUrl',
+  width: 'width',
+  height: 'height',
+  aspectRatio: 'aspectRatio',
+  duration: 'duration',
+  frameRate: 'frameRate',
+  bitrate: 'bitrate',
+  codec: 'codec',
+  hasAudio: 'hasAudio',
+  resolution: 'resolution',
+  orientation: 'orientation',
+  rotation: 'rotation',
+  waveformPeaks: 'waveformPeaks',
+  thumbnailCount: 'thumbnailCount',
+  keyframeTimes: 'keyframeTimes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  posterId: 'posterId'
+} as const
+
+export type VideoScalarFieldEnum = (typeof VideoScalarFieldEnum)[keyof typeof VideoScalarFieldEnum]
 
 
 export const VideoGenJobScalarFieldEnum = {

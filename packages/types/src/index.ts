@@ -366,9 +366,10 @@ export type {
   ImgGenWorkupRT,
   ImgGenWorkupRTObj,
   ImgGenWorkupResRT,
-  InputFidelity,
   OpenAIAspectRatioRecord,
   OpenAIBaseQuality,
+  OpenAIGifFrameDurationMs,
+  OpenAIGifFrames,
   OpenAIGptImage2Point5Quality,
   OpenAIImageGenOpts,
   OpenAIImgCapableModels,
@@ -391,7 +392,6 @@ export {
   imgMimeSupportByProvider,
   videoMimeSupportByProvider
 } from "@/formats.ts";
-
 
 export type {
   AllAudioGenModels,
@@ -601,6 +601,7 @@ export type {
   RTC,
   Repeat,
   Repeater,
+  RepeatRO,
   RequireNested,
   Rm,
   SerializeBigInt,
@@ -630,11 +631,13 @@ export type { TTSTypes } from "@/tts.ts";
  */
 export type {
   AccountSingleton,
-  AudioGenJobSinglton,
-  AudioGenOutputSingleton,
+  AttachmentBlockSingleton,
   AttachmentProviderSingleton,
   AttachmentSingleton,
+  AudioGenJobSinglton,
+  AudioGenOutputSingleton,
   AudioRefSingleton,
+  AudioMetadataSingleton,
   AudioSingleton,
   CliConfigSingleton,
   CliConversationActivitySingleton,
@@ -645,10 +648,12 @@ export type {
   ConversationSingletonOneOff,
   ConvoSettingsSingleton,
   DictationSingleton,
+  DocumentMetadataSingleton,
   DocumentRefSingleton,
   DocumentSingleton,
   ImageGenJobSingleton,
   ImageGenOutputSingleton,
+  ImageMetadataSingleton,
   ImageRefSingleton,
   ImageSingleton,
   InlineImageGenOutputSingleton,
@@ -674,6 +679,7 @@ export type {
   UserStoreSingleton,
   VideoGenJobSingleton,
   VideoGenOutputSingleton,
+  VideoMetadataSingleton,
   VideoRefSingleton,
   VideoSingleton,
   VideoTrimSingleton

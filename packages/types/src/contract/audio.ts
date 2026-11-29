@@ -3,7 +3,7 @@ import type { TTSTypes } from "@/tts.ts";
 import type {
   AttachmentSingleton,
   AudioGenOutputSingleton,
-  AudioSingleton,
+  AudioMetadataSingleton,
   OriginalAudioSingleton
 } from "@/types.ts";
 import type { DX, Rm } from "@/utils.ts";
@@ -364,7 +364,7 @@ export type AIChatResponseAudioGenSubFields = DX<
       "id" | "attachmentId" | "createdAt" | "updatedAt" | "job"
     > | null;
     audio: Rm<
-      AudioSingleton,
+      AudioMetadataSingleton,
       "attachmentId" | "createdAt" | "updatedAt"
     > | null;
     originalAudio: Rm<

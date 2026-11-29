@@ -1,0 +1,44 @@
+enum AttachmentBlockKind {
+  ORIGINAL
+  COMPAT
+}
+
+
+model AttachmentBlock {
+  id           String              @id @default(cuid(2))
+  attachmentId String
+  kind         AttachmentBlockKind
+
+  bucket             String
+  key                String
+  versionId          String?
+  s3ObjectId         String?      @unique
+  region             String       @default("us-east-1")
+  cdnUrl             String       // delta 1: required
+  filename           String?
+  ext                String?
+  mime               String?
+  size               BigInt?
+  etag               String?
+  checksumAlgo       ChecksumAlgo @default(SHA256)
+  checksum           String?      // delta 2: was checksumSha256
+  cacheControl       String?
+  contentDisposition String?
+  s3LastModified     DateTime?
+  readyAt            DateTime?
+  // delta 3: publicUrl storageClass contentEncoding sseAlgorithm sseKmsKeyId expiresAt
+  //          carried only if the census in §7 finds them set
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  attachment Attachment @relation("AttachmentBlocks", fields: [attachmentId], references: [id], onDelete: Cascade)
+  image      Image?
+  video      Video?
+  audio      Audio?
+  document   Document?
+
+  @@unique([attachmentId, kind])
+  @@index([cdnUrl])
+  @@index([checksum])
+}

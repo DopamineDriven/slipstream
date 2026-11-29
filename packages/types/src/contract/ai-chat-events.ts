@@ -11,9 +11,10 @@ import type {
   AIChatRequestImgGenFields,
   AIChatResponseImgGenFieldsFinal
 } from "@/image-gen/index.ts";
-import type { AllModelsUnion, Provider } from "@/models.ts";
+import type { AllModelsUnion } from "@/models.ts";
 import type { ConversationSingleton } from "@/types.ts";
 import type { CTR, DX, Rm, UTR } from "@/utils.ts";
+import { $Enums } from "@slipstream/db/node/generated/client";
 
 export interface AIChatResEntity<T extends `ai_chat_${AIChatEventTypeUnion}`> {
   type: T;
@@ -23,7 +24,7 @@ export interface AIChatResEntity<T extends `ai_chat_${AIChatEventTypeUnion}`> {
   chunk?: string;
   done: T extends "ai_chat_error" ? true : boolean;
   data?: string;
-  provider?: Provider;
+  provider?: Lowercase<$Enums.Provider>;
   title?: string;
   model?: string;
   systemPrompt?: string;
@@ -49,7 +50,7 @@ export type AIChatRequest = {
   type: "ai_chat_request";
   conversationId: string;
   prompt: string;
-  provider: Provider;
+  provider: Lowercase<$Enums.Provider>;
   model?: AllModelsUnion;
   systemPrompt?: string;
   temperature?: number;

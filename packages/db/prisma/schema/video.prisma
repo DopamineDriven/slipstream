@@ -1,0 +1,30 @@
+model Video {
+  id             String          @id @default(cuid(2))
+  attBlockId     String          @unique
+  attachmentId   String?
+  format         String
+  cdnUrl         String
+  width          Float
+  height         Float
+  aspectRatio    Float?          @default(1.0)
+  duration       Float // milliseconds
+  frameRate      Float?
+  bitrate        Int? // kbps
+  codec          String? // h264, h265, av1, etc.
+  hasAudio       Boolean         @default(false)
+  resolution     String? // "1080p", "4K", etc. (denormalized for convenience)
+  orientation    Int?            @db.SmallInt
+  rotation       Int? // 0, 90, 180, 270
+  waveformPeaks  Float[]
+  thumbnailCount Int?            @default(0)
+  keyframeTimes  Float[] // array of millisecond timestamps
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+  attBlock       AttachmentBlock @relation(fields: [attBlockId], references: [id], onDelete: Cascade)
+  posterId       String?         @unique
+  poster         Poster?         @relation("VideoToPoster", fields: [posterId], references: [id], onDelete: SetNull)
+
+  @@index([duration])
+  @@index([resolution])
+  @@index([format])
+}

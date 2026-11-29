@@ -55,11 +55,11 @@
     "@slipstream/types": "workspace:*"
   },
   "devDependencies": {
+    "@d0paminedriven/videodown": "catalog:dd",
     "@slipstream/eslint-config": "workspace:*",
     "@slipstream/prettier-config": "workspace:*",
     "@slipstream/tsconfig": "workspace:*",
     "@types/node": "catalog:node",
-    "@typescript/native-preview": "catalog:tsgo",
     "dotenv": "catalog:dotenv",
     "eslint": "catalog:eslint",
     "jiti": "catalog:jiti",

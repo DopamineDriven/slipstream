@@ -9,6 +9,14 @@
 * 🟢 You can import this file directly.
 */
 
+export const AttachmentBlockKind = {
+  ORIGINAL: 'ORIGINAL',
+  COMPAT: 'COMPAT'
+} as const
+
+export type AttachmentBlockKind = (typeof AttachmentBlockKind)[keyof typeof AttachmentBlockKind]
+
+
 export const AssetOrigin = {
   UPLOAD: 'UPLOAD',
   REMOTE: 'REMOTE',
@@ -309,6 +317,40 @@ export const DocumentRefDesignation = {
 export type DocumentRefDesignation = (typeof DocumentRefDesignation)[keyof typeof DocumentRefDesignation]
 
 
+export const DocumentPaperSize = {
+  A0: 'A0',
+  A1: 'A1',
+  A2: 'A2',
+  A3: 'A3',
+  A4: 'A4',
+  A5: 'A5',
+  A6: 'A6',
+  A7: 'A7',
+  A8: 'A8',
+  A9: 'A9',
+  A10: 'A10',
+  B0: 'B0',
+  B1: 'B1',
+  B2: 'B2',
+  B3: 'B3',
+  B4: 'B4',
+  B5: 'B5',
+  B6: 'B6',
+  B7: 'B7',
+  B8: 'B8',
+  B9: 'B9',
+  B10: 'B10',
+  LETTER: 'LETTER',
+  LEGAL: 'LEGAL',
+  TABLOID: 'TABLOID',
+  EXECUTIVE: 'EXECUTIVE',
+  STATEMENT: 'STATEMENT',
+  UNKNOWN: 'UNKNOWN'
+} as const
+
+export type DocumentPaperSize = (typeof DocumentPaperSize)[keyof typeof DocumentPaperSize]
+
+
 export const ImageRefDesignation = {
   SOURCE: 'SOURCE',
   REFERENCE: 'REFERENCE',
@@ -435,8 +477,17 @@ export const MessageBlockType = {
 export type MessageBlockType = (typeof MessageBlockType)[keyof typeof MessageBlockType]
 
 
+export const PosterPurpose = {
+  VIDEO_THUMBNAIL: 'VIDEO_THUMBNAIL',
+  ALBUM_ART: 'ALBUM_ART',
+  PROFILE_COVER: 'PROFILE_COVER'
+} as const
+
+export type PosterPurpose = (typeof PosterPurpose)[keyof typeof PosterPurpose]
+
+
 export const PosterSource = {
-  COVER_ART: 'COVER_ART',
+  EMBEDDED: 'EMBEDDED',
   FRAME: 'FRAME',
   PROVIDER: 'PROVIDER',
   USER: 'USER'
@@ -445,13 +496,14 @@ export const PosterSource = {
 export type PosterSource = (typeof PosterSource)[keyof typeof PosterSource]
 
 
-export const PosterPurpose = {
+export const PosterDriver = {
+  IMAGE_GEN: 'IMAGE_GEN',
   VIDEO_GEN: 'VIDEO_GEN',
   AUDIO_GEN: 'AUDIO_GEN',
-  IMAGE_GEN: 'IMAGE_GEN'
+  UPLOAD: 'UPLOAD'
 } as const
 
-export type PosterPurpose = (typeof PosterPurpose)[keyof typeof PosterPurpose]
+export type PosterDriver = (typeof PosterDriver)[keyof typeof PosterDriver]
 
 
 export const ProviderAssetState = {

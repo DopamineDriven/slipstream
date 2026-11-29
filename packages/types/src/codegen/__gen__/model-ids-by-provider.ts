@@ -1,8 +1,15 @@
 export const modelIdsByProvider = {
   openai: [
+    "gpt-6.2-sol-healthcare",
+    "gpt-6.2-sol",
+    "gpt-6.2-astra-healthcare",
+    "gpt-6.2-astra",
+    "gpt-6.1-terra",
+    "gpt-6.1-sol-healthcare",
     "gpt-6.1-sol",
     "gpt-6-sol",
     "gpt-6-luna",
+    "gpt-6-astra-healthcare",
     "gpt-6-astra",
     "gpt-5.6-sol",
     "gpt-5.6-terra",
@@ -16,33 +23,27 @@ export const modelIdsByProvider = {
     "gpt-5.2",
     "gpt-5.2-pro",
     "gpt-5.1",
+    "gpt-5-pro",
     "gpt-5",
     "gpt-5-mini",
     "gpt-5-nano",
-    "gpt-5-pro",
     "gpt-4.1",
     "gpt-4.1-mini",
-    "gpt-4.1-nano",
     "gpt-4o",
     "gpt-4o-mini",
-    "o3",
     "gpt-5.3-codex",
+    "gpt-image-2.6-sunburst",
+    "gpt-image-2.6-flare",
     "gpt-image-2.5-sunburst",
     "gpt-image-2.5-flare",
     "gpt-image-2",
-    "gpt-image-1.5",
-    "gpt-image-1",
-    "gpt-image-1-mini",
-    "o4-mini",
     "o3-pro",
-    "o3-mini",
-    "o1",
-    "o1-pro",
-    "gpt-4",
-    "gpt-4-turbo",
-    "gpt-3.5-turbo"
+    "o3"
   ],
   gemini: [
+    "gemini-4-neon",
+    "gemini-4-carbon",
+    "gemini-4-hydrogen",
     "gemini-4-argon",
     "gemini-3.8-flash",
     "gemini-3.7-flash",
@@ -61,6 +62,7 @@ export const modelIdsByProvider = {
     "lyria-3.5",
     "lyria-3-pro-preview",
     "lyria-3-clip-preview",
+    "gemini-omni-1.2-flash",
     "gemini-omni-1.1-flash",
     "gemini-omni-flash-preview",
     "gemini-2.5-pro",
@@ -80,12 +82,12 @@ export const modelIdsByProvider = {
     "grok-build-0.1",
     "grok-imagine-image-2.0",
     "grok-imagine-image",
-    "grok-imagine-image-quality",
     "grok-imagine-video-1.5",
     "grok-imagine-video-1.5-lite",
     "grok-imagine-video"
   ],
   anthropic: [
+    "claude-fable-5-2",
     "claude-haiku-5-5",
     "claude-sonnet-5-5",
     "claude-opus-5-5",
@@ -97,12 +99,12 @@ export const modelIdsByProvider = {
     "claude-opus-4-7",
     "claude-opus-4-6",
     "claude-sonnet-4-6",
-    "claude-sonnet-4-5-20250929",
     "claude-opus-4-5-20251101",
     "claude-haiku-4-5-20251001"
   ],
   meta: [
     "muse-wonder-1.0",
+    "muse-ember-1.0",
     "muse-spark-1.3",
     "muse-spark-1.2",
     "muse-spark-1.1",
@@ -121,6 +123,7 @@ export const modelIdsByProvider = {
     "command-a-03-2025"
   ],
   moonshotai: [
+    "kimi-k3.1-pro",
     "kimi-k3",
     "kimi-k3-fast",
     "kimi-k2.7-code",
@@ -142,6 +145,7 @@ export const modelIdsByProvider = {
     "glm-5.3-fast",
     "glm-5.3-flash",
     "glm-5.3-flashx",
+    "glm-5.3-flashx-legal",
     "glm-5.2",
     "glm-5.2-fast",
     "glm-5.1",
@@ -151,6 +155,7 @@ export const modelIdsByProvider = {
     "glm-4.5"
   ],
   alibaba: [
+    "qwen4-max",
     "qwen3.8-max-0902",
     "qwen3.8-max",
     "qwen3.8-flash-next",
@@ -162,6 +167,12 @@ export const modelIdsByProvider = {
     "qwen3.5-plus",
     "qwen3.5-flash"
   ],
-  minimax: ["minimax-m3", "minimax-m2.7", "minimax-m2.5", "minimax-m2.1"],
+  minimax: [
+    "minimax-m3.1-flash",
+    "minimax-m3",
+    "minimax-m2.7",
+    "minimax-m2.5",
+    "minimax-m2.1"
+  ],
   sakana: ["fugu-max", "fugu-ultra", "fugu", "fugu-cyber", "sakana-namazu"]
 } as const;

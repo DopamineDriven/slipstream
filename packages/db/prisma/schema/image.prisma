@@ -1,0 +1,31 @@
+model Image {
+  id                   String          @id @default(cuid(2))
+  attBlockId           String          @unique
+  attachmentId         String?
+  format               String
+    cdnUrl         String
+  width                Float
+  height               Float
+  aspectRatio          Float?          @default(1.0)
+  frames               Int             @default(1) // >1 => animated
+  hasAlpha             Boolean?
+  isAnimated           Boolean         @default(false)
+  orientation          Int?            @db.SmallInt // EXIF orientation if preserved
+  colorSpace           ColorSpace?
+  colorModel           ColorModel?
+  exifDateTimeOriginal DateTime?
+  cameraMake           String?
+  cameraModel          String?
+  lensModel            String?
+  gpsLat               Float?
+  gpsLon               Float?
+  dominantColorHex     String?         @db.VarChar(7) // "#RRGGBB"
+  iccProfile           String? // "Display P3" etc.
+  createdAt            DateTime        @default(now())
+  updatedAt            DateTime        @updatedAt
+  attBlock             AttachmentBlock @relation(fields: [attBlockId], references: [id], onDelete: Cascade)
+
+  @@index([format])
+  @@index([width, height])
+  @@index([isAnimated])
+}

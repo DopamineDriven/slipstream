@@ -1,4 +1,3 @@
-import type { Provider } from "@/models.ts";
 import type {
   OriginalAudioSingleton,
   OriginalVideoSingleton
@@ -193,11 +192,11 @@ export type WithExpiry<K extends string> = {
  * BYOK handling
  */
 export type RecordCountsProps = {
-  isSet: Record<Provider, number>;
-  isDefault: Record<Provider, number>;
+  isSet: Record<Lowercase<$Enums.Provider>, number>;
+  isDefault: Record<Lowercase<$Enums.Provider>, number>;
 };
 
 export type ClientContextWorkupProps = {
-  isSet: Record<Provider, boolean>;
-  isDefault: Record<Provider, boolean>;
+  isSet: Record<Lowercase<$Enums.Provider>, boolean>;
+  isDefault: Record<Lowercase<$Enums.Provider>, boolean>;
 };

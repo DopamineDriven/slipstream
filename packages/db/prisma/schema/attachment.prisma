@@ -54,6 +54,7 @@ enum UploadMethod {
 
 model Attachment {
   id                String       @id @default(cuid(2))
+  ordinal Int @default(0)
   conversationId    String?
   draftId           String? // has the shape `${userId}~${conversationId}~${batchId}~${ordinal}` -> `${string}~${string}~${string}~${number}`
   batchId           String?
@@ -141,7 +142,7 @@ model Attachment {
   messageBlock         MessageBlock?             @relation("MessageBlockAttachments", fields: [messageBlockId], references: [id], onDelete: SetNull)
   inlineImageGenOutput InlineImageGenOutput?     @relation("InlineImageGenOutputToAttachment")
   poster               Poster?                   @relation("PosterImage")
-  documents            Document[]                @relation("DocumentsToAttachment")
+  attBlocks            AttachmentBlock[]         @relation("AttachmentBlocks")
   audioRefs            AudioRef[]                @relation("AudioRefAttachment")
   videoRefs            VideoRef[]                @relation("VideoRefAttachment")
   imageRefs            ImageRef[]                @relation("ImageRefAttachment")

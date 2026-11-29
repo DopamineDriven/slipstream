@@ -1,7 +1,7 @@
 import type { AttachmentExcludeUnion } from "@/contract/index.ts";
 import type {
   AttachmentSingleton,
-  ImageSingleton,
+  ImageMetadataSingleton,
   InlineImageGenOutputSingleton,
   OriginalImageSingleton
 } from "@/types.ts";
@@ -14,7 +14,10 @@ export type InlineImageGenAggProps = DX<
       OriginalImageSingleton,
       "attachmentId" | "createdAt" | "updatedAt"
     >;
-    image: Rm<ImageSingleton, "attachmentId" | "createdAt" | "updatedAt">;
+    image: Rm<
+      ImageMetadataSingleton,
+      "attachmentId" | "createdAt" | "updatedAt"
+    >;
     inlineImageGenOutput: Rm<
       InlineImageGenOutputSingleton<true>,
       "id" | "attachmentId" | "createdAt" | "updatedAt" | "attachment"

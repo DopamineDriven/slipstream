@@ -54,7 +54,7 @@
     "@changesets/cli": "catalog:utils",
     "@slipstream/prettier-config": "workspace:*",
     "@types/node": "catalog:node",
-    "@typescript/native-preview": "catalog:tsgo",
+
     "dotenv": "catalog:dotenv",
     "husky": "catalog:utils",
     "jiti": "catalog:jiti",

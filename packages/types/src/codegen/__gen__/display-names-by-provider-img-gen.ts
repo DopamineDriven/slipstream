@@ -1,8 +1,15 @@
 export const displayNameModelsByProviderImgGen = {
   openai: [
+    "GPT-6.2 Sol Healthcare",
+    "GPT-6.2 Sol",
+    "GPT-6.2 Astra Healthcare",
+    "GPT-6.2 Astra",
+    "GPT-6.1 Terra",
+    "GPT-6.1 Sol Healthcare",
     "GPT-6.1 Sol",
     "GPT-6 Sol",
     "GPT-6 Luna",
+    "GPT-6 Astra Healthcare",
     "GPT-6 Astra",
     "GPT-5.6 Sol",
     "GPT-5.6 Terra",
@@ -16,22 +23,19 @@ export const displayNameModelsByProviderImgGen = {
     "GPT-5.2",
     "GPT-5.2 Pro",
     "GPT-5.1",
+    "GPT-5 Pro",
     "GPT-5",
     "GPT-5 Mini",
     "GPT-5 nano",
-    "GPT-5 Pro",
     "GPT-4.1",
     "GPT-4.1 Mini",
-    "GPT-4.1 nano",
     "GPT-4o",
     "GPT-4o Mini",
-    "o3",
+    "GPT-Image-2.6 Sunburst",
+    "GPT-Image-2.6 Flare",
     "GPT-Image-2.5 Sunburst",
     "GPT-Image-2.5 Flare",
-    "GPT-Image-2",
-    "GPT-Image-1.5",
-    "GPT-Image-1",
-    "GPT-Image-1 mini"
+    "GPT-Image-2"
   ],
   gemini: [
     "Nano Banana 2.1",
@@ -46,8 +50,7 @@ export const displayNameModelsByProviderImgGen = {
     "Grok 4.7",
     "Grok 4.6",
     "Grok Imagine Image 2.0",
-    "Grok Imagine Image",
-    "Grok Imagine Image Quality"
+    "Grok Imagine Image"
   ],
   meta: ["Muse Image 1.0"]
 } as const;

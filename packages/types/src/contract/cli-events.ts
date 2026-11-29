@@ -1,9 +1,8 @@
-import type { Provider } from "@/models.ts";
 import type { UTR } from "@/utils.ts";
 import type { $Enums } from "@slipstream/db/node/generated/client";
 
 export type CliConfigDTO = {
-  defaultProvider: Provider;
+  defaultProvider: Lowercase<$Enums.Provider>;
   defaultModel: string;
   showThinking: boolean;
   schemaVersion: $Enums.CliConfigSchemaVersion;
@@ -30,7 +29,7 @@ export type CliRecentConvosAck = {
 export type CliConfigUpdate = {
   type: "cli_config_update";
   patch: {
-    defaultProvider?: Provider;
+    defaultProvider?: Lowercase<$Enums.Provider>;
     defaultModel?: string;
     showThinking?: boolean;
   };

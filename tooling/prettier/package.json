@@ -45,7 +45,7 @@
   "devDependencies": {
     "@slipstream/eslint-config": "workspace:*",
     "@slipstream/tsconfig": "workspace:*",
-    "@typescript/native-preview": "catalog:tsgo",
+
     "@types/node": "catalog:node",
     "eslint": "catalog:eslint",
     "jiti": "catalog:jiti",

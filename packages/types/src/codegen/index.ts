@@ -9,7 +9,160 @@ import * as dotenv from "dotenv";
 
 dotenv.config({ quiet: true });
 
-export class ModelServiceImage {
+export class OpenAIRoster {
+  public get imagePureOpenAI() {
+    return [
+      "gpt-image-2.6-sunburst",
+      "gpt-image-2.6-flare",
+      "gpt-image-2.5-sunburst",
+      "gpt-image-2.5-flare",
+      "gpt-image-2"
+    ] as const;
+  }
+
+  public get imageFacilitatingOpenAI() {
+    return [
+      "gpt-6.2-sol-healthcare",
+      "gpt-6.2-sol",
+      "gpt-6.2-astra-healthcare",
+      "gpt-6.2-astra",
+      "gpt-6.1-terra",
+      "gpt-6.1-sol-healthcare",
+      "gpt-6.1-sol",
+      "gpt-6-sol",
+      "gpt-6-luna",
+      "gpt-6-astra-healthcare",
+      "gpt-6-astra",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-5.6-luna",
+      "gpt-5.5",
+      "gpt-5.5-pro",
+      "gpt-5.4",
+      "gpt-5.4-mini",
+      "gpt-5.4-nano",
+      "gpt-5.4-pro",
+      "gpt-5.2",
+      "gpt-5.2-pro",
+      "gpt-5.1",
+      "gpt-5-pro",
+      "gpt-5",
+      "gpt-5-mini",
+      "gpt-5-nano",
+      "gpt-4.1",
+      "gpt-4.1-mini",
+      "gpt-4o",
+      "gpt-4o-mini"
+    ] as const;
+  }
+
+  public get imageOpenAI() {
+    return [...this.imageFacilitatingOpenAI, ...this.imagePureOpenAI] as const;
+  }
+  public get chatCodexOpenAI() {
+    return ["gpt-5.3-codex"] as const;
+  }
+
+  public get chatOSeriesOpenAI() {
+    return ["o3-pro", "o3"] as const;
+  }
+
+  public get chatOpenAI() {
+    return [
+      ...this.imageFacilitatingOpenAI,
+      ...this.chatCodexOpenAI,
+      ...this.imagePureOpenAI,
+      ...this.chatOSeriesOpenAI
+    ] as const;
+  }
+  public OPENAI_NAME_OVERRIDES = {
+    "gpt-6.2-astra": "GPT-6.2 Astra",
+    "gpt-6.2-astra-healthcare": "GPT-6.2 Astra Healthcare",
+    "gpt-6.2-sol": "GPT-6.2 Sol",
+    "gpt-6.2-sol-healthcare": "GPT-6.2 Sol Healthcare",
+    "gpt-6.1-sol": "GPT-6.1 Sol",
+    "gpt-6.1-sol-healthcare": "GPT-6.1 Sol Healthcare",
+    "gpt-6.1-terra": "GPT-6.1 Terra",
+    "gpt-6-astra": "GPT-6 Astra",
+    "gpt-6-astra-healthcare": "GPT-6 Astra Healthcare",
+    "gpt-6-sol": "GPT-6 Sol",
+    "gpt-6-luna": "GPT-6 Luna",
+    "gpt-5.6-sol": "GPT-5.6 Sol",
+    "gpt-5.6-terra": "GPT-5.6 Terra",
+    "gpt-5.6-luna": "GPT-5.6 Luna",
+    "gpt-5.5": "GPT-5.5",
+    "gpt-5.5-pro": "GPT-5.5 Pro",
+    "gpt-5.4": "GPT-5.4",
+    "gpt-5.4-pro": "GPT-5.4 Pro",
+    "gpt-5.4-mini": "GPT-5.4 Mini",
+    "gpt-5.4-nano": "GPT-5.4 nano",
+    "gpt-5.3-codex": "GPT-5.3-Codex",
+    "gpt-5.2": "GPT-5.2",
+    "gpt-5.2-pro": "GPT-5.2 Pro",
+    "gpt-5.1": "GPT-5.1",
+    "gpt-5": "GPT-5",
+    "gpt-5-pro": "GPT-5 Pro",
+    "gpt-5-mini": "GPT-5 Mini",
+    "gpt-5-nano": "GPT-5 nano",
+    "gpt-4.1": "GPT-4.1",
+    "gpt-4.1-mini": "GPT-4.1 Mini",
+    "gpt-4o": "GPT-4o",
+    "gpt-4o-mini": "GPT-4o Mini",
+    o3: "o3",
+    "o3-pro": "o3-pro",
+    "gpt-image-2.6-sunburst": "GPT-Image-2.6 Sunburst",
+    "gpt-image-2.6-flare": "GPT-Image-2.6 Flare",
+    "gpt-image-2.5-sunburst": "GPT-Image-2.5 Sunburst",
+    "gpt-image-2.5-flare": "GPT-Image-2.5 Flare",
+    "gpt-image-2": "GPT-Image-2"
+  } as const;
+
+  public filterForOpenAI(s: string) {
+    return (
+      s === "gpt-6.2-astra" ||
+      s === "gpt-6.2-astra-healthcare" ||
+      s === "gpt-6.2-sol" ||
+      s === "gpt-6.2-sol-healthcare" ||
+      s === "gpt-6.1-sol" ||
+      s === "gpt-6.1-sol-healthcare" ||
+      s === "gpt-6.1-terra" ||
+      s === "gpt-6-astra" ||
+      s === "gpt-6-astra-healthcare" ||
+      s === "gpt-6-sol" ||
+      s === "gpt-6-luna" ||
+      s === "gpt-5.6-sol" ||
+      s === "gpt-5.6-terra" ||
+      s === "gpt-5.6-luna" ||
+      s === "gpt-5.5" ||
+      s === "gpt-5.5-pro" ||
+      s === "gpt-5.4" ||
+      s === "gpt-5.4-pro" ||
+      s === "gpt-5.4-mini" ||
+      s === "gpt-5.4-nano" ||
+      s === "gpt-5.3-codex" ||
+      s === "gpt-5.2" ||
+      s === "gpt-5.2-pro" ||
+      s === "gpt-5.1" ||
+      s === "gpt-5" ||
+      s === "gpt-5-pro" ||
+      s === "gpt-5-mini" ||
+      s === "gpt-5-nano" ||
+      s === "gpt-4.1" ||
+      s === "gpt-4.1-mini" ||
+      s === "gpt-4o" ||
+      s === "gpt-4o-mini" ||
+      s === "o3" ||
+      s === "o3-pro" ||
+      s === "gpt-image-2.6-sunburst" ||
+      s === "gpt-image-2.6-flare" ||
+      s === "gpt-image-2.5-sunburst" ||
+      s === "gpt-image-2.5-flare" ||
+      s === "gpt-image-2"
+    );
+  }
+}
+
+export class ModelServiceImage extends OpenAIRoster {
   public get imageFacilitatingGemini() {
     return [
       "deep-research-max-preview-04-2026",
@@ -36,11 +189,7 @@ export class ModelServiceImage {
   }
 
   public get imagePureGrok() {
-    return [
-      "grok-imagine-image-2.0",
-      "grok-imagine-image",
-      "grok-imagine-image-quality"
-    ] as const;
+    return ["grok-imagine-image-2.0", "grok-imagine-image"] as const;
   }
 
   public get imageGrok() {
@@ -55,52 +204,6 @@ export class ModelServiceImage {
     return [...this.imagePureMeta] as const;
   }
 
-  public get imagePureOpenAI() {
-    return [
-      "gpt-image-2.5-sunburst",
-      "gpt-image-2.5-flare",
-      "gpt-image-2",
-      "gpt-image-1.5",
-      "gpt-image-1",
-      "gpt-image-1-mini"
-    ] as const;
-  }
-
-  public get imageFacilitatingOpenAI() {
-    return [
-      "gpt-6.1-sol",
-      "gpt-6-sol",
-      "gpt-6-luna",
-      "gpt-6-astra",
-      "gpt-5.6-sol",
-      "gpt-5.6-terra",
-      "gpt-5.6-luna",
-      "gpt-5.5",
-      "gpt-5.5-pro",
-      "gpt-5.4",
-      "gpt-5.4-mini",
-      "gpt-5.4-nano",
-      "gpt-5.4-pro",
-      "gpt-5.2",
-      "gpt-5.2-pro",
-      "gpt-5.1",
-      "gpt-5",
-      "gpt-5-mini",
-      "gpt-5-nano",
-      "gpt-5-pro",
-      "gpt-4.1",
-      "gpt-4.1-mini",
-      "gpt-4.1-nano",
-      "gpt-4o",
-      "gpt-4o-mini",
-      "o3"
-    ] as const;
-  }
-
-  public get imageOpenAI() {
-    return [...this.imageFacilitatingOpenAI, ...this.imagePureOpenAI] as const;
-  }
-
   public get providerModelImageApi() {
     return {
       openai: this.imageOpenAI,
@@ -113,7 +216,11 @@ export class ModelServiceImage {
 
 export class ModelServiceVideo extends ModelServiceImage {
   public get videoOmniGemini() {
-    return ["gemini-omni-1.1-flash", "gemini-omni-flash-preview"] as const;
+    return [
+      "gemini-omni-1.2-flash",
+      "gemini-omni-1.1-flash",
+      "gemini-omni-flash-preview"
+    ] as const;
   }
 
   public get videoGemini() {
@@ -163,6 +270,7 @@ export class ModelServiceAudio extends ModelServiceVideo {
 export class ModelServiceChat extends ModelServiceAudio {
   public get chatQwen3Alibaba() {
     return [
+      "qwen4-max",
       "qwen3.8-max-0902",
       "qwen3.8-max",
       "qwen3.8-flash-next",
@@ -182,6 +290,7 @@ export class ModelServiceChat extends ModelServiceAudio {
 
   public get chatClaude5Anthropic() {
     return [
+      "claude-fable-5-2",
       "claude-haiku-5-5",
       "claude-sonnet-5-5",
       "claude-opus-5-5",
@@ -198,7 +307,6 @@ export class ModelServiceChat extends ModelServiceAudio {
       "claude-opus-4-7",
       "claude-opus-4-6",
       "claude-sonnet-4-6",
-      "claude-sonnet-4-5-20250929",
       "claude-opus-4-5-20251101",
       "claude-haiku-4-5-20251001"
     ] as const;
@@ -241,9 +349,17 @@ export class ModelServiceChat extends ModelServiceAudio {
     return [...this.chatV4DeepSeek, ...this.chatR1DeepSeek] as const;
   }
 
+  public get chatGen4Gemini() {
+    return [
+      "gemini-4-neon",
+      "gemini-4-carbon",
+      "gemini-4-hydrogen",
+      "gemini-4-argon"
+    ] as const;
+  }
+
   public get chatGen3Gemini() {
     return [
-      "gemini-4-argon",
       "gemini-3.8-flash",
       "gemini-3.7-flash",
       "gemini-3.6-flash",
@@ -266,6 +382,7 @@ export class ModelServiceChat extends ModelServiceAudio {
 
   public get chatGemini() {
     return [
+      ...this.chatGen4Gemini,
       ...this.chatGen3Gemini,
       ...this.imagePureGemini,
       ...this.audioGemini,
@@ -303,6 +420,10 @@ export class ModelServiceChat extends ModelServiceAudio {
     return ["muse-wonder-1.0"] as const;
   }
 
+  public get chatEmberMeta() {
+    return ["muse-ember-1.0"] as const;
+  }
+
   public get chatSparkMeta() {
     return ["muse-spark-1.3", "muse-spark-1.2", "muse-spark-1.1"] as const;
   }
@@ -310,13 +431,14 @@ export class ModelServiceChat extends ModelServiceAudio {
   public get chatMeta() {
     return [
       ...this.chatWonderMeta,
+      ...this.chatEmberMeta,
       ...this.chatSparkMeta,
       ...this.imageMeta
     ] as const;
   }
 
   public get chatM3MiniMax() {
-    return ["minimax-m3"] as const;
+    return ["minimax-m3.1-flash", "minimax-m3"] as const;
   }
 
   public get chatM2MiniMax() {
@@ -348,7 +470,7 @@ export class ModelServiceChat extends ModelServiceAudio {
   }
 
   public get chatK3MoonshotAI() {
-    return ["kimi-k3", "kimi-k3-fast"] as const;
+    return ["kimi-k3.1-pro", "kimi-k3", "kimi-k3-fast"] as const;
   }
 
   public get chatK2MoonshotAI() {
@@ -363,31 +485,6 @@ export class ModelServiceChat extends ModelServiceAudio {
 
   public get chatMoonshotAI() {
     return [...this.chatK3MoonshotAI, ...this.chatK2MoonshotAI] as const;
-  }
-
-  public get chatCodexOpenAI() {
-    return ["gpt-5.3-codex"] as const;
-  }
-
-  /**
-   * o3 is intentionally absent here, it arrives via imageFacilitatingOpenAI
-   */
-  public get chatOSeriesOpenAI() {
-    return ["o4-mini", "o3-pro", "o3-mini", "o1", "o1-pro"] as const;
-  }
-
-  public get chatLegacyOpenAI() {
-    return ["gpt-4", "gpt-4-turbo", "gpt-3.5-turbo"] as const;
-  }
-
-  public get chatOpenAI() {
-    return [
-      ...this.imageFacilitatingOpenAI,
-      ...this.chatCodexOpenAI,
-      ...this.imagePureOpenAI,
-      ...this.chatOSeriesOpenAI,
-      ...this.chatLegacyOpenAI
-    ] as const;
   }
 
   public get chatFuguSakana() {
@@ -416,6 +513,7 @@ export class ModelServiceChat extends ModelServiceAudio {
       "glm-5.3-fast",
       "glm-5.3-flash",
       "glm-5.3-flashx",
+      "glm-5.3-flashx-legal",
       "glm-5.2",
       "glm-5.2-fast",
       "glm-5.1",
@@ -453,6 +551,7 @@ export class ModelServiceChat extends ModelServiceAudio {
 
 export class ModelServiceNameOverrides extends ModelServiceChat {
   public ALIBABA_NAME_OVERRIDES = {
+    "qwen4-max": "Qwen 4 Max",
     "qwen3.8-flash": "Qwen 3.8 Flash",
     "qwen3.8-flash-next": "Qwen 3.8 Flash Next",
     "qwen3.8-max": "Qwen 3.8 Max",
@@ -490,7 +589,6 @@ export class ModelServiceNameOverrides extends ModelServiceChat {
     "grok-4.20-0309-non-reasoning": "Grok 4.20 Non-Reasoning",
     "grok-build-0.1": "Grok Build 0.1",
     "grok-imagine-image-2.0": "Grok Imagine Image 2.0",
-    "grok-imagine-image-quality": "Grok Imagine Image Quality",
     "grok-imagine-image": "Grok Imagine Image",
     "grok-imagine-video-1.5": "Grok Imagine Video 1.5",
     "grok-imagine-video-1.5-lite": "Grok Imagine Video 1.5 Lite",
@@ -499,6 +597,7 @@ export class ModelServiceNameOverrides extends ModelServiceChat {
 
   public META_NAME_OVERRIDES = {
     "muse-wonder-1.0": "Muse Wonder 1.0",
+    "muse-ember-1.0": "Muse Ember 1.0",
     "muse-spark-1.3": "Muse Spark 1.3",
     "muse-spark-1.2": "Muse Spark 1.2",
     "muse-spark-1.1": "Muse Spark 1.1",
@@ -506,6 +605,7 @@ export class ModelServiceNameOverrides extends ModelServiceChat {
   } as const;
 
   public MINIMAX_NAME_OVERRIDES = {
+    "minimax-m3.1-flash": "MiniMax-M3.1-Flash",
     "minimax-m3": "MiniMax-M3",
     "minimax-m2.7": "MiniMax-M2.7",
     "minimax-m2.5": "MiniMax-M2.5",
@@ -520,6 +620,7 @@ export class ModelServiceNameOverrides extends ModelServiceChat {
   } as const;
 
   public MOONSHOTAI_NAME_OVERRIDES = {
+    "kimi-k3.1-pro": "Kimi K3.1 Pro",
     "kimi-k3": "Kimi K3",
     "kimi-k3-fast": "Kimi K3 Fast",
     "kimi-k2.7-code": "Kimi K2.7 Code",
@@ -527,50 +628,6 @@ export class ModelServiceNameOverrides extends ModelServiceChat {
     "kimi-k2.6": "Kimi K2.6",
     "kimi-k2.5": "Kimi K2.5",
     "kimi-k2-thinking": "Kimi K2 Thinking"
-  } as const;
-
-  public OPENAI_NAME_OVERRIDES = {
-    "gpt-6.1-sol": "GPT-6.1 Sol",
-    "gpt-6-sol": "GPT-6 Sol",
-    "gpt-6-luna": "GPT-6 Luna",
-    "gpt-6-astra": "GPT-6 Astra",
-    "gpt-5.6-sol": "GPT-5.6 Sol",
-    "gpt-5.6-terra": "GPT-5.6 Terra",
-    "gpt-5.6-luna": "GPT-5.6 Luna",
-    "gpt-5.5": "GPT-5.5",
-    "gpt-5.5-pro": "GPT-5.5 Pro",
-    "gpt-5.4": "GPT-5.4",
-    "gpt-5.4-pro": "GPT-5.4 Pro",
-    "gpt-5.4-mini": "GPT-5.4 Mini",
-    "gpt-5.4-nano": "GPT-5.4 nano",
-    "gpt-5.3-codex": "GPT-5.3-Codex",
-    "gpt-5.2": "GPT-5.2",
-    "gpt-5.2-pro": "GPT-5.2 Pro",
-    "gpt-5.1": "GPT-5.1",
-    "gpt-5": "GPT-5",
-    "gpt-5-pro": "GPT-5 Pro",
-    "gpt-5-mini": "GPT-5 Mini",
-    "gpt-5-nano": "GPT-5 nano",
-    "gpt-4.1": "GPT-4.1",
-    "gpt-4.1-mini": "GPT-4.1 Mini",
-    "gpt-4.1-nano": "GPT-4.1 nano",
-    "gpt-4o": "GPT-4o",
-    "gpt-4o-mini": "GPT-4o Mini",
-    "gpt-4": "GPT-4",
-    "gpt-4-turbo": "GPT-4 Turbo",
-    "gpt-3.5-turbo": "GPT-3.5 Turbo",
-    "o4-mini": "o4-mini",
-    o3: "o3",
-    "o3-pro": "o3-pro",
-    "o3-mini": "o3-mini",
-    o1: "o1",
-    "o1-pro": "o1-pro",
-    "gpt-image-2.5-sunburst": "GPT-Image-2.5 Sunburst",
-    "gpt-image-2.5-flare": "GPT-Image-2.5 Flare",
-    "gpt-image-1": "GPT-Image-1",
-    "gpt-image-1-mini": "GPT-Image-1 mini",
-    "gpt-image-1.5": "GPT-Image-1.5",
-    "gpt-image-2": "GPT-Image-2"
   } as const;
 
   public SAKANA_NAME_OVERRIDES = {
@@ -588,6 +645,7 @@ export class ModelServiceNameOverrides extends ModelServiceChat {
 
   public ZAI_NAME_OVERRIDES = {
     "glm-5.3": "GLM 5.3",
+    "glm-5.3-flashx-legal": "GLM 5.3 FlashX Legal",
     "glm-5.3-flashx": "GLM 5.3 FlashX",
     "glm-5.3-flash": "GLM 5.3 Flash",
     "glm-5.3-fast": "GLM 5.3 Fast",
@@ -608,6 +666,7 @@ export class ModelServiceFilter extends ModelServiceNameOverrides {
       id === "qwen3.8-flash-next" ||
       id === "qwen3.8-max" ||
       id === "qwen3.8-max-0902" ||
+      id === "qwen4-max" ||
       id === "qwen3.7-flash" ||
       id === "qwen3.7-max" ||
       id === "qwen3.7-plus" ||
@@ -647,7 +706,6 @@ export class ModelServiceFilter extends ModelServiceNameOverrides {
       id === "grok-4.20-0309-non-reasoning" ||
       id === "grok-build-0.1" ||
       id === "grok-imagine-image-2.0" ||
-      id === "grok-imagine-image-quality" ||
       id === "grok-imagine-image" ||
       id === "grok-imagine-video-1.5" ||
       id === "grok-imagine-video-1.5-lite" ||
@@ -657,6 +715,7 @@ export class ModelServiceFilter extends ModelServiceNameOverrides {
 
   public filterForMeta(id: string) {
     return (
+      id === "muse-ember-1.0" ||
       id === "muse-wonder-1.0" ||
       id === "muse-spark-1.3" ||
       id === "muse-spark-1.2" ||
@@ -667,6 +726,7 @@ export class ModelServiceFilter extends ModelServiceNameOverrides {
 
   public filterForMinimax(id: string) {
     return (
+      id === "minimax-m3.1-flash" ||
       id === "minimax-m3" ||
       id === "minimax-m2.7" ||
       id === "minimax-m2.5" ||
@@ -691,56 +751,10 @@ export class ModelServiceFilter extends ModelServiceNameOverrides {
       id === "kimi-k2.7-code" ||
       id === "kimi-k2.7-code-highspeed" ||
       id === "kimi-k3-fast" ||
-      id === "kimi-k3"
+      id === "kimi-k3" ||
+      id === "kimi-k3.1-pro"
     );
   }
-
-  public filterForOpenAI(s: string) {
-    return (
-      s === "gpt-6.1-sol" ||
-      s === "gpt-6-sol" ||
-      s === "gpt-6-luna" ||
-      s === "gpt-6-astra" ||
-      s === "gpt-5.6-sol" ||
-      s === "gpt-5.6-terra" ||
-      s === "gpt-5.6-luna" ||
-      s === "gpt-5.5" ||
-      s === "gpt-5.5-pro" ||
-      s === "gpt-5.4" ||
-      s === "gpt-5.4-pro" ||
-      s === "gpt-5.4-mini" ||
-      s === "gpt-5.4-nano" ||
-      s === "gpt-5.3-codex" ||
-      s === "gpt-5.2" ||
-      s === "gpt-5.2-pro" ||
-      s === "gpt-5.1" ||
-      s === "gpt-5" ||
-      s === "gpt-5-pro" ||
-      s === "gpt-5-mini" ||
-      s === "gpt-5-nano" ||
-      s === "gpt-4.1" ||
-      s === "gpt-4.1-mini" ||
-      s === "gpt-4.1-nano" ||
-      s === "gpt-4o" ||
-      s === "gpt-4o-mini" ||
-      s === "gpt-4" ||
-      s === "gpt-4-turbo" ||
-      s === "gpt-3.5-turbo" ||
-      s === "o4-mini" ||
-      s === "o3" ||
-      s === "o3-pro" ||
-      s === "o3-mini" ||
-      s === "o1" ||
-      s === "o1-pro" ||
-      s === "gpt-image-2.5-sunburst" ||
-      s === "gpt-image-2.5-flare" ||
-      s === "gpt-image-1" ||
-      s === "gpt-image-1.5" ||
-      s === "gpt-image-2" ||
-      s === "gpt-image-1-mini"
-    );
-  }
-
   public filterForSakana(id: string) {
     return (
       id === "fugu" ||
@@ -761,6 +775,7 @@ export class ModelServiceFilter extends ModelServiceNameOverrides {
       id === "glm-5.3-fast" ||
       id === "glm-5.3-flash" ||
       id === "glm-5.3-flashx" ||
+      id === "glm-5.3-flashx-legal" ||
       id === "glm-5.2" ||
       id === "glm-5.2-fast" ||
       id === "glm-5.1" ||

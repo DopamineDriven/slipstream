@@ -63,7 +63,7 @@
     "@slipstream/prettier-config": "workspace:*",
     "@slipstream/tsconfig": "workspace:*",
     "@types/node": "catalog:node",
-    "@typescript/native-preview": "catalog:tsgo",
+
     "dotenv-expand": "catalog:dotenv",
     "eslint": "catalog:eslint",
     "jiti": "catalog:jiti",
