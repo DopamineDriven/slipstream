@@ -21,6 +21,7 @@ import { VideoService } from "@d0paminedriven/videodown";
 import * as dotenv from "dotenv";
 import { Client } from "pg";
 import { PrismaDbService } from "@slipstream/db/factory";
+import { ProviderRosters } from "@slipstream/types";
 import { VideoGenValidation } from "@slipstream/video-gen";
 
 dotenv.config({ quiet: true });
@@ -43,7 +44,8 @@ const db = new PrismaDbService({
 });
 
 const videoGen = new VideoGenValidation();
-const prisma = new PrismaService(db, extract, logger, videoGen, false);
+const roster = new ProviderRosters();
+const prisma = new PrismaService(db, extract, logger, videoGen, roster, false);
 const voyage = new VoyageEmbeddingService(process.env.VOYAGE_API_KEY ?? "");
 const sharp = new SharpService();
 const vectorStore = new UserStoreVectorService(
@@ -219,7 +221,7 @@ after(async () => {
 // ══════════════════════════════════════════════════════════════════════════════
 // Suite 1: pdfdown extraction + offset cache (real PDF)
 // ══════════════════════════════════════════════════════════════════════════════
-
+/* oxlint-disable */
 describe("pdfdown extraction + offset cache (Geminastics-Pt-I)", () => {
   const store = new StoreWorkupHarness();
   const attId = "att-geminastics-pt-i";
@@ -1357,7 +1359,6 @@ describe("semantic search diagnostics (real DB + Voyage)", () => {
     }
 
     // Cross-model similarity
-    // eslint-disable-next-line
     if (mmEmb && ctxEmb && mmEmb.length === ctxEmb.length) {
       let dotProduct = 0;
       for (let i = 0; i < mmEmb.length; i++) {

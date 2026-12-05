@@ -1,22 +1,17 @@
 import type { AttachmentExcludeUnion } from "@/contract/index.ts";
 import type {
   AttachmentSingleton,
-  ImageMetadataSingleton,
-  InlineImageGenOutputSingleton,
-  OriginalImageSingleton
+  ImageSingleton,
+  InlineImageGenOutputSingleton
 } from "@/types.ts";
-import type { CTR, DX, Rm } from "@/utils.ts";
+import type { DX, Rm } from "@/utils.ts";
 import type { $Enums } from "@slipstream/db/node/generated/client";
 
 export type InlineImageGenAggProps = DX<
-  CTR<Rm<AttachmentSingleton<true>, AttachmentExcludeUnion>> & {
-    originalImage: Rm<
-      OriginalImageSingleton,
-      "attachmentId" | "createdAt" | "updatedAt"
-    >;
+  Rm<AttachmentSingleton<true>, AttachmentExcludeUnion | "attBlocks"> & {
     image: Rm<
-      ImageMetadataSingleton,
-      "attachmentId" | "createdAt" | "updatedAt"
+      ImageSingleton<true>,
+     "id" | "attBlockId" | "attachmentId" | "createdAt" | "updatedAt"
     >;
     inlineImageGenOutput: Rm<
       InlineImageGenOutputSingleton<true>,

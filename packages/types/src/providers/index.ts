@@ -83,6 +83,9 @@ export type AudioProvider = Narrowed<
   ProviderRostersBase["narrowAudioProviders"]
 >;
 
+export type ModelIdOf<P extends RosterProvider> =
+  keyof ProviderRosters["namesByProvider"][P] & string;
+
 type Some = readonly [string, ...string[]];
 
 export class ProviderRosters extends openaiMixin(
@@ -249,11 +252,4 @@ export class ProviderRosters extends openaiMixin(
   public providerOf(id: string) {
     return this.providers.find(provider => this.has(provider, id));
   }
-
-  test() {
-    this.displayName("alibaba", "qwen4-max");
-  }
 }
-
-export type ModelIdOf<P extends RosterProvider> =
-  keyof ProviderRosters["namesByProvider"][P] & string;

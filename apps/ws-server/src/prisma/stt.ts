@@ -1,14 +1,15 @@
-import type { ExtractService } from "@/extract/index.ts";
-import type { LoggerService } from "@/logger/index.ts";
-import { PrismaTTSService } from "@/prisma/tts.ts";
 import type { PrismaDbService } from "@slipstream/db/factory";
 import type { $Enums } from "@slipstream/db/node/generated/client";
 import type {
+  ProviderRosters,
   STTEventRecord,
   STTTypes,
   STTUserRehydrated
 } from "@slipstream/types";
 import type { VideoGenValidation } from "@slipstream/video-gen";
+import type { ExtractService } from "@/extract/index.ts";
+import type { LoggerService } from "@/logger/index.ts";
+import { PrismaTTSService } from "@/prisma/tts.ts";
 
 export type DictationCoupleParams = {
   messageId: string;
@@ -24,9 +25,10 @@ export class PrismaSTTService extends PrismaTTSService {
     extractor: ExtractService,
     logger: LoggerService,
     videoGen: VideoGenValidation,
+    roster: ProviderRosters,
     isProd: boolean
   ) {
-    super(prisma, extractor, logger, videoGen, isProd);
+    super(prisma, extractor, logger, videoGen, roster, isProd);
   }
   private recoveryExpiresAt() {
     return new Date(Date.now() + this.RECOVERY_WINDOW_MS);
@@ -374,7 +376,7 @@ export class PrismaSTTService extends PrismaTTSService {
         data: undefined
       } as const satisfies STTUserRehydrated;
     }
-    return await this.prismaClient.$transaction(async t => {
+    return await this.prismaClient.$transaction(async (t) => {
       const mostRecent = await t.dictation.findFirst({
         where,
         orderBy: { updatedAt: "desc" },
@@ -414,7 +416,7 @@ export class PrismaSTTService extends PrismaTTSService {
           conversationId: mostRecent.conversationId,
           dictations,
           batchId,
-          ordinals: dictations.map(t => t.ordinal),
+          ordinals: dictations.map((t) => t.ordinal),
           expiresAt
         }
       } as const satisfies STTUserRehydrated;

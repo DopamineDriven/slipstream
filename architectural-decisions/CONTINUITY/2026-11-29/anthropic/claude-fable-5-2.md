@@ -91,6 +91,22 @@ At Andrew's request I added four nullable columns to the schema files; he migrat
 
 After he regenerates: add `"allBlocksDeletedAt"` to `AttachmentExcludeUnion` beside `"deletedAt"` (`packages/types/src/contract/index.ts:198`), or it becomes a required field on the generated-lane shapes the way `ordinal` did; and the two hand-built attachment rows that write `deletedAt: null` (`gemini/chat.ts:922`, `gemini/interactions-sse.ts:1375`) need it too. Things I raised: `@@unique([attachmentId, kind])` means a soft-deleted block must be reused, not replaced; `Attachment.sourceUrl` today holds `"buffer"`, a presigned URL, or a remote URL; `purgeDeletedAttachments` has no caller and its comparison is inverted (`gte` cutoff).
 
+## 2026-12-05: both apps typecheck; order from here
+
+Andrew's order: client first, then the DB work, then one more full backfill of dev. ws-server is at zero by his account (he parked `gemini/video-gen.ts` as a markdown file and fixed the rest; the roster is injected through `ModelService` / `PrismaService` and wired in `src/index.ts`). `apps/web` typechecks with 0 errors as of this date; we worked it in parallel.
+
+My edits in `apps/web`: `orm/user-message-service.ts` (three reads now include `originalImage`, `originalDocument`, `originalAudio`, `video`, `originalVideo`, `videoGenOutput`, and convert `compatSize`); `lib/attachment-mapper.ts` and `lib/img-gen-to-attachment.ts` (the twelve keys `AttachmentSingleton<true>` now requires: `ordinal`, `compatFilename`, `compatSize`, `allBlocksDeletedAt`, `parentAttachmentId`, `rootAttachmentId` and the six relations); `context/asset-context.tsx` (`asset_ready` image size read from `metadata.width` / `height`, since the server now sends a `MetadataUnion` member and no `dimensions`); `hooks/use-send-chat.ts` (`via` narrowed to `"cli" | "web"`). Also `apps/ws-server/src/tests/store.tests.ts` (roster argument) and `apps/ws-server/src/tts/index.ts` (waveform peaks on `updateAudioPostAttCreate`, three decimals on 0..100; the superseded `audio:` block removed from `createAttachment`).
+
+Flagged to him, not changed (his fresh lines in `apps/web/src/hooks/use-openai-img-gen.ts`): `getOpenAIAspectRatioOptions` now returns the legacy four-size list for every capable model and the large list is unreachable; `getOpenAIQualityOptions` gives `gpt-image-2` the xhigh/max ladder it does not take; `OPENAI_OUTPUT_FORMATS` offers `gif` and `svg` to every OpenAI image model though only the 2.6 models accept them. Also `use-send-chat.ts` builds `latlng` as `` `${lat},${lng}` ``, which is `"undefined,undefined"` without the cookie (the server reads the handshake cookie, not this field).
+
+Other findings from these days, reported and left: `ProviderStore.set` in `apps/ws-server/src/providers/index.ts` never stores (guard inverted), so the store is always empty and `getInstance` returns from the mixin getters; `getModelsForProviderAudioGen` / `getDisplayNamesForProviderAudioGen` in `packages/types/src/models.ts` return indices; `AlibabaMixin` and `MiniMaxMixin` read `apiKeys.moonshotai`.
+
+## 2026-12-05: backfill script carries two of the new block columns
+
+At Andrew's request, `packages/db/src/test/attachment-block-backfill.ts` now runs two UPDATEs after the inserts (new and existing blocks alike, idempotent): an ORIGINAL block's `uploadDuration` from its attachment, and a COMPAT block's `sourceUrl` = its ORIGINAL's `cdnUrl`. `plan` reports how many existing blocks would change and how many attachments are soft-deleted; `crossCheck` has three new lines. Not carried: an ORIGINAL block's `sourceUrl` (the attachment column holds `"buffer"`, an expired presigned URL or a remote URL, and he has not said what should land there) and `deletedAt` (0 soft-deleted attachments on dev; the script only reports the count).
+
+Dev rehearsal that day (rolled back, dev unchanged): 0 inserts (dev has no attachments newer than the last run; the tree holds 766 objects), 131 ORIGINAL blocks with a 1970 date corrected, 724 ORIGINAL blocks given their upload duration (8 attachments have none), 34 COMPAT blocks given their source, every cross-check 0. Dev has the new columns migrated. `exe` on dev is his to run. He rebuilt the dev tree and is building the prod tree (`coalesce`); prod still needs the migration, the converted-document check, then `plan` / `rehearse` / `exe` / `asset-types`.
+
 ## Smaller notes to carry
 
 - Wire contracts for the cutover: one shared block wire type, add `"attBlocks"` to `AttachmentExcludeUnion`, re-add as `attBlocks: AttachmentBlockWireProps[]`. The four derived sub-fields currently inherit a required `ordinal` and a DB-shaped `attBlocks?` from `AttachmentSingleton`.
@@ -98,6 +114,7 @@ After he regenerates: add `"allBlocksDeletedAt"` to `AttachmentExcludeUnion` bes
 - Gemini accepts GIF but not SVG (`packages/types/src/formats.ts`); a generated SVG reaches Gemini as a file only on the fresh-context branch of `formatInteractionsHistory`. Andrew's idea: send SVG as code or a markdown link. `formats.ts` lists `"image/svg"` for vercel; the real type is `image/svg+xml`.
 - `isPureImgGenModel` in `packages/img-gen` returns `true` for any image-capable non-deep-research model; nothing in the apps calls it.
 - To-do Andrew asked to record: remove the 10-attachments-per-message cap.
+- To-do Andrew asked to record on 2026-12-05, for after this migration: capture a pasted image's source URL (paste handler reads the clipboard's HTML fragment, the paste event carries it, finalize writes it to the ORIGINAL block's `sourceUrl`). Details in the resume doc §12. Lineage (parent / root attachments, root `sourceUrl`) is staged for the studio side of the platform and is not to be touched now.
 - mimedown facts: 4 KB is enough for type and most image dimensions and WAV; PDF, DOCX, Markdown, GIF and MP3 need the whole file.
 
 ## Uncommitted right now

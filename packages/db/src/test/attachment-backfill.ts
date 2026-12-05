@@ -148,14 +148,14 @@ export class AttachmentBackfill extends BaseService {
         console.log(`user: ${s[0]} with id ${userId}`);
 
         for (const v of Object.entries(Array.from(s[1][1].entries()))) {
-          let convoId = v[1][0];
+          const convoId = v[1][0];
           console.log(convoId);
           for (const m of Object.entries(Array.from(v[1][1]))) {
-            let messageId = m[1][0];
+            const messageId = m[1][0];
             for (const a of Object.entries(Array.from(m[1][1]))) {
-              let attachmentId = a[1][0];
+              const attachmentId = a[1][0];
 
-              let atts = a[1][1];
+              const atts = a[1][1];
               this.fs.withWs(
                 `src/test/__out__/att/${target}/${userId}/${convoId}/${messageId}/${attachmentId}.json`,
                 JSON.stringify(atts, null, 2)
@@ -308,10 +308,10 @@ if (arg2 === "--env" && arg3 && (arg3 === "dev" || arg3 === "prod")) {
 
   if (arg4 === "--target" && arg5 === "read") {
     const files = fs
-      .readDir("src/test/__out__/att/dev", { recursive: true })
+      .readDir(`src/test/__out__/att/${arg3}`, { recursive: true })
       .filter(t => t.lastIndexOf(".") !== -1)
       .filter(v => !v.endsWith(".json"))
-      .map(v => `src/test/__out__/att/dev/${v}`);
+      .map(v => `src/test/__out__/att/${arg3}/${v}`);
 
     for (const x of files) {
       const buf = new Uint8Array(fs.fileToBuffer(x));

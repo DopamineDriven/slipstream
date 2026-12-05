@@ -159,6 +159,11 @@ interface AudioInput {
  * the bytes, `read` writes mimedown's specs (and waveforms) beside them. The bytes and the specs
  * are the source for every metadata row; the legacy tables are read only for audio tags.
  *
+ * Two block columns are carried over after the inserts, for new and existing blocks alike: an
+ * ORIGINAL block's `uploadDuration` (off its attachment) and a COMPAT block's `sourceUrl` (its
+ * ORIGINAL's cdnUrl). An ORIGINAL block's `sourceUrl` and every block's `deletedAt` are left as
+ * they are.
+ *
  * Everything runs in one transaction. `rehearse` rolls it back after the cross-checks, `exe` commits.
  * Every statement skips what already exists, so a second run only adds what is new.
  */
@@ -250,6 +255,32 @@ export class AttachmentBlockBackfill extends BaseService {
             JOIN "Attachment" a ON a."id" = u."attachmentId"
             WHERE u."kind" = 'COMPAT'
             ON CONFLICT ("attachmentId", "kind") DO NOTHING` as const;
+  }
+
+  /** an ORIGINAL block takes the upload's duration off its attachment; a compat pass never recorded its own */
+  private get uploadDurationSql() {
+    // prettier-ignore
+    return `UPDATE "AttachmentBlock" AS b
+            SET "uploadDuration" = a."uploadDuration"
+            FROM "Attachment" a
+            WHERE a."id" = b."attachmentId"
+              AND b."kind" = 'ORIGINAL'
+              AND a."uploadDuration" IS NOT NULL
+              AND b."uploadDuration" IS DISTINCT FROM a."uploadDuration"
+              AND ($1::text[] IS NULL OR a."id" = ANY($1::text[]))` as const;
+  }
+
+  /** a COMPAT block was made from the original, so its source is the ORIGINAL block's cdnUrl */
+  private get compatSourceSql() {
+    // prettier-ignore
+    return `UPDATE "AttachmentBlock" AS c
+            SET "sourceUrl" = o."cdnUrl"
+            FROM "AttachmentBlock" o
+            WHERE o."attachmentId" = c."attachmentId"
+              AND o."kind" = 'ORIGINAL'
+              AND c."kind" = 'COMPAT'
+              AND c."sourceUrl" IS DISTINCT FROM o."cdnUrl"
+              AND ($1::text[] IS NULL OR c."attachmentId" = ANY($1::text[]))` as const;
   }
 
   private get imageSql() {
@@ -579,6 +610,26 @@ export class AttachmentBlockBackfill extends BaseService {
       console.log(
         `already there: ${e?.blocks ?? 0} blocks, ${e?.images ?? 0} images, ${e?.documents ?? 0} documents, ${e?.audios ?? 0} audios, ${e?.videos ?? 0} videos`
       );
+
+      // prettier-ignore
+      const carried = await client.query<{ durations: number; sources: number; deleted: number }>(
+        `SELECT (SELECT count(*)::int
+                 FROM "AttachmentBlock" b
+                 JOIN "Attachment" a ON a."id" = b."attachmentId"
+                 WHERE b."kind" = 'ORIGINAL'
+                   AND a."uploadDuration" IS NOT NULL
+                   AND b."uploadDuration" IS DISTINCT FROM a."uploadDuration") AS "durations",
+                (SELECT count(*)::int
+                 FROM "AttachmentBlock" c
+                 JOIN "AttachmentBlock" o ON o."attachmentId" = c."attachmentId" AND o."kind" = 'ORIGINAL'
+                 WHERE c."kind" = 'COMPAT'
+                   AND c."sourceUrl" IS DISTINCT FROM o."cdnUrl") AS "sources",
+                (SELECT count(*)::int FROM "Attachment" a WHERE a."deletedAt" IS NOT NULL) AS "deleted"`
+      );
+      const c = carried.rows[0];
+      console.log(`${c?.durations ?? 0}\texisting ORIGINAL blocks that would take their upload duration`);
+      console.log(`${c?.sources ?? 0}\texisting COMPAT blocks that would take their ORIGINAL's cdnUrl as sourceUrl`);
+      console.log(`${c?.deleted ?? 0}\tsoft-deleted attachments (deletedAt is not carried onto blocks by this script)`);
     } catch (err) {
       throw new Error(this.safeErrMsg(err));
     } finally {
@@ -686,6 +737,12 @@ export class AttachmentBlockBackfill extends BaseService {
       );
       console.log(`${redated.rowCount ?? 0}\tORIGINAL blocks with a 1970 date corrected`);
 
+      const scope = [only ? Array.from(only) : null];
+      const durations = await client.query(this.uploadDurationSql, scope);
+      console.log(`${durations.rowCount ?? 0}\tORIGINAL blocks given their upload duration`);
+      const sources = await client.query(this.compatSourceSql, scope);
+      console.log(`${sources.rowCount ?? 0}\tCOMPAT blocks given their ORIGINAL's cdnUrl as sourceUrl`);
+
       const image = await client.query(this.imageSql, [JSON.stringify(images)]);
       console.log(`${image.rowCount ?? 0}\tImage rows inserted (of ${images.length} read)`);
       const document = await client.query(this.documentSql, [JSON.stringify(documents)]);
@@ -719,8 +776,35 @@ export class AttachmentBlockBackfill extends BaseService {
     );
   }
 
-  /** every line should read 0, apart from the two that list what this script does not fill */
+  /** every line should read 0, apart from the three that list what this script does not fill */
   protected async crossCheck(client: pg.Client) {
+    // prettier-ignore
+    const durations = await client.query<{ n: number }>(
+      `SELECT count(*)::int AS n
+       FROM "AttachmentBlock" b
+       JOIN "Attachment" a ON a."id" = b."attachmentId"
+       WHERE b."kind" = 'ORIGINAL'
+         AND a."uploadDuration" IS NOT NULL
+         AND b."uploadDuration" IS DISTINCT FROM a."uploadDuration"`
+    );
+    console.log(`${durations.rows[0]?.n ?? 0}\tORIGINAL blocks whose uploadDuration differs from the attachment's`);
+
+    // prettier-ignore
+    const sources = await client.query<{ n: number }>(
+      `SELECT count(*)::int AS n
+       FROM "AttachmentBlock" c
+       JOIN "AttachmentBlock" o ON o."attachmentId" = c."attachmentId" AND o."kind" = 'ORIGINAL'
+       WHERE c."kind" = 'COMPAT'
+         AND c."sourceUrl" IS DISTINCT FROM o."cdnUrl"`
+    );
+    console.log(`${sources.rows[0]?.n ?? 0}\tCOMPAT blocks whose sourceUrl is not their ORIGINAL's cdnUrl`);
+
+    // prettier-ignore
+    const deleted = await client.query<{ n: number }>(
+      `SELECT count(*)::int AS n FROM "Attachment" a WHERE a."deletedAt" IS NOT NULL`
+    );
+    console.log(`${deleted.rows[0]?.n ?? 0}\tsoft-deleted attachments (deletedAt is not carried onto blocks by this script)`);
+
     // prettier-ignore
     const originals = await client.query<{ n: number }>(
       `SELECT count(*)::int AS n

@@ -1,10 +1,10 @@
 import { tmpdir } from "os";
 import { resolve } from "path";
+import type { $Enums } from "@slipstream/db/node/generated/client";
+import type { AttachmentSingleton, UserKeySingleton } from "@slipstream/types";
 import { Fs } from "@d0paminedriven/fs";
 import * as dotenv from "dotenv";
 import { python } from "pythonia";
-import type { $Enums } from "@slipstream/db/node/generated/client";
-import type { AttachmentSingleton, UserKeySingleton } from "@slipstream/types";
 
 dotenv.config({ quiet: true, path: ".env" });
 
@@ -413,7 +413,7 @@ const data = async () => {
   const prismaClient = new PrismaDbService({
     connectionString: datasourceUrl
   }).p(false);
-  prismaClient.$connect();
+  await prismaClient.$connect();
   try {
     const data = await prismaClient.attachment.findMany({
       where: { assetType: "DOCUMENT" },
@@ -425,23 +425,30 @@ const data = async () => {
         document: true,
         image: true,
         audio: true,
+        video: true,
+        originalAudio: true,
+        originalDocument: true,
+        originalImage: true,
+        originalVideo: true,
+        videoGenOutput: true,
         imageGenOutput: true,
         audioGenOutput: true
       }
     });
-    return data.map(t => {
+    return data.map((t) => {
       const { size, ...p } = t;
-      const mapProviderSingleton = p?.providerLinks?.map(v => {
+      const mapProviderSingleton = p?.providerLinks?.map((v) => {
         const { size, userKey, ...s } = v;
         return {
+          ...s,
           userKey: userKey as undefined | UserKeySingleton<true>,
-          size: size ? Number(size) : null,
-          ...s
+          size: size ? Number(size) : null
         };
       });
 
       return {
         ...p,
+        compatSize: p.compatSize ? Number(p.compatSize) : null,
         size: size ? Number(size) : null,
         providerLinks: mapProviderSingleton
       };
@@ -455,7 +462,7 @@ const data = async () => {
           : "there was a problem in providerLinks test query..."
     );
   } finally {
-    prismaClient.$disconnect();
+    await prismaClient.$disconnect();
   }
 };
 const fs = new Fs(process.cwd());
@@ -477,8 +484,10 @@ const grokFileService = new GrokFileServiceWorkup(
   }
   console.log(`duration: ${performance.now() - start}`);
   return arr;
-})().then(res => {
-  console.log(res);
-  python.exit();
-  return;
-});
+})()
+  .then((res) => {
+    console.log(res);
+    python.exit();
+    return;
+  })
+  .catch((err) => err);

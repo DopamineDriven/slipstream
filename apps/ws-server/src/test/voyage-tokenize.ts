@@ -12,9 +12,9 @@ async function countBulkMultimodal() {
   const { PdfDown } = await import("@d0paminedriven/pdfdown");
 
   const paths = [
-    "Geminastics-Pt-I",
-    "Geminastics-Pt-II",
-    "Geminastics-Pt-III"
+    "Parasympathetic-Protocol-Part-I",
+    "Parasympathetic-Protocol-Part-II",
+    "Parasympathetic-Protocol-Part-III"
   ] as const;
 
   // Each PDF becomes one input sequence: [text, img, img, text, img, ...]
@@ -102,9 +102,9 @@ async function countBulkTextTokens() {
   const { PdfDown } = await import("@d0paminedriven/pdfdown");
 
   const paths = [
-    "Geminastics-Pt-I",
-    "Geminastics-Pt-II",
-    "Geminastics-Pt-III"
+    "Parasympathetic-Protocol-Part-I",
+    "Parasympathetic-Protocol-Part-II",
+    "Parasympathetic-Protocol-Part-III"
   ] as const;
 
   const texts = Array.of<string>();

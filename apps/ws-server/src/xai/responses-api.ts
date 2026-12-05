@@ -61,7 +61,9 @@ export class GrokResponsesApiLinearService extends GrokImgGenService {
     isNewChat,
     max_tokens,
     audioGenEnabled,
-    model = "grok-4.7",
+    model = "grok-4.7",audioCounts,
+
+    videoCounts,
     systemPrompt,
     temperature,
     keyId,
@@ -199,7 +201,8 @@ export class GrokResponsesApiLinearService extends GrokImgGenService {
           temperature,
           title,
           topP,
-          hasUserStoreDocs,
+          hasUserStoreDocs,audioCounts,
+          videoCounts,
           systemPrompt,
           isNewChat,
           keyId: keyId ?? "",
@@ -703,6 +706,7 @@ export class GrokResponsesApiLinearService extends GrokImgGenService {
           }
 
           if (chunk.event === "response.output_text.annotation.added") {
+            // oxlint-disable-next-line
             chunk.data.annotation;
           }
 

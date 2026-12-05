@@ -1,5 +1,8 @@
+import type {
+  AttachmentSingleton,
+  DocumentMetadataSingleton
+} from "@slipstream/types";
 import * as dotenv from "dotenv";
-import type { AttachmentSingleton, DocumentSingleton } from "@slipstream/types";
 
 dotenv.config({ quiet: true });
 
@@ -66,12 +69,12 @@ const _x = () =>
 
     const auth = await adobe.getAdobeAccessToken();
     return auth;
-  })().then(data => {
+  })().then((data) => {
     console.log(data);
     return data;
   });
 type AssetRT =
-  | ({ document: DocumentSingleton | null } & Omit<
+  | ({ document: DocumentMetadataSingleton | null } & Omit<
       AttachmentSingleton,
       "image"
     >)
@@ -91,12 +94,19 @@ const _asset = () =>
     );
     let asset: AssetRT = null;
     try {
-      prisma.$connect();
+      await prisma.$connect();
       asset = await prisma.attachment.findUnique({
         where: { id: "niggfu0z0og5g4rvof330g84" },
         include: {
           document: true,
           imageGenOutput: true,
+          originalAudio: true,
+          originalDocument: true,
+          originalImage: true,
+          originalVideo: true,
+          video: true,
+          videoGenOutput: true,
+          image: true,
           audioGenOutput: true,
           audio: true
         }
@@ -104,10 +114,10 @@ const _asset = () =>
     } catch (err) {
       console.log(err);
     } finally {
-      prisma.$disconnect();
+      await prisma.$disconnect();
       return asset;
     }
-  })().then(t => {
+  })().then((t) => {
     console.log(t);
     return t;
   });
@@ -155,7 +165,6 @@ export function deepTransform<T, TResult = T>(
   // Arrays
   if (Array.isArray(value)) {
     return value.map((item, index) =>
-      // eslint-disable-next-line
       deepTransform(item, transformer, [...path, String(index)], visited)
     ) as unknown as TResult;
   }
@@ -188,7 +197,6 @@ export function deepTransform<T, TResult = T>(
   }
 
   // Plain objects
-  // eslint-disable-next-line
   const proto = Object.getPrototypeOf(value);
   if (proto === Object.prototype || proto === null) {
     const result: Record<string, unknown> = {};
@@ -209,7 +217,7 @@ export function deepTransform<T, TResult = T>(
 
 // Specific bigint converter using the generic transformer
 export function deepConvertBigIntToNumber<T>(value: T): DeepBigIntToNumber<T> {
-  return deepTransform<T, DeepBigIntToNumber<T>>(value, val =>
+  return deepTransform<T, DeepBigIntToNumber<T>>(value, (val) =>
     typeof val === "bigint" ? Number(val) : val
   );
 }

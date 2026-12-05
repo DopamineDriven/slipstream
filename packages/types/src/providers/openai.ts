@@ -12,7 +12,15 @@ export function openaiMixin<TBase extends Constructor>(Base: TBase) {
         "gpt-image-2"
       ] as const;
     }
-
+  public filterForOpenAIImgModel(m: string) {
+    return (
+      m === "gpt-image-2.6-sunburst" ||
+      m === "gpt-image-2.6-flare" ||
+      m === "gpt-image-2.5-sunburst" ||
+      m === "gpt-image-2.5-flare" ||
+      m === "gpt-image-2"
+    );
+  }
     public get imageFacilitatingOpenAI() {
       return [
         "gpt-6.2-sol-healthcare",
@@ -173,7 +181,15 @@ export class OpenAIRoster extends MetaRoster {
       "gpt-image-2"
     ] as const;
   }
-
+  public filterForOpenAIImgModel(m: string) {
+    return (
+      m === "gpt-image-2.6-sunburst" ||
+      m === "gpt-image-2.6-flare" ||
+      m === "gpt-image-2.5-sunburst" ||
+      m === "gpt-image-2.5-flare" ||
+      m === "gpt-image-2"
+    );
+  }
   public get imageFacilitatingOpenAI() {
     return [
       "gpt-6.2-sol-healthcare",

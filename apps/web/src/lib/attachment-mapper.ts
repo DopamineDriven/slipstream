@@ -163,6 +163,7 @@ export function buildOptimisticAttachment(
     // lightbox resolves it immediately); the placeholder only for a row the
     // send gate never lets through
     id: lookup?.attachmentId ?? `draft-${Date.now()}-${Math.random()}`,
+    ordinal: 0,
     conversationId,
     draftId: lookup?.draftId ?? null,
     batchId,
@@ -193,6 +194,8 @@ export function buildOptimisticAttachment(
     // Compatibility fields (mirror main fields for optimistic)
     compatMime: mime,
     compatExt: ext,
+    compatFilename: filename,
+    compatSize: size,
     compatVersionId: null,
     compatKey: key || null,
     compatS3ObjectId: null,
@@ -221,13 +224,22 @@ export function buildOptimisticAttachment(
     createdAt: now,
     updatedAt: now,
     deletedAt: null,
+    allBlocksDeletedAt: null,
 
     // Optional nested data
     generationGroupId, // Set for generated assets (seriesId is extracted but used in imageGenOutput)
+    parentAttachmentId: null,
+    rootAttachmentId: null,
     image: null,
+    originalImage: null,
     document: null,
+    originalDocument: null,
+    originalAudio: null,
+    video: null,
+    originalVideo: null,
     imageGenOutput: null,
     messageBlockId: null,
-    audioGenOutput: null
+    audioGenOutput: null,
+    videoGenOutput: null
   } satisfies AttachmentSingleton<true>;
 }

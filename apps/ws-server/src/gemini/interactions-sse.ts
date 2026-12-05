@@ -1033,7 +1033,7 @@ export class GeminiInteractionsSseService extends GeminiInteractionsService {
 
       const audioFinal = {
         seriesId,
-        assetType: "AUDIO",
+        assetType: "AUDIO",allBlocksDeletedAt: null,ordinal: 0,
         compatFilename: filename,
         compatSize: audioBuffer.byteLength,
         conversationId,

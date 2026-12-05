@@ -147,7 +147,6 @@ export function ImageGenProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (!supported) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect
       setEnabled(false);
     }
   }, [supported]);
@@ -418,16 +417,12 @@ export function ImageGenProvider({ children }: { children: ReactNode }) {
           output_quality = settings.quality;
         } else output_quality = "1k";
       } else if (
-        mod === "grok-imagine-image-2.0" ||
-        mod === "grok-imagine-image-quality"
+        mod === "grok-imagine-image-2.0"
       ) {
         if (imgCtx.isValidGrok2Resolution(settings.quality)) {
           output_quality = settings.quality;
         } else output_quality = "1.5k";
       } else if (
-        mod === "gpt-image-1" ||
-        mod === "gpt-image-1-mini" ||
-        mod === "gpt-image-1.5" ||
         mod === "gpt-image-2"
       ) {
         if (imgCtx.isValidOpenAIQuality(settings.quality)) {

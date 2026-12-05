@@ -1,3 +1,6 @@
+import type { AttachmentSingleton } from "@slipstream/types";
+import * as $Enums from "@slipstream/db/enums-node";
+import { GoogleGenAI } from "@google/genai";
 import type {
   AssetCacheProps,
   DocCountProps,
@@ -15,10 +18,7 @@ import type {
   FileSearchStore,
   UploadToFileSearchStoreParameters
 } from "@google/genai";
-import { GoogleGenAI } from "@google/genai";
-import type { AttachmentSingleton } from "@slipstream/types";
-import * as $Enums from "@slipstream/db/enums-node";
-import { GeminiBaseService } from "./base.ts";
+import { GeminiBaseService } from "@/gemini/base.ts";
 
 export class FileSearchStoreService extends GeminiBaseService {
   /**
@@ -490,7 +490,7 @@ export class FileSearchStoreService extends GeminiBaseService {
   private restoreCustomMeta(data: FssDocSurfacedMeta[]): FssDoc[];
   private restoreCustomMeta(data: FssDocSurfacedMeta[] | FssDocSurfacedMeta) {
     if (Array.isArray(data)) {
-      return data.map(t => this.restoreOriginalFssDoc(t));
+      return data.map((t) => this.restoreOriginalFssDoc(t));
     } else return this.restoreOriginalFssDoc(data);
   }
 
@@ -498,7 +498,7 @@ export class FileSearchStoreService extends GeminiBaseService {
   private surfaceCustomMeta(data: FssDoc): FssDocSurfacedMeta;
   private surfaceCustomMeta(data: FssDoc[] | FssDoc) {
     if (Array.isArray(data)) {
-      return data.map(t => this.surfaceCustomMetaSingleton(t));
+      return data.map((t) => this.surfaceCustomMetaSingleton(t));
     } else return this.surfaceCustomMetaSingleton(data);
   }
   private fssDocEpimerize(data: FssDocSurfacedMeta[]): FssDoc[];
@@ -509,7 +509,7 @@ export class FileSearchStoreService extends GeminiBaseService {
     data: (FssDoc | FssDocSurfacedMeta)[] | (FssDoc | FssDocSurfacedMeta)
   ) {
     if (Array.isArray(data)) {
-      return data.map(t => {
+      return data.map((t) => {
         if ("attachmentId" in t) {
           return this.restoreCustomMeta(t);
         } else return this.surfaceCustomMeta(t);
@@ -680,10 +680,11 @@ export class FileSearchStoreService extends GeminiBaseService {
         const cleanupAgg = Array.of<readonly [string, string]>();
         for (const attachment of getAttachments) {
           try {
+            const att = attachment as AttachmentSingleton<true>;
             const { absTmpPath, mime, tmpUniquename } =
-              await this.prisma.fetchRemoteToTmp("GEMINI", attachment);
+              await this.prisma.fetchRemoteToTmp("GEMINI", att);
             cleanupAgg.push([absTmpPath, tmpUniquename]);
-            const displayName = this.prisma.toVectorStoreFilename(attachment);
+            const displayName = this.prisma.toVectorStoreFilename(att);
             const fssDoc = await this.fssUploadDirect(
               genai,
               fssRef,
@@ -693,7 +694,7 @@ export class FileSearchStoreService extends GeminiBaseService {
               3000,
               20
             );
-            fssDocRegistry.set(`files/${attachment.id}`, fssDoc);
+            fssDocRegistry.set(`files/${att.id}`, fssDoc);
           } catch (err) {
             console.info(
               `error in documentRegistriesEq when uploading direct to FSS ${this.prisma.safeErrMsg(err)}`
@@ -717,13 +718,13 @@ export class FileSearchStoreService extends GeminiBaseService {
     this.fssRegistry.clear();
     this.fssDocRegistry.clear();
     this.storeDocDbRegistry.clear();
-
     this.storeDbRegistry.clear();
     this.assetCache.clear();
     this.fileRegistry.clear();
 
     const key = await this.prisma.resolveApiKey(userId, this.apiKey, "gemini");
     const genai = this.getClient(key);
+    // oxlint-disable-next-line
     let [fssRecord, storeDbData] = await Promise.all([
       this.pullFssRecord(userId, key),
       this.prisma.vectorStoreInfoByProvider(userId, "GEMINI")
@@ -929,7 +930,7 @@ export class FileSearchStoreService extends GeminiBaseService {
         );
       }
 
-      await new Promise(resolve => setTimeout(resolve, pollIntervalMs));
+      await new Promise((resolve) => setTimeout(resolve, pollIntervalMs));
       operation = await genai.operations.get({
         operation
       });

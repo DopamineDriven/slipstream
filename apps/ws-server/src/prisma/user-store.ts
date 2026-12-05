@@ -1,3 +1,14 @@
+import type { PrismaDbService } from "@slipstream/db/factory";
+import type { $Enums } from "@slipstream/db/node/generated/client";
+import type { ProviderRosters } from "@slipstream/types";
+import type { VideoGenValidation } from "@slipstream/video-gen";
+import {
+  searchUserStoreChunksByStore,
+  searchUserStoreChunksByStoreAndModel,
+  searchUserStoreChunksHybrid,
+  updateUserStoreChunkState,
+  updateUserStoreDocState
+} from "@slipstream/db/sql-node";
 import type { ExtractService } from "@/extract/index.ts";
 import type { LoggerService } from "@/logger/index.ts";
 import type {
@@ -7,16 +18,6 @@ import type {
 } from "@/prisma/types.ts";
 import type { Voyage } from "@/voyage/types.ts";
 import { PrismaSTTService } from "@/prisma/stt.ts";
-import type { PrismaDbService } from "@slipstream/db/factory";
-import type { $Enums } from "@slipstream/db/node/generated/client";
-import type { VideoGenValidation } from "@slipstream/video-gen";
-import {
-  searchUserStoreChunksByStore,
-  searchUserStoreChunksByStoreAndModel,
-  searchUserStoreChunksHybrid,
-  updateUserStoreChunkState,
-  updateUserStoreDocState
-} from "@slipstream/db/sql-node";
 
 export class PrismaUserStoreService extends PrismaSTTService {
   constructor(
@@ -24,9 +25,10 @@ export class PrismaUserStoreService extends PrismaSTTService {
     extractor: ExtractService,
     logger: LoggerService,
     videoGen: VideoGenValidation,
+    roster: ProviderRosters,
     isProd: boolean
   ) {
-    super(prisma, extractor, logger, videoGen, isProd);
+    super(prisma, extractor, logger, videoGen, roster, isProd);
   }
 
   public async hasUserStoreDocs(userId: string) {
@@ -111,7 +113,7 @@ export class PrismaUserStoreService extends PrismaSTTService {
     if (target === null) return null;
     return target
       .split("::")
-      .map(t => (/\d+/.test(t) ? Number.parseInt(t) : t));
+      .map((t) => (/\d+/.test(t) ? Number.parseInt(t) : t));
   }
 
   public async findManyUserStoreDocs(userId: string) {
@@ -199,7 +201,7 @@ export class PrismaUserStoreService extends PrismaSTTService {
         }[]
       | null;
   }) {
-    const annotsCreate = annots?.map(a => ({
+    const annotsCreate = annots?.map((a) => ({
       subtype: a.subtype,
       uri: a.uri,
       rect: a.rect,
@@ -351,7 +353,7 @@ export class PrismaUserStoreService extends PrismaSTTService {
   public async createUserStoreChunkForEmbedding(
     params: CreateUserStoreChunkParams
   ) {
-    return await this.prismaClient.$transaction(async tx => {
+    return await this.prismaClient.$transaction(async (tx) => {
       const created = await tx.userStoreDocChunk.create({
         data: this.buildUserStoreChunkCreateData(params)
       });
@@ -487,7 +489,7 @@ export class PrismaUserStoreService extends PrismaSTTService {
     userId: string,
     storeName = this.defaultUserStoreName(userId)
   ) {
-    return await this.prismaClient.$transaction(async t => {
+    return await this.prismaClient.$transaction(async (t) => {
       const getUserStoreDocs = await t.userStore.findUnique({
         where: { userId_storeName: { storeName, userId } },
         select: { docs: { select: { size: true, chunkCount: true } } }

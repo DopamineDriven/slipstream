@@ -19,6 +19,7 @@ import type {
 import type {
   AttachmentSingleton,
   ConversationSingletonOneOff,
+  ProviderRosters,
   VideoGenJobSingleton
 } from "@slipstream/types";
 import type { VideoGenValidation } from "@slipstream/video-gen";
@@ -34,9 +35,10 @@ export class PrismaUtilsService extends ModelService {
     extractor: ExtractService,
     logger: LoggerService,
     videoGen: VideoGenValidation,
+    roster: ProviderRosters,
     public isProd: boolean
   ) {
-    super(videoGen);
+    super(videoGen, roster);
     this.logger = logger
       .getPinoInstance()
       .child({ node_version: process.version }, { msgPrefix: "[prisma] " });

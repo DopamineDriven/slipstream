@@ -190,6 +190,7 @@ export class ConversationMemoryWorkupService {
     }
     return this.prisma.toVectorStoreFilename({
       ...att,
+      compatSize: att.compatSize ? Number(att.compatSize) : null,
       size: att.size == null ? null : Number(att.size)
     });
   }

@@ -1,3 +1,6 @@
+import type { PrismaDbService } from "@slipstream/db/factory";
+import type { ProviderRosters } from "@slipstream/types";
+import type { VideoGenValidation } from "@slipstream/video-gen";
 import type { ExtractService } from "@/extract/index.ts";
 import type { LoggerService } from "@/logger/index.ts";
 import type {
@@ -7,8 +10,6 @@ import type {
   UpdateWithAttachmentsProps
 } from "@/types/index.ts";
 import { PrismaChatRequestWorkupImgGenService } from "@/prisma/chat-request-workup-img-gen.ts";
-import type { PrismaDbService } from "@slipstream/db/factory";
-import type { VideoGenValidation } from "@slipstream/video-gen";
 
 export class PrismaChatRequestWorkupService extends PrismaChatRequestWorkupImgGenService {
   constructor(
@@ -16,9 +17,10 @@ export class PrismaChatRequestWorkupService extends PrismaChatRequestWorkupImgGe
     extractor: ExtractService,
     logger: LoggerService,
     videoGen: VideoGenValidation,
+    roster: ProviderRosters,
     isProd: boolean
   ) {
-    super(prisma, extractor, logger, videoGen, isProd);
+    super(prisma, extractor, logger, videoGen, roster, isProd);
   }
   protected async createSansAttachments({
     apiKey,

@@ -1,10 +1,13 @@
+import type { PrismaDbService } from "@slipstream/db/factory";
+import type { $Enums } from "@slipstream/db/node/generated/client";
+import type {
+  AttachmentProviderSingleton,
+  ProviderRosters
+} from "@slipstream/types";
+import type { VideoGenValidation } from "@slipstream/video-gen";
 import type { ExtractService } from "@/extract/index.ts";
 import type { LoggerService } from "@/logger/index.ts";
 import { PrismaAttachmentHydrationService } from "@/prisma/attachment-hydration.ts";
-import type { PrismaDbService } from "@slipstream/db/factory";
-import type { $Enums } from "@slipstream/db/node/generated/client";
-import type { AttachmentProviderSingleton } from "@slipstream/types";
-import type { VideoGenValidation } from "@slipstream/video-gen";
 
 export class PrismaAttachmentProviderService extends PrismaAttachmentHydrationService {
   constructor(
@@ -12,9 +15,10 @@ export class PrismaAttachmentProviderService extends PrismaAttachmentHydrationSe
     extractor: ExtractService,
     logger: LoggerService,
     videoGen: VideoGenValidation,
+    roster: ProviderRosters,
     isProd: boolean
   ) {
-    super(prisma, extractor, logger, videoGen, isProd);
+    super(prisma, extractor, logger, videoGen, roster, isProd);
     this.extractor = extractor;
   }
 
@@ -274,7 +278,7 @@ export class PrismaAttachmentProviderService extends PrismaAttachmentHydrationSe
 
   public async deleteStaleIds(ids: string[]) {
     if (ids.length > 0) {
-      return await this.prismaClient.$transaction(async t => {
+      return await this.prismaClient.$transaction(async (t) => {
         await t.attachmentProvider.deleteMany({ where: { id: { in: ids } } });
         return;
       });
@@ -290,7 +294,7 @@ export class PrismaAttachmentProviderService extends PrismaAttachmentHydrationSe
 
   public async findManyByProvider(provider: $Enums.Provider, userId: string) {
     const prismaTransaction = await this.prismaClient.$transaction(
-      async prisma => {
+      async (prisma) => {
         const attachmentFindManyRes = await prisma.attachment.findMany({
           where: { AND: [{ providerLinks: { some: { provider } }, userId }] },
           select: {
@@ -388,15 +392,15 @@ export class PrismaAttachmentProviderService extends PrismaAttachmentHydrationSe
         }
         if (aggArr.length > 0) {
           const idsToDelete = aggArr
-            .filter(aggArrregate => aggArrregate.isExpired === true)
-            .map(aggArrregate => aggArrregate.id);
+            .filter((aggArrregate) => aggArrregate.isExpired === true)
+            .map((aggArrregate) => aggArrregate.id);
           if (idsToDelete.length > 0) {
             await prisma.attachmentProvider.deleteMany({
               where: { id: { in: idsToDelete } }
             });
           }
         }
-        return aggArr.filter(v => v.isExpired === false);
+        return aggArr.filter((v) => v.isExpired === false);
       }
     );
     return prismaTransaction;
@@ -414,7 +418,7 @@ export class PrismaAttachmentProviderService extends PrismaAttachmentHydrationSe
     docId: string,
     provider: $Enums.Provider
   ) {
-    return await this.prismaClient.$transaction(async p => {
+    return await this.prismaClient.$transaction(async (p) => {
       const fileCount = await p.attachmentProvider.count({
         where: { id: fileId, provider }
       });
@@ -474,6 +478,10 @@ export class PrismaAttachmentProviderService extends PrismaAttachmentHydrationSe
         image: true,
         document: true,
         imageGenOutput: true,
+        originalVideo: true,
+        originalAudio: true,
+        originalDocument: true,
+        originalImage: true,
         videoGenOutput: true,
         video: true,
         audioGenOutput: true,
@@ -482,6 +490,7 @@ export class PrismaAttachmentProviderService extends PrismaAttachmentHydrationSe
     });
     const att = {
       ...attachment,
+      compatSize: attachment.compatSize ? Number(attachment.compatSize) : null,
       size: attachment.size ? Number(attachment.size) : null
     };
     return att;
@@ -495,13 +504,13 @@ export class PrismaAttachmentProviderService extends PrismaAttachmentHydrationSe
         document: true,
         audio: true,
         imageGenOutput: true,
-        video: true,
+        video: true,originalAudio: true,originalDocument: true,originalImage: true,originalVideo: true,
         videoGenOutput: true,
         audioGenOutput: true
       }
     });
 
-    return attachments.map(v => {
+    return attachments.map((v) => {
       const { size, ...rest } = v;
       return {
         ...rest,

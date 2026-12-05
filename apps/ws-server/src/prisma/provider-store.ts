@@ -1,3 +1,11 @@
+import type { PrismaDbService } from "@slipstream/db/factory";
+import type { $Enums } from "@slipstream/db/node/generated/client";
+import type {
+  ProviderRosters,
+  ProviderStoreDocumentSingleton,
+  ProviderStoreSingleton
+} from "@slipstream/types";
+import type { VideoGenValidation } from "@slipstream/video-gen";
 import type { ExtractService } from "@/extract/index.ts";
 import type { FssDoc, StoreDocDbRegistryProps } from "@/gemini/types.ts";
 import type { LoggerService } from "@/logger/index.ts";
@@ -13,13 +21,6 @@ import type {
   xAIDocDbRegistryProps
 } from "@/xai/types.ts";
 import { PrismaAttachmentProviderService } from "@/prisma/attachment-provider.ts";
-import type { PrismaDbService } from "@slipstream/db/factory";
-import type { $Enums } from "@slipstream/db/node/generated/client";
-import type {
-  ProviderStoreDocumentSingleton,
-  ProviderStoreSingleton
-} from "@slipstream/types";
-import type { VideoGenValidation } from "@slipstream/video-gen";
 
 export class PrismaProviderStoreService extends PrismaAttachmentProviderService {
   constructor(
@@ -27,9 +28,10 @@ export class PrismaProviderStoreService extends PrismaAttachmentProviderService 
     extractor: ExtractService,
     logger: LoggerService,
     videoGen: VideoGenValidation,
+    roster: ProviderRosters,
     isProd: boolean
   ) {
-    super(prisma, extractor, logger, videoGen, isProd);
+    super(prisma, extractor, logger, videoGen, roster, isProd);
   }
   private convertProviderStoreDocBigInt(
     obj: ProviderStoreDocumentSingleton<true | false>
@@ -43,7 +45,7 @@ export class PrismaProviderStoreService extends PrismaAttachmentProviderService 
       | ProviderStoreDocumentSingleton<true | false>[]
   ) {
     if (Array.isArray(obj)) {
-      return obj.map(t => {
+      return obj.map((t) => {
         const { size, attachment: _att, store: _st, ...rest } = t;
         return {
           size: size ? Number(size) : null,
@@ -95,7 +97,7 @@ export class PrismaProviderStoreService extends PrismaAttachmentProviderService 
     userId: string,
     doc: xAIDocDbRegistryProps
   ) {
-    return await this.prismaClient.$transaction(async p => {
+    return await this.prismaClient.$transaction(async (p) => {
       const updateStore = await p.providerStore.update({
         where: { userId_provider: { userId, provider } },
         data: {
@@ -121,7 +123,7 @@ export class PrismaProviderStoreService extends PrismaAttachmentProviderService 
   ) {
     const { totalBytes, docs, ...rest } = data;
 
-    const docsMapped = docs.map(t => {
+    const docsMapped = docs.map((t) => {
       const { size, attachment: _attachment, store: _store, ...doc } = t;
       return {
         storeRef: rest.storeRef,
@@ -284,7 +286,7 @@ export class PrismaProviderStoreService extends PrismaAttachmentProviderService 
     userId,
     size
   }: CreateGeminiDocParams) {
-    return await this.prismaClient.$transaction(async prisma => {
+    return await this.prismaClient.$transaction(async (prisma) => {
       const [doc, store] = await Promise.all([
         prisma.providerStoreDocument.create({
           data: {
@@ -359,7 +361,7 @@ export class PrismaProviderStoreService extends PrismaAttachmentProviderService 
     totalBytes,
     data
   }: CreateManyGrokProviderStoreDocsProps) {
-    return await this.prismaClient.$transaction(async prisma => {
+    return await this.prismaClient.$transaction(async (prisma) => {
       const [newDocs, store] = await Promise.all([
         prisma.providerStoreDocument.createManyAndReturn({
           data
@@ -375,7 +377,7 @@ export class PrismaProviderStoreService extends PrismaAttachmentProviderService 
         })
       ]);
       return this.convertProviderStoreDocBigInt(newDocs).map(
-        newDoc =>
+        (newDoc) =>
           ({
             ...newDoc,
             storeRef: store.storeRef
@@ -438,7 +440,7 @@ export class PrismaProviderStoreService extends PrismaAttachmentProviderService 
       storeId,
       storeRef
     );
-    return await this.prismaClient.$transaction(async prisma => {
+    return await this.prismaClient.$transaction(async (prisma) => {
       if (!docExists.exists) {
         const [doc, store] = await Promise.all([
           prisma.providerStoreDocument.create({
@@ -565,7 +567,7 @@ export class PrismaProviderStoreService extends PrismaAttachmentProviderService 
     provider: $Enums.Provider,
     userId: string
   ) {
-    return await this.prismaClient.$transaction(async prisma => {
+    return await this.prismaClient.$transaction(async (prisma) => {
       const providerDocsFindMany = await prisma.attachment.findMany({
         where: { AND: [{ providerStoreDocs: { some: { provider } }, userId }] },
         select: {

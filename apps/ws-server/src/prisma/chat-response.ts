@@ -1,7 +1,3 @@
-import type { ExtractService } from "@/extract/index.ts";
-import type { LoggerService } from "@/logger/index.ts";
-import type { InlineImageGenAggWorkupRT } from "@/prisma/types.ts";
-import { PrismaChatRequestService } from "@/prisma/chat-request.ts";
 import type { PrismaDbService } from "@slipstream/db/factory";
 import type {
   AttachmentUncheckedCreateWithoutMessageInput,
@@ -14,10 +10,15 @@ import type {
   AIChatResponseDb,
   AttachmentSingleton,
   CTR,
+  ProviderRosters,
   Rm,
   VideoGenJobSingleton
 } from "@slipstream/types";
 import type { VideoGenValidation } from "@slipstream/video-gen";
+import type { ExtractService } from "@/extract/index.ts";
+import type { LoggerService } from "@/logger/index.ts";
+import type { InlineImageGenAggWorkupRT } from "@/prisma/types.ts";
+import { PrismaChatRequestService } from "@/prisma/chat-request.ts";
 
 export class PrismaChatResponseService extends PrismaChatRequestService {
   constructor(
@@ -25,9 +26,10 @@ export class PrismaChatResponseService extends PrismaChatRequestService {
     extractor: ExtractService,
     logger: LoggerService,
     videoGen: VideoGenValidation,
+    roster: ProviderRosters,
     isProd: boolean
   ) {
-    super(prisma, extractor, logger, videoGen, isProd);
+    super(prisma, extractor, logger, videoGen, roster, isProd);
   }
 
   protected inlineImageGenAggWorkup({
@@ -46,10 +48,34 @@ export class PrismaChatResponseService extends PrismaChatRequestService {
 
       createArr.push({
         ...rest,
-        originalImage: { create: image },
+
         compatSize: compatSize ? BigInt(compatSize) : null,
         size: size ? BigInt(size) : null,
-        image: { create: image },
+        attBlocks: {
+          create: {
+            bucket: rest.bucket,
+            cdnUrl: image.cdnUrl,
+            contentDisposition: rest.contentDisposition,
+            etag: rest.etag,
+            image: { create: { ...image } },
+            s3LastModified: rest.s3LastModified,
+            region: rest.region,
+            uploadDuration: rest.uploadDuration,
+            s3ObjectId: rest.s3ObjectId,
+            ext: rest.ext,
+            filename: rest.filename,
+            mime: rest.mime,
+            readyAt: rest.s3LastModified,
+            sourceUrl: "buffer",
+            size: size ? BigInt(size) : null,
+            versionId: rest.versionId,
+            key: rest.key,
+            kind: "ORIGINAL",
+            cacheControl: rest.cacheControl,
+            checksumAlgo: rest.checksumAlgo,
+            checksum: rest.checksumSha256
+          }
+        },
         inlineImageGenOutput: { create: inlineImageGenOutput }
       } as const);
 
@@ -109,7 +135,7 @@ export class PrismaChatResponseService extends PrismaChatRequestService {
       typeof data.thinkingDuration === "number"
         ? Math.round(data.thinkingDuration)
         : undefined;
-    const persistedMessageBlocks = data.messageBlocks?.map(block => ({
+    const persistedMessageBlocks = data.messageBlocks?.map((block) => ({
       content: block.content,
       conversationId: data.conversationId,
       durationMs: Math.round(block.durationMs),
@@ -123,7 +149,7 @@ export class PrismaChatResponseService extends PrismaChatRequestService {
 
     const mapImgs = data.imgGenFields?.images
       ?.concat(data.imgGenFields?.partialImages ?? [])
-      ?.map(t => {
+      ?.map((t) => {
         const p = t.cdnUrl?.split(/\//gm);
         const filename = p?.at(-1);
         const pathFragments = filename?.split(/-/gm);
@@ -283,7 +309,7 @@ export class PrismaChatResponseService extends PrismaChatRequestService {
         } as const)
       : undefined;
     const ordinal = await this.convoCount(data.conversationId);
-    const transaction = await this.prismaClient.$transaction(async t => {
+    const transaction = await this.prismaClient.$transaction(async (t) => {
       const persist = await t.conversation.update({
         include: {
           messages: {
@@ -356,7 +382,7 @@ export class PrismaChatResponseService extends PrismaChatRequestService {
         }
       });
       const { messages, ...c } = persist;
-      const s = messages.map(p => {
+      const s = messages.map((p) => {
         const { attachments, videoGenJob, ttsJob, ...rest } = p;
         let vidGenJob: null | VideoGenJobSingleton<true>;
 
@@ -369,7 +395,7 @@ export class PrismaChatResponseService extends PrismaChatRequestService {
         } else {
           vidGenJob = null;
         }
-        const att = attachments.map(v => {
+        const att = attachments.map((v) => {
           return {
             ...v,
             compatSize: v.compatSize ? Number(v.compatSize) : null,
@@ -402,7 +428,7 @@ export class PrismaChatResponseService extends PrismaChatRequestService {
         typeof data.audioGenFields !== "undefined"
       ) {
         const audioGenAttachmentId = msg?.attachments.find(
-          t => t.audioGenOutput != null
+          (t) => t.audioGenOutput != null
         )?.id;
         if (jobId) {
           await t.audioGenJob.update({
@@ -418,10 +444,15 @@ export class PrismaChatResponseService extends PrismaChatRequestService {
           });
         }
         const { messages, ...e } = persist;
-        const msgs = messages.map(t => {
-          const attachments = t.attachments.map((v) =>{
-       return {...v,size:v.size ? Number(v.size) : null, compatSize: v.compatSize ? Number(v.compatSize) : null, inlineImageGenOutput: v.inlineImageGenOutput??undefined} satisfies AttachmentSingleton<true>;
-          })
+        const msgs = messages.map((t) => {
+          const attachments = t.attachments.map((v) => {
+            return {
+              ...v,
+              size: v.size ? Number(v.size) : null,
+              compatSize: v.compatSize ? Number(v.compatSize) : null,
+              inlineImageGenOutput: v.inlineImageGenOutput ?? undefined
+            } satisfies AttachmentSingleton<true>;
+          });
           return {
             ...t,
             attachments,
@@ -454,7 +485,7 @@ export class PrismaChatResponseService extends PrismaChatRequestService {
         typeof data.imgGenFields !== "undefined"
       ) {
         const imgGenAttachmentId = msg?.attachments.find(
-          t => t.imageGenOutput?.kind === "FINAL"
+          (t) => t.imageGenOutput?.kind === "FINAL"
         )?.id;
         if (!jobId || !data.imgGenFields?.images)
           throw new Error("no jobid to associate image gen with");
@@ -467,9 +498,9 @@ export class PrismaChatResponseService extends PrismaChatRequestService {
 
         const outputs = {
           connect: msg.attachments
-            .map(t => t.imageGenOutput?.id)
-            .filter(t => typeof t !== "undefined")
-            .map(v => ({ id: v }))
+            .map((t) => t.imageGenOutput?.id)
+            .filter((t) => typeof t !== "undefined")
+            .map((v) => ({ id: v }))
         } as const;
         await t.imageGenJob.update({
           where: { id: jobId },
@@ -487,7 +518,7 @@ export class PrismaChatResponseService extends PrismaChatRequestService {
             outputFormat: data.imgGenFields.outputFormat,
             requestMessageId,
             progress: 100,
-            nCompleted: s.filter(v => v.kind === "FINAL")?.length ?? 1,
+            nCompleted: s.filter((v) => v.kind === "FINAL")?.length ?? 1,
             model: data.model,
             outputQuality: data.imgGenFields.outputQuality,
             revisedPrompt: data.imgGenFields.revisedPrompt,
@@ -496,7 +527,7 @@ export class PrismaChatResponseService extends PrismaChatRequestService {
         });
 
         const { messages, ...e } = persist;
-        const msgs = messages.map(t => {
+        const msgs = messages.map((t) => {
           return {
             ...t,
             videoGenJob: {
@@ -523,7 +554,7 @@ export class PrismaChatResponseService extends PrismaChatRequestService {
         };
       } else {
         const { messages, ...e } = persist;
-        const msgs = messages.map(t => {
+        const msgs = messages.map((t) => {
           return {
             ...t,
             videoGenJob: {
@@ -554,13 +585,13 @@ export class PrismaChatResponseService extends PrismaChatRequestService {
     if (inline && inline.links.length > 0) {
       const inlineImgAttachmentIds = Array.of<string>();
       const msg = transaction.convo.messages.find(
-        c => c.id === transaction.aiMsgId
+        (c) => c.id === transaction.aiMsgId
       );
 
       for (const link of inline.links) {
         if (!msg) continue;
         const msgBlock = msg.messageBlocks.find(
-          v => v.ordinal === link.ordinal
+          (v) => v.ordinal === link.ordinal
         );
         if (!msgBlock) continue;
         await this.prismaClient.attachment.updateMany({
@@ -601,7 +632,7 @@ export class PrismaChatResponseService extends PrismaChatRequestService {
         where: { id: data.conversationId }
       });
       const { messages, ...c } = fresh;
-      const s = messages.map(p => {
+      const s = messages.map((p) => {
         const { attachments, ttsJob, videoGenJob, ...rest } = p;
         let vidGenJob: null | VideoGenJobSingleton<true>;
 
@@ -614,7 +645,7 @@ export class PrismaChatResponseService extends PrismaChatRequestService {
         } else {
           vidGenJob = null;
         }
-        const att = attachments.map(v => {
+        const att = attachments.map((v) => {
           return {
             ...v,
             compatSize: v.compatSize ? Number(v.compatSize) : null,
@@ -638,7 +669,7 @@ export class PrismaChatResponseService extends PrismaChatRequestService {
       });
 
       const convo = { ...c, messages: s } satisfies AIChatResponse["convo"];
-      const updatedMsg = s.find(t => t.id === transaction.aiMsgId);
+      const updatedMsg = s.find((t) => t.id === transaction.aiMsgId);
       for (const m of updatedMsg?.attachments ?? []) {
         if (m.inlineImageGenOutput) inlineImgAttachmentIds.push(m.id);
       }
@@ -662,7 +693,7 @@ export class PrismaChatResponseService extends PrismaChatRequestService {
       };
     }
     const aiMsg = transaction.convo.messages.find(
-      c => c.id === transaction.aiMsgId
+      (c) => c.id === transaction.aiMsgId
     );
     for (const att of aiMsg?.attachments ?? []) {
       this.setRegistryAttachment(userId, att);

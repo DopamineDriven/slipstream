@@ -6,10 +6,9 @@ import type {
   DocumentRefSingleton,
   ImageRefSingleton,
   KeyframeSingleton,
-  OriginalVideoSingleton,
   VideoGenOutputSingleton,
-  VideoMetadataSingleton,
-  VideoRefSingleton
+  VideoRefSingleton,
+  VideoSingleton
 } from "@/types.ts";
 import type { DX, Repeater, Rm, UTR } from "@/utils.ts";
 import type { VideoGen } from "@/video/index.ts";
@@ -219,12 +218,8 @@ export type AIChatResponseVideoGenSubFields = DX<
       | "attachmentId"
     > | null;
     video: Rm<
-      VideoMetadataSingleton,
-      "attachmentId" | "createdAt" | "updatedAt"
-    > | null;
-    originalVideo: Rm<
-      OriginalVideoSingleton,
-      "attachmentId" | "createdAt" | "updatedAt"
+      VideoSingleton<true>,
+      "attachmentId" | "id" | "attBlockId" |"posterId" | "createdAt" | "updatedAt"
     > | null;
   }
 >;

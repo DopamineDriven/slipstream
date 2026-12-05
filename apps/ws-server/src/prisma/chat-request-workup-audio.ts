@@ -1,3 +1,6 @@
+import type { PrismaDbService } from "@slipstream/db/factory";
+import type { ProviderRosters } from "@slipstream/types";
+import type { VideoGenValidation } from "@slipstream/video-gen";
 import type { ExtractService } from "@/extract/index.ts";
 import type { LoggerService } from "@/logger/index.ts";
 import type {
@@ -7,8 +10,6 @@ import type {
   UpdateWithAttachmentsWithAudioGenProps
 } from "@/types/index.ts";
 import { PrismaChatRequestWorkupVideoService } from "@/prisma/chat-request-workup-video.ts";
-import type { PrismaDbService } from "@slipstream/db/factory";
-import type { VideoGenValidation } from "@slipstream/video-gen";
 
 export class PrismaChatRequestWorkupAudioService extends PrismaChatRequestWorkupVideoService {
   constructor(
@@ -16,9 +17,10 @@ export class PrismaChatRequestWorkupAudioService extends PrismaChatRequestWorkup
     extractor: ExtractService,
     logger: LoggerService,
     videoGen: VideoGenValidation,
+    roster: ProviderRosters,
     isProd: boolean
   ) {
-    super(prisma, extractor, logger, videoGen, isProd);
+    super(prisma, extractor, logger, videoGen, roster, isProd);
   }
   protected async createSansAttachmentsWithAudioGen({
     create,

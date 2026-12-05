@@ -6,6 +6,7 @@ import type { PrismaDbService } from "@slipstream/db/factory";
 import type {
   ConversationSingleton,
   HydrateConversationPage,
+  ProviderRosters,
   VideoGenJobSingleton
 } from "@slipstream/types";
 import type { VideoGenValidation } from "@slipstream/video-gen";
@@ -16,9 +17,10 @@ export class PrismaConvoHydrationService extends PrismaChatResponseService {
     extractor: ExtractService,
     logger: LoggerService,
     videoGen: VideoGenValidation,
+    roster: ProviderRosters,
     isProd: boolean
   ) {
-    super(prisma, extractor, logger, videoGen, isProd);
+    super(prisma, extractor, logger, videoGen, roster, isProd);
   }
   protected CONVERSATION_PAGE_SIZE = 12;
   protected MAX_CONVERSATION_HYDRATE_PAGES = 4;

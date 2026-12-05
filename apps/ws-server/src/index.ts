@@ -1,8 +1,8 @@
 /// <reference types="@google/genai" />
 import type { Socket } from "net";
-import * as dotenv from "dotenv";
 import type { Signals } from "@slipstream/types";
 import { Credentials } from "@slipstream/credentials";
+import * as dotenv from "dotenv";
 
 dotenv.config({ quiet: true });
 
@@ -88,9 +88,19 @@ async function exe() {
 
     const { VideoGenValidation } = await import("@slipstream/video-gen");
 
-    const videoGen = new VideoGenValidation();
+    const { ProviderRosters } = await import("@slipstream/types");
 
-    const prisma = new PrismaService(db, extract, logger, videoGen, isProd);
+    const videoGen = new VideoGenValidation();
+    const roster = new ProviderRosters();
+
+    const prisma = new PrismaService(
+      db,
+      extract,
+      logger,
+      videoGen,
+      roster,
+      isProd
+    );
 
     const port = cfg.PORT ? Number.parseInt(cfg.PORT) : 4000;
 
@@ -496,7 +506,7 @@ async function exe() {
     const sweepDictations = () => {
       void prisma
         .dictationSweep()
-        .then(count => {
+        .then((count) => {
           if (count > 0)
             log.info({ count }, "dictation sweep tombstoned expired rows");
         })
@@ -558,7 +568,7 @@ async function exe() {
     else throw new Error(`something went wrong...`);
   }
 }
-
+// oxlint-disable-next-line
 exe();
 
 declare module "ws" {
@@ -603,7 +613,6 @@ declare global {
 
 declare module "pythonia" {
   export interface Python {
-    // eslint-disable-next-line @typescript-eslint/prefer-function-type
     <T = unknown>(fileName: string): Promise<T>;
   }
 }

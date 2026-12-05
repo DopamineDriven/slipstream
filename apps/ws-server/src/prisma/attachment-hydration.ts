@@ -1,11 +1,11 @@
+import type { PrismaDbService } from "@slipstream/db/factory";
+import type { AttachmentSingleton, ProviderRosters } from "@slipstream/types";
+import type { VideoGenValidation } from "@slipstream/video-gen";
 import type { ExtractService } from "@/extract/index.ts";
 import type { LoggerService } from "@/logger/index.ts";
 import type { PrismaFlexi } from "@/prisma/types.ts";
 import type { PrismaUtilsService } from "@/prisma/utils.ts";
 import { PrismaUserMetaService } from "@/prisma/user-meta.ts";
-import type { PrismaDbService } from "@slipstream/db/factory";
-import type { AttachmentSingleton } from "@slipstream/types";
-import type { VideoGenValidation } from "@slipstream/video-gen";
 
 export class PrismaAttachmentHydrationService extends PrismaUserMetaService {
   constructor(
@@ -13,9 +13,10 @@ export class PrismaAttachmentHydrationService extends PrismaUserMetaService {
     extractor: ExtractService,
     logger: LoggerService,
     videoGen: VideoGenValidation,
+    roster: ProviderRosters,
     isProd: boolean
   ) {
-    super(prisma, extractor, logger, videoGen, isProd);
+    super(prisma, extractor, logger, videoGen, roster, isProd);
     this.extractor = extractor;
   }
 
@@ -111,7 +112,7 @@ export class PrismaAttachmentHydrationService extends PrismaUserMetaService {
       "findMany",
       { include: PrismaUtilsService["attachmentInclude"] }
     >;
-    return rows.map(t => {
+    return rows.map((t) => {
       const { inlineImageGenOutput, compatSize, messageBlock, size, ...rest } =
         t;
 

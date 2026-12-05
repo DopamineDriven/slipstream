@@ -1,8 +1,9 @@
+import type { PrismaDbService } from "@slipstream/db/factory";
+import type { ProviderRosters } from "@slipstream/types";
+import type { VideoGenValidation } from "@slipstream/video-gen";
 import type { ExtractService } from "@/extract/index.ts";
 import type { LoggerService } from "@/logger/index.ts";
 import { PrismaCliConfigService } from "@/prisma/cli-config.ts";
-import type { PrismaDbService } from "@slipstream/db/factory";
-import type { VideoGenValidation } from "@slipstream/video-gen";
 
 /**
  * **Inheritance chain**
@@ -100,8 +101,9 @@ export class PrismaService extends PrismaCliConfigService {
     extractor: ExtractService,
     logger: LoggerService,
     videoGen: VideoGenValidation,
+    roster: ProviderRosters,
     isProd: boolean
   ) {
-    super(prisma, extractor, logger, videoGen, isProd);
+    super(prisma, extractor, logger, videoGen, roster, isProd);
   }
 }

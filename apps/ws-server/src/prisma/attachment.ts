@@ -1,12 +1,3 @@
-import type { ExtractService } from "@/extract/index.ts";
-import type { LoggerService } from "@/logger/index.ts";
-import type {
-  UpdateAttachment,
-  UpdateAttachmentCompatProps,
-  UpdateAttachmentMetadata
-} from "@/types/index.ts";
-import type { ExpandedDocSpecs } from "@d0paminedriven/fs";
-import { PrismaUserStoreService } from "@/prisma/user-store.ts";
 import type { PrismaDbService } from "@slipstream/db/factory";
 import type {
   $Enums,
@@ -16,8 +7,24 @@ import type {
   ImageMetadata,
   VideoMetadata
 } from "@slipstream/db/node/generated/client";
-import type { AttachmentSingleton, CTR, Rm, RTC, XOR } from "@slipstream/types";
+import type {
+  AttachmentSingleton,
+  CTR,
+  ProviderRosters,
+  Rm,
+  RTC,
+  XOR
+} from "@slipstream/types";
 import type { VideoGenValidation } from "@slipstream/video-gen";
+import type { ExtractService } from "@/extract/index.ts";
+import type { LoggerService } from "@/logger/index.ts";
+import type {
+  UpdateAttachment,
+  UpdateAttachmentCompatProps,
+  UpdateAttachmentMetadata
+} from "@/types/index.ts";
+import type { ExpandedDocSpecs } from "@d0paminedriven/fs";
+import { PrismaUserStoreService } from "@/prisma/user-store.ts";
 
 export class PrismaAttachmentService extends PrismaUserStoreService {
   constructor(
@@ -25,9 +32,10 @@ export class PrismaAttachmentService extends PrismaUserStoreService {
     extractor: ExtractService,
     logger: LoggerService,
     videoGen: VideoGenValidation,
+    roster: ProviderRosters,
     isProd: boolean
   ) {
-    super(prisma, extractor, logger, videoGen, isProd);
+    super(prisma, extractor, logger, videoGen, roster, isProd);
   }
 
   async createAttachment({
@@ -296,7 +304,7 @@ export class PrismaAttachmentService extends PrismaUserStoreService {
       where: { id: { in: [...ids] }, userId, ...this.attWhere },
       include: this.attachmentInclude
     });
-    return rows.map(t => {
+    return rows.map((t) => {
       const { inlineImageGenOutput, compatSize, messageBlock, size, ...rest } =
         t;
       return {
@@ -402,7 +410,7 @@ export class PrismaAttachmentService extends PrismaUserStoreService {
     targetConversationId: string,
     userId: string
   ) {
-    return await this.prismaClient.$transaction(async tx => {
+    return await this.prismaClient.$transaction(async (tx) => {
       const source = await this.getAttachment(attachmentId);
       if (!source) {
         throw new Error("Source attachment not found");

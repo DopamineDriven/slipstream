@@ -1,3 +1,10 @@
+import type { PrismaDbService } from "@slipstream/db/factory";
+import type { ProviderRosters } from "@slipstream/types";
+import type { VideoGenValidation } from "@slipstream/video-gen";
+import {
+  MessageBlockCreateNestedManyWithoutMessageInput,
+  MessageUpdateManyWithoutConversationNestedInput
+} from "@slipstream/db/node/generated/models";
 import type { ExtractService } from "@/extract/index.ts";
 import type { LoggerService } from "@/logger/index.ts";
 import type {
@@ -7,12 +14,6 @@ import type {
   UpdateWithAttachmentsWithVideoGenProps
 } from "@/types/index.ts";
 import { PrismaAttachmentService } from "@/prisma/attachment.ts";
-import type { PrismaDbService } from "@slipstream/db/factory";
-import type { VideoGenValidation } from "@slipstream/video-gen";
-import {
-  MessageBlockCreateNestedManyWithoutMessageInput,
-  MessageUpdateManyWithoutConversationNestedInput
-} from "@slipstream/db/node/generated/models";
 
 export class PrismaChatRequestWorkupVideoService extends PrismaAttachmentService {
   constructor(
@@ -20,9 +21,10 @@ export class PrismaChatRequestWorkupVideoService extends PrismaAttachmentService
     extractor: ExtractService,
     logger: LoggerService,
     videoGen: VideoGenValidation,
+    roster: ProviderRosters,
     isProd: boolean
   ) {
-    super(prisma, extractor, logger, videoGen, isProd);
+    super(prisma, extractor, logger, videoGen, roster, isProd);
   }
 
   protected async createWithAttachmentsWithVideoGen({

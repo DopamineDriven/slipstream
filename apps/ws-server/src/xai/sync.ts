@@ -348,6 +348,7 @@ export class GrokSyncService extends GrokApiMethodsService {
     const key = await this.prisma.resolveApiKey(userId, this.xaiKey, "grok");
     let collection_id: string;
     let storeDbId: string;
+    // oxlint-disable-next-line
     let [collectionData, storeDbData] = await Promise.all([
       this.resolveCollection(userId, mgmtKey),
       this.prisma.vectorStoreInfoByProvider(userId, "GROK")

@@ -12,6 +12,7 @@ import type {
   TTSJobSingleton,
   TTSTypes
 } from "@slipstream/types";
+import { WAVEFORM_PEAK_COUNT, WAVEFORM_PEAK_SCALE } from "@slipstream/types";
 
 export class TTSService {
   /**
@@ -637,8 +638,18 @@ export class TTSService {
         compatCdnUrl: s3Result.cdnUrl,
         compatExt: uploadCodec,
         compatMime: mime,
-        contentDisposition: s3Result.contentDisposition,
-        audio: {
+        contentDisposition: s3Result.contentDisposition
+      });
+
+
+      const { waveform } =
+        uploadCodec === "mp3" || uploadCodec === "wav"
+          ? await this.prisma.extractor.analyzeBuffer(uploadBuffer, {
+              peakCount: WAVEFORM_PEAK_COUNT
+            })
+          : { waveform: null };
+
+      await this.prisma.updateAudioPostAttCreate({
           format: contentType,
           title: `${conversationId}-${messageId}-${ttsJob.id}`,
           album: conversationId,
@@ -649,10 +660,18 @@ export class TTSService {
           channels: 1,
           createdAt: new Date(Date.now()),
           year: new Date(Date.now()).getFullYear(),
-          codec: uploadCodec
-        }
-      });
-
+          codec: uploadCodec,
+          attachmentId: attachment.id,genre: null,updatedAt: new Date(Date.now()),
+          waveformPeaks: waveform
+            ? Array.from(
+                waveform.envelope,
+                v =>
+                  Math.round(
+                    Math.min(1, Math.max(0, v)) * WAVEFORM_PEAK_SCALE * 1000
+                  ) / 1000
+              )
+            : []
+        })
       await this.prisma.updateTTSJobStatus(ttsJob.id, "COUPLED", {
         durationMs,
         generationMs,

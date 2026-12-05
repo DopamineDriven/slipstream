@@ -107,10 +107,9 @@ export function useSendChat(store: ChatStore, userId?: string) {
       tz: timezone,
       ip: ipAddress,
       ua: useragent,
-      lat,
-      lng,
+      latlng: `${lat},${lng}`,
       locale,
-      via: via ?? "web"
+      via: via === "cli" ? "cli" : "web"
     } satisfies UserMetadata;
   }, [city, ip, ua, country, latlng, postalCode, region, tz, locale,via]);
 

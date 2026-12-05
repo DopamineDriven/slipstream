@@ -1,18 +1,10 @@
-import type { ExtractService } from "@/extract/index.ts";
-import type { LoggerService } from "@/logger/index.ts";
-import type {
-  CreateMemoryContextParams,
-  CreateMemoryStoreParams,
-  FoldRollingSummaryParams,
-  InsertMemoryChunkParams,
-  UpdateMemoryContextAggregatesParams,
-  UpdateMemoryStoreCountersParams
-} from "@/prisma/types.ts";
-import { PrismaConvoHydrationService } from "@/prisma/convo-hydration.ts";
-import { createId } from "@paralleldrive/cuid2";
 import type { PrismaDbService } from "@slipstream/db/factory";
 import type { $Enums } from "@slipstream/db/node/generated/client";
-import type { ConversationMemoryStoreSingleton, Rm } from "@slipstream/types";
+import type {
+  ConversationMemoryStoreSingleton,
+  ProviderRosters,
+  Rm
+} from "@slipstream/types";
 import type { VideoGenValidation } from "@slipstream/video-gen";
 import {
   claimMemorySection,
@@ -28,6 +20,18 @@ import {
   updateMemoryChunkSummary,
   updateMemoryChunkSummaryState
 } from "@slipstream/db/sql-node";
+import { createId } from "@paralleldrive/cuid2";
+import type { ExtractService } from "@/extract/index.ts";
+import type { LoggerService } from "@/logger/index.ts";
+import type {
+  CreateMemoryContextParams,
+  CreateMemoryStoreParams,
+  FoldRollingSummaryParams,
+  InsertMemoryChunkParams,
+  UpdateMemoryContextAggregatesParams,
+  UpdateMemoryStoreCountersParams
+} from "@/prisma/types.ts";
+import { PrismaConvoHydrationService } from "@/prisma/convo-hydration.ts";
 
 /**
  * Rollback vehicle for the claim transaction — throwing is Prisma's only
@@ -48,9 +52,10 @@ export class PrismaConversationMemoryService extends PrismaConvoHydrationService
     extractor: ExtractService,
     logger: LoggerService,
     videoGen: VideoGenValidation,
+    roster: ProviderRosters,
     isProd: boolean
   ) {
-    super(prisma, extractor, logger, videoGen, isProd);
+    super(prisma, extractor, logger, videoGen, roster, isProd);
   }
 
   // ── BigInt Normalization ─────────────────────────────────────────────
@@ -554,7 +559,12 @@ export class PrismaConversationMemoryService extends PrismaConvoHydrationService
         attachments: {
           include: {
             image: true,
-            document: true,
+            document: true,video: true,
+            videoGenOutput: true,
+            originalDocument: true,
+            originalAudio: true,
+            originalImage: true,
+            originalVideo:true,
             audio: true,
             imageGenOutput: true,
             audioGenOutput: true
@@ -592,7 +602,7 @@ export class PrismaConversationMemoryService extends PrismaConvoHydrationService
    */
   public async claimAndInsertMemorySection(params: InsertMemoryChunkParams) {
     try {
-      return await this.prismaClient.$transaction(async tx => {
+      return await this.prismaClient.$transaction(async (tx) => {
         const claimed = await tx.$queryRawTyped(
           claimMemorySection(
             params.conversationId,

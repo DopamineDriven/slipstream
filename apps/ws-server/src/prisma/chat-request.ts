@@ -1,9 +1,9 @@
+import type { PrismaDbService } from "@slipstream/db/factory";
+import type { AIChatRequestFlexi, ProviderRosters } from "@slipstream/types";
+import type { VideoGenValidation } from "@slipstream/video-gen";
 import type { ExtractService } from "@/extract/index.ts";
 import type { LoggerService } from "@/logger/index.ts";
 import { PrismaChatRequestWorkupService } from "@/prisma/chat-request-workup.ts";
-import type { PrismaDbService } from "@slipstream/db/factory";
-import type { AIChatRequestFlexi } from "@slipstream/types";
-import type { VideoGenValidation } from "@slipstream/video-gen";
 
 export class PrismaChatRequestService extends PrismaChatRequestWorkupService {
   constructor(
@@ -11,9 +11,10 @@ export class PrismaChatRequestService extends PrismaChatRequestWorkupService {
     extractor: ExtractService,
     logger: LoggerService,
     videoGen: VideoGenValidation,
+    roster: ProviderRosters,
     isProd: boolean
   ) {
-    super(prisma, extractor, logger, videoGen, isProd);
+    super(prisma, extractor, logger, videoGen, roster, isProd);
   }
   public async handleAiChatRequest({
     userId,

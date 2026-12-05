@@ -177,6 +177,23 @@ export class ProviderRosters extends ProviderRostersMixin(RosterRoot) {}
 
 - `tsdown.config.ts` entries come from `gen:tsdown` at prebuild, so `base.ts` and `rosters.ts` are picked up without hand edits.
 
+## Correction, 2026-12-05: the by-provider lists already exist as generated output
+
+Andrew pointed at `packages/types/src/codegen/__gen__/`. Those files already hold every list keyed by provider and typed by key: `modelIdsByProvider`, `modelIdsByProviderImgGen`, `modelIdsByProviderVideoGen`, `modelIdsByProviderAudioGen`, `modelIdToDisplayName`, `displayNameToModelId` and the display-name lists. `src/models.ts` builds the app-facing types and getters on them.
+
+So the two maps in the next section (`listsByProvider`, `namesByProvider`) are a second copy of generated output. Recommendation now:
+
+- **The umbrella over the mixins** stays the source codegen reads, with the base (provider keys and the narrowing methods). It declares no maps.
+- **`get`, `has` and `displayName` read the generated lists.** Same lookup technique, no list of their own. They belong beside the generated lists, not in the file codegen imports, or the source would import its own output.
+
+A probe of that second point compiles with nothing suppressed: `get(provider)` returns `modelIdsByProvider[provider]` and `modelIdToDisplayName[provider]`; `image`, `video` and `audio` take only the providers that have that list (`image("cohere")` is a compile error); `has` narrows through `Object.hasOwn(modelIdToDisplayName[provider], id)`.
+
+What `models.ts` holds by hand today, each matching the rosters when compared on 2026-12-05: `providerModelImageGenApi`, `providerModelVideoGenApi`, `imageGenProviders`, and the 14-way `isProvider`. It also has 43 casts, two long `switch` getters (`getModelIdByDisplayName`, `getDisplayNameByModelId`) and eight conditional types of about 30 lines each (`GetModelsForProviderRT` and its siblings). A keyed lookup on the generated lists gives the same types without them. That is a larger cleanup, for after the ship.
+
+One bug seen there: `getModelsForProviderAudioGen("gemini")` and `getDisplayNamesForProviderAudioGen("gemini")` return `[0, 1, 2]`. Their last step is `.map((_tt, vv) => vv)`, which takes the index, where the other getters destructure `([_tt, vv])`. Nothing in the apps calls either.
+
+The next section is kept as the record of the map-based version and of the checks, which carry over.
+
 ## The umbrella class, with `get` (2026-12-04, revised 2026-12-05)
 
 Written against the mixins as they now exist in `packages/types/src/providers/` (`cohereMixin`, `grokMixin`, …, `Constructor` in `types.ts`). The earlier sections of this doc use the names from the first sketch (`CohereRosterMixin`, `RosterBaseMixin`); the shape is the same.

@@ -1,11 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
-import { imgCtx } from "@/lib/img-ctx";
 import type {
   OpenAIImageGenOpts,
-  OpenAIImgCapableModels
+  OpenAIImgCapableModels,
+  Rm
 } from "@slipstream/types";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { imgCtx } from "@/lib/img-ctx";
 
 export type OpenAIImgModelId = OpenAIImgCapableModels;
 
@@ -178,8 +179,10 @@ export const OPENAI_GPT_IMAGE_2_5_QUALITIES = [
 export const OPENAI_OUTPUT_FORMATS = [
   "png",
   "jpeg",
-  "webp"
-] satisfies OpenAIImageGenOpts["output_format"][];
+  "webp",
+  "gif",
+  "svg"
+] satisfies ("png" | "jpeg" | "webp" | "gif" | "svg")[];
 
 export const OPENAI_BACKGROUNDS = [
   "auto",
@@ -204,7 +207,7 @@ function getOpenAIAspectRatioOptions(modelId: string) {
   if (!imgCtx.openAIImgGenCapable(modelId)) {
     return Array.of<OpenAIAspectRatioOption>();
   }
-  if (imgCtx.baseOpenAIGptImgModel(modelId)) {
+  if (imgCtx.openAIImgGenCapable(modelId)) {
     return OPENAI_ASPECT_RATIOS;
   }
   return OPENAI_GPT_IMAGE_2_ASPECT_RATIOS;
@@ -216,9 +219,6 @@ function getOpenAIQualityOptions(modelId: string) {
   // the old pure gpt-image models reject xhigh/max; every other capable
   // model (2.5 family + facilitators) takes the expanded ladder — mirrors
   // handleImgGenOutputQuality's clamp in @slipstream/img-gen
-  if (imgCtx.baseOpenAIGptImgModel(modelId) || imgCtx.gptImg2Model(modelId)) {
-    return OPENAI_QUALITIES;
-  }
   return OPENAI_GPT_IMAGE_2_5_QUALITIES;
 }
 
@@ -235,9 +235,11 @@ export function useOpenAIImageSettings(modelId: string) {
     () => getOpenAIQualityOptions(modelId),
     [modelId]
   );
-  const [settings, setSettings] = useState<OpenAIImageSettings>(
-    OPENAI_DEFAULT_SETTINGS(modelId)
-  );
+  const [settings, setSettings] = useState<
+    Rm<OpenAIImageSettings, "outputFormat"> & {
+      outputFormat: "png" | "jpeg" | "webp" | "gif" | "svg";
+    }
+  >(OPENAI_DEFAULT_SETTINGS(modelId));
 
   useEffect(() => {
     if (!isCapable) return;
@@ -255,7 +257,7 @@ export function useOpenAIImageSettings(modelId: string) {
         const aspectRatio =
           (parsed.aspectRatio
             ? aspectRatioOptions.find(
-                option => option.value === parsed.aspectRatio
+                (option) => option.value === parsed.aspectRatio
               )?.value
             : undefined) ?? OPENAI_DEFAULT_SETTINGS(modelId).aspectRatio;
         const quality =
@@ -273,7 +275,6 @@ export function useOpenAIImageSettings(modelId: string) {
             : OPENAI_DEFAULT_SETTINGS(modelId).background;
         const background =
           outputFormat === "jpeg" ? undefined : backgroundCandidate;
-        // eslint-disable-next-line react-hooks/set-state-in-effect
         setSettings({
           aspectRatio,
           quality,
@@ -300,24 +301,24 @@ export function useOpenAIImageSettings(modelId: string) {
 
   const updateSettings = useCallback(
     (updates: OpenAIImageSettingsUpdates) => {
-      setSettings(prev => {
+      setSettings((prev) => {
         const aspectRatio =
           typeof updates.aspectRatio === "string"
             ? aspectRatioOptions.find(
-                option => option.value === updates.aspectRatio
+                (option) => option.value === updates.aspectRatio
               )?.value
             : undefined;
         const quality =
           typeof updates.quality === "string" &&
           imgCtx.isValidGpt2Dot5OutputQuality(updates.quality)
-            ? qualityOptions.find(option => option.value === updates.quality)
+            ? qualityOptions.find((option) => option.value === updates.quality)
                 ?.value
             : undefined;
         const outputFormat =
           typeof updates.outputFormat === "string" &&
           imgCtx.isValidOpenAIOutputFormat(updates.outputFormat)
             ? OPENAI_OUTPUT_FORMATS.find(
-                option => option === updates.outputFormat
+                (option) => option === updates.outputFormat
               )
             : undefined;
         const nextOutputFormat =
@@ -327,7 +328,7 @@ export function useOpenAIImageSettings(modelId: string) {
         const backgroundCandidate =
           typeof updates.background === "string" &&
           imgCtx.isValidOpenAIBg(updates.background)
-            ? OPENAI_BACKGROUNDS.find(option => option === updates.background)
+            ? OPENAI_BACKGROUNDS.find((option) => option === updates.background)
             : undefined;
         const background =
           nextOutputFormat === "jpeg"

@@ -1,13 +1,7 @@
 import { readFile } from "node:fs/promises";
-import type { LoggerService } from "@/logger/index.ts";
-import type { ImageGenPartialArr } from "@/openai/types.ts";
-import type { PrismaService } from "@/prisma/index.ts";
-import type { UserStoreVectorService } from "@/store/vector-store.ts";
-import type { MessageBoundAssets } from "@/types/index.ts";
 import type { ResponseTextConfig } from "openai/resources/responses/responses.mjs";
 import type { Reasoning, ReasoningEffort } from "openai/resources/shared.mjs";
 import type { Logger as PinoLogger } from "pino";
-import { OpenAI } from "openai";
 import type { S3Storage } from "@slipstream/storage-s3";
 import type {
   AIChatRequestImgGenFields,
@@ -15,6 +9,12 @@ import type {
   AttachmentSingleton,
   ImgGenWorkupResRT
 } from "@slipstream/types";
+import { OpenAI } from "openai";
+import type { LoggerService } from "@/logger/index.ts";
+import type { ImageGenPartialArr } from "@/openai/types.ts";
+import type { PrismaService } from "@/prisma/index.ts";
+import type { UserStoreVectorService } from "@/store/vector-store.ts";
+import type { MessageBoundAssets } from "@/types/index.ts";
 
 export class OpenAIBaseService {
   protected readonly vsCache = new Map<string, string>();
@@ -46,7 +46,7 @@ export class OpenAIBaseService {
       apiKey: this.apiKey,
       logger: this.logger
     });
-    this.nanoId = import("nanoid").then(t => t.nanoid);
+    this.nanoId = import("nanoid").then((t) => t.nanoid);
   }
   public getClient(overrideKey?: string) {
     const client = this.defaultClient;
@@ -108,7 +108,7 @@ export class OpenAIBaseService {
     const msgBoundImgAssets =
       typeof currentMsgBoundAssets?.assets !== "undefined" &&
       currentMsgBoundAssets.assetCounts > 0 &&
-      currentMsgBoundAssets?.assets?.filter(t => t.type === "IMAGE")?.length >
+      currentMsgBoundAssets?.assets?.filter((t) => t.type === "IMAGE")?.length >
         0;
 
     // facilitating models automatically recruit gpt-image-1 via the image_generation tool -> streaming = true
@@ -173,7 +173,7 @@ export class OpenAIBaseService {
     userId: string,
     props: ImageGenPartialArr[],
     facilitatingModel: string,
-    generatingModel: string=this.generatingModel
+    generatingModel: string = this.generatingModel
   ) {
     return props.map((t, o) => {
       const rt = t[25];
@@ -317,6 +317,7 @@ export class OpenAIBaseService {
       case "gpt-5-pro": {
         return { effort: "high", summary } as const satisfies Reasoning;
       }
+      case "o3":
       case "o3-pro": {
         if (imgGenEnabled === true) {
           return { effort: "low", summary } as const satisfies Reasoning;
@@ -405,6 +406,13 @@ export class OpenAIBaseService {
       case "gpt-6-luna":
       case "gpt-6-astra":
       case "gpt-5.6-luna":
+      case "gpt-6-astra-healthcare":
+      case "gpt-6.1-sol-healthcare":
+      case "gpt-6.1-terra":
+      case "gpt-6.2-astra":
+      case "gpt-6.2-astra-healthcare":
+      case "gpt-6.2-sol":
+      case "gpt-6.2-sol-healthcare":
       case "gpt-5.6-sol":
       case "gpt-5.6-terra":
       case "gpt-5.5-pro":
@@ -416,10 +424,11 @@ export class OpenAIBaseService {
           return { effort: "xhigh", summary } as const satisfies Reasoning;
         }
       }
-      case "o3-mini":
       case "gpt-image-2":
       case "gpt-image-2.5-flare":
       case "gpt-image-2.5-sunburst":
+      case "gpt-image-2.6-flare":
+      case "gpt-image-2.6-sunburst":
       default: {
         if (effort && this.isEffortHighMedLow(effort)) {
           return { effort, summary } as const satisfies Reasoning;
@@ -435,13 +444,21 @@ export class OpenAIBaseService {
     verbosity: ResponseTextConfig["verbosity"] = "medium",
     imgGenEnabled = false
   ) {
+    if (!this.prisma.isOpenAIModel(model)) throw new Error(`model ${model} is not an openai model`)
     switch (model) {
+      case "gpt-6-astra-healthcare":
+      case "gpt-6.1-sol-healthcare":
+      case "gpt-6.1-terra":
+      case "gpt-6.2-astra":
+      case "gpt-6.2-astra-healthcare":
+      case "gpt-6.2-sol":
+      case "gpt-6.2-sol-healthcare":
       case "gpt-6.1-sol":
       case "gpt-6-sol":
       case "gpt-6-luna":
       case "gpt-6-astra":
       case "gpt-5.6-luna":
-      case "gpt=5.6-sol":
+      case "gpt-5.6-sol":
       case "gpt-5.6-terra":
       case "gpt-5.5":
       case "gpt-5.5-pro":
@@ -464,26 +481,17 @@ export class OpenAIBaseService {
         }
         return { verbosity } as const satisfies ResponseTextConfig;
       }
+      case "gpt-image-2.6-flare":
+      case "gpt-image-2.6-sunburst":
       case "gpt-image-2.5-flare":
       case "gpt-image-2.5-sunburst":
-      case "gpt-image-2":
-      case "gpt-image-1.5": {
+      case "gpt-image-2": {
         return { verbosity } as const satisfies ResponseTextConfig;
       }
       case "o3":
-      case "o3-mini":
       case "o3-pro":
-      case "o4-mini":
-      case "gpt-3.5-turbo":
-      case "gpt-4":
-      case "gpt-4-turbo":
       case "gpt-4.1":
-      case "o1":
-      case "o1-pro":
-      case "gpt-image-1":
-      case "gpt-image-1-mini":
       case "gpt-4.1-mini":
-      case "gpt-4.1-nano":
       case "gpt-4o":
       case "gpt-4o-mini":
       default: {

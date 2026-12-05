@@ -700,6 +700,15 @@ export { VercelRoster } from "@/providers/vercel.ts";
 export { GrokRoster } from "@/providers/xai.ts";
 export { ZaiRoster } from "@/providers/zai.ts";
 
+export { ProviderRosters } from "@/providers/index.ts";
+export type {
+  AudioProvider,
+  ImageProvider,
+  ModelIdOf,
+  RosterProvider,
+  VideoProvider
+} from "@/providers/index.ts";
+
 export type { VideoGen } from "@/video/index.ts";
 
 declare global {

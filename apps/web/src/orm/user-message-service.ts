@@ -170,11 +170,17 @@ export class PrismaUserMessageService extends ErrorHelperService {
           orderBy: { createdAt: "asc" },
           include: {
             image: true,
+            originalImage: true,
             audioGenOutput: true,
             inlineImageGenOutput: true,
             document: true,
+            originalDocument: true,
             imageGenOutput: true,
-            audio: true
+            audio: true,
+            originalAudio: true,
+            video: true,
+            originalVideo: true,
+            videoGenOutput: true
           }
         }
       }
@@ -185,6 +191,7 @@ export class PrismaUserMessageService extends ErrorHelperService {
         return {
           ...v,
           size: v.size ? Number(v.size) : null,
+          compatSize: v.compatSize ? Number(v.compatSize) : null,
           inlineImageGenOutput: v.inlineImageGenOutput ?? undefined
         };
       });
@@ -240,11 +247,16 @@ export class PrismaUserMessageService extends ErrorHelperService {
               include: {
                 audioGenOutput: true,
                 image: true,
+                originalImage: true,
                 video: true,
+                originalVideo: true,
+                videoGenOutput: true,
                 inlineImageGenOutput: true,
                 document: true,
+                originalDocument: true,
                 imageGenOutput: true,
-                audio: true
+                audio: true,
+                originalAudio: true
               }
             }
           }
@@ -259,6 +271,7 @@ export class PrismaUserMessageService extends ErrorHelperService {
         return {
           ...v,
           size: v.size ? Number(v.size) : null,
+          compatSize: v.compatSize ? Number(v.compatSize) : null,
           inlineImageGenOutput: v.inlineImageGenOutput ?? undefined
         };
       });
@@ -325,11 +338,17 @@ export class PrismaUserMessageService extends ErrorHelperService {
               orderBy: { createdAt: "asc" },
               include: {
                 image: true,
+                originalImage: true,
                 document: true,
+                originalDocument: true,
                 inlineImageGenOutput: true,
                 audioGenOutput: true,
                 imageGenOutput: true,
-                audio: true
+                audio: true,
+                originalAudio: true,
+                video: true,
+                originalVideo: true,
+                videoGenOutput: true
               }
             }
           }
@@ -344,6 +363,7 @@ export class PrismaUserMessageService extends ErrorHelperService {
         return {
           ...v,
           size: v.size ? Number(v.size) : null,
+          compatSize: v.compatSize ? Number(v.compatSize) : null,
           inlineImageGenOutput: v.inlineImageGenOutput ?? undefined
         };
       });

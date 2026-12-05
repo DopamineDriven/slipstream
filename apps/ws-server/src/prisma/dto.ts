@@ -1,11 +1,3 @@
-import type { ExtractService } from "@/extract/index.ts";
-import type { LoggerService } from "@/logger/index.ts";
-import type {
-  InlinePostImageUploadProps,
-  PosterPostUploadProps,
-  VideoPostUploadProps
-} from "@/types/index.ts";
-import { PrismaUtilsService } from "@/prisma/utils.ts";
 import type { PrismaDbService } from "@slipstream/db/factory";
 import type { $Enums } from "@slipstream/db/node/generated/client";
 import type {
@@ -24,9 +16,18 @@ import type {
   AIChatRequestVideoGenFields,
   AIChatResponsePosterSubFields,
   AIChatResponseVideoGenSubFields,
-  InlineImageGenAggProps
+  InlineImageGenAggProps,
+  ProviderRosters
 } from "@slipstream/types";
 import type { VideoGenValidation } from "@slipstream/video-gen";
+import type { ExtractService } from "@/extract/index.ts";
+import type { LoggerService } from "@/logger/index.ts";
+import type {
+  InlinePostImageUploadProps,
+  PosterPostUploadProps,
+  VideoPostUploadProps
+} from "@/types/index.ts";
+import { PrismaUtilsService } from "@/prisma/utils.ts";
 
 export class PrismaDtoService extends PrismaUtilsService {
   constructor(
@@ -34,9 +35,10 @@ export class PrismaDtoService extends PrismaUtilsService {
     extractor: ExtractService,
     logger: LoggerService,
     videoGen: VideoGenValidation,
+    roster: ProviderRosters,
     isProd: boolean
   ) {
-    super(prisma, extractor, logger, videoGen, isProd);
+    super(prisma, extractor, logger, videoGen, roster, isProd);
   }
 
   public inlineImagePostUploadObj({
@@ -93,6 +95,10 @@ export class PrismaDtoService extends PrismaUtilsService {
       s3ObjectId: s3RTHelper.s3ObjectId,
       compatFilename: filename,
       compatSize: size,
+      allBlocksDeletedAt: null,
+      ordinal: Number.parseInt(
+        cdnUrl.slice(cdnUrl.lastIndexOf("-") + 1).slice(0, 1)
+      ),
 
       seriesId,
       size,
@@ -107,32 +113,8 @@ export class PrismaDtoService extends PrismaUtilsService {
       userId,
       versionId: s3RTHelper.versionId,
       image: {
-        animated: specs.animated,
-        width: specs.width,
-        height: specs.height,
-        aspectRatio: specs.width / specs.height,
-        cameraMake: null,
-        cameraModel: null,
-        colorSpace: specs.colorSpace,
-        colorModel:
-          specs.colorModel === "grayscale-alpha"
-            ? "grayscale_alpha"
-            : specs.colorModel,
-        dominantColorHex: null,
-        exifDateTimeOriginal: specs.exifDateTimeOriginal
-          ? new Date(specs.exifDateTimeOriginal)
-          : null,
-        format: specs.format,
-        frames: specs.frames,
-        gpsLat: null,
-        gpsLon: null,
-        hasAlpha: specs.hasAlpha,
-        iccProfile: specs.iccProfile,
-        lensModel: null,
-        orientation: specs.orientation
-      },
-      originalImage: {
-        animated: specs.animated,
+        isAnimated: specs.animated,
+        cdnUrl,
         width: specs.width,
         height: specs.height,
         aspectRatio: specs.width / specs.height,
@@ -203,6 +185,9 @@ export class PrismaDtoService extends PrismaUtilsService {
     const width = specs.displayWidth ?? specs.width ?? 0;
     const height = specs.displayHeight ?? specs.height ?? 0;
     return {
+      allBlocksDeletedAt: null,
+      attBlocks: [],
+      ordinal: 0,
       seriesId,
       draftId: null,
       batchId: null,
@@ -251,6 +236,7 @@ export class PrismaDtoService extends PrismaUtilsService {
         ? new Date(s3RTHelper.lastModified)
         : null,
       video: {
+        cdnUrl: s3RTHelper.cdnUrl,
         format: specs.format,
         width,
         height,
@@ -286,27 +272,7 @@ export class PrismaDtoService extends PrismaUtilsService {
         generatingModel,
         facilitatingModel
       },
-      generationGroupId,
-      originalVideo: {
-        format: specs.format,
-        width,
-        height,
-        aspectRatio: specs.aspectRatio ?? (height > 0 ? width / height : null),
-        // VideoMetadata.duration is milliseconds; the header walk wins, the
-        // decoded audio track is the fallback
-        duration:
-          specs.durationMs ?? (waveform ? waveform.durationSec * 1000 : 0),
-        frameRate: specs.frameRate,
-        bitrate: specs.bitrateKbps,
-        codec: specs.videoCodec,
-        hasAudio: specs.hasAudio,
-        resolution: specs.resolution,
-        orientation: null,
-        rotation: specs.rotation,
-        waveformPeaks: this.extractor.waveformPeaksColumn(waveform),
-        thumbnailCount: 1,
-        keyframeTimes: Array.from(keyframes.timesMs)
-      }
+      generationGroupId
     } satisfies AIChatResponseVideoGenSubFields;
   }
 
@@ -376,8 +342,9 @@ export class PrismaDtoService extends PrismaUtilsService {
         ? new Date(s3RTHelper.lastModified)
         : null,
       image: {
-        animated: specs.animated,
+        isAnimated: specs.animated,
         width: specs.width,
+        cdnUrl: s3RTHelper.cdnUrl,
         height: specs.height,
         aspectRatio: specs.width / specs.height,
         cameraMake: null,
@@ -401,7 +368,8 @@ export class PrismaDtoService extends PrismaUtilsService {
         orientation: specs.orientation
       },
       poster: {
-        purpose: "VIDEO_GEN",
+        driver: "VIDEO_GEN",
+        purpose: "VIDEO_THUMBNAIL",
         source,
         timestampMs,
         cdnUrl: s3RTHelper.cdnUrl,
@@ -411,33 +379,11 @@ export class PrismaDtoService extends PrismaUtilsService {
         generatingProvider,
         facilitatingModel
       },
-      originalImage: {
-        animated: specs.animated,
-        width: specs.width,
-        height: specs.height,
-        aspectRatio: specs.width / specs.height,
-        cameraMake: null,
-        cameraModel: null,
-        colorSpace: specs.colorSpace,
-        colorModel:
-          specs.colorModel === "grayscale-alpha"
-            ? "grayscale_alpha"
-            : specs.colorModel,
-        dominantColorHex: null,
-        exifDateTimeOriginal: specs.exifDateTimeOriginal
-          ? new Date(specs.exifDateTimeOriginal)
-          : null,
-        format: specs.format,
-        frames: specs.frames,
-        gpsLat: null,
-        gpsLon: null,
-        hasAlpha: specs.hasAlpha,
-        iccProfile: specs.iccProfile,
-        lensModel: null,
-        orientation: specs.orientation
-      },
       uploadMethod: "GENERATED",
       generationGroupId,
+      allBlocksDeletedAt: null,
+      ordinal: 0,
+
       assetType: "IMAGE",
       compatFilename: filename,
       compatSize: specs.byteSize ?? 0,
@@ -460,7 +406,7 @@ export class PrismaDtoService extends PrismaUtilsService {
 
     let output_size: OutputSizeRT;
 
-    let output_format: "jpeg" | "png" | "webp" | undefined;
+    let output_format: "jpeg" | "png" | "webp" | "gif" | "svg" | undefined;
 
     const model =
       data?.model ??
@@ -510,9 +456,6 @@ export class PrismaDtoService extends PrismaUtilsService {
       nRequested = this.handleImgGenCount(model, {
         n: data.imgGenFields?.n
       }),
-      inputFidelity = this.handleInputFidelity(provider, model, {
-        input_fidelity: data.imgGenFields?.input_fidelity
-      }),
       personGeneration = undefined,
       progress = 0,
       partialImagesRequested = this.handlePartialImgGen(model, {
@@ -536,7 +479,6 @@ export class PrismaDtoService extends PrismaUtilsService {
         create: {
           userKeyId,
           userId,
-          inputFidelity,
           moderation,
           negativePrompt,
           nRequested,
@@ -598,7 +540,6 @@ export class PrismaDtoService extends PrismaUtilsService {
       userKeyId,
       systemPrompt,
       messageData,
-      inputFidelity,
       maxTokens,
       conversationId,
       batchId,

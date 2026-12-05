@@ -78,7 +78,7 @@ export class ResolverChatService extends ResolverTTSService {
     // Quick server-side guardrail: limit free-tier (fallback key) usage
     // Trust client-provided hasProviderConfigured to avoid extra lookups.
     if (event.hasProviderConfigured === false) {
-      this.handleFreeMsgQuota(
+     await this.handleFreeMsgQuota(
         ws,
         userId,
         conversationIdInitial,
@@ -198,7 +198,7 @@ export class ResolverChatService extends ResolverTTSService {
         );
       }
     }
-
+    // oxlint-disable-next-line
     void this.coupleDictations({
       conversationId,
       messageOrdinal,
@@ -206,13 +206,14 @@ export class ResolverChatService extends ResolverTTSService {
       messageId: requestMessageId,
       sttBatchId
     });
-
+    // oxlint-disable-next-line
     void this.handleAIChatRequestIndexing(msgs, requestMessageId);
 
     let chunks = Array.of<string>(),
       thinkingChunks = Array.of<string>(),
       resumedFromChunk = 0,
       thinkingAgg = "",
+      // oxlint-disable-next-line
       thinkingDuration = 0;
     let tit: string | undefined;
     if (!res.title) {
