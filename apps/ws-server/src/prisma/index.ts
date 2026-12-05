@@ -1,7 +1,9 @@
+import type { PrismaDbService } from "@slipstream/db/factory";
+import type { ProviderRosters } from "@slipstream/types";
+import type { VideoGenValidation } from "@slipstream/video-gen";
 import type { ExtractService } from "@/extract/index.ts";
 import type { LoggerService } from "@/logger/index.ts";
 import { PrismaCliConfigService } from "@/prisma/cli-config.ts";
-import type { PrismaDbService } from "@slipstream/db/factory";
 
 /**
  * **Inheritance chain**
@@ -33,6 +35,22 @@ import type { PrismaDbService } from "@slipstream/db/factory";
  *  ⬆
  *
  * `@/prisma/chat-request.ts`
+ *
+ *  ⬆
+ *
+ * `@/prisma/chat-request-workup.ts`
+ *
+ *  ⬆
+ *
+ * `@/prisma/chat-request-workup-img-gen.ts`
+ *
+ *  ⬆
+ *
+ * `@/prisma/chat-request-workup-audio.ts`
+ *
+ *  ⬆
+ *
+ * `@/prisma/chat-request-workup-video.ts`
  *
  *  ⬆
  *
@@ -68,6 +86,10 @@ import type { PrismaDbService } from "@slipstream/db/factory";
  *
  *  ⬆
  *
+ * `@/prisma/dto.ts`
+ *
+ *  ⬆
+ *
  * `@/prisma/utils.ts`
  *
  * [*child*]
@@ -78,8 +100,10 @@ export class PrismaService extends PrismaCliConfigService {
     prisma: PrismaDbService,
     extractor: ExtractService,
     logger: LoggerService,
+    videoGen: VideoGenValidation,
+    roster: ProviderRosters,
     isProd: boolean
   ) {
-    super(prisma, extractor, logger, isProd);
+    super(prisma, extractor, logger, videoGen, roster, isProd);
   }
 }

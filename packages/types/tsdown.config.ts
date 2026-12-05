@@ -1,25 +1,14 @@
-import { arch, platform } from "node:os";
-import { join, relative, resolve } from "node:path";
+import { relative } from "node:path";
 import type { UserConfig } from "tsdown";
 import { defineConfig } from "tsdown";
-
-const p = platform();
-const a = arch();
-const executable = p === "win32" ? "tsgo.exe" : "tsgo";
-const dirname = `native-preview-${p}-${a}`;
-
-const path = resolve(
-  join(
-    process.cwd(),
-    `../../node_modules/@typescript/${dirname}/lib/${executable}`
-  )
-);
 
 export default defineConfig(
   options =>
     ({
       ...options,
       entry: [
+        "!src/codegen/__out__/anthropic-results.json",
+        "!src/codegen/__out__/gemini-results.json",
         "!src/codegen/index.ts",
         "!src/services/automate-tsdown.ts",
         "src/codegen-types.ts",
@@ -39,8 +28,6 @@ export default defineConfig(
         "src/codegen/__gen__/model-ids-by-provider-img-gen.ts",
         "src/codegen/__gen__/model-ids-by-provider-video-gen.ts",
         "src/codegen/__gen__/model-ids-by-provider.ts",
-        "src/codegen/__out__/anthropic-results.json",
-        "src/codegen/__out__/gemini-results.json",
         "src/contract/ai-chat-events.ts",
         "src/contract/asset-events.ts",
         "src/contract/audio.ts",
@@ -50,14 +37,19 @@ export default defineConfig(
         "src/contract/hydrate-conversation.ts",
         "src/contract/image-gen-events.ts",
         "src/contract/index.ts",
+        "src/contract/inline-image-gen.ts",
         "src/contract/local-tool-events.ts",
+        "src/contract/message-blocks.ts",
         "src/contract/ping.ts",
+        "src/contract/poster.ts",
         "src/contract/provider-context-events.ts",
         "src/contract/stt-events.ts",
         "src/contract/tts-events.ts",
         "src/contract/typing-indicator.ts",
         "src/contract/user-rxn-events.ts",
+        "src/contract/video.ts",
         "src/contract/workup.ts",
+        "src/formats.ts",
         "src/image-gen/google.ts",
         "src/image-gen/grok.ts",
         "src/image-gen/index.ts",
@@ -65,15 +57,32 @@ export default defineConfig(
         "src/image-gen/openai.ts",
         "src/index.ts",
         "src/models.ts",
+        "src/providers/alibaba.ts",
+        "src/providers/anthropic.ts",
+        "src/providers/cohere.ts",
+        "src/providers/deepseek.ts",
+        "src/providers/gemini.ts",
+        "src/providers/index.ts",
+        "src/providers/meta.ts",
+        "src/providers/minimax.ts",
+        "src/providers/mistral.ts",
+        "src/providers/moonshotai.ts",
+        "src/providers/openai.ts",
+        "src/providers/sakana.ts",
+        "src/providers/types.ts",
+        "src/providers/vercel.ts",
+        "src/providers/xai.ts",
+        "src/providers/zai.ts",
         "src/stt.ts",
         "src/tts.ts",
         "src/types.ts",
-        "src/utils.ts"
+        "src/utils.ts",
+        "src/video/index.ts"
       ],
       cwd: process.cwd(),
       target: ["node26"],
       fixedExtension: false,
-      dts: { tsgo: { path } },
+      dts: true,
       format: ["esm"],
       sourcemap: false,
       tsconfig: relative(process.cwd(), "tsconfig.json"),

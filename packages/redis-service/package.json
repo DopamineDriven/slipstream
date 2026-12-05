@@ -71,9 +71,9 @@
   "scripts": {
     "build": "tsdown",
     "dev": "pnpm build",
-    "lint": "eslint",
+    "lint": "oxlint",
     "clean": "git clean -xdf .turbo dist node_modules",
-    "typecheck": "tsgo --noEmit",
+    "typecheck": "tsc --noEmit",
     "format": "prettier --write \"src/**/*.{ts,cts,mts,js,mjs,cjs,json,yaml,yml,css,html,md}\" --ignore-unknown --cache"
   },
   "dependencies": {
@@ -84,20 +84,18 @@
   },
   "devDependencies": {
     "@d0paminedriven/fs": "catalog:dd",
-    "@slipstream/eslint-config": "workspace:*",
+    "@slipstream/oxlint": "workspace:*",
     "@slipstream/prettier-config": "workspace:*",
     "@slipstream/tsconfig": "workspace:*",
     "@types/node": "catalog:node",
-    "@typescript/native-preview": "catalog:tsgo",
     "dotenv-cli": "catalog:dotenv",
-    "eslint": "catalog:eslint",
-    "jiti": "catalog:jiti",
+    "oxlint": "catalog:ox",
     "prettier": "catalog:prettier",
     "tsdown": "catalog:tsdown",
     "tslib": "catalog:tslib",
+    "tsrs": "catalog:tsrs",
     "tsx": "catalog:tsx",
-    "typescript": "catalog:ts",
-    "typescript-eslint": "catalog:tseslint"
+    "typescript": "catalog:ts"
   },
   "prettier": "@slipstream/prettier-config"
 }

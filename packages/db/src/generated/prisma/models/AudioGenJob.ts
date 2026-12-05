@@ -318,8 +318,8 @@ export type AudioGenJobWhereInput = {
   systemPrompt?: Prisma.StringNullableFilter<"AudioGenJob"> | string | null
   stage?: Prisma.EnumAudioGenStageFilter<"AudioGenJob"> | $Enums.AudioGenStage
   progress?: Prisma.IntFilter<"AudioGenJob"> | number
-  etaSeconds?: Prisma.IntNullableFilter<"AudioGenJob"> | number | null
-  durationMs?: Prisma.IntNullableFilter<"AudioGenJob"> | number | null
+  etaSeconds?: Prisma.FloatNullableFilter<"AudioGenJob"> | number | null
+  durationMs?: Prisma.FloatNullableFilter<"AudioGenJob"> | number | null
   usage?: Prisma.IntNullableFilter<"AudioGenJob"> | number | null
   error?: Prisma.StringNullableFilter<"AudioGenJob"> | string | null
   createdAt?: Prisma.DateTimeFilter<"AudioGenJob"> | Date | string
@@ -327,6 +327,8 @@ export type AudioGenJobWhereInput = {
   requestMessage?: Prisma.XOR<Prisma.MessageScalarRelationFilter, Prisma.MessageWhereInput>
   userKey?: Prisma.XOR<Prisma.UserKeyNullableScalarRelationFilter, Prisma.UserKeyWhereInput> | null
   output?: Prisma.XOR<Prisma.AudioGenOutputNullableScalarRelationFilter, Prisma.AudioGenOutputWhereInput> | null
+  imageRefs?: Prisma.ImageRefListRelationFilter
+  documentRefs?: Prisma.DocumentRefListRelationFilter
 }
 
 export type AudioGenJobOrderByWithRelationInput = {
@@ -350,6 +352,8 @@ export type AudioGenJobOrderByWithRelationInput = {
   requestMessage?: Prisma.MessageOrderByWithRelationInput
   userKey?: Prisma.UserKeyOrderByWithRelationInput
   output?: Prisma.AudioGenOutputOrderByWithRelationInput
+  imageRefs?: Prisma.ImageRefOrderByRelationAggregateInput
+  documentRefs?: Prisma.DocumentRefOrderByRelationAggregateInput
 }
 
 export type AudioGenJobWhereUniqueInput = Prisma.AtLeast<{
@@ -367,8 +371,8 @@ export type AudioGenJobWhereUniqueInput = Prisma.AtLeast<{
   systemPrompt?: Prisma.StringNullableFilter<"AudioGenJob"> | string | null
   stage?: Prisma.EnumAudioGenStageFilter<"AudioGenJob"> | $Enums.AudioGenStage
   progress?: Prisma.IntFilter<"AudioGenJob"> | number
-  etaSeconds?: Prisma.IntNullableFilter<"AudioGenJob"> | number | null
-  durationMs?: Prisma.IntNullableFilter<"AudioGenJob"> | number | null
+  etaSeconds?: Prisma.FloatNullableFilter<"AudioGenJob"> | number | null
+  durationMs?: Prisma.FloatNullableFilter<"AudioGenJob"> | number | null
   usage?: Prisma.IntNullableFilter<"AudioGenJob"> | number | null
   error?: Prisma.StringNullableFilter<"AudioGenJob"> | string | null
   createdAt?: Prisma.DateTimeFilter<"AudioGenJob"> | Date | string
@@ -376,6 +380,8 @@ export type AudioGenJobWhereUniqueInput = Prisma.AtLeast<{
   requestMessage?: Prisma.XOR<Prisma.MessageScalarRelationFilter, Prisma.MessageWhereInput>
   userKey?: Prisma.XOR<Prisma.UserKeyNullableScalarRelationFilter, Prisma.UserKeyWhereInput> | null
   output?: Prisma.XOR<Prisma.AudioGenOutputNullableScalarRelationFilter, Prisma.AudioGenOutputWhereInput> | null
+  imageRefs?: Prisma.ImageRefListRelationFilter
+  documentRefs?: Prisma.DocumentRefListRelationFilter
 }, "id" | "requestMessageId">
 
 export type AudioGenJobOrderByWithAggregationInput = {
@@ -418,8 +424,8 @@ export type AudioGenJobScalarWhereWithAggregatesInput = {
   systemPrompt?: Prisma.StringNullableWithAggregatesFilter<"AudioGenJob"> | string | null
   stage?: Prisma.EnumAudioGenStageWithAggregatesFilter<"AudioGenJob"> | $Enums.AudioGenStage
   progress?: Prisma.IntWithAggregatesFilter<"AudioGenJob"> | number
-  etaSeconds?: Prisma.IntNullableWithAggregatesFilter<"AudioGenJob"> | number | null
-  durationMs?: Prisma.IntNullableWithAggregatesFilter<"AudioGenJob"> | number | null
+  etaSeconds?: Prisma.FloatNullableWithAggregatesFilter<"AudioGenJob"> | number | null
+  durationMs?: Prisma.FloatNullableWithAggregatesFilter<"AudioGenJob"> | number | null
   usage?: Prisma.IntNullableWithAggregatesFilter<"AudioGenJob"> | number | null
   error?: Prisma.StringNullableWithAggregatesFilter<"AudioGenJob"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"AudioGenJob"> | Date | string
@@ -445,6 +451,8 @@ export type AudioGenJobCreateInput = {
   requestMessage: Prisma.MessageCreateNestedOneWithoutAudioGenJobInput
   userKey?: Prisma.UserKeyCreateNestedOneWithoutAudioGenJobsInput
   output?: Prisma.AudioGenOutputCreateNestedOneWithoutJobInput
+  imageRefs?: Prisma.ImageRefCreateNestedManyWithoutAudioGenJobInput
+  documentRefs?: Prisma.DocumentRefCreateNestedManyWithoutAudioGenJobInput
 }
 
 export type AudioGenJobUncheckedCreateInput = {
@@ -466,6 +474,8 @@ export type AudioGenJobUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   output?: Prisma.AudioGenOutputUncheckedCreateNestedOneWithoutJobInput
+  imageRefs?: Prisma.ImageRefUncheckedCreateNestedManyWithoutAudioGenJobInput
+  documentRefs?: Prisma.DocumentRefUncheckedCreateNestedManyWithoutAudioGenJobInput
 }
 
 export type AudioGenJobUpdateInput = {
@@ -478,8 +488,8 @@ export type AudioGenJobUpdateInput = {
   systemPrompt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stage?: Prisma.EnumAudioGenStageFieldUpdateOperationsInput | $Enums.AudioGenStage
   progress?: Prisma.IntFieldUpdateOperationsInput | number
-  etaSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  durationMs?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  etaSeconds?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  durationMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   usage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -487,6 +497,8 @@ export type AudioGenJobUpdateInput = {
   requestMessage?: Prisma.MessageUpdateOneRequiredWithoutAudioGenJobNestedInput
   userKey?: Prisma.UserKeyUpdateOneWithoutAudioGenJobsNestedInput
   output?: Prisma.AudioGenOutputUpdateOneWithoutJobNestedInput
+  imageRefs?: Prisma.ImageRefUpdateManyWithoutAudioGenJobNestedInput
+  documentRefs?: Prisma.DocumentRefUpdateManyWithoutAudioGenJobNestedInput
 }
 
 export type AudioGenJobUncheckedUpdateInput = {
@@ -501,13 +513,15 @@ export type AudioGenJobUncheckedUpdateInput = {
   systemPrompt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stage?: Prisma.EnumAudioGenStageFieldUpdateOperationsInput | $Enums.AudioGenStage
   progress?: Prisma.IntFieldUpdateOperationsInput | number
-  etaSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  durationMs?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  etaSeconds?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  durationMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   usage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   output?: Prisma.AudioGenOutputUncheckedUpdateOneWithoutJobNestedInput
+  imageRefs?: Prisma.ImageRefUncheckedUpdateManyWithoutAudioGenJobNestedInput
+  documentRefs?: Prisma.DocumentRefUncheckedUpdateManyWithoutAudioGenJobNestedInput
 }
 
 export type AudioGenJobCreateManyInput = {
@@ -540,8 +554,8 @@ export type AudioGenJobUpdateManyMutationInput = {
   systemPrompt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stage?: Prisma.EnumAudioGenStageFieldUpdateOperationsInput | $Enums.AudioGenStage
   progress?: Prisma.IntFieldUpdateOperationsInput | number
-  etaSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  durationMs?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  etaSeconds?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  durationMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   usage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -560,8 +574,8 @@ export type AudioGenJobUncheckedUpdateManyInput = {
   systemPrompt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stage?: Prisma.EnumAudioGenStageFieldUpdateOperationsInput | $Enums.AudioGenStage
   progress?: Prisma.IntFieldUpdateOperationsInput | number
-  etaSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  durationMs?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  etaSeconds?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  durationMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   usage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -684,6 +698,38 @@ export type AudioGenJobUpdateOneRequiredWithoutOutputNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.AudioGenJobUpdateToOneWithWhereWithoutOutputInput, Prisma.AudioGenJobUpdateWithoutOutputInput>, Prisma.AudioGenJobUncheckedUpdateWithoutOutputInput>
 }
 
+export type AudioGenJobCreateNestedOneWithoutDocumentRefsInput = {
+  create?: Prisma.XOR<Prisma.AudioGenJobCreateWithoutDocumentRefsInput, Prisma.AudioGenJobUncheckedCreateWithoutDocumentRefsInput>
+  connectOrCreate?: Prisma.AudioGenJobCreateOrConnectWithoutDocumentRefsInput
+  connect?: Prisma.AudioGenJobWhereUniqueInput
+}
+
+export type AudioGenJobUpdateOneWithoutDocumentRefsNestedInput = {
+  create?: Prisma.XOR<Prisma.AudioGenJobCreateWithoutDocumentRefsInput, Prisma.AudioGenJobUncheckedCreateWithoutDocumentRefsInput>
+  connectOrCreate?: Prisma.AudioGenJobCreateOrConnectWithoutDocumentRefsInput
+  upsert?: Prisma.AudioGenJobUpsertWithoutDocumentRefsInput
+  disconnect?: Prisma.AudioGenJobWhereInput | boolean
+  delete?: Prisma.AudioGenJobWhereInput | boolean
+  connect?: Prisma.AudioGenJobWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AudioGenJobUpdateToOneWithWhereWithoutDocumentRefsInput, Prisma.AudioGenJobUpdateWithoutDocumentRefsInput>, Prisma.AudioGenJobUncheckedUpdateWithoutDocumentRefsInput>
+}
+
+export type AudioGenJobCreateNestedOneWithoutImageRefsInput = {
+  create?: Prisma.XOR<Prisma.AudioGenJobCreateWithoutImageRefsInput, Prisma.AudioGenJobUncheckedCreateWithoutImageRefsInput>
+  connectOrCreate?: Prisma.AudioGenJobCreateOrConnectWithoutImageRefsInput
+  connect?: Prisma.AudioGenJobWhereUniqueInput
+}
+
+export type AudioGenJobUpdateOneWithoutImageRefsNestedInput = {
+  create?: Prisma.XOR<Prisma.AudioGenJobCreateWithoutImageRefsInput, Prisma.AudioGenJobUncheckedCreateWithoutImageRefsInput>
+  connectOrCreate?: Prisma.AudioGenJobCreateOrConnectWithoutImageRefsInput
+  upsert?: Prisma.AudioGenJobUpsertWithoutImageRefsInput
+  disconnect?: Prisma.AudioGenJobWhereInput | boolean
+  delete?: Prisma.AudioGenJobWhereInput | boolean
+  connect?: Prisma.AudioGenJobWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AudioGenJobUpdateToOneWithWhereWithoutImageRefsInput, Prisma.AudioGenJobUpdateWithoutImageRefsInput>, Prisma.AudioGenJobUncheckedUpdateWithoutImageRefsInput>
+}
+
 export type AudioGenJobCreateNestedOneWithoutRequestMessageInput = {
   create?: Prisma.XOR<Prisma.AudioGenJobCreateWithoutRequestMessageInput, Prisma.AudioGenJobUncheckedCreateWithoutRequestMessageInput>
   connectOrCreate?: Prisma.AudioGenJobCreateOrConnectWithoutRequestMessageInput
@@ -776,6 +822,8 @@ export type AudioGenJobCreateWithoutOutputInput = {
   updatedAt?: Date | string
   requestMessage: Prisma.MessageCreateNestedOneWithoutAudioGenJobInput
   userKey?: Prisma.UserKeyCreateNestedOneWithoutAudioGenJobsInput
+  imageRefs?: Prisma.ImageRefCreateNestedManyWithoutAudioGenJobInput
+  documentRefs?: Prisma.DocumentRefCreateNestedManyWithoutAudioGenJobInput
 }
 
 export type AudioGenJobUncheckedCreateWithoutOutputInput = {
@@ -796,6 +844,8 @@ export type AudioGenJobUncheckedCreateWithoutOutputInput = {
   error?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  imageRefs?: Prisma.ImageRefUncheckedCreateNestedManyWithoutAudioGenJobInput
+  documentRefs?: Prisma.DocumentRefUncheckedCreateNestedManyWithoutAudioGenJobInput
 }
 
 export type AudioGenJobCreateOrConnectWithoutOutputInput = {
@@ -824,14 +874,16 @@ export type AudioGenJobUpdateWithoutOutputInput = {
   systemPrompt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stage?: Prisma.EnumAudioGenStageFieldUpdateOperationsInput | $Enums.AudioGenStage
   progress?: Prisma.IntFieldUpdateOperationsInput | number
-  etaSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  durationMs?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  etaSeconds?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  durationMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   usage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestMessage?: Prisma.MessageUpdateOneRequiredWithoutAudioGenJobNestedInput
   userKey?: Prisma.UserKeyUpdateOneWithoutAudioGenJobsNestedInput
+  imageRefs?: Prisma.ImageRefUpdateManyWithoutAudioGenJobNestedInput
+  documentRefs?: Prisma.DocumentRefUpdateManyWithoutAudioGenJobNestedInput
 }
 
 export type AudioGenJobUncheckedUpdateWithoutOutputInput = {
@@ -846,12 +898,222 @@ export type AudioGenJobUncheckedUpdateWithoutOutputInput = {
   systemPrompt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stage?: Prisma.EnumAudioGenStageFieldUpdateOperationsInput | $Enums.AudioGenStage
   progress?: Prisma.IntFieldUpdateOperationsInput | number
-  etaSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  durationMs?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  etaSeconds?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  durationMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   usage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  imageRefs?: Prisma.ImageRefUncheckedUpdateManyWithoutAudioGenJobNestedInput
+  documentRefs?: Prisma.DocumentRefUncheckedUpdateManyWithoutAudioGenJobNestedInput
+}
+
+export type AudioGenJobCreateWithoutDocumentRefsInput = {
+  id?: string
+  provider: $Enums.Provider
+  model: string
+  userId: string
+  keyFingerprint?: string | null
+  prompt: string
+  systemPrompt?: string | null
+  stage?: $Enums.AudioGenStage
+  progress?: number
+  etaSeconds?: number | null
+  durationMs?: number | null
+  usage?: number | null
+  error?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  requestMessage: Prisma.MessageCreateNestedOneWithoutAudioGenJobInput
+  userKey?: Prisma.UserKeyCreateNestedOneWithoutAudioGenJobsInput
+  output?: Prisma.AudioGenOutputCreateNestedOneWithoutJobInput
+  imageRefs?: Prisma.ImageRefCreateNestedManyWithoutAudioGenJobInput
+}
+
+export type AudioGenJobUncheckedCreateWithoutDocumentRefsInput = {
+  id?: string
+  requestMessageId: string
+  provider: $Enums.Provider
+  model: string
+  userId: string
+  userKeyId?: string | null
+  keyFingerprint?: string | null
+  prompt: string
+  systemPrompt?: string | null
+  stage?: $Enums.AudioGenStage
+  progress?: number
+  etaSeconds?: number | null
+  durationMs?: number | null
+  usage?: number | null
+  error?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  output?: Prisma.AudioGenOutputUncheckedCreateNestedOneWithoutJobInput
+  imageRefs?: Prisma.ImageRefUncheckedCreateNestedManyWithoutAudioGenJobInput
+}
+
+export type AudioGenJobCreateOrConnectWithoutDocumentRefsInput = {
+  where: Prisma.AudioGenJobWhereUniqueInput
+  create: Prisma.XOR<Prisma.AudioGenJobCreateWithoutDocumentRefsInput, Prisma.AudioGenJobUncheckedCreateWithoutDocumentRefsInput>
+}
+
+export type AudioGenJobUpsertWithoutDocumentRefsInput = {
+  update: Prisma.XOR<Prisma.AudioGenJobUpdateWithoutDocumentRefsInput, Prisma.AudioGenJobUncheckedUpdateWithoutDocumentRefsInput>
+  create: Prisma.XOR<Prisma.AudioGenJobCreateWithoutDocumentRefsInput, Prisma.AudioGenJobUncheckedCreateWithoutDocumentRefsInput>
+  where?: Prisma.AudioGenJobWhereInput
+}
+
+export type AudioGenJobUpdateToOneWithWhereWithoutDocumentRefsInput = {
+  where?: Prisma.AudioGenJobWhereInput
+  data: Prisma.XOR<Prisma.AudioGenJobUpdateWithoutDocumentRefsInput, Prisma.AudioGenJobUncheckedUpdateWithoutDocumentRefsInput>
+}
+
+export type AudioGenJobUpdateWithoutDocumentRefsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  provider?: Prisma.EnumProviderFieldUpdateOperationsInput | $Enums.Provider
+  model?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  keyFingerprint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  prompt?: Prisma.StringFieldUpdateOperationsInput | string
+  systemPrompt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stage?: Prisma.EnumAudioGenStageFieldUpdateOperationsInput | $Enums.AudioGenStage
+  progress?: Prisma.IntFieldUpdateOperationsInput | number
+  etaSeconds?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  durationMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  usage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  requestMessage?: Prisma.MessageUpdateOneRequiredWithoutAudioGenJobNestedInput
+  userKey?: Prisma.UserKeyUpdateOneWithoutAudioGenJobsNestedInput
+  output?: Prisma.AudioGenOutputUpdateOneWithoutJobNestedInput
+  imageRefs?: Prisma.ImageRefUpdateManyWithoutAudioGenJobNestedInput
+}
+
+export type AudioGenJobUncheckedUpdateWithoutDocumentRefsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  requestMessageId?: Prisma.StringFieldUpdateOperationsInput | string
+  provider?: Prisma.EnumProviderFieldUpdateOperationsInput | $Enums.Provider
+  model?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  userKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  keyFingerprint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  prompt?: Prisma.StringFieldUpdateOperationsInput | string
+  systemPrompt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stage?: Prisma.EnumAudioGenStageFieldUpdateOperationsInput | $Enums.AudioGenStage
+  progress?: Prisma.IntFieldUpdateOperationsInput | number
+  etaSeconds?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  durationMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  usage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  output?: Prisma.AudioGenOutputUncheckedUpdateOneWithoutJobNestedInput
+  imageRefs?: Prisma.ImageRefUncheckedUpdateManyWithoutAudioGenJobNestedInput
+}
+
+export type AudioGenJobCreateWithoutImageRefsInput = {
+  id?: string
+  provider: $Enums.Provider
+  model: string
+  userId: string
+  keyFingerprint?: string | null
+  prompt: string
+  systemPrompt?: string | null
+  stage?: $Enums.AudioGenStage
+  progress?: number
+  etaSeconds?: number | null
+  durationMs?: number | null
+  usage?: number | null
+  error?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  requestMessage: Prisma.MessageCreateNestedOneWithoutAudioGenJobInput
+  userKey?: Prisma.UserKeyCreateNestedOneWithoutAudioGenJobsInput
+  output?: Prisma.AudioGenOutputCreateNestedOneWithoutJobInput
+  documentRefs?: Prisma.DocumentRefCreateNestedManyWithoutAudioGenJobInput
+}
+
+export type AudioGenJobUncheckedCreateWithoutImageRefsInput = {
+  id?: string
+  requestMessageId: string
+  provider: $Enums.Provider
+  model: string
+  userId: string
+  userKeyId?: string | null
+  keyFingerprint?: string | null
+  prompt: string
+  systemPrompt?: string | null
+  stage?: $Enums.AudioGenStage
+  progress?: number
+  etaSeconds?: number | null
+  durationMs?: number | null
+  usage?: number | null
+  error?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  output?: Prisma.AudioGenOutputUncheckedCreateNestedOneWithoutJobInput
+  documentRefs?: Prisma.DocumentRefUncheckedCreateNestedManyWithoutAudioGenJobInput
+}
+
+export type AudioGenJobCreateOrConnectWithoutImageRefsInput = {
+  where: Prisma.AudioGenJobWhereUniqueInput
+  create: Prisma.XOR<Prisma.AudioGenJobCreateWithoutImageRefsInput, Prisma.AudioGenJobUncheckedCreateWithoutImageRefsInput>
+}
+
+export type AudioGenJobUpsertWithoutImageRefsInput = {
+  update: Prisma.XOR<Prisma.AudioGenJobUpdateWithoutImageRefsInput, Prisma.AudioGenJobUncheckedUpdateWithoutImageRefsInput>
+  create: Prisma.XOR<Prisma.AudioGenJobCreateWithoutImageRefsInput, Prisma.AudioGenJobUncheckedCreateWithoutImageRefsInput>
+  where?: Prisma.AudioGenJobWhereInput
+}
+
+export type AudioGenJobUpdateToOneWithWhereWithoutImageRefsInput = {
+  where?: Prisma.AudioGenJobWhereInput
+  data: Prisma.XOR<Prisma.AudioGenJobUpdateWithoutImageRefsInput, Prisma.AudioGenJobUncheckedUpdateWithoutImageRefsInput>
+}
+
+export type AudioGenJobUpdateWithoutImageRefsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  provider?: Prisma.EnumProviderFieldUpdateOperationsInput | $Enums.Provider
+  model?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  keyFingerprint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  prompt?: Prisma.StringFieldUpdateOperationsInput | string
+  systemPrompt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stage?: Prisma.EnumAudioGenStageFieldUpdateOperationsInput | $Enums.AudioGenStage
+  progress?: Prisma.IntFieldUpdateOperationsInput | number
+  etaSeconds?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  durationMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  usage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  requestMessage?: Prisma.MessageUpdateOneRequiredWithoutAudioGenJobNestedInput
+  userKey?: Prisma.UserKeyUpdateOneWithoutAudioGenJobsNestedInput
+  output?: Prisma.AudioGenOutputUpdateOneWithoutJobNestedInput
+  documentRefs?: Prisma.DocumentRefUpdateManyWithoutAudioGenJobNestedInput
+}
+
+export type AudioGenJobUncheckedUpdateWithoutImageRefsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  requestMessageId?: Prisma.StringFieldUpdateOperationsInput | string
+  provider?: Prisma.EnumProviderFieldUpdateOperationsInput | $Enums.Provider
+  model?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  userKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  keyFingerprint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  prompt?: Prisma.StringFieldUpdateOperationsInput | string
+  systemPrompt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stage?: Prisma.EnumAudioGenStageFieldUpdateOperationsInput | $Enums.AudioGenStage
+  progress?: Prisma.IntFieldUpdateOperationsInput | number
+  etaSeconds?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  durationMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  usage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  output?: Prisma.AudioGenOutputUncheckedUpdateOneWithoutJobNestedInput
+  documentRefs?: Prisma.DocumentRefUncheckedUpdateManyWithoutAudioGenJobNestedInput
 }
 
 export type AudioGenJobCreateWithoutRequestMessageInput = {
@@ -872,6 +1134,8 @@ export type AudioGenJobCreateWithoutRequestMessageInput = {
   updatedAt?: Date | string
   userKey?: Prisma.UserKeyCreateNestedOneWithoutAudioGenJobsInput
   output?: Prisma.AudioGenOutputCreateNestedOneWithoutJobInput
+  imageRefs?: Prisma.ImageRefCreateNestedManyWithoutAudioGenJobInput
+  documentRefs?: Prisma.DocumentRefCreateNestedManyWithoutAudioGenJobInput
 }
 
 export type AudioGenJobUncheckedCreateWithoutRequestMessageInput = {
@@ -892,6 +1156,8 @@ export type AudioGenJobUncheckedCreateWithoutRequestMessageInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   output?: Prisma.AudioGenOutputUncheckedCreateNestedOneWithoutJobInput
+  imageRefs?: Prisma.ImageRefUncheckedCreateNestedManyWithoutAudioGenJobInput
+  documentRefs?: Prisma.DocumentRefUncheckedCreateNestedManyWithoutAudioGenJobInput
 }
 
 export type AudioGenJobCreateOrConnectWithoutRequestMessageInput = {
@@ -920,14 +1186,16 @@ export type AudioGenJobUpdateWithoutRequestMessageInput = {
   systemPrompt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stage?: Prisma.EnumAudioGenStageFieldUpdateOperationsInput | $Enums.AudioGenStage
   progress?: Prisma.IntFieldUpdateOperationsInput | number
-  etaSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  durationMs?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  etaSeconds?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  durationMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   usage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   userKey?: Prisma.UserKeyUpdateOneWithoutAudioGenJobsNestedInput
   output?: Prisma.AudioGenOutputUpdateOneWithoutJobNestedInput
+  imageRefs?: Prisma.ImageRefUpdateManyWithoutAudioGenJobNestedInput
+  documentRefs?: Prisma.DocumentRefUpdateManyWithoutAudioGenJobNestedInput
 }
 
 export type AudioGenJobUncheckedUpdateWithoutRequestMessageInput = {
@@ -941,13 +1209,15 @@ export type AudioGenJobUncheckedUpdateWithoutRequestMessageInput = {
   systemPrompt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stage?: Prisma.EnumAudioGenStageFieldUpdateOperationsInput | $Enums.AudioGenStage
   progress?: Prisma.IntFieldUpdateOperationsInput | number
-  etaSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  durationMs?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  etaSeconds?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  durationMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   usage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   output?: Prisma.AudioGenOutputUncheckedUpdateOneWithoutJobNestedInput
+  imageRefs?: Prisma.ImageRefUncheckedUpdateManyWithoutAudioGenJobNestedInput
+  documentRefs?: Prisma.DocumentRefUncheckedUpdateManyWithoutAudioGenJobNestedInput
 }
 
 export type AudioGenJobCreateWithoutUserKeyInput = {
@@ -968,6 +1238,8 @@ export type AudioGenJobCreateWithoutUserKeyInput = {
   updatedAt?: Date | string
   requestMessage: Prisma.MessageCreateNestedOneWithoutAudioGenJobInput
   output?: Prisma.AudioGenOutputCreateNestedOneWithoutJobInput
+  imageRefs?: Prisma.ImageRefCreateNestedManyWithoutAudioGenJobInput
+  documentRefs?: Prisma.DocumentRefCreateNestedManyWithoutAudioGenJobInput
 }
 
 export type AudioGenJobUncheckedCreateWithoutUserKeyInput = {
@@ -988,6 +1260,8 @@ export type AudioGenJobUncheckedCreateWithoutUserKeyInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   output?: Prisma.AudioGenOutputUncheckedCreateNestedOneWithoutJobInput
+  imageRefs?: Prisma.ImageRefUncheckedCreateNestedManyWithoutAudioGenJobInput
+  documentRefs?: Prisma.DocumentRefUncheckedCreateNestedManyWithoutAudioGenJobInput
 }
 
 export type AudioGenJobCreateOrConnectWithoutUserKeyInput = {
@@ -1031,8 +1305,8 @@ export type AudioGenJobScalarWhereInput = {
   systemPrompt?: Prisma.StringNullableFilter<"AudioGenJob"> | string | null
   stage?: Prisma.EnumAudioGenStageFilter<"AudioGenJob"> | $Enums.AudioGenStage
   progress?: Prisma.IntFilter<"AudioGenJob"> | number
-  etaSeconds?: Prisma.IntNullableFilter<"AudioGenJob"> | number | null
-  durationMs?: Prisma.IntNullableFilter<"AudioGenJob"> | number | null
+  etaSeconds?: Prisma.FloatNullableFilter<"AudioGenJob"> | number | null
+  durationMs?: Prisma.FloatNullableFilter<"AudioGenJob"> | number | null
   usage?: Prisma.IntNullableFilter<"AudioGenJob"> | number | null
   error?: Prisma.StringNullableFilter<"AudioGenJob"> | string | null
   createdAt?: Prisma.DateTimeFilter<"AudioGenJob"> | Date | string
@@ -1068,14 +1342,16 @@ export type AudioGenJobUpdateWithoutUserKeyInput = {
   systemPrompt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stage?: Prisma.EnumAudioGenStageFieldUpdateOperationsInput | $Enums.AudioGenStage
   progress?: Prisma.IntFieldUpdateOperationsInput | number
-  etaSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  durationMs?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  etaSeconds?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  durationMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   usage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestMessage?: Prisma.MessageUpdateOneRequiredWithoutAudioGenJobNestedInput
   output?: Prisma.AudioGenOutputUpdateOneWithoutJobNestedInput
+  imageRefs?: Prisma.ImageRefUpdateManyWithoutAudioGenJobNestedInput
+  documentRefs?: Prisma.DocumentRefUpdateManyWithoutAudioGenJobNestedInput
 }
 
 export type AudioGenJobUncheckedUpdateWithoutUserKeyInput = {
@@ -1089,13 +1365,15 @@ export type AudioGenJobUncheckedUpdateWithoutUserKeyInput = {
   systemPrompt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stage?: Prisma.EnumAudioGenStageFieldUpdateOperationsInput | $Enums.AudioGenStage
   progress?: Prisma.IntFieldUpdateOperationsInput | number
-  etaSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  durationMs?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  etaSeconds?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  durationMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   usage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   output?: Prisma.AudioGenOutputUncheckedUpdateOneWithoutJobNestedInput
+  imageRefs?: Prisma.ImageRefUncheckedUpdateManyWithoutAudioGenJobNestedInput
+  documentRefs?: Prisma.DocumentRefUncheckedUpdateManyWithoutAudioGenJobNestedInput
 }
 
 export type AudioGenJobUncheckedUpdateManyWithoutUserKeyInput = {
@@ -1109,14 +1387,52 @@ export type AudioGenJobUncheckedUpdateManyWithoutUserKeyInput = {
   systemPrompt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stage?: Prisma.EnumAudioGenStageFieldUpdateOperationsInput | $Enums.AudioGenStage
   progress?: Prisma.IntFieldUpdateOperationsInput | number
-  etaSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  durationMs?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  etaSeconds?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  durationMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   usage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
+
+/**
+ * Count Type AudioGenJobCountOutputType
+ */
+
+export type AudioGenJobCountOutputType = {
+  imageRefs: number
+  documentRefs: number
+}
+
+export type AudioGenJobCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  imageRefs?: boolean | AudioGenJobCountOutputTypeCountImageRefsArgs
+  documentRefs?: boolean | AudioGenJobCountOutputTypeCountDocumentRefsArgs
+}
+
+/**
+ * AudioGenJobCountOutputType without action
+ */
+export type AudioGenJobCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AudioGenJobCountOutputType
+   */
+  select?: Prisma.AudioGenJobCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * AudioGenJobCountOutputType without action
+ */
+export type AudioGenJobCountOutputTypeCountImageRefsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ImageRefWhereInput
+}
+
+/**
+ * AudioGenJobCountOutputType without action
+ */
+export type AudioGenJobCountOutputTypeCountDocumentRefsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.DocumentRefWhereInput
+}
 
 
 export type AudioGenJobSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1140,6 +1456,9 @@ export type AudioGenJobSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   requestMessage?: boolean | Prisma.MessageDefaultArgs<ExtArgs>
   userKey?: boolean | Prisma.AudioGenJob$userKeyArgs<ExtArgs>
   output?: boolean | Prisma.AudioGenJob$outputArgs<ExtArgs>
+  imageRefs?: boolean | Prisma.AudioGenJob$imageRefsArgs<ExtArgs>
+  documentRefs?: boolean | Prisma.AudioGenJob$documentRefsArgs<ExtArgs>
+  _count?: boolean | Prisma.AudioGenJobCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["audioGenJob"]>
 
 export type AudioGenJobSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1211,6 +1530,9 @@ export type AudioGenJobInclude<ExtArgs extends runtime.Types.Extensions.Internal
   requestMessage?: boolean | Prisma.MessageDefaultArgs<ExtArgs>
   userKey?: boolean | Prisma.AudioGenJob$userKeyArgs<ExtArgs>
   output?: boolean | Prisma.AudioGenJob$outputArgs<ExtArgs>
+  imageRefs?: boolean | Prisma.AudioGenJob$imageRefsArgs<ExtArgs>
+  documentRefs?: boolean | Prisma.AudioGenJob$documentRefsArgs<ExtArgs>
+  _count?: boolean | Prisma.AudioGenJobCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type AudioGenJobIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   requestMessage?: boolean | Prisma.MessageDefaultArgs<ExtArgs>
@@ -1227,6 +1549,8 @@ export type $AudioGenJobPayload<ExtArgs extends runtime.Types.Extensions.Interna
     requestMessage: Prisma.$MessagePayload<ExtArgs>
     userKey: Prisma.$UserKeyPayload<ExtArgs> | null
     output: Prisma.$AudioGenOutputPayload<ExtArgs> | null
+    imageRefs: Prisma.$ImageRefPayload<ExtArgs>[]
+    documentRefs: Prisma.$DocumentRefPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1643,6 +1967,8 @@ export interface Prisma__AudioGenJobClient<T, Null = never, ExtArgs extends runt
   requestMessage<T extends Prisma.MessageDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MessageDefaultArgs<ExtArgs>>): Prisma.Prisma__MessageClient<runtime.Types.Result.GetResult<Prisma.$MessagePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   userKey<T extends Prisma.AudioGenJob$userKeyArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AudioGenJob$userKeyArgs<ExtArgs>>): Prisma.Prisma__UserKeyClient<runtime.Types.Result.GetResult<Prisma.$UserKeyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   output<T extends Prisma.AudioGenJob$outputArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AudioGenJob$outputArgs<ExtArgs>>): Prisma.Prisma__AudioGenOutputClient<runtime.Types.Result.GetResult<Prisma.$AudioGenOutputPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  imageRefs<T extends Prisma.AudioGenJob$imageRefsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AudioGenJob$imageRefsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ImageRefPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  documentRefs<T extends Prisma.AudioGenJob$documentRefsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AudioGenJob$documentRefsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DocumentRefPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1683,8 +2009,8 @@ export interface AudioGenJobFieldRefs {
   readonly systemPrompt: Prisma.FieldRef<"AudioGenJob", 'String'>
   readonly stage: Prisma.FieldRef<"AudioGenJob", 'AudioGenStage'>
   readonly progress: Prisma.FieldRef<"AudioGenJob", 'Int'>
-  readonly etaSeconds: Prisma.FieldRef<"AudioGenJob", 'Int'>
-  readonly durationMs: Prisma.FieldRef<"AudioGenJob", 'Int'>
+  readonly etaSeconds: Prisma.FieldRef<"AudioGenJob", 'Float'>
+  readonly durationMs: Prisma.FieldRef<"AudioGenJob", 'Float'>
   readonly usage: Prisma.FieldRef<"AudioGenJob", 'Int'>
   readonly error: Prisma.FieldRef<"AudioGenJob", 'String'>
   readonly createdAt: Prisma.FieldRef<"AudioGenJob", 'DateTime'>
@@ -2134,6 +2460,54 @@ export type AudioGenJob$outputArgs<ExtArgs extends runtime.Types.Extensions.Inte
    */
   include?: Prisma.AudioGenOutputInclude<ExtArgs> | null
   where?: Prisma.AudioGenOutputWhereInput
+}
+
+/**
+ * AudioGenJob.imageRefs
+ */
+export type AudioGenJob$imageRefsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ImageRef
+   */
+  select?: Prisma.ImageRefSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ImageRef
+   */
+  omit?: Prisma.ImageRefOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ImageRefInclude<ExtArgs> | null
+  where?: Prisma.ImageRefWhereInput
+  orderBy?: Prisma.ImageRefOrderByWithRelationInput | Prisma.ImageRefOrderByWithRelationInput[]
+  cursor?: Prisma.ImageRefWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ImageRefScalarFieldEnum | Prisma.ImageRefScalarFieldEnum[]
+}
+
+/**
+ * AudioGenJob.documentRefs
+ */
+export type AudioGenJob$documentRefsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the DocumentRef
+   */
+  select?: Prisma.DocumentRefSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the DocumentRef
+   */
+  omit?: Prisma.DocumentRefOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DocumentRefInclude<ExtArgs> | null
+  where?: Prisma.DocumentRefWhereInput
+  orderBy?: Prisma.DocumentRefOrderByWithRelationInput | Prisma.DocumentRefOrderByWithRelationInput[]
+  cursor?: Prisma.DocumentRefWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.DocumentRefScalarFieldEnum | Prisma.DocumentRefScalarFieldEnum[]
 }
 
 /**

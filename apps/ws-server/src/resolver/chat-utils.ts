@@ -214,34 +214,44 @@ export class ResolverChatUtilsService extends ResolverAssetCompleteService {
   protected getCurrentMsgAttCounts(res: HandleAiChatRequestRT) {
     const userMsgAttCounts = {
       imgCounts: 0,
-      docCounts: 0
+      docCounts: 0,
+      audioCounts: 0,
+      videoCounts: 0
     };
     const reqMsgId = res.requestMessageId;
     if (!res.requestMessageId) {
-      const { docCounts, imgCounts } = userMsgAttCounts;
-      return { docCounts, imgCounts };
+      const { docCounts, imgCounts, audioCounts, videoCounts } =
+        userMsgAttCounts;
+      return { docCounts, imgCounts, audioCounts, videoCounts };
     }
     const findMsgBoundAtts = res.messages.findLastIndex(t => t.id === reqMsgId);
     if (findMsgBoundAtts === -1) {
       this.logger.warn(
         `${reqMsgId} returned -1 when filtered for a match via findLastIndex....`
       );
-      const { docCounts, imgCounts } = userMsgAttCounts;
-      return { docCounts, imgCounts };
+      const { docCounts, imgCounts, audioCounts, videoCounts } =
+        userMsgAttCounts;
+      return { docCounts, imgCounts, audioCounts, videoCounts };
     } else {
       const userMsg = res.messages[findMsgBoundAtts];
       if (userMsg?.attachments) {
         const v = userMsg.attachments.filter(o => o.assetType === "IMAGE");
         const d = userMsg.attachments.filter(o => o.assetType === "DOCUMENT");
+        const video = userMsg.attachments.filter(o => o.assetType === "VIDEO");
+        const a = userMsg.attachments.filter(o => o.assetType === "AUDIO");
         userMsgAttCounts.imgCounts = v.length;
         userMsgAttCounts.docCounts = d.length;
+        userMsgAttCounts.videoCounts = video.length;
+        userMsgAttCounts.audioCounts = a.length;
       } else {
         userMsgAttCounts.imgCounts = 0;
         userMsgAttCounts.docCounts = 0;
+        userMsgAttCounts.videoCounts = 0;
+        userMsgAttCounts.audioCounts = 0;
       }
     }
-    const { docCounts, imgCounts } = userMsgAttCounts;
-    return { imgCounts, docCounts };
+    const { docCounts, imgCounts, audioCounts, videoCounts } = userMsgAttCounts;
+    return { imgCounts, docCounts, audioCounts, videoCounts };
   }
 
   protected async handleFreeMsgQuota(

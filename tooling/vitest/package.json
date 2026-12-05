@@ -34,10 +34,10 @@
   "scripts": {
     "build": "tsdown",
     "dev": "tsdown --config tsdown-dev.config.ts",
-    "lint": "eslint",
+    "lint": "oxlint",
     "clean": "git clean -xdf .cache .turbo node_modules",
     "format": "prettier --write \"src/**/*.{ts,cts,mts,js,mjs,cjs,json,yaml,yml}\" --ignore-unknown --cache",
-    "typecheck": "tsgo --noEmit"
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@vitejs/plugin-react": "catalog:vite",
@@ -47,21 +47,19 @@
     "vitest": "catalog:vitest"
   },
   "devDependencies": {
-    "@slipstream/eslint-config": "workspace:*",
+    "@slipstream/oxlint": "workspace:*",
     "@slipstream/prettier-config": "workspace:*",
     "@slipstream/tsconfig": "workspace:*",
-    "@typescript/native-preview": "catalog:tsgo",
     "@types/node": "catalog:node",
-    "eslint": "catalog:eslint",
     "glob": "catalog:glob",
-    "jiti": "catalog:jiti",
     "nyc": "catalog:nyc",
+    "oxlint": "catalog:ox",
     "prettier": "catalog:prettier",
     "tsdown": "catalog:tsdown",
     "tslib": "catalog:tslib",
+    "tsrs": "catalog:tsrs",
     "tsx": "catalog:tsx",
-    "typescript": "catalog:ts",
-    "typescript-eslint": "catalog:tseslint"
+    "typescript": "catalog:ts"
   },
   "prettier": "@slipstream/prettier-config"
 }

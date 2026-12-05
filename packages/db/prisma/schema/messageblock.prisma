@@ -13,12 +13,12 @@ model MessageBlock {
   ordinal        Int
   content        String
   type           MessageBlockType
-  durationMs     Int              @default(0)
+  durationMs     Float              @default(0)
 
   /// type="IMAGE_GEN" only where InlineImageGenOutput.kind="FINAL"
   cdnUrl String?
-  width  Int?
-  height Int?
+  width  Float?
+  height Float?
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt

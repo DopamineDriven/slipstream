@@ -60,7 +60,7 @@ model Dictation {
   /// has the shape `${userId}~${conversationId}~${batchId}~${ordinal}` -> `${string}~${string}~${string}~${number}`
   draftId           String            @unique
   batchId           String
-  durationMs        Int               @default(0)
+  durationMs        Float               @default(0)
   content           String
   updatedAt         DateTime          @updatedAt
   /// Browser-reported input-track rate, when exposed

@@ -1,14 +1,17 @@
-import type { ExtractService } from "@/extract/index.ts";
-import { PrismaConvoListService } from "@/prisma/convo-list.ts";
 import type { PrismaDbService } from "@slipstream/db/factory";
 import type { $Enums } from "@slipstream/db/node/generated/client";
 import type {
   CliConfigDTO,
   CliConfigSingleton,
-  Provider
+  Provider,
+  ProviderRosters
 } from "@slipstream/types";
+import type { VideoGenValidation } from "@slipstream/video-gen";
 import { modelIdsByProvider } from "@slipstream/types";
+import type { ExtractService } from "@/extract/index.ts";
 import type { LoggerService } from "@/logger/index.ts";
+import { PrismaConvoListService } from "@/prisma/convo-list.ts";
+
 /**
  * identity-plane knobs a client may patch — everything else is
  * server-owned. Provider arrives in the wire's lowercase format (the CLI
@@ -32,9 +35,11 @@ export class PrismaCliConfigService extends PrismaConvoListService {
     prisma: PrismaDbService,
     extractor: ExtractService,
     logger: LoggerService,
+    videoGen: VideoGenValidation,
+    roster: ProviderRosters,
     isProd: boolean
   ) {
-    super(prisma, extractor, logger, isProd);
+    super(prisma, extractor, logger, videoGen, roster, isProd);
   }
 
   protected cliConfigRegistry = new Map<string, CliConfigSingleton>();
@@ -45,7 +50,7 @@ export class PrismaCliConfigService extends PrismaConvoListService {
    * the codegen roster is the authority
    */
   public cliModelBelongsToProvider(provider: Provider, modelId: string) {
-    return modelIdsByProvider[provider].some(id => id === modelId);
+    return modelIdsByProvider[provider].some((id) => id === modelId);
   }
 
   /**
@@ -154,6 +159,6 @@ export class PrismaCliConfigService extends PrismaConvoListService {
       take,
       select: { conversationId: true }
     });
-    return rows.map(r => r.conversationId);
+    return rows.map((r) => r.conversationId);
   }
 }

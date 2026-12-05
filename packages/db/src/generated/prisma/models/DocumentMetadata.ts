@@ -30,12 +30,20 @@ export type DocumentMetadataAvgAggregateOutputType = {
   pageCount: number | null
   wordCount: number | null
   lineCount: number | null
+  pageWidth: number | null
+  pageHeight: number | null
+  imageCount: number | null
+  annotCount: number | null
 }
 
 export type DocumentMetadataSumAggregateOutputType = {
   pageCount: number | null
   wordCount: number | null
   lineCount: number | null
+  pageWidth: number | null
+  pageHeight: number | null
+  imageCount: number | null
+  annotCount: number | null
 }
 
 export type DocumentMetadataMinAggregateOutputType = {
@@ -54,6 +62,12 @@ export type DocumentMetadataMinAggregateOutputType = {
   encoding: string | null
   lineCount: number | null
   textPreview: string | null
+  pageWidth: number | null
+  pageHeight: number | null
+  paperSize: $Enums.PaperSize | null
+  pageSizeUniform: boolean | null
+  imageCount: number | null
+  annotCount: number | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -74,6 +88,12 @@ export type DocumentMetadataMaxAggregateOutputType = {
   encoding: string | null
   lineCount: number | null
   textPreview: string | null
+  pageWidth: number | null
+  pageHeight: number | null
+  paperSize: $Enums.PaperSize | null
+  pageSizeUniform: boolean | null
+  imageCount: number | null
+  annotCount: number | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -95,6 +115,12 @@ export type DocumentMetadataCountAggregateOutputType = {
   encoding: number
   lineCount: number
   textPreview: number
+  pageWidth: number
+  pageHeight: number
+  paperSize: number
+  pageSizeUniform: number
+  imageCount: number
+  annotCount: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -105,12 +131,20 @@ export type DocumentMetadataAvgAggregateInputType = {
   pageCount?: true
   wordCount?: true
   lineCount?: true
+  pageWidth?: true
+  pageHeight?: true
+  imageCount?: true
+  annotCount?: true
 }
 
 export type DocumentMetadataSumAggregateInputType = {
   pageCount?: true
   wordCount?: true
   lineCount?: true
+  pageWidth?: true
+  pageHeight?: true
+  imageCount?: true
+  annotCount?: true
 }
 
 export type DocumentMetadataMinAggregateInputType = {
@@ -129,6 +163,12 @@ export type DocumentMetadataMinAggregateInputType = {
   encoding?: true
   lineCount?: true
   textPreview?: true
+  pageWidth?: true
+  pageHeight?: true
+  paperSize?: true
+  pageSizeUniform?: true
+  imageCount?: true
+  annotCount?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -149,6 +189,12 @@ export type DocumentMetadataMaxAggregateInputType = {
   encoding?: true
   lineCount?: true
   textPreview?: true
+  pageWidth?: true
+  pageHeight?: true
+  paperSize?: true
+  pageSizeUniform?: true
+  imageCount?: true
+  annotCount?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -170,6 +216,12 @@ export type DocumentMetadataCountAggregateInputType = {
   encoding?: true
   lineCount?: true
   textPreview?: true
+  pageWidth?: true
+  pageHeight?: true
+  paperSize?: true
+  pageSizeUniform?: true
+  imageCount?: true
+  annotCount?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -278,6 +330,12 @@ export type DocumentMetadataGroupByOutputType = {
   encoding: string | null
   lineCount: number | null
   textPreview: string | null
+  pageWidth: number | null
+  pageHeight: number | null
+  paperSize: $Enums.PaperSize
+  pageSizeUniform: boolean | null
+  imageCount: number
+  annotCount: number
   createdAt: Date
   updatedAt: Date
   _count: DocumentMetadataCountAggregateOutputType | null
@@ -322,6 +380,12 @@ export type DocumentMetadataWhereInput = {
   encoding?: Prisma.StringNullableFilter<"DocumentMetadata"> | string | null
   lineCount?: Prisma.IntNullableFilter<"DocumentMetadata"> | number | null
   textPreview?: Prisma.StringNullableFilter<"DocumentMetadata"> | string | null
+  pageWidth?: Prisma.FloatNullableFilter<"DocumentMetadata"> | number | null
+  pageHeight?: Prisma.FloatNullableFilter<"DocumentMetadata"> | number | null
+  paperSize?: Prisma.EnumPaperSizeFilter<"DocumentMetadata"> | $Enums.PaperSize
+  pageSizeUniform?: Prisma.BoolNullableFilter<"DocumentMetadata"> | boolean | null
+  imageCount?: Prisma.IntFilter<"DocumentMetadata"> | number
+  annotCount?: Prisma.IntFilter<"DocumentMetadata"> | number
   createdAt?: Prisma.DateTimeFilter<"DocumentMetadata"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"DocumentMetadata"> | Date | string
   attachment?: Prisma.XOR<Prisma.AttachmentScalarRelationFilter, Prisma.AttachmentWhereInput>
@@ -344,6 +408,12 @@ export type DocumentMetadataOrderByWithRelationInput = {
   encoding?: Prisma.SortOrderInput | Prisma.SortOrder
   lineCount?: Prisma.SortOrderInput | Prisma.SortOrder
   textPreview?: Prisma.SortOrderInput | Prisma.SortOrder
+  pageWidth?: Prisma.SortOrderInput | Prisma.SortOrder
+  pageHeight?: Prisma.SortOrderInput | Prisma.SortOrder
+  paperSize?: Prisma.SortOrder
+  pageSizeUniform?: Prisma.SortOrderInput | Prisma.SortOrder
+  imageCount?: Prisma.SortOrder
+  annotCount?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   attachment?: Prisma.AttachmentOrderByWithRelationInput
@@ -369,6 +439,12 @@ export type DocumentMetadataWhereUniqueInput = Prisma.AtLeast<{
   encoding?: Prisma.StringNullableFilter<"DocumentMetadata"> | string | null
   lineCount?: Prisma.IntNullableFilter<"DocumentMetadata"> | number | null
   textPreview?: Prisma.StringNullableFilter<"DocumentMetadata"> | string | null
+  pageWidth?: Prisma.FloatNullableFilter<"DocumentMetadata"> | number | null
+  pageHeight?: Prisma.FloatNullableFilter<"DocumentMetadata"> | number | null
+  paperSize?: Prisma.EnumPaperSizeFilter<"DocumentMetadata"> | $Enums.PaperSize
+  pageSizeUniform?: Prisma.BoolNullableFilter<"DocumentMetadata"> | boolean | null
+  imageCount?: Prisma.IntFilter<"DocumentMetadata"> | number
+  annotCount?: Prisma.IntFilter<"DocumentMetadata"> | number
   createdAt?: Prisma.DateTimeFilter<"DocumentMetadata"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"DocumentMetadata"> | Date | string
   attachment?: Prisma.XOR<Prisma.AttachmentScalarRelationFilter, Prisma.AttachmentWhereInput>
@@ -391,6 +467,12 @@ export type DocumentMetadataOrderByWithAggregationInput = {
   encoding?: Prisma.SortOrderInput | Prisma.SortOrder
   lineCount?: Prisma.SortOrderInput | Prisma.SortOrder
   textPreview?: Prisma.SortOrderInput | Prisma.SortOrder
+  pageWidth?: Prisma.SortOrderInput | Prisma.SortOrder
+  pageHeight?: Prisma.SortOrderInput | Prisma.SortOrder
+  paperSize?: Prisma.SortOrder
+  pageSizeUniform?: Prisma.SortOrderInput | Prisma.SortOrder
+  imageCount?: Prisma.SortOrder
+  annotCount?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.DocumentMetadataCountOrderByAggregateInput
@@ -420,6 +502,12 @@ export type DocumentMetadataScalarWhereWithAggregatesInput = {
   encoding?: Prisma.StringNullableWithAggregatesFilter<"DocumentMetadata"> | string | null
   lineCount?: Prisma.IntNullableWithAggregatesFilter<"DocumentMetadata"> | number | null
   textPreview?: Prisma.StringNullableWithAggregatesFilter<"DocumentMetadata"> | string | null
+  pageWidth?: Prisma.FloatNullableWithAggregatesFilter<"DocumentMetadata"> | number | null
+  pageHeight?: Prisma.FloatNullableWithAggregatesFilter<"DocumentMetadata"> | number | null
+  paperSize?: Prisma.EnumPaperSizeWithAggregatesFilter<"DocumentMetadata"> | $Enums.PaperSize
+  pageSizeUniform?: Prisma.BoolNullableWithAggregatesFilter<"DocumentMetadata"> | boolean | null
+  imageCount?: Prisma.IntWithAggregatesFilter<"DocumentMetadata"> | number
+  annotCount?: Prisma.IntWithAggregatesFilter<"DocumentMetadata"> | number
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"DocumentMetadata"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"DocumentMetadata"> | Date | string
 }
@@ -440,6 +528,12 @@ export type DocumentMetadataCreateInput = {
   encoding?: string | null
   lineCount?: number | null
   textPreview?: string | null
+  pageWidth?: number | null
+  pageHeight?: number | null
+  paperSize?: $Enums.PaperSize
+  pageSizeUniform?: boolean | null
+  imageCount?: number
+  annotCount?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   attachment: Prisma.AttachmentCreateNestedOneWithoutDocumentInput
@@ -462,6 +556,12 @@ export type DocumentMetadataUncheckedCreateInput = {
   encoding?: string | null
   lineCount?: number | null
   textPreview?: string | null
+  pageWidth?: number | null
+  pageHeight?: number | null
+  paperSize?: $Enums.PaperSize
+  pageSizeUniform?: boolean | null
+  imageCount?: number
+  annotCount?: number
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -482,6 +582,12 @@ export type DocumentMetadataUpdateInput = {
   encoding?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lineCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   textPreview?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pageWidth?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  pageHeight?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  paperSize?: Prisma.EnumPaperSizeFieldUpdateOperationsInput | $Enums.PaperSize
+  pageSizeUniform?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  imageCount?: Prisma.IntFieldUpdateOperationsInput | number
+  annotCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   attachment?: Prisma.AttachmentUpdateOneRequiredWithoutDocumentNestedInput
@@ -504,6 +610,12 @@ export type DocumentMetadataUncheckedUpdateInput = {
   encoding?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lineCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   textPreview?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pageWidth?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  pageHeight?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  paperSize?: Prisma.EnumPaperSizeFieldUpdateOperationsInput | $Enums.PaperSize
+  pageSizeUniform?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  imageCount?: Prisma.IntFieldUpdateOperationsInput | number
+  annotCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -525,6 +637,12 @@ export type DocumentMetadataCreateManyInput = {
   encoding?: string | null
   lineCount?: number | null
   textPreview?: string | null
+  pageWidth?: number | null
+  pageHeight?: number | null
+  paperSize?: $Enums.PaperSize
+  pageSizeUniform?: boolean | null
+  imageCount?: number
+  annotCount?: number
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -545,6 +663,12 @@ export type DocumentMetadataUpdateManyMutationInput = {
   encoding?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lineCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   textPreview?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pageWidth?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  pageHeight?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  paperSize?: Prisma.EnumPaperSizeFieldUpdateOperationsInput | $Enums.PaperSize
+  pageSizeUniform?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  imageCount?: Prisma.IntFieldUpdateOperationsInput | number
+  annotCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -566,6 +690,12 @@ export type DocumentMetadataUncheckedUpdateManyInput = {
   encoding?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lineCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   textPreview?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pageWidth?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  pageHeight?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  paperSize?: Prisma.EnumPaperSizeFieldUpdateOperationsInput | $Enums.PaperSize
+  pageSizeUniform?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  imageCount?: Prisma.IntFieldUpdateOperationsInput | number
+  annotCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -600,6 +730,12 @@ export type DocumentMetadataCountOrderByAggregateInput = {
   encoding?: Prisma.SortOrder
   lineCount?: Prisma.SortOrder
   textPreview?: Prisma.SortOrder
+  pageWidth?: Prisma.SortOrder
+  pageHeight?: Prisma.SortOrder
+  paperSize?: Prisma.SortOrder
+  pageSizeUniform?: Prisma.SortOrder
+  imageCount?: Prisma.SortOrder
+  annotCount?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -608,6 +744,10 @@ export type DocumentMetadataAvgOrderByAggregateInput = {
   pageCount?: Prisma.SortOrder
   wordCount?: Prisma.SortOrder
   lineCount?: Prisma.SortOrder
+  pageWidth?: Prisma.SortOrder
+  pageHeight?: Prisma.SortOrder
+  imageCount?: Prisma.SortOrder
+  annotCount?: Prisma.SortOrder
 }
 
 export type DocumentMetadataMaxOrderByAggregateInput = {
@@ -626,6 +766,12 @@ export type DocumentMetadataMaxOrderByAggregateInput = {
   encoding?: Prisma.SortOrder
   lineCount?: Prisma.SortOrder
   textPreview?: Prisma.SortOrder
+  pageWidth?: Prisma.SortOrder
+  pageHeight?: Prisma.SortOrder
+  paperSize?: Prisma.SortOrder
+  pageSizeUniform?: Prisma.SortOrder
+  imageCount?: Prisma.SortOrder
+  annotCount?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -646,6 +792,12 @@ export type DocumentMetadataMinOrderByAggregateInput = {
   encoding?: Prisma.SortOrder
   lineCount?: Prisma.SortOrder
   textPreview?: Prisma.SortOrder
+  pageWidth?: Prisma.SortOrder
+  pageHeight?: Prisma.SortOrder
+  paperSize?: Prisma.SortOrder
+  pageSizeUniform?: Prisma.SortOrder
+  imageCount?: Prisma.SortOrder
+  annotCount?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -654,6 +806,10 @@ export type DocumentMetadataSumOrderByAggregateInput = {
   pageCount?: Prisma.SortOrder
   wordCount?: Prisma.SortOrder
   lineCount?: Prisma.SortOrder
+  pageWidth?: Prisma.SortOrder
+  pageHeight?: Prisma.SortOrder
+  imageCount?: Prisma.SortOrder
+  annotCount?: Prisma.SortOrder
 }
 
 export type DocumentMetadataCreateNestedOneWithoutAttachmentInput = {
@@ -697,6 +853,10 @@ export type DocumentMetadataUpdatekeywordsInput = {
   push?: string | string[]
 }
 
+export type EnumPaperSizeFieldUpdateOperationsInput = {
+  set?: $Enums.PaperSize
+}
+
 export type DocumentMetadataCreateWithoutAttachmentInput = {
   format: string
   pageCount?: number | null
@@ -713,6 +873,12 @@ export type DocumentMetadataCreateWithoutAttachmentInput = {
   encoding?: string | null
   lineCount?: number | null
   textPreview?: string | null
+  pageWidth?: number | null
+  pageHeight?: number | null
+  paperSize?: $Enums.PaperSize
+  pageSizeUniform?: boolean | null
+  imageCount?: number
+  annotCount?: number
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -733,6 +899,12 @@ export type DocumentMetadataUncheckedCreateWithoutAttachmentInput = {
   encoding?: string | null
   lineCount?: number | null
   textPreview?: string | null
+  pageWidth?: number | null
+  pageHeight?: number | null
+  paperSize?: $Enums.PaperSize
+  pageSizeUniform?: boolean | null
+  imageCount?: number
+  annotCount?: number
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -769,6 +941,12 @@ export type DocumentMetadataUpdateWithoutAttachmentInput = {
   encoding?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lineCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   textPreview?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pageWidth?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  pageHeight?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  paperSize?: Prisma.EnumPaperSizeFieldUpdateOperationsInput | $Enums.PaperSize
+  pageSizeUniform?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  imageCount?: Prisma.IntFieldUpdateOperationsInput | number
+  annotCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -789,6 +967,12 @@ export type DocumentMetadataUncheckedUpdateWithoutAttachmentInput = {
   encoding?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lineCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   textPreview?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pageWidth?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  pageHeight?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  paperSize?: Prisma.EnumPaperSizeFieldUpdateOperationsInput | $Enums.PaperSize
+  pageSizeUniform?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  imageCount?: Prisma.IntFieldUpdateOperationsInput | number
+  annotCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -812,6 +996,12 @@ export type DocumentMetadataSelect<ExtArgs extends runtime.Types.Extensions.Inte
   encoding?: boolean
   lineCount?: boolean
   textPreview?: boolean
+  pageWidth?: boolean
+  pageHeight?: boolean
+  paperSize?: boolean
+  pageSizeUniform?: boolean
+  imageCount?: boolean
+  annotCount?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   attachment?: boolean | Prisma.AttachmentDefaultArgs<ExtArgs>
@@ -834,6 +1024,12 @@ export type DocumentMetadataSelectCreateManyAndReturn<ExtArgs extends runtime.Ty
   encoding?: boolean
   lineCount?: boolean
   textPreview?: boolean
+  pageWidth?: boolean
+  pageHeight?: boolean
+  paperSize?: boolean
+  pageSizeUniform?: boolean
+  imageCount?: boolean
+  annotCount?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   attachment?: boolean | Prisma.AttachmentDefaultArgs<ExtArgs>
@@ -856,6 +1052,12 @@ export type DocumentMetadataSelectUpdateManyAndReturn<ExtArgs extends runtime.Ty
   encoding?: boolean
   lineCount?: boolean
   textPreview?: boolean
+  pageWidth?: boolean
+  pageHeight?: boolean
+  paperSize?: boolean
+  pageSizeUniform?: boolean
+  imageCount?: boolean
+  annotCount?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   attachment?: boolean | Prisma.AttachmentDefaultArgs<ExtArgs>
@@ -878,11 +1080,17 @@ export type DocumentMetadataSelectScalar = {
   encoding?: boolean
   lineCount?: boolean
   textPreview?: boolean
+  pageWidth?: boolean
+  pageHeight?: boolean
+  paperSize?: boolean
+  pageSizeUniform?: boolean
+  imageCount?: boolean
+  annotCount?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type DocumentMetadataOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"attachmentId" | "format" | "pageCount" | "wordCount" | "language" | "title" | "author" | "subject" | "keywords" | "pdfVersion" | "isEncrypted" | "isSearchable" | "isLinearized" | "encoding" | "lineCount" | "textPreview" | "createdAt" | "updatedAt", ExtArgs["result"]["documentMetadata"]>
+export type DocumentMetadataOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"attachmentId" | "format" | "pageCount" | "wordCount" | "language" | "title" | "author" | "subject" | "keywords" | "pdfVersion" | "isEncrypted" | "isSearchable" | "isLinearized" | "encoding" | "lineCount" | "textPreview" | "pageWidth" | "pageHeight" | "paperSize" | "pageSizeUniform" | "imageCount" | "annotCount" | "createdAt" | "updatedAt", ExtArgs["result"]["documentMetadata"]>
 export type DocumentMetadataInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   attachment?: boolean | Prisma.AttachmentDefaultArgs<ExtArgs>
 }
@@ -915,6 +1123,12 @@ export type $DocumentMetadataPayload<ExtArgs extends runtime.Types.Extensions.In
     encoding: string | null
     lineCount: number | null
     textPreview: string | null
+    pageWidth: number | null
+    pageHeight: number | null
+    paperSize: $Enums.PaperSize
+    pageSizeUniform: boolean | null
+    imageCount: number
+    annotCount: number
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["documentMetadata"]>
@@ -1357,6 +1571,12 @@ export interface DocumentMetadataFieldRefs {
   readonly encoding: Prisma.FieldRef<"DocumentMetadata", 'String'>
   readonly lineCount: Prisma.FieldRef<"DocumentMetadata", 'Int'>
   readonly textPreview: Prisma.FieldRef<"DocumentMetadata", 'String'>
+  readonly pageWidth: Prisma.FieldRef<"DocumentMetadata", 'Float'>
+  readonly pageHeight: Prisma.FieldRef<"DocumentMetadata", 'Float'>
+  readonly paperSize: Prisma.FieldRef<"DocumentMetadata", 'PaperSize'>
+  readonly pageSizeUniform: Prisma.FieldRef<"DocumentMetadata", 'Boolean'>
+  readonly imageCount: Prisma.FieldRef<"DocumentMetadata", 'Int'>
+  readonly annotCount: Prisma.FieldRef<"DocumentMetadata", 'Int'>
   readonly createdAt: Prisma.FieldRef<"DocumentMetadata", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"DocumentMetadata", 'DateTime'>
 }

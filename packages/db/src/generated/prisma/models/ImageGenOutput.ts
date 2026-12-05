@@ -322,8 +322,8 @@ export type ImageGenOutputWhereInput = {
   seriesId?: Prisma.StringFilter<"ImageGenOutput"> | string
   isPartial?: Prisma.BoolFilter<"ImageGenOutput"> | boolean
   attachmentId?: Prisma.StringFilter<"ImageGenOutput"> | string
-  width?: Prisma.IntNullableFilter<"ImageGenOutput"> | number | null
-  height?: Prisma.IntNullableFilter<"ImageGenOutput"> | number | null
+  width?: Prisma.FloatNullableFilter<"ImageGenOutput"> | number | null
+  height?: Prisma.FloatNullableFilter<"ImageGenOutput"> | number | null
   generatingModel?: Prisma.StringNullableFilter<"ImageGenOutput"> | string | null
   facilitatingModel?: Prisma.StringNullableFilter<"ImageGenOutput"> | string | null
   provider?: Prisma.EnumProviderNullableFilter<"ImageGenOutput"> | $Enums.Provider | null
@@ -372,8 +372,8 @@ export type ImageGenOutputWhereUniqueInput = Prisma.AtLeast<{
   seriesIndex?: Prisma.IntFilter<"ImageGenOutput"> | number
   seriesId?: Prisma.StringFilter<"ImageGenOutput"> | string
   isPartial?: Prisma.BoolFilter<"ImageGenOutput"> | boolean
-  width?: Prisma.IntNullableFilter<"ImageGenOutput"> | number | null
-  height?: Prisma.IntNullableFilter<"ImageGenOutput"> | number | null
+  width?: Prisma.FloatNullableFilter<"ImageGenOutput"> | number | null
+  height?: Prisma.FloatNullableFilter<"ImageGenOutput"> | number | null
   generatingModel?: Prisma.StringNullableFilter<"ImageGenOutput"> | string | null
   facilitatingModel?: Prisma.StringNullableFilter<"ImageGenOutput"> | string | null
   provider?: Prisma.EnumProviderNullableFilter<"ImageGenOutput"> | $Enums.Provider | null
@@ -424,8 +424,8 @@ export type ImageGenOutputScalarWhereWithAggregatesInput = {
   seriesId?: Prisma.StringWithAggregatesFilter<"ImageGenOutput"> | string
   isPartial?: Prisma.BoolWithAggregatesFilter<"ImageGenOutput"> | boolean
   attachmentId?: Prisma.StringWithAggregatesFilter<"ImageGenOutput"> | string
-  width?: Prisma.IntNullableWithAggregatesFilter<"ImageGenOutput"> | number | null
-  height?: Prisma.IntNullableWithAggregatesFilter<"ImageGenOutput"> | number | null
+  width?: Prisma.FloatNullableWithAggregatesFilter<"ImageGenOutput"> | number | null
+  height?: Prisma.FloatNullableWithAggregatesFilter<"ImageGenOutput"> | number | null
   generatingModel?: Prisma.StringNullableWithAggregatesFilter<"ImageGenOutput"> | string | null
   facilitatingModel?: Prisma.StringNullableWithAggregatesFilter<"ImageGenOutput"> | string | null
   provider?: Prisma.EnumProviderNullableWithAggregatesFilter<"ImageGenOutput"> | $Enums.Provider | null
@@ -485,8 +485,8 @@ export type ImageGenOutputUpdateInput = {
   seriesIndex?: Prisma.IntFieldUpdateOperationsInput | number
   seriesId?: Prisma.StringFieldUpdateOperationsInput | string
   isPartial?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  width?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  height?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  width?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  height?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   generatingModel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   facilitatingModel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   provider?: Prisma.NullableEnumProviderFieldUpdateOperationsInput | $Enums.Provider | null
@@ -508,8 +508,8 @@ export type ImageGenOutputUncheckedUpdateInput = {
   seriesId?: Prisma.StringFieldUpdateOperationsInput | string
   isPartial?: Prisma.BoolFieldUpdateOperationsInput | boolean
   attachmentId?: Prisma.StringFieldUpdateOperationsInput | string
-  width?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  height?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  width?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  height?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   generatingModel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   facilitatingModel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   provider?: Prisma.NullableEnumProviderFieldUpdateOperationsInput | $Enums.Provider | null
@@ -548,8 +548,8 @@ export type ImageGenOutputUpdateManyMutationInput = {
   seriesIndex?: Prisma.IntFieldUpdateOperationsInput | number
   seriesId?: Prisma.StringFieldUpdateOperationsInput | string
   isPartial?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  width?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  height?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  width?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  height?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   generatingModel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   facilitatingModel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   provider?: Prisma.NullableEnumProviderFieldUpdateOperationsInput | $Enums.Provider | null
@@ -569,8 +569,8 @@ export type ImageGenOutputUncheckedUpdateManyInput = {
   seriesId?: Prisma.StringFieldUpdateOperationsInput | string
   isPartial?: Prisma.BoolFieldUpdateOperationsInput | boolean
   attachmentId?: Prisma.StringFieldUpdateOperationsInput | string
-  width?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  height?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  width?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  height?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   generatingModel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   facilitatingModel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   provider?: Prisma.NullableEnumProviderFieldUpdateOperationsInput | $Enums.Provider | null
@@ -821,8 +821,8 @@ export type ImageGenOutputUpdateWithoutAttachmentInput = {
   seriesIndex?: Prisma.IntFieldUpdateOperationsInput | number
   seriesId?: Prisma.StringFieldUpdateOperationsInput | string
   isPartial?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  width?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  height?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  width?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  height?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   generatingModel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   facilitatingModel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   provider?: Prisma.NullableEnumProviderFieldUpdateOperationsInput | $Enums.Provider | null
@@ -842,8 +842,8 @@ export type ImageGenOutputUncheckedUpdateWithoutAttachmentInput = {
   seriesIndex?: Prisma.IntFieldUpdateOperationsInput | number
   seriesId?: Prisma.StringFieldUpdateOperationsInput | string
   isPartial?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  width?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  height?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  width?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  height?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   generatingModel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   facilitatingModel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   provider?: Prisma.NullableEnumProviderFieldUpdateOperationsInput | $Enums.Provider | null
@@ -932,8 +932,8 @@ export type ImageGenOutputScalarWhereInput = {
   seriesId?: Prisma.StringFilter<"ImageGenOutput"> | string
   isPartial?: Prisma.BoolFilter<"ImageGenOutput"> | boolean
   attachmentId?: Prisma.StringFilter<"ImageGenOutput"> | string
-  width?: Prisma.IntNullableFilter<"ImageGenOutput"> | number | null
-  height?: Prisma.IntNullableFilter<"ImageGenOutput"> | number | null
+  width?: Prisma.FloatNullableFilter<"ImageGenOutput"> | number | null
+  height?: Prisma.FloatNullableFilter<"ImageGenOutput"> | number | null
   generatingModel?: Prisma.StringNullableFilter<"ImageGenOutput"> | string | null
   facilitatingModel?: Prisma.StringNullableFilter<"ImageGenOutput"> | string | null
   provider?: Prisma.EnumProviderNullableFilter<"ImageGenOutput"> | $Enums.Provider | null
@@ -971,8 +971,8 @@ export type ImageGenOutputUpdateWithoutJobInput = {
   seriesIndex?: Prisma.IntFieldUpdateOperationsInput | number
   seriesId?: Prisma.StringFieldUpdateOperationsInput | string
   isPartial?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  width?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  height?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  width?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  height?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   generatingModel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   facilitatingModel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   provider?: Prisma.NullableEnumProviderFieldUpdateOperationsInput | $Enums.Provider | null
@@ -992,8 +992,8 @@ export type ImageGenOutputUncheckedUpdateWithoutJobInput = {
   seriesId?: Prisma.StringFieldUpdateOperationsInput | string
   isPartial?: Prisma.BoolFieldUpdateOperationsInput | boolean
   attachmentId?: Prisma.StringFieldUpdateOperationsInput | string
-  width?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  height?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  width?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  height?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   generatingModel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   facilitatingModel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   provider?: Prisma.NullableEnumProviderFieldUpdateOperationsInput | $Enums.Provider | null
@@ -1012,8 +1012,8 @@ export type ImageGenOutputUncheckedUpdateManyWithoutJobInput = {
   seriesId?: Prisma.StringFieldUpdateOperationsInput | string
   isPartial?: Prisma.BoolFieldUpdateOperationsInput | boolean
   attachmentId?: Prisma.StringFieldUpdateOperationsInput | string
-  width?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  height?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  width?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  height?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   generatingModel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   facilitatingModel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   provider?: Prisma.NullableEnumProviderFieldUpdateOperationsInput | $Enums.Provider | null
@@ -1588,8 +1588,8 @@ export interface ImageGenOutputFieldRefs {
   readonly seriesId: Prisma.FieldRef<"ImageGenOutput", 'String'>
   readonly isPartial: Prisma.FieldRef<"ImageGenOutput", 'Boolean'>
   readonly attachmentId: Prisma.FieldRef<"ImageGenOutput", 'String'>
-  readonly width: Prisma.FieldRef<"ImageGenOutput", 'Int'>
-  readonly height: Prisma.FieldRef<"ImageGenOutput", 'Int'>
+  readonly width: Prisma.FieldRef<"ImageGenOutput", 'Float'>
+  readonly height: Prisma.FieldRef<"ImageGenOutput", 'Float'>
   readonly generatingModel: Prisma.FieldRef<"ImageGenOutput", 'String'>
   readonly facilitatingModel: Prisma.FieldRef<"ImageGenOutput", 'String'>
   readonly provider: Prisma.FieldRef<"ImageGenOutput", 'Provider'>

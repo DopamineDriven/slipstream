@@ -1,0 +1,73 @@
+{
+  "name": "@slipstream/video-gen",
+  "version": "1.0.0",
+  "description": "convenient video-gen utils",
+  "publishConfig": {
+    "access": "public",
+    "typesVersions": {
+      "*": {
+        "*": [
+          "dist/*.d.ts",
+          "dist/*/index.d.ts"
+        ],
+        "provider-validation": [
+          "dist/provider-validation/index.d.ts"
+        ]
+      }
+    }
+  },
+  "license": "BUSL-1.1",
+  "source": "src/index.ts",
+  "typesVersions": {
+    "*": {
+      "*": [
+        "dist/*.d.ts",
+        "dist/*/index.d.ts"
+      ],
+      "provider-validation": [
+        "dist/provider-validation/index.d.ts"
+      ]
+    }
+  },
+  "type": "module",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "sideEffects": false,
+  "files": [
+    "dist/**/*.{js,cjs,d.ts,d.cts,css}"
+  ],
+  "exports": {
+    ".": "./dist/index.js",
+    "./*": "./dist/*.js",
+    "./provider-validation": "./dist/provider-validation/index.js"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "prebuild": "pnpm test",
+    "dev": "pnpm build",
+    "lint": "oxlint",
+    "clean": "git clean -xdf .turbo dist node_modules",
+    "format": "prettier --write \"src/**/*.{ts,cts,mts,js,mjs,cjs,json,yaml,yml,css,html,md}\" --ignore-unknown --cache",
+    "test": "node --test --import tsx --test-reporter spec",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@slipstream/types": "workspace:*"
+  },
+  "devDependencies": {
+    "@d0paminedriven/videodown": "catalog:dd",
+    "@slipstream/oxlint": "workspace:*",
+    "@slipstream/prettier-config": "workspace:*",
+    "@slipstream/tsconfig": "workspace:*",
+    "@types/node": "catalog:node",
+    "dotenv": "catalog:dotenv",
+    "oxlint": "catalog:ox",
+    "prettier": "catalog:prettier",
+    "tsdown": "catalog:tsdown",
+    "tslib": "catalog:tslib",
+    "tsrs": "catalog:tsrs",
+    "tsx": "catalog:tsx",
+    "typescript": "catalog:ts"
+  },
+  "prettier": "@slipstream/prettier-config"
+}

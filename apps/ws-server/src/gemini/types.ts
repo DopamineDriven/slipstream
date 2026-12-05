@@ -9,6 +9,8 @@ import type { CompatStatus } from "@slipstream/db/enums-node";
 import type { $Enums } from "@slipstream/db/node/generated/client";
 import type {
   AIChatRequestImgGenFields,
+  AIChatRequestVideoGenFields,
+  DX,
   Equal,
   ImgMetadataEntity,
   LocalToolName,
@@ -18,20 +20,6 @@ import type {
   S3StorageClass,
   UTR
 } from "@slipstream/types";
-
-export type UnionToRecord<
-  TUnion extends { type: string },
-  TDiscriminant extends string = TUnion["type"]
-> = {
-  [K in TDiscriminant]: Extract<TUnion, { type: K }>;
-};
-
-// export type InteractionDeltas = CTR<
-//   Interactions.Content,
-//   "event_id"
-// >["delta"];
-
-// export type GeminiEventMap = UnionToRecord<InteractionDeltas>;
 
 export interface ProviderGeminiChatRequestEntity extends ProviderChatRequestEntity {
   userData?: UserData;
@@ -219,14 +207,7 @@ export type ImageGenArr = [
   number, // width
   number, // height
   number, // aspect ratio
-  (
-    | "image/png"
-    | "image/jpeg"
-    | "image/webp"
-    | "image/heic"
-    | "image/heif"
-    | (string & {})
-  ), // mime type (defined by google sdk)
+  GoogleImgGenMimeType | (string & {}), // mime type (defined by google sdk)
   string, // s3 bucket
   string, // s3 key
   string, // s3 versionId
@@ -249,6 +230,7 @@ export type ImageGenArr = [
   S3FinalizePayload,
   ExpandedImgSpecs
 ];
+export type MimeToExt<T> = T extends `image/${infer U}` ? U : T;
 
 export type GoogleImgGenMimeType =
   | "image/png"
@@ -256,9 +238,10 @@ export type GoogleImgGenMimeType =
   | "image/webp"
   | "image/heic"
   | "image/heif"
-  | (string & {});
-export type GoogleImgGenExt =
-  "png" | "webp" | "jpeg" | "heic" | "heif" | (string & {});
+  | "image/gif"
+  | "image/bmp"
+  | "image/tiff";
+export type GoogleImgGenExt = MimeToExt<GoogleImgGenMimeType>;
 
 export type ImageGenObj = {
   index: number;
@@ -303,17 +286,27 @@ export type ImageGenObj = {
   expandedImgSpecs: ExpandedImgSpecs;
 };
 
-export type InteractionConfigProps = {
+export interface InteractionConfigProps {
   max_tokens?: number;
   apiKey?: string;
   model?: string;
   latlng?: string;
   keyId: string | null;
   imgGenFields?: AIChatRequestImgGenFields;
+  videoGenFields?: AIChatRequestVideoGenFields;
+  requestMessageId?: string;
+  videoCounts: number;
+  imageCounts: number;
+  audioCounts: number;
+  docCounts: number;
   msgs: MessageSingleton<true>[];
   via?: "web" | "cli";
   systemPrompt?: string;
-};
+}
+
+export interface InteractionConfigVideoGenProps extends InteractionConfigProps {
+  previous_interaction_id?: string;
+}
 
 export type InteractionsStepDeltaMap = UTR<
   Rm<Interactions.StepDelta, "metadata">["delta"],
@@ -326,3 +319,57 @@ export type InteractionsInputProps = Exclude<
 >;
 
 export type InteractionStepMap = UTR<Interactions.Step, "type">;
+export type ResponseFormat = Exclude<
+  Interactions.CreateModelInteractionParamsStreaming["response_format"],
+  undefined
+>;
+
+export type InputConfig = Exclude<
+  Interactions.CreateModelInteractionParamsStreaming["input"],
+  undefined
+>;
+
+export type GenerationConfig = Exclude<
+  Interactions.CreateModelInteractionParamsStreaming["generation_config"],
+  undefined
+>;
+export type InteractionsStep<T extends boolean = false> = UTR<
+  Interactions.Step,
+  "type",
+  T
+>;
+export type InteractionsContent<T extends boolean = false> = UTR<
+  Interactions.Content,
+  "type",
+  T
+>;
+
+export type MappedSteps<
+  T extends boolean = false,
+  V extends keyof InteractionsStep<T> = keyof InteractionsStep<T>
+> = {
+  [P in V]: InteractionsStep<T>[P];
+}[V];
+
+export type InteractionsContentOutput<T extends boolean = false> = Exclude<
+  MappedSteps<T, "model_output">["content"],
+  undefined
+>[number];
+
+export type InteractionsModelOutput = UTR<
+  InteractionsContentOutput<false>,
+  "type",
+  false
+>;
+
+export type ContentOutputMapped<
+  V extends keyof InteractionsModelOutput = keyof InteractionsModelOutput
+> = {
+  [P in V]: InteractionsModelOutput[P];
+}[V];
+
+export type ModelOutputVideo = ContentOutputMapped<"video">;
+
+export type ModelOutputImage = DX<ContentOutputMapped<"image">>;
+
+export type ModelOutputAudio = ContentOutputMapped<"audio">;

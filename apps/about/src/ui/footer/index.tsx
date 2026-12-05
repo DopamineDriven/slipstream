@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Reveal } from "@/ui/reveal";
 
+const d = () => new Date();
 export function SiteFooter() {
   return (
     <footer className="border-border border-t px-6 py-20 md:px-10 lg:px-16">
@@ -56,7 +57,7 @@ export function SiteFooter() {
         </Reveal>
       </div>
       <p className="text-muted-foreground mt-16 text-xs">
-        © {new Date().getFullYear()} AI Coalesce LLC. All rights reserved.
+        © {d().getFullYear()} AI Coalesce LLC. All rights reserved.
       </p>
     </footer>
   );

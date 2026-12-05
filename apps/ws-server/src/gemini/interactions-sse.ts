@@ -218,6 +218,10 @@ export class GeminiInteractionsSseService extends GeminiInteractionsService {
     userMsgId,
     streamChannel,
     thinkingChunks,
+    audioCounts,
+    docCounts,
+    imgCounts: imageCounts,
+    videoCounts,
     userId,
     ws,
     keyId,
@@ -257,6 +261,10 @@ export class GeminiInteractionsSseService extends GeminiInteractionsService {
     const params = await this.interactionCreate({
       msgs,
       apiKey,
+      audioCounts,
+      docCounts,
+      imageCounts,
+      videoCounts,
       keyId,
       latlng: userData?.latlng,
       model,
@@ -1024,13 +1032,38 @@ export class GeminiInteractionsSseService extends GeminiInteractionsService {
       uploadtDelta = performance.now() - uploadtInitial;
 
       const audioFinal = {
-        itemId: seriesId,
+        seriesId,
+        assetType: "AUDIO",allBlocksDeletedAt: null,ordinal: 0,
+        compatFilename: filename,
+        compatSize: audioBuffer.byteLength,
+        conversationId,
+        originalAudio: {
+          // AudioMetadata.format is the extension, not the mime
+          format: specs.format,
+          // AudioMetadata.duration is milliseconds; decoded frames win over
+          // the header walk when the stream decoded
+          duration:
+            (waveform ? Math.round(waveform.durationSec * 1000) : null) ??
+            specs.durationMs ??
+            0,
+          bitrate: specs.bitrateKbps,
+          sampleRate: specs.sampleRate ?? waveform?.sampleRate ?? 0,
+          channels: specs.channels ?? waveform?.channelCount ?? 1,
+          codec: specs.codec,
+          title: specs.title,
+          artist: specs.artist,
+          album: specs.album,
+          year: specs.year,
+          genre: specs.genre,
+          waveformPeaks: this.prisma.extractor.waveformPeaksColumn(waveform)
+        },
+        uploadMethod: "GENERATED",
         draftId: null,
         batchId: null,
         s3ObjectId: rt.s3ObjectId,
         userId,
         origin: "GENERATED",
-        status: "COMPLETED",
+        status: "READY",
         size: audioBuffer.byteLength,
         compatKey: rt.key,
         compatStatus: "ALIASED",
@@ -1063,7 +1096,6 @@ export class GeminiInteractionsSseService extends GeminiInteractionsService {
         sseAlgorithm: null,
         sseKmsKeyId: null,
         s3LastModified: rt?.lastModified ? new Date(rt.lastModified) : null,
-        deletedAt: null,
         audio: {
           // AudioMetadata.format is the extension, not the mime
           format: specs.format,
@@ -1096,11 +1128,7 @@ export class GeminiInteractionsSseService extends GeminiInteractionsService {
               provider: "GEMINI"
             }
           : null,
-        generationGroupId: seriesId,
-        requestMessageId,
-        createdAt: new Date(Date.now()),
-        updatedAt: new Date(Date.now()),
-        jobId: jobId ?? ""
+        generationGroupId: seriesId
       } as const satisfies AIChatResponseAudioGenSubFields;
 
       const audioGenFields = {

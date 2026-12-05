@@ -46,13 +46,13 @@ function TooltipContent({
         data-slot="tooltip-content"
         sideOffset={sideOffset}
         className={cn(
-          "bg-primary text-primary-foreground animate-in fade-in-0 zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 z-50 w-fit origin-(--radix-tooltip-content-transform-origin) rounded-md px-3 py-1.5 text-xs text-balance",
+          "aic:bg-primary aic:text-primary-foreground aic:animate-in aic:fade-in-0 aic:zoom-in-95 aic:data-[state=closed]:animate-out aic:data-[state=closed]:fade-out-0 aic:data-[state=closed]:zoom-out-95 aic:data-[side=bottom]:slide-in-from-top-2 aic:data-[side=left]:slide-in-from-right-2 aic:data-[side=right]:slide-in-from-left-2 aic:data-[side=top]:slide-in-from-bottom-2 aic:z-50 aic:w-fit aic:origin-(--radix-tooltip-content-transform-origin) aic:rounded-md aic:px-3 aic:py-1.5 aic:text-xs aic:text-balance",
           className
         )}
         {...props}
       >
         {children}
-        <TooltipPrimitive.Arrow className="bg-primary fill-primary z-50 size-2.5 translate-y-[calc(-50%-2px)] rotate-45 rounded-xs" />
+        <TooltipPrimitive.Arrow className="aic:bg-primary aic:fill-primary aic:z-50 aic:size-2.5 aic:translate-y-[calc(-50%-2px)] aic:rotate-45 aic:rounded-xs" />
       </TooltipPrimitive.Content>
     </TooltipPrimitive.Portal>
   )

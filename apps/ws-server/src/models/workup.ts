@@ -1,9 +1,141 @@
 import type { ExpandedDocSpecs, ExpandedImgSpecs } from "@d0paminedriven/fs";
 import { ByteCodec } from "@/byte-codec/index.ts";
+import type { VideoGenValidation } from "@slipstream/video-gen";
 import { ProviderValidation } from "@slipstream/img-gen";
 
+export type VideoExt =
+  | "3gp"
+  | "3gpp"
+  | "avi"
+  | "flv"
+  | "m2ts"
+  | "m4v"
+  | "mkv"
+  | "mov"
+  | "mp4"
+  | "mpeg"
+  | "mpg"
+  | "mts"
+  | "mxf"
+  | "ogv"
+  | "ts"
+  | "vob"
+  | "webm"
+  | "wmv";
+export type ImageExt =
+  | "apng"
+  | "arw"
+  | "avif"
+  | "bmp"
+  | "cr2"
+  | "dng"
+  | "gif"
+  | "hdr"
+  | "heic"
+  | "ico"
+  | "jls"
+  | "jp2"
+  | "jpeg"
+  | "jpx"
+  | "jxl"
+  | "jxr"
+  | "nef"
+  | "pic"
+  | "png"
+  | "raw"
+  | "rgbe"
+  | "svg"
+  | "tiff"
+  | "unknown"
+  | "webp"
+  | "xyze";
+
+export type DocumentExt =
+  | "azw"
+  | "c"
+  | "cjs"
+  | "cpp"
+  | "cs"
+  | "csv"
+  | "cts"
+  | "doc"
+  | "docx"
+  | "epub"
+  | "fb2"
+  | "go"
+  | "htm"
+  | "html"
+  | "java"
+  | "js"
+  | "json"
+  | "jsonl"
+  | "jsx"
+  | "keynote"
+  | "md"
+  | "mhtml"
+  | "mjs"
+  | "mobi"
+  | "mts"
+  | "ndjson"
+  | "numbers"
+  | "odp"
+  | "ods"
+  | "odt"
+  | "pages"
+  | "pdf"
+  | "php"
+  | "ppt"
+  | "pptx"
+  | "py"
+  | "rb"
+  | "rs"
+  | "rtf"
+  | "sh"
+  | "sql"
+  | "swift"
+  | "tex"
+  | "toml"
+  | "ts"
+  | "tsv"
+  | "tsx"
+  | "txt"
+  | "xls"
+  | "xlsx"
+  | "xml"
+  | "xps"
+  | "yaml"
+  | "yml";
+
+export type AudioExt =
+  | "aac"
+  | "ac3"
+  | "aiff"
+  | "alac"
+  | "amr"
+  | "ape"
+  | "dsd"
+  | "dts"
+  | "flac"
+  | "m3u8"
+  | "m4a"
+  | "m4b"
+  | "m4p"
+  | "m4r"
+  | "mka"
+  | "mp3"
+  | "oga"
+  | "ogg"
+  | "opus"
+  | "pcm"
+  | "tta"
+  | "wav"
+  | "weba"
+  | "webm"
+  | "wma"
+  | "wv";
+
 export class ModelServiceWorkup extends ProviderValidation {
-  constructor() {
+  constructor(public videoGen: VideoGenValidation) {
     super();
   }
   public mapParams = <const T extends readonly [string, string][] | string[][]>(
@@ -25,7 +157,346 @@ export class ModelServiceWorkup extends ProviderValidation {
   public decodeUTF8(bytes: Uint8Array | NodeJS.NonSharedUint8Array) {
     return ByteCodec.decode(bytes);
   }
+  public getCdnUrlBase<const T extends "dev" | "prod" = "dev">(
+    target = "dev" as T
+  ) {
+    if (target === "prod") return "https://assets.aicoalesce.com";
+    else return "https://assets-dev.aicoalesce.com";
+  }
 
+  public assetOriginAI(s: string) {
+    return s === "generated";
+  }
+  public assetOriginUser(s: string) {
+    return s === "pasted" || s === "upload";
+  }
+
+  public assetOriginToUppercase<
+    const T extends "pasted" | "upload" | "generated" =
+      "pasted" | "upload" | "generated"
+  >(m: T) {
+    return m.toUpperCase() as Uppercase<T>;
+  }
+
+  public assetOrigin(s: string) {
+    return this.assetOriginAI(s) || this.assetOriginUser(s);
+  }
+
+  public isImage(s: string) {
+    return s === "jpg" || s === "jpeg" || s === "webp" || s === "png";
+  }
+
+  public isAudio(s: string) {
+    return s === "mp3" || s === "wav";
+  }
+
+  public isUserDocument(s: string) {
+    return (
+      s === "pdf" ||
+      s === "docx" ||
+      s === "xlsx" ||
+      s === "pptx" ||
+      s === "md" ||
+      s === "txt" ||
+      s === "doc" ||
+      s === "ppt" ||
+      s === "csv" ||
+      s === "rtf"
+    );
+  }
+  public isImageExtDb(ext: string) {
+    return (
+      ext === "apng" ||
+      ext === "arw" ||
+      ext === "avif" ||
+      ext === "bmp" ||
+      ext === "cr2" ||
+      ext === "dng" ||
+      ext === "gif" ||
+      ext === "hdr" ||
+      ext === "heic" ||
+      ext === "ico" ||
+      ext === "jls" ||
+      ext === "jp2" ||
+      ext === "jpeg" ||
+      ext === "jpx" ||
+      ext === "jxl" ||
+      ext === "jxr" ||
+      ext === "nef" ||
+      ext === "pic" ||
+      ext === "png" ||
+      ext === "raw" ||
+      ext === "rgbe" ||
+      ext === "svg" ||
+      ext === "tiff" ||
+      ext === "unknown" ||
+      ext === "webp" ||
+      ext === "xyze"
+    );
+  }
+  public isUserImage(s: string) {
+    return this.isImageExtDb(s);
+  }
+
+  public userCdnUrlConstituents(cdnUrl: string) {
+    let assetOrigin: "pasted" | "upload";
+    const senderType = "USER" as const;
+    const type = "UserAttachment" as const;
+    const [base, top] = [
+      cdnUrl.slice(0, cdnUrl.lastIndexOf("/")),
+      cdnUrl.slice(cdnUrl.lastIndexOf("/") + 1)
+    ];
+    // CompatStatus is "ACTIVE"
+    // has the following shape: "https://assets.aicoalesce.com/pasted/converted/att_vz4h0zfw5w3cli5gn2dj91gp.png" (or upload, no userId, but attachmentId)
+    if (top.startsWith("att_")) {
+      const [attachmentId, ext, _convertedLiteral, toType] = [
+        top.slice(4, top.lastIndexOf(".")),
+        top.slice(top.lastIndexOf(".") + 1),
+        base.slice(base.lastIndexOf("/") + 1),
+        base.slice(0, base.lastIndexOf("/"))
+      ];
+      const urlOrigin = toType.slice(toType.lastIndexOf("/") + 1);
+
+      if (this.assetOriginUser(urlOrigin)) {
+        assetOrigin = urlOrigin;
+      } else {
+        assetOrigin = "upload";
+      }
+
+      if (this.isImage(ext)) {
+        return {
+          attachmentId,
+          type,
+          ext,
+          senderType,
+          compatStatus: "ACTIVE",
+          assetOrigin: this.assetOriginToUppercase(assetOrigin),
+          assetType: "IMAGE",
+          filename: `att_${attachmentId}`
+        } as const;
+      } else {
+        let extension:
+          | "csv"
+          | "doc"
+          | "docx"
+          | "md"
+          | "pdf"
+          | "ppt"
+          | "pptx"
+          | "rtf"
+          | "txt"
+          | "xlsx";
+        if (this.isUserDocument(ext)) {
+          extension = ext;
+        } else {
+          extension = "pdf";
+        }
+        // all docs currently normalized to pdf
+        return {
+          attachmentId,
+          type,
+          ext: extension,
+          senderType,
+          compatStatus: "ACTIVE",
+          assetOrigin: this.assetOriginToUppercase(assetOrigin),
+          assetType: "DOCUMENT",
+          filename: `att_${attachmentId}`
+        } as const;
+      }
+    }
+    const [userId, toType, ext, timestampMs, filename] = [
+      base.slice(base.lastIndexOf("/") + 1),
+      base.slice(0, base.lastIndexOf("/")),
+      top.slice(top.lastIndexOf(".") + 1),
+      Number.parseInt(top.slice(0, 13), 10),
+      top.slice(14, top.lastIndexOf("."))
+    ];
+    const urlOrigin = toType.slice(toType.lastIndexOf("/") + 1);
+    if (this.assetOriginUser(urlOrigin)) {
+      assetOrigin = urlOrigin;
+    } else {
+      assetOrigin = "upload";
+    }
+
+    if (this.isUserImage(ext)) {
+      return {
+        userId,
+        timestampMs,
+        senderType,
+        type,
+        filename,
+        compatStatus: "ALIASED",
+        ext,
+        assetType: "IMAGE",
+        assetOrigin: this.assetOriginToUppercase(assetOrigin)
+      } as const;
+    } else {
+      let extension:
+        | "csv"
+        | "doc"
+        | "docx"
+        | "md"
+        | "pdf"
+        | "ppt"
+        | "pptx"
+        | "rtf"
+        | "txt"
+        | "xlsx";
+      if (this.isUserDocument(ext)) {
+        extension = ext;
+      } else {
+        extension = "pdf";
+      }
+      return {
+        userId,
+        timestampMs,
+        type,
+        senderType,
+        filename,
+        compatStatus: "ALIASED",
+        assetType: "DOCUMENT",
+        ext: extension,
+        assetOrigin: this.assetOriginToUppercase(assetOrigin)
+      } as const;
+    }
+  }
+
+  public aiCdnUrlConstituents(cdnUrl: string) {
+    const baseAlpha = cdnUrl.slice(0, cdnUrl.lastIndexOf("/"));
+    const top = cdnUrl.slice(cdnUrl.lastIndexOf("/") + 1);
+    const senderType = "AI" as const;
+    const [filename, ext, timestampMs, userId, baseBeta] = [
+      top.slice(14, top.lastIndexOf(".")),
+      top.slice(top.lastIndexOf(".") + 1),
+      Number.parseInt(top.slice(0, 13), 10),
+      baseAlpha.slice(baseAlpha.lastIndexOf("/") + 1),
+      baseAlpha.slice(0, baseAlpha.lastIndexOf("/"))
+    ];
+    const assetOrigin = baseBeta.slice(baseBeta.lastIndexOf("/") + 1);
+    if (!this.assetOriginAI(assetOrigin)) {
+      throw new Error("assetOrigin should always be generated for AI!");
+    }
+    /**
+     *
+     * "TTSJob" --> Grok TTS models output this (wav)
+     *
+     * example: https://assets-dev.aicoalesce.com/generated/nrr6h4r4480f6kviycyo1zhf/1775719777708-c7f00rus0uow8ufpa5uf92g2.wav
+     *
+     * "AudioGenOutput" --> Lyria models output this (mp3)
+     *
+     * example: https://assets-dev.aicoalesce.com/generated/nrr6h4r4480f6kviycyo1zhf/1774776422885-pbfi70ff932yljphxoo7pxo9.mp3
+     *
+     */
+    if (/[a-z0-9]{24}/.test(filename) && this.isAudio(ext)) {
+      if (ext === "mp3") {
+        // "AudioGenOutput"
+
+        return {
+          type: "AudioGenOutput",
+          senderType,
+          ext,
+          timestampMs,
+          sId: filename,
+          userId,
+          assetOrigin: this.assetOriginToUppercase(assetOrigin),
+          assetType: "AUDIO",
+          compatStatus: "ALIASED"
+        } as const;
+      } else {
+        return {
+          type: "TTSJob",
+          senderType,
+          ext,
+          timestampMs,
+          sId: filename,
+          userId,
+          assetOrigin: this.assetOriginToUppercase(assetOrigin),
+          assetType: "AUDIO",
+          compatStatus: "ALIASED"
+        } as const;
+      }
+    }
+
+    const [sId, sOrdinal] = [
+      filename.slice(0, filename.lastIndexOf("-")),
+      Number.parseInt(filename.slice(filename.lastIndexOf("-") + 1), 10)
+    ];
+    const generatedType = /^[a-z0-9]{24}$/.test(sId)
+      ? "InlineImageGenOutput"
+      : "ImageGenOutput";
+
+    if (this.isImage(ext)) {
+      return {
+        /**
+         * "inlineImageGenOutput" uses cuid2 `/^[a-z0-9]{24}$/`
+         *
+         * "imageGenOutput" uses nanoid `/^[A-Za-z0-9]{21}$/` | `/^ig_[0-9a-f]{50}$/`
+         */
+        type: generatedType,
+        senderType,
+        sId,
+        sOrdinal,
+        ext,
+        timestampMs,
+        userId,
+        assetOrigin: this.assetOriginToUppercase(assetOrigin),
+        assetType: "IMAGE",
+        compatStatus: "ALIASED"
+      } as const;
+    }
+    return {
+      /**
+       *
+       * "inlineImageGenOutput" uses cuid2 `/^[a-z0-9]{24}$/`
+       *
+       * "imageGenOutput" uses nanoid `/^[A-Za-z0-9]{21}$/` | `/^ig_[0-9a-f]{50}$/`
+       */
+      type: generatedType,
+      senderType,
+      sId,
+      sOrdinal,
+      ext: "pdf",
+      timestampMs,
+      assetType: "DOCUMENT",
+      userId,
+      assetOrigin: this.assetOriginToUppercase(assetOrigin),
+      compatStatus: "ALIASED"
+    } as const;
+  }
+  public trimBase<const T extends "dev" | "prod" = "dev">(
+    cdnUrl: string,
+    target = "dev" as T
+  ) {
+    const base = `${this.getCdnUrlBase(target)}/` as const;
+    return cdnUrl.replace(base, "");
+  }
+
+  public cdnUrlHandler<const T extends "dev" | "prod" = "dev">(
+    cdnUrl: string,
+    target = "dev" as T
+  ) {
+    const origin = this.trimBase(cdnUrl, target);
+    if (origin.startsWith("generated"))
+      return this.aiCdnUrlConstituents(cdnUrl);
+    else {
+      return this.userCdnUrlConstituents(cdnUrl);
+    }
+  }
+
+  public getFileNameWithExt(cdnUrl: string) {
+    const d = this.cdnUrlHandler(cdnUrl);
+    if (d.senderType === "AI") {
+      if (d.assetType === "IMAGE") {
+        return `${d.sId}-${d.sOrdinal}.${d.ext}`;
+      } else if (d.assetType === "AUDIO") {
+        return `${d.sId}.${d.ext}`;
+      } else {
+        return `${d.sId}.${d.ext}`;
+      }
+    } else {
+      return `${d.filename}.${d.ext}`;
+    }
+  }
   public handleImgExtension(
     ext:
       | "png"
@@ -383,140 +854,156 @@ export class ModelServiceWorkup extends ProviderValidation {
     "3g2": ["video/3gpp2"],
     "7z": ["application/x-7z-compressed"]
   } as const;
+  public isImageExt(ext: string) {
+    return this.isImageExtDb(ext);
+  }
+
+  public isDocumentExt(ext: string) {
+    return (
+      ext === "pdf" ||
+      ext === "docx" ||
+      ext === "doc" ||
+      ext === "md" ||
+      ext === "txt" ||
+      ext === "csv" ||
+      ext === "tsv" ||
+      ext === "json" ||
+      ext === "ndjson" ||
+      ext === "jsonl" ||
+      ext === "yaml" ||
+      ext === "htm" ||
+      ext === "html" ||
+      ext === "mhtml" ||
+      ext === "pages" ||
+      ext === "numbers" ||
+      ext === "keynote" ||
+      ext === "xps" ||
+      ext === "yml" ||
+      ext === "xml" ||
+      ext === "tex" ||
+      ext === "rtf" ||
+      ext === "odt" ||
+      ext === "pptx" ||
+      ext === "ppt" ||
+      ext === "xlsx" ||
+      ext === "xls" ||
+      ext === "ods" ||
+      ext === "odp" ||
+      ext === "epub" ||
+      ext === "mobi" ||
+      ext === "azw" ||
+      ext === "fb2" ||
+      ext === "js" ||
+      ext === "jsx" ||
+      ext === "mjs" ||
+      ext === "cjs" ||
+      ext === "ts" ||
+      ext === "tsx" ||
+      ext === "mts" ||
+      ext === "cts" ||
+      ext === "py" ||
+      ext === "java" ||
+      ext === "cpp" ||
+      ext === "c" ||
+      ext === "cs" ||
+      ext === "go" ||
+      ext === "rs" ||
+      ext === "rb" ||
+      ext === "swift" ||
+      ext === "sql" ||
+      ext === "php" ||
+      ext === "sh" ||
+      ext === "toml"
+    );
+  }
+
+  public isAudioExt(ext: string) {
+    return (
+      ext === "mp3" ||
+      ext === "aac" ||
+      ext === "ogg" ||
+      ext === "opus" ||
+      ext === "wma" ||
+      ext === "m4a" || // music/general audio
+      ext === "m4b" || // audiobooks
+      ext === "m4p" || // protected/DRM audio (iTunes Store)
+      ext === "m4r" || // iPhone ringtones
+      ext === "amr" ||
+      ext === "flac" ||
+      ext === "alac" ||
+      ext === "ape" ||
+      ext === "wv" ||
+      ext === "tta" ||
+      ext === "wav" ||
+      ext === "aiff" ||
+      ext === "pcm" ||
+      ext === "dsd" ||
+      ext === "mka" ||
+      ext === "ac3" ||
+      ext === "dts" ||
+      ext === "webm" ||
+      ext === "m3u8" ||
+      ext === "weba" ||
+      ext === "oga"
+    );
+  }
+
+  public isVideoExt(ext: string) {
+    return (
+      ext === "mp4" ||
+      ext === "mkv" ||
+      ext === "webm" ||
+      ext === "mov" ||
+      ext === "ogv" ||
+      ext === "avi" ||
+      ext === "flv" ||
+      ext === "3gpp" ||
+      ext === "3gp" ||
+      ext === "wmv" ||
+      ext === "m4v" ||
+      ext === "mpeg" ||
+      ext === "mpg" ||
+      ext === "vob" ||
+      ext === "ts" ||
+      ext === "mts" ||
+      ext === "m2ts" ||
+      ext === "mxf"
+    );
+  }
 
   public isSupportedType(
     type: "IMAGE" | "DOCUMENT" | "VIDEO" | "AUDIO" | "UNKNOWN",
     ext: string
   ) {
-    switch (type) {
-      case "IMAGE": {
-        if (
-          [
-            "apng",
-            "png",
-            "jpeg",
-            "jpg",
-            "heic",
-            "heif",
-            "svg",
-            "ico",
-            "gif",
-            "bmp",
-            "webp",
-            "avif",
-            "tiff",
-            "tif"
-          ].includes(ext)
-        ) {
-          return true;
-        } else return false;
+    let o: VideoExt | AudioExt | ImageExt | DocumentExt | "unknown";
+    if (type === "AUDIO") {
+      if (this.isAudioExt(ext)) {
+        o = ext;
+      } else {
+        o = "unknown";
       }
-      case "DOCUMENT": {
-        if (
-          [
-            "pdf",
-            "docx",
-            "doc",
-            "md",
-            "txt",
-            "csv",
-            "tsv",
-            "json",
-            "ndjson",
-            "jsonl",
-            "yaml",
-            "htm",
-            "html",
-            "mhtml",
-            "pages",
-            "numbers",
-            "keynote",
-            "xps",
-            "yml",
-            "xml",
-            "tex",
-            "rtf",
-            "odt",
-            "pptx",
-            "ppt",
-            "xlsx",
-            "xls",
-            "ods",
-            "odp",
-            "epub",
-            "mobi",
-            "azw",
-            "fb2",
-            "js",
-            "jsx",
-            "mjs",
-            "cjs",
-            "ts",
-            "tsx",
-            "mts",
-            "cts",
-            "py",
-            "java",
-            "cpp",
-            "c",
-            "cs",
-            "go",
-            "rs",
-            "rb",
-            "swift",
-            "sql",
-            "php",
-            "sh",
-            "toml"
-          ].includes(ext)
-        ) {
-          return true;
-        } else return false;
+    } else if (type === "DOCUMENT") {
+      if (this.isDocumentExt(ext)) {
+        o = ext;
+      } else {
+        o = "unknown";
       }
-      case "AUDIO": {
-        if (
-          [
-            "mp3",
-            "aac",
-            "ogg",
-            "opus",
-            "wma",
-            "m4a", // music/general audio
-            "m4b", // audiobooks
-            "m4p", // protected/DRM audio (iTunes Store)
-            "m4r", // iPhone ringtones
-            "amr",
-            "flac",
-            "alac",
-            "ape",
-            "wv",
-            "tta",
-            "wav",
-            "aiff",
-            "pcm",
-            "dsd",
-            "mka",
-            "ac3",
-            "dts",
-            "webm",
-            "m3u8",
-            "weba",
-            "oga"
-          ].includes(ext)
-        ) {
-          return true;
-        } else return false;
+    } else if (type === "IMAGE") {
+      if (this.isImageExt(ext)) {
+        o = ext;
+      } else {
+        o = "unknown";
       }
-      case "VIDEO": {
-        if (["mp4", "mkv", "webm", "mov", "ogv", "avi"].includes(ext)) {
-          return true;
-        } else return false;
+    } else if (type === "VIDEO") {
+      if (this.isVideoExt(ext)) {
+        o = ext;
+      } else {
+        o = "unknown";
       }
-      case "UNKNOWN":
-      default: {
-        return false;
-      }
+    } else {
+      o = "unknown";
     }
+    return o;
   }
 
   public chunkArray<T extends number>(arr: string[], maxChunkLength: T) {

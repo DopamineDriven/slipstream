@@ -59,3 +59,5 @@ docs/*
 infra/dkim.sh
 result.md
 architectural-decisions/memory-store/dev-probe/direct/*
+architectural-decisions/resume/2026-11-28.md
+architectural-decisions/attachment-normalization/reference/

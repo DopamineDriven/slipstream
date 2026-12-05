@@ -590,16 +590,15 @@ export class AnthropicVectorStoreWorkup extends AnthropicWorkup {
     messages: msgs,
     userId,
     apiKey,
-    container = undefined,
+    container,
     keyId,
     max_tokens,
     model: m,
     systemPrompt,
-    temperature,
-    topP,
     user_location
   }: MessageInputParams) {
-    const model = this.handleModel(m);
+    if (!m || !this.prisma.roster.filterForAnthropic(m)) throw new Error("non anothropic model used");
+    const model = m;
 
     const keyFingerprint = keyId ?? "server";
 
@@ -625,8 +624,6 @@ export class AnthropicVectorStoreWorkup extends AnthropicWorkup {
         max_tokens: maxTokens,
         stream: true,
         thinking,
-        top_p: topP,
-        temperature,
         system,
         container,
         model,

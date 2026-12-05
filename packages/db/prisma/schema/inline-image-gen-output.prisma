@@ -10,8 +10,8 @@ model InlineImageGenOutput {
   /// 0-based, up to 4 total per series (0 through 3, eg, PARTIAL, PARTIAL, PARTIAL, FINAL)
   seriesOrdinal     Int
   attachmentId      String     @unique
-  width             Int
-  height            Int
+  width             Float
+  height            Float
   mime              String
   ext               String
   revisedPrompt     String?

@@ -63,8 +63,7 @@ const MODEL_ASPECT_RATIOS = new Map<
   readonly GrokImageSettings["aspectRatio"][]
 >([
   ["grok-imagine-image-2.0", GROK_2_ASPECT_RATIOS],
-  ["grok-imagine-image", GROK_ASPECT_RATIOS],
-  ["grok-imagine-image-quality", GROK_ASPECT_RATIOS]
+  ["grok-imagine-image", GROK_ASPECT_RATIOS]
 ]);
 
 export const GROK_QUALITIES = ["1k", "2k"] satisfies GrokImagineQualityUnion[];
@@ -82,7 +81,6 @@ const MODEL_QUALITIES = new Map<
   readonly GrokImageSettings["quality"][]
 >([
   ["grok-imagine-image-2.0", GROK_2_QUALITIES],
-  ["grok-imagine-image-quality", GROK_2_QUALITIES],
   ["grok-imagine-image", GROK_QUALITIES]
 ]);
 
@@ -93,8 +91,7 @@ const GROK_DEFAULTS = {
 
 const MODEL_DEFAULTS = new Map<GrokImgModelId, GrokImageSettings>([
   ["grok-imagine-image-2.0", GROK_DEFAULTS],
-  ["grok-imagine-image", GROK_DEFAULTS],
-  ["grok-imagine-image-quality", GROK_DEFAULTS]
+  ["grok-imagine-image", GROK_DEFAULTS]
 ]);
 
 // module-level so a non-grok model gets a stable reference, not a fresh
@@ -145,7 +142,6 @@ export function useGrokImageSettings(modelId: string) {
         const quality =
           qualityOptions.find(option => option === q) ??
           defaultSettings.quality;
-        // eslint-disable-next-line react-hooks/set-state-in-effect
         setSettings({
           aspectRatio,
           quality

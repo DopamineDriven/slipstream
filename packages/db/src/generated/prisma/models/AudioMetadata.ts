@@ -299,7 +299,7 @@ export type AudioMetadataWhereInput = {
   NOT?: Prisma.AudioMetadataWhereInput | Prisma.AudioMetadataWhereInput[]
   attachmentId?: Prisma.StringFilter<"AudioMetadata"> | string
   format?: Prisma.StringFilter<"AudioMetadata"> | string
-  duration?: Prisma.IntFilter<"AudioMetadata"> | number
+  duration?: Prisma.FloatFilter<"AudioMetadata"> | number
   bitrate?: Prisma.IntNullableFilter<"AudioMetadata"> | number | null
   sampleRate?: Prisma.IntNullableFilter<"AudioMetadata"> | number | null
   channels?: Prisma.IntNullableFilter<"AudioMetadata"> | number | null
@@ -309,7 +309,7 @@ export type AudioMetadataWhereInput = {
   album?: Prisma.StringNullableFilter<"AudioMetadata"> | string | null
   year?: Prisma.IntNullableFilter<"AudioMetadata"> | number | null
   genre?: Prisma.StringNullableFilter<"AudioMetadata"> | string | null
-  waveformPeaks?: Prisma.IntNullableListFilter<"AudioMetadata">
+  waveformPeaks?: Prisma.FloatNullableListFilter<"AudioMetadata">
   createdAt?: Prisma.DateTimeFilter<"AudioMetadata"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"AudioMetadata"> | Date | string
   attachment?: Prisma.XOR<Prisma.AttachmentScalarRelationFilter, Prisma.AttachmentWhereInput>
@@ -340,7 +340,7 @@ export type AudioMetadataWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.AudioMetadataWhereInput[]
   NOT?: Prisma.AudioMetadataWhereInput | Prisma.AudioMetadataWhereInput[]
   format?: Prisma.StringFilter<"AudioMetadata"> | string
-  duration?: Prisma.IntFilter<"AudioMetadata"> | number
+  duration?: Prisma.FloatFilter<"AudioMetadata"> | number
   bitrate?: Prisma.IntNullableFilter<"AudioMetadata"> | number | null
   sampleRate?: Prisma.IntNullableFilter<"AudioMetadata"> | number | null
   channels?: Prisma.IntNullableFilter<"AudioMetadata"> | number | null
@@ -350,7 +350,7 @@ export type AudioMetadataWhereUniqueInput = Prisma.AtLeast<{
   album?: Prisma.StringNullableFilter<"AudioMetadata"> | string | null
   year?: Prisma.IntNullableFilter<"AudioMetadata"> | number | null
   genre?: Prisma.StringNullableFilter<"AudioMetadata"> | string | null
-  waveformPeaks?: Prisma.IntNullableListFilter<"AudioMetadata">
+  waveformPeaks?: Prisma.FloatNullableListFilter<"AudioMetadata">
   createdAt?: Prisma.DateTimeFilter<"AudioMetadata"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"AudioMetadata"> | Date | string
   attachment?: Prisma.XOR<Prisma.AttachmentScalarRelationFilter, Prisma.AttachmentWhereInput>
@@ -385,7 +385,7 @@ export type AudioMetadataScalarWhereWithAggregatesInput = {
   NOT?: Prisma.AudioMetadataScalarWhereWithAggregatesInput | Prisma.AudioMetadataScalarWhereWithAggregatesInput[]
   attachmentId?: Prisma.StringWithAggregatesFilter<"AudioMetadata"> | string
   format?: Prisma.StringWithAggregatesFilter<"AudioMetadata"> | string
-  duration?: Prisma.IntWithAggregatesFilter<"AudioMetadata"> | number
+  duration?: Prisma.FloatWithAggregatesFilter<"AudioMetadata"> | number
   bitrate?: Prisma.IntNullableWithAggregatesFilter<"AudioMetadata"> | number | null
   sampleRate?: Prisma.IntNullableWithAggregatesFilter<"AudioMetadata"> | number | null
   channels?: Prisma.IntNullableWithAggregatesFilter<"AudioMetadata"> | number | null
@@ -395,7 +395,7 @@ export type AudioMetadataScalarWhereWithAggregatesInput = {
   album?: Prisma.StringNullableWithAggregatesFilter<"AudioMetadata"> | string | null
   year?: Prisma.IntNullableWithAggregatesFilter<"AudioMetadata"> | number | null
   genre?: Prisma.StringNullableWithAggregatesFilter<"AudioMetadata"> | string | null
-  waveformPeaks?: Prisma.IntNullableListFilter<"AudioMetadata">
+  waveformPeaks?: Prisma.FloatNullableListFilter<"AudioMetadata">
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"AudioMetadata"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"AudioMetadata"> | Date | string
 }
@@ -438,7 +438,7 @@ export type AudioMetadataUncheckedCreateInput = {
 
 export type AudioMetadataUpdateInput = {
   format?: Prisma.StringFieldUpdateOperationsInput | string
-  duration?: Prisma.IntFieldUpdateOperationsInput | number
+  duration?: Prisma.FloatFieldUpdateOperationsInput | number
   bitrate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   sampleRate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   channels?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -457,7 +457,7 @@ export type AudioMetadataUpdateInput = {
 export type AudioMetadataUncheckedUpdateInput = {
   attachmentId?: Prisma.StringFieldUpdateOperationsInput | string
   format?: Prisma.StringFieldUpdateOperationsInput | string
-  duration?: Prisma.IntFieldUpdateOperationsInput | number
+  duration?: Prisma.FloatFieldUpdateOperationsInput | number
   bitrate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   sampleRate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   channels?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -492,7 +492,7 @@ export type AudioMetadataCreateManyInput = {
 
 export type AudioMetadataUpdateManyMutationInput = {
   format?: Prisma.StringFieldUpdateOperationsInput | string
-  duration?: Prisma.IntFieldUpdateOperationsInput | number
+  duration?: Prisma.FloatFieldUpdateOperationsInput | number
   bitrate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   sampleRate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   channels?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -510,7 +510,7 @@ export type AudioMetadataUpdateManyMutationInput = {
 export type AudioMetadataUncheckedUpdateManyInput = {
   attachmentId?: Prisma.StringFieldUpdateOperationsInput | string
   format?: Prisma.StringFieldUpdateOperationsInput | string
-  duration?: Prisma.IntFieldUpdateOperationsInput | number
+  duration?: Prisma.FloatFieldUpdateOperationsInput | number
   bitrate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   sampleRate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   channels?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -693,7 +693,7 @@ export type AudioMetadataUpdateToOneWithWhereWithoutAttachmentInput = {
 
 export type AudioMetadataUpdateWithoutAttachmentInput = {
   format?: Prisma.StringFieldUpdateOperationsInput | string
-  duration?: Prisma.IntFieldUpdateOperationsInput | number
+  duration?: Prisma.FloatFieldUpdateOperationsInput | number
   bitrate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   sampleRate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   channels?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -710,7 +710,7 @@ export type AudioMetadataUpdateWithoutAttachmentInput = {
 
 export type AudioMetadataUncheckedUpdateWithoutAttachmentInput = {
   format?: Prisma.StringFieldUpdateOperationsInput | string
-  duration?: Prisma.IntFieldUpdateOperationsInput | number
+  duration?: Prisma.FloatFieldUpdateOperationsInput | number
   bitrate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   sampleRate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   channels?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1260,7 +1260,7 @@ export interface Prisma__AudioMetadataClient<T, Null = never, ExtArgs extends ru
 export interface AudioMetadataFieldRefs {
   readonly attachmentId: Prisma.FieldRef<"AudioMetadata", 'String'>
   readonly format: Prisma.FieldRef<"AudioMetadata", 'String'>
-  readonly duration: Prisma.FieldRef<"AudioMetadata", 'Int'>
+  readonly duration: Prisma.FieldRef<"AudioMetadata", 'Float'>
   readonly bitrate: Prisma.FieldRef<"AudioMetadata", 'Int'>
   readonly sampleRate: Prisma.FieldRef<"AudioMetadata", 'Int'>
   readonly channels: Prisma.FieldRef<"AudioMetadata", 'Int'>
@@ -1270,7 +1270,7 @@ export interface AudioMetadataFieldRefs {
   readonly album: Prisma.FieldRef<"AudioMetadata", 'String'>
   readonly year: Prisma.FieldRef<"AudioMetadata", 'Int'>
   readonly genre: Prisma.FieldRef<"AudioMetadata", 'String'>
-  readonly waveformPeaks: Prisma.FieldRef<"AudioMetadata", 'Int[]'>
+  readonly waveformPeaks: Prisma.FieldRef<"AudioMetadata", 'Float[]'>
   readonly createdAt: Prisma.FieldRef<"AudioMetadata", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"AudioMetadata", 'DateTime'>
 }

@@ -1,0 +1,929 @@
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
+import { VideoGenValidation } from "@/provider-validation/index.ts";
+import type { AIChatRequestVideoGenFields } from "@slipstream/types";
+
+const p = new VideoGenValidation();
+
+describe("isVideoGenModel", () => {
+  it("should return true for grok-imagine-video", {}, () => {
+    assert.equal(p.isVideoGenModel("grok-imagine-video"), true);
+  });
+  it("should return true for grok-imagine-video-1.5", {}, () => {
+    assert.equal(p.isVideoGenModel("grok-imagine-video-1.5"), true);
+  });
+  it("should return true for grok-imagine-video-1.5-lite", {}, () => {
+    assert.equal(p.isVideoGenModel("grok-imagine-video-1.5-lite"), true);
+  });
+  it("should return true for gemini-omni-1.1-flash", {}, () => {
+    assert.equal(p.isVideoGenModel("gemini-omni-1.1-flash"), true);
+  });
+  it("should return true for gemini-omni-flash-preview", {}, () => {
+    assert.equal(p.isVideoGenModel("gemini-omni-flash-preview"), true);
+  });
+  it(
+    "should return false for grok-imagine-image (image gen, not video)",
+    {},
+    () => {
+      assert.equal(p.isVideoGenModel("grok-imagine-image"), false);
+    }
+  );
+  it(
+    "should return false for gemini-3.1-flash-image-preview (🍌, not video)",
+    {},
+    () => {
+      assert.equal(p.isVideoGenModel("gemini-3.1-flash-image-preview"), false);
+    }
+  );
+  it("should return false for gpt-5.4", {}, () => {
+    assert.equal(p.isVideoGenModel("gpt-5.4"), false);
+  });
+  it("should return false for claude-opus-4-6", {}, () => {
+    assert.equal(p.isVideoGenModel("claude-opus-4-6"), false);
+  });
+});
+
+describe("isGrokVideoGenModel / isGeminiVideoGenModel", () => {
+  it("should split the five ids by provider", {}, () => {
+    assert.equal(p.isGrokVideoGenModel("grok-imagine-video-1.5-lite"), true);
+    assert.equal(p.isGrokVideoGenModel("gemini-omni-1.1-flash"), false);
+    assert.equal(p.isGeminiVideoGenModel("gemini-omni-flash-preview"), true);
+    assert.equal(p.isGeminiVideoGenModel("grok-imagine-video"), false);
+  });
+});
+
+describe("handleAspectRatio", () => {
+  it("should return 21:9 for grok-imagine-video-1.5 with 21:9 set", {}, () => {
+    assert.equal(p.handleAspectRatio("grok-imagine-video-1.5", "21:9"), "21:9");
+  });
+  it("should return 5:2 for grok-imagine-video with 5:2 set", {}, () => {
+    assert.equal(p.handleAspectRatio("grok-imagine-video", "5:2"), "5:2");
+  });
+  it(
+    "should return 16:9 for grok-imagine-video-1.5-lite with no arg",
+    {},
+    () => {
+      assert.equal(p.handleAspectRatio("grok-imagine-video-1.5-lite"), "16:9");
+    }
+  );
+  it("should return 9:16 for gemini-omni-1.1-flash with 9:16 set", {}, () => {
+    assert.equal(p.handleAspectRatio("gemini-omni-1.1-flash", "9:16"), "9:16");
+  });
+  it(
+    "should fall back to 16:9 for gemini-omni-flash-preview with 21:9 set (grok-only ratio)",
+    {},
+    () => {
+      assert.equal(
+        p.handleAspectRatio("gemini-omni-flash-preview", "21:9"),
+        "16:9"
+      );
+    }
+  );
+  it("should fall back to 16:9 for grok-imagine-video with 7:3 set", {}, () => {
+    assert.equal(p.handleAspectRatio("grok-imagine-video", "7:3"), "16:9");
+  });
+  it("should return undefined for gpt-5.4 (not a video gen model)", {}, () => {
+    assert.equal(p.handleAspectRatio("gpt-5.4", "16:9"), undefined);
+  });
+});
+
+describe("handleResolution", () => {
+  it("should return 4k for gemini-omni-1.1-flash with 4k set", {}, () => {
+    assert.equal(p.handleResolution("gemini-omni-1.1-flash", "4k"), "4k");
+  });
+  it(
+    "should return 360p for gemini-omni-flash-preview with 360p set",
+    {},
+    () => {
+      assert.equal(
+        p.handleResolution("gemini-omni-flash-preview", "360p"),
+        "360p"
+      );
+    }
+  );
+  it(
+    "should fall back to 1080p for gemini-omni-1.1-flash with 480p set (grok-only tier)",
+    {},
+    () => {
+      assert.equal(p.handleResolution("gemini-omni-1.1-flash", "480p"), "1080p");
+    }
+  );
+  it(
+    "should fall back to 720p for grok-imagine-video with 1080p set (classic caps at 720p)",
+    {},
+    () => {
+      assert.equal(p.handleResolution("grok-imagine-video", "1080p"), "720p");
+    }
+  );
+  it("should return 480p for grok-imagine-video with 480p set", {}, () => {
+    assert.equal(p.handleResolution("grok-imagine-video", "480p"), "480p");
+  });
+  it(
+    "should return 1080p for grok-imagine-video-1.5 with 1080p set",
+    {},
+    () => {
+      assert.equal(
+        p.handleResolution("grok-imagine-video-1.5", "1080p"),
+        "1080p"
+      );
+    }
+  );
+  it(
+    "should return 1080p for grok-imagine-video-1.5-lite with 1080p set",
+    {},
+    () => {
+      assert.equal(
+        p.handleResolution("grok-imagine-video-1.5-lite", "1080p"),
+        "1080p"
+      );
+    }
+  );
+  it("should return 1080p for grok-imagine-video-1.5 with no arg", {}, () => {
+    assert.equal(p.handleResolution("grok-imagine-video-1.5"), "1080p");
+  });
+  it("should return 720p for grok-imagine-video with no arg (classic stays 720p)", {}, () => {
+    assert.equal(p.handleResolution("grok-imagine-video"), "720p");
+  });
+  it("should return 1080p for gemini-omni-flash-preview with no arg", {}, () => {
+    assert.equal(p.handleResolution("gemini-omni-flash-preview"), "1080p");
+  });
+  it("should return undefined for grok-imagine-image", {}, () => {
+    assert.equal(p.handleResolution("grok-imagine-image", "720p"), undefined);
+  });
+});
+
+describe("handleResolutionR2V", () => {
+  it(
+    "should cap grok-imagine-video-1.5 at 720p when 1080p is set (reference generation)",
+    {},
+    () => {
+      assert.equal(
+        p.handleResolutionR2V("grok-imagine-video-1.5", "1080p"),
+        "720p"
+      );
+    }
+  );
+  it("should return 480p for grok-imagine-video-1.5 with 480p set", {}, () => {
+    assert.equal(
+      p.handleResolutionR2V("grok-imagine-video-1.5", "480p"),
+      "480p"
+    );
+  });
+  it("should return 720p for grok-imagine-video with 720p set", {}, () => {
+    assert.equal(p.handleResolutionR2V("grok-imagine-video", "720p"), "720p");
+  });
+  it(
+    "should return undefined for grok-imagine-video-1.5-lite (no reference inputs)",
+    {},
+    () => {
+      assert.equal(
+        p.handleResolutionR2V("grok-imagine-video-1.5-lite", "720p"),
+        undefined
+      );
+    }
+  );
+  it(
+    "should return 4k for gemini-omni-1.1-flash with 4k set (no omni cap)",
+    {},
+    () => {
+      assert.equal(p.handleResolutionR2V("gemini-omni-1.1-flash", "4k"), "4k");
+    }
+  );
+});
+
+describe("handleResolutionExtension", () => {
+  it("should return 480p for grok-imagine-video with 480p set", {}, () => {
+    assert.equal(
+      p.handleResolutionExtension("grok-imagine-video", "480p"),
+      "480p"
+    );
+  });
+  it("should return 720p for grok-imagine-video with no arg", {}, () => {
+    assert.equal(p.handleResolutionExtension("grok-imagine-video"), "720p");
+  });
+  it(
+    "should return undefined for grok-imagine-video-1.5 (extensions are classic only)",
+    {},
+    () => {
+      assert.equal(
+        p.handleResolutionExtension("grok-imagine-video-1.5", "720p"),
+        undefined
+      );
+    }
+  );
+  it("should return undefined for grok-imagine-video-1.5-lite", {}, () => {
+    assert.equal(
+      p.handleResolutionExtension("grok-imagine-video-1.5-lite", "720p"),
+      undefined
+    );
+  });
+  it(
+    "should return 1080p for gemini-omni-flash-preview with 1080p set",
+    {},
+    () => {
+      assert.equal(
+        p.handleResolutionExtension("gemini-omni-flash-preview", "1080p"),
+        "1080p"
+      );
+    }
+  );
+});
+
+describe("handleDuration", () => {
+  it("should return 10 for gemini-omni-1.1-flash with no arg", {}, () => {
+    assert.equal(p.handleDuration("gemini-omni-1.1-flash"), 10);
+  });
+  it("should return 3 for gemini-omni-flash-preview with 3 set", {}, () => {
+    assert.equal(p.handleDuration("gemini-omni-flash-preview", 3), 3);
+  });
+  it(
+    "should fall back to 10 for gemini-omni-1.1-flash with 2 set (min is 3)",
+    {},
+    () => {
+      assert.equal(p.handleDuration("gemini-omni-1.1-flash", 2), 10);
+    }
+  );
+  it(
+    "should fall back to 10 for gemini-omni-1.1-flash with 11 set (max is 10)",
+    {},
+    () => {
+      assert.equal(p.handleDuration("gemini-omni-1.1-flash", 11), 10);
+    }
+  );
+  it("should return 15 for grok-imagine-video with no arg", {}, () => {
+    assert.equal(p.handleDuration("grok-imagine-video"), 15);
+  });
+  it("should return 1 for grok-imagine-video-1.5-lite with 1 set", {}, () => {
+    assert.equal(p.handleDuration("grok-imagine-video-1.5-lite", 1), 1);
+  });
+  it("should return 15 for grok-imagine-video-1.5 with 15 set", {}, () => {
+    assert.equal(p.handleDuration("grok-imagine-video-1.5", 15), 15);
+  });
+  it(
+    "should fall back to 15 for grok-imagine-video-1.5 with 16 set",
+    {},
+    () => {
+      assert.equal(p.handleDuration("grok-imagine-video-1.5", 16), 15);
+    }
+  );
+  it("should fall back to 15 for grok-imagine-video with 0 set", {}, () => {
+    assert.equal(p.handleDuration("grok-imagine-video", 0), 15);
+  });
+  it("should return undefined for gpt-5.4", {}, () => {
+    assert.equal(p.handleDuration("gpt-5.4", 8), undefined);
+  });
+});
+
+describe("handleDurationR2V", () => {
+  it(
+    "should cap grok-imagine-video at 10 when 12 is set (classic reference generation)",
+    {},
+    () => {
+      assert.equal(p.handleDurationR2V("grok-imagine-video", 12), 10);
+    }
+  );
+  it("should return 7 for grok-imagine-video with 7 set", {}, () => {
+    assert.equal(p.handleDurationR2V("grok-imagine-video", 7), 7);
+  });
+  it(
+    "should return 15 for grok-imagine-video-1.5 with 15 set (no 1.5 cap)",
+    {},
+    () => {
+      assert.equal(p.handleDurationR2V("grok-imagine-video-1.5", 15), 15);
+    }
+  );
+  it("should return 15 for grok-imagine-video-1.5 with no arg", {}, () => {
+    assert.equal(p.handleDurationR2V("grok-imagine-video-1.5"), 15);
+  });
+  it("should return undefined for grok-imagine-video-1.5-lite", {}, () => {
+    assert.equal(
+      p.handleDurationR2V("grok-imagine-video-1.5-lite", 5),
+      undefined
+    );
+  });
+  it("should return 8 for gemini-omni-1.1-flash with 8 set", {}, () => {
+    assert.equal(p.handleDurationR2V("gemini-omni-1.1-flash", 8), 8);
+  });
+});
+
+describe("handleDurationExtension", () => {
+  it("should return 6 for grok-imagine-video with 6 set", {}, () => {
+    assert.equal(p.handleDurationExtension("grok-imagine-video", 6), 6);
+  });
+  it("should return 10 for grok-imagine-video with no arg", {}, () => {
+    assert.equal(p.handleDurationExtension("grok-imagine-video"), 10);
+  });
+  it(
+    "should fall back to 10 for grok-imagine-video with 1 set (min is 2)",
+    {},
+    () => {
+      assert.equal(p.handleDurationExtension("grok-imagine-video", 1), 10);
+    }
+  );
+  it(
+    "should fall back to 10 for grok-imagine-video with 11 set (max is 10)",
+    {},
+    () => {
+      assert.equal(p.handleDurationExtension("grok-imagine-video", 11), 10);
+    }
+  );
+  it("should return undefined for grok-imagine-video-1.5", {}, () => {
+    assert.equal(
+      p.handleDurationExtension("grok-imagine-video-1.5", 6),
+      undefined
+    );
+  });
+  it("should return undefined for grok-imagine-video-1.5-lite", {}, () => {
+    assert.equal(
+      p.handleDurationExtension("grok-imagine-video-1.5-lite", 6),
+      undefined
+    );
+  });
+  it("should return 5 for gemini-omni-flash-preview with 5 set", {}, () => {
+    assert.equal(p.handleDurationExtension("gemini-omni-flash-preview", 5), 5);
+  });
+  it("should fall back to 10 for gemini-omni-1.1-flash with 12 set", {}, () => {
+    assert.equal(p.handleDurationExtension("gemini-omni-1.1-flash", 12), 10);
+  });
+});
+
+describe("modelToDuration", () => {
+  it(
+    "should route reference_to_video to the R2V cap (grok-imagine-video, 12 → 10)",
+    {},
+    () => {
+      assert.equal(
+        p.modelToDuration("grok-imagine-video", 12, "reference_to_video"),
+        10
+      );
+    }
+  );
+  it(
+    "should route extend to the extension range (grok-imagine-video, 4 → 4)",
+    {},
+    () => {
+      assert.equal(p.modelToDuration("grok-imagine-video", 4, "extend"), 4);
+    }
+  );
+  it(
+    "should route text_to_video to the generate range (grok-imagine-video, 12 → 12)",
+    {},
+    () => {
+      assert.equal(
+        p.modelToDuration("grok-imagine-video", 12, "text_to_video"),
+        12
+      );
+    }
+  );
+  it(
+    "should route image_to_video to the generate default (grok-imagine-video-1.5 → 15)",
+    {},
+    () => {
+      assert.equal(
+        p.modelToDuration(
+          "grok-imagine-video-1.5",
+          undefined,
+          "image_to_video"
+        ),
+        15
+      );
+    }
+  );
+  it(
+    "should route an omitted task to the generate default (gemini-omni-1.1-flash → 10)",
+    {},
+    () => {
+      assert.equal(p.modelToDuration("gemini-omni-1.1-flash"), 10);
+    }
+  );
+  it(
+    "should return undefined for grok-imagine-video-1.5-lite on reference_to_video",
+    {},
+    () => {
+      assert.equal(
+        p.modelToDuration(
+          "grok-imagine-video-1.5-lite",
+          5,
+          "reference_to_video"
+        ),
+        undefined
+      );
+    }
+  );
+});
+
+describe("handleReferenceImageCount", () => {
+  it("should return 14 for grok-imagine-video-1.5 with 14 set", {}, () => {
+    assert.equal(p.handleReferenceImageCount("grok-imagine-video-1.5", 14), 14);
+  });
+  it(
+    "should return undefined for grok-imagine-video-1.5 with 15 set",
+    {},
+    () => {
+      assert.equal(
+        p.handleReferenceImageCount("grok-imagine-video-1.5", 15),
+        undefined
+      );
+    }
+  );
+  it("should return 7 for grok-imagine-video with 7 set", {}, () => {
+    assert.equal(p.handleReferenceImageCount("grok-imagine-video", 7), 7);
+  });
+  it("should return undefined for grok-imagine-video with 8 set", {}, () => {
+    assert.equal(
+      p.handleReferenceImageCount("grok-imagine-video", 8),
+      undefined
+    );
+  });
+  it(
+    "should return undefined for grok-imagine-video-1.5-lite with 1 set (no references)",
+    {},
+    () => {
+      assert.equal(
+        p.handleReferenceImageCount("grok-imagine-video-1.5-lite", 1),
+        undefined
+      );
+    }
+  );
+  it("should return 10 for gemini-omni-1.1-flash with 10 set", {}, () => {
+    assert.equal(p.handleReferenceImageCount("gemini-omni-1.1-flash", 10), 10);
+  });
+  it(
+    "should return undefined for gemini-omni-flash-preview with 11 set",
+    {},
+    () => {
+      assert.equal(
+        p.handleReferenceImageCount("gemini-omni-flash-preview", 11),
+        undefined
+      );
+    }
+  );
+  it(
+    "should return undefined for grok-imagine-video-1.5 with 0 set",
+    {},
+    () => {
+      assert.equal(
+        p.handleReferenceImageCount("grok-imagine-video-1.5", 0),
+        undefined
+      );
+    }
+  );
+  it(
+    "should return undefined for grok-imagine-video-1.5 with no arg",
+    {},
+    () => {
+      assert.equal(
+        p.handleReferenceImageCount("grok-imagine-video-1.5"),
+        undefined
+      );
+    }
+  );
+  it("should return undefined for gpt-5.4", {}, () => {
+    assert.equal(p.handleReferenceImageCount("gpt-5.4", 3), undefined);
+  });
+});
+
+describe("handleReferenceVideoCount", () => {
+  it(
+    "should return 1 for grok-imagine-video with 1 set (the edit / extend source)",
+    {},
+    () => {
+      assert.equal(p.handleReferenceVideoCount("grok-imagine-video", 1), 1);
+    }
+  );
+  it("should return undefined for grok-imagine-video with 2 set", {}, () => {
+    assert.equal(
+      p.handleReferenceVideoCount("grok-imagine-video", 2),
+      undefined
+    );
+  });
+  it(
+    "should return undefined for grok-imagine-video-1.5 with 1 set",
+    {},
+    () => {
+      assert.equal(
+        p.handleReferenceVideoCount("grok-imagine-video-1.5", 1),
+        undefined
+      );
+    }
+  );
+  it(
+    "should return undefined for grok-imagine-video-1.5-lite with 1 set",
+    {},
+    () => {
+      assert.equal(
+        p.handleReferenceVideoCount("grok-imagine-video-1.5-lite", 1),
+        undefined
+      );
+    }
+  );
+  it("should return 3 for gemini-omni-1.1-flash with 3 set", {}, () => {
+    assert.equal(p.handleReferenceVideoCount("gemini-omni-1.1-flash", 3), 3);
+  });
+  it(
+    "should return undefined for gemini-omni-flash-preview with 4 set",
+    {},
+    () => {
+      assert.equal(
+        p.handleReferenceVideoCount("gemini-omni-flash-preview", 4),
+        undefined
+      );
+    }
+  );
+  it("should return undefined for gemini-omni-1.1-flash with 0 set", {}, () => {
+    assert.equal(
+      p.handleReferenceVideoCount("gemini-omni-1.1-flash", 0),
+      undefined
+    );
+  });
+});
+
+describe("handleKeyframesCount", () => {
+  it("should return 4 for grok-imagine-video-1.5 with 4 set", {}, () => {
+    assert.equal(p.handleKeyframesCount("grok-imagine-video-1.5", 4), 4);
+  });
+  it(
+    "should return undefined for grok-imagine-video-1.5 with 5 set",
+    {},
+    () => {
+      assert.equal(
+        p.handleKeyframesCount("grok-imagine-video-1.5", 5),
+        undefined
+      );
+    }
+  );
+  it(
+    "should return undefined for grok-imagine-video with 1 set (1.5 only)",
+    {},
+    () => {
+      assert.equal(p.handleKeyframesCount("grok-imagine-video", 1), undefined);
+    }
+  );
+  it("should return undefined for gemini-omni-1.1-flash with 1 set", {}, () => {
+    assert.equal(p.handleKeyframesCount("gemini-omni-1.1-flash", 1), undefined);
+  });
+});
+
+describe("handleReferenceAudiosCount", () => {
+  it("should return 3 for grok-imagine-video-1.5 with 3 set", {}, () => {
+    assert.equal(p.handleReferenceAudiosCount("grok-imagine-video-1.5", 3), 3);
+  });
+  it(
+    "should return undefined for grok-imagine-video-1.5 with 4 set",
+    {},
+    () => {
+      assert.equal(
+        p.handleReferenceAudiosCount("grok-imagine-video-1.5", 4),
+        undefined
+      );
+    }
+  );
+  it(
+    "should return undefined for grok-imagine-video with 1 set (1.5 only)",
+    {},
+    () => {
+      assert.equal(
+        p.handleReferenceAudiosCount("grok-imagine-video", 1),
+        undefined
+      );
+    }
+  );
+});
+
+describe("isValidVoiceId", () => {
+  it("should return true for ara", {}, () => {
+    assert.equal(p.isValidVoiceId("ara"), true);
+  });
+  it("should return true for zigel", {}, () => {
+    assert.equal(p.isValidVoiceId("zigel"), true);
+  });
+  it("should return false for bob", {}, () => {
+    assert.equal(p.isValidVoiceId("bob"), false);
+  });
+});
+
+describe("isValid* unions", () => {
+  it(
+    "isValidAspectRatio should accept 21:9 (grok) and 9:16 (both), reject 7:3",
+    {},
+    () => {
+      assert.equal(p.isValidAspectRatio("21:9"), true);
+      assert.equal(p.isValidAspectRatio("9:16"), true);
+      assert.equal(p.isValidAspectRatio("7:3"), false);
+    }
+  );
+  it("isValidResolution should accept 360p, 480p and 4k, reject 2k", {}, () => {
+    assert.equal(p.isValidResolution("360p"), true);
+    assert.equal(p.isValidResolution("480p"), true);
+    assert.equal(p.isValidResolution("4k"), true);
+    assert.equal(p.isValidResolution("2k"), false);
+  });
+  it("isValidDuration should accept 1 and 15, reject 0 and 16", {}, () => {
+    assert.equal(p.isValidDuration(1), true);
+    assert.equal(p.isValidDuration(15), true);
+    assert.equal(p.isValidDuration(0), false);
+    assert.equal(p.isValidDuration(16), false);
+  });
+  it(
+    "isValidDurationR2V should accept 15 (1.5 keeps its range), reject 16",
+    {},
+    () => {
+      assert.equal(p.isValidDurationR2V(15), true);
+      assert.equal(p.isValidDurationR2V(16), false);
+    }
+  );
+  it(
+    "isValidDurationExtension should accept 2 (grok) and 3 (both), reject 1 and 11",
+    {},
+    () => {
+      assert.equal(p.isValidDurationExtension(2), true);
+      assert.equal(p.isValidDurationExtension(3), true);
+      assert.equal(p.isValidDurationExtension(1), false);
+      assert.equal(p.isValidDurationExtension(11), false);
+    }
+  );
+});
+
+const t2v = { intent: "text_to_video", setIntent: true } satisfies AIChatRequestVideoGenFields;
+const r2vOneImage = {
+  intent: "reference_to_video",
+  setIntent: true,
+  imageRefs: ["img_a"]
+} satisfies AIChatRequestVideoGenFields;
+const extendClassic = {
+  intent: "extend",
+  setIntent: true,
+  sourceVideoAttachmentId: "vid_a"
+} satisfies AIChatRequestVideoGenFields;
+const editClip = {
+  intent: "edit",
+  setIntent: true,
+  sourceVideoAttachmentId: "vid_a"
+} satisfies AIChatRequestVideoGenFields;
+
+describe("arToFloat", () => {
+  it("should map the nine labels to width / height", {}, () => {
+    assert.equal(Object.keys(p.arToFloat).length, 9);
+    assert.equal(p.arToFloat["16:9"], 1.77778);
+    assert.equal(p.arToFloat["9:16"], 0.5625);
+    assert.equal(p.arToFloat["1:1"], 1.0);
+  });
+});
+
+describe("getVideoGenJobCounts", () => {
+  it("should return all zeros when no fields are sent", {}, () => {
+    assert.deepEqual(p.getVideoGenJobCounts(undefined), {
+      audioRefs: 0,
+      firstFrame: 0,
+      imageRefs: 0,
+      keyframes: 0,
+      lastFrame: 0,
+      sourceImage: 0,
+      sourceVideo: 0,
+      videoRefs: 0
+    });
+  });
+  it("should count lists by length and singles as 0 | 1", {}, () => {
+    const counts = p.getVideoGenJobCounts({
+      intent: "reference_to_video",
+      setIntent: true,
+      imageRefs: ["a", "b", "c"],
+      keyframes: [
+        { attachmentId: "k1", timestamp_s: 1.333 },
+        { attachmentId: "k2", timestamp_s: 2.667 }
+      ],
+      sourceVideoAttachmentId: "vid_a",
+      firstFrameAttachmentId: "img_f"
+    });
+    assert.equal(counts.imageRefs, 3);
+    assert.equal(counts.keyframes, 2);
+    assert.equal(counts.sourceVideo, 1);
+    assert.equal(counts.firstFrame, 1);
+    assert.equal(counts.lastFrame, 0);
+    assert.equal(counts.audioRefs, 0);
+    assert.equal(counts.videoRefs, 0);
+    assert.equal(counts.sourceImage, 0);
+  });
+});
+
+describe("getRouting", () => {
+  it("text_to_video with no inputs is T2V and consistent", {}, () => {
+    const r = p.getRouting(p.getVideoGenJobCounts(t2v), "text_to_video");
+    assert.equal(r.isT2V, true);
+    assert.equal(r.isConsistent, true);
+  });
+  it("text_to_video with an image ref is inconsistent (every flag false)", {}, () => {
+    const r = p.getRouting(
+      p.getVideoGenJobCounts({ ...t2v, imageRefs: ["img_a"] }),
+      "text_to_video"
+    );
+    assert.equal(r.isT2V, false);
+    assert.equal(r.isR2V, false);
+    assert.equal(r.isConsistent, false);
+  });
+  it("image_to_video needs a still (source image or first frame)", {}, () => {
+    const withStill = p.getRouting(
+      p.getVideoGenJobCounts({ intent: "image_to_video", setIntent: true, sourceImageAttachmentId: "img_a" }),
+      "image_to_video"
+    );
+    const without = p.getRouting(p.getVideoGenJobCounts(t2v), "image_to_video");
+    assert.equal(withStill.isI2V, true);
+    assert.equal(without.isI2V, false);
+    assert.equal(without.isConsistent, false);
+  });
+  it("reference_to_video needs at least one reference input (a last frame counts)", {}, () => {
+    const lastFrameOnly = p.getRouting(
+      p.getVideoGenJobCounts({ intent: "reference_to_video", setIntent: true, lastFrameAttachmentId: "img_l" }),
+      "reference_to_video"
+    );
+    assert.equal(lastFrameOnly.isR2V, true);
+    assert.equal(p.getRouting(p.getVideoGenJobCounts(t2v), "reference_to_video").isConsistent, false);
+  });
+  it("edit and extend both need exactly one source video", {}, () => {
+    assert.equal(p.getRouting(p.getVideoGenJobCounts(editClip), "edit").isEdit, true);
+    assert.equal(p.getRouting(p.getVideoGenJobCounts(extendClassic), "extend").isExtension, true);
+    assert.equal(p.getRouting(p.getVideoGenJobCounts(t2v), "extend").isConsistent, false);
+  });
+});
+
+describe("providerHelper / modelHelper", () => {
+  it("providerHelper resolves gemini, and grok for everything else", {}, () => {
+    assert.equal(p.providerHelper("gemini"), "gemini");
+    assert.equal(p.providerHelper("grok"), "grok");
+    assert.equal(p.providerHelper(), "grok");
+    assert.equal(p.providerHelper("openai"), "grok");
+  });
+  it("modelHelper passes a video model through", {}, () => {
+    assert.equal(
+      p.modelHelper("grok", false, false, "grok-imagine-video-1.5-lite"),
+      "grok-imagine-video-1.5-lite"
+    );
+  });
+  it("modelHelper falls back per provider, classic for grok edits / extensions", {}, () => {
+    assert.equal(p.modelHelper("gemini", false, false, "gpt-5.4"), "gemini-omni-1.1-flash");
+    assert.equal(p.modelHelper("grok", true, false), "grok-imagine-video");
+    assert.equal(p.modelHelper("grok", false, true), "grok-imagine-video");
+    assert.equal(p.modelHelper("grok", false, false), "grok-imagine-video-1.5");
+  });
+});
+
+describe("videoGenJobHelper", () => {
+  it("should resolve provider, model, intent and routing from a request", {}, () => {
+    const h = p.videoGenJobHelper("grok", "grok-imagine-video", extendClassic);
+    assert.equal(h.provider, "grok");
+    assert.equal(h.model, "grok-imagine-video");
+    assert.equal(h.intent, "extend");
+    assert.equal(h.isExtension, true);
+    assert.equal(h.isConsistent, true);
+    assert.equal(h.counts.sourceVideo, 1);
+  });
+  it("should default to a grok text_to_video turn with nothing passed", {}, () => {
+    const h = p.videoGenJobHelper();
+    assert.equal(h.provider, "grok");
+    assert.equal(h.model, "grok-imagine-video-1.5");
+    assert.equal(h.intent, "text_to_video");
+    assert.equal(h.isT2V, true);
+  });
+});
+
+describe("durationValidation", () => {
+  it("should cap a classic reference generation at 10 when 12 is sent", {}, () => {
+    assert.equal(
+      p.durationValidation("grok", "grok-imagine-video", { ...r2vOneImage, durationSeconds: 12 }),
+      10
+    );
+  });
+  it("should default a 1.5 reference generation to 15", {}, () => {
+    assert.equal(p.durationValidation("grok", "grok-imagine-video-1.5", r2vOneImage), 15);
+  });
+  it("should default a classic reference generation to 10", {}, () => {
+    assert.equal(p.durationValidation("grok", "grok-imagine-video", r2vOneImage), 10);
+  });
+  it("should default an omni reference generation to 10", {}, () => {
+    assert.equal(
+      p.durationValidation("gemini", "gemini-omni-1.1-flash", { ...r2vOneImage, setIntent: false }),
+      10
+    );
+  });
+  it("should keep 4 for a classic extension and default to 10 without a value", {}, () => {
+    assert.equal(
+      p.durationValidation("grok", "grok-imagine-video", { ...extendClassic, durationSeconds: 4 }),
+      4
+    );
+    assert.equal(p.durationValidation("grok", "grok-imagine-video", extendClassic), 10);
+  });
+  it("should return undefined for an edit with or without a value (the clip keeps its length)", {}, () => {
+    assert.equal(
+      p.durationValidation("grok", "grok-imagine-video", { ...editClip, durationSeconds: 8 }),
+      undefined
+    );
+    assert.equal(p.durationValidation("gemini", "gemini-omni-1.1-flash", editClip), undefined);
+  });
+  it("should default text_to_video to 15 on grok and 10 on omni, keeping a valid value", {}, () => {
+    assert.equal(p.durationValidation("grok", "grok-imagine-video-1.5", t2v), 15);
+    assert.equal(
+      p.durationValidation("gemini", "gemini-omni-flash-preview", { ...t2v, setIntent: false, durationSeconds: 7 }),
+      7
+    );
+  });
+  it("should default image_to_video on lite to 15", {}, () => {
+    assert.equal(
+      p.durationValidation("grok", "grok-imagine-video-1.5-lite", {
+        intent: "image_to_video",
+        setIntent: true,
+        sourceImageAttachmentId: "img_a"
+      }),
+      15
+    );
+  });
+  it("should return undefined when the intent and the inputs disagree", {}, () => {
+    assert.equal(
+      p.durationValidation("grok", "grok-imagine-video-1.5", { ...t2v, imageRefs: ["img_a"], durationSeconds: 8 }),
+      undefined
+    );
+  });
+});
+
+describe("aspectRatioValidation", () => {
+  it("should return the label's float for a grok ratio", {}, () => {
+    assert.equal(
+      p.aspectRatioValidation("grok", "grok-imagine-video-1.5", { ...t2v, aspectRatio: "21:9" }),
+      2.33333
+    );
+  });
+  it("should fall back to 16:9 for a grok-only ratio on omni", {}, () => {
+    assert.equal(
+      p.aspectRatioValidation("gemini", "gemini-omni-1.1-flash", { ...t2v, setIntent: false, aspectRatio: "21:9" }),
+      1.77778
+    );
+  });
+  it("should return 0.5625 for 9:16 on omni", {}, () => {
+    assert.equal(
+      p.aspectRatioValidation("gemini", "gemini-omni-1.1-flash", { ...t2v, setIntent: false, aspectRatio: "9:16" }),
+      0.5625
+    );
+  });
+  it("should default to 16:9 with no fields", {}, () => {
+    assert.equal(p.aspectRatioValidation("grok", "grok-imagine-video"), 1.77778);
+  });
+});
+
+describe("resolutionValidation", () => {
+  it("defaults: 1080p on omni, 1.5 and lite; 720p on classic", {}, () => {
+    assert.equal(p.resolutionValidation("gemini", "gemini-omni-1.1-flash", { ...t2v, setIntent: false }), "1080p");
+    assert.equal(p.resolutionValidation("grok", "grok-imagine-video-1.5", t2v), "1080p");
+    assert.equal(p.resolutionValidation("grok", "grok-imagine-video-1.5-lite", t2v), "1080p");
+    assert.equal(p.resolutionValidation("grok", "grok-imagine-video", t2v), "720p");
+  });
+  it("defaults a 1.5 reference generation to 720p and leaves lite undefined there", {}, () => {
+    assert.equal(p.resolutionValidation("grok", "grok-imagine-video-1.5", r2vOneImage), "720p");
+    assert.equal(p.resolutionValidation("grok", "grok-imagine-video-1.5-lite", r2vOneImage), undefined);
+  });
+  it("caps a 1.5 reference generation at 720p when 1080p is sent, keeps 480p on classic", {}, () => {
+    assert.equal(
+      p.resolutionValidation("grok", "grok-imagine-video-1.5", { ...r2vOneImage, resolution: "1080p" }),
+      "720p"
+    );
+    assert.equal(
+      p.resolutionValidation("grok", "grok-imagine-video", { ...r2vOneImage, resolution: "480p" }),
+      "480p"
+    );
+  });
+  it("passes every omni tier but 480p on a reference generation", {}, () => {
+    assert.equal(
+      p.resolutionValidation("gemini", "gemini-omni-1.1-flash", { ...r2vOneImage, setIntent: false, resolution: "4k" }),
+      "4k"
+    );
+    assert.equal(
+      p.resolutionValidation("gemini", "gemini-omni-1.1-flash", { ...r2vOneImage, setIntent: false, resolution: "480p" }),
+      "1080p"
+    );
+  });
+  it("text_to_video: classic caps 1080p to 720p, 1.5 keeps 1080p, grok with 4k falls to 1080p, omni keeps 360p", {}, () => {
+    assert.equal(p.resolutionValidation("grok", "grok-imagine-video", { ...t2v, resolution: "1080p" }), "720p");
+    assert.equal(p.resolutionValidation("grok", "grok-imagine-video-1.5", { ...t2v, resolution: "1080p" }), "1080p");
+    assert.equal(p.resolutionValidation("grok", "grok-imagine-video-1.5", { ...t2v, resolution: "4k" }), "1080p");
+    assert.equal(
+      p.resolutionValidation("gemini", "gemini-omni-flash-preview", { ...t2v, setIntent: false, resolution: "360p" }),
+      "360p"
+    );
+    assert.equal(
+      p.resolutionValidation("gemini", "gemini-omni-flash-preview", { ...t2v, setIntent: false, resolution: "480p" }),
+      "1080p"
+    );
+  });
+  it("extension and edit: classic keeps 480p, 1.5 falls to 720p, omni keeps 360p", {}, () => {
+    assert.equal(
+      p.resolutionValidation("grok", "grok-imagine-video", { ...extendClassic, resolution: "480p" }),
+      "480p"
+    );
+    assert.equal(
+      p.resolutionValidation("grok", "grok-imagine-video-1.5", { ...extendClassic, resolution: "1080p" }),
+      "720p"
+    );
+    assert.equal(
+      p.resolutionValidation("gemini", "gemini-omni-1.1-flash", { ...editClip, setIntent: false, resolution: "360p" }),
+      "360p"
+    );
+  });
+});

@@ -217,13 +217,10 @@ export class GrokImgGenService extends GrokStreamWorkupService {
   ) {
     if (!this.prisma.grokImagineImgGenModel(model))
       throw new Error("non-grok-imagine model found in handleImgGen");
-    let b: XOR<
-      XOR<
+    let b:       XOR<
         GrokImgGenUnionOpts<"grok-imagine-image-2.0">,
-        GrokImgGenUnionOpts<"grok-imagine-image-quality">
-      >,
-      GrokImgGenUnionOpts<"grok-imagine-image">
-    >;
+    GrokImgGenUnionOpts<"grok-imagine-image">
+      >
 
     const { prompt, images } = this.handleMostRecentImagineMsg(
       messages,
@@ -246,16 +243,6 @@ export class GrokImgGenService extends GrokStreamWorkupService {
         user: userId,
         quality: "medium"
       } as const satisfies GrokImgGenUnionOpts<"grok-imagine-image-2.0">;
-    } else if (model === "grok-imagine-image-quality") {
-      b = {
-        model,
-        prompt,
-        n,
-        aspect_ratio: base_ar,
-        resolution,
-        response_format: "b64_json",
-        user: userId
-      } satisfies GrokImagineImageGenOpts<"grok-imagine-image-quality">;
     } else {
       b = {
         model,
@@ -459,12 +446,13 @@ export class GrokImgGenService extends GrokStreamWorkupService {
     const m = model;
     if (!imgGenFields || !imgGenEnabled || !this.prisma.isGrokImgModel(m))
       return;
-
+    // oxlint-disable-next-line
     let partialImgArr = Array.of<ImageGenPartialArr>(),
       tInitial = 0,
       tDelta = 0,
       totalDur = 0,
       grokAgg = "",
+          // oxlint-disable-next-line
       grokChunks = Array.of<string>();
     let nextOrdinal = 0;
 
@@ -586,7 +574,7 @@ export class GrokImgGenService extends GrokStreamWorkupService {
       } else {
         let i = 0,
           a;
-
+    // oxlint-disable-next-line
         i < (n ?? 1);
 
         for (const d of res.data) {

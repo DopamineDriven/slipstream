@@ -1,14 +1,18 @@
+import type { $Enums } from "@slipstream/db/node/generated/client";
+import type { GetModelUtilRT, Provider } from "@slipstream/types";
+import type { VideoGenValidation } from "@slipstream/video-gen";
+import { ProviderRosters, providerModelChatApi } from "@slipstream/types";
 import type { FromDraftIdRT } from "@/prisma/types.ts";
 import type { InferTopLevelMime } from "@/types/index.ts";
 import type { ExpandedDocSpecs, ExpandedImgSpecs } from "@d0paminedriven/fs";
 import { ModelToolDefsService } from "@/models/tool-defs.ts";
-import type { $Enums } from "@slipstream/db/node/generated/client";
-import type { GetModelUtilRT, Provider } from "@slipstream/types";
-import { providerModelChatApi } from "@slipstream/types";
 
 export class ModelService extends ModelToolDefsService {
-  constructor() {
-    super();
+  constructor(
+    videoGen: VideoGenValidation,
+    public roster: ProviderRosters
+  ) {
+    super(videoGen);
   }
 
   private DRAFT_ID_RE =
@@ -52,7 +56,7 @@ export class ModelService extends ModelToolDefsService {
     if (typeof d === "string") {
       return this.parseDraftIdSingleton(d);
     } else {
-      return d.map(tt => this.parseDraftIdSingleton(tt));
+      return d.map((tt) => this.parseDraftIdSingleton(tt));
     }
   }
 
@@ -80,7 +84,7 @@ export class ModelService extends ModelToolDefsService {
     if (typeof d === "string") {
       return this.parseDraftId(d);
     } else if (Array.isArray(d)) {
-      return d.map(t => {
+      return d.map((t) => {
         if (typeof t === "string") {
           return this.parseDraftId(t);
         } else {
@@ -92,49 +96,49 @@ export class ModelService extends ModelToolDefsService {
     }
   }
 
-  public isOpenAIImgGenFacilitating(m: string) {
+  public isOpenAIImgGenFacilitating(s: string) {
     return (
-      m === "gpt-6.1-sol" ||
-      m === "gpt-6-sol" ||
-      m === "gpt-6-luna" ||
-      m === "gpt-6-astra" ||
-      m === "gpt-5.6-sol" ||
-      m === "gpt-5.6-terra" ||
-      m === "gpt-5.6-luna" ||
-      m === "gpt-5.5" ||
-      m === "gpt-5.5-pro" ||
-      m === "gpt-5.4-mini" ||
-      m === "gpt-5.4-nano" ||
-      m === "gpt-4.1" ||
-      m === "gpt-4.1-mini" ||
-      m === "gpt-4.1-nano" ||
-      m === "gpt-5" ||
-      m === "gpt-5-mini" ||
-      m === "gpt-5-nano" ||
-      m === "gpt-5-pro" ||
-      m === "gpt-5.1" ||
-      m === "gpt-5.2" ||
-      m === "gpt-5.2-pro" ||
-      m === "gpt-5.4" ||
-      m === "gpt-5.4-pro" ||
-      m === "o3" ||
-      m === "gpt-4o" ||
-      m === "gpt-4o-mini"
+      s === "gpt-6.2-astra" ||
+      s === "gpt-6.2-astra-healthcare" ||
+      s === "gpt-6.2-sol" ||
+      s === "gpt-6.2-sol-healthcare" ||
+      s === "gpt-6.1-sol" ||
+      s === "gpt-6.1-sol-healthcare" ||
+      s === "gpt-6.1-terra" ||
+      s === "gpt-6-astra" ||
+      s === "gpt-6-astra-healthcare" ||
+      s === "gpt-6-sol" ||
+      s === "gpt-6-luna" ||
+      s === "gpt-5.6-sol" ||
+      s === "gpt-5.6-terra" ||
+      s === "gpt-5.6-luna" ||
+      s === "gpt-5.5" ||
+      s === "gpt-5.5-pro" ||
+      s === "gpt-5.4" ||
+      s === "gpt-5.4-pro" ||
+      s === "gpt-5.4-mini" ||
+      s === "gpt-5.4-nano" ||
+      s === "gpt-5.2" ||
+      s === "gpt-5.2-pro" ||
+      s === "gpt-5.1" ||
+      s === "gpt-5" ||
+      s === "gpt-5-pro" ||
+      s === "gpt-5-mini" ||
+      s === "gpt-5-nano" ||
+      s === "gpt-4.1" ||
+      s === "gpt-4.1-mini" ||
+      s === "gpt-4o" ||
+      s === "gpt-4o-mini"
     );
   }
 
   public isOpenAINonReasoningModel(m: string) {
     return (
-      m === "gpt-3.5-turbo" ||
-      m === "gpt-4" ||
-      m === "gpt-4-turbo" ||
       m === "gpt-4.1" ||
       m === "gpt-4.1-mini" ||
       m === "gpt-4.1-nano" ||
       m === "gpt-4o" ||
-      m === "gpt-4o-mini" ||
-      m === "gpt-image-1" ||
-      m === "gpt-image-1-mini"
+      m === "gpt-4o-mini"
     );
   }
 
@@ -144,12 +148,11 @@ export class ModelService extends ModelToolDefsService {
 
   public isOpenAIImgModel(m: string) {
     return (
+      m === "gpt-image-2.6-sunburst" ||
+      m === "gpt-image-2.6-flare" ||
       m === "gpt-image-2.5-sunburst" ||
       m === "gpt-image-2.5-flare" ||
-      m === "gpt-image-2" ||
-      m === "gpt-image-1.5" ||
-      m === "gpt-image-1" ||
-      m === "gpt-image-1-mini"
+      m === "gpt-image-2"
     );
   }
 
@@ -158,19 +161,7 @@ export class ModelService extends ModelToolDefsService {
   }
 
   public isOpenAIModel(m: string) {
-    return (
-      this.isOpenAIImgGenFacilitating(m) ||
-      this.isOpenAIImgModel(m) ||
-      this.isOpenAICodexModel(m) ||
-      m === "o4-mini" ||
-      m === "o3-pro" ||
-      m === "o3-mini" ||
-      m === "o1" ||
-      m === "o1-pro" ||
-      m === "gpt-4" ||
-      m === "gpt-4-turbo" ||
-      m === "gpt-3.5-turbo"
-    );
+    return this.roster.filterForOpenAI(m);
   }
 
   /**
@@ -188,11 +179,9 @@ export class ModelService extends ModelToolDefsService {
 
   public isGeminiVideoModel(m: string) {
     return (
+      m === "gemini-omni-1.2-flash" ||
       m === "gemini-omni-1.1-flash" ||
-      m === "gemini-omni-flash-preview" ||
-      m === "veo-3.1-lite-generate-preview" ||
-      m === "veo-3.1-fast-generate-preview" ||
-      m === "veo-3.1-generate-preview"
+      m === "gemini-omni-flash-preview"
     );
   }
 
@@ -211,34 +200,20 @@ export class ModelService extends ModelToolDefsService {
     );
   }
 
-  public isGeminiModel(m: string) {
+  public isGemini4Model(m: string) {
     return (
-      m === "gemini-4-argon" ||
-      m === "gemini-3.8-flash" ||
-      m === "gemini-3.7-flash" ||
-      m === "gemini-3.6-flash" ||
-      m === "gemini-3.5-flash" ||
-      m === "gemini-3.5-flash-lite" ||
-      m === "gemini-3.1-pro-preview" ||
-      m === "gemini-3.1-pro-preview-customtools" ||
-      m === "gemini-3.1-flash-lite-preview" ||
-      m === "gemini-3-flash-preview" ||
-      m === "gemini-2.5-pro" ||
-      m === "gemini-2.5-flash-lite" ||
-      m === "gemini-2.5-flash" ||
-      this.isGeminiLyriaModel(m) ||
-      this.isGeminiDeepResearchModel(m) ||
-      this.isGeminiImgModel(m) ||
-      this.isGeminiVideoModel(m)
+      m === "gemini-4-neon" ||
+      m === "gemini-4-hydrogen" ||
+      m === "gemini-4-carbon" ||
+      m === "gemini-4-argon"
     );
+  }
+  public isGeminiModel(m: string) {
+    return this.roster.filterForGemini(m);
   }
 
   public isGrokImgModel(m: string) {
-    return (
-      m === "grok-imagine-image-quality" ||
-      m === "grok-imagine-image" ||
-      m === "grok-imagine-image-2.0"
-    );
+    return m === "grok-imagine-image" || m === "grok-imagine-image-2.0";
   }
 
   public isGrokVideoModel(m: string) {
@@ -275,18 +250,11 @@ export class ModelService extends ModelToolDefsService {
   }
 
   public isGrokModel(m: string) {
-    return (
-      this.isGrokVideoModel(m) ||
-      this.isGrokImgModel(m) ||
-      this.isGrokMultiAgentModel(m) ||
-      this.isGrokBuild(m) ||
-      this.isGrokReasoningEffortModel(m) ||
-      m === "grok-4.20-0309-reasoning" ||
-      m === "grok-4.20-0309-non-reasoning"
-    );
+    return this.roster.filterForGrok(m);
   }
   public isAnthropicAdaptiveModel(mod: string) {
     return (
+      mod === "claude-fable-5-2" ||
       mod === "claude-haiku-5-5" ||
       mod === "claude-sonnet-5-5" ||
       mod === "claude-opus-5-5" ||
@@ -303,15 +271,11 @@ export class ModelService extends ModelToolDefsService {
 
   public isAnthropicNonAdaptiveModel(m: string) {
     return (
-      m === "claude-opus-4-5-20251101" ||
-      m === "claude-sonnet-4-5-20250929" ||
-      m === "claude-haiku-4-5-20251001"
+      m === "claude-opus-4-5-20251101" || m === "claude-haiku-4-5-20251001"
     );
   }
   public isAnthropicModel(m: string) {
-    return (
-      this.isAnthropicNonAdaptiveModel(m) || this.isAnthropicAdaptiveModel(m)
-    );
+    return this.roster.filterForGemini(m);
   }
 
   public isMetaImgModel(m: string) {
@@ -319,17 +283,11 @@ export class ModelService extends ModelToolDefsService {
   }
 
   public isMetaModel(m: string) {
-    return (
-      m=== "muse-wonder-1.0" ||
-      this.isMetaImgModel(m) ||
-      m === "muse-spark-1.1" ||
-      m === "muse-spark-1.2" ||
-      m === "muse-spark-1.3"
-    );
+    return this.roster.filterForMeta(m);
   }
 
   public isV0Model(m: string) {
-    return m === "v0-1.5-md" || m === "v0-1.0-md";
+    return this.roster.filterForVercel(m);
   }
   public isMistralReasoningModel(m: string) {
     return (
@@ -340,7 +298,7 @@ export class ModelService extends ModelToolDefsService {
     );
   }
   public isMistralModel(m: string) {
-    return this.isMistralReasoningModel(m);
+    return this.roster.filterForMistral(m);
   }
 
   public isCohereReasoningModel(m: string) {
@@ -350,80 +308,31 @@ export class ModelService extends ModelToolDefsService {
   }
 
   public isCohereModel(m: string) {
-    return this.isCohereReasoningModel(m) || m === "command-a-03-2025";
+    return this.roster.filterForCohere(m);
   }
 
   public isKimiModel(m: string) {
-    return (
-      m === "kimi-k3" ||
-      m === "kimi-k3-fast" ||
-      m === "kimi-k2.7-code" ||
-      m === "kimi-k2.7-code-highspeed" ||
-      m === "kimi-k2.6" ||
-      m === "kimi-k2.5" ||
-      m === "kimi-k2-thinking"
-    );
+    return this.roster.filterForMoonshotAI(m);
   }
 
   public isDeepSeekModel(m: string) {
-    return (
-      m === "deepseek-r1" ||
-      m === "deepseek-v4-pro" ||
-      m === "deepseek-v4-pro-0813" ||
-      m === "deepseek-v4-flash" ||
-      m === "deepseek-v4-flash-0731" ||
-      m === "deepseek-v4.1-flash"
-    );
+    return this.roster.filterForDeepseek(m);
   }
 
   public isZaiModel(m: string) {
-    return (
-      m === "glm-5.3" ||
-      m === "glm-5.3-fast" ||
-      m === "glm-5.3-flash" ||
-      m === "glm-5.3-flashx" ||
-      m === "glm-5.2" ||
-      m === "glm-5.2-fast" ||
-      m === "glm-5.1" ||
-      m === "glm-5" ||
-      m === "glm-4.7" ||
-      m === "glm-4.6" ||
-      m === "glm-4.5"
-    );
+    return this.roster.filterForZai(m);
   }
 
   public isQwenModel(m: string) {
-    return (
-      m === "qwen3.8-max-0902" ||
-      m === "qwen3.8-flash-next" ||
-      m === "qwen3.8-flash" ||
-      m === "qwen3.8-max" ||
-      m === "qwen3.7-max" ||
-      m === "qwen3.7-plus" ||
-      m === "qwen3.7-flash" ||
-      m === "qwen3.6-plus" ||
-      m === "qwen3.5-plus" ||
-      m === "qwen3.5-flash"
-    );
+    return this.roster.filterForAlibaba(m);
   }
 
   public isMinimaxModel(m: string) {
-    return (
-      m === "minimax-m3" ||
-      m === "minimax-m2.7" ||
-      m === "minimax-m2.5" ||
-      m === "minimax-m2.1"
-    );
+    return this.roster.filterForMinimax(m);
   }
 
   public isSakanaModel(m: string) {
-    return (
-      m === "fugu" ||
-      m === "fugu-max" ||
-      m === "fugu-ultra" ||
-      m === "fugu-cyber" ||
-      m === "sakana-namazu"
-    );
+    return this.roster.filterForSakana(m);
   }
 
   public concatBytes(arrays: Uint8Array[]) {
@@ -488,7 +397,7 @@ export class ModelService extends ModelToolDefsService {
     target: V,
     model?: K
   ): NonNullable<K> => {
-    let xTarget = target as Provider;
+    const xTarget = target as Provider;
     switch (xTarget) {
       case "gemini": {
         if (
@@ -830,12 +739,11 @@ export class ModelService extends ModelToolDefsService {
   }
 
   public handleLatLng(latlng?: string) {
-    const [lat, lng] = latlng
-      ? (latlng?.split(",")?.map(p => {
-          return Number.parseFloat(p);
-        }) as [number, number])
-      : [47.7749, -122.4194];
-    return [lat, lng] as const;
+    if (!latlng) return [47.7749, -122.4194] as const;
+    return [
+      Number.parseFloat(latlng.slice(0, latlng.lastIndexOf(","))),
+      Number.parseFloat(latlng.slice(latlng.lastIndexOf(",") + 1))
+    ] as const;
   }
 
   public providerToPrismaFormat<const T extends Provider>(provider: T) {

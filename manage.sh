@@ -130,7 +130,7 @@ clean_house() {
 # Function to build specific packages
 build_targeted() {
     local build_order=(
-        "@slipstream/eslint-config"
+        "@slipstream/oxlint"
         "@slipstream/prettier-config"
         "@slipstream/vitest-config"
         "@slipstream/ui"
@@ -143,6 +143,7 @@ build_targeted() {
         "@slipstream/types"
         "@slipstream/audio-metadata"
         "@slipstream/cli"
+        "@slipstream/video-gen"
         "@slipstream/img-gen"
         "@slipstream/storage-s3"
         "@slipstream/ws-server"

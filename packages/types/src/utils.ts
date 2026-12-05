@@ -41,8 +41,16 @@ export type Include<T, U extends T> = Exclude<T, Exclude<T, U>>;
 // prettier-ignore
 export type XOR<T, U> =
   [T, U] extends [object, object]
-    ? (Without<T, U> & U) | (Without<U, T> & T)
-    : T | U
+    ? ((Without<T, U> & U) | (Without<U, T> & T))
+    : T | U;
+
+// xor from prisma
+// type Without<T, U> = { [P in Exclude<keyof T, keyof U>]?: never; };
+// /**
+//  * XOR is needed to have a real mutually exclusive union type
+//  * https://stackoverflow.com/questions/42123407/does-typescript-support-mutually-exclusive-types
+//  */
+// export type XOR<T, U> = T extends object ? U extends object ? ((Without<T, U> & U) | (Without<U, T> & T)) & object : U : T;
 
 /**
  * CTR (Conditional to Required)
@@ -69,6 +77,20 @@ export type RTC<
 > = Rm<T, K> & {
   [Q in K]?: T[Q];
 };
+
+/**
+ * AtLeastOne
+ *
+ * - every property optional, but at least one of K must be present
+ * - By default: K is every key of T
+ */
+export type AtLeastOne<
+  T,
+  K extends keyof OnlyOptional<RTC<T>> = keyof OnlyOptional<RTC<T>>
+> = {
+  [P in K]: CTR<RTC<T>, P>;
+}[K];
+
 export type IsExact<T, U> = [T] extends [U]
   ? [U] extends [T]
     ? true
@@ -517,3 +539,49 @@ export const asciiToSymbol = {
   125: "}",
   126: "~"
 } as const;
+
+export type NumRange<
+  N extends number = number,
+  Result extends unknown[] = []
+> = Result["length"] extends N
+  ? Result
+  : NumRange<N, [...Result, Result["length"]]>;
+
+export type NumUnion<A extends number> = Unenumerate<NumRange<A>>;
+
+export type RepeatRO<
+  T,
+  N extends number,
+  Result extends readonly T[] = readonly []
+> = N extends N
+  ? Result["length"] extends N
+    ? Result
+    : RepeatRO<T, N, readonly [...Result, T]>
+  : never;
+
+export type Repeat<T, N extends number, Result extends T[] = []> = N extends N
+  ? Result["length"] extends N
+    ? Result
+    : Repeat<T, N, [...Result, T]>
+  : never;
+/**
+ * generic args
+ *
+ * (1) the type &rarr; `T`
+ *
+ * (2) min (number; defaults to 1) &rarr; `Min`
+ *
+ * (3) max (number; defaults to 5) &rarr; `Max`
+ *
+ * (4) is readonly (boolean; defaults to false) &rarr; `RO`
+ *
+ * `FlexiRepeater<T, RO, Min, Max>`
+ */
+export type Repeater<
+  T,
+  Min extends number = 1,
+  Max extends number = 5,
+  RO extends boolean = false
+> = RO extends true
+  ? RepeatRO<T, Exclude<NumUnion<Max> | Max, NumUnion<Min>>>
+  : Repeat<T, Exclude<NumUnion<Max> | Max, NumUnion<Min>>>;

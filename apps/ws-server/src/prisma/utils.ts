@@ -3,17 +3,26 @@ import { resolve } from "node:path";
 import type { ExtractService } from "@/extract/index.ts";
 import type { LoggerService } from "@/logger/index.ts";
 import type {
-  AiChatRequestType,
-  BigIntToCompatProps,
-  InlinePostImageUploadProps
-} from "@/types/index.ts";
+  PrismaChatReqNestedConvoRTProps,
+  ToCompatPropsExtendedProps
+} from "@/prisma/types.ts";
+import type { AiChatRequestType, BigIntToCompatProps } from "@/types/index.ts";
 import type { Logger as PinoLogger } from "pino";
 import { ModelService } from "@/models/index.ts";
 import type { $Enums } from "@slipstream/db/node/generated/client";
 import type {
+  AttachmentInclude,
+  AttachmentWhereInput,
+  ConversationInclude,
+  MessageInclude
+} from "@slipstream/db/node/generated/models";
+import type {
   AttachmentSingleton,
-  InlineImageGenAggProps
+  ConversationSingletonOneOff,
+  ProviderRosters,
+  VideoGenJobSingleton
 } from "@slipstream/types";
+import type { VideoGenValidation } from "@slipstream/video-gen";
 import { PrismaClient, PrismaDbService } from "@slipstream/db/factory";
 
 export class PrismaUtilsService extends ModelService {
@@ -25,9 +34,11 @@ export class PrismaUtilsService extends ModelService {
     prisma: PrismaDbService,
     extractor: ExtractService,
     logger: LoggerService,
+    videoGen: VideoGenValidation,
+    roster: ProviderRosters,
     public isProd: boolean
   ) {
-    super();
+    super(videoGen, roster);
     this.logger = logger
       .getPinoInstance()
       .child({ node_version: process.version }, { msgPrefix: "[prisma] " });
@@ -65,26 +76,99 @@ export class PrismaUtilsService extends ModelService {
   >(
     _target: T,
     rt: BigIntToCompatProps<T>["rt"],
-    assetInfo: {
-      /**
-       * count of assets bound to the current user messsage
-       */
-      jobId?: string;
-      requestMessageId?: string;
-      assetCounts: number;
-      assets?: {
-        type: $Enums.AssetType;
-        compatStatus: $Enums.CompatStatus;
-        url: string;
-        mime: string;
-        ext: string;
-      }[];
-    }
+    assetInfo: ToCompatPropsExtendedProps
   ): BigIntToCompatProps<T>["rtExtended"] {
     return {
       ...rt,
       ...assetInfo
     } satisfies BigIntToCompatProps<T>["rtExtended"];
+  }
+
+  public handleChatReqNestedConvoRT({
+    convo,
+    requestType,
+    apiKey,
+    withAssetInfo = { assetCounts: 0, assets: undefined }
+  }: PrismaChatReqNestedConvoRTProps) {
+    const { messages, ...c } = convo;
+    const s = messages.map(p => {
+      const { attachments, videoGenJob, ...rest } = p;
+      let vidGenJob: null | VideoGenJobSingleton<true>;
+
+      if (videoGenJob) {
+        const {
+          costUsdTicks,
+          sourceImage,
+          sourceVideo,
+          imageRefs,
+          documentRefs,
+          firstFrame,
+          lastFrame,
+          videoRefs,
+          audioRefs,
+          keyframes,
+          ...rest
+        } = videoGenJob;
+        vidGenJob = {
+          costUsdTicks: costUsdTicks ? Number(costUsdTicks) : null,
+          ...rest,
+          imageRefs: imageRefs ?? undefined,
+          documentRefs: documentRefs ?? null,
+          firstFrame: firstFrame ?? undefined,
+          audioRefs: audioRefs ?? null,
+          videoRefs: videoRefs ?? null,
+          lastFrame: lastFrame ?? undefined,
+          keyframes: keyframes ?? null,
+          sourceImage: sourceImage ?? undefined,
+          sourceVideo: sourceVideo ?? undefined
+        };
+      } else {
+        vidGenJob = null;
+      }
+      const att = attachments.map(v => {
+        return {
+          ...v,
+          compatSize: v.compatSize ? Number(v.compatSize) : null,
+          size: v.size ? Number(v.size) : null,
+          messageBlock: v.messageBlock ?? undefined,
+          inlineImageGenOutput: v.inlineImageGenOutput ?? undefined
+        };
+      });
+
+      return {
+        ...rest,
+        videoGenJob: vidGenJob,
+        attachments: att
+      };
+    });
+
+    const conversation = {
+      ...c,
+      messages: s,
+      apiKey
+    } satisfies ConversationSingletonOneOff<true>;
+
+    const lastMsg = conversation.messages.at(-1);
+    if (!lastMsg) throw new Error("no last message found");
+
+    let jobId: string | undefined;
+    if (requestType === "video_gen_request") {
+      jobId = lastMsg.videoGenJob?.id;
+    } else if (requestType === "audio_gen_request") {
+      jobId = lastMsg.audioGenJob?.id;
+    } else if (requestType === "image_gen_request") {
+      jobId = lastMsg.imageGenJob?.id;
+    } else {
+      jobId = lastMsg.imageGenJob?.id;
+    }
+
+    const requestMessageId = lastMsg.id;
+
+    return this.toCompatPropsExtened(requestType, conversation, {
+      jobId,
+      requestMessageId,
+      ...withAssetInfo
+    });
   }
 
   protected convoId(conversationId?: string | null) {
@@ -582,110 +666,319 @@ export class PrismaUtilsService extends ModelService {
     };
   }
 
-  public inlineImagePostUploadObj({
-    cdnUrl,
-    conversationId,
-    facilitatingModel,
-    filename,
-    format,
-    generatingModel,
-    mime,
-    kind,
-    size,
-    provider,
-    revisedPrompt,
-    s3LastModified,
-    s3RTHelper,
-    seriesId,
-    seriesOrdinal,
-    specs,
-    uploadDuration,
-    userId
-  }: InlinePostImageUploadProps) {
+  public get attachmentInclude() {
     return {
-      assetType: specs.type,
-      audio: null,
-      batchId: null,
-      bucket: s3RTHelper.bucket,
-      cacheControl: s3RTHelper.cacheControl ?? null,
-      cdnUrl,
-      checksumAlgo: s3RTHelper.checksum?.algo ?? "CRC32",
-      checksumSha256: s3RTHelper.checksum?.value ?? null,
-      compatCdnUrl: cdnUrl,
-      compatExt: specs.format,
-      compatKey: s3RTHelper.key,
-      compatMime: mime,
-      compatReadyAt: null,
-      compatS3ObjectId: s3RTHelper.s3ObjectId,
-      compatStatus: "ALIASED",
-      compatVersionId: s3RTHelper.versionId,
-      contentDisposition: s3RTHelper.contentDisposition ?? null,
-      contentEncoding: null,
-      conversationId,
-      deletedAt: null,
-      document: null,
-      draftId: null,
-      etag: s3RTHelper.etag ?? null,
-      expiresAt: s3RTHelper.expires,
-      ext: format,
-      filename,
-      key: s3RTHelper.key,
-      mime,
-      origin: "GENERATED",
-      publicUrl: s3RTHelper.publicUrl,
-      region: "us-east-1",
-      s3LastModified,
-      s3ObjectId: s3RTHelper.s3ObjectId,
-      seriesId,
-      size,
-      sourceUrl: "buffer",
-      sseAlgorithm: null,
-      sseKmsKeyId: null,
-      status: "READY",
-      storageClass: s3RTHelper.storageClass ?? null,
-      uploadDuration,
-      thumbnailKey: null,
-      uploadMethod: "SERVER",
-      userId,
-      versionId: s3RTHelper.versionId,
-      image: {
-        animated: specs.animated,
-        width: specs.width,
-        height: specs.height,
-        aspectRatio: specs.width / specs.height,
-        cameraMake: null,
-        cameraModel: null,
-        colorSpace: specs.colorSpace,
-        colorModel:
-          specs.colorModel === "grayscale-alpha"
-            ? "grayscale_alpha"
-            : specs.colorModel,
-        dominantColorHex: null,
-        exifDateTimeOriginal: specs.exifDateTimeOriginal
-          ? new Date(specs.exifDateTimeOriginal)
-          : null,
-        format: specs.format,
-        frames: specs.frames,
-        gpsLat: null,
-        gpsLon: null,
-        hasAlpha: specs.hasAlpha,
-        iccProfile: specs.iccProfile,
-        lensModel: null,
-        orientation: specs.orientation
+      image: true,
+      audioGenOutput: true,
+      document: true,
+      imageRefs: true,
+      audioRefs: true,
+      originalAudio: true,
+      originalDocument: true,
+      originalImage: true,
+      originalVideo: true,
+      audio: true,
+      imageGenOutput: true,
+      inlineImageGenOutput: true,
+      messageBlock: true,
+      video: true,
+      videoGenOutput: { include: { poster: true } }
+    } as const satisfies AttachmentInclude;
+  }
+  public get messageInclude() {
+    return {
+      imageGenJob: true,
+      videoGenJob: {
+        include: {
+          audioRefs: true,
+          videoRefs: true,
+          imageRefs: true,
+          documentRefs: true,
+          keyframes: true,
+          lastFrame: true,
+          firstFrame: true,
+          sourceImage: true,
+          sourceVideo: true
+        }
       },
-      inlineImageGenOutput: {
-        ext: format,
-        mime,
-        facilitatingModel,
-        generatingModel,
-        width: specs.width,
-        height: specs.height,
-        kind,
-        provider,
-        revisedPrompt,
-        seriesId,
-        seriesOrdinal
+      audioGenJob: true,
+      messageBlocks: { orderBy: { ordinal: "asc" } },
+      attachments: {
+        where: this.attWhere,
+        orderBy: { createdAt: "asc" },
+        include: { ...this.attachmentInclude }
       }
-    } satisfies InlineImageGenAggProps;
+    } as const satisfies MessageInclude;
+  }
+
+  public get messageIncludeVideoGen() {
+    return {
+      videoGenJob: {
+        include: {
+          audioRefs: true,
+          videoRefs: true,
+          imageRefs: true,
+          documentRefs: true,
+          keyframes: true,
+          lastFrame: true,
+          firstFrame: true,
+          sourceImage: true,
+          sourceVideo: true
+        }
+      },
+      messageBlocks: { orderBy: { ordinal: "asc" } },
+      attachments: {
+        where: this.attWhere,
+        orderBy: { createdAt: "asc" },
+        include: { ...this.attachmentInclude }
+      }
+    } as const satisfies MessageInclude;
+  }
+
+  public get messageIncludeImgGen() {
+    return {
+      imageGenJob: {
+        include: { imageRefs: true, videoRefs: true, documentRefs: true }
+      },
+      messageBlocks: { orderBy: { ordinal: "asc" } },
+      attachments: {
+        where: this.attWhere,
+        orderBy: { createdAt: "asc" },
+        include: { ...this.attachmentInclude }
+      }
+    } as const satisfies MessageInclude;
+  }
+
+  public get messageIncludeAudioGen() {
+    return {
+      audioGenJob: {
+        include: { imageRefs: true, documentRefs: true }
+      },
+      messageBlocks: { orderBy: { ordinal: "asc" } },
+      attachments: {
+        where: this.attWhere,
+        orderBy: { createdAt: "asc" },
+        include: { ...this.attachmentInclude }
+      }
+    } as const satisfies MessageInclude;
+  }
+
+  public get convoIncludeVideoGen(){
+     return {
+      conversationSettings: true,
+      messages: {
+        orderBy: { ordinal: "asc" },
+        include: {
+          ...this.messageIncludeVideoGen
+        }
+      }
+    } as const satisfies ConversationInclude;
+  }
+
+  public get convoIncludeAudioGen(){
+     return {
+      conversationSettings: true,
+      messages: {
+        orderBy: { ordinal: "asc" },
+        include: {
+          ...this.messageIncludeAudioGen
+        }
+      }
+    } as const satisfies ConversationInclude;
+  }
+
+  public get convoIncludeImageGen(){
+     return {
+      conversationSettings: true,
+      messages: {
+        orderBy: { ordinal: "asc" },
+        include: {
+          ...this.messageIncludeImgGen
+        }
+      }
+    } as const satisfies ConversationInclude;
+  }
+
+  public get convoInclude() {
+    return {
+      conversationSettings: true,
+      messages: {
+        orderBy: { ordinal: "asc" },
+        include: {
+          ...this.messageInclude
+        }
+      }
+    } as const satisfies ConversationInclude;
+  }
+  public get attWhere() {
+    return {
+      OR: [
+        { origin: { not: "GENERATED" } },
+        {
+          AND: [{ origin: "GENERATED" }, { audioGenOutput: { kind: "FINAL" } }]
+        },
+        {
+          AND: [{ origin: "GENERATED" }, { imageGenOutput: { kind: "FINAL" } }]
+        },
+        {
+          AND: [
+            { origin: "GENERATED" },
+            { inlineImageGenOutput: { kind: "FINAL" } }
+          ]
+        },
+        {
+          AND: [{ origin: "GENERATED" }, { videoGenOutput: { kind: "FINAL" } }]
+        }
+      ]
+    } as const satisfies AttachmentWhereInput;
+  }
+  public get attachmentFilter() {
+    return {
+      status: { not: "FAILED" },
+      OR: [
+        { origin: { not: "GENERATED" } },
+        {
+          AND: [{ origin: "GENERATED" }, { imageGenOutput: { kind: "FINAL" } }]
+        },
+        {
+          AND: [
+            { origin: "GENERATED" },
+            { inlineImageGenOutput: { kind: "FINAL" } }
+          ]
+        },
+        {
+          AND: [{ origin: "GENERATED" }, { audioGenOutput: { kind: "FINAL" } }]
+        },
+        {
+          AND: [{ origin: "GENERATED" }, { videoGenOutput: { kind: "FINAL" } }]
+        }
+      ]
+    } as const satisfies AttachmentWhereInput;
+  }
+
+  protected async handleAiChatReqCreateConAttachments({
+    userId,
+    batchId
+  }: {
+    userId: string;
+    batchId: string;
+  }) {
+    return await this.prismaClient.$transaction(async pr => {
+      const attachments = await pr.attachment.findMany({
+        where: { batchId, userId },
+        orderBy: [{ createdAt: "desc" }],
+        include: { ...this.attachmentInclude }
+      });
+      const connectById = attachments.map(({ id }) => ({ id }));
+      const extended = attachments.map(t => {
+        const {
+          compatStatus,
+          cdnUrl,
+          ext,
+          mime,
+          assetType,
+          compatCdnUrl,
+          compatMime,
+          compatExt
+        } = t;
+        return {
+          type: assetType === "UNKNOWN" ? ("DOCUMENT" as const) : assetType,
+          compatStatus: compatStatus ?? "ALIASED",
+          url:
+            compatStatus === "ACTIVE" ? (compatCdnUrl ?? "") : (cdnUrl ?? ""),
+          mime: compatStatus === "ACTIVE" ? (compatMime ?? "") : (mime ?? ""),
+          ext: compatStatus === "ACTIVE" ? (compatExt ?? "") : (ext ?? "")
+        };
+      });
+
+      const withAssetInfo = {
+        assetCounts: extended.length,
+        assets: extended
+      };
+      return { withAssetInfo, connectById };
+    });
+  }
+
+  private async handleAiChatReqUpdateConAttachments({
+    batchId,
+    conversationId,
+    userId
+  }: {
+    userId: string;
+    batchId: string;
+    conversationId: string;
+  }) {
+    const attachments = await this.prismaClient.attachment.findMany({
+      where: { batchId, userId, conversationId, messageId: null },
+      orderBy: [{ createdAt: "desc" }],
+      include: { ...this.attachmentInclude }
+    });
+    const extended = attachments.map(t => {
+      const {
+        compatStatus,
+        cdnUrl,
+        ext,
+        mime,
+        assetType,
+        compatCdnUrl,
+        compatMime,
+        compatExt
+      } = t;
+      return {
+        type: assetType === "UNKNOWN" ? ("DOCUMENT" as const) : assetType,
+        compatStatus: compatStatus ?? "ALIASED",
+        url: compatStatus === "ACTIVE" ? (compatCdnUrl ?? "") : (cdnUrl ?? ""),
+        mime: compatStatus === "ACTIVE" ? (compatMime ?? "") : (mime ?? ""),
+        ext: compatStatus === "ACTIVE" ? (compatExt ?? "") : (ext ?? "")
+      };
+    });
+
+    const withAssetInfo = {
+      assetCounts: extended.length,
+      assets: extended
+    };
+    const connectById = attachments.map(({ id }) => ({ id }));
+    return { withAssetInfo, connectById };
+  }
+
+  protected async handleUpdateConnectWithAttachments(
+    batchId: string,
+    conversationId: string,
+    userId: string
+  ) {
+    const [{ connectById, withAssetInfo }, ordinal] = await Promise.all([
+      this.handleAiChatReqUpdateConAttachments({
+        batchId,
+        conversationId,
+        userId
+      }),
+      this.convoCount(conversationId)
+    ]);
+    return {
+      connectById,
+      withAssetInfo,
+      ordinal
+    };
+  }
+
+  protected isNewChat(id: string) {
+    return id === "new-chat";
+  }
+
+  protected isImgGenCapable(provider: Lowercase<$Enums.Provider>) {
+    return (
+      provider === "gemini" ||
+      provider === "grok" ||
+      provider === "openai" ||
+      provider === "meta"
+    );
+  }
+
+  protected isAudioGenCapable(provider: Lowercase<$Enums.Provider>) {
+    return provider === "gemini";
+  }
+
+  protected isVideoGenCapable(provider: Lowercase<$Enums.Provider>) {
+    return provider === "gemini" || provider === "grok";
   }
 }

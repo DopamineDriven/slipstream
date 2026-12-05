@@ -1,3 +1,61 @@
+enum PaperSize {
+  /// 2384×3370
+  A0
+  /// 1684×2384
+  A1
+  /// 1191×1684
+  A2
+  /// 842×1191
+  A3
+  /// 595×842
+  A4
+  /// 420×595
+  A5
+  /// 298×420
+  A6
+  /// 210x298
+  A7
+  /// 147×210
+  A8
+  /// 105x147
+  A9
+  /// 74x105
+  A10
+  /// 2835×4008
+  B0
+  /// 2004x2835
+  B1
+  /// 1417×2004
+  B2
+  /// 1001x1417
+  B3
+  /// 709×1001
+  B4
+  /// 499x709
+  B5
+  /// 354×499
+  B6
+  /// 249x354
+  B7
+  /// 176×249
+  B8
+  /// 125×176
+  B9
+  /// 88x125
+  B10
+  /// 612×792
+  LETTER
+  /// 612×1008
+  LEGAL
+  /// 792×1224
+  TABLOID
+  /// 522×756
+  EXECUTIVE
+  /// 396×612
+  STATEMENT
+  UNKNOWN
+}
+
 enum ImageFormat {
   jpeg // .jpg, .jpeg - most common lossy format
   png // .png - lossless with transparency
@@ -68,8 +126,46 @@ model ImageMetadata {
   attachment   Attachment @relation(fields: [attachmentId], references: [id], onDelete: Cascade)
 
   format      ImageFormat @default(unknown)
-  width       Int
-  height      Int
+  width       Float
+  height      Float
+  aspectRatio Float?      @default(1.0)
+  frames      Int         @default(1) // >1 => animated
+  hasAlpha    Boolean?
+  animated    Boolean     @default(false)
+
+  orientation Int?        @db.SmallInt // EXIF orientation if preserved
+  colorSpace  ColorSpace?
+  colorModel  ColorModel?
+
+  // optional EXIF bits
+  exifDateTimeOriginal DateTime?
+  cameraMake           String?
+  cameraModel          String?
+  lensModel            String?
+
+  // optional GPS
+  gpsLat Float?
+  gpsLon Float?
+
+  // display sugar
+  dominantColorHex String? @db.VarChar(7) // "#RRGGBB"
+  iccProfile       String? // "Display P3" etc.
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([format])
+  @@index([width, height])
+  @@index([animated])
+}
+
+model OriginalImageMetadata {
+  attachmentId String     @id
+  attachment   Attachment @relation(fields: [attachmentId], references: [id], onDelete: Cascade)
+
+  format      ImageFormat @default(unknown)
+  width       Float
+  height      Float
   aspectRatio Float?      @default(1.0)
   frames      Int         @default(1) // >1 => animated
   hasAlpha    Boolean?
@@ -105,23 +201,56 @@ model VideoMetadata {
   attachmentId String     @id
   attachment   Attachment @relation(fields: [attachmentId], references: [id], onDelete: Cascade)
   format       String
-  width        Int
-  height       Int
+  width        Float
+  height       Float
   aspectRatio  Float?     @default(1.0)
-  duration     Int // milliseconds
+  duration     Float // milliseconds
   frameRate    Float?
   bitrate      Int? // kbps
   codec        String? // h264, h265, av1, etc.
   hasAudio     Boolean    @default(false)
 
   // Video-specific
-  resolution  String? // "1080p", "4K", etc. (denormalized for convenience)
-  orientation Int?    @db.SmallInt
-  rotation    Int? // 0, 90, 180, 270
-
+  resolution     String? // "1080p", "4K", etc. (denormalized for convenience)
+  orientation    Int?    @db.SmallInt
+  rotation       Int? // 0, 90, 180, 270
+  // Waveform data for visualization (stored as array of peaks)
+  waveformPeaks  Float[]
   // Optional thumbnails info
-  thumbnailCount Int?  @default(0)
-  keyframeTimes  Int[] // array of millisecond timestamps
+  thumbnailCount Int?    @default(0)
+  keyframeTimes  Float[] // array of millisecond timestamps
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([duration])
+  @@index([resolution])
+  @@index([format])
+}
+
+model OriginalVideoMetadata {
+  attachmentId String     @id
+  attachment   Attachment @relation(fields: [attachmentId], references: [id], onDelete: Cascade)
+  format       String
+  width        Float
+  height       Float
+  aspectRatio  Float?     @default(1.0)
+  /// milliseconds
+  duration     Float // milliseconds
+  frameRate    Float?
+  bitrate      Int? // kbps
+  codec        String? // h264, h265, av1, etc.
+  hasAudio     Boolean    @default(false)
+
+  // Video-specific
+  resolution     String? // "1080p", "4K", etc. (denormalized for convenience)
+  orientation    Int?    @db.SmallInt
+  rotation       Int? // 0, 90, 180, 270
+  // Waveform data for visualization (stored as array of peaks)
+  waveformPeaks  Float[]
+  // Optional thumbnails info
+  thumbnailCount Int?    @default(0)
+  keyframeTimes  Float[] // array of millisecond timestamps
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -135,7 +264,7 @@ model AudioMetadata {
   attachmentId String     @id
   attachment   Attachment @relation(fields: [attachmentId], references: [id], onDelete: Cascade)
   format       String
-  duration     Int // milliseconds
+  duration     Float // milliseconds
   bitrate      Int? // kbps
   sampleRate   Int? // Hz (44100, 48000, etc.)
   channels     Int? // 1=mono, 2=stereo, 6=5.1, etc.
@@ -149,7 +278,35 @@ model AudioMetadata {
   genre  String?
 
   // Waveform data for visualization (stored as array of peaks)
-  waveformPeaks Int[]
+  waveformPeaks Float[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([duration])
+  @@index([artist, album])
+  @@index([format])
+}
+
+model OriginalAudioMetadata {
+  attachmentId String     @id
+  attachment   Attachment @relation(fields: [attachmentId], references: [id], onDelete: Cascade)
+  format       String
+  duration     Float // milliseconds
+  bitrate      Int? // kbps
+  sampleRate   Int? // Hz (44100, 48000, etc.)
+  channels     Int? // 1=mono, 2=stereo, 6=5.1, etc.
+  codec        String? // mp3, aac, opus, flac, etc.
+
+  // Optional metadata
+  title  String?
+  artist String?
+  album  String?
+  year   Int?    @db.SmallInt
+  genre  String?
+
+  // Waveform data for visualization (stored as array of peaks)
+  waveformPeaks Float[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -185,6 +342,55 @@ model DocumentMetadata {
 
   // Extracted text preview (first ~500 chars)
   textPreview String? @db.Text
+
+  pageWidth       Float?
+  pageHeight      Float?
+  paperSize       PaperSize @default(UNKNOWN)
+  pageSizeUniform Boolean?
+  imageCount      Int       @default(0)
+  annotCount      Int       @default(0)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([pageCount])
+  @@index([language])
+  @@index([format])
+}
+
+model OriginalDocumentMetadata {
+  attachmentId String     @id
+  attachment   Attachment @relation(fields: [attachmentId], references: [id], onDelete: Cascade)
+  format       String
+  pageCount    Int?
+  wordCount    Int?
+  language     String? // ISO 639-1 code
+
+  /// Document-specific
+  title    String?
+  author   String?
+  subject  String?
+  keywords String[] // array of keywords
+
+  /// For PDFs
+  pdfVersion   String? // "1.4", "1.7", etc.
+  isEncrypted  Boolean  @default(false)
+  isSearchable Boolean  @default(true) // has text layer
+  isLinearized Boolean?
+
+  /// For text documents
+  encoding  String? // UTF-8, etc.
+  lineCount Int?
+
+  /// Extracted text preview (first ~500 chars)
+  textPreview String? @db.Text
+
+  pageWidth       Float?
+  pageHeight      Float?
+  paperSize       PaperSize @default(UNKNOWN)
+  pageSizeUniform Boolean?
+  imageCount      Int       @default(0)
+  annotCount      Int       @default(0)
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt

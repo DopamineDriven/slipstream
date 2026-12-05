@@ -1,12 +1,15 @@
+import { PrismaDbService } from "@slipstream/db/factory";
+import { ProviderRosters } from "@slipstream/types";
+import { VideoGenValidation } from "@slipstream/video-gen";
 import { AudioService } from "@d0paminedriven/audiodown";
+import { VideoService } from "@d0paminedriven/videodown";
+import * as dotenv from "dotenv";
 import type { MemorySectionDraft } from "@/memory/types.ts";
 import { ExtractService } from "@/extract/index.ts";
 import { LoggerService } from "@/logger/index.ts";
 import { ConversationMemoryWorkupService } from "@/memory/workup.ts";
 import { PrismaService } from "@/prisma/index.ts";
 import { VoyageEmbeddingService } from "@/voyage/index.ts";
-import * as dotenv from "dotenv";
-import { PrismaDbService } from "@slipstream/db/factory";
 
 dotenv.config({ quiet: true });
 
@@ -78,13 +81,24 @@ async function dryRun(
     logLevel: "info",
     isProd
   });
-  const extract = new ExtractService(new AudioService());
+  const audioDown = new AudioService();
+  const videoDown = new VideoService();
+  const extract = new ExtractService(audioDown, videoDown);
   const db = new PrismaDbService({
     connectionString: databaseUrl,
     poolMax: 5,
     idleTimeoutMs: 30000
   });
-  const prisma = new PrismaService(db, extract, logger, isProd);
+  const videoGen = new VideoGenValidation();
+  const roster = new ProviderRosters();
+  const prisma = new PrismaService(
+    db,
+    extract,
+    logger,
+    videoGen,
+    roster,
+    isProd
+  );
   const voyage = new VoyageEmbeddingService(voyageApiKey);
   const workup = new ConversationMemoryWorkupService(logger, voyage, prisma);
 
@@ -203,7 +217,7 @@ if (
   const withThinking = process.argv[7] === "true";
   dryRun(process.argv[3], process.argv[5], withThinking)
     .then(() => process.exit(0))
-    .catch(err => {
+    .catch((err) => {
       console.error(err);
       process.exit(1);
     });

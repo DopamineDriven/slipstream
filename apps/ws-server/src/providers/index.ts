@@ -1,9 +1,22 @@
+import type { AlibabaService } from "@/alibaba/index.ts";
+import type { AnthropicService } from "@/anthropic/index.ts";
+import type { CohereService } from "@/cohere/index.ts";
+import type { DeepSeekService } from "@/deepseek/index.ts";
+import type { GeminiService } from "@/gemini/index.ts";
+import type { KimiService } from "@/kimi/index.ts";
+import type { MetaService } from "@/meta/index.ts";
+import type { MiniMaxService } from "@/minimax/index.ts";
+import type { MistralService } from "@/mistral/index.ts";
 import type {
   ProviderEntry,
-  ProviderNarrowing,
   ProviderOpts,
   ServiceFromProvider
 } from "@/mixins/index.ts";
+import type { OpenAIService } from "@/openai/index.ts";
+import type { SakanaService } from "@/sakana/index.ts";
+import type { v0Service } from "@/vercel/index.ts";
+import type { xAIService } from "@/xai/index.ts";
+import type { ZaiService } from "@/zai/index.ts";
 import {
   AlibabaMixin,
   AnthropicMixin,
@@ -31,9 +44,8 @@ export class ProviderStore<M extends Provider = Provider> {
   #store = {} as { [K in M]?: ProviderEntry<K> };
 
   set(provider: M, entry: ProviderEntry<M>) {
-    if (typeof this.#store?.[provider] !== "undefined")
-      this.#store[provider] = entry;
-    return this;
+   this.#store[provider] = entry;
+  return this;
   }
 
   get(provider: M) {
@@ -44,9 +56,9 @@ export class ProviderStore<M extends Provider = Provider> {
     return this.#store[provider]?.instance;
   }
 
-  initializeProvider<const P extends M>(
-    provider: P,
-    instance: ServiceFromProvider<typeof provider>,
+  initializeProvider(
+    provider: M,
+    instance: ServiceFromProvider<M>,
     hasProviderApiKeySet = false
   ) {
     const now = performance.now();
@@ -69,7 +81,7 @@ export class ProviderStore<M extends Provider = Provider> {
         initialized: true,
         lastAccessed: now,
         initTime: now
-      } satisfies ProviderEntry<typeof provider>);
+      } satisfies ProviderEntry<M>);
       return this;
     }
   }
@@ -151,9 +163,21 @@ export class ProviderService extends KimiMixin(
     return this.#store.get(provider) as ProviderEntry<P>;
   }
 
-  getInstance<P extends Provider>(
-    provider: P
-  ): ProviderNarrowing<typeof provider> {
+  getInstance(provider: "anthropic"): AnthropicService;
+  getInstance(provider: "openai"): OpenAIService;
+  getInstance(provider: "gemini"): GeminiService;
+  getInstance(provider: "grok"): xAIService;
+  getInstance(provider: "sakana"): SakanaService;
+  getInstance(provider: "deepseek"): DeepSeekService;
+  getInstance(provider: "meta"): MetaService;
+  getInstance(provider: "moonshotai"): KimiService;
+  getInstance(provider: "zai"): ZaiService;
+  getInstance(provider: "minimax"): MiniMaxService;
+  getInstance(provider: "alibaba"): AlibabaService;
+  getInstance(provider: "mistral"): MistralService;
+  getInstance(provider: "cohere"): CohereService;
+  getInstance(provider: "vercel"): v0Service;
+  getInstance<P extends Provider>(provider: P) {
     switch (provider) {
       case "anthropic": {
         const storeCheck = this.#store.get("anthropic") as
@@ -162,9 +186,7 @@ export class ProviderService extends KimiMixin(
           typeof storeCheck?.instance !== "undefined" &&
           storeCheck.available
         ) {
-          // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-          // @ts-ignore
-          return storeCheck.instance satisfies ProviderProps<"anthropic">;
+          return storeCheck.instance satisfies AnthropicService;
         }
         const direct = this.anthropic;
         this.#store.set("anthropic", {
@@ -176,19 +198,14 @@ export class ProviderService extends KimiMixin(
           initTime: performance.now(),
           lastAccessed: performance.now()
         });
-        // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-        // @ts-ignore
         return direct;
       }
       case "gemini": {
-        const storeCheck = this.#store.get("gemini") as
-          ProviderEntry<"gemini"> | undefined;
+        const storeCheck = this.#store.get("gemini") as ProviderEntry<"gemini"> | undefined;
         if (
           typeof storeCheck?.instance !== "undefined" &&
           storeCheck.available
         ) {
-          // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-          // @ts-ignore
           return storeCheck.instance;
         }
         const direct = this.gemini;
@@ -200,8 +217,7 @@ export class ProviderService extends KimiMixin(
           provider: "gemini",
           initTime: performance.now(),
           lastAccessed: performance.now()
-        }); // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-        // @ts-ignore
+        });
         return direct;
       }
       case "cohere": {
@@ -211,8 +227,6 @@ export class ProviderService extends KimiMixin(
           typeof storeCheck?.instance !== "undefined" &&
           storeCheck.available
         ) {
-          // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-          // @ts-ignore
           return storeCheck.instance;
         }
         const direct = this.cohere;
@@ -224,8 +238,7 @@ export class ProviderService extends KimiMixin(
           provider: "cohere",
           initTime: performance.now(),
           lastAccessed: performance.now()
-        }); // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-        // @ts-ignore
+        });
         return direct;
       }
       case "mistral": {
@@ -235,8 +248,6 @@ export class ProviderService extends KimiMixin(
           typeof storeCheck?.instance !== "undefined" &&
           storeCheck.available
         ) {
-          // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-          // @ts-ignore
           return storeCheck.instance;
         }
         const direct = this.mistral;
@@ -248,8 +259,7 @@ export class ProviderService extends KimiMixin(
           provider: "mistral",
           initTime: performance.now(),
           lastAccessed: performance.now()
-        }); // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-        // @ts-ignore
+        });
         return direct;
       }
       case "moonshotai": {
@@ -259,8 +269,6 @@ export class ProviderService extends KimiMixin(
           typeof storeCheck?.instance !== "undefined" &&
           storeCheck.available
         ) {
-          // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-          // @ts-ignore
           return storeCheck.instance;
         }
         const direct = this.moonshotai;
@@ -272,8 +280,7 @@ export class ProviderService extends KimiMixin(
           provider: "moonshotai",
           initTime: performance.now(),
           lastAccessed: performance.now()
-        }); // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-        // @ts-ignore
+        });
         return direct;
       }
       case "alibaba": {
@@ -283,8 +290,6 @@ export class ProviderService extends KimiMixin(
           typeof storeCheck?.instance !== "undefined" &&
           storeCheck.available
         ) {
-          // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-          // @ts-ignore
           return storeCheck.instance;
         }
         const direct = this.alibaba;
@@ -296,8 +301,7 @@ export class ProviderService extends KimiMixin(
           provider: "alibaba",
           initTime: performance.now(),
           lastAccessed: performance.now()
-        }); // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-        // @ts-ignore
+        });
         return direct;
       }
       case "minimax": {
@@ -307,8 +311,6 @@ export class ProviderService extends KimiMixin(
           typeof storeCheck?.instance !== "undefined" &&
           storeCheck.available
         ) {
-          // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-          // @ts-ignore
           return storeCheck.instance;
         }
         const direct = this.minimax;
@@ -320,8 +322,7 @@ export class ProviderService extends KimiMixin(
           provider: "minimax",
           initTime: performance.now(),
           lastAccessed: performance.now()
-        }); // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-        // @ts-ignore
+        });
         return direct;
       }
       case "deepseek": {
@@ -331,8 +332,6 @@ export class ProviderService extends KimiMixin(
           typeof storeCheck?.instance !== "undefined" &&
           storeCheck.available
         ) {
-          // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-          // @ts-ignore
           return storeCheck.instance;
         }
         const direct = this.deepseek;
@@ -344,8 +343,7 @@ export class ProviderService extends KimiMixin(
           provider: "deepseek",
           initTime: performance.now(),
           lastAccessed: performance.now()
-        }); // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-        // @ts-ignore
+        });
         return direct;
       }
       case "zai": {
@@ -355,8 +353,6 @@ export class ProviderService extends KimiMixin(
           typeof storeCheck?.instance !== "undefined" &&
           storeCheck.available
         ) {
-          // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-          // @ts-ignore
           return storeCheck.instance;
         }
         const direct = this.zai;
@@ -368,8 +364,7 @@ export class ProviderService extends KimiMixin(
           provider: "zai",
           initTime: performance.now(),
           lastAccessed: performance.now()
-        }); // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-        // @ts-ignore
+        });
         return direct;
       }
       case "sakana": {
@@ -379,8 +374,6 @@ export class ProviderService extends KimiMixin(
           typeof storeCheck?.instance !== "undefined" &&
           storeCheck.available
         ) {
-          // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-          // @ts-ignore
           return storeCheck.instance;
         }
         const direct = this.sakana;
@@ -392,8 +385,7 @@ export class ProviderService extends KimiMixin(
           provider: "sakana",
           initTime: performance.now(),
           lastAccessed: performance.now()
-        }); // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-        // @ts-ignore
+        });
         return direct;
       }
       case "grok": {
@@ -403,8 +395,6 @@ export class ProviderService extends KimiMixin(
           typeof storeCheck?.instance !== "undefined" &&
           storeCheck.available
         ) {
-          // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-          // @ts-ignore
           return storeCheck.instance;
         }
         const direct = this.grok;
@@ -416,8 +406,7 @@ export class ProviderService extends KimiMixin(
           provider: "grok",
           initTime: performance.now(),
           lastAccessed: performance.now()
-        }); // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-        // @ts-ignore
+        });
         return direct;
       }
       case "meta": {
@@ -427,8 +416,6 @@ export class ProviderService extends KimiMixin(
           typeof storeCheck?.instance !== "undefined" &&
           storeCheck.available
         ) {
-          // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-          // @ts-ignore
           return storeCheck.instance;
         }
         const direct = this.meta;
@@ -440,8 +427,7 @@ export class ProviderService extends KimiMixin(
           provider: "meta",
           initTime: performance.now(),
           lastAccessed: performance.now()
-        }); // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-        // @ts-ignore
+        });
         return direct;
       }
       case "openai": {
@@ -451,8 +437,6 @@ export class ProviderService extends KimiMixin(
           typeof storeCheck?.instance !== "undefined" &&
           storeCheck.available
         ) {
-          // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-          // @ts-ignore
           return storeCheck.instance;
         }
         const direct = this.openai;
@@ -464,8 +448,7 @@ export class ProviderService extends KimiMixin(
           provider: "openai",
           initTime: performance.now(),
           lastAccessed: performance.now()
-        }); // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-        // @ts-ignore
+        });
         return direct;
       }
       case "vercel": {
@@ -475,8 +458,6 @@ export class ProviderService extends KimiMixin(
           typeof storeCheck?.instance !== "undefined" &&
           storeCheck.available
         ) {
-          // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-          // @ts-ignore
           return storeCheck.instance;
         }
         const direct = this.vercel;
@@ -488,8 +469,7 @@ export class ProviderService extends KimiMixin(
           provider: "vercel",
           initTime: performance.now(),
           lastAccessed: performance.now()
-        }); // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-        // @ts-ignore
+        });
         return direct;
       }
       default: {
@@ -499,15 +479,53 @@ export class ProviderService extends KimiMixin(
       }
     }
   }
-
+  getRequiredInstance(p: "vercel"): v0Service;
+  getRequiredInstance(p: "alibaba"): AlibabaService;
+  getRequiredInstance(p: "cohere"): CohereService;
+  getRequiredInstance(p: "minimax"): MiniMaxService;
+  getRequiredInstance(p: "mistral"): MistralService;
+  getRequiredInstance(p: "zai"): ZaiService;
+  getRequiredInstance(p: "meta"): MetaService;
+  getRequiredInstance(p: "deepseek"): DeepSeekService;
+  getRequiredInstance(p: "moonshotai"): KimiService;
+  getRequiredInstance(p: "sakana"): SakanaService;
+  getRequiredInstance(p: "grok"): xAIService;
+  getRequiredInstance(p: "gemini"): GeminiService;
+  getRequiredInstance(p: "openai"): OpenAIService;
+  getRequiredInstance(p: "anthropic"): AnthropicService;
   getRequiredInstance<P extends Provider>(p: P) {
-    const inst = this.getInstance(p);
-    if (!inst) {
-      throw new Error(
-        `Provider "${p}" is not initialized and no factory/shared instance is set.`
-      );
+    const provider = p as Provider;
+    switch (provider) {
+      case "alibaba":
+        return this.getInstance(provider);
+      case "anthropic":
+        return this.getInstance(provider);
+      case "cohere":
+        return this.getInstance(provider);
+      case "deepseek":
+        return this.getInstance(provider);
+      case "gemini":
+        return this.getInstance(provider);
+      case "grok":
+        return this.getInstance(provider);
+      case "meta":
+        return this.getInstance(provider);
+      case "minimax":
+        return this.getInstance(provider);
+      case "mistral":
+        return this.getInstance(provider);
+      case "moonshotai":
+        return this.getInstance(provider);
+      case "sakana":
+        return this.getInstance(provider);
+      case "vercel":
+        return this.getInstance(provider);
+      case "zai":
+        return this.getInstance(provider);
+      case "openai":
+      default:
+        return this.getInstance(provider);
     }
-    return inst;
   }
 
   initializeProvider<P extends Provider>(

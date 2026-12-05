@@ -1,7 +1,11 @@
 import type { OpenAI } from "openai";
 import { ModelServiceWorkup } from "@/models/workup.ts";
+import type { VideoGenValidation } from "@slipstream/video-gen";
 
 export class ModelToolDefsService extends ModelServiceWorkup {
+  constructor(videoGen: VideoGenValidation) {
+    super(videoGen);
+  }
   public FileSearchTool() {
     return {
       type: "function",

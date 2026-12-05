@@ -11,6 +11,14 @@ export class GrokBaseService {
   protected readonly baseImgEditsUrl = "https://api.x.ai/v1/images/edits";
   protected readonly managementUrl =
     "https://management-api.x.ai/v1/collections";
+  protected readonly videoGenUrl = "https://api.x.ai/v1/videos/generation";
+  protected readonly videoEditUrl = "https://api.x.ai/v1/videos/edits";
+  protected readonly videoExtensionUrl =
+    "https://api.x.ai/v1/videos/extensions";
+  protected videoResultsUrl<const T extends string = string>(requestId: T) {
+    return `https://api.x.ai/v1/videos/${requestId}` as const;
+  }
+
   protected xaiURI(collection_id: string, file_id: string) {
     return `collections://${collection_id}/files/${file_id}` as const;
   }

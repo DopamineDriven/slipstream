@@ -4,6 +4,7 @@ import { parseDraftId } from "@slipstream/types";
 
 export type UploadLookup = {
   draftId?: string | null;
+  attachmentId?: string | null;
   cdnUrl?: string | null;
   publicUrl?: string | null;
   filename?: string | null;
@@ -157,8 +158,12 @@ export function buildOptimisticAttachment(
   const now = new Date();
 
   return {
-    // Required identifiers
-    id: `draft-${Date.now()}-${Math.random()}`,
+    // Required identifiers — the real id when the upload task carries it
+    // (finalize already pushed the row to the registry under that id, so the
+    // lightbox resolves it immediately); the placeholder only for a row the
+    // send gate never lets through
+    id: lookup?.attachmentId ?? `draft-${Date.now()}-${Math.random()}`,
+    ordinal: 0,
     conversationId,
     draftId: lookup?.draftId ?? null,
     batchId,
@@ -189,6 +194,8 @@ export function buildOptimisticAttachment(
     // Compatibility fields (mirror main fields for optimistic)
     compatMime: mime,
     compatExt: ext,
+    compatFilename: filename,
+    compatSize: size,
     compatVersionId: null,
     compatKey: key || null,
     compatS3ObjectId: null,
@@ -217,13 +224,22 @@ export function buildOptimisticAttachment(
     createdAt: now,
     updatedAt: now,
     deletedAt: null,
+    allBlocksDeletedAt: null,
 
     // Optional nested data
     generationGroupId, // Set for generated assets (seriesId is extracted but used in imageGenOutput)
+    parentAttachmentId: null,
+    rootAttachmentId: null,
     image: null,
+    originalImage: null,
     document: null,
+    originalDocument: null,
+    originalAudio: null,
+    video: null,
+    originalVideo: null,
     imageGenOutput: null,
     messageBlockId: null,
-    audioGenOutput: null
+    audioGenOutput: null,
+    videoGenOutput: null
   } satisfies AttachmentSingleton<true>;
 }

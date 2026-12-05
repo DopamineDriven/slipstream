@@ -1,8 +1,8 @@
 import http from "http";
 import { timingSafeEqual } from "node:crypto";
-import { PrismaService } from "@/prisma/index.ts";
 import type { $Enums } from "@slipstream/db/node/generated/client";
 import { S3Storage } from "@slipstream/storage-s3";
+import { PrismaService } from "@/prisma/index.ts";
 
 export type AccessTokenResProps = {
   access_token: string;
@@ -239,15 +239,21 @@ export class PdfService {
         key: compatKey,
         origin
       });
+    const s = await this.prisma.extractor.specs(cdnUrlCompat);
 
     // Idempotent DB update (single write)
     await this.prisma.updateAttachmentCompat({
       attachmentId,
-      compatCdnUrl: cdnUrlCompat,
+      compatFilename: cdnUrlCompat
+        .slice(cdnUrlCompat.lastIndexOf("/") + 1)
+        .slice(1),
       compatKey: compatKey,
+      compatCdnUrl: cdnUrlCompat,
       compatReadyAt: new Date(Date.now()),
       compatStatus: "ACTIVE",
       compatVersionId: versionId,
+      image: null,
+      compatSize: s.size ? BigInt(s.size) : null,
       compatS3ObjectId: s3ObjectId,
       compatExt: "pdf",
       compatMime: "application/pdf"

@@ -12,7 +12,7 @@
   "tailwindCSS.lint.invalidApply": "warning",
   "tailwindCSS.validate": true,
   "[typescript]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode"
+    "editor.defaultFormatter": "oxc.oxc-vscode"
   },
   "[typescriptreact]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode"
@@ -37,35 +37,12 @@
   "css.hover.documentation": true,
   "css.hover.references": true,
   "editor.bracketPairColorization.enabled": false,
-  "svg.preview.autoShow": false,
   "js/ts.hover.maximumLength": 1000,
   "tailwindcss-intellisense.trace.server": "messages",
-  "svg.preview.disable": true,
-  "svg.preview.mode": "svg",
   "editor.defaultFormatter": "esbenp.prettier-vscode",
   "editor.suggest.showStatusBar": true,
-  "eslint.enable": true,
-  "eslint.useFlatConfig": true,
   "terminal.integrated.suggest.enabled": false,
-  "eslint.rules.customizations": [
-    {
-      "rule": "*",
-      "severity": "warn"
-    }
-  ],
-  "eslint.workingDirectories": [
-    {
-      "pattern": "apps/*/"
-    },
-    {
-      "pattern": "packages/*/"
-    },
-    {
-      "pattern": "tooling/*/"
-    }
-  ],
   "files.autoSave": "afterDelay",
-  "openInDefaultBrowser.run.openWithLocalHttpServer": false,
   "tailwindCSS.experimental.classRegex": [
     ["cva\\(([^)]*)\\)", "[\"'`]([^\"'`]*).*?[\"'`]"],
     ["cx\\(([^)]*)\\)", "(?:'|\"|`)([^']*)(?:'|\"|`)"]
@@ -83,16 +60,14 @@
   "js/ts.tsdk.promptToUseWorkspaceVersion": true,
   "tailwindCSS.colorDecorators": true,
   "js/ts.tsserver.web.typeAcquisition.enabled": true,
-  // "js/ts.implementationsCodeLens.enabled": true,
-  // "js/ts.implementationsCodeLens.showOnInterfaceMethods": true,
+  "js/ts.implementationsCodeLens.enabled": true,
+  "js/ts.implementationsCodeLens.showOnInterfaceMethods": true,
   "js/ts.locale": "en",
   "js/ts.referencesCodeLens.showOnAllFunctions": true,
   // "typescript.native-preview.trace.server": "messages",
   "js/ts.experimental.useTsgo": true,
-  "js/ts.tsdk.path": "node_modules/typescript/lib",
   "js/ts.suggest.autoImports": true,
   "js/ts.suggest.enabled": true,
-
   "yaml.hover": true,
   "markdown-pdf.margin.top": "0.5in",
   "markdown-pdf.margin.bottom": "0.5in",
@@ -107,18 +82,9 @@
   "markdown-pdf.displayHeaderFooter": true,
   "markdown-pdf.emoji": true,
   "markdown-pdf.highlightStyle": "dark.css",
-  "markdown-pdf.styles": [
-    "/home/dopaminedriven/.config/config-fonts/misc/markdown-pdf.css"
-  ],
   "yaml.validate": true,
   "workbench.editor.autoLockGroups": {
     "default": false
-  },
-  "github.copilot.enable": {
-    "*": false,
-    "plaintext": false,
-    "markdown": false,
-    "scminput": false
   },
   "prisma.trace.server": "messages",
   "[prisma]": {
@@ -126,12 +92,16 @@
   },
   "python.analysis.enableColorPicker": false,
   "prisma.pinToPrisma6": false,
-  "[sql]": {
-    "editor.defaultFormatter": "ReneSaarsoo.sql-formatter-vsc"
-  },
-  "typescript.native-preview.tsdk": "/home/dopaminedriven/cloneathon/t3-chat-clone/node_modules/@typescript/native-preview",
+  "js/ts.tsdk.path": "node_modules/tsrs/tsdk",
   "js/ts.implicitProjectConfig.target": "ESNext",
   "js/ts.referencesCodeLens.enabled": true,
   "terminal.integrated.defaultLocation": "view",
-  "terminal.integrated.defaultProfile.linux": "bash"
+  "terminal.integrated.defaultProfile.linux": "bash",
+  "[jsonc]": {
+    "editor.defaultFormatter": "vscode.json-language-features"
+  },
+  "[env]": {
+    "editor.defaultFormatter": "IronGeek.vscode-env"
+  },
+  "oxc.fixKind": "safe_fix"
 }

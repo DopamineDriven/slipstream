@@ -1,19 +1,6 @@
-import { arch, platform } from "node:os";
-import { join, relative, resolve } from "node:path";
+import { relative } from "node:path";
 import type { UserConfig } from "tsdown";
 import { defineConfig } from "tsdown";
-
-const p = platform();
-const a = arch();
-const executable = p === "win32" ? "tsgo.exe" : "tsgo";
-const dirname = `native-preview-${p}-${a}`;
-
-const path = resolve(
-  join(
-    process.cwd(),
-    `../../node_modules/@typescript/${dirname}/lib/${executable}`
-  )
-);
 
 export default defineConfig(
   options =>
@@ -102,12 +89,17 @@ export default defineConfig(
         "src/prisma/attachment-hydration.ts",
         "src/prisma/attachment-provider.ts",
         "src/prisma/attachment.ts",
+        "src/prisma/chat-request-workup-audio.ts",
+        "src/prisma/chat-request-workup-img-gen.ts",
+        "src/prisma/chat-request-workup-video.ts",
+        "src/prisma/chat-request-workup.ts",
         "src/prisma/chat-request.ts",
         "src/prisma/chat-response.ts",
         "src/prisma/cli-config.ts",
         "src/prisma/convo-hydration.ts",
         "src/prisma/convo-list.ts",
         "src/prisma/convo-memory-service.ts",
+        "src/prisma/dto.ts",
         "src/prisma/index.ts",
         "src/prisma/provider-store.ts",
         "src/prisma/stt.ts",
@@ -117,6 +109,7 @@ export default defineConfig(
         "src/prisma/user-store.ts",
         "src/prisma/utils.ts",
         "src/providers/index.ts",
+        "src/range/index.ts",
         "src/resolver/asset-attach-or-paste.ts",
         "src/resolver/asset-compat.ts",
         "src/resolver/asset-complete.ts",
@@ -186,10 +179,10 @@ export default defineConfig(
       cwd: process.cwd(),
       target: ["node26"],
       fixedExtension: false,
-      dts: { tsgo: { path } },
+      dts: true,
       watch: process.env.NODE_ENV === "development",
       format: ["esm"],
-      sourcemap: true,
+      sourcemap: false,
       tsconfig: relative(process.cwd(), "tsconfig.json"),
       clean: true,
       outDir: "dist",

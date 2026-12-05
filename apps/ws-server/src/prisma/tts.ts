@@ -1,9 +1,17 @@
-import type { ExtractService } from "@/extract/index.ts";
-import { PrismaProviderStoreService } from "@/prisma/provider-store.ts";
 import type { PrismaDbService } from "@slipstream/db/factory";
 import type { $Enums } from "@slipstream/db/node/generated/client";
-import type { Rm, TTSJobSingleton, TTSTypes } from "@slipstream/types";
+import type {
+  AudioMetadataSingleton,
+  ProviderRosters,
+  Rm,
+  TTSJobSingleton,
+  TTSTypes
+} from "@slipstream/types";
+import type { VideoGenValidation } from "@slipstream/video-gen";
+import type { ExtractService } from "@/extract/index.ts";
 import type { LoggerService } from "@/logger/index.ts";
+import { PrismaProviderStoreService } from "@/prisma/provider-store.ts";
+
 export type CreateTTSJobParams = {
   conversationId: string;
   sourceMessageId: string;
@@ -31,9 +39,11 @@ export class PrismaTTSService extends PrismaProviderStoreService {
     prisma: PrismaDbService,
     extractor: ExtractService,
     logger: LoggerService,
+    videoGen: VideoGenValidation,
+    roster: ProviderRosters,
     isProd: boolean
   ) {
-    super(prisma, extractor, logger, isProd);
+    super(prisma, extractor, logger, videoGen, roster, isProd);
   }
 
   private ttsJobBigIntToNum(job: TTSJobSingleton<true | false>) {
@@ -99,6 +109,13 @@ export class PrismaTTSService extends PrismaProviderStoreService {
     return getCount > 0;
   }
 
+  public async updateAudioPostAttCreate(audio: AudioMetadataSingleton) {
+    return await this.prismaClient.attachment.update({
+      where: { id: audio.attachmentId },
+      data: { audio: { create: { ...audio } } }
+    });
+  }
+
   public async findAllTTSJobs(userId: string) {
     const ttsJobFindMany = await this.prismaClient.tTSJob.findMany({
       take: 2000,
@@ -132,7 +149,7 @@ export class PrismaTTSService extends PrismaProviderStoreService {
     props: Rm<TTSJobSingleton<true | false>, "userId">[],
     userId: string
   ) {
-    return props.map(t => {
+    return props.map((t) => {
       return {
         ...t,
         userId,

@@ -1,15 +1,23 @@
 import type {
+  AudioService,
   AudioSpecs,
   WaveformOptions,
   WaveformPeaks
 } from "@d0paminedriven/audiodown";
-import { AudioService as AudioDownService } from "@d0paminedriven/audiodown";
-import { Fs } from "@d0paminedriven/fs";
+import type {
+  VideoAnalysis,
+  VideoService,
+  WaveformOptions as VideoWaveformOptions
+} from "@d0paminedriven/videodown";
 import type { $Enums } from "@slipstream/db/node/generated/client";
 import { WAVEFORM_PEAK_SCALE } from "@slipstream/types";
+import { RangedSpecs } from "@/range/index.ts";
 
-export class ExtractService extends Fs {
-  constructor(public audiodown: AudioDownService) {
+export class ExtractService extends RangedSpecs {
+  constructor(
+    public audiodown: AudioService,
+    public videoDown: VideoService
+  ) {
     super(process.cwd());
   }
   private parseTotalContentRange(value: string | null) {
@@ -201,6 +209,30 @@ export class ExtractService extends Fs {
     return this.analyzeBuffer(bytes, options, url);
   }
 
+  /**
+   * The video twin of `analyzeBuffer`: specs, the keyframe index, the audio
+   * track's waveform and any embedded cover art from one snapshot. A buffer
+   * the analyzer rejects falls back to the header walk with no waveform.
+   */
+  public async analyzeVideoBuffer(
+    bytes: Uint8Array,
+    options?: VideoWaveformOptions,
+    source?: string
+  ): Promise<VideoAnalysis> {
+    try {
+      return await this.videoDown.analyzeVideoAsync(bytes, options, source);
+    } catch {
+      return {
+        specs: await this.videoDown.parseVideoAsync(bytes, source),
+        keyframes: await this.videoDown.keyframesAsync(bytes),
+        waveform: null,
+        waveformStatus: "truncated",
+        waveformReason: null,
+        coverArt: await this.videoDown.coverArtAsync(bytes)
+      };
+    }
+  }
+
   /** Prisma `AudioMetadata.waveformPeaks` wants `Int[]`: 0..100 per bucket. */
   public waveformPeaksColumn(waveform: WaveformPeaks | null) {
     return waveform
@@ -238,6 +270,9 @@ export class ExtractService extends Fs {
         if (ext === "mp4") {
           return "ALIASED" as const satisfies $Enums.CompatStatus;
         } else return "PENDING" as const satisfies $Enums.CompatStatus;
+      }
+      case "UNKNOWN": {
+        return "PENDING" as const satisfies $Enums.CompatStatus;
       }
     }
   }

@@ -18,15 +18,13 @@ import { modelIdsByProvider } from "@/codegen/__gen__/model-ids-by-provider.ts";
 import type { $Enums } from "@slipstream/db/node/generated/client";
 
 export type ImageGenModels =
-  | "gpt-image-1"
-  | "gpt-image-1.5"
   | "gpt-image-2"
   | "gpt-image-2.5-sunburst"
   | "gpt-image-2.5-flare"
-  | "gpt-image-1-mini"
+  | "gpt-image-2.6-sunburst"
+  | "gpt-image-2.6-flare"
   | "grok-imagine-image-2.0"
   | "grok-imagine-image"
-  | "grok-imagine-image-quality"
   | "gemini-2.5-flash-image"
   | "gemini-3-pro-image-preview"
   | "gemini-3.1-flash-image-preview"
@@ -35,14 +33,12 @@ export type ImageGenModels =
   | "muse-image-1.0";
 
 export type VideoGenModels =
+  | "gemini-omni-1.2-flash"
   | "gemini-omni-1.1-flash"
   | "gemini-omni-flash-preview"
   | "grok-imagine-video"
   | "grok-imagine-video-1.5"
-  | "grok-imagine-video-1.5-lite"
-  | "veo-3.1-fast-generate-preview"
-  | "veo-3.1-generate-preview"
-  | "veo-3.1-lite-generate-preview";
+  | "grok-imagine-video-1.5-lite";
 
 export type PureImageGenModelsByProvider<
   P extends "gpt" | "gemini" | "grok" | "meta",
@@ -86,12 +82,11 @@ export type MetaPureImageGenModels = PureImageGenModelsByProvider<
 
 export const providerModelImageGenApi = {
   openai: [
+    "gpt-image-2.6-sunburst",
+    "gpt-image-2.6-flare",
     "gpt-image-2.5-sunburst",
     "gpt-image-2.5-flare",
-    "gpt-image-2",
-    "gpt-image-1",
-    "gpt-image-1.5",
-    "gpt-image-1-mini"
+    "gpt-image-2"
   ],
   gemini: [
     "gemini-nano-banana-2.1",
@@ -102,21 +97,15 @@ export const providerModelImageGenApi = {
     "deep-research-max-preview-04-2026",
     "deep-research-preview-04-2026"
   ],
-  grok: [
-    "grok-imagine-image-2.0",
-    "grok-imagine-image-quality",
-    "grok-imagine-image"
-  ],
+  grok: ["grok-imagine-image-2.0", "grok-imagine-image"],
   meta: ["muse-image-1.0"]
 } as const;
 
 export const providerModelVideoGenApi = {
   gemini: [
+    "gemini-omni-1.2-flash",
     "gemini-omni-1.1-flash",
-    "gemini-omni-flash-preview",
-    "veo-3.1-generate-preview",
-    "veo-3.1-fast-generate-preview",
-    "veo-3.1-lite-generate-preview"
+    "gemini-omni-flash-preview"
   ],
   grok: [
     "grok-imagine-video-1.5",
@@ -153,32 +142,37 @@ export function isProvider(s: string) {
 
 export const providerModelImageGenFacilitatingApi = {
   openai: [
+    "gpt-6.2-sol-healthcare",
+    "gpt-6.2-sol",
+    "gpt-6.2-astra-healthcare",
+    "gpt-6.2-astra",
+    "gpt-6.1-terra",
+    "gpt-6.1-sol-healthcare",
     "gpt-6.1-sol",
     "gpt-6-sol",
     "gpt-6-luna",
+    "gpt-6-astra-healthcare",
     "gpt-6-astra",
     "gpt-5.6-sol",
     "gpt-5.6-terra",
     "gpt-5.6-luna",
     "gpt-5.5",
+    "gpt-5.5-pro",
     "gpt-5.4",
     "gpt-5.4-mini",
     "gpt-5.4-nano",
+    "gpt-5.4-pro",
     "gpt-5.2",
+    "gpt-5.2-pro",
     "gpt-5.1",
+    "gpt-5-pro",
     "gpt-5",
     "gpt-5-mini",
     "gpt-5-nano",
-    "gpt-5.5-pro",
-    "gpt-5.4-pro",
-    "gpt-5.2-pro",
-    "gpt-5-pro",
     "gpt-4.1",
     "gpt-4.1-mini",
-    "gpt-4.1-nano",
     "gpt-4o",
-    "gpt-4o-mini",
-    "o3"
+    "gpt-4o-mini"
   ],
   gemini: [
     "gemini-3.1-flash-image-preview",
@@ -387,9 +381,10 @@ export type MistralChatModels = ModelMap["mistral"];
 export type AlibabaChatModels = ModelMap["alibaba"];
 export type MiniMaxChatModels = ModelMap["minimax"];
 
-export type AllModelsUnion = ModelMap[Provider];
+export type AllModelsUnion = ModelMap[Lowercase<$Enums.Provider>];
 
-export type AllDisplayNamesUnion = DisplayNameModelMap[Provider];
+export type AllDisplayNamesUnion =
+  DisplayNameModelMap[Lowercase<$Enums.Provider>];
 
 // export type DiscriminatedUnionProviderModels = {
 //   type: "deepseek", model: DeepSeekChatModels
@@ -454,13 +449,13 @@ export function toPrismaFormat<const T extends Providers>(provider: T) {
  * utility to map model display name to model id
  */
 export const getModelIdByDisplayName = <
-  const V extends Provider,
+  const V extends Lowercase<$Enums.Provider>,
   const K extends ModelDisplayNameToModelId<V>
 >(
   target: V,
   model?: K
 ): (typeof displayNameToModelId)[V][K] => {
-  const xTarget = target as Provider;
+  const xTarget = target as Lowercase<$Enums.Provider>;
   switch (xTarget) {
     case "gemini": {
       if (model && model in displayNameToModelId[xTarget]) {
@@ -706,36 +701,36 @@ export const getDisplayNameByModelId = <
 };
 
 export const defaultModelDisplayNameByProvider = {
-  openai: "GPT-5.6 Sol" satisfies OpenAiDisplayNameUnion,
+  openai: "GPT-6.2 Sol" satisfies OpenAiDisplayNameUnion,
   gemini: "Gemini 3.1 Pro Preview" satisfies GeminiDisplayNameUnion,
   grok: "Grok 4.7" satisfies GrokDisplayNameUnion,
   anthropic: "Claude Opus 4.6" satisfies AnthropicDisplayNameUnion,
-  meta: "Muse Spark 1.3" satisfies MetaDisplayNameUnion,
+  meta: "Muse Ember 1.0" satisfies MetaDisplayNameUnion,
   vercel: "v0 medium" satisfies VercelDisplayNameUnion,
   mistral: "Mistral Small 4" satisfies MistralDisplayNameUnion,
   cohere: "Command A Plus" satisfies CohereDisplayNameUnion,
   deepseek: "DeepSeek V4 Pro 0813" satisfies DeepSeekDisplayNameUnion,
-  moonshotai: "Kimi K3" satisfies KimiDisplayNameUnion,
+  moonshotai: "Kimi K3.1 Pro" satisfies KimiDisplayNameUnion,
   zai: "GLM 5.3" satisfies ZaiDisplayNameUnion,
-  alibaba: "Qwen 3.8 Max" satisfies AlibabaDisplayNameUnion,
-  minimax: "MiniMax-M3" satisfies MiniMaxDisplayNameUnion,
+  alibaba: "Qwen 4 Max" satisfies AlibabaDisplayNameUnion,
+  minimax: "MiniMax-M3.1-Flash" satisfies MiniMaxDisplayNameUnion,
   sakana: "Fugu" satisfies SakanaDisplayNameUnion
 } as const;
 
 export const defaultModelIdByProvider = {
-  openai: "gpt-5.6-sol" satisfies OpenAiModelIdUnion,
+  openai: "gpt-6.2-sol" satisfies OpenAiModelIdUnion,
   gemini: "gemini-3.1-pro-preview" satisfies GeminiModelIdUnion,
   grok: "grok-4.7" satisfies GrokModelIdUnion,
   anthropic: "claude-opus-4-6" satisfies AnthropicModelIdUnion,
-  meta: "muse-spark-1.3" satisfies MetaModelIdUnion,
+  meta: "muse-ember-1.0" satisfies MetaModelIdUnion,
   vercel: "v0-1.5-md" satisfies VercelModelIdUnion,
   mistral: "mistral-small-latest" satisfies MistralModelIdUnion,
   cohere: "command-a-plus-05-2026" satisfies CohereModelIdUnion,
   deepseek: "deepseek-v4-pro-0813" satisfies DeepSeekModelIdUnion,
-  moonshotai: "kimi-k3" satisfies KimiModelIdUnion,
+  moonshotai: "kimi-k3.1-pro" satisfies KimiModelIdUnion,
   zai: "glm-5.3" satisfies ZaiModelIdUnion,
-  alibaba: "qwen3.8-max" satisfies AlibabaModelIdUnion,
-  minimax: "minimax-m3" satisfies MiniMaxModelIdUnion,
+  alibaba: "qwen4-max" satisfies AlibabaModelIdUnion,
+  minimax: "minimax-m3.1-flash" satisfies MiniMaxModelIdUnion,
   sakana: "fugu" satisfies SakanaModelIdUnion
 } as const;
 
@@ -1359,103 +1354,3 @@ export function getAllVideoGenProviders() {
 export function getAllAudioGenProviders() {
   return allAudioGenProviders();
 }
-
-export const imgMimeSupportByProvider = {
-  meta: ["image/jpeg", "image/png", "image/webp", "image/gif", "image/x-icon"],
-  grok: ["image/jpeg", "image/png", "image/webp"],
-  openai: ["image/jpeg", "image/png", "image/webp"],
-  vercel: ["image/jpeg", "image/png", "image/webp", "image/svg", "image/gif"],
-  /**
-   * https://ai.google.dev/gemini-api/docs/image-understanding#supported-formats
-   */
-  gemini: ["image/png", "image/jpeg", "image/webp", "image/heic", "image/heif"],
-  anthropic: ["image/jpeg", "image/png", "image/webp", "image/gif"],
-  mistral: ["image/jpeg", "image/png", "image/webp"],
-  cohere: ["image/jpeg", "image/png", "image/webp"],
-  moonshotai: ["image/jpeg", "image/png", "image/webp"],
-  deepseek: ["image/jpeg", "image/png", "image/webp"],
-  zai: ["image/jpeg", "image/png", "image/webp"],
-  alibaba: ["image/jpeg", "image/png", "image/webp"],
-  minimax: ["image/jpeg", "image/png", "image/webp"],
-  sakana: ["image/jpeg", "image/png", "image/webp"]
-} as const;
-
-// direct input -- I have a document conversion pipeline set up
-// that handles office docs -> pdf as a background post-processing task
-// to be handed off to models on the backend, for example
-export const docMimeSupportByProvider = {
-  meta: ["application/pdf"],
-  grok: ["application/pdf", "text/markdown", "text/plain"],
-  openai: ["application/pdf"],
-  vercel: ["application/pdf"],
-  mistral: ["application/pdf"],
-  cohere: ["application/pdf"],
-  moonshotai: ["application/pdf"],
-  deepseek: ["application/pdf"],
-  zai: ["application/pdf"],
-  alibaba: ["application/pdf"],
-  minimax: ["application/pdf"],
-  sakana: ["application/pdf"],
-  /**
-   * https://ai.google.dev/gemini-api/docs/document-processing#technical-details
-   */
-  gemini: ["application/pdf"],
-  anthropic: ["application/pdf", "text/plain", "text/rtf", "text/csv"]
-} as const;
-
-export const audioMimeSupportByProvider = {
-  meta: ["audio/wav", "audio/mpeg"],
-  grok: [],
-  openai: [],
-  vercel: [],
-  mistral: [],
-  cohere: [],
-  moonshotai: [],
-  deepseek: [],
-  zai: [],
-  alibaba: [],
-  minimax: [],
-  sakana: [],
-  /**
-   * https://ai.google.dev/gemini-api/docs/audio#supported-formats
-   */
-  gemini: [
-    "audio/wav",
-    "audio/mp3",
-    "audio/aiff",
-    "audio/aac",
-    "audio/ogg",
-    "audio/flac"
-  ],
-  anthropic: []
-} as const;
-
-export const videoMimeSupportByProvider = {
-  meta: ["video/mp4"],
-  grok: [],
-  mistral: [],
-  cohere: [],
-  openai: ["video/mp4"],
-  vercel: ["video/mp4", "video/mov", "video/avi", "video/webm"],
-  /**
-   * https://ai.google.dev/gemini-api/docs/video-understanding
-   */
-  gemini: [
-    "video/mp4",
-    "video/mpeg",
-    "video/mov",
-    "video/avi",
-    "video/x-flv",
-    "video/mpg",
-    "video/webm",
-    "video/wmv",
-    "video/3gpp"
-  ],
-  moonshotai: ["video/mpeg", "video/mp4"],
-  deepseek: [],
-  zai: [],
-  anthropic: [],
-  alibaba: [],
-  minimax: [],
-  sakana: []
-} as const;

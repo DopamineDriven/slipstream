@@ -33,7 +33,6 @@ export class GeminiBaseService {
       apiVersion: this.apiVersion
     });
   }
-
   protected getClient(overrideKey?: string) {
     if (overrideKey) {
       return new GoogleGenAI({
@@ -219,7 +218,7 @@ export class GeminiBaseService {
     return contents satisfies ContentListUnion;
   }
   protected isGemini4ChatModel(m: string) {
-    return m==="gemini-4-argon";
+    return m === "gemini-4-argon";
   }
   protected isGemini3ChatModel(m: string) {
     return (
@@ -235,17 +234,6 @@ export class GeminiBaseService {
     );
   }
 
-  protected isOmniModel(m: string) {
-    return m === "gemini-omni-flash-preview" || m === "gemini-omni-1.1-flash";
-  }
-
-  protected isVeoModel(m: string) {
-    return (
-      m === "veo-3.1-fast-generate-preview" ||
-      m === "veo-3.1-generate-preview" ||
-      m === "veo-3.1-lite-generate-preview"
-    );
-  }
   protected isLyriaModel(m: string) {
     return (
       m === "lyria-3.5" ||
@@ -309,7 +297,7 @@ export class GeminiBaseService {
   }
 
   protected isNanoBanana2dot1(m: string) {
-    return m==="gemini-nano-banana-2.1";
+    return m === "gemini-nano-banana-2.1";
   }
 
   protected isNanoBananaFam(m: string) {
@@ -320,6 +308,15 @@ export class GeminiBaseService {
       this.isNanoBanana1(m) ||
       this.isNanoBanana2Lite(m)
     );
+  }
+
+  protected isOmniFam(m: string) {
+    return m === "gemini-omni-flash-preview" || m === "gemini-omni-1.1-flash";
+  }
+
+  /** the literal "opening frame" ask for nano-banana's video-to-image poster */
+  protected get posterPrompt() {
+    return "Generate a poster image that captures the key themes of this video." as const;
   }
 
   protected mediaModalities(model: string) {

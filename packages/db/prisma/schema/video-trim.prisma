@@ -1,0 +1,9 @@
+model VideoTrim {
+  id            String   @id @default(cuid(2))
+  attachmentId  String   @unique
+  startOffsetUs Float
+  endOffsetUs   Float
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  attachment Attachment @relation("AttachmentVideoTrim", fields: [attachmentId], references: [id], onDelete: Cascade)
+}

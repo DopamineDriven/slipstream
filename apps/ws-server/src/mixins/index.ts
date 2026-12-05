@@ -69,6 +69,7 @@ export interface ProviderMap {
   sakana: SakanaService;
 }
 
+
 export type ProviderNarrowed<T extends keyof ProviderMap> = {
   [V in T]: ProviderMap[V];
 }[T];

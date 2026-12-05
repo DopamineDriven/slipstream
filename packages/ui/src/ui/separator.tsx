@@ -19,7 +19,7 @@ function Separator({
       decorative={decorative}
       orientation={orientation}
       className={cn(
-        "bg-border shrink-0 data-[orientation=horizontal]:h-px data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full data-[orientation=vertical]:w-px",
+        "aic:bg-border aic:shrink-0 aic:data-[orientation=horizontal]:h-px aic:data-[orientation=horizontal]:w-full aic:data-[orientation=vertical]:h-full aic:data-[orientation=vertical]:w-px",
         className
       )}
       {...props}

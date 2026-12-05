@@ -2,6 +2,7 @@ enum AssetOrigin {
   UPLOAD // local asset
   REMOTE // external resource
   GENERATED // created by generative AI
+  USER_EDITED
   PASTED // pasted from clipboard
   SCREENSHOT // specific type of capture
   IMPORTED // migrated from another system
@@ -53,6 +54,7 @@ enum UploadMethod {
 
 model Attachment {
   id                String       @id @default(cuid(2))
+  ordinal Int @default(0)
   conversationId    String?
   draftId           String? // has the shape `${userId}~${conversationId}~${batchId}~${ordinal}` -> `${string}~${string}~${string}~${number}`
   batchId           String?
@@ -65,12 +67,12 @@ model Attachment {
   status            AssetStatus  @default(REQUESTED)
   uploadMethod      UploadMethod @default(SERVER) // "server" | "presigned" | "generated" | "fetched"
   assetType         AssetType    @default(UNKNOWN)
-
-  uploadDuration Int? // milliseconds
-  cdnUrl         String? // Cloudfront Url
-  publicUrl      String? // for backwards compat (DONT USE AS CDN URL)
-  sourceUrl      String? // uploadUrl
-  thumbnailKey   String? // image/video thumbnails
+  /// milliseconds
+  uploadDuration    Float?
+  cdnUrl            String? // Cloudfront Url
+  publicUrl         String? // for backwards compat (DONT USE AS CDN URL)
+  sourceUrl         String? // uploadUrl
+  thumbnailKey      String? // image/video thumbnails
 
   compatMime       String?
   compatExt        String?
@@ -80,6 +82,8 @@ model Attachment {
   compatStatus     CompatStatus?
   compatReadyAt    DateTime?
   compatCdnUrl     String?
+  compatFilename   String?
+  compatSize       BigInt?
 
   bucket    String
   key       String
@@ -99,29 +103,52 @@ model Attachment {
   checksumAlgo   ChecksumAlgo @default(SHA256)
   checksumSha256 String?
 
-  storageClass         String?
-  sseAlgorithm         String? // e.g., "aws:kms"
-  sseKmsKeyId          String?
-  s3LastModified       DateTime? // from HeadObject
-  deletedAt            DateTime? // soft deletes
-  createdAt            DateTime                @default(now())
-  updatedAt            DateTime                @updatedAt
-  messageBlockId       String?
-  ttsJob               TTSJob?                 @relation("TTSJobToAttachment")
-  conversation         Conversation?           @relation(fields: [conversationId], references: [id], onDelete: Cascade)
-  message              Message?                @relation(fields: [messageId], references: [id], onDelete: SetNull)
+  storageClass       String?
+  sseAlgorithm       String? // e.g., "aws:kms"
+  sseKmsKeyId        String?
+  s3LastModified     DateTime? // from HeadObject
+  deletedAt          DateTime? // soft deletes
+  allBlocksDeletedAt DateTime?
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+  messageBlockId     String?
+  /// Immediate attachment this asset was derived from.
+  parentAttachmentId String?
+  /// Original ancestor. Null on root attachments.
+  rootAttachmentId   String?
+
+  parentAttachment     Attachment?               @relation("AttachmentDerivation", fields: [parentAttachmentId], references: [id], onDelete: Restrict)
+  childAttachments     Attachment[]              @relation("AttachmentDerivation")
+  rootAttachment       Attachment?               @relation("AttachmentRoot", fields: [rootAttachmentId], references: [id], onDelete: Restrict)
+  derivedAttachments   Attachment[]              @relation("AttachmentRoot")
+  videoTrim            VideoTrim?                @relation("AttachmentVideoTrim")
+  ttsJob               TTSJob?                   @relation("TTSJobToAttachment")
+  conversation         Conversation?             @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  message              Message?                  @relation(fields: [messageId], references: [id], onDelete: SetNull)
   providerLinks        AttachmentProvider[]
   providerStoreDocs    ProviderStoreDocument[]
   userStoreDoc         UserStoreDoc?
-  user                 User                    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user                 User                      @relation(fields: [userId], references: [id], onDelete: Cascade)
   image                ImageMetadata?
+  originalImage        OriginalImageMetadata?
   video                VideoMetadata?
+  originalVideo        OriginalVideoMetadata?
   document             DocumentMetadata?
+  originalDocument     OriginalDocumentMetadata?
   audio                AudioMetadata?
-  imageGenOutput       ImageGenOutput?         @relation("ImageGenOutputToAttachment")
-  audioGenOutput       AudioGenOutput?         @relation("AudioGenOutputToAttachment")
-  messageBlock         MessageBlock?           @relation("MessageBlockAttachments", fields: [messageBlockId], references: [id], onDelete: SetNull)
-  inlineImageGenOutput InlineImageGenOutput?   @relation("InlineImageGenOutputToAttachment")
+  originalAudio        OriginalAudioMetadata?
+  imageGenOutput       ImageGenOutput?           @relation("ImageGenOutputToAttachment")
+  audioGenOutput       AudioGenOutput?           @relation("AudioGenOutputToAttachment")
+  videoGenOutput       VideoGenOutput?           @relation("VideoGenOutputToAttachment")
+  messageBlock         MessageBlock?             @relation("MessageBlockAttachments", fields: [messageBlockId], references: [id], onDelete: SetNull)
+  inlineImageGenOutput InlineImageGenOutput?     @relation("InlineImageGenOutputToAttachment")
+  poster               Poster?                   @relation("PosterImage")
+  attBlocks            AttachmentBlock[]         @relation("AttachmentBlocks")
+  audioRefs            AudioRef[]                @relation("AudioRefAttachment")
+  videoRefs            VideoRef[]                @relation("VideoRefAttachment")
+  imageRefs            ImageRef[]                @relation("ImageRefAttachment")
+  documentRefs         DocumentRef[]             @relation("DocumentRefAttachment")
+  keyframes            Keyframe[]                @relation("KeyframeAttachment")
 
   @@index([checksumSha256])
   @@index([assetType, createdAt])
@@ -136,4 +163,6 @@ model Attachment {
   @@index([seriesId])
   @@index([compatStatus])
   @@index([messageBlockId])
+  @@index([parentAttachmentId])
+  @@index([rootAttachmentId])
 }

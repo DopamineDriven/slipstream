@@ -35,6 +35,7 @@ interface AssetContextValue {
     UploadTask,
     | "draftId"
     | "batchId"
+    | "attachmentId"
     | "status"
     | "progress"
     | "cdnUrl"
@@ -51,6 +52,7 @@ interface AssetContextValue {
         UploadTask,
         | "draftId"
         | "batchId"
+        | "attachmentId"
         | "status"
         | "progress"
         | "cdnUrl"
@@ -440,13 +442,12 @@ export function AssetProvider({
         // keep width/height/metadata if provided
         if (
           task.metadata?.type === "IMAGE" &&
-          evt.metadata?.dimensions &&
+          evt.metadata?.type === "IMAGE" &&
           task.metadata?.aspectRatio
         ) {
-          task.metadata.aspectRatio =
-            evt.metadata.dimensions.width / evt.metadata.dimensions.height;
-          task.metadata.width = evt.metadata.dimensions.width;
-          task.metadata.height = evt.metadata.dimensions.height;
+          task.metadata.aspectRatio = evt.metadata.width / evt.metadata.height;
+          task.metadata.width = evt.metadata.width;
+          task.metadata.height = evt.metadata.height;
         } else if (task.metadata?.type === "DOCUMENT") {
           task.metadata.byteSize = evt.size;
         }
@@ -491,6 +492,7 @@ export function AssetProvider({
       .map(t => ({
         draftId: t.draftId,
         batchId: t.batchId,
+        attachmentId: t.attachmentId,
         status: t.status,
         progress: t.progress,
         cdnUrl: t.cdnUrl ?? null,
@@ -510,6 +512,7 @@ export function AssetProvider({
     return {
       draftId: t.draftId,
       batchId: t.batchId,
+      attachmentId: t.attachmentId,
       status: t.status,
       progress: t.progress,
       cdnUrl: t.cdnUrl ?? null,

@@ -1,0 +1,46 @@
+diff --git a/dist/node/node.d.ts b/dist/node/node.d.ts
+index bf369a2433a14b7c14088d189185be37d2760093..2ee4c6ebc22886179b40961c75ce74d46dab8473 100644
+--- a/dist/node/node.d.ts
++++ b/dist/node/node.d.ts
+@@ -14045,10 +14045,7 @@ export declare class ResponseFormat {
+     video?: VideoResponseFormat;
+ }
+ 
+-declare type ResponseFormat_2 = AudioResponseFormat_2 | ImageResponseFormat_2 | TextResponseFormat_2 | VideoResponseFormat_2 | {
+-    [k: string]: any;
+-};
+-
++declare type ResponseFormat_2 = AudioResponseFormat_2 | ImageResponseFormat_2 | TextResponseFormat_2 | VideoResponseFormat_2;
+ declare type ResponseHook = (res: Response, req: Request) => Awaitable<void>;
+ 
+ /**
+@@ -14658,7 +14655,7 @@ export declare interface Schema {
+     type?: Type;
+ }
+ 
+-export declare type SchemaUnion = Schema | unknown;
++export declare type SchemaUnion<T =object> = Schema | T;
+ 
+ /** An image mask representing a brush scribble. */
+ export declare interface ScribbleImage {
+@@ -15868,17 +15865,17 @@ declare type TextDelta = {
+ declare type TextResponseFormat$ = TextResponseFormat_2;
+ 
+ /** Configuration for text-specific output formatting. */
+-export declare class TextResponseFormat {
++export declare class TextResponseFormat<T = object> {
+     /** Optional. The IANA standard MIME type of the response. */
+     mimeType?: string;
+     /** Optional. The JSON schema that the output should conform to. Only applicable when mime_type is APPLICATION_JSON. */
+-    schema?: unknown;
++    schema?: T;
+ }
+ 
+ /**
+  * Configuration for text output format.
+  */
+-declare type TextResponseFormat_2 = {
++declare type TextResponseFormat_2= {
+     /**
+      * The MIME type of the text output.
+      */

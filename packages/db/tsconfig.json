@@ -6,7 +6,8 @@
       "@/*": ["./src/*"]
     },
     "exactOptionalPropertyTypes": true,
-    "declarationMap": true,
+    "declarationMap": false,
+    "sourceMap": false,
     "outDir": "dist",
     "types": ["*"]
   },

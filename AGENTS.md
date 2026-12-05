@@ -10,12 +10,13 @@
 
 ### Type Safety
 
-- **NEVER use `any`.** No exceptions. Use `unknown` and narrow, or define the type properly.
-- **Use `satisfies` over type assertions whenever feasible.** Only use `as` type assertions if absolutely necessary (e.g., implementing a method overload's implementation signature — and even then, always pair as `satisfies X as X`, never bare `as`). The only universally acceptable `as` usage is `as const` for literal types. See **Method Overloads** below for the one case where `satisfies X as X` is the correct pattern.
+- **NEVER use `any`.** Mixin workup is the only exception. Use `unknown` and narrow when needed, but type generics are preferred, or define the type properly.
+- **Use `satisfies` over type assertions whenever feasible.** Only use `as` type assertions if absolutely necessary (e.g., implementing a method overload's implementation signature — and even then, always pair as `satisfies X as X`, never bare `as`). The only universally acceptable `as` usage is `as const` for literal types. Note that for `let x: number | undefined;` is 100% valid; this is designation of its purpose, not assertion. However, this `const x: SomeObjectProps = {fieldOne: "abc", fieldTwo: "xyz}` is *DISALLOWED*. Always use `const x = {fieldOne: "abc", fieldTwo: "zyz"} satisfies SomeObjectProps` instead. The only caveat to this otherwise hard rule is for getting counts via `const counts: Record<string, number>={};`. See **Method Overloads** below for the one case where `satisfies X as X` is the correct pattern.
 - **NEVER assert return types** except in overload implementations where `satisfies X as X` is required for resolution. Annotating a function return with a bare type assertion (`return foo as Bar`) silences TypeScript and completely nerfs its capacity to flag mistyped bugs as the codebase evolves. If the type doesn't check, *fix the type* — don't paper over it with an assertion.
 - **NEVER use `@ts-ignore` or `@ts-expect-error`.** If the types don't work, fix the types.
 - **NEVER use `enum`.** Use `as const satisfies` objects or union types instead.
 - **NEVER use `.filter(Boolean)`.** It does not narrow types. TypeScript returns the original union (`(T | null | undefined)[]`) unchanged, which either propagates nullable types silently or forces a type assertion to "fix" — compounding the problem. Use an explicit type predicate.
+- **ALWAYS use safe Index Access practices. Strict null checks and no unchecked index access are both active**
 
 ```ts
 // ❌ WRONG — no type narrowing, result is still (string | null)[]
@@ -24,10 +25,16 @@ const values = mixed.filter(Boolean);
 // ❌ DOUBLY WRONG — .filter(Boolean) then asserting to cover the gap
 const values = mixed.filter(Boolean) as string[];
 
-// ✅ CORRECT — explicit predicate, TypeScript narrows to string[]
+// ❌ WRONG & WRONG — typescript narrows this automatically (inferred type predicates). It's 2026 and we're on TS 6.0.3 (not living in 2023 pre TS 5.5).
+// [inferred type predicates](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-5.html#inferred-type-predicates)
 const values = mixed.filter((v): v is string => v != null);
+function isValidOpenAIBg(b: string): b is "auto" | "transparent" | "opaque" {
+    return b === "auto" || b === "transparent" || b === "opaque";
+}
 
-// ✅ ALSO CORRECT — reusable generic predicate
+// ❌ WRONG — do not use assertions for Array designations unless it's a let which is rare. Eg, `const arr: T[] = [];`=straight to jail. Use `const arr = Array.of<T>()` instead 
+const arr: T[] = [];
+// ❌ ALSO WRONG — reusable generic predicates have been obsolete for nearly 2.5 years at this point. It's 2026 and we're on TS 6.0.3 (not living in 2023 pre TS 5.5).
 function isDefined<T>(value: T | null | undefined): value is T {
   return value != null;
 }
@@ -67,7 +74,7 @@ const x = foo as Bar;
 
 // ❌ WRONG — .filter(Boolean) doesn't narrow
 const names = items.map(i => i.name).filter(Boolean);
-// ✅ CORRECT
+// ❌ INCORRECT NO EXPLICIT TYPE PREDICATES THEY ARE INFERRED AS OF TS 5.5!
 const names = items.map(i => i.name).filter((n): n is string => n != null);
 ```
 

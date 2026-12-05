@@ -187,7 +187,8 @@ export type AssetOriginType =
   | "PASTED"
   | "SCREENSHOT"
   | "IMPORTED"
-  | "SCRAPED";
+  | "SCRAPED"
+  | "USER_EDITED";
 
 export type AssetStatusType =
   | "REQUESTED"

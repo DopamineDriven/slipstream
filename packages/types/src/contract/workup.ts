@@ -1,4 +1,8 @@
-import type { Provider } from "@/models.ts";
+import type {
+  OriginalAudioSingleton,
+  OriginalVideoSingleton
+} from "@/types.ts";
+import type { RTC, UTR } from "@/utils.ts";
 import type {
   ExpandedDocSpecs,
   ExpandedImgSpecs,
@@ -6,6 +10,7 @@ import type {
   PresentationDocSpecs as PresentationSpecs,
   SpreadSheetDocSpecs as SpreadSheetSpecs
 } from "@d0paminedriven/fs";
+// import type {AudioFacts,Facts,ImageFacts,} from "@d0paminedriven/mimedown";
 import type { $Enums } from "@slipstream/db/node/generated/client";
 
 export type SpreadSheetExtensions = "xlsx" | "xls" | "ods" | "csv";
@@ -103,23 +108,47 @@ export interface PresentationDocSpecs extends PresentationSpecs {}
 
 export interface DocSpecs extends ExpandedDocSpecs {}
 
+export interface VideoSpecs extends OriginalVideoSingleton {
+  type: "VIDEO";
+}
+
+export interface AudioSpecs extends OriginalAudioSingleton {
+  type: "AUDIO";
+}
+
 export type UnknownSpecs = {
   type: "UNKNOWN";
   [record: string | number | symbol]: unknown;
 };
 
-export type MetadataUnion = ImageSpecs | DocSpecs;
+export type MetadataUnion =
+  | ImageSpecs
+  | DocSpecs
+  | RTC<VideoSpecs, "createdAt" | "updatedAt">
+  | RTC<AudioSpecs, "createdAt" | "updatedAt">;
 
 export type MetadataTypeUnion = MetadataUnion["type"];
+
+export type MetadataMapper<T extends boolean = false> = UTR<
+  MetadataUnion,
+  "type",
+  T
+>;
+
+export type MetadataUnioned<T extends boolean = false> =
+  MetadataMapper<T>[keyof MetadataMapper<T>];
 
 export type MetadataTypeMap = {
   image_specs: ImageSpecs;
   doc_specs: DocSpecs;
 };
 
-export type MetadataMap<T extends keyof MetadataTypeMap> = {
-  [P in T]: MetadataTypeMap[P];
-}[T];
+export type MetadataMap<
+  T extends boolean = false,
+  S extends keyof MetadataMapper<T> = keyof MetadataMapper<T>
+> = {
+  [P in S]: MetadataMapper<T>[P];
+}[S];
 
 export type AttachmentMetadata = {
   filename: string;
@@ -139,18 +168,22 @@ export type AttachmentMetadata = {
 };
 
 export type UserMetadata = {
-  city?: string;
-  region?: string;
+  providerContext?: ClientContextWorkupProps;
   ip?: string;
   ua?: string;
+  email?: string;
+  city?: string;
   country?: string;
-  lat?: number;
-  lng?: number;
-  tz?: string;
+  region?: string;
+  latlng?: string;
   postalCode?: string;
+  tz?: string;
   locale?: string;
-  via?: "web" | "cli" | (string & {});
-  providerContext?: ClientContextWorkupProps;
+  browserName?: string;
+  browserVersion?: string;
+  viewport?: string;
+  via?: "web" | "cli";
+  "client-tz"?: string;
 };
 
 export type AIChatEventTypeUnion =
@@ -168,11 +201,11 @@ export type WithExpiry<K extends string> = {
  * BYOK handling
  */
 export type RecordCountsProps = {
-  isSet: Record<Provider, number>;
-  isDefault: Record<Provider, number>;
+  isSet: Record<Lowercase<$Enums.Provider>, number>;
+  isDefault: Record<Lowercase<$Enums.Provider>, number>;
 };
 
 export type ClientContextWorkupProps = {
-  isSet: Record<Provider, boolean>;
-  isDefault: Record<Provider, boolean>;
+  isSet: Record<Lowercase<$Enums.Provider>, boolean>;
+  isDefault: Record<Lowercase<$Enums.Provider>, boolean>;
 };

@@ -278,10 +278,10 @@ export type MessageBlockWhereInput = {
   ordinal?: Prisma.IntFilter<"MessageBlock"> | number
   content?: Prisma.StringFilter<"MessageBlock"> | string
   type?: Prisma.EnumMessageBlockTypeFilter<"MessageBlock"> | $Enums.MessageBlockType
-  durationMs?: Prisma.IntFilter<"MessageBlock"> | number
+  durationMs?: Prisma.FloatFilter<"MessageBlock"> | number
   cdnUrl?: Prisma.StringNullableFilter<"MessageBlock"> | string | null
-  width?: Prisma.IntNullableFilter<"MessageBlock"> | number | null
-  height?: Prisma.IntNullableFilter<"MessageBlock"> | number | null
+  width?: Prisma.FloatNullableFilter<"MessageBlock"> | number | null
+  height?: Prisma.FloatNullableFilter<"MessageBlock"> | number | null
   createdAt?: Prisma.DateTimeFilter<"MessageBlock"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"MessageBlock"> | Date | string
   message?: Prisma.XOR<Prisma.MessageScalarRelationFilter, Prisma.MessageWhereInput>
@@ -316,10 +316,10 @@ export type MessageBlockWhereUniqueInput = Prisma.AtLeast<{
   ordinal?: Prisma.IntFilter<"MessageBlock"> | number
   content?: Prisma.StringFilter<"MessageBlock"> | string
   type?: Prisma.EnumMessageBlockTypeFilter<"MessageBlock"> | $Enums.MessageBlockType
-  durationMs?: Prisma.IntFilter<"MessageBlock"> | number
+  durationMs?: Prisma.FloatFilter<"MessageBlock"> | number
   cdnUrl?: Prisma.StringNullableFilter<"MessageBlock"> | string | null
-  width?: Prisma.IntNullableFilter<"MessageBlock"> | number | null
-  height?: Prisma.IntNullableFilter<"MessageBlock"> | number | null
+  width?: Prisma.FloatNullableFilter<"MessageBlock"> | number | null
+  height?: Prisma.FloatNullableFilter<"MessageBlock"> | number | null
   createdAt?: Prisma.DateTimeFilter<"MessageBlock"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"MessageBlock"> | Date | string
   message?: Prisma.XOR<Prisma.MessageScalarRelationFilter, Prisma.MessageWhereInput>
@@ -356,10 +356,10 @@ export type MessageBlockScalarWhereWithAggregatesInput = {
   ordinal?: Prisma.IntWithAggregatesFilter<"MessageBlock"> | number
   content?: Prisma.StringWithAggregatesFilter<"MessageBlock"> | string
   type?: Prisma.EnumMessageBlockTypeWithAggregatesFilter<"MessageBlock"> | $Enums.MessageBlockType
-  durationMs?: Prisma.IntWithAggregatesFilter<"MessageBlock"> | number
+  durationMs?: Prisma.FloatWithAggregatesFilter<"MessageBlock"> | number
   cdnUrl?: Prisma.StringNullableWithAggregatesFilter<"MessageBlock"> | string | null
-  width?: Prisma.IntNullableWithAggregatesFilter<"MessageBlock"> | number | null
-  height?: Prisma.IntNullableWithAggregatesFilter<"MessageBlock"> | number | null
+  width?: Prisma.FloatNullableWithAggregatesFilter<"MessageBlock"> | number | null
+  height?: Prisma.FloatNullableWithAggregatesFilter<"MessageBlock"> | number | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"MessageBlock"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"MessageBlock"> | Date | string
 }
@@ -402,10 +402,10 @@ export type MessageBlockUpdateInput = {
   ordinal?: Prisma.IntFieldUpdateOperationsInput | number
   content?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumMessageBlockTypeFieldUpdateOperationsInput | $Enums.MessageBlockType
-  durationMs?: Prisma.IntFieldUpdateOperationsInput | number
+  durationMs?: Prisma.FloatFieldUpdateOperationsInput | number
   cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  width?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  height?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  width?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  height?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   message?: Prisma.MessageUpdateOneRequiredWithoutMessageBlocksNestedInput
@@ -419,10 +419,10 @@ export type MessageBlockUncheckedUpdateInput = {
   ordinal?: Prisma.IntFieldUpdateOperationsInput | number
   content?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumMessageBlockTypeFieldUpdateOperationsInput | $Enums.MessageBlockType
-  durationMs?: Prisma.IntFieldUpdateOperationsInput | number
+  durationMs?: Prisma.FloatFieldUpdateOperationsInput | number
   cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  width?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  height?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  width?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  height?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   attachments?: Prisma.AttachmentUncheckedUpdateManyWithoutMessageBlockNestedInput
@@ -449,10 +449,10 @@ export type MessageBlockUpdateManyMutationInput = {
   ordinal?: Prisma.IntFieldUpdateOperationsInput | number
   content?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumMessageBlockTypeFieldUpdateOperationsInput | $Enums.MessageBlockType
-  durationMs?: Prisma.IntFieldUpdateOperationsInput | number
+  durationMs?: Prisma.FloatFieldUpdateOperationsInput | number
   cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  width?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  height?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  width?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  height?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -464,10 +464,10 @@ export type MessageBlockUncheckedUpdateManyInput = {
   ordinal?: Prisma.IntFieldUpdateOperationsInput | number
   content?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumMessageBlockTypeFieldUpdateOperationsInput | $Enums.MessageBlockType
-  durationMs?: Prisma.IntFieldUpdateOperationsInput | number
+  durationMs?: Prisma.FloatFieldUpdateOperationsInput | number
   cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  width?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  height?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  width?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  height?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -665,10 +665,10 @@ export type MessageBlockUpdateWithoutAttachmentsInput = {
   ordinal?: Prisma.IntFieldUpdateOperationsInput | number
   content?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumMessageBlockTypeFieldUpdateOperationsInput | $Enums.MessageBlockType
-  durationMs?: Prisma.IntFieldUpdateOperationsInput | number
+  durationMs?: Prisma.FloatFieldUpdateOperationsInput | number
   cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  width?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  height?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  width?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  height?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   message?: Prisma.MessageUpdateOneRequiredWithoutMessageBlocksNestedInput
@@ -681,10 +681,10 @@ export type MessageBlockUncheckedUpdateWithoutAttachmentsInput = {
   ordinal?: Prisma.IntFieldUpdateOperationsInput | number
   content?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumMessageBlockTypeFieldUpdateOperationsInput | $Enums.MessageBlockType
-  durationMs?: Prisma.IntFieldUpdateOperationsInput | number
+  durationMs?: Prisma.FloatFieldUpdateOperationsInput | number
   cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  width?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  height?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  width?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  height?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -755,10 +755,10 @@ export type MessageBlockScalarWhereInput = {
   ordinal?: Prisma.IntFilter<"MessageBlock"> | number
   content?: Prisma.StringFilter<"MessageBlock"> | string
   type?: Prisma.EnumMessageBlockTypeFilter<"MessageBlock"> | $Enums.MessageBlockType
-  durationMs?: Prisma.IntFilter<"MessageBlock"> | number
+  durationMs?: Prisma.FloatFilter<"MessageBlock"> | number
   cdnUrl?: Prisma.StringNullableFilter<"MessageBlock"> | string | null
-  width?: Prisma.IntNullableFilter<"MessageBlock"> | number | null
-  height?: Prisma.IntNullableFilter<"MessageBlock"> | number | null
+  width?: Prisma.FloatNullableFilter<"MessageBlock"> | number | null
+  height?: Prisma.FloatNullableFilter<"MessageBlock"> | number | null
   createdAt?: Prisma.DateTimeFilter<"MessageBlock"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"MessageBlock"> | Date | string
 }
@@ -783,10 +783,10 @@ export type MessageBlockUpdateWithoutMessageInput = {
   ordinal?: Prisma.IntFieldUpdateOperationsInput | number
   content?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumMessageBlockTypeFieldUpdateOperationsInput | $Enums.MessageBlockType
-  durationMs?: Prisma.IntFieldUpdateOperationsInput | number
+  durationMs?: Prisma.FloatFieldUpdateOperationsInput | number
   cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  width?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  height?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  width?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  height?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   attachments?: Prisma.AttachmentUpdateManyWithoutMessageBlockNestedInput
@@ -798,10 +798,10 @@ export type MessageBlockUncheckedUpdateWithoutMessageInput = {
   ordinal?: Prisma.IntFieldUpdateOperationsInput | number
   content?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumMessageBlockTypeFieldUpdateOperationsInput | $Enums.MessageBlockType
-  durationMs?: Prisma.IntFieldUpdateOperationsInput | number
+  durationMs?: Prisma.FloatFieldUpdateOperationsInput | number
   cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  width?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  height?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  width?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  height?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   attachments?: Prisma.AttachmentUncheckedUpdateManyWithoutMessageBlockNestedInput
@@ -813,10 +813,10 @@ export type MessageBlockUncheckedUpdateManyWithoutMessageInput = {
   ordinal?: Prisma.IntFieldUpdateOperationsInput | number
   content?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumMessageBlockTypeFieldUpdateOperationsInput | $Enums.MessageBlockType
-  durationMs?: Prisma.IntFieldUpdateOperationsInput | number
+  durationMs?: Prisma.FloatFieldUpdateOperationsInput | number
   cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  width?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  height?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  width?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  height?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1383,10 +1383,10 @@ export interface MessageBlockFieldRefs {
   readonly ordinal: Prisma.FieldRef<"MessageBlock", 'Int'>
   readonly content: Prisma.FieldRef<"MessageBlock", 'String'>
   readonly type: Prisma.FieldRef<"MessageBlock", 'MessageBlockType'>
-  readonly durationMs: Prisma.FieldRef<"MessageBlock", 'Int'>
+  readonly durationMs: Prisma.FieldRef<"MessageBlock", 'Float'>
   readonly cdnUrl: Prisma.FieldRef<"MessageBlock", 'String'>
-  readonly width: Prisma.FieldRef<"MessageBlock", 'Int'>
-  readonly height: Prisma.FieldRef<"MessageBlock", 'Int'>
+  readonly width: Prisma.FieldRef<"MessageBlock", 'Float'>
+  readonly height: Prisma.FieldRef<"MessageBlock", 'Float'>
   readonly createdAt: Prisma.FieldRef<"MessageBlock", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"MessageBlock", 'DateTime'>
 }

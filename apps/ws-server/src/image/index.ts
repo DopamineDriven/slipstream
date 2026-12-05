@@ -1,9 +1,9 @@
 import { ReadableStreamReadResult } from "node:stream/web";
+import type { PrismaService } from "@/prisma/index.ts";
 import type { ExpandedImgSpecs } from "@d0paminedriven/fs";
-import { PrismaService } from "@/prisma/index.ts";
 import sharp from "sharp";
 import type { $Enums } from "@slipstream/db/node/generated/client";
-import { S3Storage } from "@slipstream/storage-s3";
+import type { S3Storage } from "@slipstream/storage-s3";
 
 type PhotoHeuristic = {
   minPhotoMP?: number; // below this, discount as “likely UI/icon”
@@ -46,8 +46,8 @@ export class ImageCompatService {
   private calcDims(width: number, height: number, maxDimension = 1920) {
     const scaleFactor = Math.min(1, maxDimension / Math.max(width, height));
     return [
-      Math.round(width * scaleFactor),
-      Math.round(height * scaleFactor)
+      (width * scaleFactor),
+      (height * scaleFactor)
     ] as const;
   }
 
@@ -306,6 +306,11 @@ export class ImageCompatService {
       }
     );
 
+    const spec = (await this.prisma.extractor.extractRemote(
+      toS3.cdnUrl,
+      4096 * 96
+    )) as ExpandedImgSpecs;
+
     await this.prisma.updateImgAttachmentCompat({
       attachmentId: id,
       compatCdnUrl: toS3.cdnUrl,
@@ -314,6 +319,8 @@ export class ImageCompatService {
         ? new Date(toS3.lastModified)
         : new Date(Date.now()),
       compatStatus: "ACTIVE",
+      compatFilename: toS3.cdnUrl.slice(toS3.cdnUrl.lastIndexOf("/") + 1),
+      compatSize: toS3.size ? BigInt(toS3.size) : null,
       cacheControl: toS3.cacheControl,
       checksumAlgo: toS3.checksum?.algo,
       checksumSha256: toS3.checksum?.value,
@@ -322,7 +329,32 @@ export class ImageCompatService {
       compatS3ObjectId: toS3.s3ObjectId,
       compatVersionId: toS3.versionId,
       contentDisposition: toS3.contentDisposition,
-      s3LastModified: toS3.lastModified
+      s3LastModified: toS3.lastModified,
+      image: {
+        animated: spec.animated,
+        aspectRatio: spec.width / spec.height,
+        cameraMake: null,
+        cameraModel: null,
+        colorModel:
+          spec.colorModel === "grayscale-alpha"
+            ? ("grayscale_alpha" as const)
+            : spec.colorModel,
+        colorSpace: spec.colorSpace,
+        dominantColorHex: null,
+        exifDateTimeOriginal: spec.exifDateTimeOriginal
+          ? new Date(spec.exifDateTimeOriginal)
+          : null,
+        format: spec.format,
+        frames: spec.frames,
+        gpsLat: null,
+        gpsLon: null,
+        hasAlpha: spec.hasAlpha,
+        height: spec.height,
+        iccProfile: spec.iccProfile,
+        lensModel: null,
+        orientation: spec.orientation,
+        width: spec.width
+      } as const
     });
   }
 }

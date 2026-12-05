@@ -564,7 +564,7 @@ export type ConversationMemoryChunkWhereInput = {
   summary?: Prisma.StringNullableFilter<"ConversationMemoryChunk"> | string | null
   summaryState?: Prisma.EnumMemorySummaryStateFilter<"ConversationMemoryChunk"> | $Enums.MemorySummaryState
   summaryModel?: Prisma.StringNullableFilter<"ConversationMemoryChunk"> | string | null
-  summaryReasoningDuration?: Prisma.IntFilter<"ConversationMemoryChunk"> | number
+  summaryReasoningDuration?: Prisma.FloatFilter<"ConversationMemoryChunk"> | number
   summaryReasoningText?: Prisma.StringNullableFilter<"ConversationMemoryChunk"> | string | null
   summaryToolUseRaw?: Prisma.StringNullableFilter<"ConversationMemoryChunk"> | string | null
   summaryProvider?: Prisma.EnumProviderNullableFilter<"ConversationMemoryChunk"> | $Enums.Provider | null
@@ -669,7 +669,7 @@ export type ConversationMemoryChunkWhereUniqueInput = Prisma.AtLeast<{
   summary?: Prisma.StringNullableFilter<"ConversationMemoryChunk"> | string | null
   summaryState?: Prisma.EnumMemorySummaryStateFilter<"ConversationMemoryChunk"> | $Enums.MemorySummaryState
   summaryModel?: Prisma.StringNullableFilter<"ConversationMemoryChunk"> | string | null
-  summaryReasoningDuration?: Prisma.IntFilter<"ConversationMemoryChunk"> | number
+  summaryReasoningDuration?: Prisma.FloatFilter<"ConversationMemoryChunk"> | number
   summaryReasoningText?: Prisma.StringNullableFilter<"ConversationMemoryChunk"> | string | null
   summaryToolUseRaw?: Prisma.StringNullableFilter<"ConversationMemoryChunk"> | string | null
   summaryProvider?: Prisma.EnumProviderNullableFilter<"ConversationMemoryChunk"> | $Enums.Provider | null
@@ -775,7 +775,7 @@ export type ConversationMemoryChunkScalarWhereWithAggregatesInput = {
   summary?: Prisma.StringNullableWithAggregatesFilter<"ConversationMemoryChunk"> | string | null
   summaryState?: Prisma.EnumMemorySummaryStateWithAggregatesFilter<"ConversationMemoryChunk"> | $Enums.MemorySummaryState
   summaryModel?: Prisma.StringNullableWithAggregatesFilter<"ConversationMemoryChunk"> | string | null
-  summaryReasoningDuration?: Prisma.IntWithAggregatesFilter<"ConversationMemoryChunk"> | number
+  summaryReasoningDuration?: Prisma.FloatWithAggregatesFilter<"ConversationMemoryChunk"> | number
   summaryReasoningText?: Prisma.StringNullableWithAggregatesFilter<"ConversationMemoryChunk"> | string | null
   summaryToolUseRaw?: Prisma.StringNullableWithAggregatesFilter<"ConversationMemoryChunk"> | string | null
   summaryProvider?: Prisma.EnumProviderNullableWithAggregatesFilter<"ConversationMemoryChunk"> | $Enums.Provider | null
@@ -920,7 +920,7 @@ export type ConversationMemoryChunkUpdateInput = {
   summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryState?: Prisma.EnumMemorySummaryStateFieldUpdateOperationsInput | $Enums.MemorySummaryState
   summaryModel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  summaryReasoningDuration?: Prisma.IntFieldUpdateOperationsInput | number
+  summaryReasoningDuration?: Prisma.FloatFieldUpdateOperationsInput | number
   summaryReasoningText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryToolUseRaw?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryProvider?: Prisma.NullableEnumProviderFieldUpdateOperationsInput | $Enums.Provider | null
@@ -970,7 +970,7 @@ export type ConversationMemoryChunkUncheckedUpdateInput = {
   summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryState?: Prisma.EnumMemorySummaryStateFieldUpdateOperationsInput | $Enums.MemorySummaryState
   summaryModel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  summaryReasoningDuration?: Prisma.IntFieldUpdateOperationsInput | number
+  summaryReasoningDuration?: Prisma.FloatFieldUpdateOperationsInput | number
   summaryReasoningText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryToolUseRaw?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryProvider?: Prisma.NullableEnumProviderFieldUpdateOperationsInput | $Enums.Provider | null
@@ -1066,7 +1066,7 @@ export type ConversationMemoryChunkUpdateManyMutationInput = {
   summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryState?: Prisma.EnumMemorySummaryStateFieldUpdateOperationsInput | $Enums.MemorySummaryState
   summaryModel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  summaryReasoningDuration?: Prisma.IntFieldUpdateOperationsInput | number
+  summaryReasoningDuration?: Prisma.FloatFieldUpdateOperationsInput | number
   summaryReasoningText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryToolUseRaw?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryProvider?: Prisma.NullableEnumProviderFieldUpdateOperationsInput | $Enums.Provider | null
@@ -1114,7 +1114,7 @@ export type ConversationMemoryChunkUncheckedUpdateManyInput = {
   summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryState?: Prisma.EnumMemorySummaryStateFieldUpdateOperationsInput | $Enums.MemorySummaryState
   summaryModel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  summaryReasoningDuration?: Prisma.IntFieldUpdateOperationsInput | number
+  summaryReasoningDuration?: Prisma.FloatFieldUpdateOperationsInput | number
   summaryReasoningText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryToolUseRaw?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryProvider?: Prisma.NullableEnumProviderFieldUpdateOperationsInput | $Enums.Provider | null
@@ -1561,7 +1561,7 @@ export type ConversationMemoryChunkScalarWhereInput = {
   summary?: Prisma.StringNullableFilter<"ConversationMemoryChunk"> | string | null
   summaryState?: Prisma.EnumMemorySummaryStateFilter<"ConversationMemoryChunk"> | $Enums.MemorySummaryState
   summaryModel?: Prisma.StringNullableFilter<"ConversationMemoryChunk"> | string | null
-  summaryReasoningDuration?: Prisma.IntFilter<"ConversationMemoryChunk"> | number
+  summaryReasoningDuration?: Prisma.FloatFilter<"ConversationMemoryChunk"> | number
   summaryReasoningText?: Prisma.StringNullableFilter<"ConversationMemoryChunk"> | string | null
   summaryToolUseRaw?: Prisma.StringNullableFilter<"ConversationMemoryChunk"> | string | null
   summaryProvider?: Prisma.EnumProviderNullableFilter<"ConversationMemoryChunk"> | $Enums.Provider | null
@@ -1720,7 +1720,7 @@ export type ConversationMemoryChunkUpdateWithoutMessagesInput = {
   summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryState?: Prisma.EnumMemorySummaryStateFieldUpdateOperationsInput | $Enums.MemorySummaryState
   summaryModel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  summaryReasoningDuration?: Prisma.IntFieldUpdateOperationsInput | number
+  summaryReasoningDuration?: Prisma.FloatFieldUpdateOperationsInput | number
   summaryReasoningText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryToolUseRaw?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryProvider?: Prisma.NullableEnumProviderFieldUpdateOperationsInput | $Enums.Provider | null
@@ -1769,7 +1769,7 @@ export type ConversationMemoryChunkUncheckedUpdateWithoutMessagesInput = {
   summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryState?: Prisma.EnumMemorySummaryStateFieldUpdateOperationsInput | $Enums.MemorySummaryState
   summaryModel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  summaryReasoningDuration?: Prisma.IntFieldUpdateOperationsInput | number
+  summaryReasoningDuration?: Prisma.FloatFieldUpdateOperationsInput | number
   summaryReasoningText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryToolUseRaw?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryProvider?: Prisma.NullableEnumProviderFieldUpdateOperationsInput | $Enums.Provider | null
@@ -1863,7 +1863,7 @@ export type ConversationMemoryChunkUpdateWithoutContextInput = {
   summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryState?: Prisma.EnumMemorySummaryStateFieldUpdateOperationsInput | $Enums.MemorySummaryState
   summaryModel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  summaryReasoningDuration?: Prisma.IntFieldUpdateOperationsInput | number
+  summaryReasoningDuration?: Prisma.FloatFieldUpdateOperationsInput | number
   summaryReasoningText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryToolUseRaw?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryProvider?: Prisma.NullableEnumProviderFieldUpdateOperationsInput | $Enums.Provider | null
@@ -1911,7 +1911,7 @@ export type ConversationMemoryChunkUncheckedUpdateWithoutContextInput = {
   summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryState?: Prisma.EnumMemorySummaryStateFieldUpdateOperationsInput | $Enums.MemorySummaryState
   summaryModel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  summaryReasoningDuration?: Prisma.IntFieldUpdateOperationsInput | number
+  summaryReasoningDuration?: Prisma.FloatFieldUpdateOperationsInput | number
   summaryReasoningText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryToolUseRaw?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryProvider?: Prisma.NullableEnumProviderFieldUpdateOperationsInput | $Enums.Provider | null
@@ -1959,7 +1959,7 @@ export type ConversationMemoryChunkUncheckedUpdateManyWithoutContextInput = {
   summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryState?: Prisma.EnumMemorySummaryStateFieldUpdateOperationsInput | $Enums.MemorySummaryState
   summaryModel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  summaryReasoningDuration?: Prisma.IntFieldUpdateOperationsInput | number
+  summaryReasoningDuration?: Prisma.FloatFieldUpdateOperationsInput | number
   summaryReasoningText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryToolUseRaw?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summaryProvider?: Prisma.NullableEnumProviderFieldUpdateOperationsInput | $Enums.Provider | null
@@ -2752,7 +2752,7 @@ export interface ConversationMemoryChunkFieldRefs {
   readonly summary: Prisma.FieldRef<"ConversationMemoryChunk", 'String'>
   readonly summaryState: Prisma.FieldRef<"ConversationMemoryChunk", 'MemorySummaryState'>
   readonly summaryModel: Prisma.FieldRef<"ConversationMemoryChunk", 'String'>
-  readonly summaryReasoningDuration: Prisma.FieldRef<"ConversationMemoryChunk", 'Int'>
+  readonly summaryReasoningDuration: Prisma.FieldRef<"ConversationMemoryChunk", 'Float'>
   readonly summaryReasoningText: Prisma.FieldRef<"ConversationMemoryChunk", 'String'>
   readonly summaryToolUseRaw: Prisma.FieldRef<"ConversationMemoryChunk", 'String'>
   readonly summaryProvider: Prisma.FieldRef<"ConversationMemoryChunk", 'Provider'>

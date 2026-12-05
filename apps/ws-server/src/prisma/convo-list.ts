@@ -1,8 +1,10 @@
 import type { ExtractService } from "@/extract/index.ts";
+import type { LoggerService } from "@/logger/index.ts";
 import { PrismaConversationMemoryService } from "@/prisma/convo-memory-service.ts";
 import type { PrismaDbService } from "@slipstream/db/factory";
-import type { ConversationListEntry } from "@slipstream/types";
-import type { LoggerService } from "@/logger/index.ts";
+import type { ConversationListEntry, ProviderRosters } from "@slipstream/types";
+import type { VideoGenValidation } from "@slipstream/video-gen";
+
 const CONVERSATION_LIST_PAGE_SIZE = 25;
 const MAX_CONVERSATION_LIST_PAGE_SIZE = 100;
 
@@ -11,9 +13,11 @@ export class PrismaConvoListService extends PrismaConversationMemoryService {
     prisma: PrismaDbService,
     extractor: ExtractService,
     logger: LoggerService,
+    videoGen: VideoGenValidation,
+    roster: ProviderRosters,
     isProd: boolean
   ) {
-    super(prisma, extractor, logger, isProd);
+    super(prisma, extractor, logger, videoGen, roster, isProd);
   }
 
   /**

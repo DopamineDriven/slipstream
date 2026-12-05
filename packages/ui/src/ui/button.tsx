@@ -7,25 +7,25 @@ import { Slot } from "@radix-ui/react-slot";
 import { cva } from "class-variance-authority";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  "aic:inline-flex aic:items-center aic:justify-center aic:gap-2 aic:whitespace-nowrap aic:rounded-md aic:text-sm aic:font-medium aic:ring-offset-background aic:transition-colors aic:focus-visible:outline-none aic:focus-visible:ring-2 aic:focus-visible:ring-ring aic:focus-visible:ring-offset-2 aic:disabled:pointer-events-none aic:disabled:opacity-50 aic:svg:pointer-events-none aic:svg:size-4 aic:svg:shrink-0",
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-primary/90",
+        default: "aic:bg-primary aic:text-primary-foreground aic:hover:bg-primary/90",
         destructive:
-          "bg-destructive text-destructive-foreground hover:bg-destructive/90",
+          "aic:bg-destructive aic:text-destructive-foreground aic:hover:bg-destructive/90",
         outline:
-          "border border-input bg-background hover:bg-accent hover:text-accent-foreground",
+          "aic:border aic:border-input aic:bg-background aic:hover:bg-accent aic:hover:text-accent-foreground",
         secondary:
-          "bg-secondary text-secondary-foreground hover:bg-secondary/80",
-        ghost: "hover:bg-accent hover:text-accent-foreground",
-        link: "text-primary underline-offset-4 hover:underline"
+          "aic:bg-secondary aic:text-secondary-foreground aic:hover:bg-secondary/80",
+        ghost: "aic:hover:bg-accent aic:hover:text-accent-foreground",
+        link: "aic:text-primary aic:underline-offset-4 aic:hover:underline"
       },
       size: {
-        default: "h-10 px-4 py-2",
-        sm: "h-9 rounded-md px-3",
-        lg: "h-11 rounded-md px-8",
-        icon: "h-10 w-10"
+        default: "aic:h-10 aic:px-4 aic:py-2",
+        sm: "aic:h-9 aic:rounded-md aic:px-3",
+        lg: "aic:h-11 aic:rounded-md aic:px-8",
+        icon: "aic:h-10 aic:w-10"
       }
     },
     defaultVariants: {
@@ -69,7 +69,7 @@ function IconButton({ label, children, className, ...props }: IconButtonProps) {
       variant="ghost"
       aria-label={label}
       title={label}
-      className={cn("size-10 min-h-10 shrink-0 rounded-lg", className)}
+      className={cn("aic:size-10 aic:min-h-10 aic:shrink-0 aic:rounded-lg", className)}
       {...props}>
       {children}
     </Button>

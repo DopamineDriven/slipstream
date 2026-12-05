@@ -23,6 +23,11 @@ export * from './enums.ts';
  */
 export type Account = Prisma.AccountModel
 /**
+ * Model AttachmentBlock
+ * 
+ */
+export type AttachmentBlock = Prisma.AttachmentBlockModel
+/**
  * Model Attachment
  * 
  */
@@ -33,20 +38,50 @@ export type Attachment = Prisma.AttachmentModel
  */
 export type ImageMetadata = Prisma.ImageMetadataModel
 /**
+ * Model OriginalImageMetadata
+ * 
+ */
+export type OriginalImageMetadata = Prisma.OriginalImageMetadataModel
+/**
  * Model VideoMetadata
  * 
  */
 export type VideoMetadata = Prisma.VideoMetadataModel
+/**
+ * Model OriginalVideoMetadata
+ * 
+ */
+export type OriginalVideoMetadata = Prisma.OriginalVideoMetadataModel
 /**
  * Model AudioMetadata
  * 
  */
 export type AudioMetadata = Prisma.AudioMetadataModel
 /**
+ * Model OriginalAudioMetadata
+ * 
+ */
+export type OriginalAudioMetadata = Prisma.OriginalAudioMetadataModel
+/**
  * Model DocumentMetadata
  * 
  */
 export type DocumentMetadata = Prisma.DocumentMetadataModel
+/**
+ * Model OriginalDocumentMetadata
+ * 
+ */
+export type OriginalDocumentMetadata = Prisma.OriginalDocumentMetadataModel
+/**
+ * Model AudioRef
+ * 
+ */
+export type AudioRef = Prisma.AudioRefModel
+/**
+ * Model Audio
+ * 
+ */
+export type Audio = Prisma.AudioModel
 /**
  * Model AudioGenJob
  * 
@@ -83,6 +118,26 @@ export type ConversationSettings = Prisma.ConversationSettingsModel
  */
 export type Dictation = Prisma.DictationModel
 /**
+ * Model DocumentRef
+ * 
+ */
+export type DocumentRef = Prisma.DocumentRefModel
+/**
+ * Model Document
+ * 
+ */
+export type Document = Prisma.DocumentModel
+/**
+ * Model ImageRef
+ * 
+ */
+export type ImageRef = Prisma.ImageRefModel
+/**
+ * Model Image
+ * 
+ */
+export type Image = Prisma.ImageModel
+/**
  * Model ImageGenJob
  * 
  */
@@ -97,6 +152,11 @@ export type ImageGenOutput = Prisma.ImageGenOutputModel
  * 
  */
 export type InlineImageGenOutput = Prisma.InlineImageGenOutputModel
+/**
+ * Model Keyframe
+ * 
+ */
+export type Keyframe = Prisma.KeyframeModel
 /**
  * Model ConversationMemoryStore
  * 
@@ -122,6 +182,11 @@ export type Message = Prisma.MessageModel
  * 
  */
 export type MessageBlock = Prisma.MessageBlockModel
+/**
+ * Model Poster
+ * 
+ */
+export type Poster = Prisma.PosterModel
 /**
  * Model Profile
  * 
@@ -192,3 +257,28 @@ export type UserStoreDocChunk = Prisma.UserStoreDocChunkModel
  * 
  */
 export type Verification = Prisma.VerificationModel
+/**
+ * Model VideoRef
+ * 
+ */
+export type VideoRef = Prisma.VideoRefModel
+/**
+ * Model VideoTrim
+ * 
+ */
+export type VideoTrim = Prisma.VideoTrimModel
+/**
+ * Model Video
+ * 
+ */
+export type Video = Prisma.VideoModel
+/**
+ * Model VideoGenJob
+ * 
+ */
+export type VideoGenJob = Prisma.VideoGenJobModel
+/**
+ * Model VideoGenOutput
+ * 
+ */
+export type VideoGenOutput = Prisma.VideoGenOutputModel

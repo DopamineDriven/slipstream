@@ -51,7 +51,7 @@
   "scripts": {
     "build": "tsdown",
     "dev": "pnpm build",
-    "lint": "eslint",
+    "lint": "oxlint",
     "clean": "git clean -xdf .turbo dist node_modules",
     "gen": "tsx src/test/index.ts",
     "postgen": "tsx src/test/filter.ts",
@@ -59,20 +59,18 @@
   },
   "devDependencies": {
     "@d0paminedriven/fs": "catalog:dd",
-    "@slipstream/eslint-config": "workspace:*",
+    "@slipstream/oxlint": "workspace:*",
     "@slipstream/prettier-config": "workspace:*",
     "@slipstream/tsconfig": "workspace:*",
     "@types/node": "catalog:node",
-    "@typescript/native-preview": "catalog:tsgo",
     "dotenv": "catalog:dotenv",
-    "eslint": "catalog:eslint",
-    "jiti": "catalog:jiti",
+    "oxlint": "catalog:ox",
     "prettier": "catalog:prettier",
     "tsdown": "catalog:tsdown",
     "tslib": "catalog:tslib",
+    "tsrs": "catalog:tsrs",
     "tsx": "catalog:tsx",
-    "typescript": "catalog:ts",
-    "typescript-eslint": "catalog:tseslint"
+    "typescript": "catalog:ts"
   },
   "prettier": "@slipstream/prettier-config"
 }

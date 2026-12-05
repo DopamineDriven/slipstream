@@ -1,11 +1,8 @@
 import type {
-  AIChatRequest,
   AllModelsUnion,
   BaseNanoBananaOutputAR,
-  BaseOpenAISize,
   GeminiImageQuality,
   GeminiImgGenModels,
-  GetModelUtilRT,
   GoogleImgSizeQualityOpts,
   GoogleSafetyFilterLevel,
   GPTImage2Size,
@@ -25,8 +22,7 @@ import type {
   OpenAIGptImage2Point5Quality,
   OpenAIImgCapableModels,
   OpenAIImgGenModels,
-  Provider,
-  Rm
+  Provider
 } from "@slipstream/types";
 
 export type AllPureImgGenModelsUnion =
@@ -48,6 +44,14 @@ export type AllNonImgGenCapableUnion = Exclude<
   AllModelsUnion,
   AllImgGenCapableModelUnion
 >;
+export type OutputQualityRT =
+  | OpenAIGptImage2Point5Quality
+  | GrokQualityAnd2Resolution
+  | GeminiImageQuality["gemini-3.1-flash-image-preview"]
+  | undefined;
+
+export type OutputSizeRT =
+  GPTImage2Size | NanoBanana2OutputAR | GrokImagine2ARUnion | undefined;
 
 export type ModelToAspectRatioOpts<T extends AllModelsUnion> =
   T extends AllNonImgGenCapableUnion
@@ -70,25 +74,16 @@ export type ModelToAspectRatioOpts<T extends AllModelsUnion> =
                   | "gemini-3.1-flash-lite-image"
                 >
               ? BaseNanoBananaOutputAR
-              : T extends "gpt-image-1-mini" | "gpt-image-1" | "gpt-image-1.5"
-                ? BaseOpenAISize
-                : T extends Exclude<
-                      OpenAIImgCapableModels,
-                      "gpt-image-1-mini" | "gpt-image-1" | "gpt-image-1.5"
-                    >
-                  ? GPTImage2Size
-                  : never;
+              : T extends OpenAIImgCapableModels
+                ? GPTImage2Size
+                : never;
 
 export type ModelToQuality<T extends AllModelsUnion> =
   T extends AllNonImgGenCapableUnion
     ? undefined
-    : T extends
-          "gpt-image-1-mini" | "gpt-image-1" | "gpt-image-1.5" | "gpt-image-2"
+    : T extends "gpt-image-2"
       ? OpenAIBaseQuality
-      : T extends Exclude<
-            OpenAIImgCapableModels,
-            "gpt-image-1-mini" | "gpt-image-1" | "gpt-image-1.5" | "gpt-image-2"
-          >
+      : T extends Exclude<OpenAIImgCapableModels, "gpt-image-2">
         ? OpenAIGptImage2Point5Quality
         : T extends "grok-imagine-image"
           ? GrokResolutionBase
@@ -107,11 +102,13 @@ export type ModelToQuality<T extends AllModelsUnion> =
                         | "deep-research-preview-04-2026"
                     ? GeminiImageQuality[T]
                     : undefined;
-
+export type GPTImage2dot6 = "gpt-image-2.6-sunburst" | "gpt-image-2.6-flare";
 export type ModelToOutputFormatOpts<Q extends AllModelsUnion> =
-  Q extends OpenAIImgCapableModels
-    ? "png" | "jpeg" | "webp" | undefined
-    : undefined;
+  Q extends GPTImage2dot6
+    ? "png" | "jpeg" | "webp" | "gif" | "svg" | undefined
+    : Q extends OpenAIImgCapableModels
+      ? "png" | "jpeg" | "webp" | undefined
+      : undefined;
 
 export type BackgroundFormattingOpts = {
   background?: "auto" | "transparent" | "opaque";
@@ -136,11 +133,7 @@ export class ProviderValidation {
   }
 
   public grokImagineImgGenModel(m: string) {
-    return (
-      m === "grok-imagine-image" ||
-      m === "grok-imagine-image-quality" ||
-      m === "grok-imagine-image-2.0"
-    );
+    return m === "grok-imagine-image" || m === "grok-imagine-image-2.0";
   }
 
   public grokFacilitatingImgGenModel(model: string) {
@@ -151,12 +144,6 @@ export class ProviderValidation {
     return m === "muse-image-1.0";
   }
 
-  public baseOpenAIGptImgModel(m: string) {
-    return (
-      m === "gpt-image-1" || m === "gpt-image-1-mini" || m === "gpt-image-1.5"
-    );
-  }
-
   public gptImg2Model(m: string) {
     return m === "gpt-image-2";
   }
@@ -164,10 +151,13 @@ export class ProviderValidation {
   public gptImg2dot5Model(m: string) {
     return m === "gpt-image-2.5-flare" || m === "gpt-image-2.5-sunburst";
   }
+  public gptImg2dot6Model(m: string) {
+    return m === "gpt-image-2.6-flare" || m === "gpt-image-2.6-sunburst";
+  }
 
   public openAIGptImgModel(m: string) {
     return (
-      this.baseOpenAIGptImgModel(m) ||
+      this.gptImg2dot6Model(m) ||
       this.gptImg2Model(m) ||
       this.gptImg2dot5Model(m)
     );
@@ -175,15 +165,13 @@ export class ProviderValidation {
   public isPureImageGenModel(m: string) {
     return (
       m === "muse-image-1.0" ||
-      m === "grok-imagine-image-quality" ||
       m === "grok-imagine-image-2.0" ||
       m === "grok-imagine-image" ||
       m === "gpt-image-2.5-sunburst" ||
       m === "gpt-image-2.5-flare" ||
       m === "gpt-image-2" ||
-      m === "gpt-image-1.5" ||
-      m === "gpt-image-1" ||
-      m === "gpt-image-1-mini" ||
+      m === "gpt-image-2.6-flare" ||
+      m === "gpt-image-2.6-sunburst" ||
       m === "gemini-nano-banana-2.1" ||
       m === "gemini-2.5-flash-image" ||
       m === "gemini-3-pro-image-preview" ||
@@ -197,6 +185,10 @@ export class ProviderValidation {
       this.isPureImageGenModel(m) ||
       m === "grok-2-image-1212" ||
       m === "grok-imagine-image-pro" ||
+      m === "grok-imagine-image-quality" ||
+      m === "gpt-image-1" ||
+      m === "gpt-image-1.5" ||
+      m === "gpt-image-1-mini" ||
       m === "dall-e-2" ||
       m === "dall-e-3"
     );
@@ -210,6 +202,8 @@ export class ProviderValidation {
       "grok-imagine-image": "Grok Imagine Image",
       "grok-2-image-1212": "Grok-2 Image 1212",
       "muse-image-1.0": "Muse Image 1.0",
+      "gpt-image-2.6-sunburst": "GPT-Image-2.6 Sunburst",
+      "gpt-image-2.6-flare": "GPT-Image-2.6 Flare",
       "gpt-image-2.5-sunburst": "GPT-Image-2.5 Sunburst",
       "gpt-image-2.5-flare": "GPT-Image-2.5 Flare",
       "gpt-image-1": "GPT-Image-1",
@@ -226,34 +220,39 @@ export class ProviderValidation {
     } as const;
   }
 
-  public openAIFacilitatingImgGenModel(model: string) {
+  public openAIFacilitatingImgGenModel(s: string) {
     return (
-      model === "gpt-6.1-sol" ||
-      model === "gpt-6-sol" ||
-      model === "gpt-6-luna" ||
-      model === "gpt-6-astra" ||
-      model === "gpt-5.6-sol" ||
-      model === "gpt-5.6-terra" ||
-      model === "gpt-5.6-luna" ||
-      model === "gpt-5.5" ||
-      model === "gpt-5.5-pro" ||
-      model === "gpt-5.4" ||
-      model === "gpt-5.4-mini" ||
-      model === "gpt-5.4-nano" ||
-      model === "gpt-5.4-pro" ||
-      model === "gpt-4.1" ||
-      model === "gpt-4.1-mini" ||
-      model === "gpt-4.1-nano" ||
-      model === "gpt-5" ||
-      model === "gpt-5-mini" ||
-      model === "gpt-5-nano" ||
-      model === "gpt-5-pro" ||
-      model === "gpt-4o" ||
-      model === "gpt-4o-mini" ||
-      model === "o3" ||
-      model === "gpt-5.1" ||
-      model === "gpt-5.2-pro" ||
-      model === "gpt-5.2"
+      s === "gpt-6.2-astra" ||
+      s === "gpt-6.2-astra-healthcare" ||
+      s === "gpt-6.2-sol" ||
+      s === "gpt-6.2-sol-healthcare" ||
+      s === "gpt-6.1-sol" ||
+      s === "gpt-6.1-sol-healthcare" ||
+      s === "gpt-6.1-terra" ||
+      s === "gpt-6-astra" ||
+      s === "gpt-6-astra-healthcare" ||
+      s === "gpt-6-sol" ||
+      s === "gpt-6-luna" ||
+      s === "gpt-5.6-sol" ||
+      s === "gpt-5.6-terra" ||
+      s === "gpt-5.6-luna" ||
+      s === "gpt-5.5" ||
+      s === "gpt-5.5-pro" ||
+      s === "gpt-5.4" ||
+      s === "gpt-5.4-pro" ||
+      s === "gpt-5.4-mini" ||
+      s === "gpt-5.4-nano" ||
+      s === "gpt-5.2" ||
+      s === "gpt-5.2-pro" ||
+      s === "gpt-5.1" ||
+      s === "gpt-5" ||
+      s === "gpt-5-pro" ||
+      s === "gpt-5-mini" ||
+      s === "gpt-5-nano" ||
+      s === "gpt-4.1" ||
+      s === "gpt-4.1-mini" ||
+      s === "gpt-4o" ||
+      s === "gpt-4o-mini"
     );
   }
   public openAIImgGenCapable(model: string) {
@@ -303,7 +302,7 @@ export class ProviderValidation {
   }
 
   public isImgGenCapableModel<const V extends string = string>(
-    model = "gpt-6.1-sol" as V
+    model = "gpt-6.2-sol" as V
   ) {
     if (this.imgGenCapableModel(model)) return true;
     else return false;
@@ -352,7 +351,7 @@ export class ProviderValidation {
     data?: { n?: number }
   ): undefined;
   public handleImgGenCount(
-    model: AllModelsUnion = "gpt-6.1-sol",
+    model: AllModelsUnion = "gpt-6.2-sol",
     data?: { n?: number }
   ) {
     if (this.grokImgGenCapable(model)) {
@@ -386,13 +385,13 @@ export class ProviderValidation {
     return format === "image/png" || format === "image/jpeg";
   }
   public isValidOpenAIOutputFormat(f: string) {
-    return f === "png" || f === "jpeg" || f === "webp";
+    return f === "png" || f === "jpeg" || f === "webp" || f==="gif" || f==="svg";
   }
   public isValidOpenAIBg(b: string) {
     return b === "auto" || b === "transparent" || b === "opaque";
   }
   public isValidMetaOututFormat(f: string) {
-    return f === "png" || f === "jpeg" || f === "webp";
+    return this.isValidOpenAIOutputFormat(f);
   }
   public handleImgGenOutputFormat(
     model: AllModelsUnion = "gpt-6-astra",
@@ -406,6 +405,7 @@ export class ProviderValidation {
         return f;
       } else return "webp" as const;
     }
+
     if (!this.openAIImgGenCapable(m)) return;
     if (f && this.isValidOpenAIOutputFormat(f)) {
       return f;
@@ -419,7 +419,7 @@ export class ProviderValidation {
     model?: string,
     data?: {
       background?: "transparent" | "opaque" | "auto";
-      format?: "png" | "jpeg" | "webp";
+      format?: "png" | "jpeg" | "webp" | "svg" | "gif";
     }
   ) {
     if (!model) return;
@@ -429,27 +429,6 @@ export class ProviderValidation {
     if (data?.background && this.isValidOpenAIBg(data.background))
       return data.background;
     else return "auto";
-  }
-
-  /**
-   * **gpt-image-1 and gpt-image-1.5 only and gpt-image-2 **
-   */
-  public handleInputFidelity(
-    provider: Provider,
-    model?: GetModelUtilRT<typeof provider>,
-    data?: {
-      input_fidelity?: "low" | "high" | (string & {}) | null;
-    }
-  ) {
-    if (!model) return;
-    if (!this.openAIImgGenCapable(model)) return;
-    if (!(model === "gpt-image-1" || model === "gpt-image-1.5")) return;
-
-    const d = data?.input_fidelity;
-
-    if (d && /^(low|high)$/gm.test(d)) {
-      return d;
-    } else return "high";
   }
 
   public handleImgGenCompression(
@@ -725,37 +704,9 @@ export class ProviderValidation {
   public handleImgGenOutputQuality(
     model: AllModelsUnion,
     data?: {
-      output_quality:
-        | "0.5K"
-        | "1K"
-        | "1k"
-        | "1.5k"
-        | "2K"
-        | "2k"
-        | "4K"
-        | "auto"
-        | "high"
-        | "low"
-        | "max"
-        | "medium"
-        | "xhigh"
-        | undefined;
+      output_quality: OutputQualityRT;
     }
-  ):
-    | "0.5K"
-    | "1K"
-    | "1k"
-    | "1.5k"
-    | "2K"
-    | "2k"
-    | "4K"
-    | "auto"
-    | "high"
-    | "low"
-    | "max"
-    | "medium"
-    | "xhigh"
-    | undefined;
+  ): OutputQualityRT;
   public handleImgGenOutputQuality(
     model: AllModelsUnion,
     data?: { output_quality: ModelToQuality<typeof model> }
@@ -763,10 +714,13 @@ export class ProviderValidation {
     const q = data?.output_quality;
     const m = model;
     if (this.geminiNanoBananasModel(m) && m !== "gemini-2.5-flash-image") {
-      if (m==="gemini-nano-banana-2.1" && q) {
-        return this.isValidNanoBananaProAndTwoOutputQuality(q);
-      }
-      else if (
+      if (
+        m === "gemini-nano-banana-2.1" &&
+        q &&
+        this.isValidNanoBananaProAndTwoOutputQuality(q)
+      ) {
+        return q;
+      } else if (
         m === "gemini-3.1-flash-lite-image" &&
         q &&
         this.isValidNanoBananaTwoLiteOutputQuality(q)
@@ -778,10 +732,7 @@ export class ProviderValidation {
         this.isValidNanoBananaTwoOutputQuality(q)
       ) {
         return q;
-      }
-
-      else if (q && this.isValidNanoBananaProAndTwoOutputQuality(q)) {
-
+      } else if (q && this.isValidNanoBananaProAndTwoOutputQuality(q)) {
         return q;
       } else return "2K";
     } else if (this.geminiNanoBananaTwo(m)) {
@@ -793,7 +744,6 @@ export class ProviderValidation {
     } else if (this.grokImgGenCapable(m)) {
       if (
         m === "grok-imagine-image-2.0" ||
-        m === "grok-imagine-image-quality" ||
         m === "grok-4.6" ||
         m === "grok-4.7"
       ) {
@@ -805,11 +755,7 @@ export class ProviderValidation {
         else return "1k";
       }
     } else if (this.openAIImgGenCapable(m)) {
-      if (
-        (this.baseOpenAIGptImgModel(m) || this.gptImg2Model(m)) &&
-        q &&
-        this.isValidOpenAIQuality(q)
-      ) {
+      if (this.gptImg2Model(m) && q && this.isValidOpenAIQuality(q)) {
         return q;
       } else if (q && this.isValidGpt2Dot5OutputQuality(q)) {
         return q;
@@ -826,7 +772,7 @@ export class ProviderValidation {
         return "grok-imagine-image-2.0" satisfies AllModelsUnion;
       }
       case "openai": {
-        return "gpt-6.1-sol" satisfies AllModelsUnion;
+        return "gpt-6.2-sol" satisfies AllModelsUnion;
       }
       case "meta": {
         return "muse-image-1.0" satisfies AllModelsUnion;
@@ -1006,7 +952,7 @@ export class ProviderValidation {
       }
     } else if (this.geminiImgGenCapable(m)) {
       if (
-        m==="gemini-nano-banana-2.1" ||
+        m === "gemini-nano-banana-2.1" ||
         m === "gemini-3.1-flash-image-preview" ||
         m === "gemini-3.1-flash-lite-image"
       ) {
@@ -1019,15 +965,9 @@ export class ProviderValidation {
         } else return "1:1" as const;
       }
     } else {
-      if (this.baseOpenAIGptImgModel(m)) {
-        if (ar && this.isValidOpenAISize(ar)) {
-          return ar;
-        } else return "auto";
-      } else {
-        if (ar && this.isValidGPTImage2Size(ar)) {
-          return ar;
-        } else return "auto" as const;
-      }
+      if (ar && this.isValidGPTImage2Size(ar)) {
+        return ar;
+      } else return "auto" as const;
     }
   }
 
@@ -1035,239 +975,23 @@ export class ProviderValidation {
     return props.toUpperCase() as Uppercase<typeof props>;
   }
 
-  public handleAiChatRequestImgGenWorkup({
-    userId,
-    batchId,
-    provider,
-    conversationId,
-    ...data
-  }: Rm<AIChatRequest, "type"> & {
-    userId: string;
-    apiKey: string | null;
-    keyId: string | null;
-  }) {
-    const model =
-      data?.model ??
-      this.fallbackImgGenModelByProvider(provider) ??
-      "gpt-6.1-sol";
-    const outputCompression = this.handleImgGenCompression(model, {
-        output_compression: data.imgGenFields?.output_compression,
-        output_format: data.imgGenFields?.output_format
-      }),
-      outputBackground = this.handleImgGenBg(model, {
-        background: data.imgGenFields?.output_background,
-        format:
-          (data.imgGenFields?.output_format as
-            "jpeg" | "png" | "webp" | undefined) ?? "png"
-      }),
-      moderation = this.handleModeration(model, {
-        moderation: data.imgGenFields?.moderation
-      }),
-      negativePrompt = data?.imgGenFields?.negativePrompt ?? undefined,
-      seed = data?.imgGenFields?.seed ?? undefined,
-      nRequested = this.handleImgGenCount(model, {
-        n: data.imgGenFields?.n
-      }),
-      inputFidelity = this.handleInputFidelity(provider, model, {
-        input_fidelity: data.imgGenFields?.input_fidelity
-      }),
-      personGeneration = undefined,
-      progress = 0,
-      partialImagesRequested = this.handlePartialImgGen(model, {
-        partialImagesRequested: data.imgGenFields?.output_partial_images
-      }),
-      outputFormat =
-        provider === "grok"
-          ? "png"
-          : (data?.imgGenFields?.output_format ?? "png"),
-      outputSize = this.handleOutputSize(
-        model,
-        data.imgGenFields?.output_size as Parameters<
-          typeof this.handleOutputSize
-        >["1"]
-      ),
-      stage = "QUEUED",
-      temperature = data.temperature,
-      systemPrompt = data.systemPrompt,
-      maxTokens = data.maxTokens,
-      prompt = data?.prompt,
-      topP = data?.topP,
-      nCompleted = 0,
-      outputQuality = this.handleImgGenOutputQuality(
-        model,
-        data.imgGenFields?.output_quality as Parameters<
-          typeof this.handleImgGenOutputQuality
-        >["1"]
-      ),
-      apiKey = data.apiKey,
-      keyId = data.keyId,
-      userKeyId = keyId,
-      isImageGen = true,
-      imageGenJob = {
-        create: {
-          userKeyId,
-          userId,
-          inputFidelity,
-          moderation,
-          negativePrompt,
-          nRequested,
-          nCompleted,
-          outputBackground,
-          outputCompression,
-          outputFormat,
-          partialImagesRequested,
-          outputSize,
-          progress,
-          seed,
-          personGeneration,
-          stage,
-          outputQuality,
-          topP,
-          model:
-            model ??
-            this.fallbackImgGenModelByProvider(provider) ??
-            "gpt-image-2",
-          prompt,
-          provider: this.providerToPrismaFormat(provider)
-        }
-      } as const,
-      messageBlocks = {
-        create: [
-          {
-            content: prompt,
-            durationMs: 0,
-            type: "TEXT",
-            conversationId,
-            ordinal: 0
-          }
-        ]
-      } as const,
-      messageData = {
-        content: prompt,
-        provider: this.providerToPrismaFormat(provider),
-        senderType: "USER",
-        model: model ?? "gpt-image-2.5-sunburst",
-        messageType: "IMAGE_GEN",
-        userId,
-        userKeyId,
-        isImageGen,
-        imageGenJob,
-        messageBlocks
-      } as const,
-      includeWithAttachments = {
-        conversationSettings: true,
-        messages: {
-          // ordinal is the authoritative dense sequence — createdAt can tie
-          orderBy: { ordinal: "asc" },
-          include: {
-            imageGenJob: true,
-            audioGenJob: true,
-            messageBlocks: { orderBy: { ordinal: "asc" } },
-            attachments: {
-              where: {
-                OR: [
-                  { origin: { not: "GENERATED" } },
-                  {
-                    AND: [
-                      { origin: "GENERATED" },
-                      { imageGenOutput: { kind: "FINAL" } }
-                    ]
-                  },
-                  {
-                    AND: [
-                      { origin: "GENERATED" },
-                      { inlineImageGenOutput: { kind: "FINAL" } }
-                    ]
-                  }
-                ]
-              },
-              orderBy: { createdAt: "asc" },
-              include: {
-                image: true,
-                document: true,
-                audio: true,
-                imageGenOutput: true,
-                audioGenOutput: true,
-                inlineImageGenOutput: true,
-                messageBlock: true
-              }
-            }
-          }
-        }
-      } as const,
-      includeSansAttachments = {
-        conversationSettings: true,
-        messages: {
-          // ordinal is the authoritative dense sequence — createdAt can tie
-          orderBy: { ordinal: "asc" },
-          include: {
-            imageGenJob: true,
-            audioGenJob: true,
-            messageBlocks: { orderBy: { ordinal: "asc" } },
-            attachments: {
-              where: {
-                OR: [
-                  { origin: { not: "GENERATED" } },
-                  {
-                    AND: [
-                      { origin: "GENERATED" },
-                      { imageGenOutput: { kind: "FINAL" } }
-                    ]
-                  },
-                  {
-                    AND: [
-                      { origin: "GENERATED" },
-                      { inlineImageGenOutput: { kind: "FINAL" } }
-                    ]
-                  }
-                ]
-              },
-              orderBy: { createdAt: "asc" },
-              include: {
-                image: true,
-                document: true,
-                audio: true,
-                imageGenOutput: true,
-                audioGenOutput: true,
-                inlineImageGenOutput: true,
-                messageBlock: true
-              }
-            }
-          }
-        }
-      } as const;
-    return {
-      outputBackground,
-      outputCompression,
-      outputFormat,
-      outputQuality,
-      outputSize,
-      partialImagesRequested,
-      personGeneration,
-      progress,
-      prompt,
-      provider,
-      model,
-      moderation,
-      imageGenJob,
-      nCompleted,
-      nRequested,
-      topP,
-      negativePrompt,
-      seed,
-      temperature,
-      stage,
-      userId,
-      userKeyId,
-      systemPrompt,
-      messageData,
-      includeSansAttachments,
-      includeWithAttachments,
-      inputFidelity,
-      maxTokens,
-      conversationId,
-      batchId,
-      apiKey
-    };
+  public handleOutputQualityCheck(s: string) {
+    return (
+      this.isValidGrok2Resolution(s) ||
+      this.isValidNanoBananaTwoOutputQuality(s) ||
+      this.isValidOpenAI2Dot5Quality(s)
+    );
+  }
+
+  public handleOutputFormatCheck(s: string) {
+    return this.isValidOpenAIOutputFormat(s);
+  }
+
+  public handleOutputSizeCheck(s: string) {
+    return (
+      this.isValidGPTImage2Size(s) ||
+      this.isValidGrokAR(s) ||
+      this.isValidNanoBananaGenTwoAR(s)
+    );
   }
 }

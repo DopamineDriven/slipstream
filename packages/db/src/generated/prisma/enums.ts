@@ -9,10 +9,19 @@
 * 🟢 You can import this file directly.
 */
 
+export const AttachmentBlockKind = {
+  ORIGINAL: 'ORIGINAL',
+  COMPAT: 'COMPAT'
+} as const
+
+export type AttachmentBlockKind = (typeof AttachmentBlockKind)[keyof typeof AttachmentBlockKind]
+
+
 export const AssetOrigin = {
   UPLOAD: 'UPLOAD',
   REMOTE: 'REMOTE',
   GENERATED: 'GENERATED',
+  USER_EDITED: 'USER_EDITED',
   PASTED: 'PASTED',
   SCREENSHOT: 'SCREENSHOT',
   IMPORTED: 'IMPORTED',
@@ -80,6 +89,40 @@ export const UploadMethod = {
 export type UploadMethod = (typeof UploadMethod)[keyof typeof UploadMethod]
 
 
+export const PaperSize = {
+  A0: 'A0',
+  A1: 'A1',
+  A2: 'A2',
+  A3: 'A3',
+  A4: 'A4',
+  A5: 'A5',
+  A6: 'A6',
+  A7: 'A7',
+  A8: 'A8',
+  A9: 'A9',
+  A10: 'A10',
+  B0: 'B0',
+  B1: 'B1',
+  B2: 'B2',
+  B3: 'B3',
+  B4: 'B4',
+  B5: 'B5',
+  B6: 'B6',
+  B7: 'B7',
+  B8: 'B8',
+  B9: 'B9',
+  B10: 'B10',
+  LETTER: 'LETTER',
+  LEGAL: 'LEGAL',
+  TABLOID: 'TABLOID',
+  EXECUTIVE: 'EXECUTIVE',
+  STATEMENT: 'STATEMENT',
+  UNKNOWN: 'UNKNOWN'
+} as const
+
+export type PaperSize = (typeof PaperSize)[keyof typeof PaperSize]
+
+
 export const ImageFormat = {
   jpeg: 'jpeg',
   png: 'png',
@@ -144,6 +187,22 @@ export const ColorSpace = {
 } as const
 
 export type ColorSpace = (typeof ColorSpace)[keyof typeof ColorSpace]
+
+
+export const AudioRefDesignation = {
+  SOURCE: 'SOURCE',
+  REFERENCE: 'REFERENCE'
+} as const
+
+export type AudioRefDesignation = (typeof AudioRefDesignation)[keyof typeof AudioRefDesignation]
+
+
+export const AudioRefType = {
+  VOICE_ID: 'VOICE_ID',
+  ATTACHMENT: 'ATTACHMENT'
+} as const
+
+export type AudioRefType = (typeof AudioRefType)[keyof typeof AudioRefType]
 
 
 export const AudioGenOutputKind = {
@@ -248,6 +307,58 @@ export const DictationEncoding = {
 } as const
 
 export type DictationEncoding = (typeof DictationEncoding)[keyof typeof DictationEncoding]
+
+
+export const DocumentRefDesignation = {
+  SOURCE: 'SOURCE',
+  REFERENCE: 'REFERENCE'
+} as const
+
+export type DocumentRefDesignation = (typeof DocumentRefDesignation)[keyof typeof DocumentRefDesignation]
+
+
+export const DocumentPaperSize = {
+  A0: 'A0',
+  A1: 'A1',
+  A2: 'A2',
+  A3: 'A3',
+  A4: 'A4',
+  A5: 'A5',
+  A6: 'A6',
+  A7: 'A7',
+  A8: 'A8',
+  A9: 'A9',
+  A10: 'A10',
+  B0: 'B0',
+  B1: 'B1',
+  B2: 'B2',
+  B3: 'B3',
+  B4: 'B4',
+  B5: 'B5',
+  B6: 'B6',
+  B7: 'B7',
+  B8: 'B8',
+  B9: 'B9',
+  B10: 'B10',
+  LETTER: 'LETTER',
+  LEGAL: 'LEGAL',
+  TABLOID: 'TABLOID',
+  EXECUTIVE: 'EXECUTIVE',
+  STATEMENT: 'STATEMENT',
+  UNKNOWN: 'UNKNOWN'
+} as const
+
+export type DocumentPaperSize = (typeof DocumentPaperSize)[keyof typeof DocumentPaperSize]
+
+
+export const ImageRefDesignation = {
+  SOURCE: 'SOURCE',
+  REFERENCE: 'REFERENCE',
+  FIRST_FRAME: 'FIRST_FRAME',
+  LAST_FRAME: 'LAST_FRAME'
+} as const
+
+export type ImageRefDesignation = (typeof ImageRefDesignation)[keyof typeof ImageRefDesignation]
 
 
 export const ImageGenOutputKind = {
@@ -364,6 +475,35 @@ export const MessageBlockType = {
 } as const
 
 export type MessageBlockType = (typeof MessageBlockType)[keyof typeof MessageBlockType]
+
+
+export const PosterPurpose = {
+  VIDEO_THUMBNAIL: 'VIDEO_THUMBNAIL',
+  ALBUM_ART: 'ALBUM_ART',
+  PROFILE_COVER: 'PROFILE_COVER'
+} as const
+
+export type PosterPurpose = (typeof PosterPurpose)[keyof typeof PosterPurpose]
+
+
+export const PosterSource = {
+  EMBEDDED: 'EMBEDDED',
+  FRAME: 'FRAME',
+  PROVIDER: 'PROVIDER',
+  USER: 'USER'
+} as const
+
+export type PosterSource = (typeof PosterSource)[keyof typeof PosterSource]
+
+
+export const PosterDriver = {
+  IMAGE_GEN: 'IMAGE_GEN',
+  VIDEO_GEN: 'VIDEO_GEN',
+  AUDIO_GEN: 'AUDIO_GEN',
+  UPLOAD: 'UPLOAD'
+} as const
+
+export type PosterDriver = (typeof PosterDriver)[keyof typeof PosterDriver]
 
 
 export const ProviderAssetState = {
@@ -493,3 +633,44 @@ export const UserStoreSchemaVersion = {
 } as const
 
 export type UserStoreSchemaVersion = (typeof UserStoreSchemaVersion)[keyof typeof UserStoreSchemaVersion]
+
+
+export const VideoRefDesignation = {
+  SOURCE: 'SOURCE',
+  REFERENCE: 'REFERENCE'
+} as const
+
+export type VideoRefDesignation = (typeof VideoRefDesignation)[keyof typeof VideoRefDesignation]
+
+
+export const VideoGenOutputKind = {
+  PARTIAL: 'PARTIAL',
+  FINAL: 'FINAL'
+} as const
+
+export type VideoGenOutputKind = (typeof VideoGenOutputKind)[keyof typeof VideoGenOutputKind]
+
+
+export const VideoGenStage = {
+  QUEUED: 'QUEUED',
+  PROCESSING: 'PROCESSING',
+  PERSISTING: 'PERSISTING',
+  FINALIZING: 'FINALIZING',
+  COMPLETED: 'COMPLETED',
+  REFUSAL: 'REFUSAL',
+  FAILED: 'FAILED',
+  ABORTED: 'ABORTED'
+} as const
+
+export type VideoGenStage = (typeof VideoGenStage)[keyof typeof VideoGenStage]
+
+
+export const VideoGenMode = {
+  TEXT_TO_VIDEO: 'TEXT_TO_VIDEO',
+  IMAGE_TO_VIDEO: 'IMAGE_TO_VIDEO',
+  REFERENCE_TO_VIDEO: 'REFERENCE_TO_VIDEO',
+  EDIT: 'EDIT',
+  EXTENSION: 'EXTENSION'
+} as const
+
+export type VideoGenMode = (typeof VideoGenMode)[keyof typeof VideoGenMode]

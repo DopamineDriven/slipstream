@@ -51,7 +51,7 @@
   "scripts": {
     "build": "tsdown",
     "dev": "pnpm build",
-    "lint": "eslint",
+    "lint": "oxlint",
     "format": "prettier --write \"src/**/*.{ts,cts,mts,js,mjs,cjs,json,yaml,yml,css,html,md}\" --ignore-unknown --cache",
     "update:secrets": "tsx src/service/automate.ts",
     "postupdate:secrets": "bash ./remote-helper.sh",
@@ -65,20 +65,21 @@
   },
   "devDependencies": {
     "@d0paminedriven/fs": "catalog:dd",
-    "@slipstream/eslint-config": "workspace:*",
+    "@d0paminedriven/type-utils": "catalog:dd",
+    "@slipstream/oxlint": "workspace:*",
     "@slipstream/prettier-config": "workspace:*",
     "@slipstream/tsconfig": "workspace:*",
+    "@smithy/types": "catalog:smithy",
     "@types/node": "catalog:node",
-    "@typescript/native-preview": "catalog:tsgo",
     "dotenv-cli": "catalog:dotenv",
-    "eslint": "catalog:eslint",
+    "oxlint": "catalog:ox",
     "jiti": "catalog:jiti",
     "prettier": "catalog:prettier",
     "tsdown": "catalog:tsdown",
     "tslib": "catalog:tslib",
+    "tsrs": "catalog:tsrs",
     "tsx": "catalog:tsx",
-    "typescript": "catalog:ts",
-    "typescript-eslint":"catalog:tseslint"
+    "typescript": "catalog:ts"
   },
   "prettier": "@slipstream/prettier-config"
 }

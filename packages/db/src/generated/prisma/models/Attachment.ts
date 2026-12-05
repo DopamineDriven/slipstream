@@ -27,17 +27,22 @@ export type AggregateAttachment = {
 }
 
 export type AttachmentAvgAggregateOutputType = {
+  ordinal: number | null
   uploadDuration: number | null
+  compatSize: number | null
   size: number | null
 }
 
 export type AttachmentSumAggregateOutputType = {
+  ordinal: number | null
   uploadDuration: number | null
+  compatSize: bigint | null
   size: bigint | null
 }
 
 export type AttachmentMinAggregateOutputType = {
   id: string | null
+  ordinal: number | null
   conversationId: string | null
   draftId: string | null
   batchId: string | null
@@ -63,6 +68,8 @@ export type AttachmentMinAggregateOutputType = {
   compatStatus: $Enums.CompatStatus | null
   compatReadyAt: Date | null
   compatCdnUrl: string | null
+  compatFilename: string | null
+  compatSize: bigint | null
   bucket: string | null
   key: string | null
   versionId: string | null
@@ -83,13 +90,17 @@ export type AttachmentMinAggregateOutputType = {
   sseKmsKeyId: string | null
   s3LastModified: Date | null
   deletedAt: Date | null
+  allBlocksDeletedAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
   messageBlockId: string | null
+  parentAttachmentId: string | null
+  rootAttachmentId: string | null
 }
 
 export type AttachmentMaxAggregateOutputType = {
   id: string | null
+  ordinal: number | null
   conversationId: string | null
   draftId: string | null
   batchId: string | null
@@ -115,6 +126,8 @@ export type AttachmentMaxAggregateOutputType = {
   compatStatus: $Enums.CompatStatus | null
   compatReadyAt: Date | null
   compatCdnUrl: string | null
+  compatFilename: string | null
+  compatSize: bigint | null
   bucket: string | null
   key: string | null
   versionId: string | null
@@ -135,13 +148,17 @@ export type AttachmentMaxAggregateOutputType = {
   sseKmsKeyId: string | null
   s3LastModified: Date | null
   deletedAt: Date | null
+  allBlocksDeletedAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
   messageBlockId: string | null
+  parentAttachmentId: string | null
+  rootAttachmentId: string | null
 }
 
 export type AttachmentCountAggregateOutputType = {
   id: number
+  ordinal: number
   conversationId: number
   draftId: number
   batchId: number
@@ -167,6 +184,8 @@ export type AttachmentCountAggregateOutputType = {
   compatStatus: number
   compatReadyAt: number
   compatCdnUrl: number
+  compatFilename: number
+  compatSize: number
   bucket: number
   key: number
   versionId: number
@@ -187,25 +206,33 @@ export type AttachmentCountAggregateOutputType = {
   sseKmsKeyId: number
   s3LastModified: number
   deletedAt: number
+  allBlocksDeletedAt: number
   createdAt: number
   updatedAt: number
   messageBlockId: number
+  parentAttachmentId: number
+  rootAttachmentId: number
   _all: number
 }
 
 
 export type AttachmentAvgAggregateInputType = {
+  ordinal?: true
   uploadDuration?: true
+  compatSize?: true
   size?: true
 }
 
 export type AttachmentSumAggregateInputType = {
+  ordinal?: true
   uploadDuration?: true
+  compatSize?: true
   size?: true
 }
 
 export type AttachmentMinAggregateInputType = {
   id?: true
+  ordinal?: true
   conversationId?: true
   draftId?: true
   batchId?: true
@@ -231,6 +258,8 @@ export type AttachmentMinAggregateInputType = {
   compatStatus?: true
   compatReadyAt?: true
   compatCdnUrl?: true
+  compatFilename?: true
+  compatSize?: true
   bucket?: true
   key?: true
   versionId?: true
@@ -251,13 +280,17 @@ export type AttachmentMinAggregateInputType = {
   sseKmsKeyId?: true
   s3LastModified?: true
   deletedAt?: true
+  allBlocksDeletedAt?: true
   createdAt?: true
   updatedAt?: true
   messageBlockId?: true
+  parentAttachmentId?: true
+  rootAttachmentId?: true
 }
 
 export type AttachmentMaxAggregateInputType = {
   id?: true
+  ordinal?: true
   conversationId?: true
   draftId?: true
   batchId?: true
@@ -283,6 +316,8 @@ export type AttachmentMaxAggregateInputType = {
   compatStatus?: true
   compatReadyAt?: true
   compatCdnUrl?: true
+  compatFilename?: true
+  compatSize?: true
   bucket?: true
   key?: true
   versionId?: true
@@ -303,13 +338,17 @@ export type AttachmentMaxAggregateInputType = {
   sseKmsKeyId?: true
   s3LastModified?: true
   deletedAt?: true
+  allBlocksDeletedAt?: true
   createdAt?: true
   updatedAt?: true
   messageBlockId?: true
+  parentAttachmentId?: true
+  rootAttachmentId?: true
 }
 
 export type AttachmentCountAggregateInputType = {
   id?: true
+  ordinal?: true
   conversationId?: true
   draftId?: true
   batchId?: true
@@ -335,6 +374,8 @@ export type AttachmentCountAggregateInputType = {
   compatStatus?: true
   compatReadyAt?: true
   compatCdnUrl?: true
+  compatFilename?: true
+  compatSize?: true
   bucket?: true
   key?: true
   versionId?: true
@@ -355,9 +396,12 @@ export type AttachmentCountAggregateInputType = {
   sseKmsKeyId?: true
   s3LastModified?: true
   deletedAt?: true
+  allBlocksDeletedAt?: true
   createdAt?: true
   updatedAt?: true
   messageBlockId?: true
+  parentAttachmentId?: true
+  rootAttachmentId?: true
   _all?: true
 }
 
@@ -449,6 +493,7 @@ export type AttachmentGroupByArgs<ExtArgs extends runtime.Types.Extensions.Inter
 
 export type AttachmentGroupByOutputType = {
   id: string
+  ordinal: number
   conversationId: string | null
   draftId: string | null
   batchId: string | null
@@ -474,6 +519,8 @@ export type AttachmentGroupByOutputType = {
   compatStatus: $Enums.CompatStatus | null
   compatReadyAt: Date | null
   compatCdnUrl: string | null
+  compatFilename: string | null
+  compatSize: bigint | null
   bucket: string
   key: string
   versionId: string | null
@@ -494,9 +541,12 @@ export type AttachmentGroupByOutputType = {
   sseKmsKeyId: string | null
   s3LastModified: Date | null
   deletedAt: Date | null
+  allBlocksDeletedAt: Date | null
   createdAt: Date
   updatedAt: Date
   messageBlockId: string | null
+  parentAttachmentId: string | null
+  rootAttachmentId: string | null
   _count: AttachmentCountAggregateOutputType | null
   _avg: AttachmentAvgAggregateOutputType | null
   _sum: AttachmentSumAggregateOutputType | null
@@ -524,6 +574,7 @@ export type AttachmentWhereInput = {
   OR?: Prisma.AttachmentWhereInput[]
   NOT?: Prisma.AttachmentWhereInput | Prisma.AttachmentWhereInput[]
   id?: Prisma.StringFilter<"Attachment"> | string
+  ordinal?: Prisma.IntFilter<"Attachment"> | number
   conversationId?: Prisma.StringNullableFilter<"Attachment"> | string | null
   draftId?: Prisma.StringNullableFilter<"Attachment"> | string | null
   batchId?: Prisma.StringNullableFilter<"Attachment"> | string | null
@@ -536,7 +587,7 @@ export type AttachmentWhereInput = {
   status?: Prisma.EnumAssetStatusFilter<"Attachment"> | $Enums.AssetStatus
   uploadMethod?: Prisma.EnumUploadMethodFilter<"Attachment"> | $Enums.UploadMethod
   assetType?: Prisma.EnumAssetTypeFilter<"Attachment"> | $Enums.AssetType
-  uploadDuration?: Prisma.IntNullableFilter<"Attachment"> | number | null
+  uploadDuration?: Prisma.FloatNullableFilter<"Attachment"> | number | null
   cdnUrl?: Prisma.StringNullableFilter<"Attachment"> | string | null
   publicUrl?: Prisma.StringNullableFilter<"Attachment"> | string | null
   sourceUrl?: Prisma.StringNullableFilter<"Attachment"> | string | null
@@ -549,6 +600,8 @@ export type AttachmentWhereInput = {
   compatStatus?: Prisma.EnumCompatStatusNullableFilter<"Attachment"> | $Enums.CompatStatus | null
   compatReadyAt?: Prisma.DateTimeNullableFilter<"Attachment"> | Date | string | null
   compatCdnUrl?: Prisma.StringNullableFilter<"Attachment"> | string | null
+  compatFilename?: Prisma.StringNullableFilter<"Attachment"> | string | null
+  compatSize?: Prisma.BigIntNullableFilter<"Attachment"> | bigint | number | null
   bucket?: Prisma.StringFilter<"Attachment"> | string
   key?: Prisma.StringFilter<"Attachment"> | string
   versionId?: Prisma.StringNullableFilter<"Attachment"> | string | null
@@ -569,9 +622,17 @@ export type AttachmentWhereInput = {
   sseKmsKeyId?: Prisma.StringNullableFilter<"Attachment"> | string | null
   s3LastModified?: Prisma.DateTimeNullableFilter<"Attachment"> | Date | string | null
   deletedAt?: Prisma.DateTimeNullableFilter<"Attachment"> | Date | string | null
+  allBlocksDeletedAt?: Prisma.DateTimeNullableFilter<"Attachment"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Attachment"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Attachment"> | Date | string
   messageBlockId?: Prisma.StringNullableFilter<"Attachment"> | string | null
+  parentAttachmentId?: Prisma.StringNullableFilter<"Attachment"> | string | null
+  rootAttachmentId?: Prisma.StringNullableFilter<"Attachment"> | string | null
+  parentAttachment?: Prisma.XOR<Prisma.AttachmentNullableScalarRelationFilter, Prisma.AttachmentWhereInput> | null
+  childAttachments?: Prisma.AttachmentListRelationFilter
+  rootAttachment?: Prisma.XOR<Prisma.AttachmentNullableScalarRelationFilter, Prisma.AttachmentWhereInput> | null
+  derivedAttachments?: Prisma.AttachmentListRelationFilter
+  videoTrim?: Prisma.XOR<Prisma.VideoTrimNullableScalarRelationFilter, Prisma.VideoTrimWhereInput> | null
   ttsJob?: Prisma.XOR<Prisma.TTSJobNullableScalarRelationFilter, Prisma.TTSJobWhereInput> | null
   conversation?: Prisma.XOR<Prisma.ConversationNullableScalarRelationFilter, Prisma.ConversationWhereInput> | null
   message?: Prisma.XOR<Prisma.MessageNullableScalarRelationFilter, Prisma.MessageWhereInput> | null
@@ -580,17 +641,30 @@ export type AttachmentWhereInput = {
   userStoreDoc?: Prisma.XOR<Prisma.UserStoreDocNullableScalarRelationFilter, Prisma.UserStoreDocWhereInput> | null
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   image?: Prisma.XOR<Prisma.ImageMetadataNullableScalarRelationFilter, Prisma.ImageMetadataWhereInput> | null
+  originalImage?: Prisma.XOR<Prisma.OriginalImageMetadataNullableScalarRelationFilter, Prisma.OriginalImageMetadataWhereInput> | null
   video?: Prisma.XOR<Prisma.VideoMetadataNullableScalarRelationFilter, Prisma.VideoMetadataWhereInput> | null
+  originalVideo?: Prisma.XOR<Prisma.OriginalVideoMetadataNullableScalarRelationFilter, Prisma.OriginalVideoMetadataWhereInput> | null
   document?: Prisma.XOR<Prisma.DocumentMetadataNullableScalarRelationFilter, Prisma.DocumentMetadataWhereInput> | null
+  originalDocument?: Prisma.XOR<Prisma.OriginalDocumentMetadataNullableScalarRelationFilter, Prisma.OriginalDocumentMetadataWhereInput> | null
   audio?: Prisma.XOR<Prisma.AudioMetadataNullableScalarRelationFilter, Prisma.AudioMetadataWhereInput> | null
+  originalAudio?: Prisma.XOR<Prisma.OriginalAudioMetadataNullableScalarRelationFilter, Prisma.OriginalAudioMetadataWhereInput> | null
   imageGenOutput?: Prisma.XOR<Prisma.ImageGenOutputNullableScalarRelationFilter, Prisma.ImageGenOutputWhereInput> | null
   audioGenOutput?: Prisma.XOR<Prisma.AudioGenOutputNullableScalarRelationFilter, Prisma.AudioGenOutputWhereInput> | null
+  videoGenOutput?: Prisma.XOR<Prisma.VideoGenOutputNullableScalarRelationFilter, Prisma.VideoGenOutputWhereInput> | null
   messageBlock?: Prisma.XOR<Prisma.MessageBlockNullableScalarRelationFilter, Prisma.MessageBlockWhereInput> | null
   inlineImageGenOutput?: Prisma.XOR<Prisma.InlineImageGenOutputNullableScalarRelationFilter, Prisma.InlineImageGenOutputWhereInput> | null
+  poster?: Prisma.XOR<Prisma.PosterNullableScalarRelationFilter, Prisma.PosterWhereInput> | null
+  attBlocks?: Prisma.AttachmentBlockListRelationFilter
+  audioRefs?: Prisma.AudioRefListRelationFilter
+  videoRefs?: Prisma.VideoRefListRelationFilter
+  imageRefs?: Prisma.ImageRefListRelationFilter
+  documentRefs?: Prisma.DocumentRefListRelationFilter
+  keyframes?: Prisma.KeyframeListRelationFilter
 }
 
 export type AttachmentOrderByWithRelationInput = {
   id?: Prisma.SortOrder
+  ordinal?: Prisma.SortOrder
   conversationId?: Prisma.SortOrderInput | Prisma.SortOrder
   draftId?: Prisma.SortOrderInput | Prisma.SortOrder
   batchId?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -616,6 +690,8 @@ export type AttachmentOrderByWithRelationInput = {
   compatStatus?: Prisma.SortOrderInput | Prisma.SortOrder
   compatReadyAt?: Prisma.SortOrderInput | Prisma.SortOrder
   compatCdnUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  compatFilename?: Prisma.SortOrderInput | Prisma.SortOrder
+  compatSize?: Prisma.SortOrderInput | Prisma.SortOrder
   bucket?: Prisma.SortOrder
   key?: Prisma.SortOrder
   versionId?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -636,9 +712,17 @@ export type AttachmentOrderByWithRelationInput = {
   sseKmsKeyId?: Prisma.SortOrderInput | Prisma.SortOrder
   s3LastModified?: Prisma.SortOrderInput | Prisma.SortOrder
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  allBlocksDeletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   messageBlockId?: Prisma.SortOrderInput | Prisma.SortOrder
+  parentAttachmentId?: Prisma.SortOrderInput | Prisma.SortOrder
+  rootAttachmentId?: Prisma.SortOrderInput | Prisma.SortOrder
+  parentAttachment?: Prisma.AttachmentOrderByWithRelationInput
+  childAttachments?: Prisma.AttachmentOrderByRelationAggregateInput
+  rootAttachment?: Prisma.AttachmentOrderByWithRelationInput
+  derivedAttachments?: Prisma.AttachmentOrderByRelationAggregateInput
+  videoTrim?: Prisma.VideoTrimOrderByWithRelationInput
   ttsJob?: Prisma.TTSJobOrderByWithRelationInput
   conversation?: Prisma.ConversationOrderByWithRelationInput
   message?: Prisma.MessageOrderByWithRelationInput
@@ -647,13 +731,25 @@ export type AttachmentOrderByWithRelationInput = {
   userStoreDoc?: Prisma.UserStoreDocOrderByWithRelationInput
   user?: Prisma.UserOrderByWithRelationInput
   image?: Prisma.ImageMetadataOrderByWithRelationInput
+  originalImage?: Prisma.OriginalImageMetadataOrderByWithRelationInput
   video?: Prisma.VideoMetadataOrderByWithRelationInput
+  originalVideo?: Prisma.OriginalVideoMetadataOrderByWithRelationInput
   document?: Prisma.DocumentMetadataOrderByWithRelationInput
+  originalDocument?: Prisma.OriginalDocumentMetadataOrderByWithRelationInput
   audio?: Prisma.AudioMetadataOrderByWithRelationInput
+  originalAudio?: Prisma.OriginalAudioMetadataOrderByWithRelationInput
   imageGenOutput?: Prisma.ImageGenOutputOrderByWithRelationInput
   audioGenOutput?: Prisma.AudioGenOutputOrderByWithRelationInput
+  videoGenOutput?: Prisma.VideoGenOutputOrderByWithRelationInput
   messageBlock?: Prisma.MessageBlockOrderByWithRelationInput
   inlineImageGenOutput?: Prisma.InlineImageGenOutputOrderByWithRelationInput
+  poster?: Prisma.PosterOrderByWithRelationInput
+  attBlocks?: Prisma.AttachmentBlockOrderByRelationAggregateInput
+  audioRefs?: Prisma.AudioRefOrderByRelationAggregateInput
+  videoRefs?: Prisma.VideoRefOrderByRelationAggregateInput
+  imageRefs?: Prisma.ImageRefOrderByRelationAggregateInput
+  documentRefs?: Prisma.DocumentRefOrderByRelationAggregateInput
+  keyframes?: Prisma.KeyframeOrderByRelationAggregateInput
 }
 
 export type AttachmentWhereUniqueInput = Prisma.AtLeast<{
@@ -662,6 +758,7 @@ export type AttachmentWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.AttachmentWhereInput | Prisma.AttachmentWhereInput[]
   OR?: Prisma.AttachmentWhereInput[]
   NOT?: Prisma.AttachmentWhereInput | Prisma.AttachmentWhereInput[]
+  ordinal?: Prisma.IntFilter<"Attachment"> | number
   conversationId?: Prisma.StringNullableFilter<"Attachment"> | string | null
   draftId?: Prisma.StringNullableFilter<"Attachment"> | string | null
   batchId?: Prisma.StringNullableFilter<"Attachment"> | string | null
@@ -673,7 +770,7 @@ export type AttachmentWhereUniqueInput = Prisma.AtLeast<{
   status?: Prisma.EnumAssetStatusFilter<"Attachment"> | $Enums.AssetStatus
   uploadMethod?: Prisma.EnumUploadMethodFilter<"Attachment"> | $Enums.UploadMethod
   assetType?: Prisma.EnumAssetTypeFilter<"Attachment"> | $Enums.AssetType
-  uploadDuration?: Prisma.IntNullableFilter<"Attachment"> | number | null
+  uploadDuration?: Prisma.FloatNullableFilter<"Attachment"> | number | null
   cdnUrl?: Prisma.StringNullableFilter<"Attachment"> | string | null
   publicUrl?: Prisma.StringNullableFilter<"Attachment"> | string | null
   sourceUrl?: Prisma.StringNullableFilter<"Attachment"> | string | null
@@ -686,6 +783,8 @@ export type AttachmentWhereUniqueInput = Prisma.AtLeast<{
   compatStatus?: Prisma.EnumCompatStatusNullableFilter<"Attachment"> | $Enums.CompatStatus | null
   compatReadyAt?: Prisma.DateTimeNullableFilter<"Attachment"> | Date | string | null
   compatCdnUrl?: Prisma.StringNullableFilter<"Attachment"> | string | null
+  compatFilename?: Prisma.StringNullableFilter<"Attachment"> | string | null
+  compatSize?: Prisma.BigIntNullableFilter<"Attachment"> | bigint | number | null
   bucket?: Prisma.StringFilter<"Attachment"> | string
   key?: Prisma.StringFilter<"Attachment"> | string
   versionId?: Prisma.StringNullableFilter<"Attachment"> | string | null
@@ -706,9 +805,17 @@ export type AttachmentWhereUniqueInput = Prisma.AtLeast<{
   sseKmsKeyId?: Prisma.StringNullableFilter<"Attachment"> | string | null
   s3LastModified?: Prisma.DateTimeNullableFilter<"Attachment"> | Date | string | null
   deletedAt?: Prisma.DateTimeNullableFilter<"Attachment"> | Date | string | null
+  allBlocksDeletedAt?: Prisma.DateTimeNullableFilter<"Attachment"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Attachment"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Attachment"> | Date | string
   messageBlockId?: Prisma.StringNullableFilter<"Attachment"> | string | null
+  parentAttachmentId?: Prisma.StringNullableFilter<"Attachment"> | string | null
+  rootAttachmentId?: Prisma.StringNullableFilter<"Attachment"> | string | null
+  parentAttachment?: Prisma.XOR<Prisma.AttachmentNullableScalarRelationFilter, Prisma.AttachmentWhereInput> | null
+  childAttachments?: Prisma.AttachmentListRelationFilter
+  rootAttachment?: Prisma.XOR<Prisma.AttachmentNullableScalarRelationFilter, Prisma.AttachmentWhereInput> | null
+  derivedAttachments?: Prisma.AttachmentListRelationFilter
+  videoTrim?: Prisma.XOR<Prisma.VideoTrimNullableScalarRelationFilter, Prisma.VideoTrimWhereInput> | null
   ttsJob?: Prisma.XOR<Prisma.TTSJobNullableScalarRelationFilter, Prisma.TTSJobWhereInput> | null
   conversation?: Prisma.XOR<Prisma.ConversationNullableScalarRelationFilter, Prisma.ConversationWhereInput> | null
   message?: Prisma.XOR<Prisma.MessageNullableScalarRelationFilter, Prisma.MessageWhereInput> | null
@@ -717,17 +824,30 @@ export type AttachmentWhereUniqueInput = Prisma.AtLeast<{
   userStoreDoc?: Prisma.XOR<Prisma.UserStoreDocNullableScalarRelationFilter, Prisma.UserStoreDocWhereInput> | null
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   image?: Prisma.XOR<Prisma.ImageMetadataNullableScalarRelationFilter, Prisma.ImageMetadataWhereInput> | null
+  originalImage?: Prisma.XOR<Prisma.OriginalImageMetadataNullableScalarRelationFilter, Prisma.OriginalImageMetadataWhereInput> | null
   video?: Prisma.XOR<Prisma.VideoMetadataNullableScalarRelationFilter, Prisma.VideoMetadataWhereInput> | null
+  originalVideo?: Prisma.XOR<Prisma.OriginalVideoMetadataNullableScalarRelationFilter, Prisma.OriginalVideoMetadataWhereInput> | null
   document?: Prisma.XOR<Prisma.DocumentMetadataNullableScalarRelationFilter, Prisma.DocumentMetadataWhereInput> | null
+  originalDocument?: Prisma.XOR<Prisma.OriginalDocumentMetadataNullableScalarRelationFilter, Prisma.OriginalDocumentMetadataWhereInput> | null
   audio?: Prisma.XOR<Prisma.AudioMetadataNullableScalarRelationFilter, Prisma.AudioMetadataWhereInput> | null
+  originalAudio?: Prisma.XOR<Prisma.OriginalAudioMetadataNullableScalarRelationFilter, Prisma.OriginalAudioMetadataWhereInput> | null
   imageGenOutput?: Prisma.XOR<Prisma.ImageGenOutputNullableScalarRelationFilter, Prisma.ImageGenOutputWhereInput> | null
   audioGenOutput?: Prisma.XOR<Prisma.AudioGenOutputNullableScalarRelationFilter, Prisma.AudioGenOutputWhereInput> | null
+  videoGenOutput?: Prisma.XOR<Prisma.VideoGenOutputNullableScalarRelationFilter, Prisma.VideoGenOutputWhereInput> | null
   messageBlock?: Prisma.XOR<Prisma.MessageBlockNullableScalarRelationFilter, Prisma.MessageBlockWhereInput> | null
   inlineImageGenOutput?: Prisma.XOR<Prisma.InlineImageGenOutputNullableScalarRelationFilter, Prisma.InlineImageGenOutputWhereInput> | null
+  poster?: Prisma.XOR<Prisma.PosterNullableScalarRelationFilter, Prisma.PosterWhereInput> | null
+  attBlocks?: Prisma.AttachmentBlockListRelationFilter
+  audioRefs?: Prisma.AudioRefListRelationFilter
+  videoRefs?: Prisma.VideoRefListRelationFilter
+  imageRefs?: Prisma.ImageRefListRelationFilter
+  documentRefs?: Prisma.DocumentRefListRelationFilter
+  keyframes?: Prisma.KeyframeListRelationFilter
 }, "id" | "s3ObjectId">
 
 export type AttachmentOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
+  ordinal?: Prisma.SortOrder
   conversationId?: Prisma.SortOrderInput | Prisma.SortOrder
   draftId?: Prisma.SortOrderInput | Prisma.SortOrder
   batchId?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -753,6 +873,8 @@ export type AttachmentOrderByWithAggregationInput = {
   compatStatus?: Prisma.SortOrderInput | Prisma.SortOrder
   compatReadyAt?: Prisma.SortOrderInput | Prisma.SortOrder
   compatCdnUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  compatFilename?: Prisma.SortOrderInput | Prisma.SortOrder
+  compatSize?: Prisma.SortOrderInput | Prisma.SortOrder
   bucket?: Prisma.SortOrder
   key?: Prisma.SortOrder
   versionId?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -773,9 +895,12 @@ export type AttachmentOrderByWithAggregationInput = {
   sseKmsKeyId?: Prisma.SortOrderInput | Prisma.SortOrder
   s3LastModified?: Prisma.SortOrderInput | Prisma.SortOrder
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  allBlocksDeletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   messageBlockId?: Prisma.SortOrderInput | Prisma.SortOrder
+  parentAttachmentId?: Prisma.SortOrderInput | Prisma.SortOrder
+  rootAttachmentId?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.AttachmentCountOrderByAggregateInput
   _avg?: Prisma.AttachmentAvgOrderByAggregateInput
   _max?: Prisma.AttachmentMaxOrderByAggregateInput
@@ -788,6 +913,7 @@ export type AttachmentScalarWhereWithAggregatesInput = {
   OR?: Prisma.AttachmentScalarWhereWithAggregatesInput[]
   NOT?: Prisma.AttachmentScalarWhereWithAggregatesInput | Prisma.AttachmentScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"Attachment"> | string
+  ordinal?: Prisma.IntWithAggregatesFilter<"Attachment"> | number
   conversationId?: Prisma.StringNullableWithAggregatesFilter<"Attachment"> | string | null
   draftId?: Prisma.StringNullableWithAggregatesFilter<"Attachment"> | string | null
   batchId?: Prisma.StringNullableWithAggregatesFilter<"Attachment"> | string | null
@@ -800,7 +926,7 @@ export type AttachmentScalarWhereWithAggregatesInput = {
   status?: Prisma.EnumAssetStatusWithAggregatesFilter<"Attachment"> | $Enums.AssetStatus
   uploadMethod?: Prisma.EnumUploadMethodWithAggregatesFilter<"Attachment"> | $Enums.UploadMethod
   assetType?: Prisma.EnumAssetTypeWithAggregatesFilter<"Attachment"> | $Enums.AssetType
-  uploadDuration?: Prisma.IntNullableWithAggregatesFilter<"Attachment"> | number | null
+  uploadDuration?: Prisma.FloatNullableWithAggregatesFilter<"Attachment"> | number | null
   cdnUrl?: Prisma.StringNullableWithAggregatesFilter<"Attachment"> | string | null
   publicUrl?: Prisma.StringNullableWithAggregatesFilter<"Attachment"> | string | null
   sourceUrl?: Prisma.StringNullableWithAggregatesFilter<"Attachment"> | string | null
@@ -813,6 +939,8 @@ export type AttachmentScalarWhereWithAggregatesInput = {
   compatStatus?: Prisma.EnumCompatStatusNullableWithAggregatesFilter<"Attachment"> | $Enums.CompatStatus | null
   compatReadyAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Attachment"> | Date | string | null
   compatCdnUrl?: Prisma.StringNullableWithAggregatesFilter<"Attachment"> | string | null
+  compatFilename?: Prisma.StringNullableWithAggregatesFilter<"Attachment"> | string | null
+  compatSize?: Prisma.BigIntNullableWithAggregatesFilter<"Attachment"> | bigint | number | null
   bucket?: Prisma.StringWithAggregatesFilter<"Attachment"> | string
   key?: Prisma.StringWithAggregatesFilter<"Attachment"> | string
   versionId?: Prisma.StringNullableWithAggregatesFilter<"Attachment"> | string | null
@@ -833,13 +961,17 @@ export type AttachmentScalarWhereWithAggregatesInput = {
   sseKmsKeyId?: Prisma.StringNullableWithAggregatesFilter<"Attachment"> | string | null
   s3LastModified?: Prisma.DateTimeNullableWithAggregatesFilter<"Attachment"> | Date | string | null
   deletedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Attachment"> | Date | string | null
+  allBlocksDeletedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Attachment"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Attachment"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Attachment"> | Date | string
   messageBlockId?: Prisma.StringNullableWithAggregatesFilter<"Attachment"> | string | null
+  parentAttachmentId?: Prisma.StringNullableWithAggregatesFilter<"Attachment"> | string | null
+  rootAttachmentId?: Prisma.StringNullableWithAggregatesFilter<"Attachment"> | string | null
 }
 
 export type AttachmentCreateInput = {
   id?: string
+  ordinal?: number
   draftId?: string | null
   batchId?: string | null
   generationGroupId?: string | null
@@ -862,6 +994,8 @@ export type AttachmentCreateInput = {
   compatStatus?: $Enums.CompatStatus | null
   compatReadyAt?: Date | string | null
   compatCdnUrl?: string | null
+  compatFilename?: string | null
+  compatSize?: bigint | number | null
   bucket: string
   key: string
   versionId?: string | null
@@ -882,8 +1016,14 @@ export type AttachmentCreateInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  parentAttachment?: Prisma.AttachmentCreateNestedOneWithoutChildAttachmentsInput
+  childAttachments?: Prisma.AttachmentCreateNestedManyWithoutParentAttachmentInput
+  rootAttachment?: Prisma.AttachmentCreateNestedOneWithoutDerivedAttachmentsInput
+  derivedAttachments?: Prisma.AttachmentCreateNestedManyWithoutRootAttachmentInput
+  videoTrim?: Prisma.VideoTrimCreateNestedOneWithoutAttachmentInput
   ttsJob?: Prisma.TTSJobCreateNestedOneWithoutAttachmentInput
   conversation?: Prisma.ConversationCreateNestedOneWithoutAttachmentsInput
   message?: Prisma.MessageCreateNestedOneWithoutAttachmentsInput
@@ -892,17 +1032,30 @@ export type AttachmentCreateInput = {
   userStoreDoc?: Prisma.UserStoreDocCreateNestedOneWithoutAttachmentInput
   user: Prisma.UserCreateNestedOneWithoutAttachmentsInput
   image?: Prisma.ImageMetadataCreateNestedOneWithoutAttachmentInput
+  originalImage?: Prisma.OriginalImageMetadataCreateNestedOneWithoutAttachmentInput
   video?: Prisma.VideoMetadataCreateNestedOneWithoutAttachmentInput
+  originalVideo?: Prisma.OriginalVideoMetadataCreateNestedOneWithoutAttachmentInput
   document?: Prisma.DocumentMetadataCreateNestedOneWithoutAttachmentInput
+  originalDocument?: Prisma.OriginalDocumentMetadataCreateNestedOneWithoutAttachmentInput
   audio?: Prisma.AudioMetadataCreateNestedOneWithoutAttachmentInput
+  originalAudio?: Prisma.OriginalAudioMetadataCreateNestedOneWithoutAttachmentInput
   imageGenOutput?: Prisma.ImageGenOutputCreateNestedOneWithoutAttachmentInput
   audioGenOutput?: Prisma.AudioGenOutputCreateNestedOneWithoutAttachmentInput
+  videoGenOutput?: Prisma.VideoGenOutputCreateNestedOneWithoutAttachmentInput
   messageBlock?: Prisma.MessageBlockCreateNestedOneWithoutAttachmentsInput
   inlineImageGenOutput?: Prisma.InlineImageGenOutputCreateNestedOneWithoutAttachmentInput
+  poster?: Prisma.PosterCreateNestedOneWithoutAttachmentInput
+  attBlocks?: Prisma.AttachmentBlockCreateNestedManyWithoutAttachmentInput
+  audioRefs?: Prisma.AudioRefCreateNestedManyWithoutAttachmentInput
+  videoRefs?: Prisma.VideoRefCreateNestedManyWithoutAttachmentInput
+  imageRefs?: Prisma.ImageRefCreateNestedManyWithoutAttachmentInput
+  documentRefs?: Prisma.DocumentRefCreateNestedManyWithoutAttachmentInput
+  keyframes?: Prisma.KeyframeCreateNestedManyWithoutAttachmentInput
 }
 
 export type AttachmentUncheckedCreateInput = {
   id?: string
+  ordinal?: number
   conversationId?: string | null
   draftId?: string | null
   batchId?: string | null
@@ -928,6 +1081,8 @@ export type AttachmentUncheckedCreateInput = {
   compatStatus?: $Enums.CompatStatus | null
   compatReadyAt?: Date | string | null
   compatCdnUrl?: string | null
+  compatFilename?: string | null
+  compatSize?: bigint | number | null
   bucket: string
   key: string
   versionId?: string | null
@@ -948,24 +1103,43 @@ export type AttachmentUncheckedCreateInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   messageBlockId?: string | null
+  parentAttachmentId?: string | null
+  rootAttachmentId?: string | null
+  childAttachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutParentAttachmentInput
+  derivedAttachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutRootAttachmentInput
+  videoTrim?: Prisma.VideoTrimUncheckedCreateNestedOneWithoutAttachmentInput
   ttsJob?: Prisma.TTSJobUncheckedCreateNestedOneWithoutAttachmentInput
   providerLinks?: Prisma.AttachmentProviderUncheckedCreateNestedManyWithoutAttachmentInput
   providerStoreDocs?: Prisma.ProviderStoreDocumentUncheckedCreateNestedManyWithoutAttachmentInput
   userStoreDoc?: Prisma.UserStoreDocUncheckedCreateNestedOneWithoutAttachmentInput
   image?: Prisma.ImageMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalImage?: Prisma.OriginalImageMetadataUncheckedCreateNestedOneWithoutAttachmentInput
   video?: Prisma.VideoMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalVideo?: Prisma.OriginalVideoMetadataUncheckedCreateNestedOneWithoutAttachmentInput
   document?: Prisma.DocumentMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUncheckedCreateNestedOneWithoutAttachmentInput
   audio?: Prisma.AudioMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalAudio?: Prisma.OriginalAudioMetadataUncheckedCreateNestedOneWithoutAttachmentInput
   imageGenOutput?: Prisma.ImageGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
   audioGenOutput?: Prisma.AudioGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  videoGenOutput?: Prisma.VideoGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
   inlineImageGenOutput?: Prisma.InlineImageGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  poster?: Prisma.PosterUncheckedCreateNestedOneWithoutAttachmentInput
+  attBlocks?: Prisma.AttachmentBlockUncheckedCreateNestedManyWithoutAttachmentInput
+  audioRefs?: Prisma.AudioRefUncheckedCreateNestedManyWithoutAttachmentInput
+  videoRefs?: Prisma.VideoRefUncheckedCreateNestedManyWithoutAttachmentInput
+  imageRefs?: Prisma.ImageRefUncheckedCreateNestedManyWithoutAttachmentInput
+  documentRefs?: Prisma.DocumentRefUncheckedCreateNestedManyWithoutAttachmentInput
+  keyframes?: Prisma.KeyframeUncheckedCreateNestedManyWithoutAttachmentInput
 }
 
 export type AttachmentUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
   draftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   generationGroupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -975,7 +1149,7 @@ export type AttachmentUpdateInput = {
   status?: Prisma.EnumAssetStatusFieldUpdateOperationsInput | $Enums.AssetStatus
   uploadMethod?: Prisma.EnumUploadMethodFieldUpdateOperationsInput | $Enums.UploadMethod
   assetType?: Prisma.EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
-  uploadDuration?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  uploadDuration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   publicUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -988,6 +1162,8 @@ export type AttachmentUpdateInput = {
   compatStatus?: Prisma.NullableEnumCompatStatusFieldUpdateOperationsInput | $Enums.CompatStatus | null
   compatReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   compatCdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatFilename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatSize?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   bucket?: Prisma.StringFieldUpdateOperationsInput | string
   key?: Prisma.StringFieldUpdateOperationsInput | string
   versionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1008,8 +1184,14 @@ export type AttachmentUpdateInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  parentAttachment?: Prisma.AttachmentUpdateOneWithoutChildAttachmentsNestedInput
+  childAttachments?: Prisma.AttachmentUpdateManyWithoutParentAttachmentNestedInput
+  rootAttachment?: Prisma.AttachmentUpdateOneWithoutDerivedAttachmentsNestedInput
+  derivedAttachments?: Prisma.AttachmentUpdateManyWithoutRootAttachmentNestedInput
+  videoTrim?: Prisma.VideoTrimUpdateOneWithoutAttachmentNestedInput
   ttsJob?: Prisma.TTSJobUpdateOneWithoutAttachmentNestedInput
   conversation?: Prisma.ConversationUpdateOneWithoutAttachmentsNestedInput
   message?: Prisma.MessageUpdateOneWithoutAttachmentsNestedInput
@@ -1018,17 +1200,30 @@ export type AttachmentUpdateInput = {
   userStoreDoc?: Prisma.UserStoreDocUpdateOneWithoutAttachmentNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutAttachmentsNestedInput
   image?: Prisma.ImageMetadataUpdateOneWithoutAttachmentNestedInput
+  originalImage?: Prisma.OriginalImageMetadataUpdateOneWithoutAttachmentNestedInput
   video?: Prisma.VideoMetadataUpdateOneWithoutAttachmentNestedInput
+  originalVideo?: Prisma.OriginalVideoMetadataUpdateOneWithoutAttachmentNestedInput
   document?: Prisma.DocumentMetadataUpdateOneWithoutAttachmentNestedInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUpdateOneWithoutAttachmentNestedInput
   audio?: Prisma.AudioMetadataUpdateOneWithoutAttachmentNestedInput
+  originalAudio?: Prisma.OriginalAudioMetadataUpdateOneWithoutAttachmentNestedInput
   imageGenOutput?: Prisma.ImageGenOutputUpdateOneWithoutAttachmentNestedInput
   audioGenOutput?: Prisma.AudioGenOutputUpdateOneWithoutAttachmentNestedInput
+  videoGenOutput?: Prisma.VideoGenOutputUpdateOneWithoutAttachmentNestedInput
   messageBlock?: Prisma.MessageBlockUpdateOneWithoutAttachmentsNestedInput
   inlineImageGenOutput?: Prisma.InlineImageGenOutputUpdateOneWithoutAttachmentNestedInput
+  poster?: Prisma.PosterUpdateOneWithoutAttachmentNestedInput
+  attBlocks?: Prisma.AttachmentBlockUpdateManyWithoutAttachmentNestedInput
+  audioRefs?: Prisma.AudioRefUpdateManyWithoutAttachmentNestedInput
+  videoRefs?: Prisma.VideoRefUpdateManyWithoutAttachmentNestedInput
+  imageRefs?: Prisma.ImageRefUpdateManyWithoutAttachmentNestedInput
+  documentRefs?: Prisma.DocumentRefUpdateManyWithoutAttachmentNestedInput
+  keyframes?: Prisma.KeyframeUpdateManyWithoutAttachmentNestedInput
 }
 
 export type AttachmentUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
   conversationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   draftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1041,7 +1236,7 @@ export type AttachmentUncheckedUpdateInput = {
   status?: Prisma.EnumAssetStatusFieldUpdateOperationsInput | $Enums.AssetStatus
   uploadMethod?: Prisma.EnumUploadMethodFieldUpdateOperationsInput | $Enums.UploadMethod
   assetType?: Prisma.EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
-  uploadDuration?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  uploadDuration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   publicUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1054,6 +1249,8 @@ export type AttachmentUncheckedUpdateInput = {
   compatStatus?: Prisma.NullableEnumCompatStatusFieldUpdateOperationsInput | $Enums.CompatStatus | null
   compatReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   compatCdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatFilename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatSize?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   bucket?: Prisma.StringFieldUpdateOperationsInput | string
   key?: Prisma.StringFieldUpdateOperationsInput | string
   versionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1074,24 +1271,43 @@ export type AttachmentUncheckedUpdateInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   messageBlockId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentAttachmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rootAttachmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  childAttachments?: Prisma.AttachmentUncheckedUpdateManyWithoutParentAttachmentNestedInput
+  derivedAttachments?: Prisma.AttachmentUncheckedUpdateManyWithoutRootAttachmentNestedInput
+  videoTrim?: Prisma.VideoTrimUncheckedUpdateOneWithoutAttachmentNestedInput
   ttsJob?: Prisma.TTSJobUncheckedUpdateOneWithoutAttachmentNestedInput
   providerLinks?: Prisma.AttachmentProviderUncheckedUpdateManyWithoutAttachmentNestedInput
   providerStoreDocs?: Prisma.ProviderStoreDocumentUncheckedUpdateManyWithoutAttachmentNestedInput
   userStoreDoc?: Prisma.UserStoreDocUncheckedUpdateOneWithoutAttachmentNestedInput
   image?: Prisma.ImageMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalImage?: Prisma.OriginalImageMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
   video?: Prisma.VideoMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalVideo?: Prisma.OriginalVideoMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
   document?: Prisma.DocumentMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
   audio?: Prisma.AudioMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalAudio?: Prisma.OriginalAudioMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
   imageGenOutput?: Prisma.ImageGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
   audioGenOutput?: Prisma.AudioGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  videoGenOutput?: Prisma.VideoGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
   inlineImageGenOutput?: Prisma.InlineImageGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  poster?: Prisma.PosterUncheckedUpdateOneWithoutAttachmentNestedInput
+  attBlocks?: Prisma.AttachmentBlockUncheckedUpdateManyWithoutAttachmentNestedInput
+  audioRefs?: Prisma.AudioRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  videoRefs?: Prisma.VideoRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  imageRefs?: Prisma.ImageRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  documentRefs?: Prisma.DocumentRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  keyframes?: Prisma.KeyframeUncheckedUpdateManyWithoutAttachmentNestedInput
 }
 
 export type AttachmentCreateManyInput = {
   id?: string
+  ordinal?: number
   conversationId?: string | null
   draftId?: string | null
   batchId?: string | null
@@ -1117,6 +1333,8 @@ export type AttachmentCreateManyInput = {
   compatStatus?: $Enums.CompatStatus | null
   compatReadyAt?: Date | string | null
   compatCdnUrl?: string | null
+  compatFilename?: string | null
+  compatSize?: bigint | number | null
   bucket: string
   key: string
   versionId?: string | null
@@ -1137,13 +1355,17 @@ export type AttachmentCreateManyInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   messageBlockId?: string | null
+  parentAttachmentId?: string | null
+  rootAttachmentId?: string | null
 }
 
 export type AttachmentUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
   draftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   generationGroupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1153,7 +1375,7 @@ export type AttachmentUpdateManyMutationInput = {
   status?: Prisma.EnumAssetStatusFieldUpdateOperationsInput | $Enums.AssetStatus
   uploadMethod?: Prisma.EnumUploadMethodFieldUpdateOperationsInput | $Enums.UploadMethod
   assetType?: Prisma.EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
-  uploadDuration?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  uploadDuration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   publicUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1166,6 +1388,8 @@ export type AttachmentUpdateManyMutationInput = {
   compatStatus?: Prisma.NullableEnumCompatStatusFieldUpdateOperationsInput | $Enums.CompatStatus | null
   compatReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   compatCdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatFilename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatSize?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   bucket?: Prisma.StringFieldUpdateOperationsInput | string
   key?: Prisma.StringFieldUpdateOperationsInput | string
   versionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1186,12 +1410,14 @@ export type AttachmentUpdateManyMutationInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type AttachmentUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
   conversationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   draftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1204,7 +1430,7 @@ export type AttachmentUncheckedUpdateManyInput = {
   status?: Prisma.EnumAssetStatusFieldUpdateOperationsInput | $Enums.AssetStatus
   uploadMethod?: Prisma.EnumUploadMethodFieldUpdateOperationsInput | $Enums.UploadMethod
   assetType?: Prisma.EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
-  uploadDuration?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  uploadDuration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   publicUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1217,6 +1443,8 @@ export type AttachmentUncheckedUpdateManyInput = {
   compatStatus?: Prisma.NullableEnumCompatStatusFieldUpdateOperationsInput | $Enums.CompatStatus | null
   compatReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   compatCdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatFilename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatSize?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   bucket?: Prisma.StringFieldUpdateOperationsInput | string
   key?: Prisma.StringFieldUpdateOperationsInput | string
   versionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1237,180 +1465,22 @@ export type AttachmentUncheckedUpdateManyInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   messageBlockId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-}
-
-export type AttachmentCountOrderByAggregateInput = {
-  id?: Prisma.SortOrder
-  conversationId?: Prisma.SortOrder
-  draftId?: Prisma.SortOrder
-  batchId?: Prisma.SortOrder
-  generationGroupId?: Prisma.SortOrder
-  seriesId?: Prisma.SortOrder
-  userId?: Prisma.SortOrder
-  messageId?: Prisma.SortOrder
-  s3ObjectId?: Prisma.SortOrder
-  origin?: Prisma.SortOrder
-  status?: Prisma.SortOrder
-  uploadMethod?: Prisma.SortOrder
-  assetType?: Prisma.SortOrder
-  uploadDuration?: Prisma.SortOrder
-  cdnUrl?: Prisma.SortOrder
-  publicUrl?: Prisma.SortOrder
-  sourceUrl?: Prisma.SortOrder
-  thumbnailKey?: Prisma.SortOrder
-  compatMime?: Prisma.SortOrder
-  compatExt?: Prisma.SortOrder
-  compatVersionId?: Prisma.SortOrder
-  compatKey?: Prisma.SortOrder
-  compatS3ObjectId?: Prisma.SortOrder
-  compatStatus?: Prisma.SortOrder
-  compatReadyAt?: Prisma.SortOrder
-  compatCdnUrl?: Prisma.SortOrder
-  bucket?: Prisma.SortOrder
-  key?: Prisma.SortOrder
-  versionId?: Prisma.SortOrder
-  region?: Prisma.SortOrder
-  cacheControl?: Prisma.SortOrder
-  contentDisposition?: Prisma.SortOrder
-  contentEncoding?: Prisma.SortOrder
-  expiresAt?: Prisma.SortOrder
-  size?: Prisma.SortOrder
-  filename?: Prisma.SortOrder
-  ext?: Prisma.SortOrder
-  mime?: Prisma.SortOrder
-  etag?: Prisma.SortOrder
-  checksumAlgo?: Prisma.SortOrder
-  checksumSha256?: Prisma.SortOrder
-  storageClass?: Prisma.SortOrder
-  sseAlgorithm?: Prisma.SortOrder
-  sseKmsKeyId?: Prisma.SortOrder
-  s3LastModified?: Prisma.SortOrder
-  deletedAt?: Prisma.SortOrder
-  createdAt?: Prisma.SortOrder
-  updatedAt?: Prisma.SortOrder
-  messageBlockId?: Prisma.SortOrder
-}
-
-export type AttachmentAvgOrderByAggregateInput = {
-  uploadDuration?: Prisma.SortOrder
-  size?: Prisma.SortOrder
-}
-
-export type AttachmentMaxOrderByAggregateInput = {
-  id?: Prisma.SortOrder
-  conversationId?: Prisma.SortOrder
-  draftId?: Prisma.SortOrder
-  batchId?: Prisma.SortOrder
-  generationGroupId?: Prisma.SortOrder
-  seriesId?: Prisma.SortOrder
-  userId?: Prisma.SortOrder
-  messageId?: Prisma.SortOrder
-  s3ObjectId?: Prisma.SortOrder
-  origin?: Prisma.SortOrder
-  status?: Prisma.SortOrder
-  uploadMethod?: Prisma.SortOrder
-  assetType?: Prisma.SortOrder
-  uploadDuration?: Prisma.SortOrder
-  cdnUrl?: Prisma.SortOrder
-  publicUrl?: Prisma.SortOrder
-  sourceUrl?: Prisma.SortOrder
-  thumbnailKey?: Prisma.SortOrder
-  compatMime?: Prisma.SortOrder
-  compatExt?: Prisma.SortOrder
-  compatVersionId?: Prisma.SortOrder
-  compatKey?: Prisma.SortOrder
-  compatS3ObjectId?: Prisma.SortOrder
-  compatStatus?: Prisma.SortOrder
-  compatReadyAt?: Prisma.SortOrder
-  compatCdnUrl?: Prisma.SortOrder
-  bucket?: Prisma.SortOrder
-  key?: Prisma.SortOrder
-  versionId?: Prisma.SortOrder
-  region?: Prisma.SortOrder
-  cacheControl?: Prisma.SortOrder
-  contentDisposition?: Prisma.SortOrder
-  contentEncoding?: Prisma.SortOrder
-  expiresAt?: Prisma.SortOrder
-  size?: Prisma.SortOrder
-  filename?: Prisma.SortOrder
-  ext?: Prisma.SortOrder
-  mime?: Prisma.SortOrder
-  etag?: Prisma.SortOrder
-  checksumAlgo?: Prisma.SortOrder
-  checksumSha256?: Prisma.SortOrder
-  storageClass?: Prisma.SortOrder
-  sseAlgorithm?: Prisma.SortOrder
-  sseKmsKeyId?: Prisma.SortOrder
-  s3LastModified?: Prisma.SortOrder
-  deletedAt?: Prisma.SortOrder
-  createdAt?: Prisma.SortOrder
-  updatedAt?: Prisma.SortOrder
-  messageBlockId?: Prisma.SortOrder
-}
-
-export type AttachmentMinOrderByAggregateInput = {
-  id?: Prisma.SortOrder
-  conversationId?: Prisma.SortOrder
-  draftId?: Prisma.SortOrder
-  batchId?: Prisma.SortOrder
-  generationGroupId?: Prisma.SortOrder
-  seriesId?: Prisma.SortOrder
-  userId?: Prisma.SortOrder
-  messageId?: Prisma.SortOrder
-  s3ObjectId?: Prisma.SortOrder
-  origin?: Prisma.SortOrder
-  status?: Prisma.SortOrder
-  uploadMethod?: Prisma.SortOrder
-  assetType?: Prisma.SortOrder
-  uploadDuration?: Prisma.SortOrder
-  cdnUrl?: Prisma.SortOrder
-  publicUrl?: Prisma.SortOrder
-  sourceUrl?: Prisma.SortOrder
-  thumbnailKey?: Prisma.SortOrder
-  compatMime?: Prisma.SortOrder
-  compatExt?: Prisma.SortOrder
-  compatVersionId?: Prisma.SortOrder
-  compatKey?: Prisma.SortOrder
-  compatS3ObjectId?: Prisma.SortOrder
-  compatStatus?: Prisma.SortOrder
-  compatReadyAt?: Prisma.SortOrder
-  compatCdnUrl?: Prisma.SortOrder
-  bucket?: Prisma.SortOrder
-  key?: Prisma.SortOrder
-  versionId?: Prisma.SortOrder
-  region?: Prisma.SortOrder
-  cacheControl?: Prisma.SortOrder
-  contentDisposition?: Prisma.SortOrder
-  contentEncoding?: Prisma.SortOrder
-  expiresAt?: Prisma.SortOrder
-  size?: Prisma.SortOrder
-  filename?: Prisma.SortOrder
-  ext?: Prisma.SortOrder
-  mime?: Prisma.SortOrder
-  etag?: Prisma.SortOrder
-  checksumAlgo?: Prisma.SortOrder
-  checksumSha256?: Prisma.SortOrder
-  storageClass?: Prisma.SortOrder
-  sseAlgorithm?: Prisma.SortOrder
-  sseKmsKeyId?: Prisma.SortOrder
-  s3LastModified?: Prisma.SortOrder
-  deletedAt?: Prisma.SortOrder
-  createdAt?: Prisma.SortOrder
-  updatedAt?: Prisma.SortOrder
-  messageBlockId?: Prisma.SortOrder
-}
-
-export type AttachmentSumOrderByAggregateInput = {
-  uploadDuration?: Prisma.SortOrder
-  size?: Prisma.SortOrder
+  parentAttachmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rootAttachmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type AttachmentScalarRelationFilter = {
   is?: Prisma.AttachmentWhereInput
   isNot?: Prisma.AttachmentWhereInput
+}
+
+export type AttachmentNullableScalarRelationFilter = {
+  is?: Prisma.AttachmentWhereInput | null
+  isNot?: Prisma.AttachmentWhereInput | null
 }
 
 export type AttachmentListRelationFilter = {
@@ -1423,9 +1493,254 @@ export type AttachmentOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
-export type AttachmentNullableScalarRelationFilter = {
-  is?: Prisma.AttachmentWhereInput | null
-  isNot?: Prisma.AttachmentWhereInput | null
+export type AttachmentCountOrderByAggregateInput = {
+  id?: Prisma.SortOrder
+  ordinal?: Prisma.SortOrder
+  conversationId?: Prisma.SortOrder
+  draftId?: Prisma.SortOrder
+  batchId?: Prisma.SortOrder
+  generationGroupId?: Prisma.SortOrder
+  seriesId?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
+  messageId?: Prisma.SortOrder
+  s3ObjectId?: Prisma.SortOrder
+  origin?: Prisma.SortOrder
+  status?: Prisma.SortOrder
+  uploadMethod?: Prisma.SortOrder
+  assetType?: Prisma.SortOrder
+  uploadDuration?: Prisma.SortOrder
+  cdnUrl?: Prisma.SortOrder
+  publicUrl?: Prisma.SortOrder
+  sourceUrl?: Prisma.SortOrder
+  thumbnailKey?: Prisma.SortOrder
+  compatMime?: Prisma.SortOrder
+  compatExt?: Prisma.SortOrder
+  compatVersionId?: Prisma.SortOrder
+  compatKey?: Prisma.SortOrder
+  compatS3ObjectId?: Prisma.SortOrder
+  compatStatus?: Prisma.SortOrder
+  compatReadyAt?: Prisma.SortOrder
+  compatCdnUrl?: Prisma.SortOrder
+  compatFilename?: Prisma.SortOrder
+  compatSize?: Prisma.SortOrder
+  bucket?: Prisma.SortOrder
+  key?: Prisma.SortOrder
+  versionId?: Prisma.SortOrder
+  region?: Prisma.SortOrder
+  cacheControl?: Prisma.SortOrder
+  contentDisposition?: Prisma.SortOrder
+  contentEncoding?: Prisma.SortOrder
+  expiresAt?: Prisma.SortOrder
+  size?: Prisma.SortOrder
+  filename?: Prisma.SortOrder
+  ext?: Prisma.SortOrder
+  mime?: Prisma.SortOrder
+  etag?: Prisma.SortOrder
+  checksumAlgo?: Prisma.SortOrder
+  checksumSha256?: Prisma.SortOrder
+  storageClass?: Prisma.SortOrder
+  sseAlgorithm?: Prisma.SortOrder
+  sseKmsKeyId?: Prisma.SortOrder
+  s3LastModified?: Prisma.SortOrder
+  deletedAt?: Prisma.SortOrder
+  allBlocksDeletedAt?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
+  messageBlockId?: Prisma.SortOrder
+  parentAttachmentId?: Prisma.SortOrder
+  rootAttachmentId?: Prisma.SortOrder
+}
+
+export type AttachmentAvgOrderByAggregateInput = {
+  ordinal?: Prisma.SortOrder
+  uploadDuration?: Prisma.SortOrder
+  compatSize?: Prisma.SortOrder
+  size?: Prisma.SortOrder
+}
+
+export type AttachmentMaxOrderByAggregateInput = {
+  id?: Prisma.SortOrder
+  ordinal?: Prisma.SortOrder
+  conversationId?: Prisma.SortOrder
+  draftId?: Prisma.SortOrder
+  batchId?: Prisma.SortOrder
+  generationGroupId?: Prisma.SortOrder
+  seriesId?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
+  messageId?: Prisma.SortOrder
+  s3ObjectId?: Prisma.SortOrder
+  origin?: Prisma.SortOrder
+  status?: Prisma.SortOrder
+  uploadMethod?: Prisma.SortOrder
+  assetType?: Prisma.SortOrder
+  uploadDuration?: Prisma.SortOrder
+  cdnUrl?: Prisma.SortOrder
+  publicUrl?: Prisma.SortOrder
+  sourceUrl?: Prisma.SortOrder
+  thumbnailKey?: Prisma.SortOrder
+  compatMime?: Prisma.SortOrder
+  compatExt?: Prisma.SortOrder
+  compatVersionId?: Prisma.SortOrder
+  compatKey?: Prisma.SortOrder
+  compatS3ObjectId?: Prisma.SortOrder
+  compatStatus?: Prisma.SortOrder
+  compatReadyAt?: Prisma.SortOrder
+  compatCdnUrl?: Prisma.SortOrder
+  compatFilename?: Prisma.SortOrder
+  compatSize?: Prisma.SortOrder
+  bucket?: Prisma.SortOrder
+  key?: Prisma.SortOrder
+  versionId?: Prisma.SortOrder
+  region?: Prisma.SortOrder
+  cacheControl?: Prisma.SortOrder
+  contentDisposition?: Prisma.SortOrder
+  contentEncoding?: Prisma.SortOrder
+  expiresAt?: Prisma.SortOrder
+  size?: Prisma.SortOrder
+  filename?: Prisma.SortOrder
+  ext?: Prisma.SortOrder
+  mime?: Prisma.SortOrder
+  etag?: Prisma.SortOrder
+  checksumAlgo?: Prisma.SortOrder
+  checksumSha256?: Prisma.SortOrder
+  storageClass?: Prisma.SortOrder
+  sseAlgorithm?: Prisma.SortOrder
+  sseKmsKeyId?: Prisma.SortOrder
+  s3LastModified?: Prisma.SortOrder
+  deletedAt?: Prisma.SortOrder
+  allBlocksDeletedAt?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
+  messageBlockId?: Prisma.SortOrder
+  parentAttachmentId?: Prisma.SortOrder
+  rootAttachmentId?: Prisma.SortOrder
+}
+
+export type AttachmentMinOrderByAggregateInput = {
+  id?: Prisma.SortOrder
+  ordinal?: Prisma.SortOrder
+  conversationId?: Prisma.SortOrder
+  draftId?: Prisma.SortOrder
+  batchId?: Prisma.SortOrder
+  generationGroupId?: Prisma.SortOrder
+  seriesId?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
+  messageId?: Prisma.SortOrder
+  s3ObjectId?: Prisma.SortOrder
+  origin?: Prisma.SortOrder
+  status?: Prisma.SortOrder
+  uploadMethod?: Prisma.SortOrder
+  assetType?: Prisma.SortOrder
+  uploadDuration?: Prisma.SortOrder
+  cdnUrl?: Prisma.SortOrder
+  publicUrl?: Prisma.SortOrder
+  sourceUrl?: Prisma.SortOrder
+  thumbnailKey?: Prisma.SortOrder
+  compatMime?: Prisma.SortOrder
+  compatExt?: Prisma.SortOrder
+  compatVersionId?: Prisma.SortOrder
+  compatKey?: Prisma.SortOrder
+  compatS3ObjectId?: Prisma.SortOrder
+  compatStatus?: Prisma.SortOrder
+  compatReadyAt?: Prisma.SortOrder
+  compatCdnUrl?: Prisma.SortOrder
+  compatFilename?: Prisma.SortOrder
+  compatSize?: Prisma.SortOrder
+  bucket?: Prisma.SortOrder
+  key?: Prisma.SortOrder
+  versionId?: Prisma.SortOrder
+  region?: Prisma.SortOrder
+  cacheControl?: Prisma.SortOrder
+  contentDisposition?: Prisma.SortOrder
+  contentEncoding?: Prisma.SortOrder
+  expiresAt?: Prisma.SortOrder
+  size?: Prisma.SortOrder
+  filename?: Prisma.SortOrder
+  ext?: Prisma.SortOrder
+  mime?: Prisma.SortOrder
+  etag?: Prisma.SortOrder
+  checksumAlgo?: Prisma.SortOrder
+  checksumSha256?: Prisma.SortOrder
+  storageClass?: Prisma.SortOrder
+  sseAlgorithm?: Prisma.SortOrder
+  sseKmsKeyId?: Prisma.SortOrder
+  s3LastModified?: Prisma.SortOrder
+  deletedAt?: Prisma.SortOrder
+  allBlocksDeletedAt?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
+  messageBlockId?: Prisma.SortOrder
+  parentAttachmentId?: Prisma.SortOrder
+  rootAttachmentId?: Prisma.SortOrder
+}
+
+export type AttachmentSumOrderByAggregateInput = {
+  ordinal?: Prisma.SortOrder
+  uploadDuration?: Prisma.SortOrder
+  compatSize?: Prisma.SortOrder
+  size?: Prisma.SortOrder
+}
+
+export type AttachmentCreateNestedOneWithoutAttBlocksInput = {
+  create?: Prisma.XOR<Prisma.AttachmentCreateWithoutAttBlocksInput, Prisma.AttachmentUncheckedCreateWithoutAttBlocksInput>
+  connectOrCreate?: Prisma.AttachmentCreateOrConnectWithoutAttBlocksInput
+  connect?: Prisma.AttachmentWhereUniqueInput
+}
+
+export type AttachmentUpdateOneRequiredWithoutAttBlocksNestedInput = {
+  create?: Prisma.XOR<Prisma.AttachmentCreateWithoutAttBlocksInput, Prisma.AttachmentUncheckedCreateWithoutAttBlocksInput>
+  connectOrCreate?: Prisma.AttachmentCreateOrConnectWithoutAttBlocksInput
+  upsert?: Prisma.AttachmentUpsertWithoutAttBlocksInput
+  connect?: Prisma.AttachmentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AttachmentUpdateToOneWithWhereWithoutAttBlocksInput, Prisma.AttachmentUpdateWithoutAttBlocksInput>, Prisma.AttachmentUncheckedUpdateWithoutAttBlocksInput>
+}
+
+export type AttachmentCreateNestedOneWithoutChildAttachmentsInput = {
+  create?: Prisma.XOR<Prisma.AttachmentCreateWithoutChildAttachmentsInput, Prisma.AttachmentUncheckedCreateWithoutChildAttachmentsInput>
+  connectOrCreate?: Prisma.AttachmentCreateOrConnectWithoutChildAttachmentsInput
+  connect?: Prisma.AttachmentWhereUniqueInput
+}
+
+export type AttachmentCreateNestedManyWithoutParentAttachmentInput = {
+  create?: Prisma.XOR<Prisma.AttachmentCreateWithoutParentAttachmentInput, Prisma.AttachmentUncheckedCreateWithoutParentAttachmentInput> | Prisma.AttachmentCreateWithoutParentAttachmentInput[] | Prisma.AttachmentUncheckedCreateWithoutParentAttachmentInput[]
+  connectOrCreate?: Prisma.AttachmentCreateOrConnectWithoutParentAttachmentInput | Prisma.AttachmentCreateOrConnectWithoutParentAttachmentInput[]
+  createMany?: Prisma.AttachmentCreateManyParentAttachmentInputEnvelope
+  connect?: Prisma.AttachmentWhereUniqueInput | Prisma.AttachmentWhereUniqueInput[]
+}
+
+export type AttachmentCreateNestedOneWithoutDerivedAttachmentsInput = {
+  create?: Prisma.XOR<Prisma.AttachmentCreateWithoutDerivedAttachmentsInput, Prisma.AttachmentUncheckedCreateWithoutDerivedAttachmentsInput>
+  connectOrCreate?: Prisma.AttachmentCreateOrConnectWithoutDerivedAttachmentsInput
+  connect?: Prisma.AttachmentWhereUniqueInput
+}
+
+export type AttachmentCreateNestedManyWithoutRootAttachmentInput = {
+  create?: Prisma.XOR<Prisma.AttachmentCreateWithoutRootAttachmentInput, Prisma.AttachmentUncheckedCreateWithoutRootAttachmentInput> | Prisma.AttachmentCreateWithoutRootAttachmentInput[] | Prisma.AttachmentUncheckedCreateWithoutRootAttachmentInput[]
+  connectOrCreate?: Prisma.AttachmentCreateOrConnectWithoutRootAttachmentInput | Prisma.AttachmentCreateOrConnectWithoutRootAttachmentInput[]
+  createMany?: Prisma.AttachmentCreateManyRootAttachmentInputEnvelope
+  connect?: Prisma.AttachmentWhereUniqueInput | Prisma.AttachmentWhereUniqueInput[]
+}
+
+export type AttachmentUncheckedCreateNestedManyWithoutParentAttachmentInput = {
+  create?: Prisma.XOR<Prisma.AttachmentCreateWithoutParentAttachmentInput, Prisma.AttachmentUncheckedCreateWithoutParentAttachmentInput> | Prisma.AttachmentCreateWithoutParentAttachmentInput[] | Prisma.AttachmentUncheckedCreateWithoutParentAttachmentInput[]
+  connectOrCreate?: Prisma.AttachmentCreateOrConnectWithoutParentAttachmentInput | Prisma.AttachmentCreateOrConnectWithoutParentAttachmentInput[]
+  createMany?: Prisma.AttachmentCreateManyParentAttachmentInputEnvelope
+  connect?: Prisma.AttachmentWhereUniqueInput | Prisma.AttachmentWhereUniqueInput[]
+}
+
+export type AttachmentUncheckedCreateNestedManyWithoutRootAttachmentInput = {
+  create?: Prisma.XOR<Prisma.AttachmentCreateWithoutRootAttachmentInput, Prisma.AttachmentUncheckedCreateWithoutRootAttachmentInput> | Prisma.AttachmentCreateWithoutRootAttachmentInput[] | Prisma.AttachmentUncheckedCreateWithoutRootAttachmentInput[]
+  connectOrCreate?: Prisma.AttachmentCreateOrConnectWithoutRootAttachmentInput | Prisma.AttachmentCreateOrConnectWithoutRootAttachmentInput[]
+  createMany?: Prisma.AttachmentCreateManyRootAttachmentInputEnvelope
+  connect?: Prisma.AttachmentWhereUniqueInput | Prisma.AttachmentWhereUniqueInput[]
+}
+
+export type IntFieldUpdateOperationsInput = {
+  set?: number
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
 }
 
 export type EnumAssetOriginFieldUpdateOperationsInput = {
@@ -1448,16 +1763,80 @@ export type NullableEnumCompatStatusFieldUpdateOperationsInput = {
   set?: $Enums.CompatStatus | null
 }
 
-export type NullableBigIntFieldUpdateOperationsInput = {
-  set?: bigint | number | null
-  increment?: bigint | number
-  decrement?: bigint | number
-  multiply?: bigint | number
-  divide?: bigint | number
+export type AttachmentUpdateOneWithoutChildAttachmentsNestedInput = {
+  create?: Prisma.XOR<Prisma.AttachmentCreateWithoutChildAttachmentsInput, Prisma.AttachmentUncheckedCreateWithoutChildAttachmentsInput>
+  connectOrCreate?: Prisma.AttachmentCreateOrConnectWithoutChildAttachmentsInput
+  upsert?: Prisma.AttachmentUpsertWithoutChildAttachmentsInput
+  disconnect?: Prisma.AttachmentWhereInput | boolean
+  delete?: Prisma.AttachmentWhereInput | boolean
+  connect?: Prisma.AttachmentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AttachmentUpdateToOneWithWhereWithoutChildAttachmentsInput, Prisma.AttachmentUpdateWithoutChildAttachmentsInput>, Prisma.AttachmentUncheckedUpdateWithoutChildAttachmentsInput>
 }
 
-export type EnumChecksumAlgoFieldUpdateOperationsInput = {
-  set?: $Enums.ChecksumAlgo
+export type AttachmentUpdateManyWithoutParentAttachmentNestedInput = {
+  create?: Prisma.XOR<Prisma.AttachmentCreateWithoutParentAttachmentInput, Prisma.AttachmentUncheckedCreateWithoutParentAttachmentInput> | Prisma.AttachmentCreateWithoutParentAttachmentInput[] | Prisma.AttachmentUncheckedCreateWithoutParentAttachmentInput[]
+  connectOrCreate?: Prisma.AttachmentCreateOrConnectWithoutParentAttachmentInput | Prisma.AttachmentCreateOrConnectWithoutParentAttachmentInput[]
+  upsert?: Prisma.AttachmentUpsertWithWhereUniqueWithoutParentAttachmentInput | Prisma.AttachmentUpsertWithWhereUniqueWithoutParentAttachmentInput[]
+  createMany?: Prisma.AttachmentCreateManyParentAttachmentInputEnvelope
+  set?: Prisma.AttachmentWhereUniqueInput | Prisma.AttachmentWhereUniqueInput[]
+  disconnect?: Prisma.AttachmentWhereUniqueInput | Prisma.AttachmentWhereUniqueInput[]
+  delete?: Prisma.AttachmentWhereUniqueInput | Prisma.AttachmentWhereUniqueInput[]
+  connect?: Prisma.AttachmentWhereUniqueInput | Prisma.AttachmentWhereUniqueInput[]
+  update?: Prisma.AttachmentUpdateWithWhereUniqueWithoutParentAttachmentInput | Prisma.AttachmentUpdateWithWhereUniqueWithoutParentAttachmentInput[]
+  updateMany?: Prisma.AttachmentUpdateManyWithWhereWithoutParentAttachmentInput | Prisma.AttachmentUpdateManyWithWhereWithoutParentAttachmentInput[]
+  deleteMany?: Prisma.AttachmentScalarWhereInput | Prisma.AttachmentScalarWhereInput[]
+}
+
+export type AttachmentUpdateOneWithoutDerivedAttachmentsNestedInput = {
+  create?: Prisma.XOR<Prisma.AttachmentCreateWithoutDerivedAttachmentsInput, Prisma.AttachmentUncheckedCreateWithoutDerivedAttachmentsInput>
+  connectOrCreate?: Prisma.AttachmentCreateOrConnectWithoutDerivedAttachmentsInput
+  upsert?: Prisma.AttachmentUpsertWithoutDerivedAttachmentsInput
+  disconnect?: Prisma.AttachmentWhereInput | boolean
+  delete?: Prisma.AttachmentWhereInput | boolean
+  connect?: Prisma.AttachmentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AttachmentUpdateToOneWithWhereWithoutDerivedAttachmentsInput, Prisma.AttachmentUpdateWithoutDerivedAttachmentsInput>, Prisma.AttachmentUncheckedUpdateWithoutDerivedAttachmentsInput>
+}
+
+export type AttachmentUpdateManyWithoutRootAttachmentNestedInput = {
+  create?: Prisma.XOR<Prisma.AttachmentCreateWithoutRootAttachmentInput, Prisma.AttachmentUncheckedCreateWithoutRootAttachmentInput> | Prisma.AttachmentCreateWithoutRootAttachmentInput[] | Prisma.AttachmentUncheckedCreateWithoutRootAttachmentInput[]
+  connectOrCreate?: Prisma.AttachmentCreateOrConnectWithoutRootAttachmentInput | Prisma.AttachmentCreateOrConnectWithoutRootAttachmentInput[]
+  upsert?: Prisma.AttachmentUpsertWithWhereUniqueWithoutRootAttachmentInput | Prisma.AttachmentUpsertWithWhereUniqueWithoutRootAttachmentInput[]
+  createMany?: Prisma.AttachmentCreateManyRootAttachmentInputEnvelope
+  set?: Prisma.AttachmentWhereUniqueInput | Prisma.AttachmentWhereUniqueInput[]
+  disconnect?: Prisma.AttachmentWhereUniqueInput | Prisma.AttachmentWhereUniqueInput[]
+  delete?: Prisma.AttachmentWhereUniqueInput | Prisma.AttachmentWhereUniqueInput[]
+  connect?: Prisma.AttachmentWhereUniqueInput | Prisma.AttachmentWhereUniqueInput[]
+  update?: Prisma.AttachmentUpdateWithWhereUniqueWithoutRootAttachmentInput | Prisma.AttachmentUpdateWithWhereUniqueWithoutRootAttachmentInput[]
+  updateMany?: Prisma.AttachmentUpdateManyWithWhereWithoutRootAttachmentInput | Prisma.AttachmentUpdateManyWithWhereWithoutRootAttachmentInput[]
+  deleteMany?: Prisma.AttachmentScalarWhereInput | Prisma.AttachmentScalarWhereInput[]
+}
+
+export type AttachmentUncheckedUpdateManyWithoutParentAttachmentNestedInput = {
+  create?: Prisma.XOR<Prisma.AttachmentCreateWithoutParentAttachmentInput, Prisma.AttachmentUncheckedCreateWithoutParentAttachmentInput> | Prisma.AttachmentCreateWithoutParentAttachmentInput[] | Prisma.AttachmentUncheckedCreateWithoutParentAttachmentInput[]
+  connectOrCreate?: Prisma.AttachmentCreateOrConnectWithoutParentAttachmentInput | Prisma.AttachmentCreateOrConnectWithoutParentAttachmentInput[]
+  upsert?: Prisma.AttachmentUpsertWithWhereUniqueWithoutParentAttachmentInput | Prisma.AttachmentUpsertWithWhereUniqueWithoutParentAttachmentInput[]
+  createMany?: Prisma.AttachmentCreateManyParentAttachmentInputEnvelope
+  set?: Prisma.AttachmentWhereUniqueInput | Prisma.AttachmentWhereUniqueInput[]
+  disconnect?: Prisma.AttachmentWhereUniqueInput | Prisma.AttachmentWhereUniqueInput[]
+  delete?: Prisma.AttachmentWhereUniqueInput | Prisma.AttachmentWhereUniqueInput[]
+  connect?: Prisma.AttachmentWhereUniqueInput | Prisma.AttachmentWhereUniqueInput[]
+  update?: Prisma.AttachmentUpdateWithWhereUniqueWithoutParentAttachmentInput | Prisma.AttachmentUpdateWithWhereUniqueWithoutParentAttachmentInput[]
+  updateMany?: Prisma.AttachmentUpdateManyWithWhereWithoutParentAttachmentInput | Prisma.AttachmentUpdateManyWithWhereWithoutParentAttachmentInput[]
+  deleteMany?: Prisma.AttachmentScalarWhereInput | Prisma.AttachmentScalarWhereInput[]
+}
+
+export type AttachmentUncheckedUpdateManyWithoutRootAttachmentNestedInput = {
+  create?: Prisma.XOR<Prisma.AttachmentCreateWithoutRootAttachmentInput, Prisma.AttachmentUncheckedCreateWithoutRootAttachmentInput> | Prisma.AttachmentCreateWithoutRootAttachmentInput[] | Prisma.AttachmentUncheckedCreateWithoutRootAttachmentInput[]
+  connectOrCreate?: Prisma.AttachmentCreateOrConnectWithoutRootAttachmentInput | Prisma.AttachmentCreateOrConnectWithoutRootAttachmentInput[]
+  upsert?: Prisma.AttachmentUpsertWithWhereUniqueWithoutRootAttachmentInput | Prisma.AttachmentUpsertWithWhereUniqueWithoutRootAttachmentInput[]
+  createMany?: Prisma.AttachmentCreateManyRootAttachmentInputEnvelope
+  set?: Prisma.AttachmentWhereUniqueInput | Prisma.AttachmentWhereUniqueInput[]
+  disconnect?: Prisma.AttachmentWhereUniqueInput | Prisma.AttachmentWhereUniqueInput[]
+  delete?: Prisma.AttachmentWhereUniqueInput | Prisma.AttachmentWhereUniqueInput[]
+  connect?: Prisma.AttachmentWhereUniqueInput | Prisma.AttachmentWhereUniqueInput[]
+  update?: Prisma.AttachmentUpdateWithWhereUniqueWithoutRootAttachmentInput | Prisma.AttachmentUpdateWithWhereUniqueWithoutRootAttachmentInput[]
+  updateMany?: Prisma.AttachmentUpdateManyWithWhereWithoutRootAttachmentInput | Prisma.AttachmentUpdateManyWithWhereWithoutRootAttachmentInput[]
+  deleteMany?: Prisma.AttachmentScalarWhereInput | Prisma.AttachmentScalarWhereInput[]
 }
 
 export type AttachmentCreateNestedOneWithoutImageInput = {
@@ -1474,6 +1853,20 @@ export type AttachmentUpdateOneRequiredWithoutImageNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.AttachmentUpdateToOneWithWhereWithoutImageInput, Prisma.AttachmentUpdateWithoutImageInput>, Prisma.AttachmentUncheckedUpdateWithoutImageInput>
 }
 
+export type AttachmentCreateNestedOneWithoutOriginalImageInput = {
+  create?: Prisma.XOR<Prisma.AttachmentCreateWithoutOriginalImageInput, Prisma.AttachmentUncheckedCreateWithoutOriginalImageInput>
+  connectOrCreate?: Prisma.AttachmentCreateOrConnectWithoutOriginalImageInput
+  connect?: Prisma.AttachmentWhereUniqueInput
+}
+
+export type AttachmentUpdateOneRequiredWithoutOriginalImageNestedInput = {
+  create?: Prisma.XOR<Prisma.AttachmentCreateWithoutOriginalImageInput, Prisma.AttachmentUncheckedCreateWithoutOriginalImageInput>
+  connectOrCreate?: Prisma.AttachmentCreateOrConnectWithoutOriginalImageInput
+  upsert?: Prisma.AttachmentUpsertWithoutOriginalImageInput
+  connect?: Prisma.AttachmentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AttachmentUpdateToOneWithWhereWithoutOriginalImageInput, Prisma.AttachmentUpdateWithoutOriginalImageInput>, Prisma.AttachmentUncheckedUpdateWithoutOriginalImageInput>
+}
+
 export type AttachmentCreateNestedOneWithoutVideoInput = {
   create?: Prisma.XOR<Prisma.AttachmentCreateWithoutVideoInput, Prisma.AttachmentUncheckedCreateWithoutVideoInput>
   connectOrCreate?: Prisma.AttachmentCreateOrConnectWithoutVideoInput
@@ -1486,6 +1879,20 @@ export type AttachmentUpdateOneRequiredWithoutVideoNestedInput = {
   upsert?: Prisma.AttachmentUpsertWithoutVideoInput
   connect?: Prisma.AttachmentWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.AttachmentUpdateToOneWithWhereWithoutVideoInput, Prisma.AttachmentUpdateWithoutVideoInput>, Prisma.AttachmentUncheckedUpdateWithoutVideoInput>
+}
+
+export type AttachmentCreateNestedOneWithoutOriginalVideoInput = {
+  create?: Prisma.XOR<Prisma.AttachmentCreateWithoutOriginalVideoInput, Prisma.AttachmentUncheckedCreateWithoutOriginalVideoInput>
+  connectOrCreate?: Prisma.AttachmentCreateOrConnectWithoutOriginalVideoInput
+  connect?: Prisma.AttachmentWhereUniqueInput
+}
+
+export type AttachmentUpdateOneRequiredWithoutOriginalVideoNestedInput = {
+  create?: Prisma.XOR<Prisma.AttachmentCreateWithoutOriginalVideoInput, Prisma.AttachmentUncheckedCreateWithoutOriginalVideoInput>
+  connectOrCreate?: Prisma.AttachmentCreateOrConnectWithoutOriginalVideoInput
+  upsert?: Prisma.AttachmentUpsertWithoutOriginalVideoInput
+  connect?: Prisma.AttachmentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AttachmentUpdateToOneWithWhereWithoutOriginalVideoInput, Prisma.AttachmentUpdateWithoutOriginalVideoInput>, Prisma.AttachmentUncheckedUpdateWithoutOriginalVideoInput>
 }
 
 export type AttachmentCreateNestedOneWithoutAudioInput = {
@@ -1502,6 +1909,20 @@ export type AttachmentUpdateOneRequiredWithoutAudioNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.AttachmentUpdateToOneWithWhereWithoutAudioInput, Prisma.AttachmentUpdateWithoutAudioInput>, Prisma.AttachmentUncheckedUpdateWithoutAudioInput>
 }
 
+export type AttachmentCreateNestedOneWithoutOriginalAudioInput = {
+  create?: Prisma.XOR<Prisma.AttachmentCreateWithoutOriginalAudioInput, Prisma.AttachmentUncheckedCreateWithoutOriginalAudioInput>
+  connectOrCreate?: Prisma.AttachmentCreateOrConnectWithoutOriginalAudioInput
+  connect?: Prisma.AttachmentWhereUniqueInput
+}
+
+export type AttachmentUpdateOneRequiredWithoutOriginalAudioNestedInput = {
+  create?: Prisma.XOR<Prisma.AttachmentCreateWithoutOriginalAudioInput, Prisma.AttachmentUncheckedCreateWithoutOriginalAudioInput>
+  connectOrCreate?: Prisma.AttachmentCreateOrConnectWithoutOriginalAudioInput
+  upsert?: Prisma.AttachmentUpsertWithoutOriginalAudioInput
+  connect?: Prisma.AttachmentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AttachmentUpdateToOneWithWhereWithoutOriginalAudioInput, Prisma.AttachmentUpdateWithoutOriginalAudioInput>, Prisma.AttachmentUncheckedUpdateWithoutOriginalAudioInput>
+}
+
 export type AttachmentCreateNestedOneWithoutDocumentInput = {
   create?: Prisma.XOR<Prisma.AttachmentCreateWithoutDocumentInput, Prisma.AttachmentUncheckedCreateWithoutDocumentInput>
   connectOrCreate?: Prisma.AttachmentCreateOrConnectWithoutDocumentInput
@@ -1514,6 +1935,36 @@ export type AttachmentUpdateOneRequiredWithoutDocumentNestedInput = {
   upsert?: Prisma.AttachmentUpsertWithoutDocumentInput
   connect?: Prisma.AttachmentWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.AttachmentUpdateToOneWithWhereWithoutDocumentInput, Prisma.AttachmentUpdateWithoutDocumentInput>, Prisma.AttachmentUncheckedUpdateWithoutDocumentInput>
+}
+
+export type AttachmentCreateNestedOneWithoutOriginalDocumentInput = {
+  create?: Prisma.XOR<Prisma.AttachmentCreateWithoutOriginalDocumentInput, Prisma.AttachmentUncheckedCreateWithoutOriginalDocumentInput>
+  connectOrCreate?: Prisma.AttachmentCreateOrConnectWithoutOriginalDocumentInput
+  connect?: Prisma.AttachmentWhereUniqueInput
+}
+
+export type AttachmentUpdateOneRequiredWithoutOriginalDocumentNestedInput = {
+  create?: Prisma.XOR<Prisma.AttachmentCreateWithoutOriginalDocumentInput, Prisma.AttachmentUncheckedCreateWithoutOriginalDocumentInput>
+  connectOrCreate?: Prisma.AttachmentCreateOrConnectWithoutOriginalDocumentInput
+  upsert?: Prisma.AttachmentUpsertWithoutOriginalDocumentInput
+  connect?: Prisma.AttachmentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AttachmentUpdateToOneWithWhereWithoutOriginalDocumentInput, Prisma.AttachmentUpdateWithoutOriginalDocumentInput>, Prisma.AttachmentUncheckedUpdateWithoutOriginalDocumentInput>
+}
+
+export type AttachmentCreateNestedOneWithoutAudioRefsInput = {
+  create?: Prisma.XOR<Prisma.AttachmentCreateWithoutAudioRefsInput, Prisma.AttachmentUncheckedCreateWithoutAudioRefsInput>
+  connectOrCreate?: Prisma.AttachmentCreateOrConnectWithoutAudioRefsInput
+  connect?: Prisma.AttachmentWhereUniqueInput
+}
+
+export type AttachmentUpdateOneWithoutAudioRefsNestedInput = {
+  create?: Prisma.XOR<Prisma.AttachmentCreateWithoutAudioRefsInput, Prisma.AttachmentUncheckedCreateWithoutAudioRefsInput>
+  connectOrCreate?: Prisma.AttachmentCreateOrConnectWithoutAudioRefsInput
+  upsert?: Prisma.AttachmentUpsertWithoutAudioRefsInput
+  disconnect?: Prisma.AttachmentWhereInput | boolean
+  delete?: Prisma.AttachmentWhereInput | boolean
+  connect?: Prisma.AttachmentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AttachmentUpdateToOneWithWhereWithoutAudioRefsInput, Prisma.AttachmentUpdateWithoutAudioRefsInput>, Prisma.AttachmentUncheckedUpdateWithoutAudioRefsInput>
 }
 
 export type AttachmentCreateNestedOneWithoutAudioGenOutputInput = {
@@ -1572,6 +2023,38 @@ export type AttachmentUncheckedUpdateManyWithoutConversationNestedInput = {
   deleteMany?: Prisma.AttachmentScalarWhereInput | Prisma.AttachmentScalarWhereInput[]
 }
 
+export type AttachmentCreateNestedOneWithoutDocumentRefsInput = {
+  create?: Prisma.XOR<Prisma.AttachmentCreateWithoutDocumentRefsInput, Prisma.AttachmentUncheckedCreateWithoutDocumentRefsInput>
+  connectOrCreate?: Prisma.AttachmentCreateOrConnectWithoutDocumentRefsInput
+  connect?: Prisma.AttachmentWhereUniqueInput
+}
+
+export type AttachmentUpdateOneWithoutDocumentRefsNestedInput = {
+  create?: Prisma.XOR<Prisma.AttachmentCreateWithoutDocumentRefsInput, Prisma.AttachmentUncheckedCreateWithoutDocumentRefsInput>
+  connectOrCreate?: Prisma.AttachmentCreateOrConnectWithoutDocumentRefsInput
+  upsert?: Prisma.AttachmentUpsertWithoutDocumentRefsInput
+  disconnect?: Prisma.AttachmentWhereInput | boolean
+  delete?: Prisma.AttachmentWhereInput | boolean
+  connect?: Prisma.AttachmentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AttachmentUpdateToOneWithWhereWithoutDocumentRefsInput, Prisma.AttachmentUpdateWithoutDocumentRefsInput>, Prisma.AttachmentUncheckedUpdateWithoutDocumentRefsInput>
+}
+
+export type AttachmentCreateNestedOneWithoutImageRefsInput = {
+  create?: Prisma.XOR<Prisma.AttachmentCreateWithoutImageRefsInput, Prisma.AttachmentUncheckedCreateWithoutImageRefsInput>
+  connectOrCreate?: Prisma.AttachmentCreateOrConnectWithoutImageRefsInput
+  connect?: Prisma.AttachmentWhereUniqueInput
+}
+
+export type AttachmentUpdateOneWithoutImageRefsNestedInput = {
+  create?: Prisma.XOR<Prisma.AttachmentCreateWithoutImageRefsInput, Prisma.AttachmentUncheckedCreateWithoutImageRefsInput>
+  connectOrCreate?: Prisma.AttachmentCreateOrConnectWithoutImageRefsInput
+  upsert?: Prisma.AttachmentUpsertWithoutImageRefsInput
+  disconnect?: Prisma.AttachmentWhereInput | boolean
+  delete?: Prisma.AttachmentWhereInput | boolean
+  connect?: Prisma.AttachmentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AttachmentUpdateToOneWithWhereWithoutImageRefsInput, Prisma.AttachmentUpdateWithoutImageRefsInput>, Prisma.AttachmentUncheckedUpdateWithoutImageRefsInput>
+}
+
 export type AttachmentCreateNestedOneWithoutImageGenOutputInput = {
   create?: Prisma.XOR<Prisma.AttachmentCreateWithoutImageGenOutputInput, Prisma.AttachmentUncheckedCreateWithoutImageGenOutputInput>
   connectOrCreate?: Prisma.AttachmentCreateOrConnectWithoutImageGenOutputInput
@@ -1598,6 +2081,22 @@ export type AttachmentUpdateOneRequiredWithoutInlineImageGenOutputNestedInput = 
   upsert?: Prisma.AttachmentUpsertWithoutInlineImageGenOutputInput
   connect?: Prisma.AttachmentWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.AttachmentUpdateToOneWithWhereWithoutInlineImageGenOutputInput, Prisma.AttachmentUpdateWithoutInlineImageGenOutputInput>, Prisma.AttachmentUncheckedUpdateWithoutInlineImageGenOutputInput>
+}
+
+export type AttachmentCreateNestedOneWithoutKeyframesInput = {
+  create?: Prisma.XOR<Prisma.AttachmentCreateWithoutKeyframesInput, Prisma.AttachmentUncheckedCreateWithoutKeyframesInput>
+  connectOrCreate?: Prisma.AttachmentCreateOrConnectWithoutKeyframesInput
+  connect?: Prisma.AttachmentWhereUniqueInput
+}
+
+export type AttachmentUpdateOneWithoutKeyframesNestedInput = {
+  create?: Prisma.XOR<Prisma.AttachmentCreateWithoutKeyframesInput, Prisma.AttachmentUncheckedCreateWithoutKeyframesInput>
+  connectOrCreate?: Prisma.AttachmentCreateOrConnectWithoutKeyframesInput
+  upsert?: Prisma.AttachmentUpsertWithoutKeyframesInput
+  disconnect?: Prisma.AttachmentWhereInput | boolean
+  delete?: Prisma.AttachmentWhereInput | boolean
+  connect?: Prisma.AttachmentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AttachmentUpdateToOneWithWhereWithoutKeyframesInput, Prisma.AttachmentUpdateWithoutKeyframesInput>, Prisma.AttachmentUncheckedUpdateWithoutKeyframesInput>
 }
 
 export type AttachmentCreateNestedManyWithoutMessageInput = {
@@ -1682,6 +2181,20 @@ export type AttachmentUncheckedUpdateManyWithoutMessageBlockNestedInput = {
   update?: Prisma.AttachmentUpdateWithWhereUniqueWithoutMessageBlockInput | Prisma.AttachmentUpdateWithWhereUniqueWithoutMessageBlockInput[]
   updateMany?: Prisma.AttachmentUpdateManyWithWhereWithoutMessageBlockInput | Prisma.AttachmentUpdateManyWithWhereWithoutMessageBlockInput[]
   deleteMany?: Prisma.AttachmentScalarWhereInput | Prisma.AttachmentScalarWhereInput[]
+}
+
+export type AttachmentCreateNestedOneWithoutPosterInput = {
+  create?: Prisma.XOR<Prisma.AttachmentCreateWithoutPosterInput, Prisma.AttachmentUncheckedCreateWithoutPosterInput>
+  connectOrCreate?: Prisma.AttachmentCreateOrConnectWithoutPosterInput
+  connect?: Prisma.AttachmentWhereUniqueInput
+}
+
+export type AttachmentUpdateOneRequiredWithoutPosterNestedInput = {
+  create?: Prisma.XOR<Prisma.AttachmentCreateWithoutPosterInput, Prisma.AttachmentUncheckedCreateWithoutPosterInput>
+  connectOrCreate?: Prisma.AttachmentCreateOrConnectWithoutPosterInput
+  upsert?: Prisma.AttachmentUpsertWithoutPosterInput
+  connect?: Prisma.AttachmentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AttachmentUpdateToOneWithWhereWithoutPosterInput, Prisma.AttachmentUpdateWithoutPosterInput>, Prisma.AttachmentUncheckedUpdateWithoutPosterInput>
 }
 
 export type AttachmentCreateNestedOneWithoutProviderLinksInput = {
@@ -1784,8 +2297,53 @@ export type AttachmentUpdateOneRequiredWithoutUserStoreDocNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.AttachmentUpdateToOneWithWhereWithoutUserStoreDocInput, Prisma.AttachmentUpdateWithoutUserStoreDocInput>, Prisma.AttachmentUncheckedUpdateWithoutUserStoreDocInput>
 }
 
-export type AttachmentCreateWithoutImageInput = {
+export type AttachmentCreateNestedOneWithoutVideoRefsInput = {
+  create?: Prisma.XOR<Prisma.AttachmentCreateWithoutVideoRefsInput, Prisma.AttachmentUncheckedCreateWithoutVideoRefsInput>
+  connectOrCreate?: Prisma.AttachmentCreateOrConnectWithoutVideoRefsInput
+  connect?: Prisma.AttachmentWhereUniqueInput
+}
+
+export type AttachmentUpdateOneWithoutVideoRefsNestedInput = {
+  create?: Prisma.XOR<Prisma.AttachmentCreateWithoutVideoRefsInput, Prisma.AttachmentUncheckedCreateWithoutVideoRefsInput>
+  connectOrCreate?: Prisma.AttachmentCreateOrConnectWithoutVideoRefsInput
+  upsert?: Prisma.AttachmentUpsertWithoutVideoRefsInput
+  disconnect?: Prisma.AttachmentWhereInput | boolean
+  delete?: Prisma.AttachmentWhereInput | boolean
+  connect?: Prisma.AttachmentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AttachmentUpdateToOneWithWhereWithoutVideoRefsInput, Prisma.AttachmentUpdateWithoutVideoRefsInput>, Prisma.AttachmentUncheckedUpdateWithoutVideoRefsInput>
+}
+
+export type AttachmentCreateNestedOneWithoutVideoTrimInput = {
+  create?: Prisma.XOR<Prisma.AttachmentCreateWithoutVideoTrimInput, Prisma.AttachmentUncheckedCreateWithoutVideoTrimInput>
+  connectOrCreate?: Prisma.AttachmentCreateOrConnectWithoutVideoTrimInput
+  connect?: Prisma.AttachmentWhereUniqueInput
+}
+
+export type AttachmentUpdateOneRequiredWithoutVideoTrimNestedInput = {
+  create?: Prisma.XOR<Prisma.AttachmentCreateWithoutVideoTrimInput, Prisma.AttachmentUncheckedCreateWithoutVideoTrimInput>
+  connectOrCreate?: Prisma.AttachmentCreateOrConnectWithoutVideoTrimInput
+  upsert?: Prisma.AttachmentUpsertWithoutVideoTrimInput
+  connect?: Prisma.AttachmentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AttachmentUpdateToOneWithWhereWithoutVideoTrimInput, Prisma.AttachmentUpdateWithoutVideoTrimInput>, Prisma.AttachmentUncheckedUpdateWithoutVideoTrimInput>
+}
+
+export type AttachmentCreateNestedOneWithoutVideoGenOutputInput = {
+  create?: Prisma.XOR<Prisma.AttachmentCreateWithoutVideoGenOutputInput, Prisma.AttachmentUncheckedCreateWithoutVideoGenOutputInput>
+  connectOrCreate?: Prisma.AttachmentCreateOrConnectWithoutVideoGenOutputInput
+  connect?: Prisma.AttachmentWhereUniqueInput
+}
+
+export type AttachmentUpdateOneRequiredWithoutVideoGenOutputNestedInput = {
+  create?: Prisma.XOR<Prisma.AttachmentCreateWithoutVideoGenOutputInput, Prisma.AttachmentUncheckedCreateWithoutVideoGenOutputInput>
+  connectOrCreate?: Prisma.AttachmentCreateOrConnectWithoutVideoGenOutputInput
+  upsert?: Prisma.AttachmentUpsertWithoutVideoGenOutputInput
+  connect?: Prisma.AttachmentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AttachmentUpdateToOneWithWhereWithoutVideoGenOutputInput, Prisma.AttachmentUpdateWithoutVideoGenOutputInput>, Prisma.AttachmentUncheckedUpdateWithoutVideoGenOutputInput>
+}
+
+export type AttachmentCreateWithoutAttBlocksInput = {
   id?: string
+  ordinal?: number
   draftId?: string | null
   batchId?: string | null
   generationGroupId?: string | null
@@ -1808,6 +2366,8 @@ export type AttachmentCreateWithoutImageInput = {
   compatStatus?: $Enums.CompatStatus | null
   compatReadyAt?: Date | string | null
   compatCdnUrl?: string | null
+  compatFilename?: string | null
+  compatSize?: bigint | number | null
   bucket: string
   key: string
   versionId?: string | null
@@ -1828,8 +2388,14 @@ export type AttachmentCreateWithoutImageInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  parentAttachment?: Prisma.AttachmentCreateNestedOneWithoutChildAttachmentsInput
+  childAttachments?: Prisma.AttachmentCreateNestedManyWithoutParentAttachmentInput
+  rootAttachment?: Prisma.AttachmentCreateNestedOneWithoutDerivedAttachmentsInput
+  derivedAttachments?: Prisma.AttachmentCreateNestedManyWithoutRootAttachmentInput
+  videoTrim?: Prisma.VideoTrimCreateNestedOneWithoutAttachmentInput
   ttsJob?: Prisma.TTSJobCreateNestedOneWithoutAttachmentInput
   conversation?: Prisma.ConversationCreateNestedOneWithoutAttachmentsInput
   message?: Prisma.MessageCreateNestedOneWithoutAttachmentsInput
@@ -1837,17 +2403,30 @@ export type AttachmentCreateWithoutImageInput = {
   providerStoreDocs?: Prisma.ProviderStoreDocumentCreateNestedManyWithoutAttachmentInput
   userStoreDoc?: Prisma.UserStoreDocCreateNestedOneWithoutAttachmentInput
   user: Prisma.UserCreateNestedOneWithoutAttachmentsInput
+  image?: Prisma.ImageMetadataCreateNestedOneWithoutAttachmentInput
+  originalImage?: Prisma.OriginalImageMetadataCreateNestedOneWithoutAttachmentInput
   video?: Prisma.VideoMetadataCreateNestedOneWithoutAttachmentInput
+  originalVideo?: Prisma.OriginalVideoMetadataCreateNestedOneWithoutAttachmentInput
   document?: Prisma.DocumentMetadataCreateNestedOneWithoutAttachmentInput
+  originalDocument?: Prisma.OriginalDocumentMetadataCreateNestedOneWithoutAttachmentInput
   audio?: Prisma.AudioMetadataCreateNestedOneWithoutAttachmentInput
+  originalAudio?: Prisma.OriginalAudioMetadataCreateNestedOneWithoutAttachmentInput
   imageGenOutput?: Prisma.ImageGenOutputCreateNestedOneWithoutAttachmentInput
   audioGenOutput?: Prisma.AudioGenOutputCreateNestedOneWithoutAttachmentInput
+  videoGenOutput?: Prisma.VideoGenOutputCreateNestedOneWithoutAttachmentInput
   messageBlock?: Prisma.MessageBlockCreateNestedOneWithoutAttachmentsInput
   inlineImageGenOutput?: Prisma.InlineImageGenOutputCreateNestedOneWithoutAttachmentInput
+  poster?: Prisma.PosterCreateNestedOneWithoutAttachmentInput
+  audioRefs?: Prisma.AudioRefCreateNestedManyWithoutAttachmentInput
+  videoRefs?: Prisma.VideoRefCreateNestedManyWithoutAttachmentInput
+  imageRefs?: Prisma.ImageRefCreateNestedManyWithoutAttachmentInput
+  documentRefs?: Prisma.DocumentRefCreateNestedManyWithoutAttachmentInput
+  keyframes?: Prisma.KeyframeCreateNestedManyWithoutAttachmentInput
 }
 
-export type AttachmentUncheckedCreateWithoutImageInput = {
+export type AttachmentUncheckedCreateWithoutAttBlocksInput = {
   id?: string
+  ordinal?: number
   conversationId?: string | null
   draftId?: string | null
   batchId?: string | null
@@ -1873,6 +2452,8 @@ export type AttachmentUncheckedCreateWithoutImageInput = {
   compatStatus?: $Enums.CompatStatus | null
   compatReadyAt?: Date | string | null
   compatCdnUrl?: string | null
+  compatFilename?: string | null
+  compatSize?: bigint | number | null
   bucket: string
   key: string
   versionId?: string | null
@@ -1893,19 +2474,1526 @@ export type AttachmentUncheckedCreateWithoutImageInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   messageBlockId?: string | null
+  parentAttachmentId?: string | null
+  rootAttachmentId?: string | null
+  childAttachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutParentAttachmentInput
+  derivedAttachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutRootAttachmentInput
+  videoTrim?: Prisma.VideoTrimUncheckedCreateNestedOneWithoutAttachmentInput
   ttsJob?: Prisma.TTSJobUncheckedCreateNestedOneWithoutAttachmentInput
   providerLinks?: Prisma.AttachmentProviderUncheckedCreateNestedManyWithoutAttachmentInput
   providerStoreDocs?: Prisma.ProviderStoreDocumentUncheckedCreateNestedManyWithoutAttachmentInput
   userStoreDoc?: Prisma.UserStoreDocUncheckedCreateNestedOneWithoutAttachmentInput
+  image?: Prisma.ImageMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalImage?: Prisma.OriginalImageMetadataUncheckedCreateNestedOneWithoutAttachmentInput
   video?: Prisma.VideoMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalVideo?: Prisma.OriginalVideoMetadataUncheckedCreateNestedOneWithoutAttachmentInput
   document?: Prisma.DocumentMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUncheckedCreateNestedOneWithoutAttachmentInput
   audio?: Prisma.AudioMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalAudio?: Prisma.OriginalAudioMetadataUncheckedCreateNestedOneWithoutAttachmentInput
   imageGenOutput?: Prisma.ImageGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
   audioGenOutput?: Prisma.AudioGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  videoGenOutput?: Prisma.VideoGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
   inlineImageGenOutput?: Prisma.InlineImageGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  poster?: Prisma.PosterUncheckedCreateNestedOneWithoutAttachmentInput
+  audioRefs?: Prisma.AudioRefUncheckedCreateNestedManyWithoutAttachmentInput
+  videoRefs?: Prisma.VideoRefUncheckedCreateNestedManyWithoutAttachmentInput
+  imageRefs?: Prisma.ImageRefUncheckedCreateNestedManyWithoutAttachmentInput
+  documentRefs?: Prisma.DocumentRefUncheckedCreateNestedManyWithoutAttachmentInput
+  keyframes?: Prisma.KeyframeUncheckedCreateNestedManyWithoutAttachmentInput
+}
+
+export type AttachmentCreateOrConnectWithoutAttBlocksInput = {
+  where: Prisma.AttachmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.AttachmentCreateWithoutAttBlocksInput, Prisma.AttachmentUncheckedCreateWithoutAttBlocksInput>
+}
+
+export type AttachmentUpsertWithoutAttBlocksInput = {
+  update: Prisma.XOR<Prisma.AttachmentUpdateWithoutAttBlocksInput, Prisma.AttachmentUncheckedUpdateWithoutAttBlocksInput>
+  create: Prisma.XOR<Prisma.AttachmentCreateWithoutAttBlocksInput, Prisma.AttachmentUncheckedCreateWithoutAttBlocksInput>
+  where?: Prisma.AttachmentWhereInput
+}
+
+export type AttachmentUpdateToOneWithWhereWithoutAttBlocksInput = {
+  where?: Prisma.AttachmentWhereInput
+  data: Prisma.XOR<Prisma.AttachmentUpdateWithoutAttBlocksInput, Prisma.AttachmentUncheckedUpdateWithoutAttBlocksInput>
+}
+
+export type AttachmentUpdateWithoutAttBlocksInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
+  draftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  generationGroupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seriesId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  s3ObjectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  origin?: Prisma.EnumAssetOriginFieldUpdateOperationsInput | $Enums.AssetOrigin
+  status?: Prisma.EnumAssetStatusFieldUpdateOperationsInput | $Enums.AssetStatus
+  uploadMethod?: Prisma.EnumUploadMethodFieldUpdateOperationsInput | $Enums.UploadMethod
+  assetType?: Prisma.EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
+  uploadDuration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publicUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  thumbnailKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatExt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatVersionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatS3ObjectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatStatus?: Prisma.NullableEnumCompatStatusFieldUpdateOperationsInput | $Enums.CompatStatus | null
+  compatReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  compatCdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatFilename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatSize?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  bucket?: Prisma.StringFieldUpdateOperationsInput | string
+  key?: Prisma.StringFieldUpdateOperationsInput | string
+  versionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.StringFieldUpdateOperationsInput | string
+  cacheControl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contentDisposition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contentEncoding?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  size?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  filename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  etag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checksumAlgo?: Prisma.EnumChecksumAlgoFieldUpdateOperationsInput | $Enums.ChecksumAlgo
+  checksumSha256?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  storageClass?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sseAlgorithm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  parentAttachment?: Prisma.AttachmentUpdateOneWithoutChildAttachmentsNestedInput
+  childAttachments?: Prisma.AttachmentUpdateManyWithoutParentAttachmentNestedInput
+  rootAttachment?: Prisma.AttachmentUpdateOneWithoutDerivedAttachmentsNestedInput
+  derivedAttachments?: Prisma.AttachmentUpdateManyWithoutRootAttachmentNestedInput
+  videoTrim?: Prisma.VideoTrimUpdateOneWithoutAttachmentNestedInput
+  ttsJob?: Prisma.TTSJobUpdateOneWithoutAttachmentNestedInput
+  conversation?: Prisma.ConversationUpdateOneWithoutAttachmentsNestedInput
+  message?: Prisma.MessageUpdateOneWithoutAttachmentsNestedInput
+  providerLinks?: Prisma.AttachmentProviderUpdateManyWithoutAttachmentNestedInput
+  providerStoreDocs?: Prisma.ProviderStoreDocumentUpdateManyWithoutAttachmentNestedInput
+  userStoreDoc?: Prisma.UserStoreDocUpdateOneWithoutAttachmentNestedInput
+  user?: Prisma.UserUpdateOneRequiredWithoutAttachmentsNestedInput
+  image?: Prisma.ImageMetadataUpdateOneWithoutAttachmentNestedInput
+  originalImage?: Prisma.OriginalImageMetadataUpdateOneWithoutAttachmentNestedInput
+  video?: Prisma.VideoMetadataUpdateOneWithoutAttachmentNestedInput
+  originalVideo?: Prisma.OriginalVideoMetadataUpdateOneWithoutAttachmentNestedInput
+  document?: Prisma.DocumentMetadataUpdateOneWithoutAttachmentNestedInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUpdateOneWithoutAttachmentNestedInput
+  audio?: Prisma.AudioMetadataUpdateOneWithoutAttachmentNestedInput
+  originalAudio?: Prisma.OriginalAudioMetadataUpdateOneWithoutAttachmentNestedInput
+  imageGenOutput?: Prisma.ImageGenOutputUpdateOneWithoutAttachmentNestedInput
+  audioGenOutput?: Prisma.AudioGenOutputUpdateOneWithoutAttachmentNestedInput
+  videoGenOutput?: Prisma.VideoGenOutputUpdateOneWithoutAttachmentNestedInput
+  messageBlock?: Prisma.MessageBlockUpdateOneWithoutAttachmentsNestedInput
+  inlineImageGenOutput?: Prisma.InlineImageGenOutputUpdateOneWithoutAttachmentNestedInput
+  poster?: Prisma.PosterUpdateOneWithoutAttachmentNestedInput
+  audioRefs?: Prisma.AudioRefUpdateManyWithoutAttachmentNestedInput
+  videoRefs?: Prisma.VideoRefUpdateManyWithoutAttachmentNestedInput
+  imageRefs?: Prisma.ImageRefUpdateManyWithoutAttachmentNestedInput
+  documentRefs?: Prisma.DocumentRefUpdateManyWithoutAttachmentNestedInput
+  keyframes?: Prisma.KeyframeUpdateManyWithoutAttachmentNestedInput
+}
+
+export type AttachmentUncheckedUpdateWithoutAttBlocksInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
+  conversationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  draftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  generationGroupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seriesId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  messageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  s3ObjectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  origin?: Prisma.EnumAssetOriginFieldUpdateOperationsInput | $Enums.AssetOrigin
+  status?: Prisma.EnumAssetStatusFieldUpdateOperationsInput | $Enums.AssetStatus
+  uploadMethod?: Prisma.EnumUploadMethodFieldUpdateOperationsInput | $Enums.UploadMethod
+  assetType?: Prisma.EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
+  uploadDuration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publicUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  thumbnailKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatExt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatVersionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatS3ObjectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatStatus?: Prisma.NullableEnumCompatStatusFieldUpdateOperationsInput | $Enums.CompatStatus | null
+  compatReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  compatCdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatFilename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatSize?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  bucket?: Prisma.StringFieldUpdateOperationsInput | string
+  key?: Prisma.StringFieldUpdateOperationsInput | string
+  versionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.StringFieldUpdateOperationsInput | string
+  cacheControl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contentDisposition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contentEncoding?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  size?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  filename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  etag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checksumAlgo?: Prisma.EnumChecksumAlgoFieldUpdateOperationsInput | $Enums.ChecksumAlgo
+  checksumSha256?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  storageClass?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sseAlgorithm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  messageBlockId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentAttachmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rootAttachmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  childAttachments?: Prisma.AttachmentUncheckedUpdateManyWithoutParentAttachmentNestedInput
+  derivedAttachments?: Prisma.AttachmentUncheckedUpdateManyWithoutRootAttachmentNestedInput
+  videoTrim?: Prisma.VideoTrimUncheckedUpdateOneWithoutAttachmentNestedInput
+  ttsJob?: Prisma.TTSJobUncheckedUpdateOneWithoutAttachmentNestedInput
+  providerLinks?: Prisma.AttachmentProviderUncheckedUpdateManyWithoutAttachmentNestedInput
+  providerStoreDocs?: Prisma.ProviderStoreDocumentUncheckedUpdateManyWithoutAttachmentNestedInput
+  userStoreDoc?: Prisma.UserStoreDocUncheckedUpdateOneWithoutAttachmentNestedInput
+  image?: Prisma.ImageMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalImage?: Prisma.OriginalImageMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  video?: Prisma.VideoMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalVideo?: Prisma.OriginalVideoMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  document?: Prisma.DocumentMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  audio?: Prisma.AudioMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalAudio?: Prisma.OriginalAudioMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  imageGenOutput?: Prisma.ImageGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  audioGenOutput?: Prisma.AudioGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  videoGenOutput?: Prisma.VideoGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  inlineImageGenOutput?: Prisma.InlineImageGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  poster?: Prisma.PosterUncheckedUpdateOneWithoutAttachmentNestedInput
+  audioRefs?: Prisma.AudioRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  videoRefs?: Prisma.VideoRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  imageRefs?: Prisma.ImageRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  documentRefs?: Prisma.DocumentRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  keyframes?: Prisma.KeyframeUncheckedUpdateManyWithoutAttachmentNestedInput
+}
+
+export type AttachmentCreateWithoutChildAttachmentsInput = {
+  id?: string
+  ordinal?: number
+  draftId?: string | null
+  batchId?: string | null
+  generationGroupId?: string | null
+  seriesId?: string | null
+  s3ObjectId?: string | null
+  origin?: $Enums.AssetOrigin
+  status?: $Enums.AssetStatus
+  uploadMethod?: $Enums.UploadMethod
+  assetType?: $Enums.AssetType
+  uploadDuration?: number | null
+  cdnUrl?: string | null
+  publicUrl?: string | null
+  sourceUrl?: string | null
+  thumbnailKey?: string | null
+  compatMime?: string | null
+  compatExt?: string | null
+  compatVersionId?: string | null
+  compatKey?: string | null
+  compatS3ObjectId?: string | null
+  compatStatus?: $Enums.CompatStatus | null
+  compatReadyAt?: Date | string | null
+  compatCdnUrl?: string | null
+  compatFilename?: string | null
+  compatSize?: bigint | number | null
+  bucket: string
+  key: string
+  versionId?: string | null
+  region?: string
+  cacheControl?: string | null
+  contentDisposition?: string | null
+  contentEncoding?: string | null
+  expiresAt?: Date | string | null
+  size?: bigint | number | null
+  filename?: string | null
+  ext?: string | null
+  mime?: string | null
+  etag?: string | null
+  checksumAlgo?: $Enums.ChecksumAlgo
+  checksumSha256?: string | null
+  storageClass?: string | null
+  sseAlgorithm?: string | null
+  sseKmsKeyId?: string | null
+  s3LastModified?: Date | string | null
+  deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  parentAttachment?: Prisma.AttachmentCreateNestedOneWithoutChildAttachmentsInput
+  rootAttachment?: Prisma.AttachmentCreateNestedOneWithoutDerivedAttachmentsInput
+  derivedAttachments?: Prisma.AttachmentCreateNestedManyWithoutRootAttachmentInput
+  videoTrim?: Prisma.VideoTrimCreateNestedOneWithoutAttachmentInput
+  ttsJob?: Prisma.TTSJobCreateNestedOneWithoutAttachmentInput
+  conversation?: Prisma.ConversationCreateNestedOneWithoutAttachmentsInput
+  message?: Prisma.MessageCreateNestedOneWithoutAttachmentsInput
+  providerLinks?: Prisma.AttachmentProviderCreateNestedManyWithoutAttachmentInput
+  providerStoreDocs?: Prisma.ProviderStoreDocumentCreateNestedManyWithoutAttachmentInput
+  userStoreDoc?: Prisma.UserStoreDocCreateNestedOneWithoutAttachmentInput
+  user: Prisma.UserCreateNestedOneWithoutAttachmentsInput
+  image?: Prisma.ImageMetadataCreateNestedOneWithoutAttachmentInput
+  originalImage?: Prisma.OriginalImageMetadataCreateNestedOneWithoutAttachmentInput
+  video?: Prisma.VideoMetadataCreateNestedOneWithoutAttachmentInput
+  originalVideo?: Prisma.OriginalVideoMetadataCreateNestedOneWithoutAttachmentInput
+  document?: Prisma.DocumentMetadataCreateNestedOneWithoutAttachmentInput
+  originalDocument?: Prisma.OriginalDocumentMetadataCreateNestedOneWithoutAttachmentInput
+  audio?: Prisma.AudioMetadataCreateNestedOneWithoutAttachmentInput
+  originalAudio?: Prisma.OriginalAudioMetadataCreateNestedOneWithoutAttachmentInput
+  imageGenOutput?: Prisma.ImageGenOutputCreateNestedOneWithoutAttachmentInput
+  audioGenOutput?: Prisma.AudioGenOutputCreateNestedOneWithoutAttachmentInput
+  videoGenOutput?: Prisma.VideoGenOutputCreateNestedOneWithoutAttachmentInput
+  messageBlock?: Prisma.MessageBlockCreateNestedOneWithoutAttachmentsInput
+  inlineImageGenOutput?: Prisma.InlineImageGenOutputCreateNestedOneWithoutAttachmentInput
+  poster?: Prisma.PosterCreateNestedOneWithoutAttachmentInput
+  attBlocks?: Prisma.AttachmentBlockCreateNestedManyWithoutAttachmentInput
+  audioRefs?: Prisma.AudioRefCreateNestedManyWithoutAttachmentInput
+  videoRefs?: Prisma.VideoRefCreateNestedManyWithoutAttachmentInput
+  imageRefs?: Prisma.ImageRefCreateNestedManyWithoutAttachmentInput
+  documentRefs?: Prisma.DocumentRefCreateNestedManyWithoutAttachmentInput
+  keyframes?: Prisma.KeyframeCreateNestedManyWithoutAttachmentInput
+}
+
+export type AttachmentUncheckedCreateWithoutChildAttachmentsInput = {
+  id?: string
+  ordinal?: number
+  conversationId?: string | null
+  draftId?: string | null
+  batchId?: string | null
+  generationGroupId?: string | null
+  seriesId?: string | null
+  userId: string
+  messageId?: string | null
+  s3ObjectId?: string | null
+  origin?: $Enums.AssetOrigin
+  status?: $Enums.AssetStatus
+  uploadMethod?: $Enums.UploadMethod
+  assetType?: $Enums.AssetType
+  uploadDuration?: number | null
+  cdnUrl?: string | null
+  publicUrl?: string | null
+  sourceUrl?: string | null
+  thumbnailKey?: string | null
+  compatMime?: string | null
+  compatExt?: string | null
+  compatVersionId?: string | null
+  compatKey?: string | null
+  compatS3ObjectId?: string | null
+  compatStatus?: $Enums.CompatStatus | null
+  compatReadyAt?: Date | string | null
+  compatCdnUrl?: string | null
+  compatFilename?: string | null
+  compatSize?: bigint | number | null
+  bucket: string
+  key: string
+  versionId?: string | null
+  region?: string
+  cacheControl?: string | null
+  contentDisposition?: string | null
+  contentEncoding?: string | null
+  expiresAt?: Date | string | null
+  size?: bigint | number | null
+  filename?: string | null
+  ext?: string | null
+  mime?: string | null
+  etag?: string | null
+  checksumAlgo?: $Enums.ChecksumAlgo
+  checksumSha256?: string | null
+  storageClass?: string | null
+  sseAlgorithm?: string | null
+  sseKmsKeyId?: string | null
+  s3LastModified?: Date | string | null
+  deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  messageBlockId?: string | null
+  parentAttachmentId?: string | null
+  rootAttachmentId?: string | null
+  derivedAttachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutRootAttachmentInput
+  videoTrim?: Prisma.VideoTrimUncheckedCreateNestedOneWithoutAttachmentInput
+  ttsJob?: Prisma.TTSJobUncheckedCreateNestedOneWithoutAttachmentInput
+  providerLinks?: Prisma.AttachmentProviderUncheckedCreateNestedManyWithoutAttachmentInput
+  providerStoreDocs?: Prisma.ProviderStoreDocumentUncheckedCreateNestedManyWithoutAttachmentInput
+  userStoreDoc?: Prisma.UserStoreDocUncheckedCreateNestedOneWithoutAttachmentInput
+  image?: Prisma.ImageMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalImage?: Prisma.OriginalImageMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  video?: Prisma.VideoMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalVideo?: Prisma.OriginalVideoMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  document?: Prisma.DocumentMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  audio?: Prisma.AudioMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalAudio?: Prisma.OriginalAudioMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  imageGenOutput?: Prisma.ImageGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  audioGenOutput?: Prisma.AudioGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  videoGenOutput?: Prisma.VideoGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  inlineImageGenOutput?: Prisma.InlineImageGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  poster?: Prisma.PosterUncheckedCreateNestedOneWithoutAttachmentInput
+  attBlocks?: Prisma.AttachmentBlockUncheckedCreateNestedManyWithoutAttachmentInput
+  audioRefs?: Prisma.AudioRefUncheckedCreateNestedManyWithoutAttachmentInput
+  videoRefs?: Prisma.VideoRefUncheckedCreateNestedManyWithoutAttachmentInput
+  imageRefs?: Prisma.ImageRefUncheckedCreateNestedManyWithoutAttachmentInput
+  documentRefs?: Prisma.DocumentRefUncheckedCreateNestedManyWithoutAttachmentInput
+  keyframes?: Prisma.KeyframeUncheckedCreateNestedManyWithoutAttachmentInput
+}
+
+export type AttachmentCreateOrConnectWithoutChildAttachmentsInput = {
+  where: Prisma.AttachmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.AttachmentCreateWithoutChildAttachmentsInput, Prisma.AttachmentUncheckedCreateWithoutChildAttachmentsInput>
+}
+
+export type AttachmentCreateWithoutParentAttachmentInput = {
+  id?: string
+  ordinal?: number
+  draftId?: string | null
+  batchId?: string | null
+  generationGroupId?: string | null
+  seriesId?: string | null
+  s3ObjectId?: string | null
+  origin?: $Enums.AssetOrigin
+  status?: $Enums.AssetStatus
+  uploadMethod?: $Enums.UploadMethod
+  assetType?: $Enums.AssetType
+  uploadDuration?: number | null
+  cdnUrl?: string | null
+  publicUrl?: string | null
+  sourceUrl?: string | null
+  thumbnailKey?: string | null
+  compatMime?: string | null
+  compatExt?: string | null
+  compatVersionId?: string | null
+  compatKey?: string | null
+  compatS3ObjectId?: string | null
+  compatStatus?: $Enums.CompatStatus | null
+  compatReadyAt?: Date | string | null
+  compatCdnUrl?: string | null
+  compatFilename?: string | null
+  compatSize?: bigint | number | null
+  bucket: string
+  key: string
+  versionId?: string | null
+  region?: string
+  cacheControl?: string | null
+  contentDisposition?: string | null
+  contentEncoding?: string | null
+  expiresAt?: Date | string | null
+  size?: bigint | number | null
+  filename?: string | null
+  ext?: string | null
+  mime?: string | null
+  etag?: string | null
+  checksumAlgo?: $Enums.ChecksumAlgo
+  checksumSha256?: string | null
+  storageClass?: string | null
+  sseAlgorithm?: string | null
+  sseKmsKeyId?: string | null
+  s3LastModified?: Date | string | null
+  deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  childAttachments?: Prisma.AttachmentCreateNestedManyWithoutParentAttachmentInput
+  rootAttachment?: Prisma.AttachmentCreateNestedOneWithoutDerivedAttachmentsInput
+  derivedAttachments?: Prisma.AttachmentCreateNestedManyWithoutRootAttachmentInput
+  videoTrim?: Prisma.VideoTrimCreateNestedOneWithoutAttachmentInput
+  ttsJob?: Prisma.TTSJobCreateNestedOneWithoutAttachmentInput
+  conversation?: Prisma.ConversationCreateNestedOneWithoutAttachmentsInput
+  message?: Prisma.MessageCreateNestedOneWithoutAttachmentsInput
+  providerLinks?: Prisma.AttachmentProviderCreateNestedManyWithoutAttachmentInput
+  providerStoreDocs?: Prisma.ProviderStoreDocumentCreateNestedManyWithoutAttachmentInput
+  userStoreDoc?: Prisma.UserStoreDocCreateNestedOneWithoutAttachmentInput
+  user: Prisma.UserCreateNestedOneWithoutAttachmentsInput
+  image?: Prisma.ImageMetadataCreateNestedOneWithoutAttachmentInput
+  originalImage?: Prisma.OriginalImageMetadataCreateNestedOneWithoutAttachmentInput
+  video?: Prisma.VideoMetadataCreateNestedOneWithoutAttachmentInput
+  originalVideo?: Prisma.OriginalVideoMetadataCreateNestedOneWithoutAttachmentInput
+  document?: Prisma.DocumentMetadataCreateNestedOneWithoutAttachmentInput
+  originalDocument?: Prisma.OriginalDocumentMetadataCreateNestedOneWithoutAttachmentInput
+  audio?: Prisma.AudioMetadataCreateNestedOneWithoutAttachmentInput
+  originalAudio?: Prisma.OriginalAudioMetadataCreateNestedOneWithoutAttachmentInput
+  imageGenOutput?: Prisma.ImageGenOutputCreateNestedOneWithoutAttachmentInput
+  audioGenOutput?: Prisma.AudioGenOutputCreateNestedOneWithoutAttachmentInput
+  videoGenOutput?: Prisma.VideoGenOutputCreateNestedOneWithoutAttachmentInput
+  messageBlock?: Prisma.MessageBlockCreateNestedOneWithoutAttachmentsInput
+  inlineImageGenOutput?: Prisma.InlineImageGenOutputCreateNestedOneWithoutAttachmentInput
+  poster?: Prisma.PosterCreateNestedOneWithoutAttachmentInput
+  attBlocks?: Prisma.AttachmentBlockCreateNestedManyWithoutAttachmentInput
+  audioRefs?: Prisma.AudioRefCreateNestedManyWithoutAttachmentInput
+  videoRefs?: Prisma.VideoRefCreateNestedManyWithoutAttachmentInput
+  imageRefs?: Prisma.ImageRefCreateNestedManyWithoutAttachmentInput
+  documentRefs?: Prisma.DocumentRefCreateNestedManyWithoutAttachmentInput
+  keyframes?: Prisma.KeyframeCreateNestedManyWithoutAttachmentInput
+}
+
+export type AttachmentUncheckedCreateWithoutParentAttachmentInput = {
+  id?: string
+  ordinal?: number
+  conversationId?: string | null
+  draftId?: string | null
+  batchId?: string | null
+  generationGroupId?: string | null
+  seriesId?: string | null
+  userId: string
+  messageId?: string | null
+  s3ObjectId?: string | null
+  origin?: $Enums.AssetOrigin
+  status?: $Enums.AssetStatus
+  uploadMethod?: $Enums.UploadMethod
+  assetType?: $Enums.AssetType
+  uploadDuration?: number | null
+  cdnUrl?: string | null
+  publicUrl?: string | null
+  sourceUrl?: string | null
+  thumbnailKey?: string | null
+  compatMime?: string | null
+  compatExt?: string | null
+  compatVersionId?: string | null
+  compatKey?: string | null
+  compatS3ObjectId?: string | null
+  compatStatus?: $Enums.CompatStatus | null
+  compatReadyAt?: Date | string | null
+  compatCdnUrl?: string | null
+  compatFilename?: string | null
+  compatSize?: bigint | number | null
+  bucket: string
+  key: string
+  versionId?: string | null
+  region?: string
+  cacheControl?: string | null
+  contentDisposition?: string | null
+  contentEncoding?: string | null
+  expiresAt?: Date | string | null
+  size?: bigint | number | null
+  filename?: string | null
+  ext?: string | null
+  mime?: string | null
+  etag?: string | null
+  checksumAlgo?: $Enums.ChecksumAlgo
+  checksumSha256?: string | null
+  storageClass?: string | null
+  sseAlgorithm?: string | null
+  sseKmsKeyId?: string | null
+  s3LastModified?: Date | string | null
+  deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  messageBlockId?: string | null
+  rootAttachmentId?: string | null
+  childAttachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutParentAttachmentInput
+  derivedAttachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutRootAttachmentInput
+  videoTrim?: Prisma.VideoTrimUncheckedCreateNestedOneWithoutAttachmentInput
+  ttsJob?: Prisma.TTSJobUncheckedCreateNestedOneWithoutAttachmentInput
+  providerLinks?: Prisma.AttachmentProviderUncheckedCreateNestedManyWithoutAttachmentInput
+  providerStoreDocs?: Prisma.ProviderStoreDocumentUncheckedCreateNestedManyWithoutAttachmentInput
+  userStoreDoc?: Prisma.UserStoreDocUncheckedCreateNestedOneWithoutAttachmentInput
+  image?: Prisma.ImageMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalImage?: Prisma.OriginalImageMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  video?: Prisma.VideoMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalVideo?: Prisma.OriginalVideoMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  document?: Prisma.DocumentMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  audio?: Prisma.AudioMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalAudio?: Prisma.OriginalAudioMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  imageGenOutput?: Prisma.ImageGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  audioGenOutput?: Prisma.AudioGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  videoGenOutput?: Prisma.VideoGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  inlineImageGenOutput?: Prisma.InlineImageGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  poster?: Prisma.PosterUncheckedCreateNestedOneWithoutAttachmentInput
+  attBlocks?: Prisma.AttachmentBlockUncheckedCreateNestedManyWithoutAttachmentInput
+  audioRefs?: Prisma.AudioRefUncheckedCreateNestedManyWithoutAttachmentInput
+  videoRefs?: Prisma.VideoRefUncheckedCreateNestedManyWithoutAttachmentInput
+  imageRefs?: Prisma.ImageRefUncheckedCreateNestedManyWithoutAttachmentInput
+  documentRefs?: Prisma.DocumentRefUncheckedCreateNestedManyWithoutAttachmentInput
+  keyframes?: Prisma.KeyframeUncheckedCreateNestedManyWithoutAttachmentInput
+}
+
+export type AttachmentCreateOrConnectWithoutParentAttachmentInput = {
+  where: Prisma.AttachmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.AttachmentCreateWithoutParentAttachmentInput, Prisma.AttachmentUncheckedCreateWithoutParentAttachmentInput>
+}
+
+export type AttachmentCreateManyParentAttachmentInputEnvelope = {
+  data: Prisma.AttachmentCreateManyParentAttachmentInput | Prisma.AttachmentCreateManyParentAttachmentInput[]
+  skipDuplicates?: boolean
+}
+
+export type AttachmentCreateWithoutDerivedAttachmentsInput = {
+  id?: string
+  ordinal?: number
+  draftId?: string | null
+  batchId?: string | null
+  generationGroupId?: string | null
+  seriesId?: string | null
+  s3ObjectId?: string | null
+  origin?: $Enums.AssetOrigin
+  status?: $Enums.AssetStatus
+  uploadMethod?: $Enums.UploadMethod
+  assetType?: $Enums.AssetType
+  uploadDuration?: number | null
+  cdnUrl?: string | null
+  publicUrl?: string | null
+  sourceUrl?: string | null
+  thumbnailKey?: string | null
+  compatMime?: string | null
+  compatExt?: string | null
+  compatVersionId?: string | null
+  compatKey?: string | null
+  compatS3ObjectId?: string | null
+  compatStatus?: $Enums.CompatStatus | null
+  compatReadyAt?: Date | string | null
+  compatCdnUrl?: string | null
+  compatFilename?: string | null
+  compatSize?: bigint | number | null
+  bucket: string
+  key: string
+  versionId?: string | null
+  region?: string
+  cacheControl?: string | null
+  contentDisposition?: string | null
+  contentEncoding?: string | null
+  expiresAt?: Date | string | null
+  size?: bigint | number | null
+  filename?: string | null
+  ext?: string | null
+  mime?: string | null
+  etag?: string | null
+  checksumAlgo?: $Enums.ChecksumAlgo
+  checksumSha256?: string | null
+  storageClass?: string | null
+  sseAlgorithm?: string | null
+  sseKmsKeyId?: string | null
+  s3LastModified?: Date | string | null
+  deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  parentAttachment?: Prisma.AttachmentCreateNestedOneWithoutChildAttachmentsInput
+  childAttachments?: Prisma.AttachmentCreateNestedManyWithoutParentAttachmentInput
+  rootAttachment?: Prisma.AttachmentCreateNestedOneWithoutDerivedAttachmentsInput
+  videoTrim?: Prisma.VideoTrimCreateNestedOneWithoutAttachmentInput
+  ttsJob?: Prisma.TTSJobCreateNestedOneWithoutAttachmentInput
+  conversation?: Prisma.ConversationCreateNestedOneWithoutAttachmentsInput
+  message?: Prisma.MessageCreateNestedOneWithoutAttachmentsInput
+  providerLinks?: Prisma.AttachmentProviderCreateNestedManyWithoutAttachmentInput
+  providerStoreDocs?: Prisma.ProviderStoreDocumentCreateNestedManyWithoutAttachmentInput
+  userStoreDoc?: Prisma.UserStoreDocCreateNestedOneWithoutAttachmentInput
+  user: Prisma.UserCreateNestedOneWithoutAttachmentsInput
+  image?: Prisma.ImageMetadataCreateNestedOneWithoutAttachmentInput
+  originalImage?: Prisma.OriginalImageMetadataCreateNestedOneWithoutAttachmentInput
+  video?: Prisma.VideoMetadataCreateNestedOneWithoutAttachmentInput
+  originalVideo?: Prisma.OriginalVideoMetadataCreateNestedOneWithoutAttachmentInput
+  document?: Prisma.DocumentMetadataCreateNestedOneWithoutAttachmentInput
+  originalDocument?: Prisma.OriginalDocumentMetadataCreateNestedOneWithoutAttachmentInput
+  audio?: Prisma.AudioMetadataCreateNestedOneWithoutAttachmentInput
+  originalAudio?: Prisma.OriginalAudioMetadataCreateNestedOneWithoutAttachmentInput
+  imageGenOutput?: Prisma.ImageGenOutputCreateNestedOneWithoutAttachmentInput
+  audioGenOutput?: Prisma.AudioGenOutputCreateNestedOneWithoutAttachmentInput
+  videoGenOutput?: Prisma.VideoGenOutputCreateNestedOneWithoutAttachmentInput
+  messageBlock?: Prisma.MessageBlockCreateNestedOneWithoutAttachmentsInput
+  inlineImageGenOutput?: Prisma.InlineImageGenOutputCreateNestedOneWithoutAttachmentInput
+  poster?: Prisma.PosterCreateNestedOneWithoutAttachmentInput
+  attBlocks?: Prisma.AttachmentBlockCreateNestedManyWithoutAttachmentInput
+  audioRefs?: Prisma.AudioRefCreateNestedManyWithoutAttachmentInput
+  videoRefs?: Prisma.VideoRefCreateNestedManyWithoutAttachmentInput
+  imageRefs?: Prisma.ImageRefCreateNestedManyWithoutAttachmentInput
+  documentRefs?: Prisma.DocumentRefCreateNestedManyWithoutAttachmentInput
+  keyframes?: Prisma.KeyframeCreateNestedManyWithoutAttachmentInput
+}
+
+export type AttachmentUncheckedCreateWithoutDerivedAttachmentsInput = {
+  id?: string
+  ordinal?: number
+  conversationId?: string | null
+  draftId?: string | null
+  batchId?: string | null
+  generationGroupId?: string | null
+  seriesId?: string | null
+  userId: string
+  messageId?: string | null
+  s3ObjectId?: string | null
+  origin?: $Enums.AssetOrigin
+  status?: $Enums.AssetStatus
+  uploadMethod?: $Enums.UploadMethod
+  assetType?: $Enums.AssetType
+  uploadDuration?: number | null
+  cdnUrl?: string | null
+  publicUrl?: string | null
+  sourceUrl?: string | null
+  thumbnailKey?: string | null
+  compatMime?: string | null
+  compatExt?: string | null
+  compatVersionId?: string | null
+  compatKey?: string | null
+  compatS3ObjectId?: string | null
+  compatStatus?: $Enums.CompatStatus | null
+  compatReadyAt?: Date | string | null
+  compatCdnUrl?: string | null
+  compatFilename?: string | null
+  compatSize?: bigint | number | null
+  bucket: string
+  key: string
+  versionId?: string | null
+  region?: string
+  cacheControl?: string | null
+  contentDisposition?: string | null
+  contentEncoding?: string | null
+  expiresAt?: Date | string | null
+  size?: bigint | number | null
+  filename?: string | null
+  ext?: string | null
+  mime?: string | null
+  etag?: string | null
+  checksumAlgo?: $Enums.ChecksumAlgo
+  checksumSha256?: string | null
+  storageClass?: string | null
+  sseAlgorithm?: string | null
+  sseKmsKeyId?: string | null
+  s3LastModified?: Date | string | null
+  deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  messageBlockId?: string | null
+  parentAttachmentId?: string | null
+  rootAttachmentId?: string | null
+  childAttachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutParentAttachmentInput
+  videoTrim?: Prisma.VideoTrimUncheckedCreateNestedOneWithoutAttachmentInput
+  ttsJob?: Prisma.TTSJobUncheckedCreateNestedOneWithoutAttachmentInput
+  providerLinks?: Prisma.AttachmentProviderUncheckedCreateNestedManyWithoutAttachmentInput
+  providerStoreDocs?: Prisma.ProviderStoreDocumentUncheckedCreateNestedManyWithoutAttachmentInput
+  userStoreDoc?: Prisma.UserStoreDocUncheckedCreateNestedOneWithoutAttachmentInput
+  image?: Prisma.ImageMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalImage?: Prisma.OriginalImageMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  video?: Prisma.VideoMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalVideo?: Prisma.OriginalVideoMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  document?: Prisma.DocumentMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  audio?: Prisma.AudioMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalAudio?: Prisma.OriginalAudioMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  imageGenOutput?: Prisma.ImageGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  audioGenOutput?: Prisma.AudioGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  videoGenOutput?: Prisma.VideoGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  inlineImageGenOutput?: Prisma.InlineImageGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  poster?: Prisma.PosterUncheckedCreateNestedOneWithoutAttachmentInput
+  attBlocks?: Prisma.AttachmentBlockUncheckedCreateNestedManyWithoutAttachmentInput
+  audioRefs?: Prisma.AudioRefUncheckedCreateNestedManyWithoutAttachmentInput
+  videoRefs?: Prisma.VideoRefUncheckedCreateNestedManyWithoutAttachmentInput
+  imageRefs?: Prisma.ImageRefUncheckedCreateNestedManyWithoutAttachmentInput
+  documentRefs?: Prisma.DocumentRefUncheckedCreateNestedManyWithoutAttachmentInput
+  keyframes?: Prisma.KeyframeUncheckedCreateNestedManyWithoutAttachmentInput
+}
+
+export type AttachmentCreateOrConnectWithoutDerivedAttachmentsInput = {
+  where: Prisma.AttachmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.AttachmentCreateWithoutDerivedAttachmentsInput, Prisma.AttachmentUncheckedCreateWithoutDerivedAttachmentsInput>
+}
+
+export type AttachmentCreateWithoutRootAttachmentInput = {
+  id?: string
+  ordinal?: number
+  draftId?: string | null
+  batchId?: string | null
+  generationGroupId?: string | null
+  seriesId?: string | null
+  s3ObjectId?: string | null
+  origin?: $Enums.AssetOrigin
+  status?: $Enums.AssetStatus
+  uploadMethod?: $Enums.UploadMethod
+  assetType?: $Enums.AssetType
+  uploadDuration?: number | null
+  cdnUrl?: string | null
+  publicUrl?: string | null
+  sourceUrl?: string | null
+  thumbnailKey?: string | null
+  compatMime?: string | null
+  compatExt?: string | null
+  compatVersionId?: string | null
+  compatKey?: string | null
+  compatS3ObjectId?: string | null
+  compatStatus?: $Enums.CompatStatus | null
+  compatReadyAt?: Date | string | null
+  compatCdnUrl?: string | null
+  compatFilename?: string | null
+  compatSize?: bigint | number | null
+  bucket: string
+  key: string
+  versionId?: string | null
+  region?: string
+  cacheControl?: string | null
+  contentDisposition?: string | null
+  contentEncoding?: string | null
+  expiresAt?: Date | string | null
+  size?: bigint | number | null
+  filename?: string | null
+  ext?: string | null
+  mime?: string | null
+  etag?: string | null
+  checksumAlgo?: $Enums.ChecksumAlgo
+  checksumSha256?: string | null
+  storageClass?: string | null
+  sseAlgorithm?: string | null
+  sseKmsKeyId?: string | null
+  s3LastModified?: Date | string | null
+  deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  parentAttachment?: Prisma.AttachmentCreateNestedOneWithoutChildAttachmentsInput
+  childAttachments?: Prisma.AttachmentCreateNestedManyWithoutParentAttachmentInput
+  derivedAttachments?: Prisma.AttachmentCreateNestedManyWithoutRootAttachmentInput
+  videoTrim?: Prisma.VideoTrimCreateNestedOneWithoutAttachmentInput
+  ttsJob?: Prisma.TTSJobCreateNestedOneWithoutAttachmentInput
+  conversation?: Prisma.ConversationCreateNestedOneWithoutAttachmentsInput
+  message?: Prisma.MessageCreateNestedOneWithoutAttachmentsInput
+  providerLinks?: Prisma.AttachmentProviderCreateNestedManyWithoutAttachmentInput
+  providerStoreDocs?: Prisma.ProviderStoreDocumentCreateNestedManyWithoutAttachmentInput
+  userStoreDoc?: Prisma.UserStoreDocCreateNestedOneWithoutAttachmentInput
+  user: Prisma.UserCreateNestedOneWithoutAttachmentsInput
+  image?: Prisma.ImageMetadataCreateNestedOneWithoutAttachmentInput
+  originalImage?: Prisma.OriginalImageMetadataCreateNestedOneWithoutAttachmentInput
+  video?: Prisma.VideoMetadataCreateNestedOneWithoutAttachmentInput
+  originalVideo?: Prisma.OriginalVideoMetadataCreateNestedOneWithoutAttachmentInput
+  document?: Prisma.DocumentMetadataCreateNestedOneWithoutAttachmentInput
+  originalDocument?: Prisma.OriginalDocumentMetadataCreateNestedOneWithoutAttachmentInput
+  audio?: Prisma.AudioMetadataCreateNestedOneWithoutAttachmentInput
+  originalAudio?: Prisma.OriginalAudioMetadataCreateNestedOneWithoutAttachmentInput
+  imageGenOutput?: Prisma.ImageGenOutputCreateNestedOneWithoutAttachmentInput
+  audioGenOutput?: Prisma.AudioGenOutputCreateNestedOneWithoutAttachmentInput
+  videoGenOutput?: Prisma.VideoGenOutputCreateNestedOneWithoutAttachmentInput
+  messageBlock?: Prisma.MessageBlockCreateNestedOneWithoutAttachmentsInput
+  inlineImageGenOutput?: Prisma.InlineImageGenOutputCreateNestedOneWithoutAttachmentInput
+  poster?: Prisma.PosterCreateNestedOneWithoutAttachmentInput
+  attBlocks?: Prisma.AttachmentBlockCreateNestedManyWithoutAttachmentInput
+  audioRefs?: Prisma.AudioRefCreateNestedManyWithoutAttachmentInput
+  videoRefs?: Prisma.VideoRefCreateNestedManyWithoutAttachmentInput
+  imageRefs?: Prisma.ImageRefCreateNestedManyWithoutAttachmentInput
+  documentRefs?: Prisma.DocumentRefCreateNestedManyWithoutAttachmentInput
+  keyframes?: Prisma.KeyframeCreateNestedManyWithoutAttachmentInput
+}
+
+export type AttachmentUncheckedCreateWithoutRootAttachmentInput = {
+  id?: string
+  ordinal?: number
+  conversationId?: string | null
+  draftId?: string | null
+  batchId?: string | null
+  generationGroupId?: string | null
+  seriesId?: string | null
+  userId: string
+  messageId?: string | null
+  s3ObjectId?: string | null
+  origin?: $Enums.AssetOrigin
+  status?: $Enums.AssetStatus
+  uploadMethod?: $Enums.UploadMethod
+  assetType?: $Enums.AssetType
+  uploadDuration?: number | null
+  cdnUrl?: string | null
+  publicUrl?: string | null
+  sourceUrl?: string | null
+  thumbnailKey?: string | null
+  compatMime?: string | null
+  compatExt?: string | null
+  compatVersionId?: string | null
+  compatKey?: string | null
+  compatS3ObjectId?: string | null
+  compatStatus?: $Enums.CompatStatus | null
+  compatReadyAt?: Date | string | null
+  compatCdnUrl?: string | null
+  compatFilename?: string | null
+  compatSize?: bigint | number | null
+  bucket: string
+  key: string
+  versionId?: string | null
+  region?: string
+  cacheControl?: string | null
+  contentDisposition?: string | null
+  contentEncoding?: string | null
+  expiresAt?: Date | string | null
+  size?: bigint | number | null
+  filename?: string | null
+  ext?: string | null
+  mime?: string | null
+  etag?: string | null
+  checksumAlgo?: $Enums.ChecksumAlgo
+  checksumSha256?: string | null
+  storageClass?: string | null
+  sseAlgorithm?: string | null
+  sseKmsKeyId?: string | null
+  s3LastModified?: Date | string | null
+  deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  messageBlockId?: string | null
+  parentAttachmentId?: string | null
+  childAttachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutParentAttachmentInput
+  derivedAttachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutRootAttachmentInput
+  videoTrim?: Prisma.VideoTrimUncheckedCreateNestedOneWithoutAttachmentInput
+  ttsJob?: Prisma.TTSJobUncheckedCreateNestedOneWithoutAttachmentInput
+  providerLinks?: Prisma.AttachmentProviderUncheckedCreateNestedManyWithoutAttachmentInput
+  providerStoreDocs?: Prisma.ProviderStoreDocumentUncheckedCreateNestedManyWithoutAttachmentInput
+  userStoreDoc?: Prisma.UserStoreDocUncheckedCreateNestedOneWithoutAttachmentInput
+  image?: Prisma.ImageMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalImage?: Prisma.OriginalImageMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  video?: Prisma.VideoMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalVideo?: Prisma.OriginalVideoMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  document?: Prisma.DocumentMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  audio?: Prisma.AudioMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalAudio?: Prisma.OriginalAudioMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  imageGenOutput?: Prisma.ImageGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  audioGenOutput?: Prisma.AudioGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  videoGenOutput?: Prisma.VideoGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  inlineImageGenOutput?: Prisma.InlineImageGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  poster?: Prisma.PosterUncheckedCreateNestedOneWithoutAttachmentInput
+  attBlocks?: Prisma.AttachmentBlockUncheckedCreateNestedManyWithoutAttachmentInput
+  audioRefs?: Prisma.AudioRefUncheckedCreateNestedManyWithoutAttachmentInput
+  videoRefs?: Prisma.VideoRefUncheckedCreateNestedManyWithoutAttachmentInput
+  imageRefs?: Prisma.ImageRefUncheckedCreateNestedManyWithoutAttachmentInput
+  documentRefs?: Prisma.DocumentRefUncheckedCreateNestedManyWithoutAttachmentInput
+  keyframes?: Prisma.KeyframeUncheckedCreateNestedManyWithoutAttachmentInput
+}
+
+export type AttachmentCreateOrConnectWithoutRootAttachmentInput = {
+  where: Prisma.AttachmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.AttachmentCreateWithoutRootAttachmentInput, Prisma.AttachmentUncheckedCreateWithoutRootAttachmentInput>
+}
+
+export type AttachmentCreateManyRootAttachmentInputEnvelope = {
+  data: Prisma.AttachmentCreateManyRootAttachmentInput | Prisma.AttachmentCreateManyRootAttachmentInput[]
+  skipDuplicates?: boolean
+}
+
+export type AttachmentUpsertWithoutChildAttachmentsInput = {
+  update: Prisma.XOR<Prisma.AttachmentUpdateWithoutChildAttachmentsInput, Prisma.AttachmentUncheckedUpdateWithoutChildAttachmentsInput>
+  create: Prisma.XOR<Prisma.AttachmentCreateWithoutChildAttachmentsInput, Prisma.AttachmentUncheckedCreateWithoutChildAttachmentsInput>
+  where?: Prisma.AttachmentWhereInput
+}
+
+export type AttachmentUpdateToOneWithWhereWithoutChildAttachmentsInput = {
+  where?: Prisma.AttachmentWhereInput
+  data: Prisma.XOR<Prisma.AttachmentUpdateWithoutChildAttachmentsInput, Prisma.AttachmentUncheckedUpdateWithoutChildAttachmentsInput>
+}
+
+export type AttachmentUpdateWithoutChildAttachmentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
+  draftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  generationGroupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seriesId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  s3ObjectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  origin?: Prisma.EnumAssetOriginFieldUpdateOperationsInput | $Enums.AssetOrigin
+  status?: Prisma.EnumAssetStatusFieldUpdateOperationsInput | $Enums.AssetStatus
+  uploadMethod?: Prisma.EnumUploadMethodFieldUpdateOperationsInput | $Enums.UploadMethod
+  assetType?: Prisma.EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
+  uploadDuration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publicUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  thumbnailKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatExt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatVersionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatS3ObjectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatStatus?: Prisma.NullableEnumCompatStatusFieldUpdateOperationsInput | $Enums.CompatStatus | null
+  compatReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  compatCdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatFilename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatSize?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  bucket?: Prisma.StringFieldUpdateOperationsInput | string
+  key?: Prisma.StringFieldUpdateOperationsInput | string
+  versionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.StringFieldUpdateOperationsInput | string
+  cacheControl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contentDisposition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contentEncoding?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  size?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  filename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  etag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checksumAlgo?: Prisma.EnumChecksumAlgoFieldUpdateOperationsInput | $Enums.ChecksumAlgo
+  checksumSha256?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  storageClass?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sseAlgorithm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  parentAttachment?: Prisma.AttachmentUpdateOneWithoutChildAttachmentsNestedInput
+  rootAttachment?: Prisma.AttachmentUpdateOneWithoutDerivedAttachmentsNestedInput
+  derivedAttachments?: Prisma.AttachmentUpdateManyWithoutRootAttachmentNestedInput
+  videoTrim?: Prisma.VideoTrimUpdateOneWithoutAttachmentNestedInput
+  ttsJob?: Prisma.TTSJobUpdateOneWithoutAttachmentNestedInput
+  conversation?: Prisma.ConversationUpdateOneWithoutAttachmentsNestedInput
+  message?: Prisma.MessageUpdateOneWithoutAttachmentsNestedInput
+  providerLinks?: Prisma.AttachmentProviderUpdateManyWithoutAttachmentNestedInput
+  providerStoreDocs?: Prisma.ProviderStoreDocumentUpdateManyWithoutAttachmentNestedInput
+  userStoreDoc?: Prisma.UserStoreDocUpdateOneWithoutAttachmentNestedInput
+  user?: Prisma.UserUpdateOneRequiredWithoutAttachmentsNestedInput
+  image?: Prisma.ImageMetadataUpdateOneWithoutAttachmentNestedInput
+  originalImage?: Prisma.OriginalImageMetadataUpdateOneWithoutAttachmentNestedInput
+  video?: Prisma.VideoMetadataUpdateOneWithoutAttachmentNestedInput
+  originalVideo?: Prisma.OriginalVideoMetadataUpdateOneWithoutAttachmentNestedInput
+  document?: Prisma.DocumentMetadataUpdateOneWithoutAttachmentNestedInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUpdateOneWithoutAttachmentNestedInput
+  audio?: Prisma.AudioMetadataUpdateOneWithoutAttachmentNestedInput
+  originalAudio?: Prisma.OriginalAudioMetadataUpdateOneWithoutAttachmentNestedInput
+  imageGenOutput?: Prisma.ImageGenOutputUpdateOneWithoutAttachmentNestedInput
+  audioGenOutput?: Prisma.AudioGenOutputUpdateOneWithoutAttachmentNestedInput
+  videoGenOutput?: Prisma.VideoGenOutputUpdateOneWithoutAttachmentNestedInput
+  messageBlock?: Prisma.MessageBlockUpdateOneWithoutAttachmentsNestedInput
+  inlineImageGenOutput?: Prisma.InlineImageGenOutputUpdateOneWithoutAttachmentNestedInput
+  poster?: Prisma.PosterUpdateOneWithoutAttachmentNestedInput
+  attBlocks?: Prisma.AttachmentBlockUpdateManyWithoutAttachmentNestedInput
+  audioRefs?: Prisma.AudioRefUpdateManyWithoutAttachmentNestedInput
+  videoRefs?: Prisma.VideoRefUpdateManyWithoutAttachmentNestedInput
+  imageRefs?: Prisma.ImageRefUpdateManyWithoutAttachmentNestedInput
+  documentRefs?: Prisma.DocumentRefUpdateManyWithoutAttachmentNestedInput
+  keyframes?: Prisma.KeyframeUpdateManyWithoutAttachmentNestedInput
+}
+
+export type AttachmentUncheckedUpdateWithoutChildAttachmentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
+  conversationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  draftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  generationGroupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seriesId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  messageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  s3ObjectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  origin?: Prisma.EnumAssetOriginFieldUpdateOperationsInput | $Enums.AssetOrigin
+  status?: Prisma.EnumAssetStatusFieldUpdateOperationsInput | $Enums.AssetStatus
+  uploadMethod?: Prisma.EnumUploadMethodFieldUpdateOperationsInput | $Enums.UploadMethod
+  assetType?: Prisma.EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
+  uploadDuration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publicUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  thumbnailKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatExt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatVersionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatS3ObjectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatStatus?: Prisma.NullableEnumCompatStatusFieldUpdateOperationsInput | $Enums.CompatStatus | null
+  compatReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  compatCdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatFilename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatSize?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  bucket?: Prisma.StringFieldUpdateOperationsInput | string
+  key?: Prisma.StringFieldUpdateOperationsInput | string
+  versionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.StringFieldUpdateOperationsInput | string
+  cacheControl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contentDisposition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contentEncoding?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  size?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  filename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  etag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checksumAlgo?: Prisma.EnumChecksumAlgoFieldUpdateOperationsInput | $Enums.ChecksumAlgo
+  checksumSha256?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  storageClass?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sseAlgorithm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  messageBlockId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentAttachmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rootAttachmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  derivedAttachments?: Prisma.AttachmentUncheckedUpdateManyWithoutRootAttachmentNestedInput
+  videoTrim?: Prisma.VideoTrimUncheckedUpdateOneWithoutAttachmentNestedInput
+  ttsJob?: Prisma.TTSJobUncheckedUpdateOneWithoutAttachmentNestedInput
+  providerLinks?: Prisma.AttachmentProviderUncheckedUpdateManyWithoutAttachmentNestedInput
+  providerStoreDocs?: Prisma.ProviderStoreDocumentUncheckedUpdateManyWithoutAttachmentNestedInput
+  userStoreDoc?: Prisma.UserStoreDocUncheckedUpdateOneWithoutAttachmentNestedInput
+  image?: Prisma.ImageMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalImage?: Prisma.OriginalImageMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  video?: Prisma.VideoMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalVideo?: Prisma.OriginalVideoMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  document?: Prisma.DocumentMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  audio?: Prisma.AudioMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalAudio?: Prisma.OriginalAudioMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  imageGenOutput?: Prisma.ImageGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  audioGenOutput?: Prisma.AudioGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  videoGenOutput?: Prisma.VideoGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  inlineImageGenOutput?: Prisma.InlineImageGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  poster?: Prisma.PosterUncheckedUpdateOneWithoutAttachmentNestedInput
+  attBlocks?: Prisma.AttachmentBlockUncheckedUpdateManyWithoutAttachmentNestedInput
+  audioRefs?: Prisma.AudioRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  videoRefs?: Prisma.VideoRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  imageRefs?: Prisma.ImageRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  documentRefs?: Prisma.DocumentRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  keyframes?: Prisma.KeyframeUncheckedUpdateManyWithoutAttachmentNestedInput
+}
+
+export type AttachmentUpsertWithWhereUniqueWithoutParentAttachmentInput = {
+  where: Prisma.AttachmentWhereUniqueInput
+  update: Prisma.XOR<Prisma.AttachmentUpdateWithoutParentAttachmentInput, Prisma.AttachmentUncheckedUpdateWithoutParentAttachmentInput>
+  create: Prisma.XOR<Prisma.AttachmentCreateWithoutParentAttachmentInput, Prisma.AttachmentUncheckedCreateWithoutParentAttachmentInput>
+}
+
+export type AttachmentUpdateWithWhereUniqueWithoutParentAttachmentInput = {
+  where: Prisma.AttachmentWhereUniqueInput
+  data: Prisma.XOR<Prisma.AttachmentUpdateWithoutParentAttachmentInput, Prisma.AttachmentUncheckedUpdateWithoutParentAttachmentInput>
+}
+
+export type AttachmentUpdateManyWithWhereWithoutParentAttachmentInput = {
+  where: Prisma.AttachmentScalarWhereInput
+  data: Prisma.XOR<Prisma.AttachmentUpdateManyMutationInput, Prisma.AttachmentUncheckedUpdateManyWithoutParentAttachmentInput>
+}
+
+export type AttachmentScalarWhereInput = {
+  AND?: Prisma.AttachmentScalarWhereInput | Prisma.AttachmentScalarWhereInput[]
+  OR?: Prisma.AttachmentScalarWhereInput[]
+  NOT?: Prisma.AttachmentScalarWhereInput | Prisma.AttachmentScalarWhereInput[]
+  id?: Prisma.StringFilter<"Attachment"> | string
+  ordinal?: Prisma.IntFilter<"Attachment"> | number
+  conversationId?: Prisma.StringNullableFilter<"Attachment"> | string | null
+  draftId?: Prisma.StringNullableFilter<"Attachment"> | string | null
+  batchId?: Prisma.StringNullableFilter<"Attachment"> | string | null
+  generationGroupId?: Prisma.StringNullableFilter<"Attachment"> | string | null
+  seriesId?: Prisma.StringNullableFilter<"Attachment"> | string | null
+  userId?: Prisma.StringFilter<"Attachment"> | string
+  messageId?: Prisma.StringNullableFilter<"Attachment"> | string | null
+  s3ObjectId?: Prisma.StringNullableFilter<"Attachment"> | string | null
+  origin?: Prisma.EnumAssetOriginFilter<"Attachment"> | $Enums.AssetOrigin
+  status?: Prisma.EnumAssetStatusFilter<"Attachment"> | $Enums.AssetStatus
+  uploadMethod?: Prisma.EnumUploadMethodFilter<"Attachment"> | $Enums.UploadMethod
+  assetType?: Prisma.EnumAssetTypeFilter<"Attachment"> | $Enums.AssetType
+  uploadDuration?: Prisma.FloatNullableFilter<"Attachment"> | number | null
+  cdnUrl?: Prisma.StringNullableFilter<"Attachment"> | string | null
+  publicUrl?: Prisma.StringNullableFilter<"Attachment"> | string | null
+  sourceUrl?: Prisma.StringNullableFilter<"Attachment"> | string | null
+  thumbnailKey?: Prisma.StringNullableFilter<"Attachment"> | string | null
+  compatMime?: Prisma.StringNullableFilter<"Attachment"> | string | null
+  compatExt?: Prisma.StringNullableFilter<"Attachment"> | string | null
+  compatVersionId?: Prisma.StringNullableFilter<"Attachment"> | string | null
+  compatKey?: Prisma.StringNullableFilter<"Attachment"> | string | null
+  compatS3ObjectId?: Prisma.StringNullableFilter<"Attachment"> | string | null
+  compatStatus?: Prisma.EnumCompatStatusNullableFilter<"Attachment"> | $Enums.CompatStatus | null
+  compatReadyAt?: Prisma.DateTimeNullableFilter<"Attachment"> | Date | string | null
+  compatCdnUrl?: Prisma.StringNullableFilter<"Attachment"> | string | null
+  compatFilename?: Prisma.StringNullableFilter<"Attachment"> | string | null
+  compatSize?: Prisma.BigIntNullableFilter<"Attachment"> | bigint | number | null
+  bucket?: Prisma.StringFilter<"Attachment"> | string
+  key?: Prisma.StringFilter<"Attachment"> | string
+  versionId?: Prisma.StringNullableFilter<"Attachment"> | string | null
+  region?: Prisma.StringFilter<"Attachment"> | string
+  cacheControl?: Prisma.StringNullableFilter<"Attachment"> | string | null
+  contentDisposition?: Prisma.StringNullableFilter<"Attachment"> | string | null
+  contentEncoding?: Prisma.StringNullableFilter<"Attachment"> | string | null
+  expiresAt?: Prisma.DateTimeNullableFilter<"Attachment"> | Date | string | null
+  size?: Prisma.BigIntNullableFilter<"Attachment"> | bigint | number | null
+  filename?: Prisma.StringNullableFilter<"Attachment"> | string | null
+  ext?: Prisma.StringNullableFilter<"Attachment"> | string | null
+  mime?: Prisma.StringNullableFilter<"Attachment"> | string | null
+  etag?: Prisma.StringNullableFilter<"Attachment"> | string | null
+  checksumAlgo?: Prisma.EnumChecksumAlgoFilter<"Attachment"> | $Enums.ChecksumAlgo
+  checksumSha256?: Prisma.StringNullableFilter<"Attachment"> | string | null
+  storageClass?: Prisma.StringNullableFilter<"Attachment"> | string | null
+  sseAlgorithm?: Prisma.StringNullableFilter<"Attachment"> | string | null
+  sseKmsKeyId?: Prisma.StringNullableFilter<"Attachment"> | string | null
+  s3LastModified?: Prisma.DateTimeNullableFilter<"Attachment"> | Date | string | null
+  deletedAt?: Prisma.DateTimeNullableFilter<"Attachment"> | Date | string | null
+  allBlocksDeletedAt?: Prisma.DateTimeNullableFilter<"Attachment"> | Date | string | null
+  createdAt?: Prisma.DateTimeFilter<"Attachment"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Attachment"> | Date | string
+  messageBlockId?: Prisma.StringNullableFilter<"Attachment"> | string | null
+  parentAttachmentId?: Prisma.StringNullableFilter<"Attachment"> | string | null
+  rootAttachmentId?: Prisma.StringNullableFilter<"Attachment"> | string | null
+}
+
+export type AttachmentUpsertWithoutDerivedAttachmentsInput = {
+  update: Prisma.XOR<Prisma.AttachmentUpdateWithoutDerivedAttachmentsInput, Prisma.AttachmentUncheckedUpdateWithoutDerivedAttachmentsInput>
+  create: Prisma.XOR<Prisma.AttachmentCreateWithoutDerivedAttachmentsInput, Prisma.AttachmentUncheckedCreateWithoutDerivedAttachmentsInput>
+  where?: Prisma.AttachmentWhereInput
+}
+
+export type AttachmentUpdateToOneWithWhereWithoutDerivedAttachmentsInput = {
+  where?: Prisma.AttachmentWhereInput
+  data: Prisma.XOR<Prisma.AttachmentUpdateWithoutDerivedAttachmentsInput, Prisma.AttachmentUncheckedUpdateWithoutDerivedAttachmentsInput>
+}
+
+export type AttachmentUpdateWithoutDerivedAttachmentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
+  draftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  generationGroupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seriesId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  s3ObjectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  origin?: Prisma.EnumAssetOriginFieldUpdateOperationsInput | $Enums.AssetOrigin
+  status?: Prisma.EnumAssetStatusFieldUpdateOperationsInput | $Enums.AssetStatus
+  uploadMethod?: Prisma.EnumUploadMethodFieldUpdateOperationsInput | $Enums.UploadMethod
+  assetType?: Prisma.EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
+  uploadDuration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publicUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  thumbnailKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatExt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatVersionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatS3ObjectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatStatus?: Prisma.NullableEnumCompatStatusFieldUpdateOperationsInput | $Enums.CompatStatus | null
+  compatReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  compatCdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatFilename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatSize?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  bucket?: Prisma.StringFieldUpdateOperationsInput | string
+  key?: Prisma.StringFieldUpdateOperationsInput | string
+  versionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.StringFieldUpdateOperationsInput | string
+  cacheControl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contentDisposition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contentEncoding?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  size?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  filename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  etag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checksumAlgo?: Prisma.EnumChecksumAlgoFieldUpdateOperationsInput | $Enums.ChecksumAlgo
+  checksumSha256?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  storageClass?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sseAlgorithm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  parentAttachment?: Prisma.AttachmentUpdateOneWithoutChildAttachmentsNestedInput
+  childAttachments?: Prisma.AttachmentUpdateManyWithoutParentAttachmentNestedInput
+  rootAttachment?: Prisma.AttachmentUpdateOneWithoutDerivedAttachmentsNestedInput
+  videoTrim?: Prisma.VideoTrimUpdateOneWithoutAttachmentNestedInput
+  ttsJob?: Prisma.TTSJobUpdateOneWithoutAttachmentNestedInput
+  conversation?: Prisma.ConversationUpdateOneWithoutAttachmentsNestedInput
+  message?: Prisma.MessageUpdateOneWithoutAttachmentsNestedInput
+  providerLinks?: Prisma.AttachmentProviderUpdateManyWithoutAttachmentNestedInput
+  providerStoreDocs?: Prisma.ProviderStoreDocumentUpdateManyWithoutAttachmentNestedInput
+  userStoreDoc?: Prisma.UserStoreDocUpdateOneWithoutAttachmentNestedInput
+  user?: Prisma.UserUpdateOneRequiredWithoutAttachmentsNestedInput
+  image?: Prisma.ImageMetadataUpdateOneWithoutAttachmentNestedInput
+  originalImage?: Prisma.OriginalImageMetadataUpdateOneWithoutAttachmentNestedInput
+  video?: Prisma.VideoMetadataUpdateOneWithoutAttachmentNestedInput
+  originalVideo?: Prisma.OriginalVideoMetadataUpdateOneWithoutAttachmentNestedInput
+  document?: Prisma.DocumentMetadataUpdateOneWithoutAttachmentNestedInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUpdateOneWithoutAttachmentNestedInput
+  audio?: Prisma.AudioMetadataUpdateOneWithoutAttachmentNestedInput
+  originalAudio?: Prisma.OriginalAudioMetadataUpdateOneWithoutAttachmentNestedInput
+  imageGenOutput?: Prisma.ImageGenOutputUpdateOneWithoutAttachmentNestedInput
+  audioGenOutput?: Prisma.AudioGenOutputUpdateOneWithoutAttachmentNestedInput
+  videoGenOutput?: Prisma.VideoGenOutputUpdateOneWithoutAttachmentNestedInput
+  messageBlock?: Prisma.MessageBlockUpdateOneWithoutAttachmentsNestedInput
+  inlineImageGenOutput?: Prisma.InlineImageGenOutputUpdateOneWithoutAttachmentNestedInput
+  poster?: Prisma.PosterUpdateOneWithoutAttachmentNestedInput
+  attBlocks?: Prisma.AttachmentBlockUpdateManyWithoutAttachmentNestedInput
+  audioRefs?: Prisma.AudioRefUpdateManyWithoutAttachmentNestedInput
+  videoRefs?: Prisma.VideoRefUpdateManyWithoutAttachmentNestedInput
+  imageRefs?: Prisma.ImageRefUpdateManyWithoutAttachmentNestedInput
+  documentRefs?: Prisma.DocumentRefUpdateManyWithoutAttachmentNestedInput
+  keyframes?: Prisma.KeyframeUpdateManyWithoutAttachmentNestedInput
+}
+
+export type AttachmentUncheckedUpdateWithoutDerivedAttachmentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
+  conversationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  draftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  generationGroupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seriesId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  messageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  s3ObjectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  origin?: Prisma.EnumAssetOriginFieldUpdateOperationsInput | $Enums.AssetOrigin
+  status?: Prisma.EnumAssetStatusFieldUpdateOperationsInput | $Enums.AssetStatus
+  uploadMethod?: Prisma.EnumUploadMethodFieldUpdateOperationsInput | $Enums.UploadMethod
+  assetType?: Prisma.EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
+  uploadDuration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publicUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  thumbnailKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatExt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatVersionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatS3ObjectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatStatus?: Prisma.NullableEnumCompatStatusFieldUpdateOperationsInput | $Enums.CompatStatus | null
+  compatReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  compatCdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatFilename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatSize?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  bucket?: Prisma.StringFieldUpdateOperationsInput | string
+  key?: Prisma.StringFieldUpdateOperationsInput | string
+  versionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.StringFieldUpdateOperationsInput | string
+  cacheControl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contentDisposition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contentEncoding?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  size?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  filename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  etag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checksumAlgo?: Prisma.EnumChecksumAlgoFieldUpdateOperationsInput | $Enums.ChecksumAlgo
+  checksumSha256?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  storageClass?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sseAlgorithm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  messageBlockId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentAttachmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rootAttachmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  childAttachments?: Prisma.AttachmentUncheckedUpdateManyWithoutParentAttachmentNestedInput
+  videoTrim?: Prisma.VideoTrimUncheckedUpdateOneWithoutAttachmentNestedInput
+  ttsJob?: Prisma.TTSJobUncheckedUpdateOneWithoutAttachmentNestedInput
+  providerLinks?: Prisma.AttachmentProviderUncheckedUpdateManyWithoutAttachmentNestedInput
+  providerStoreDocs?: Prisma.ProviderStoreDocumentUncheckedUpdateManyWithoutAttachmentNestedInput
+  userStoreDoc?: Prisma.UserStoreDocUncheckedUpdateOneWithoutAttachmentNestedInput
+  image?: Prisma.ImageMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalImage?: Prisma.OriginalImageMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  video?: Prisma.VideoMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalVideo?: Prisma.OriginalVideoMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  document?: Prisma.DocumentMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  audio?: Prisma.AudioMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalAudio?: Prisma.OriginalAudioMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  imageGenOutput?: Prisma.ImageGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  audioGenOutput?: Prisma.AudioGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  videoGenOutput?: Prisma.VideoGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  inlineImageGenOutput?: Prisma.InlineImageGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  poster?: Prisma.PosterUncheckedUpdateOneWithoutAttachmentNestedInput
+  attBlocks?: Prisma.AttachmentBlockUncheckedUpdateManyWithoutAttachmentNestedInput
+  audioRefs?: Prisma.AudioRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  videoRefs?: Prisma.VideoRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  imageRefs?: Prisma.ImageRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  documentRefs?: Prisma.DocumentRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  keyframes?: Prisma.KeyframeUncheckedUpdateManyWithoutAttachmentNestedInput
+}
+
+export type AttachmentUpsertWithWhereUniqueWithoutRootAttachmentInput = {
+  where: Prisma.AttachmentWhereUniqueInput
+  update: Prisma.XOR<Prisma.AttachmentUpdateWithoutRootAttachmentInput, Prisma.AttachmentUncheckedUpdateWithoutRootAttachmentInput>
+  create: Prisma.XOR<Prisma.AttachmentCreateWithoutRootAttachmentInput, Prisma.AttachmentUncheckedCreateWithoutRootAttachmentInput>
+}
+
+export type AttachmentUpdateWithWhereUniqueWithoutRootAttachmentInput = {
+  where: Prisma.AttachmentWhereUniqueInput
+  data: Prisma.XOR<Prisma.AttachmentUpdateWithoutRootAttachmentInput, Prisma.AttachmentUncheckedUpdateWithoutRootAttachmentInput>
+}
+
+export type AttachmentUpdateManyWithWhereWithoutRootAttachmentInput = {
+  where: Prisma.AttachmentScalarWhereInput
+  data: Prisma.XOR<Prisma.AttachmentUpdateManyMutationInput, Prisma.AttachmentUncheckedUpdateManyWithoutRootAttachmentInput>
+}
+
+export type AttachmentCreateWithoutImageInput = {
+  id?: string
+  ordinal?: number
+  draftId?: string | null
+  batchId?: string | null
+  generationGroupId?: string | null
+  seriesId?: string | null
+  s3ObjectId?: string | null
+  origin?: $Enums.AssetOrigin
+  status?: $Enums.AssetStatus
+  uploadMethod?: $Enums.UploadMethod
+  assetType?: $Enums.AssetType
+  uploadDuration?: number | null
+  cdnUrl?: string | null
+  publicUrl?: string | null
+  sourceUrl?: string | null
+  thumbnailKey?: string | null
+  compatMime?: string | null
+  compatExt?: string | null
+  compatVersionId?: string | null
+  compatKey?: string | null
+  compatS3ObjectId?: string | null
+  compatStatus?: $Enums.CompatStatus | null
+  compatReadyAt?: Date | string | null
+  compatCdnUrl?: string | null
+  compatFilename?: string | null
+  compatSize?: bigint | number | null
+  bucket: string
+  key: string
+  versionId?: string | null
+  region?: string
+  cacheControl?: string | null
+  contentDisposition?: string | null
+  contentEncoding?: string | null
+  expiresAt?: Date | string | null
+  size?: bigint | number | null
+  filename?: string | null
+  ext?: string | null
+  mime?: string | null
+  etag?: string | null
+  checksumAlgo?: $Enums.ChecksumAlgo
+  checksumSha256?: string | null
+  storageClass?: string | null
+  sseAlgorithm?: string | null
+  sseKmsKeyId?: string | null
+  s3LastModified?: Date | string | null
+  deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  parentAttachment?: Prisma.AttachmentCreateNestedOneWithoutChildAttachmentsInput
+  childAttachments?: Prisma.AttachmentCreateNestedManyWithoutParentAttachmentInput
+  rootAttachment?: Prisma.AttachmentCreateNestedOneWithoutDerivedAttachmentsInput
+  derivedAttachments?: Prisma.AttachmentCreateNestedManyWithoutRootAttachmentInput
+  videoTrim?: Prisma.VideoTrimCreateNestedOneWithoutAttachmentInput
+  ttsJob?: Prisma.TTSJobCreateNestedOneWithoutAttachmentInput
+  conversation?: Prisma.ConversationCreateNestedOneWithoutAttachmentsInput
+  message?: Prisma.MessageCreateNestedOneWithoutAttachmentsInput
+  providerLinks?: Prisma.AttachmentProviderCreateNestedManyWithoutAttachmentInput
+  providerStoreDocs?: Prisma.ProviderStoreDocumentCreateNestedManyWithoutAttachmentInput
+  userStoreDoc?: Prisma.UserStoreDocCreateNestedOneWithoutAttachmentInput
+  user: Prisma.UserCreateNestedOneWithoutAttachmentsInput
+  originalImage?: Prisma.OriginalImageMetadataCreateNestedOneWithoutAttachmentInput
+  video?: Prisma.VideoMetadataCreateNestedOneWithoutAttachmentInput
+  originalVideo?: Prisma.OriginalVideoMetadataCreateNestedOneWithoutAttachmentInput
+  document?: Prisma.DocumentMetadataCreateNestedOneWithoutAttachmentInput
+  originalDocument?: Prisma.OriginalDocumentMetadataCreateNestedOneWithoutAttachmentInput
+  audio?: Prisma.AudioMetadataCreateNestedOneWithoutAttachmentInput
+  originalAudio?: Prisma.OriginalAudioMetadataCreateNestedOneWithoutAttachmentInput
+  imageGenOutput?: Prisma.ImageGenOutputCreateNestedOneWithoutAttachmentInput
+  audioGenOutput?: Prisma.AudioGenOutputCreateNestedOneWithoutAttachmentInput
+  videoGenOutput?: Prisma.VideoGenOutputCreateNestedOneWithoutAttachmentInput
+  messageBlock?: Prisma.MessageBlockCreateNestedOneWithoutAttachmentsInput
+  inlineImageGenOutput?: Prisma.InlineImageGenOutputCreateNestedOneWithoutAttachmentInput
+  poster?: Prisma.PosterCreateNestedOneWithoutAttachmentInput
+  attBlocks?: Prisma.AttachmentBlockCreateNestedManyWithoutAttachmentInput
+  audioRefs?: Prisma.AudioRefCreateNestedManyWithoutAttachmentInput
+  videoRefs?: Prisma.VideoRefCreateNestedManyWithoutAttachmentInput
+  imageRefs?: Prisma.ImageRefCreateNestedManyWithoutAttachmentInput
+  documentRefs?: Prisma.DocumentRefCreateNestedManyWithoutAttachmentInput
+  keyframes?: Prisma.KeyframeCreateNestedManyWithoutAttachmentInput
+}
+
+export type AttachmentUncheckedCreateWithoutImageInput = {
+  id?: string
+  ordinal?: number
+  conversationId?: string | null
+  draftId?: string | null
+  batchId?: string | null
+  generationGroupId?: string | null
+  seriesId?: string | null
+  userId: string
+  messageId?: string | null
+  s3ObjectId?: string | null
+  origin?: $Enums.AssetOrigin
+  status?: $Enums.AssetStatus
+  uploadMethod?: $Enums.UploadMethod
+  assetType?: $Enums.AssetType
+  uploadDuration?: number | null
+  cdnUrl?: string | null
+  publicUrl?: string | null
+  sourceUrl?: string | null
+  thumbnailKey?: string | null
+  compatMime?: string | null
+  compatExt?: string | null
+  compatVersionId?: string | null
+  compatKey?: string | null
+  compatS3ObjectId?: string | null
+  compatStatus?: $Enums.CompatStatus | null
+  compatReadyAt?: Date | string | null
+  compatCdnUrl?: string | null
+  compatFilename?: string | null
+  compatSize?: bigint | number | null
+  bucket: string
+  key: string
+  versionId?: string | null
+  region?: string
+  cacheControl?: string | null
+  contentDisposition?: string | null
+  contentEncoding?: string | null
+  expiresAt?: Date | string | null
+  size?: bigint | number | null
+  filename?: string | null
+  ext?: string | null
+  mime?: string | null
+  etag?: string | null
+  checksumAlgo?: $Enums.ChecksumAlgo
+  checksumSha256?: string | null
+  storageClass?: string | null
+  sseAlgorithm?: string | null
+  sseKmsKeyId?: string | null
+  s3LastModified?: Date | string | null
+  deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  messageBlockId?: string | null
+  parentAttachmentId?: string | null
+  rootAttachmentId?: string | null
+  childAttachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutParentAttachmentInput
+  derivedAttachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutRootAttachmentInput
+  videoTrim?: Prisma.VideoTrimUncheckedCreateNestedOneWithoutAttachmentInput
+  ttsJob?: Prisma.TTSJobUncheckedCreateNestedOneWithoutAttachmentInput
+  providerLinks?: Prisma.AttachmentProviderUncheckedCreateNestedManyWithoutAttachmentInput
+  providerStoreDocs?: Prisma.ProviderStoreDocumentUncheckedCreateNestedManyWithoutAttachmentInput
+  userStoreDoc?: Prisma.UserStoreDocUncheckedCreateNestedOneWithoutAttachmentInput
+  originalImage?: Prisma.OriginalImageMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  video?: Prisma.VideoMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalVideo?: Prisma.OriginalVideoMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  document?: Prisma.DocumentMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  audio?: Prisma.AudioMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalAudio?: Prisma.OriginalAudioMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  imageGenOutput?: Prisma.ImageGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  audioGenOutput?: Prisma.AudioGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  videoGenOutput?: Prisma.VideoGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  inlineImageGenOutput?: Prisma.InlineImageGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  poster?: Prisma.PosterUncheckedCreateNestedOneWithoutAttachmentInput
+  attBlocks?: Prisma.AttachmentBlockUncheckedCreateNestedManyWithoutAttachmentInput
+  audioRefs?: Prisma.AudioRefUncheckedCreateNestedManyWithoutAttachmentInput
+  videoRefs?: Prisma.VideoRefUncheckedCreateNestedManyWithoutAttachmentInput
+  imageRefs?: Prisma.ImageRefUncheckedCreateNestedManyWithoutAttachmentInput
+  documentRefs?: Prisma.DocumentRefUncheckedCreateNestedManyWithoutAttachmentInput
+  keyframes?: Prisma.KeyframeUncheckedCreateNestedManyWithoutAttachmentInput
 }
 
 export type AttachmentCreateOrConnectWithoutImageInput = {
@@ -1926,6 +4014,7 @@ export type AttachmentUpdateToOneWithWhereWithoutImageInput = {
 
 export type AttachmentUpdateWithoutImageInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
   draftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   generationGroupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1935,7 +4024,7 @@ export type AttachmentUpdateWithoutImageInput = {
   status?: Prisma.EnumAssetStatusFieldUpdateOperationsInput | $Enums.AssetStatus
   uploadMethod?: Prisma.EnumUploadMethodFieldUpdateOperationsInput | $Enums.UploadMethod
   assetType?: Prisma.EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
-  uploadDuration?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  uploadDuration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   publicUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1948,6 +4037,8 @@ export type AttachmentUpdateWithoutImageInput = {
   compatStatus?: Prisma.NullableEnumCompatStatusFieldUpdateOperationsInput | $Enums.CompatStatus | null
   compatReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   compatCdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatFilename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatSize?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   bucket?: Prisma.StringFieldUpdateOperationsInput | string
   key?: Prisma.StringFieldUpdateOperationsInput | string
   versionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1968,8 +4059,14 @@ export type AttachmentUpdateWithoutImageInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  parentAttachment?: Prisma.AttachmentUpdateOneWithoutChildAttachmentsNestedInput
+  childAttachments?: Prisma.AttachmentUpdateManyWithoutParentAttachmentNestedInput
+  rootAttachment?: Prisma.AttachmentUpdateOneWithoutDerivedAttachmentsNestedInput
+  derivedAttachments?: Prisma.AttachmentUpdateManyWithoutRootAttachmentNestedInput
+  videoTrim?: Prisma.VideoTrimUpdateOneWithoutAttachmentNestedInput
   ttsJob?: Prisma.TTSJobUpdateOneWithoutAttachmentNestedInput
   conversation?: Prisma.ConversationUpdateOneWithoutAttachmentsNestedInput
   message?: Prisma.MessageUpdateOneWithoutAttachmentsNestedInput
@@ -1977,17 +4074,30 @@ export type AttachmentUpdateWithoutImageInput = {
   providerStoreDocs?: Prisma.ProviderStoreDocumentUpdateManyWithoutAttachmentNestedInput
   userStoreDoc?: Prisma.UserStoreDocUpdateOneWithoutAttachmentNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutAttachmentsNestedInput
+  originalImage?: Prisma.OriginalImageMetadataUpdateOneWithoutAttachmentNestedInput
   video?: Prisma.VideoMetadataUpdateOneWithoutAttachmentNestedInput
+  originalVideo?: Prisma.OriginalVideoMetadataUpdateOneWithoutAttachmentNestedInput
   document?: Prisma.DocumentMetadataUpdateOneWithoutAttachmentNestedInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUpdateOneWithoutAttachmentNestedInput
   audio?: Prisma.AudioMetadataUpdateOneWithoutAttachmentNestedInput
+  originalAudio?: Prisma.OriginalAudioMetadataUpdateOneWithoutAttachmentNestedInput
   imageGenOutput?: Prisma.ImageGenOutputUpdateOneWithoutAttachmentNestedInput
   audioGenOutput?: Prisma.AudioGenOutputUpdateOneWithoutAttachmentNestedInput
+  videoGenOutput?: Prisma.VideoGenOutputUpdateOneWithoutAttachmentNestedInput
   messageBlock?: Prisma.MessageBlockUpdateOneWithoutAttachmentsNestedInput
   inlineImageGenOutput?: Prisma.InlineImageGenOutputUpdateOneWithoutAttachmentNestedInput
+  poster?: Prisma.PosterUpdateOneWithoutAttachmentNestedInput
+  attBlocks?: Prisma.AttachmentBlockUpdateManyWithoutAttachmentNestedInput
+  audioRefs?: Prisma.AudioRefUpdateManyWithoutAttachmentNestedInput
+  videoRefs?: Prisma.VideoRefUpdateManyWithoutAttachmentNestedInput
+  imageRefs?: Prisma.ImageRefUpdateManyWithoutAttachmentNestedInput
+  documentRefs?: Prisma.DocumentRefUpdateManyWithoutAttachmentNestedInput
+  keyframes?: Prisma.KeyframeUpdateManyWithoutAttachmentNestedInput
 }
 
 export type AttachmentUncheckedUpdateWithoutImageInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
   conversationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   draftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2000,7 +4110,7 @@ export type AttachmentUncheckedUpdateWithoutImageInput = {
   status?: Prisma.EnumAssetStatusFieldUpdateOperationsInput | $Enums.AssetStatus
   uploadMethod?: Prisma.EnumUploadMethodFieldUpdateOperationsInput | $Enums.UploadMethod
   assetType?: Prisma.EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
-  uploadDuration?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  uploadDuration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   publicUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2013,6 +4123,8 @@ export type AttachmentUncheckedUpdateWithoutImageInput = {
   compatStatus?: Prisma.NullableEnumCompatStatusFieldUpdateOperationsInput | $Enums.CompatStatus | null
   compatReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   compatCdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatFilename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatSize?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   bucket?: Prisma.StringFieldUpdateOperationsInput | string
   key?: Prisma.StringFieldUpdateOperationsInput | string
   versionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2033,23 +4145,42 @@ export type AttachmentUncheckedUpdateWithoutImageInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   messageBlockId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentAttachmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rootAttachmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  childAttachments?: Prisma.AttachmentUncheckedUpdateManyWithoutParentAttachmentNestedInput
+  derivedAttachments?: Prisma.AttachmentUncheckedUpdateManyWithoutRootAttachmentNestedInput
+  videoTrim?: Prisma.VideoTrimUncheckedUpdateOneWithoutAttachmentNestedInput
   ttsJob?: Prisma.TTSJobUncheckedUpdateOneWithoutAttachmentNestedInput
   providerLinks?: Prisma.AttachmentProviderUncheckedUpdateManyWithoutAttachmentNestedInput
   providerStoreDocs?: Prisma.ProviderStoreDocumentUncheckedUpdateManyWithoutAttachmentNestedInput
   userStoreDoc?: Prisma.UserStoreDocUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalImage?: Prisma.OriginalImageMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
   video?: Prisma.VideoMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalVideo?: Prisma.OriginalVideoMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
   document?: Prisma.DocumentMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
   audio?: Prisma.AudioMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalAudio?: Prisma.OriginalAudioMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
   imageGenOutput?: Prisma.ImageGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
   audioGenOutput?: Prisma.AudioGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  videoGenOutput?: Prisma.VideoGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
   inlineImageGenOutput?: Prisma.InlineImageGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  poster?: Prisma.PosterUncheckedUpdateOneWithoutAttachmentNestedInput
+  attBlocks?: Prisma.AttachmentBlockUncheckedUpdateManyWithoutAttachmentNestedInput
+  audioRefs?: Prisma.AudioRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  videoRefs?: Prisma.VideoRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  imageRefs?: Prisma.ImageRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  documentRefs?: Prisma.DocumentRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  keyframes?: Prisma.KeyframeUncheckedUpdateManyWithoutAttachmentNestedInput
 }
 
-export type AttachmentCreateWithoutVideoInput = {
+export type AttachmentCreateWithoutOriginalImageInput = {
   id?: string
+  ordinal?: number
   draftId?: string | null
   batchId?: string | null
   generationGroupId?: string | null
@@ -2072,6 +4203,8 @@ export type AttachmentCreateWithoutVideoInput = {
   compatStatus?: $Enums.CompatStatus | null
   compatReadyAt?: Date | string | null
   compatCdnUrl?: string | null
+  compatFilename?: string | null
+  compatSize?: bigint | number | null
   bucket: string
   key: string
   versionId?: string | null
@@ -2092,8 +4225,14 @@ export type AttachmentCreateWithoutVideoInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  parentAttachment?: Prisma.AttachmentCreateNestedOneWithoutChildAttachmentsInput
+  childAttachments?: Prisma.AttachmentCreateNestedManyWithoutParentAttachmentInput
+  rootAttachment?: Prisma.AttachmentCreateNestedOneWithoutDerivedAttachmentsInput
+  derivedAttachments?: Prisma.AttachmentCreateNestedManyWithoutRootAttachmentInput
+  videoTrim?: Prisma.VideoTrimCreateNestedOneWithoutAttachmentInput
   ttsJob?: Prisma.TTSJobCreateNestedOneWithoutAttachmentInput
   conversation?: Prisma.ConversationCreateNestedOneWithoutAttachmentsInput
   message?: Prisma.MessageCreateNestedOneWithoutAttachmentsInput
@@ -2102,16 +4241,29 @@ export type AttachmentCreateWithoutVideoInput = {
   userStoreDoc?: Prisma.UserStoreDocCreateNestedOneWithoutAttachmentInput
   user: Prisma.UserCreateNestedOneWithoutAttachmentsInput
   image?: Prisma.ImageMetadataCreateNestedOneWithoutAttachmentInput
+  video?: Prisma.VideoMetadataCreateNestedOneWithoutAttachmentInput
+  originalVideo?: Prisma.OriginalVideoMetadataCreateNestedOneWithoutAttachmentInput
   document?: Prisma.DocumentMetadataCreateNestedOneWithoutAttachmentInput
+  originalDocument?: Prisma.OriginalDocumentMetadataCreateNestedOneWithoutAttachmentInput
   audio?: Prisma.AudioMetadataCreateNestedOneWithoutAttachmentInput
+  originalAudio?: Prisma.OriginalAudioMetadataCreateNestedOneWithoutAttachmentInput
   imageGenOutput?: Prisma.ImageGenOutputCreateNestedOneWithoutAttachmentInput
   audioGenOutput?: Prisma.AudioGenOutputCreateNestedOneWithoutAttachmentInput
+  videoGenOutput?: Prisma.VideoGenOutputCreateNestedOneWithoutAttachmentInput
   messageBlock?: Prisma.MessageBlockCreateNestedOneWithoutAttachmentsInput
   inlineImageGenOutput?: Prisma.InlineImageGenOutputCreateNestedOneWithoutAttachmentInput
+  poster?: Prisma.PosterCreateNestedOneWithoutAttachmentInput
+  attBlocks?: Prisma.AttachmentBlockCreateNestedManyWithoutAttachmentInput
+  audioRefs?: Prisma.AudioRefCreateNestedManyWithoutAttachmentInput
+  videoRefs?: Prisma.VideoRefCreateNestedManyWithoutAttachmentInput
+  imageRefs?: Prisma.ImageRefCreateNestedManyWithoutAttachmentInput
+  documentRefs?: Prisma.DocumentRefCreateNestedManyWithoutAttachmentInput
+  keyframes?: Prisma.KeyframeCreateNestedManyWithoutAttachmentInput
 }
 
-export type AttachmentUncheckedCreateWithoutVideoInput = {
+export type AttachmentUncheckedCreateWithoutOriginalImageInput = {
   id?: string
+  ordinal?: number
   conversationId?: string | null
   draftId?: string | null
   batchId?: string | null
@@ -2137,6 +4289,8 @@ export type AttachmentUncheckedCreateWithoutVideoInput = {
   compatStatus?: $Enums.CompatStatus | null
   compatReadyAt?: Date | string | null
   compatCdnUrl?: string | null
+  compatFilename?: string | null
+  compatSize?: bigint | number | null
   bucket: string
   key: string
   versionId?: string | null
@@ -2157,19 +4311,385 @@ export type AttachmentUncheckedCreateWithoutVideoInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   messageBlockId?: string | null
+  parentAttachmentId?: string | null
+  rootAttachmentId?: string | null
+  childAttachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutParentAttachmentInput
+  derivedAttachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutRootAttachmentInput
+  videoTrim?: Prisma.VideoTrimUncheckedCreateNestedOneWithoutAttachmentInput
   ttsJob?: Prisma.TTSJobUncheckedCreateNestedOneWithoutAttachmentInput
   providerLinks?: Prisma.AttachmentProviderUncheckedCreateNestedManyWithoutAttachmentInput
   providerStoreDocs?: Prisma.ProviderStoreDocumentUncheckedCreateNestedManyWithoutAttachmentInput
   userStoreDoc?: Prisma.UserStoreDocUncheckedCreateNestedOneWithoutAttachmentInput
   image?: Prisma.ImageMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  video?: Prisma.VideoMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalVideo?: Prisma.OriginalVideoMetadataUncheckedCreateNestedOneWithoutAttachmentInput
   document?: Prisma.DocumentMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUncheckedCreateNestedOneWithoutAttachmentInput
   audio?: Prisma.AudioMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalAudio?: Prisma.OriginalAudioMetadataUncheckedCreateNestedOneWithoutAttachmentInput
   imageGenOutput?: Prisma.ImageGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
   audioGenOutput?: Prisma.AudioGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  videoGenOutput?: Prisma.VideoGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
   inlineImageGenOutput?: Prisma.InlineImageGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  poster?: Prisma.PosterUncheckedCreateNestedOneWithoutAttachmentInput
+  attBlocks?: Prisma.AttachmentBlockUncheckedCreateNestedManyWithoutAttachmentInput
+  audioRefs?: Prisma.AudioRefUncheckedCreateNestedManyWithoutAttachmentInput
+  videoRefs?: Prisma.VideoRefUncheckedCreateNestedManyWithoutAttachmentInput
+  imageRefs?: Prisma.ImageRefUncheckedCreateNestedManyWithoutAttachmentInput
+  documentRefs?: Prisma.DocumentRefUncheckedCreateNestedManyWithoutAttachmentInput
+  keyframes?: Prisma.KeyframeUncheckedCreateNestedManyWithoutAttachmentInput
+}
+
+export type AttachmentCreateOrConnectWithoutOriginalImageInput = {
+  where: Prisma.AttachmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.AttachmentCreateWithoutOriginalImageInput, Prisma.AttachmentUncheckedCreateWithoutOriginalImageInput>
+}
+
+export type AttachmentUpsertWithoutOriginalImageInput = {
+  update: Prisma.XOR<Prisma.AttachmentUpdateWithoutOriginalImageInput, Prisma.AttachmentUncheckedUpdateWithoutOriginalImageInput>
+  create: Prisma.XOR<Prisma.AttachmentCreateWithoutOriginalImageInput, Prisma.AttachmentUncheckedCreateWithoutOriginalImageInput>
+  where?: Prisma.AttachmentWhereInput
+}
+
+export type AttachmentUpdateToOneWithWhereWithoutOriginalImageInput = {
+  where?: Prisma.AttachmentWhereInput
+  data: Prisma.XOR<Prisma.AttachmentUpdateWithoutOriginalImageInput, Prisma.AttachmentUncheckedUpdateWithoutOriginalImageInput>
+}
+
+export type AttachmentUpdateWithoutOriginalImageInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
+  draftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  generationGroupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seriesId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  s3ObjectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  origin?: Prisma.EnumAssetOriginFieldUpdateOperationsInput | $Enums.AssetOrigin
+  status?: Prisma.EnumAssetStatusFieldUpdateOperationsInput | $Enums.AssetStatus
+  uploadMethod?: Prisma.EnumUploadMethodFieldUpdateOperationsInput | $Enums.UploadMethod
+  assetType?: Prisma.EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
+  uploadDuration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publicUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  thumbnailKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatExt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatVersionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatS3ObjectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatStatus?: Prisma.NullableEnumCompatStatusFieldUpdateOperationsInput | $Enums.CompatStatus | null
+  compatReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  compatCdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatFilename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatSize?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  bucket?: Prisma.StringFieldUpdateOperationsInput | string
+  key?: Prisma.StringFieldUpdateOperationsInput | string
+  versionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.StringFieldUpdateOperationsInput | string
+  cacheControl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contentDisposition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contentEncoding?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  size?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  filename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  etag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checksumAlgo?: Prisma.EnumChecksumAlgoFieldUpdateOperationsInput | $Enums.ChecksumAlgo
+  checksumSha256?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  storageClass?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sseAlgorithm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  parentAttachment?: Prisma.AttachmentUpdateOneWithoutChildAttachmentsNestedInput
+  childAttachments?: Prisma.AttachmentUpdateManyWithoutParentAttachmentNestedInput
+  rootAttachment?: Prisma.AttachmentUpdateOneWithoutDerivedAttachmentsNestedInput
+  derivedAttachments?: Prisma.AttachmentUpdateManyWithoutRootAttachmentNestedInput
+  videoTrim?: Prisma.VideoTrimUpdateOneWithoutAttachmentNestedInput
+  ttsJob?: Prisma.TTSJobUpdateOneWithoutAttachmentNestedInput
+  conversation?: Prisma.ConversationUpdateOneWithoutAttachmentsNestedInput
+  message?: Prisma.MessageUpdateOneWithoutAttachmentsNestedInput
+  providerLinks?: Prisma.AttachmentProviderUpdateManyWithoutAttachmentNestedInput
+  providerStoreDocs?: Prisma.ProviderStoreDocumentUpdateManyWithoutAttachmentNestedInput
+  userStoreDoc?: Prisma.UserStoreDocUpdateOneWithoutAttachmentNestedInput
+  user?: Prisma.UserUpdateOneRequiredWithoutAttachmentsNestedInput
+  image?: Prisma.ImageMetadataUpdateOneWithoutAttachmentNestedInput
+  video?: Prisma.VideoMetadataUpdateOneWithoutAttachmentNestedInput
+  originalVideo?: Prisma.OriginalVideoMetadataUpdateOneWithoutAttachmentNestedInput
+  document?: Prisma.DocumentMetadataUpdateOneWithoutAttachmentNestedInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUpdateOneWithoutAttachmentNestedInput
+  audio?: Prisma.AudioMetadataUpdateOneWithoutAttachmentNestedInput
+  originalAudio?: Prisma.OriginalAudioMetadataUpdateOneWithoutAttachmentNestedInput
+  imageGenOutput?: Prisma.ImageGenOutputUpdateOneWithoutAttachmentNestedInput
+  audioGenOutput?: Prisma.AudioGenOutputUpdateOneWithoutAttachmentNestedInput
+  videoGenOutput?: Prisma.VideoGenOutputUpdateOneWithoutAttachmentNestedInput
+  messageBlock?: Prisma.MessageBlockUpdateOneWithoutAttachmentsNestedInput
+  inlineImageGenOutput?: Prisma.InlineImageGenOutputUpdateOneWithoutAttachmentNestedInput
+  poster?: Prisma.PosterUpdateOneWithoutAttachmentNestedInput
+  attBlocks?: Prisma.AttachmentBlockUpdateManyWithoutAttachmentNestedInput
+  audioRefs?: Prisma.AudioRefUpdateManyWithoutAttachmentNestedInput
+  videoRefs?: Prisma.VideoRefUpdateManyWithoutAttachmentNestedInput
+  imageRefs?: Prisma.ImageRefUpdateManyWithoutAttachmentNestedInput
+  documentRefs?: Prisma.DocumentRefUpdateManyWithoutAttachmentNestedInput
+  keyframes?: Prisma.KeyframeUpdateManyWithoutAttachmentNestedInput
+}
+
+export type AttachmentUncheckedUpdateWithoutOriginalImageInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
+  conversationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  draftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  generationGroupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seriesId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  messageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  s3ObjectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  origin?: Prisma.EnumAssetOriginFieldUpdateOperationsInput | $Enums.AssetOrigin
+  status?: Prisma.EnumAssetStatusFieldUpdateOperationsInput | $Enums.AssetStatus
+  uploadMethod?: Prisma.EnumUploadMethodFieldUpdateOperationsInput | $Enums.UploadMethod
+  assetType?: Prisma.EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
+  uploadDuration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publicUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  thumbnailKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatExt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatVersionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatS3ObjectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatStatus?: Prisma.NullableEnumCompatStatusFieldUpdateOperationsInput | $Enums.CompatStatus | null
+  compatReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  compatCdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatFilename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatSize?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  bucket?: Prisma.StringFieldUpdateOperationsInput | string
+  key?: Prisma.StringFieldUpdateOperationsInput | string
+  versionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.StringFieldUpdateOperationsInput | string
+  cacheControl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contentDisposition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contentEncoding?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  size?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  filename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  etag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checksumAlgo?: Prisma.EnumChecksumAlgoFieldUpdateOperationsInput | $Enums.ChecksumAlgo
+  checksumSha256?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  storageClass?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sseAlgorithm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  messageBlockId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentAttachmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rootAttachmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  childAttachments?: Prisma.AttachmentUncheckedUpdateManyWithoutParentAttachmentNestedInput
+  derivedAttachments?: Prisma.AttachmentUncheckedUpdateManyWithoutRootAttachmentNestedInput
+  videoTrim?: Prisma.VideoTrimUncheckedUpdateOneWithoutAttachmentNestedInput
+  ttsJob?: Prisma.TTSJobUncheckedUpdateOneWithoutAttachmentNestedInput
+  providerLinks?: Prisma.AttachmentProviderUncheckedUpdateManyWithoutAttachmentNestedInput
+  providerStoreDocs?: Prisma.ProviderStoreDocumentUncheckedUpdateManyWithoutAttachmentNestedInput
+  userStoreDoc?: Prisma.UserStoreDocUncheckedUpdateOneWithoutAttachmentNestedInput
+  image?: Prisma.ImageMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  video?: Prisma.VideoMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalVideo?: Prisma.OriginalVideoMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  document?: Prisma.DocumentMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  audio?: Prisma.AudioMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalAudio?: Prisma.OriginalAudioMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  imageGenOutput?: Prisma.ImageGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  audioGenOutput?: Prisma.AudioGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  videoGenOutput?: Prisma.VideoGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  inlineImageGenOutput?: Prisma.InlineImageGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  poster?: Prisma.PosterUncheckedUpdateOneWithoutAttachmentNestedInput
+  attBlocks?: Prisma.AttachmentBlockUncheckedUpdateManyWithoutAttachmentNestedInput
+  audioRefs?: Prisma.AudioRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  videoRefs?: Prisma.VideoRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  imageRefs?: Prisma.ImageRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  documentRefs?: Prisma.DocumentRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  keyframes?: Prisma.KeyframeUncheckedUpdateManyWithoutAttachmentNestedInput
+}
+
+export type AttachmentCreateWithoutVideoInput = {
+  id?: string
+  ordinal?: number
+  draftId?: string | null
+  batchId?: string | null
+  generationGroupId?: string | null
+  seriesId?: string | null
+  s3ObjectId?: string | null
+  origin?: $Enums.AssetOrigin
+  status?: $Enums.AssetStatus
+  uploadMethod?: $Enums.UploadMethod
+  assetType?: $Enums.AssetType
+  uploadDuration?: number | null
+  cdnUrl?: string | null
+  publicUrl?: string | null
+  sourceUrl?: string | null
+  thumbnailKey?: string | null
+  compatMime?: string | null
+  compatExt?: string | null
+  compatVersionId?: string | null
+  compatKey?: string | null
+  compatS3ObjectId?: string | null
+  compatStatus?: $Enums.CompatStatus | null
+  compatReadyAt?: Date | string | null
+  compatCdnUrl?: string | null
+  compatFilename?: string | null
+  compatSize?: bigint | number | null
+  bucket: string
+  key: string
+  versionId?: string | null
+  region?: string
+  cacheControl?: string | null
+  contentDisposition?: string | null
+  contentEncoding?: string | null
+  expiresAt?: Date | string | null
+  size?: bigint | number | null
+  filename?: string | null
+  ext?: string | null
+  mime?: string | null
+  etag?: string | null
+  checksumAlgo?: $Enums.ChecksumAlgo
+  checksumSha256?: string | null
+  storageClass?: string | null
+  sseAlgorithm?: string | null
+  sseKmsKeyId?: string | null
+  s3LastModified?: Date | string | null
+  deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  parentAttachment?: Prisma.AttachmentCreateNestedOneWithoutChildAttachmentsInput
+  childAttachments?: Prisma.AttachmentCreateNestedManyWithoutParentAttachmentInput
+  rootAttachment?: Prisma.AttachmentCreateNestedOneWithoutDerivedAttachmentsInput
+  derivedAttachments?: Prisma.AttachmentCreateNestedManyWithoutRootAttachmentInput
+  videoTrim?: Prisma.VideoTrimCreateNestedOneWithoutAttachmentInput
+  ttsJob?: Prisma.TTSJobCreateNestedOneWithoutAttachmentInput
+  conversation?: Prisma.ConversationCreateNestedOneWithoutAttachmentsInput
+  message?: Prisma.MessageCreateNestedOneWithoutAttachmentsInput
+  providerLinks?: Prisma.AttachmentProviderCreateNestedManyWithoutAttachmentInput
+  providerStoreDocs?: Prisma.ProviderStoreDocumentCreateNestedManyWithoutAttachmentInput
+  userStoreDoc?: Prisma.UserStoreDocCreateNestedOneWithoutAttachmentInput
+  user: Prisma.UserCreateNestedOneWithoutAttachmentsInput
+  image?: Prisma.ImageMetadataCreateNestedOneWithoutAttachmentInput
+  originalImage?: Prisma.OriginalImageMetadataCreateNestedOneWithoutAttachmentInput
+  originalVideo?: Prisma.OriginalVideoMetadataCreateNestedOneWithoutAttachmentInput
+  document?: Prisma.DocumentMetadataCreateNestedOneWithoutAttachmentInput
+  originalDocument?: Prisma.OriginalDocumentMetadataCreateNestedOneWithoutAttachmentInput
+  audio?: Prisma.AudioMetadataCreateNestedOneWithoutAttachmentInput
+  originalAudio?: Prisma.OriginalAudioMetadataCreateNestedOneWithoutAttachmentInput
+  imageGenOutput?: Prisma.ImageGenOutputCreateNestedOneWithoutAttachmentInput
+  audioGenOutput?: Prisma.AudioGenOutputCreateNestedOneWithoutAttachmentInput
+  videoGenOutput?: Prisma.VideoGenOutputCreateNestedOneWithoutAttachmentInput
+  messageBlock?: Prisma.MessageBlockCreateNestedOneWithoutAttachmentsInput
+  inlineImageGenOutput?: Prisma.InlineImageGenOutputCreateNestedOneWithoutAttachmentInput
+  poster?: Prisma.PosterCreateNestedOneWithoutAttachmentInput
+  attBlocks?: Prisma.AttachmentBlockCreateNestedManyWithoutAttachmentInput
+  audioRefs?: Prisma.AudioRefCreateNestedManyWithoutAttachmentInput
+  videoRefs?: Prisma.VideoRefCreateNestedManyWithoutAttachmentInput
+  imageRefs?: Prisma.ImageRefCreateNestedManyWithoutAttachmentInput
+  documentRefs?: Prisma.DocumentRefCreateNestedManyWithoutAttachmentInput
+  keyframes?: Prisma.KeyframeCreateNestedManyWithoutAttachmentInput
+}
+
+export type AttachmentUncheckedCreateWithoutVideoInput = {
+  id?: string
+  ordinal?: number
+  conversationId?: string | null
+  draftId?: string | null
+  batchId?: string | null
+  generationGroupId?: string | null
+  seriesId?: string | null
+  userId: string
+  messageId?: string | null
+  s3ObjectId?: string | null
+  origin?: $Enums.AssetOrigin
+  status?: $Enums.AssetStatus
+  uploadMethod?: $Enums.UploadMethod
+  assetType?: $Enums.AssetType
+  uploadDuration?: number | null
+  cdnUrl?: string | null
+  publicUrl?: string | null
+  sourceUrl?: string | null
+  thumbnailKey?: string | null
+  compatMime?: string | null
+  compatExt?: string | null
+  compatVersionId?: string | null
+  compatKey?: string | null
+  compatS3ObjectId?: string | null
+  compatStatus?: $Enums.CompatStatus | null
+  compatReadyAt?: Date | string | null
+  compatCdnUrl?: string | null
+  compatFilename?: string | null
+  compatSize?: bigint | number | null
+  bucket: string
+  key: string
+  versionId?: string | null
+  region?: string
+  cacheControl?: string | null
+  contentDisposition?: string | null
+  contentEncoding?: string | null
+  expiresAt?: Date | string | null
+  size?: bigint | number | null
+  filename?: string | null
+  ext?: string | null
+  mime?: string | null
+  etag?: string | null
+  checksumAlgo?: $Enums.ChecksumAlgo
+  checksumSha256?: string | null
+  storageClass?: string | null
+  sseAlgorithm?: string | null
+  sseKmsKeyId?: string | null
+  s3LastModified?: Date | string | null
+  deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  messageBlockId?: string | null
+  parentAttachmentId?: string | null
+  rootAttachmentId?: string | null
+  childAttachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutParentAttachmentInput
+  derivedAttachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutRootAttachmentInput
+  videoTrim?: Prisma.VideoTrimUncheckedCreateNestedOneWithoutAttachmentInput
+  ttsJob?: Prisma.TTSJobUncheckedCreateNestedOneWithoutAttachmentInput
+  providerLinks?: Prisma.AttachmentProviderUncheckedCreateNestedManyWithoutAttachmentInput
+  providerStoreDocs?: Prisma.ProviderStoreDocumentUncheckedCreateNestedManyWithoutAttachmentInput
+  userStoreDoc?: Prisma.UserStoreDocUncheckedCreateNestedOneWithoutAttachmentInput
+  image?: Prisma.ImageMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalImage?: Prisma.OriginalImageMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalVideo?: Prisma.OriginalVideoMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  document?: Prisma.DocumentMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  audio?: Prisma.AudioMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalAudio?: Prisma.OriginalAudioMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  imageGenOutput?: Prisma.ImageGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  audioGenOutput?: Prisma.AudioGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  videoGenOutput?: Prisma.VideoGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  inlineImageGenOutput?: Prisma.InlineImageGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  poster?: Prisma.PosterUncheckedCreateNestedOneWithoutAttachmentInput
+  attBlocks?: Prisma.AttachmentBlockUncheckedCreateNestedManyWithoutAttachmentInput
+  audioRefs?: Prisma.AudioRefUncheckedCreateNestedManyWithoutAttachmentInput
+  videoRefs?: Prisma.VideoRefUncheckedCreateNestedManyWithoutAttachmentInput
+  imageRefs?: Prisma.ImageRefUncheckedCreateNestedManyWithoutAttachmentInput
+  documentRefs?: Prisma.DocumentRefUncheckedCreateNestedManyWithoutAttachmentInput
+  keyframes?: Prisma.KeyframeUncheckedCreateNestedManyWithoutAttachmentInput
 }
 
 export type AttachmentCreateOrConnectWithoutVideoInput = {
@@ -2190,6 +4710,7 @@ export type AttachmentUpdateToOneWithWhereWithoutVideoInput = {
 
 export type AttachmentUpdateWithoutVideoInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
   draftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   generationGroupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2199,7 +4720,7 @@ export type AttachmentUpdateWithoutVideoInput = {
   status?: Prisma.EnumAssetStatusFieldUpdateOperationsInput | $Enums.AssetStatus
   uploadMethod?: Prisma.EnumUploadMethodFieldUpdateOperationsInput | $Enums.UploadMethod
   assetType?: Prisma.EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
-  uploadDuration?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  uploadDuration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   publicUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2212,6 +4733,8 @@ export type AttachmentUpdateWithoutVideoInput = {
   compatStatus?: Prisma.NullableEnumCompatStatusFieldUpdateOperationsInput | $Enums.CompatStatus | null
   compatReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   compatCdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatFilename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatSize?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   bucket?: Prisma.StringFieldUpdateOperationsInput | string
   key?: Prisma.StringFieldUpdateOperationsInput | string
   versionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2232,8 +4755,14 @@ export type AttachmentUpdateWithoutVideoInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  parentAttachment?: Prisma.AttachmentUpdateOneWithoutChildAttachmentsNestedInput
+  childAttachments?: Prisma.AttachmentUpdateManyWithoutParentAttachmentNestedInput
+  rootAttachment?: Prisma.AttachmentUpdateOneWithoutDerivedAttachmentsNestedInput
+  derivedAttachments?: Prisma.AttachmentUpdateManyWithoutRootAttachmentNestedInput
+  videoTrim?: Prisma.VideoTrimUpdateOneWithoutAttachmentNestedInput
   ttsJob?: Prisma.TTSJobUpdateOneWithoutAttachmentNestedInput
   conversation?: Prisma.ConversationUpdateOneWithoutAttachmentsNestedInput
   message?: Prisma.MessageUpdateOneWithoutAttachmentsNestedInput
@@ -2242,16 +4771,29 @@ export type AttachmentUpdateWithoutVideoInput = {
   userStoreDoc?: Prisma.UserStoreDocUpdateOneWithoutAttachmentNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutAttachmentsNestedInput
   image?: Prisma.ImageMetadataUpdateOneWithoutAttachmentNestedInput
+  originalImage?: Prisma.OriginalImageMetadataUpdateOneWithoutAttachmentNestedInput
+  originalVideo?: Prisma.OriginalVideoMetadataUpdateOneWithoutAttachmentNestedInput
   document?: Prisma.DocumentMetadataUpdateOneWithoutAttachmentNestedInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUpdateOneWithoutAttachmentNestedInput
   audio?: Prisma.AudioMetadataUpdateOneWithoutAttachmentNestedInput
+  originalAudio?: Prisma.OriginalAudioMetadataUpdateOneWithoutAttachmentNestedInput
   imageGenOutput?: Prisma.ImageGenOutputUpdateOneWithoutAttachmentNestedInput
   audioGenOutput?: Prisma.AudioGenOutputUpdateOneWithoutAttachmentNestedInput
+  videoGenOutput?: Prisma.VideoGenOutputUpdateOneWithoutAttachmentNestedInput
   messageBlock?: Prisma.MessageBlockUpdateOneWithoutAttachmentsNestedInput
   inlineImageGenOutput?: Prisma.InlineImageGenOutputUpdateOneWithoutAttachmentNestedInput
+  poster?: Prisma.PosterUpdateOneWithoutAttachmentNestedInput
+  attBlocks?: Prisma.AttachmentBlockUpdateManyWithoutAttachmentNestedInput
+  audioRefs?: Prisma.AudioRefUpdateManyWithoutAttachmentNestedInput
+  videoRefs?: Prisma.VideoRefUpdateManyWithoutAttachmentNestedInput
+  imageRefs?: Prisma.ImageRefUpdateManyWithoutAttachmentNestedInput
+  documentRefs?: Prisma.DocumentRefUpdateManyWithoutAttachmentNestedInput
+  keyframes?: Prisma.KeyframeUpdateManyWithoutAttachmentNestedInput
 }
 
 export type AttachmentUncheckedUpdateWithoutVideoInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
   conversationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   draftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2264,7 +4806,7 @@ export type AttachmentUncheckedUpdateWithoutVideoInput = {
   status?: Prisma.EnumAssetStatusFieldUpdateOperationsInput | $Enums.AssetStatus
   uploadMethod?: Prisma.EnumUploadMethodFieldUpdateOperationsInput | $Enums.UploadMethod
   assetType?: Prisma.EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
-  uploadDuration?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  uploadDuration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   publicUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2277,6 +4819,8 @@ export type AttachmentUncheckedUpdateWithoutVideoInput = {
   compatStatus?: Prisma.NullableEnumCompatStatusFieldUpdateOperationsInput | $Enums.CompatStatus | null
   compatReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   compatCdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatFilename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatSize?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   bucket?: Prisma.StringFieldUpdateOperationsInput | string
   key?: Prisma.StringFieldUpdateOperationsInput | string
   versionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2297,23 +4841,42 @@ export type AttachmentUncheckedUpdateWithoutVideoInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   messageBlockId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentAttachmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rootAttachmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  childAttachments?: Prisma.AttachmentUncheckedUpdateManyWithoutParentAttachmentNestedInput
+  derivedAttachments?: Prisma.AttachmentUncheckedUpdateManyWithoutRootAttachmentNestedInput
+  videoTrim?: Prisma.VideoTrimUncheckedUpdateOneWithoutAttachmentNestedInput
   ttsJob?: Prisma.TTSJobUncheckedUpdateOneWithoutAttachmentNestedInput
   providerLinks?: Prisma.AttachmentProviderUncheckedUpdateManyWithoutAttachmentNestedInput
   providerStoreDocs?: Prisma.ProviderStoreDocumentUncheckedUpdateManyWithoutAttachmentNestedInput
   userStoreDoc?: Prisma.UserStoreDocUncheckedUpdateOneWithoutAttachmentNestedInput
   image?: Prisma.ImageMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalImage?: Prisma.OriginalImageMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalVideo?: Prisma.OriginalVideoMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
   document?: Prisma.DocumentMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
   audio?: Prisma.AudioMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalAudio?: Prisma.OriginalAudioMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
   imageGenOutput?: Prisma.ImageGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
   audioGenOutput?: Prisma.AudioGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  videoGenOutput?: Prisma.VideoGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
   inlineImageGenOutput?: Prisma.InlineImageGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  poster?: Prisma.PosterUncheckedUpdateOneWithoutAttachmentNestedInput
+  attBlocks?: Prisma.AttachmentBlockUncheckedUpdateManyWithoutAttachmentNestedInput
+  audioRefs?: Prisma.AudioRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  videoRefs?: Prisma.VideoRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  imageRefs?: Prisma.ImageRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  documentRefs?: Prisma.DocumentRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  keyframes?: Prisma.KeyframeUncheckedUpdateManyWithoutAttachmentNestedInput
 }
 
-export type AttachmentCreateWithoutAudioInput = {
+export type AttachmentCreateWithoutOriginalVideoInput = {
   id?: string
+  ordinal?: number
   draftId?: string | null
   batchId?: string | null
   generationGroupId?: string | null
@@ -2336,6 +4899,8 @@ export type AttachmentCreateWithoutAudioInput = {
   compatStatus?: $Enums.CompatStatus | null
   compatReadyAt?: Date | string | null
   compatCdnUrl?: string | null
+  compatFilename?: string | null
+  compatSize?: bigint | number | null
   bucket: string
   key: string
   versionId?: string | null
@@ -2356,8 +4921,14 @@ export type AttachmentCreateWithoutAudioInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  parentAttachment?: Prisma.AttachmentCreateNestedOneWithoutChildAttachmentsInput
+  childAttachments?: Prisma.AttachmentCreateNestedManyWithoutParentAttachmentInput
+  rootAttachment?: Prisma.AttachmentCreateNestedOneWithoutDerivedAttachmentsInput
+  derivedAttachments?: Prisma.AttachmentCreateNestedManyWithoutRootAttachmentInput
+  videoTrim?: Prisma.VideoTrimCreateNestedOneWithoutAttachmentInput
   ttsJob?: Prisma.TTSJobCreateNestedOneWithoutAttachmentInput
   conversation?: Prisma.ConversationCreateNestedOneWithoutAttachmentsInput
   message?: Prisma.MessageCreateNestedOneWithoutAttachmentsInput
@@ -2366,16 +4937,29 @@ export type AttachmentCreateWithoutAudioInput = {
   userStoreDoc?: Prisma.UserStoreDocCreateNestedOneWithoutAttachmentInput
   user: Prisma.UserCreateNestedOneWithoutAttachmentsInput
   image?: Prisma.ImageMetadataCreateNestedOneWithoutAttachmentInput
+  originalImage?: Prisma.OriginalImageMetadataCreateNestedOneWithoutAttachmentInput
   video?: Prisma.VideoMetadataCreateNestedOneWithoutAttachmentInput
   document?: Prisma.DocumentMetadataCreateNestedOneWithoutAttachmentInput
+  originalDocument?: Prisma.OriginalDocumentMetadataCreateNestedOneWithoutAttachmentInput
+  audio?: Prisma.AudioMetadataCreateNestedOneWithoutAttachmentInput
+  originalAudio?: Prisma.OriginalAudioMetadataCreateNestedOneWithoutAttachmentInput
   imageGenOutput?: Prisma.ImageGenOutputCreateNestedOneWithoutAttachmentInput
   audioGenOutput?: Prisma.AudioGenOutputCreateNestedOneWithoutAttachmentInput
+  videoGenOutput?: Prisma.VideoGenOutputCreateNestedOneWithoutAttachmentInput
   messageBlock?: Prisma.MessageBlockCreateNestedOneWithoutAttachmentsInput
   inlineImageGenOutput?: Prisma.InlineImageGenOutputCreateNestedOneWithoutAttachmentInput
+  poster?: Prisma.PosterCreateNestedOneWithoutAttachmentInput
+  attBlocks?: Prisma.AttachmentBlockCreateNestedManyWithoutAttachmentInput
+  audioRefs?: Prisma.AudioRefCreateNestedManyWithoutAttachmentInput
+  videoRefs?: Prisma.VideoRefCreateNestedManyWithoutAttachmentInput
+  imageRefs?: Prisma.ImageRefCreateNestedManyWithoutAttachmentInput
+  documentRefs?: Prisma.DocumentRefCreateNestedManyWithoutAttachmentInput
+  keyframes?: Prisma.KeyframeCreateNestedManyWithoutAttachmentInput
 }
 
-export type AttachmentUncheckedCreateWithoutAudioInput = {
+export type AttachmentUncheckedCreateWithoutOriginalVideoInput = {
   id?: string
+  ordinal?: number
   conversationId?: string | null
   draftId?: string | null
   batchId?: string | null
@@ -2401,6 +4985,8 @@ export type AttachmentUncheckedCreateWithoutAudioInput = {
   compatStatus?: $Enums.CompatStatus | null
   compatReadyAt?: Date | string | null
   compatCdnUrl?: string | null
+  compatFilename?: string | null
+  compatSize?: bigint | number | null
   bucket: string
   key: string
   versionId?: string | null
@@ -2421,19 +5007,385 @@ export type AttachmentUncheckedCreateWithoutAudioInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   messageBlockId?: string | null
+  parentAttachmentId?: string | null
+  rootAttachmentId?: string | null
+  childAttachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutParentAttachmentInput
+  derivedAttachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutRootAttachmentInput
+  videoTrim?: Prisma.VideoTrimUncheckedCreateNestedOneWithoutAttachmentInput
   ttsJob?: Prisma.TTSJobUncheckedCreateNestedOneWithoutAttachmentInput
   providerLinks?: Prisma.AttachmentProviderUncheckedCreateNestedManyWithoutAttachmentInput
   providerStoreDocs?: Prisma.ProviderStoreDocumentUncheckedCreateNestedManyWithoutAttachmentInput
   userStoreDoc?: Prisma.UserStoreDocUncheckedCreateNestedOneWithoutAttachmentInput
   image?: Prisma.ImageMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalImage?: Prisma.OriginalImageMetadataUncheckedCreateNestedOneWithoutAttachmentInput
   video?: Prisma.VideoMetadataUncheckedCreateNestedOneWithoutAttachmentInput
   document?: Prisma.DocumentMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  audio?: Prisma.AudioMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalAudio?: Prisma.OriginalAudioMetadataUncheckedCreateNestedOneWithoutAttachmentInput
   imageGenOutput?: Prisma.ImageGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
   audioGenOutput?: Prisma.AudioGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  videoGenOutput?: Prisma.VideoGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
   inlineImageGenOutput?: Prisma.InlineImageGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  poster?: Prisma.PosterUncheckedCreateNestedOneWithoutAttachmentInput
+  attBlocks?: Prisma.AttachmentBlockUncheckedCreateNestedManyWithoutAttachmentInput
+  audioRefs?: Prisma.AudioRefUncheckedCreateNestedManyWithoutAttachmentInput
+  videoRefs?: Prisma.VideoRefUncheckedCreateNestedManyWithoutAttachmentInput
+  imageRefs?: Prisma.ImageRefUncheckedCreateNestedManyWithoutAttachmentInput
+  documentRefs?: Prisma.DocumentRefUncheckedCreateNestedManyWithoutAttachmentInput
+  keyframes?: Prisma.KeyframeUncheckedCreateNestedManyWithoutAttachmentInput
+}
+
+export type AttachmentCreateOrConnectWithoutOriginalVideoInput = {
+  where: Prisma.AttachmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.AttachmentCreateWithoutOriginalVideoInput, Prisma.AttachmentUncheckedCreateWithoutOriginalVideoInput>
+}
+
+export type AttachmentUpsertWithoutOriginalVideoInput = {
+  update: Prisma.XOR<Prisma.AttachmentUpdateWithoutOriginalVideoInput, Prisma.AttachmentUncheckedUpdateWithoutOriginalVideoInput>
+  create: Prisma.XOR<Prisma.AttachmentCreateWithoutOriginalVideoInput, Prisma.AttachmentUncheckedCreateWithoutOriginalVideoInput>
+  where?: Prisma.AttachmentWhereInput
+}
+
+export type AttachmentUpdateToOneWithWhereWithoutOriginalVideoInput = {
+  where?: Prisma.AttachmentWhereInput
+  data: Prisma.XOR<Prisma.AttachmentUpdateWithoutOriginalVideoInput, Prisma.AttachmentUncheckedUpdateWithoutOriginalVideoInput>
+}
+
+export type AttachmentUpdateWithoutOriginalVideoInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
+  draftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  generationGroupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seriesId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  s3ObjectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  origin?: Prisma.EnumAssetOriginFieldUpdateOperationsInput | $Enums.AssetOrigin
+  status?: Prisma.EnumAssetStatusFieldUpdateOperationsInput | $Enums.AssetStatus
+  uploadMethod?: Prisma.EnumUploadMethodFieldUpdateOperationsInput | $Enums.UploadMethod
+  assetType?: Prisma.EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
+  uploadDuration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publicUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  thumbnailKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatExt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatVersionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatS3ObjectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatStatus?: Prisma.NullableEnumCompatStatusFieldUpdateOperationsInput | $Enums.CompatStatus | null
+  compatReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  compatCdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatFilename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatSize?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  bucket?: Prisma.StringFieldUpdateOperationsInput | string
+  key?: Prisma.StringFieldUpdateOperationsInput | string
+  versionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.StringFieldUpdateOperationsInput | string
+  cacheControl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contentDisposition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contentEncoding?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  size?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  filename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  etag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checksumAlgo?: Prisma.EnumChecksumAlgoFieldUpdateOperationsInput | $Enums.ChecksumAlgo
+  checksumSha256?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  storageClass?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sseAlgorithm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  parentAttachment?: Prisma.AttachmentUpdateOneWithoutChildAttachmentsNestedInput
+  childAttachments?: Prisma.AttachmentUpdateManyWithoutParentAttachmentNestedInput
+  rootAttachment?: Prisma.AttachmentUpdateOneWithoutDerivedAttachmentsNestedInput
+  derivedAttachments?: Prisma.AttachmentUpdateManyWithoutRootAttachmentNestedInput
+  videoTrim?: Prisma.VideoTrimUpdateOneWithoutAttachmentNestedInput
+  ttsJob?: Prisma.TTSJobUpdateOneWithoutAttachmentNestedInput
+  conversation?: Prisma.ConversationUpdateOneWithoutAttachmentsNestedInput
+  message?: Prisma.MessageUpdateOneWithoutAttachmentsNestedInput
+  providerLinks?: Prisma.AttachmentProviderUpdateManyWithoutAttachmentNestedInput
+  providerStoreDocs?: Prisma.ProviderStoreDocumentUpdateManyWithoutAttachmentNestedInput
+  userStoreDoc?: Prisma.UserStoreDocUpdateOneWithoutAttachmentNestedInput
+  user?: Prisma.UserUpdateOneRequiredWithoutAttachmentsNestedInput
+  image?: Prisma.ImageMetadataUpdateOneWithoutAttachmentNestedInput
+  originalImage?: Prisma.OriginalImageMetadataUpdateOneWithoutAttachmentNestedInput
+  video?: Prisma.VideoMetadataUpdateOneWithoutAttachmentNestedInput
+  document?: Prisma.DocumentMetadataUpdateOneWithoutAttachmentNestedInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUpdateOneWithoutAttachmentNestedInput
+  audio?: Prisma.AudioMetadataUpdateOneWithoutAttachmentNestedInput
+  originalAudio?: Prisma.OriginalAudioMetadataUpdateOneWithoutAttachmentNestedInput
+  imageGenOutput?: Prisma.ImageGenOutputUpdateOneWithoutAttachmentNestedInput
+  audioGenOutput?: Prisma.AudioGenOutputUpdateOneWithoutAttachmentNestedInput
+  videoGenOutput?: Prisma.VideoGenOutputUpdateOneWithoutAttachmentNestedInput
+  messageBlock?: Prisma.MessageBlockUpdateOneWithoutAttachmentsNestedInput
+  inlineImageGenOutput?: Prisma.InlineImageGenOutputUpdateOneWithoutAttachmentNestedInput
+  poster?: Prisma.PosterUpdateOneWithoutAttachmentNestedInput
+  attBlocks?: Prisma.AttachmentBlockUpdateManyWithoutAttachmentNestedInput
+  audioRefs?: Prisma.AudioRefUpdateManyWithoutAttachmentNestedInput
+  videoRefs?: Prisma.VideoRefUpdateManyWithoutAttachmentNestedInput
+  imageRefs?: Prisma.ImageRefUpdateManyWithoutAttachmentNestedInput
+  documentRefs?: Prisma.DocumentRefUpdateManyWithoutAttachmentNestedInput
+  keyframes?: Prisma.KeyframeUpdateManyWithoutAttachmentNestedInput
+}
+
+export type AttachmentUncheckedUpdateWithoutOriginalVideoInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
+  conversationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  draftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  generationGroupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seriesId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  messageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  s3ObjectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  origin?: Prisma.EnumAssetOriginFieldUpdateOperationsInput | $Enums.AssetOrigin
+  status?: Prisma.EnumAssetStatusFieldUpdateOperationsInput | $Enums.AssetStatus
+  uploadMethod?: Prisma.EnumUploadMethodFieldUpdateOperationsInput | $Enums.UploadMethod
+  assetType?: Prisma.EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
+  uploadDuration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publicUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  thumbnailKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatExt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatVersionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatS3ObjectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatStatus?: Prisma.NullableEnumCompatStatusFieldUpdateOperationsInput | $Enums.CompatStatus | null
+  compatReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  compatCdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatFilename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatSize?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  bucket?: Prisma.StringFieldUpdateOperationsInput | string
+  key?: Prisma.StringFieldUpdateOperationsInput | string
+  versionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.StringFieldUpdateOperationsInput | string
+  cacheControl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contentDisposition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contentEncoding?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  size?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  filename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  etag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checksumAlgo?: Prisma.EnumChecksumAlgoFieldUpdateOperationsInput | $Enums.ChecksumAlgo
+  checksumSha256?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  storageClass?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sseAlgorithm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  messageBlockId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentAttachmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rootAttachmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  childAttachments?: Prisma.AttachmentUncheckedUpdateManyWithoutParentAttachmentNestedInput
+  derivedAttachments?: Prisma.AttachmentUncheckedUpdateManyWithoutRootAttachmentNestedInput
+  videoTrim?: Prisma.VideoTrimUncheckedUpdateOneWithoutAttachmentNestedInput
+  ttsJob?: Prisma.TTSJobUncheckedUpdateOneWithoutAttachmentNestedInput
+  providerLinks?: Prisma.AttachmentProviderUncheckedUpdateManyWithoutAttachmentNestedInput
+  providerStoreDocs?: Prisma.ProviderStoreDocumentUncheckedUpdateManyWithoutAttachmentNestedInput
+  userStoreDoc?: Prisma.UserStoreDocUncheckedUpdateOneWithoutAttachmentNestedInput
+  image?: Prisma.ImageMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalImage?: Prisma.OriginalImageMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  video?: Prisma.VideoMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  document?: Prisma.DocumentMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  audio?: Prisma.AudioMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalAudio?: Prisma.OriginalAudioMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  imageGenOutput?: Prisma.ImageGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  audioGenOutput?: Prisma.AudioGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  videoGenOutput?: Prisma.VideoGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  inlineImageGenOutput?: Prisma.InlineImageGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  poster?: Prisma.PosterUncheckedUpdateOneWithoutAttachmentNestedInput
+  attBlocks?: Prisma.AttachmentBlockUncheckedUpdateManyWithoutAttachmentNestedInput
+  audioRefs?: Prisma.AudioRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  videoRefs?: Prisma.VideoRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  imageRefs?: Prisma.ImageRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  documentRefs?: Prisma.DocumentRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  keyframes?: Prisma.KeyframeUncheckedUpdateManyWithoutAttachmentNestedInput
+}
+
+export type AttachmentCreateWithoutAudioInput = {
+  id?: string
+  ordinal?: number
+  draftId?: string | null
+  batchId?: string | null
+  generationGroupId?: string | null
+  seriesId?: string | null
+  s3ObjectId?: string | null
+  origin?: $Enums.AssetOrigin
+  status?: $Enums.AssetStatus
+  uploadMethod?: $Enums.UploadMethod
+  assetType?: $Enums.AssetType
+  uploadDuration?: number | null
+  cdnUrl?: string | null
+  publicUrl?: string | null
+  sourceUrl?: string | null
+  thumbnailKey?: string | null
+  compatMime?: string | null
+  compatExt?: string | null
+  compatVersionId?: string | null
+  compatKey?: string | null
+  compatS3ObjectId?: string | null
+  compatStatus?: $Enums.CompatStatus | null
+  compatReadyAt?: Date | string | null
+  compatCdnUrl?: string | null
+  compatFilename?: string | null
+  compatSize?: bigint | number | null
+  bucket: string
+  key: string
+  versionId?: string | null
+  region?: string
+  cacheControl?: string | null
+  contentDisposition?: string | null
+  contentEncoding?: string | null
+  expiresAt?: Date | string | null
+  size?: bigint | number | null
+  filename?: string | null
+  ext?: string | null
+  mime?: string | null
+  etag?: string | null
+  checksumAlgo?: $Enums.ChecksumAlgo
+  checksumSha256?: string | null
+  storageClass?: string | null
+  sseAlgorithm?: string | null
+  sseKmsKeyId?: string | null
+  s3LastModified?: Date | string | null
+  deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  parentAttachment?: Prisma.AttachmentCreateNestedOneWithoutChildAttachmentsInput
+  childAttachments?: Prisma.AttachmentCreateNestedManyWithoutParentAttachmentInput
+  rootAttachment?: Prisma.AttachmentCreateNestedOneWithoutDerivedAttachmentsInput
+  derivedAttachments?: Prisma.AttachmentCreateNestedManyWithoutRootAttachmentInput
+  videoTrim?: Prisma.VideoTrimCreateNestedOneWithoutAttachmentInput
+  ttsJob?: Prisma.TTSJobCreateNestedOneWithoutAttachmentInput
+  conversation?: Prisma.ConversationCreateNestedOneWithoutAttachmentsInput
+  message?: Prisma.MessageCreateNestedOneWithoutAttachmentsInput
+  providerLinks?: Prisma.AttachmentProviderCreateNestedManyWithoutAttachmentInput
+  providerStoreDocs?: Prisma.ProviderStoreDocumentCreateNestedManyWithoutAttachmentInput
+  userStoreDoc?: Prisma.UserStoreDocCreateNestedOneWithoutAttachmentInput
+  user: Prisma.UserCreateNestedOneWithoutAttachmentsInput
+  image?: Prisma.ImageMetadataCreateNestedOneWithoutAttachmentInput
+  originalImage?: Prisma.OriginalImageMetadataCreateNestedOneWithoutAttachmentInput
+  video?: Prisma.VideoMetadataCreateNestedOneWithoutAttachmentInput
+  originalVideo?: Prisma.OriginalVideoMetadataCreateNestedOneWithoutAttachmentInput
+  document?: Prisma.DocumentMetadataCreateNestedOneWithoutAttachmentInput
+  originalDocument?: Prisma.OriginalDocumentMetadataCreateNestedOneWithoutAttachmentInput
+  originalAudio?: Prisma.OriginalAudioMetadataCreateNestedOneWithoutAttachmentInput
+  imageGenOutput?: Prisma.ImageGenOutputCreateNestedOneWithoutAttachmentInput
+  audioGenOutput?: Prisma.AudioGenOutputCreateNestedOneWithoutAttachmentInput
+  videoGenOutput?: Prisma.VideoGenOutputCreateNestedOneWithoutAttachmentInput
+  messageBlock?: Prisma.MessageBlockCreateNestedOneWithoutAttachmentsInput
+  inlineImageGenOutput?: Prisma.InlineImageGenOutputCreateNestedOneWithoutAttachmentInput
+  poster?: Prisma.PosterCreateNestedOneWithoutAttachmentInput
+  attBlocks?: Prisma.AttachmentBlockCreateNestedManyWithoutAttachmentInput
+  audioRefs?: Prisma.AudioRefCreateNestedManyWithoutAttachmentInput
+  videoRefs?: Prisma.VideoRefCreateNestedManyWithoutAttachmentInput
+  imageRefs?: Prisma.ImageRefCreateNestedManyWithoutAttachmentInput
+  documentRefs?: Prisma.DocumentRefCreateNestedManyWithoutAttachmentInput
+  keyframes?: Prisma.KeyframeCreateNestedManyWithoutAttachmentInput
+}
+
+export type AttachmentUncheckedCreateWithoutAudioInput = {
+  id?: string
+  ordinal?: number
+  conversationId?: string | null
+  draftId?: string | null
+  batchId?: string | null
+  generationGroupId?: string | null
+  seriesId?: string | null
+  userId: string
+  messageId?: string | null
+  s3ObjectId?: string | null
+  origin?: $Enums.AssetOrigin
+  status?: $Enums.AssetStatus
+  uploadMethod?: $Enums.UploadMethod
+  assetType?: $Enums.AssetType
+  uploadDuration?: number | null
+  cdnUrl?: string | null
+  publicUrl?: string | null
+  sourceUrl?: string | null
+  thumbnailKey?: string | null
+  compatMime?: string | null
+  compatExt?: string | null
+  compatVersionId?: string | null
+  compatKey?: string | null
+  compatS3ObjectId?: string | null
+  compatStatus?: $Enums.CompatStatus | null
+  compatReadyAt?: Date | string | null
+  compatCdnUrl?: string | null
+  compatFilename?: string | null
+  compatSize?: bigint | number | null
+  bucket: string
+  key: string
+  versionId?: string | null
+  region?: string
+  cacheControl?: string | null
+  contentDisposition?: string | null
+  contentEncoding?: string | null
+  expiresAt?: Date | string | null
+  size?: bigint | number | null
+  filename?: string | null
+  ext?: string | null
+  mime?: string | null
+  etag?: string | null
+  checksumAlgo?: $Enums.ChecksumAlgo
+  checksumSha256?: string | null
+  storageClass?: string | null
+  sseAlgorithm?: string | null
+  sseKmsKeyId?: string | null
+  s3LastModified?: Date | string | null
+  deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  messageBlockId?: string | null
+  parentAttachmentId?: string | null
+  rootAttachmentId?: string | null
+  childAttachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutParentAttachmentInput
+  derivedAttachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutRootAttachmentInput
+  videoTrim?: Prisma.VideoTrimUncheckedCreateNestedOneWithoutAttachmentInput
+  ttsJob?: Prisma.TTSJobUncheckedCreateNestedOneWithoutAttachmentInput
+  providerLinks?: Prisma.AttachmentProviderUncheckedCreateNestedManyWithoutAttachmentInput
+  providerStoreDocs?: Prisma.ProviderStoreDocumentUncheckedCreateNestedManyWithoutAttachmentInput
+  userStoreDoc?: Prisma.UserStoreDocUncheckedCreateNestedOneWithoutAttachmentInput
+  image?: Prisma.ImageMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalImage?: Prisma.OriginalImageMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  video?: Prisma.VideoMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalVideo?: Prisma.OriginalVideoMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  document?: Prisma.DocumentMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalAudio?: Prisma.OriginalAudioMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  imageGenOutput?: Prisma.ImageGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  audioGenOutput?: Prisma.AudioGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  videoGenOutput?: Prisma.VideoGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  inlineImageGenOutput?: Prisma.InlineImageGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  poster?: Prisma.PosterUncheckedCreateNestedOneWithoutAttachmentInput
+  attBlocks?: Prisma.AttachmentBlockUncheckedCreateNestedManyWithoutAttachmentInput
+  audioRefs?: Prisma.AudioRefUncheckedCreateNestedManyWithoutAttachmentInput
+  videoRefs?: Prisma.VideoRefUncheckedCreateNestedManyWithoutAttachmentInput
+  imageRefs?: Prisma.ImageRefUncheckedCreateNestedManyWithoutAttachmentInput
+  documentRefs?: Prisma.DocumentRefUncheckedCreateNestedManyWithoutAttachmentInput
+  keyframes?: Prisma.KeyframeUncheckedCreateNestedManyWithoutAttachmentInput
 }
 
 export type AttachmentCreateOrConnectWithoutAudioInput = {
@@ -2454,6 +5406,7 @@ export type AttachmentUpdateToOneWithWhereWithoutAudioInput = {
 
 export type AttachmentUpdateWithoutAudioInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
   draftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   generationGroupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2463,7 +5416,7 @@ export type AttachmentUpdateWithoutAudioInput = {
   status?: Prisma.EnumAssetStatusFieldUpdateOperationsInput | $Enums.AssetStatus
   uploadMethod?: Prisma.EnumUploadMethodFieldUpdateOperationsInput | $Enums.UploadMethod
   assetType?: Prisma.EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
-  uploadDuration?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  uploadDuration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   publicUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2476,6 +5429,8 @@ export type AttachmentUpdateWithoutAudioInput = {
   compatStatus?: Prisma.NullableEnumCompatStatusFieldUpdateOperationsInput | $Enums.CompatStatus | null
   compatReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   compatCdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatFilename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatSize?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   bucket?: Prisma.StringFieldUpdateOperationsInput | string
   key?: Prisma.StringFieldUpdateOperationsInput | string
   versionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2496,8 +5451,14 @@ export type AttachmentUpdateWithoutAudioInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  parentAttachment?: Prisma.AttachmentUpdateOneWithoutChildAttachmentsNestedInput
+  childAttachments?: Prisma.AttachmentUpdateManyWithoutParentAttachmentNestedInput
+  rootAttachment?: Prisma.AttachmentUpdateOneWithoutDerivedAttachmentsNestedInput
+  derivedAttachments?: Prisma.AttachmentUpdateManyWithoutRootAttachmentNestedInput
+  videoTrim?: Prisma.VideoTrimUpdateOneWithoutAttachmentNestedInput
   ttsJob?: Prisma.TTSJobUpdateOneWithoutAttachmentNestedInput
   conversation?: Prisma.ConversationUpdateOneWithoutAttachmentsNestedInput
   message?: Prisma.MessageUpdateOneWithoutAttachmentsNestedInput
@@ -2506,16 +5467,29 @@ export type AttachmentUpdateWithoutAudioInput = {
   userStoreDoc?: Prisma.UserStoreDocUpdateOneWithoutAttachmentNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutAttachmentsNestedInput
   image?: Prisma.ImageMetadataUpdateOneWithoutAttachmentNestedInput
+  originalImage?: Prisma.OriginalImageMetadataUpdateOneWithoutAttachmentNestedInput
   video?: Prisma.VideoMetadataUpdateOneWithoutAttachmentNestedInput
+  originalVideo?: Prisma.OriginalVideoMetadataUpdateOneWithoutAttachmentNestedInput
   document?: Prisma.DocumentMetadataUpdateOneWithoutAttachmentNestedInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUpdateOneWithoutAttachmentNestedInput
+  originalAudio?: Prisma.OriginalAudioMetadataUpdateOneWithoutAttachmentNestedInput
   imageGenOutput?: Prisma.ImageGenOutputUpdateOneWithoutAttachmentNestedInput
   audioGenOutput?: Prisma.AudioGenOutputUpdateOneWithoutAttachmentNestedInput
+  videoGenOutput?: Prisma.VideoGenOutputUpdateOneWithoutAttachmentNestedInput
   messageBlock?: Prisma.MessageBlockUpdateOneWithoutAttachmentsNestedInput
   inlineImageGenOutput?: Prisma.InlineImageGenOutputUpdateOneWithoutAttachmentNestedInput
+  poster?: Prisma.PosterUpdateOneWithoutAttachmentNestedInput
+  attBlocks?: Prisma.AttachmentBlockUpdateManyWithoutAttachmentNestedInput
+  audioRefs?: Prisma.AudioRefUpdateManyWithoutAttachmentNestedInput
+  videoRefs?: Prisma.VideoRefUpdateManyWithoutAttachmentNestedInput
+  imageRefs?: Prisma.ImageRefUpdateManyWithoutAttachmentNestedInput
+  documentRefs?: Prisma.DocumentRefUpdateManyWithoutAttachmentNestedInput
+  keyframes?: Prisma.KeyframeUpdateManyWithoutAttachmentNestedInput
 }
 
 export type AttachmentUncheckedUpdateWithoutAudioInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
   conversationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   draftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2528,7 +5502,7 @@ export type AttachmentUncheckedUpdateWithoutAudioInput = {
   status?: Prisma.EnumAssetStatusFieldUpdateOperationsInput | $Enums.AssetStatus
   uploadMethod?: Prisma.EnumUploadMethodFieldUpdateOperationsInput | $Enums.UploadMethod
   assetType?: Prisma.EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
-  uploadDuration?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  uploadDuration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   publicUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2541,6 +5515,8 @@ export type AttachmentUncheckedUpdateWithoutAudioInput = {
   compatStatus?: Prisma.NullableEnumCompatStatusFieldUpdateOperationsInput | $Enums.CompatStatus | null
   compatReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   compatCdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatFilename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatSize?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   bucket?: Prisma.StringFieldUpdateOperationsInput | string
   key?: Prisma.StringFieldUpdateOperationsInput | string
   versionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2561,23 +5537,42 @@ export type AttachmentUncheckedUpdateWithoutAudioInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   messageBlockId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentAttachmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rootAttachmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  childAttachments?: Prisma.AttachmentUncheckedUpdateManyWithoutParentAttachmentNestedInput
+  derivedAttachments?: Prisma.AttachmentUncheckedUpdateManyWithoutRootAttachmentNestedInput
+  videoTrim?: Prisma.VideoTrimUncheckedUpdateOneWithoutAttachmentNestedInput
   ttsJob?: Prisma.TTSJobUncheckedUpdateOneWithoutAttachmentNestedInput
   providerLinks?: Prisma.AttachmentProviderUncheckedUpdateManyWithoutAttachmentNestedInput
   providerStoreDocs?: Prisma.ProviderStoreDocumentUncheckedUpdateManyWithoutAttachmentNestedInput
   userStoreDoc?: Prisma.UserStoreDocUncheckedUpdateOneWithoutAttachmentNestedInput
   image?: Prisma.ImageMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalImage?: Prisma.OriginalImageMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
   video?: Prisma.VideoMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalVideo?: Prisma.OriginalVideoMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
   document?: Prisma.DocumentMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalAudio?: Prisma.OriginalAudioMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
   imageGenOutput?: Prisma.ImageGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
   audioGenOutput?: Prisma.AudioGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  videoGenOutput?: Prisma.VideoGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
   inlineImageGenOutput?: Prisma.InlineImageGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  poster?: Prisma.PosterUncheckedUpdateOneWithoutAttachmentNestedInput
+  attBlocks?: Prisma.AttachmentBlockUncheckedUpdateManyWithoutAttachmentNestedInput
+  audioRefs?: Prisma.AudioRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  videoRefs?: Prisma.VideoRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  imageRefs?: Prisma.ImageRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  documentRefs?: Prisma.DocumentRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  keyframes?: Prisma.KeyframeUncheckedUpdateManyWithoutAttachmentNestedInput
 }
 
-export type AttachmentCreateWithoutDocumentInput = {
+export type AttachmentCreateWithoutOriginalAudioInput = {
   id?: string
+  ordinal?: number
   draftId?: string | null
   batchId?: string | null
   generationGroupId?: string | null
@@ -2600,6 +5595,8 @@ export type AttachmentCreateWithoutDocumentInput = {
   compatStatus?: $Enums.CompatStatus | null
   compatReadyAt?: Date | string | null
   compatCdnUrl?: string | null
+  compatFilename?: string | null
+  compatSize?: bigint | number | null
   bucket: string
   key: string
   versionId?: string | null
@@ -2620,8 +5617,14 @@ export type AttachmentCreateWithoutDocumentInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  parentAttachment?: Prisma.AttachmentCreateNestedOneWithoutChildAttachmentsInput
+  childAttachments?: Prisma.AttachmentCreateNestedManyWithoutParentAttachmentInput
+  rootAttachment?: Prisma.AttachmentCreateNestedOneWithoutDerivedAttachmentsInput
+  derivedAttachments?: Prisma.AttachmentCreateNestedManyWithoutRootAttachmentInput
+  videoTrim?: Prisma.VideoTrimCreateNestedOneWithoutAttachmentInput
   ttsJob?: Prisma.TTSJobCreateNestedOneWithoutAttachmentInput
   conversation?: Prisma.ConversationCreateNestedOneWithoutAttachmentsInput
   message?: Prisma.MessageCreateNestedOneWithoutAttachmentsInput
@@ -2630,16 +5633,29 @@ export type AttachmentCreateWithoutDocumentInput = {
   userStoreDoc?: Prisma.UserStoreDocCreateNestedOneWithoutAttachmentInput
   user: Prisma.UserCreateNestedOneWithoutAttachmentsInput
   image?: Prisma.ImageMetadataCreateNestedOneWithoutAttachmentInput
+  originalImage?: Prisma.OriginalImageMetadataCreateNestedOneWithoutAttachmentInput
   video?: Prisma.VideoMetadataCreateNestedOneWithoutAttachmentInput
+  originalVideo?: Prisma.OriginalVideoMetadataCreateNestedOneWithoutAttachmentInput
+  document?: Prisma.DocumentMetadataCreateNestedOneWithoutAttachmentInput
+  originalDocument?: Prisma.OriginalDocumentMetadataCreateNestedOneWithoutAttachmentInput
   audio?: Prisma.AudioMetadataCreateNestedOneWithoutAttachmentInput
   imageGenOutput?: Prisma.ImageGenOutputCreateNestedOneWithoutAttachmentInput
   audioGenOutput?: Prisma.AudioGenOutputCreateNestedOneWithoutAttachmentInput
+  videoGenOutput?: Prisma.VideoGenOutputCreateNestedOneWithoutAttachmentInput
   messageBlock?: Prisma.MessageBlockCreateNestedOneWithoutAttachmentsInput
   inlineImageGenOutput?: Prisma.InlineImageGenOutputCreateNestedOneWithoutAttachmentInput
+  poster?: Prisma.PosterCreateNestedOneWithoutAttachmentInput
+  attBlocks?: Prisma.AttachmentBlockCreateNestedManyWithoutAttachmentInput
+  audioRefs?: Prisma.AudioRefCreateNestedManyWithoutAttachmentInput
+  videoRefs?: Prisma.VideoRefCreateNestedManyWithoutAttachmentInput
+  imageRefs?: Prisma.ImageRefCreateNestedManyWithoutAttachmentInput
+  documentRefs?: Prisma.DocumentRefCreateNestedManyWithoutAttachmentInput
+  keyframes?: Prisma.KeyframeCreateNestedManyWithoutAttachmentInput
 }
 
-export type AttachmentUncheckedCreateWithoutDocumentInput = {
+export type AttachmentUncheckedCreateWithoutOriginalAudioInput = {
   id?: string
+  ordinal?: number
   conversationId?: string | null
   draftId?: string | null
   batchId?: string | null
@@ -2665,6 +5681,8 @@ export type AttachmentUncheckedCreateWithoutDocumentInput = {
   compatStatus?: $Enums.CompatStatus | null
   compatReadyAt?: Date | string | null
   compatCdnUrl?: string | null
+  compatFilename?: string | null
+  compatSize?: bigint | number | null
   bucket: string
   key: string
   versionId?: string | null
@@ -2685,19 +5703,385 @@ export type AttachmentUncheckedCreateWithoutDocumentInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   messageBlockId?: string | null
+  parentAttachmentId?: string | null
+  rootAttachmentId?: string | null
+  childAttachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutParentAttachmentInput
+  derivedAttachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutRootAttachmentInput
+  videoTrim?: Prisma.VideoTrimUncheckedCreateNestedOneWithoutAttachmentInput
   ttsJob?: Prisma.TTSJobUncheckedCreateNestedOneWithoutAttachmentInput
   providerLinks?: Prisma.AttachmentProviderUncheckedCreateNestedManyWithoutAttachmentInput
   providerStoreDocs?: Prisma.ProviderStoreDocumentUncheckedCreateNestedManyWithoutAttachmentInput
   userStoreDoc?: Prisma.UserStoreDocUncheckedCreateNestedOneWithoutAttachmentInput
   image?: Prisma.ImageMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalImage?: Prisma.OriginalImageMetadataUncheckedCreateNestedOneWithoutAttachmentInput
   video?: Prisma.VideoMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalVideo?: Prisma.OriginalVideoMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  document?: Prisma.DocumentMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUncheckedCreateNestedOneWithoutAttachmentInput
   audio?: Prisma.AudioMetadataUncheckedCreateNestedOneWithoutAttachmentInput
   imageGenOutput?: Prisma.ImageGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
   audioGenOutput?: Prisma.AudioGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  videoGenOutput?: Prisma.VideoGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
   inlineImageGenOutput?: Prisma.InlineImageGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  poster?: Prisma.PosterUncheckedCreateNestedOneWithoutAttachmentInput
+  attBlocks?: Prisma.AttachmentBlockUncheckedCreateNestedManyWithoutAttachmentInput
+  audioRefs?: Prisma.AudioRefUncheckedCreateNestedManyWithoutAttachmentInput
+  videoRefs?: Prisma.VideoRefUncheckedCreateNestedManyWithoutAttachmentInput
+  imageRefs?: Prisma.ImageRefUncheckedCreateNestedManyWithoutAttachmentInput
+  documentRefs?: Prisma.DocumentRefUncheckedCreateNestedManyWithoutAttachmentInput
+  keyframes?: Prisma.KeyframeUncheckedCreateNestedManyWithoutAttachmentInput
+}
+
+export type AttachmentCreateOrConnectWithoutOriginalAudioInput = {
+  where: Prisma.AttachmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.AttachmentCreateWithoutOriginalAudioInput, Prisma.AttachmentUncheckedCreateWithoutOriginalAudioInput>
+}
+
+export type AttachmentUpsertWithoutOriginalAudioInput = {
+  update: Prisma.XOR<Prisma.AttachmentUpdateWithoutOriginalAudioInput, Prisma.AttachmentUncheckedUpdateWithoutOriginalAudioInput>
+  create: Prisma.XOR<Prisma.AttachmentCreateWithoutOriginalAudioInput, Prisma.AttachmentUncheckedCreateWithoutOriginalAudioInput>
+  where?: Prisma.AttachmentWhereInput
+}
+
+export type AttachmentUpdateToOneWithWhereWithoutOriginalAudioInput = {
+  where?: Prisma.AttachmentWhereInput
+  data: Prisma.XOR<Prisma.AttachmentUpdateWithoutOriginalAudioInput, Prisma.AttachmentUncheckedUpdateWithoutOriginalAudioInput>
+}
+
+export type AttachmentUpdateWithoutOriginalAudioInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
+  draftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  generationGroupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seriesId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  s3ObjectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  origin?: Prisma.EnumAssetOriginFieldUpdateOperationsInput | $Enums.AssetOrigin
+  status?: Prisma.EnumAssetStatusFieldUpdateOperationsInput | $Enums.AssetStatus
+  uploadMethod?: Prisma.EnumUploadMethodFieldUpdateOperationsInput | $Enums.UploadMethod
+  assetType?: Prisma.EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
+  uploadDuration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publicUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  thumbnailKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatExt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatVersionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatS3ObjectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatStatus?: Prisma.NullableEnumCompatStatusFieldUpdateOperationsInput | $Enums.CompatStatus | null
+  compatReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  compatCdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatFilename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatSize?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  bucket?: Prisma.StringFieldUpdateOperationsInput | string
+  key?: Prisma.StringFieldUpdateOperationsInput | string
+  versionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.StringFieldUpdateOperationsInput | string
+  cacheControl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contentDisposition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contentEncoding?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  size?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  filename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  etag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checksumAlgo?: Prisma.EnumChecksumAlgoFieldUpdateOperationsInput | $Enums.ChecksumAlgo
+  checksumSha256?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  storageClass?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sseAlgorithm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  parentAttachment?: Prisma.AttachmentUpdateOneWithoutChildAttachmentsNestedInput
+  childAttachments?: Prisma.AttachmentUpdateManyWithoutParentAttachmentNestedInput
+  rootAttachment?: Prisma.AttachmentUpdateOneWithoutDerivedAttachmentsNestedInput
+  derivedAttachments?: Prisma.AttachmentUpdateManyWithoutRootAttachmentNestedInput
+  videoTrim?: Prisma.VideoTrimUpdateOneWithoutAttachmentNestedInput
+  ttsJob?: Prisma.TTSJobUpdateOneWithoutAttachmentNestedInput
+  conversation?: Prisma.ConversationUpdateOneWithoutAttachmentsNestedInput
+  message?: Prisma.MessageUpdateOneWithoutAttachmentsNestedInput
+  providerLinks?: Prisma.AttachmentProviderUpdateManyWithoutAttachmentNestedInput
+  providerStoreDocs?: Prisma.ProviderStoreDocumentUpdateManyWithoutAttachmentNestedInput
+  userStoreDoc?: Prisma.UserStoreDocUpdateOneWithoutAttachmentNestedInput
+  user?: Prisma.UserUpdateOneRequiredWithoutAttachmentsNestedInput
+  image?: Prisma.ImageMetadataUpdateOneWithoutAttachmentNestedInput
+  originalImage?: Prisma.OriginalImageMetadataUpdateOneWithoutAttachmentNestedInput
+  video?: Prisma.VideoMetadataUpdateOneWithoutAttachmentNestedInput
+  originalVideo?: Prisma.OriginalVideoMetadataUpdateOneWithoutAttachmentNestedInput
+  document?: Prisma.DocumentMetadataUpdateOneWithoutAttachmentNestedInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUpdateOneWithoutAttachmentNestedInput
+  audio?: Prisma.AudioMetadataUpdateOneWithoutAttachmentNestedInput
+  imageGenOutput?: Prisma.ImageGenOutputUpdateOneWithoutAttachmentNestedInput
+  audioGenOutput?: Prisma.AudioGenOutputUpdateOneWithoutAttachmentNestedInput
+  videoGenOutput?: Prisma.VideoGenOutputUpdateOneWithoutAttachmentNestedInput
+  messageBlock?: Prisma.MessageBlockUpdateOneWithoutAttachmentsNestedInput
+  inlineImageGenOutput?: Prisma.InlineImageGenOutputUpdateOneWithoutAttachmentNestedInput
+  poster?: Prisma.PosterUpdateOneWithoutAttachmentNestedInput
+  attBlocks?: Prisma.AttachmentBlockUpdateManyWithoutAttachmentNestedInput
+  audioRefs?: Prisma.AudioRefUpdateManyWithoutAttachmentNestedInput
+  videoRefs?: Prisma.VideoRefUpdateManyWithoutAttachmentNestedInput
+  imageRefs?: Prisma.ImageRefUpdateManyWithoutAttachmentNestedInput
+  documentRefs?: Prisma.DocumentRefUpdateManyWithoutAttachmentNestedInput
+  keyframes?: Prisma.KeyframeUpdateManyWithoutAttachmentNestedInput
+}
+
+export type AttachmentUncheckedUpdateWithoutOriginalAudioInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
+  conversationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  draftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  generationGroupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seriesId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  messageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  s3ObjectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  origin?: Prisma.EnumAssetOriginFieldUpdateOperationsInput | $Enums.AssetOrigin
+  status?: Prisma.EnumAssetStatusFieldUpdateOperationsInput | $Enums.AssetStatus
+  uploadMethod?: Prisma.EnumUploadMethodFieldUpdateOperationsInput | $Enums.UploadMethod
+  assetType?: Prisma.EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
+  uploadDuration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publicUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  thumbnailKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatExt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatVersionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatS3ObjectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatStatus?: Prisma.NullableEnumCompatStatusFieldUpdateOperationsInput | $Enums.CompatStatus | null
+  compatReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  compatCdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatFilename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatSize?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  bucket?: Prisma.StringFieldUpdateOperationsInput | string
+  key?: Prisma.StringFieldUpdateOperationsInput | string
+  versionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.StringFieldUpdateOperationsInput | string
+  cacheControl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contentDisposition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contentEncoding?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  size?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  filename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  etag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checksumAlgo?: Prisma.EnumChecksumAlgoFieldUpdateOperationsInput | $Enums.ChecksumAlgo
+  checksumSha256?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  storageClass?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sseAlgorithm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  messageBlockId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentAttachmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rootAttachmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  childAttachments?: Prisma.AttachmentUncheckedUpdateManyWithoutParentAttachmentNestedInput
+  derivedAttachments?: Prisma.AttachmentUncheckedUpdateManyWithoutRootAttachmentNestedInput
+  videoTrim?: Prisma.VideoTrimUncheckedUpdateOneWithoutAttachmentNestedInput
+  ttsJob?: Prisma.TTSJobUncheckedUpdateOneWithoutAttachmentNestedInput
+  providerLinks?: Prisma.AttachmentProviderUncheckedUpdateManyWithoutAttachmentNestedInput
+  providerStoreDocs?: Prisma.ProviderStoreDocumentUncheckedUpdateManyWithoutAttachmentNestedInput
+  userStoreDoc?: Prisma.UserStoreDocUncheckedUpdateOneWithoutAttachmentNestedInput
+  image?: Prisma.ImageMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalImage?: Prisma.OriginalImageMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  video?: Prisma.VideoMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalVideo?: Prisma.OriginalVideoMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  document?: Prisma.DocumentMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  audio?: Prisma.AudioMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  imageGenOutput?: Prisma.ImageGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  audioGenOutput?: Prisma.AudioGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  videoGenOutput?: Prisma.VideoGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  inlineImageGenOutput?: Prisma.InlineImageGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  poster?: Prisma.PosterUncheckedUpdateOneWithoutAttachmentNestedInput
+  attBlocks?: Prisma.AttachmentBlockUncheckedUpdateManyWithoutAttachmentNestedInput
+  audioRefs?: Prisma.AudioRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  videoRefs?: Prisma.VideoRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  imageRefs?: Prisma.ImageRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  documentRefs?: Prisma.DocumentRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  keyframes?: Prisma.KeyframeUncheckedUpdateManyWithoutAttachmentNestedInput
+}
+
+export type AttachmentCreateWithoutDocumentInput = {
+  id?: string
+  ordinal?: number
+  draftId?: string | null
+  batchId?: string | null
+  generationGroupId?: string | null
+  seriesId?: string | null
+  s3ObjectId?: string | null
+  origin?: $Enums.AssetOrigin
+  status?: $Enums.AssetStatus
+  uploadMethod?: $Enums.UploadMethod
+  assetType?: $Enums.AssetType
+  uploadDuration?: number | null
+  cdnUrl?: string | null
+  publicUrl?: string | null
+  sourceUrl?: string | null
+  thumbnailKey?: string | null
+  compatMime?: string | null
+  compatExt?: string | null
+  compatVersionId?: string | null
+  compatKey?: string | null
+  compatS3ObjectId?: string | null
+  compatStatus?: $Enums.CompatStatus | null
+  compatReadyAt?: Date | string | null
+  compatCdnUrl?: string | null
+  compatFilename?: string | null
+  compatSize?: bigint | number | null
+  bucket: string
+  key: string
+  versionId?: string | null
+  region?: string
+  cacheControl?: string | null
+  contentDisposition?: string | null
+  contentEncoding?: string | null
+  expiresAt?: Date | string | null
+  size?: bigint | number | null
+  filename?: string | null
+  ext?: string | null
+  mime?: string | null
+  etag?: string | null
+  checksumAlgo?: $Enums.ChecksumAlgo
+  checksumSha256?: string | null
+  storageClass?: string | null
+  sseAlgorithm?: string | null
+  sseKmsKeyId?: string | null
+  s3LastModified?: Date | string | null
+  deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  parentAttachment?: Prisma.AttachmentCreateNestedOneWithoutChildAttachmentsInput
+  childAttachments?: Prisma.AttachmentCreateNestedManyWithoutParentAttachmentInput
+  rootAttachment?: Prisma.AttachmentCreateNestedOneWithoutDerivedAttachmentsInput
+  derivedAttachments?: Prisma.AttachmentCreateNestedManyWithoutRootAttachmentInput
+  videoTrim?: Prisma.VideoTrimCreateNestedOneWithoutAttachmentInput
+  ttsJob?: Prisma.TTSJobCreateNestedOneWithoutAttachmentInput
+  conversation?: Prisma.ConversationCreateNestedOneWithoutAttachmentsInput
+  message?: Prisma.MessageCreateNestedOneWithoutAttachmentsInput
+  providerLinks?: Prisma.AttachmentProviderCreateNestedManyWithoutAttachmentInput
+  providerStoreDocs?: Prisma.ProviderStoreDocumentCreateNestedManyWithoutAttachmentInput
+  userStoreDoc?: Prisma.UserStoreDocCreateNestedOneWithoutAttachmentInput
+  user: Prisma.UserCreateNestedOneWithoutAttachmentsInput
+  image?: Prisma.ImageMetadataCreateNestedOneWithoutAttachmentInput
+  originalImage?: Prisma.OriginalImageMetadataCreateNestedOneWithoutAttachmentInput
+  video?: Prisma.VideoMetadataCreateNestedOneWithoutAttachmentInput
+  originalVideo?: Prisma.OriginalVideoMetadataCreateNestedOneWithoutAttachmentInput
+  originalDocument?: Prisma.OriginalDocumentMetadataCreateNestedOneWithoutAttachmentInput
+  audio?: Prisma.AudioMetadataCreateNestedOneWithoutAttachmentInput
+  originalAudio?: Prisma.OriginalAudioMetadataCreateNestedOneWithoutAttachmentInput
+  imageGenOutput?: Prisma.ImageGenOutputCreateNestedOneWithoutAttachmentInput
+  audioGenOutput?: Prisma.AudioGenOutputCreateNestedOneWithoutAttachmentInput
+  videoGenOutput?: Prisma.VideoGenOutputCreateNestedOneWithoutAttachmentInput
+  messageBlock?: Prisma.MessageBlockCreateNestedOneWithoutAttachmentsInput
+  inlineImageGenOutput?: Prisma.InlineImageGenOutputCreateNestedOneWithoutAttachmentInput
+  poster?: Prisma.PosterCreateNestedOneWithoutAttachmentInput
+  attBlocks?: Prisma.AttachmentBlockCreateNestedManyWithoutAttachmentInput
+  audioRefs?: Prisma.AudioRefCreateNestedManyWithoutAttachmentInput
+  videoRefs?: Prisma.VideoRefCreateNestedManyWithoutAttachmentInput
+  imageRefs?: Prisma.ImageRefCreateNestedManyWithoutAttachmentInput
+  documentRefs?: Prisma.DocumentRefCreateNestedManyWithoutAttachmentInput
+  keyframes?: Prisma.KeyframeCreateNestedManyWithoutAttachmentInput
+}
+
+export type AttachmentUncheckedCreateWithoutDocumentInput = {
+  id?: string
+  ordinal?: number
+  conversationId?: string | null
+  draftId?: string | null
+  batchId?: string | null
+  generationGroupId?: string | null
+  seriesId?: string | null
+  userId: string
+  messageId?: string | null
+  s3ObjectId?: string | null
+  origin?: $Enums.AssetOrigin
+  status?: $Enums.AssetStatus
+  uploadMethod?: $Enums.UploadMethod
+  assetType?: $Enums.AssetType
+  uploadDuration?: number | null
+  cdnUrl?: string | null
+  publicUrl?: string | null
+  sourceUrl?: string | null
+  thumbnailKey?: string | null
+  compatMime?: string | null
+  compatExt?: string | null
+  compatVersionId?: string | null
+  compatKey?: string | null
+  compatS3ObjectId?: string | null
+  compatStatus?: $Enums.CompatStatus | null
+  compatReadyAt?: Date | string | null
+  compatCdnUrl?: string | null
+  compatFilename?: string | null
+  compatSize?: bigint | number | null
+  bucket: string
+  key: string
+  versionId?: string | null
+  region?: string
+  cacheControl?: string | null
+  contentDisposition?: string | null
+  contentEncoding?: string | null
+  expiresAt?: Date | string | null
+  size?: bigint | number | null
+  filename?: string | null
+  ext?: string | null
+  mime?: string | null
+  etag?: string | null
+  checksumAlgo?: $Enums.ChecksumAlgo
+  checksumSha256?: string | null
+  storageClass?: string | null
+  sseAlgorithm?: string | null
+  sseKmsKeyId?: string | null
+  s3LastModified?: Date | string | null
+  deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  messageBlockId?: string | null
+  parentAttachmentId?: string | null
+  rootAttachmentId?: string | null
+  childAttachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutParentAttachmentInput
+  derivedAttachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutRootAttachmentInput
+  videoTrim?: Prisma.VideoTrimUncheckedCreateNestedOneWithoutAttachmentInput
+  ttsJob?: Prisma.TTSJobUncheckedCreateNestedOneWithoutAttachmentInput
+  providerLinks?: Prisma.AttachmentProviderUncheckedCreateNestedManyWithoutAttachmentInput
+  providerStoreDocs?: Prisma.ProviderStoreDocumentUncheckedCreateNestedManyWithoutAttachmentInput
+  userStoreDoc?: Prisma.UserStoreDocUncheckedCreateNestedOneWithoutAttachmentInput
+  image?: Prisma.ImageMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalImage?: Prisma.OriginalImageMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  video?: Prisma.VideoMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalVideo?: Prisma.OriginalVideoMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  audio?: Prisma.AudioMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalAudio?: Prisma.OriginalAudioMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  imageGenOutput?: Prisma.ImageGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  audioGenOutput?: Prisma.AudioGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  videoGenOutput?: Prisma.VideoGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  inlineImageGenOutput?: Prisma.InlineImageGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  poster?: Prisma.PosterUncheckedCreateNestedOneWithoutAttachmentInput
+  attBlocks?: Prisma.AttachmentBlockUncheckedCreateNestedManyWithoutAttachmentInput
+  audioRefs?: Prisma.AudioRefUncheckedCreateNestedManyWithoutAttachmentInput
+  videoRefs?: Prisma.VideoRefUncheckedCreateNestedManyWithoutAttachmentInput
+  imageRefs?: Prisma.ImageRefUncheckedCreateNestedManyWithoutAttachmentInput
+  documentRefs?: Prisma.DocumentRefUncheckedCreateNestedManyWithoutAttachmentInput
+  keyframes?: Prisma.KeyframeUncheckedCreateNestedManyWithoutAttachmentInput
 }
 
 export type AttachmentCreateOrConnectWithoutDocumentInput = {
@@ -2718,6 +6102,7 @@ export type AttachmentUpdateToOneWithWhereWithoutDocumentInput = {
 
 export type AttachmentUpdateWithoutDocumentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
   draftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   generationGroupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2727,7 +6112,7 @@ export type AttachmentUpdateWithoutDocumentInput = {
   status?: Prisma.EnumAssetStatusFieldUpdateOperationsInput | $Enums.AssetStatus
   uploadMethod?: Prisma.EnumUploadMethodFieldUpdateOperationsInput | $Enums.UploadMethod
   assetType?: Prisma.EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
-  uploadDuration?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  uploadDuration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   publicUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2740,6 +6125,8 @@ export type AttachmentUpdateWithoutDocumentInput = {
   compatStatus?: Prisma.NullableEnumCompatStatusFieldUpdateOperationsInput | $Enums.CompatStatus | null
   compatReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   compatCdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatFilename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatSize?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   bucket?: Prisma.StringFieldUpdateOperationsInput | string
   key?: Prisma.StringFieldUpdateOperationsInput | string
   versionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2760,8 +6147,14 @@ export type AttachmentUpdateWithoutDocumentInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  parentAttachment?: Prisma.AttachmentUpdateOneWithoutChildAttachmentsNestedInput
+  childAttachments?: Prisma.AttachmentUpdateManyWithoutParentAttachmentNestedInput
+  rootAttachment?: Prisma.AttachmentUpdateOneWithoutDerivedAttachmentsNestedInput
+  derivedAttachments?: Prisma.AttachmentUpdateManyWithoutRootAttachmentNestedInput
+  videoTrim?: Prisma.VideoTrimUpdateOneWithoutAttachmentNestedInput
   ttsJob?: Prisma.TTSJobUpdateOneWithoutAttachmentNestedInput
   conversation?: Prisma.ConversationUpdateOneWithoutAttachmentsNestedInput
   message?: Prisma.MessageUpdateOneWithoutAttachmentsNestedInput
@@ -2770,16 +6163,29 @@ export type AttachmentUpdateWithoutDocumentInput = {
   userStoreDoc?: Prisma.UserStoreDocUpdateOneWithoutAttachmentNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutAttachmentsNestedInput
   image?: Prisma.ImageMetadataUpdateOneWithoutAttachmentNestedInput
+  originalImage?: Prisma.OriginalImageMetadataUpdateOneWithoutAttachmentNestedInput
   video?: Prisma.VideoMetadataUpdateOneWithoutAttachmentNestedInput
+  originalVideo?: Prisma.OriginalVideoMetadataUpdateOneWithoutAttachmentNestedInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUpdateOneWithoutAttachmentNestedInput
   audio?: Prisma.AudioMetadataUpdateOneWithoutAttachmentNestedInput
+  originalAudio?: Prisma.OriginalAudioMetadataUpdateOneWithoutAttachmentNestedInput
   imageGenOutput?: Prisma.ImageGenOutputUpdateOneWithoutAttachmentNestedInput
   audioGenOutput?: Prisma.AudioGenOutputUpdateOneWithoutAttachmentNestedInput
+  videoGenOutput?: Prisma.VideoGenOutputUpdateOneWithoutAttachmentNestedInput
   messageBlock?: Prisma.MessageBlockUpdateOneWithoutAttachmentsNestedInput
   inlineImageGenOutput?: Prisma.InlineImageGenOutputUpdateOneWithoutAttachmentNestedInput
+  poster?: Prisma.PosterUpdateOneWithoutAttachmentNestedInput
+  attBlocks?: Prisma.AttachmentBlockUpdateManyWithoutAttachmentNestedInput
+  audioRefs?: Prisma.AudioRefUpdateManyWithoutAttachmentNestedInput
+  videoRefs?: Prisma.VideoRefUpdateManyWithoutAttachmentNestedInput
+  imageRefs?: Prisma.ImageRefUpdateManyWithoutAttachmentNestedInput
+  documentRefs?: Prisma.DocumentRefUpdateManyWithoutAttachmentNestedInput
+  keyframes?: Prisma.KeyframeUpdateManyWithoutAttachmentNestedInput
 }
 
 export type AttachmentUncheckedUpdateWithoutDocumentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
   conversationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   draftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2792,7 +6198,7 @@ export type AttachmentUncheckedUpdateWithoutDocumentInput = {
   status?: Prisma.EnumAssetStatusFieldUpdateOperationsInput | $Enums.AssetStatus
   uploadMethod?: Prisma.EnumUploadMethodFieldUpdateOperationsInput | $Enums.UploadMethod
   assetType?: Prisma.EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
-  uploadDuration?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  uploadDuration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   publicUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2805,6 +6211,8 @@ export type AttachmentUncheckedUpdateWithoutDocumentInput = {
   compatStatus?: Prisma.NullableEnumCompatStatusFieldUpdateOperationsInput | $Enums.CompatStatus | null
   compatReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   compatCdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatFilename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatSize?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   bucket?: Prisma.StringFieldUpdateOperationsInput | string
   key?: Prisma.StringFieldUpdateOperationsInput | string
   versionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2825,23 +6233,42 @@ export type AttachmentUncheckedUpdateWithoutDocumentInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   messageBlockId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentAttachmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rootAttachmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  childAttachments?: Prisma.AttachmentUncheckedUpdateManyWithoutParentAttachmentNestedInput
+  derivedAttachments?: Prisma.AttachmentUncheckedUpdateManyWithoutRootAttachmentNestedInput
+  videoTrim?: Prisma.VideoTrimUncheckedUpdateOneWithoutAttachmentNestedInput
   ttsJob?: Prisma.TTSJobUncheckedUpdateOneWithoutAttachmentNestedInput
   providerLinks?: Prisma.AttachmentProviderUncheckedUpdateManyWithoutAttachmentNestedInput
   providerStoreDocs?: Prisma.ProviderStoreDocumentUncheckedUpdateManyWithoutAttachmentNestedInput
   userStoreDoc?: Prisma.UserStoreDocUncheckedUpdateOneWithoutAttachmentNestedInput
   image?: Prisma.ImageMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalImage?: Prisma.OriginalImageMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
   video?: Prisma.VideoMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalVideo?: Prisma.OriginalVideoMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
   audio?: Prisma.AudioMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalAudio?: Prisma.OriginalAudioMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
   imageGenOutput?: Prisma.ImageGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
   audioGenOutput?: Prisma.AudioGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  videoGenOutput?: Prisma.VideoGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
   inlineImageGenOutput?: Prisma.InlineImageGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  poster?: Prisma.PosterUncheckedUpdateOneWithoutAttachmentNestedInput
+  attBlocks?: Prisma.AttachmentBlockUncheckedUpdateManyWithoutAttachmentNestedInput
+  audioRefs?: Prisma.AudioRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  videoRefs?: Prisma.VideoRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  imageRefs?: Prisma.ImageRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  documentRefs?: Prisma.DocumentRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  keyframes?: Prisma.KeyframeUncheckedUpdateManyWithoutAttachmentNestedInput
 }
 
-export type AttachmentCreateWithoutAudioGenOutputInput = {
+export type AttachmentCreateWithoutOriginalDocumentInput = {
   id?: string
+  ordinal?: number
   draftId?: string | null
   batchId?: string | null
   generationGroupId?: string | null
@@ -2864,6 +6291,8 @@ export type AttachmentCreateWithoutAudioGenOutputInput = {
   compatStatus?: $Enums.CompatStatus | null
   compatReadyAt?: Date | string | null
   compatCdnUrl?: string | null
+  compatFilename?: string | null
+  compatSize?: bigint | number | null
   bucket: string
   key: string
   versionId?: string | null
@@ -2884,8 +6313,14 @@ export type AttachmentCreateWithoutAudioGenOutputInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  parentAttachment?: Prisma.AttachmentCreateNestedOneWithoutChildAttachmentsInput
+  childAttachments?: Prisma.AttachmentCreateNestedManyWithoutParentAttachmentInput
+  rootAttachment?: Prisma.AttachmentCreateNestedOneWithoutDerivedAttachmentsInput
+  derivedAttachments?: Prisma.AttachmentCreateNestedManyWithoutRootAttachmentInput
+  videoTrim?: Prisma.VideoTrimCreateNestedOneWithoutAttachmentInput
   ttsJob?: Prisma.TTSJobCreateNestedOneWithoutAttachmentInput
   conversation?: Prisma.ConversationCreateNestedOneWithoutAttachmentsInput
   message?: Prisma.MessageCreateNestedOneWithoutAttachmentsInput
@@ -2894,16 +6329,29 @@ export type AttachmentCreateWithoutAudioGenOutputInput = {
   userStoreDoc?: Prisma.UserStoreDocCreateNestedOneWithoutAttachmentInput
   user: Prisma.UserCreateNestedOneWithoutAttachmentsInput
   image?: Prisma.ImageMetadataCreateNestedOneWithoutAttachmentInput
+  originalImage?: Prisma.OriginalImageMetadataCreateNestedOneWithoutAttachmentInput
   video?: Prisma.VideoMetadataCreateNestedOneWithoutAttachmentInput
+  originalVideo?: Prisma.OriginalVideoMetadataCreateNestedOneWithoutAttachmentInput
   document?: Prisma.DocumentMetadataCreateNestedOneWithoutAttachmentInput
   audio?: Prisma.AudioMetadataCreateNestedOneWithoutAttachmentInput
+  originalAudio?: Prisma.OriginalAudioMetadataCreateNestedOneWithoutAttachmentInput
   imageGenOutput?: Prisma.ImageGenOutputCreateNestedOneWithoutAttachmentInput
+  audioGenOutput?: Prisma.AudioGenOutputCreateNestedOneWithoutAttachmentInput
+  videoGenOutput?: Prisma.VideoGenOutputCreateNestedOneWithoutAttachmentInput
   messageBlock?: Prisma.MessageBlockCreateNestedOneWithoutAttachmentsInput
   inlineImageGenOutput?: Prisma.InlineImageGenOutputCreateNestedOneWithoutAttachmentInput
+  poster?: Prisma.PosterCreateNestedOneWithoutAttachmentInput
+  attBlocks?: Prisma.AttachmentBlockCreateNestedManyWithoutAttachmentInput
+  audioRefs?: Prisma.AudioRefCreateNestedManyWithoutAttachmentInput
+  videoRefs?: Prisma.VideoRefCreateNestedManyWithoutAttachmentInput
+  imageRefs?: Prisma.ImageRefCreateNestedManyWithoutAttachmentInput
+  documentRefs?: Prisma.DocumentRefCreateNestedManyWithoutAttachmentInput
+  keyframes?: Prisma.KeyframeCreateNestedManyWithoutAttachmentInput
 }
 
-export type AttachmentUncheckedCreateWithoutAudioGenOutputInput = {
+export type AttachmentUncheckedCreateWithoutOriginalDocumentInput = {
   id?: string
+  ordinal?: number
   conversationId?: string | null
   draftId?: string | null
   batchId?: string | null
@@ -2929,6 +6377,8 @@ export type AttachmentUncheckedCreateWithoutAudioGenOutputInput = {
   compatStatus?: $Enums.CompatStatus | null
   compatReadyAt?: Date | string | null
   compatCdnUrl?: string | null
+  compatFilename?: string | null
+  compatSize?: bigint | number | null
   bucket: string
   key: string
   versionId?: string | null
@@ -2949,39 +6399,58 @@ export type AttachmentUncheckedCreateWithoutAudioGenOutputInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   messageBlockId?: string | null
+  parentAttachmentId?: string | null
+  rootAttachmentId?: string | null
+  childAttachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutParentAttachmentInput
+  derivedAttachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutRootAttachmentInput
+  videoTrim?: Prisma.VideoTrimUncheckedCreateNestedOneWithoutAttachmentInput
   ttsJob?: Prisma.TTSJobUncheckedCreateNestedOneWithoutAttachmentInput
   providerLinks?: Prisma.AttachmentProviderUncheckedCreateNestedManyWithoutAttachmentInput
   providerStoreDocs?: Prisma.ProviderStoreDocumentUncheckedCreateNestedManyWithoutAttachmentInput
   userStoreDoc?: Prisma.UserStoreDocUncheckedCreateNestedOneWithoutAttachmentInput
   image?: Prisma.ImageMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalImage?: Prisma.OriginalImageMetadataUncheckedCreateNestedOneWithoutAttachmentInput
   video?: Prisma.VideoMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalVideo?: Prisma.OriginalVideoMetadataUncheckedCreateNestedOneWithoutAttachmentInput
   document?: Prisma.DocumentMetadataUncheckedCreateNestedOneWithoutAttachmentInput
   audio?: Prisma.AudioMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalAudio?: Prisma.OriginalAudioMetadataUncheckedCreateNestedOneWithoutAttachmentInput
   imageGenOutput?: Prisma.ImageGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  audioGenOutput?: Prisma.AudioGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  videoGenOutput?: Prisma.VideoGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
   inlineImageGenOutput?: Prisma.InlineImageGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  poster?: Prisma.PosterUncheckedCreateNestedOneWithoutAttachmentInput
+  attBlocks?: Prisma.AttachmentBlockUncheckedCreateNestedManyWithoutAttachmentInput
+  audioRefs?: Prisma.AudioRefUncheckedCreateNestedManyWithoutAttachmentInput
+  videoRefs?: Prisma.VideoRefUncheckedCreateNestedManyWithoutAttachmentInput
+  imageRefs?: Prisma.ImageRefUncheckedCreateNestedManyWithoutAttachmentInput
+  documentRefs?: Prisma.DocumentRefUncheckedCreateNestedManyWithoutAttachmentInput
+  keyframes?: Prisma.KeyframeUncheckedCreateNestedManyWithoutAttachmentInput
 }
 
-export type AttachmentCreateOrConnectWithoutAudioGenOutputInput = {
+export type AttachmentCreateOrConnectWithoutOriginalDocumentInput = {
   where: Prisma.AttachmentWhereUniqueInput
-  create: Prisma.XOR<Prisma.AttachmentCreateWithoutAudioGenOutputInput, Prisma.AttachmentUncheckedCreateWithoutAudioGenOutputInput>
+  create: Prisma.XOR<Prisma.AttachmentCreateWithoutOriginalDocumentInput, Prisma.AttachmentUncheckedCreateWithoutOriginalDocumentInput>
 }
 
-export type AttachmentUpsertWithoutAudioGenOutputInput = {
-  update: Prisma.XOR<Prisma.AttachmentUpdateWithoutAudioGenOutputInput, Prisma.AttachmentUncheckedUpdateWithoutAudioGenOutputInput>
-  create: Prisma.XOR<Prisma.AttachmentCreateWithoutAudioGenOutputInput, Prisma.AttachmentUncheckedCreateWithoutAudioGenOutputInput>
+export type AttachmentUpsertWithoutOriginalDocumentInput = {
+  update: Prisma.XOR<Prisma.AttachmentUpdateWithoutOriginalDocumentInput, Prisma.AttachmentUncheckedUpdateWithoutOriginalDocumentInput>
+  create: Prisma.XOR<Prisma.AttachmentCreateWithoutOriginalDocumentInput, Prisma.AttachmentUncheckedCreateWithoutOriginalDocumentInput>
   where?: Prisma.AttachmentWhereInput
 }
 
-export type AttachmentUpdateToOneWithWhereWithoutAudioGenOutputInput = {
+export type AttachmentUpdateToOneWithWhereWithoutOriginalDocumentInput = {
   where?: Prisma.AttachmentWhereInput
-  data: Prisma.XOR<Prisma.AttachmentUpdateWithoutAudioGenOutputInput, Prisma.AttachmentUncheckedUpdateWithoutAudioGenOutputInput>
+  data: Prisma.XOR<Prisma.AttachmentUpdateWithoutOriginalDocumentInput, Prisma.AttachmentUncheckedUpdateWithoutOriginalDocumentInput>
 }
 
-export type AttachmentUpdateWithoutAudioGenOutputInput = {
+export type AttachmentUpdateWithoutOriginalDocumentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
   draftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   generationGroupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2991,7 +6460,7 @@ export type AttachmentUpdateWithoutAudioGenOutputInput = {
   status?: Prisma.EnumAssetStatusFieldUpdateOperationsInput | $Enums.AssetStatus
   uploadMethod?: Prisma.EnumUploadMethodFieldUpdateOperationsInput | $Enums.UploadMethod
   assetType?: Prisma.EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
-  uploadDuration?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  uploadDuration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   publicUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3004,6 +6473,8 @@ export type AttachmentUpdateWithoutAudioGenOutputInput = {
   compatStatus?: Prisma.NullableEnumCompatStatusFieldUpdateOperationsInput | $Enums.CompatStatus | null
   compatReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   compatCdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatFilename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatSize?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   bucket?: Prisma.StringFieldUpdateOperationsInput | string
   key?: Prisma.StringFieldUpdateOperationsInput | string
   versionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3024,8 +6495,14 @@ export type AttachmentUpdateWithoutAudioGenOutputInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  parentAttachment?: Prisma.AttachmentUpdateOneWithoutChildAttachmentsNestedInput
+  childAttachments?: Prisma.AttachmentUpdateManyWithoutParentAttachmentNestedInput
+  rootAttachment?: Prisma.AttachmentUpdateOneWithoutDerivedAttachmentsNestedInput
+  derivedAttachments?: Prisma.AttachmentUpdateManyWithoutRootAttachmentNestedInput
+  videoTrim?: Prisma.VideoTrimUpdateOneWithoutAttachmentNestedInput
   ttsJob?: Prisma.TTSJobUpdateOneWithoutAttachmentNestedInput
   conversation?: Prisma.ConversationUpdateOneWithoutAttachmentsNestedInput
   message?: Prisma.MessageUpdateOneWithoutAttachmentsNestedInput
@@ -3034,16 +6511,29 @@ export type AttachmentUpdateWithoutAudioGenOutputInput = {
   userStoreDoc?: Prisma.UserStoreDocUpdateOneWithoutAttachmentNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutAttachmentsNestedInput
   image?: Prisma.ImageMetadataUpdateOneWithoutAttachmentNestedInput
+  originalImage?: Prisma.OriginalImageMetadataUpdateOneWithoutAttachmentNestedInput
   video?: Prisma.VideoMetadataUpdateOneWithoutAttachmentNestedInput
+  originalVideo?: Prisma.OriginalVideoMetadataUpdateOneWithoutAttachmentNestedInput
   document?: Prisma.DocumentMetadataUpdateOneWithoutAttachmentNestedInput
   audio?: Prisma.AudioMetadataUpdateOneWithoutAttachmentNestedInput
+  originalAudio?: Prisma.OriginalAudioMetadataUpdateOneWithoutAttachmentNestedInput
   imageGenOutput?: Prisma.ImageGenOutputUpdateOneWithoutAttachmentNestedInput
+  audioGenOutput?: Prisma.AudioGenOutputUpdateOneWithoutAttachmentNestedInput
+  videoGenOutput?: Prisma.VideoGenOutputUpdateOneWithoutAttachmentNestedInput
   messageBlock?: Prisma.MessageBlockUpdateOneWithoutAttachmentsNestedInput
   inlineImageGenOutput?: Prisma.InlineImageGenOutputUpdateOneWithoutAttachmentNestedInput
+  poster?: Prisma.PosterUpdateOneWithoutAttachmentNestedInput
+  attBlocks?: Prisma.AttachmentBlockUpdateManyWithoutAttachmentNestedInput
+  audioRefs?: Prisma.AudioRefUpdateManyWithoutAttachmentNestedInput
+  videoRefs?: Prisma.VideoRefUpdateManyWithoutAttachmentNestedInput
+  imageRefs?: Prisma.ImageRefUpdateManyWithoutAttachmentNestedInput
+  documentRefs?: Prisma.DocumentRefUpdateManyWithoutAttachmentNestedInput
+  keyframes?: Prisma.KeyframeUpdateManyWithoutAttachmentNestedInput
 }
 
-export type AttachmentUncheckedUpdateWithoutAudioGenOutputInput = {
+export type AttachmentUncheckedUpdateWithoutOriginalDocumentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
   conversationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   draftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3056,7 +6546,7 @@ export type AttachmentUncheckedUpdateWithoutAudioGenOutputInput = {
   status?: Prisma.EnumAssetStatusFieldUpdateOperationsInput | $Enums.AssetStatus
   uploadMethod?: Prisma.EnumUploadMethodFieldUpdateOperationsInput | $Enums.UploadMethod
   assetType?: Prisma.EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
-  uploadDuration?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  uploadDuration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   publicUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3069,6 +6559,8 @@ export type AttachmentUncheckedUpdateWithoutAudioGenOutputInput = {
   compatStatus?: Prisma.NullableEnumCompatStatusFieldUpdateOperationsInput | $Enums.CompatStatus | null
   compatReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   compatCdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatFilename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatSize?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   bucket?: Prisma.StringFieldUpdateOperationsInput | string
   key?: Prisma.StringFieldUpdateOperationsInput | string
   versionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3089,23 +6581,42 @@ export type AttachmentUncheckedUpdateWithoutAudioGenOutputInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   messageBlockId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentAttachmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rootAttachmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  childAttachments?: Prisma.AttachmentUncheckedUpdateManyWithoutParentAttachmentNestedInput
+  derivedAttachments?: Prisma.AttachmentUncheckedUpdateManyWithoutRootAttachmentNestedInput
+  videoTrim?: Prisma.VideoTrimUncheckedUpdateOneWithoutAttachmentNestedInput
   ttsJob?: Prisma.TTSJobUncheckedUpdateOneWithoutAttachmentNestedInput
   providerLinks?: Prisma.AttachmentProviderUncheckedUpdateManyWithoutAttachmentNestedInput
   providerStoreDocs?: Prisma.ProviderStoreDocumentUncheckedUpdateManyWithoutAttachmentNestedInput
   userStoreDoc?: Prisma.UserStoreDocUncheckedUpdateOneWithoutAttachmentNestedInput
   image?: Prisma.ImageMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalImage?: Prisma.OriginalImageMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
   video?: Prisma.VideoMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalVideo?: Prisma.OriginalVideoMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
   document?: Prisma.DocumentMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
   audio?: Prisma.AudioMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalAudio?: Prisma.OriginalAudioMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
   imageGenOutput?: Prisma.ImageGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  audioGenOutput?: Prisma.AudioGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  videoGenOutput?: Prisma.VideoGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
   inlineImageGenOutput?: Prisma.InlineImageGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  poster?: Prisma.PosterUncheckedUpdateOneWithoutAttachmentNestedInput
+  attBlocks?: Prisma.AttachmentBlockUncheckedUpdateManyWithoutAttachmentNestedInput
+  audioRefs?: Prisma.AudioRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  videoRefs?: Prisma.VideoRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  imageRefs?: Prisma.ImageRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  documentRefs?: Prisma.DocumentRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  keyframes?: Prisma.KeyframeUncheckedUpdateManyWithoutAttachmentNestedInput
 }
 
-export type AttachmentCreateWithoutConversationInput = {
+export type AttachmentCreateWithoutAudioRefsInput = {
   id?: string
+  ordinal?: number
   draftId?: string | null
   batchId?: string | null
   generationGroupId?: string | null
@@ -3128,6 +6639,8 @@ export type AttachmentCreateWithoutConversationInput = {
   compatStatus?: $Enums.CompatStatus | null
   compatReadyAt?: Date | string | null
   compatCdnUrl?: string | null
+  compatFilename?: string | null
+  compatSize?: bigint | number | null
   bucket: string
   key: string
   versionId?: string | null
@@ -3148,26 +6661,46 @@ export type AttachmentCreateWithoutConversationInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  parentAttachment?: Prisma.AttachmentCreateNestedOneWithoutChildAttachmentsInput
+  childAttachments?: Prisma.AttachmentCreateNestedManyWithoutParentAttachmentInput
+  rootAttachment?: Prisma.AttachmentCreateNestedOneWithoutDerivedAttachmentsInput
+  derivedAttachments?: Prisma.AttachmentCreateNestedManyWithoutRootAttachmentInput
+  videoTrim?: Prisma.VideoTrimCreateNestedOneWithoutAttachmentInput
   ttsJob?: Prisma.TTSJobCreateNestedOneWithoutAttachmentInput
+  conversation?: Prisma.ConversationCreateNestedOneWithoutAttachmentsInput
   message?: Prisma.MessageCreateNestedOneWithoutAttachmentsInput
   providerLinks?: Prisma.AttachmentProviderCreateNestedManyWithoutAttachmentInput
   providerStoreDocs?: Prisma.ProviderStoreDocumentCreateNestedManyWithoutAttachmentInput
   userStoreDoc?: Prisma.UserStoreDocCreateNestedOneWithoutAttachmentInput
   user: Prisma.UserCreateNestedOneWithoutAttachmentsInput
   image?: Prisma.ImageMetadataCreateNestedOneWithoutAttachmentInput
+  originalImage?: Prisma.OriginalImageMetadataCreateNestedOneWithoutAttachmentInput
   video?: Prisma.VideoMetadataCreateNestedOneWithoutAttachmentInput
+  originalVideo?: Prisma.OriginalVideoMetadataCreateNestedOneWithoutAttachmentInput
   document?: Prisma.DocumentMetadataCreateNestedOneWithoutAttachmentInput
+  originalDocument?: Prisma.OriginalDocumentMetadataCreateNestedOneWithoutAttachmentInput
   audio?: Prisma.AudioMetadataCreateNestedOneWithoutAttachmentInput
+  originalAudio?: Prisma.OriginalAudioMetadataCreateNestedOneWithoutAttachmentInput
   imageGenOutput?: Prisma.ImageGenOutputCreateNestedOneWithoutAttachmentInput
   audioGenOutput?: Prisma.AudioGenOutputCreateNestedOneWithoutAttachmentInput
+  videoGenOutput?: Prisma.VideoGenOutputCreateNestedOneWithoutAttachmentInput
   messageBlock?: Prisma.MessageBlockCreateNestedOneWithoutAttachmentsInput
   inlineImageGenOutput?: Prisma.InlineImageGenOutputCreateNestedOneWithoutAttachmentInput
+  poster?: Prisma.PosterCreateNestedOneWithoutAttachmentInput
+  attBlocks?: Prisma.AttachmentBlockCreateNestedManyWithoutAttachmentInput
+  videoRefs?: Prisma.VideoRefCreateNestedManyWithoutAttachmentInput
+  imageRefs?: Prisma.ImageRefCreateNestedManyWithoutAttachmentInput
+  documentRefs?: Prisma.DocumentRefCreateNestedManyWithoutAttachmentInput
+  keyframes?: Prisma.KeyframeCreateNestedManyWithoutAttachmentInput
 }
 
-export type AttachmentUncheckedCreateWithoutConversationInput = {
+export type AttachmentUncheckedCreateWithoutAudioRefsInput = {
   id?: string
+  ordinal?: number
+  conversationId?: string | null
   draftId?: string | null
   batchId?: string | null
   generationGroupId?: string | null
@@ -3192,6 +6725,8 @@ export type AttachmentUncheckedCreateWithoutConversationInput = {
   compatStatus?: $Enums.CompatStatus | null
   compatReadyAt?: Date | string | null
   compatCdnUrl?: string | null
+  compatFilename?: string | null
+  compatSize?: bigint | number | null
   bucket: string
   key: string
   versionId?: string | null
@@ -3212,20 +6747,733 @@ export type AttachmentUncheckedCreateWithoutConversationInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   messageBlockId?: string | null
+  parentAttachmentId?: string | null
+  rootAttachmentId?: string | null
+  childAttachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutParentAttachmentInput
+  derivedAttachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutRootAttachmentInput
+  videoTrim?: Prisma.VideoTrimUncheckedCreateNestedOneWithoutAttachmentInput
   ttsJob?: Prisma.TTSJobUncheckedCreateNestedOneWithoutAttachmentInput
   providerLinks?: Prisma.AttachmentProviderUncheckedCreateNestedManyWithoutAttachmentInput
   providerStoreDocs?: Prisma.ProviderStoreDocumentUncheckedCreateNestedManyWithoutAttachmentInput
   userStoreDoc?: Prisma.UserStoreDocUncheckedCreateNestedOneWithoutAttachmentInput
   image?: Prisma.ImageMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalImage?: Prisma.OriginalImageMetadataUncheckedCreateNestedOneWithoutAttachmentInput
   video?: Prisma.VideoMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalVideo?: Prisma.OriginalVideoMetadataUncheckedCreateNestedOneWithoutAttachmentInput
   document?: Prisma.DocumentMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUncheckedCreateNestedOneWithoutAttachmentInput
   audio?: Prisma.AudioMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalAudio?: Prisma.OriginalAudioMetadataUncheckedCreateNestedOneWithoutAttachmentInput
   imageGenOutput?: Prisma.ImageGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
   audioGenOutput?: Prisma.AudioGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  videoGenOutput?: Prisma.VideoGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
   inlineImageGenOutput?: Prisma.InlineImageGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  poster?: Prisma.PosterUncheckedCreateNestedOneWithoutAttachmentInput
+  attBlocks?: Prisma.AttachmentBlockUncheckedCreateNestedManyWithoutAttachmentInput
+  videoRefs?: Prisma.VideoRefUncheckedCreateNestedManyWithoutAttachmentInput
+  imageRefs?: Prisma.ImageRefUncheckedCreateNestedManyWithoutAttachmentInput
+  documentRefs?: Prisma.DocumentRefUncheckedCreateNestedManyWithoutAttachmentInput
+  keyframes?: Prisma.KeyframeUncheckedCreateNestedManyWithoutAttachmentInput
+}
+
+export type AttachmentCreateOrConnectWithoutAudioRefsInput = {
+  where: Prisma.AttachmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.AttachmentCreateWithoutAudioRefsInput, Prisma.AttachmentUncheckedCreateWithoutAudioRefsInput>
+}
+
+export type AttachmentUpsertWithoutAudioRefsInput = {
+  update: Prisma.XOR<Prisma.AttachmentUpdateWithoutAudioRefsInput, Prisma.AttachmentUncheckedUpdateWithoutAudioRefsInput>
+  create: Prisma.XOR<Prisma.AttachmentCreateWithoutAudioRefsInput, Prisma.AttachmentUncheckedCreateWithoutAudioRefsInput>
+  where?: Prisma.AttachmentWhereInput
+}
+
+export type AttachmentUpdateToOneWithWhereWithoutAudioRefsInput = {
+  where?: Prisma.AttachmentWhereInput
+  data: Prisma.XOR<Prisma.AttachmentUpdateWithoutAudioRefsInput, Prisma.AttachmentUncheckedUpdateWithoutAudioRefsInput>
+}
+
+export type AttachmentUpdateWithoutAudioRefsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
+  draftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  generationGroupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seriesId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  s3ObjectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  origin?: Prisma.EnumAssetOriginFieldUpdateOperationsInput | $Enums.AssetOrigin
+  status?: Prisma.EnumAssetStatusFieldUpdateOperationsInput | $Enums.AssetStatus
+  uploadMethod?: Prisma.EnumUploadMethodFieldUpdateOperationsInput | $Enums.UploadMethod
+  assetType?: Prisma.EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
+  uploadDuration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publicUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  thumbnailKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatExt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatVersionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatS3ObjectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatStatus?: Prisma.NullableEnumCompatStatusFieldUpdateOperationsInput | $Enums.CompatStatus | null
+  compatReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  compatCdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatFilename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatSize?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  bucket?: Prisma.StringFieldUpdateOperationsInput | string
+  key?: Prisma.StringFieldUpdateOperationsInput | string
+  versionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.StringFieldUpdateOperationsInput | string
+  cacheControl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contentDisposition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contentEncoding?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  size?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  filename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  etag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checksumAlgo?: Prisma.EnumChecksumAlgoFieldUpdateOperationsInput | $Enums.ChecksumAlgo
+  checksumSha256?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  storageClass?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sseAlgorithm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  parentAttachment?: Prisma.AttachmentUpdateOneWithoutChildAttachmentsNestedInput
+  childAttachments?: Prisma.AttachmentUpdateManyWithoutParentAttachmentNestedInput
+  rootAttachment?: Prisma.AttachmentUpdateOneWithoutDerivedAttachmentsNestedInput
+  derivedAttachments?: Prisma.AttachmentUpdateManyWithoutRootAttachmentNestedInput
+  videoTrim?: Prisma.VideoTrimUpdateOneWithoutAttachmentNestedInput
+  ttsJob?: Prisma.TTSJobUpdateOneWithoutAttachmentNestedInput
+  conversation?: Prisma.ConversationUpdateOneWithoutAttachmentsNestedInput
+  message?: Prisma.MessageUpdateOneWithoutAttachmentsNestedInput
+  providerLinks?: Prisma.AttachmentProviderUpdateManyWithoutAttachmentNestedInput
+  providerStoreDocs?: Prisma.ProviderStoreDocumentUpdateManyWithoutAttachmentNestedInput
+  userStoreDoc?: Prisma.UserStoreDocUpdateOneWithoutAttachmentNestedInput
+  user?: Prisma.UserUpdateOneRequiredWithoutAttachmentsNestedInput
+  image?: Prisma.ImageMetadataUpdateOneWithoutAttachmentNestedInput
+  originalImage?: Prisma.OriginalImageMetadataUpdateOneWithoutAttachmentNestedInput
+  video?: Prisma.VideoMetadataUpdateOneWithoutAttachmentNestedInput
+  originalVideo?: Prisma.OriginalVideoMetadataUpdateOneWithoutAttachmentNestedInput
+  document?: Prisma.DocumentMetadataUpdateOneWithoutAttachmentNestedInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUpdateOneWithoutAttachmentNestedInput
+  audio?: Prisma.AudioMetadataUpdateOneWithoutAttachmentNestedInput
+  originalAudio?: Prisma.OriginalAudioMetadataUpdateOneWithoutAttachmentNestedInput
+  imageGenOutput?: Prisma.ImageGenOutputUpdateOneWithoutAttachmentNestedInput
+  audioGenOutput?: Prisma.AudioGenOutputUpdateOneWithoutAttachmentNestedInput
+  videoGenOutput?: Prisma.VideoGenOutputUpdateOneWithoutAttachmentNestedInput
+  messageBlock?: Prisma.MessageBlockUpdateOneWithoutAttachmentsNestedInput
+  inlineImageGenOutput?: Prisma.InlineImageGenOutputUpdateOneWithoutAttachmentNestedInput
+  poster?: Prisma.PosterUpdateOneWithoutAttachmentNestedInput
+  attBlocks?: Prisma.AttachmentBlockUpdateManyWithoutAttachmentNestedInput
+  videoRefs?: Prisma.VideoRefUpdateManyWithoutAttachmentNestedInput
+  imageRefs?: Prisma.ImageRefUpdateManyWithoutAttachmentNestedInput
+  documentRefs?: Prisma.DocumentRefUpdateManyWithoutAttachmentNestedInput
+  keyframes?: Prisma.KeyframeUpdateManyWithoutAttachmentNestedInput
+}
+
+export type AttachmentUncheckedUpdateWithoutAudioRefsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
+  conversationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  draftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  generationGroupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seriesId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  messageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  s3ObjectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  origin?: Prisma.EnumAssetOriginFieldUpdateOperationsInput | $Enums.AssetOrigin
+  status?: Prisma.EnumAssetStatusFieldUpdateOperationsInput | $Enums.AssetStatus
+  uploadMethod?: Prisma.EnumUploadMethodFieldUpdateOperationsInput | $Enums.UploadMethod
+  assetType?: Prisma.EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
+  uploadDuration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publicUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  thumbnailKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatExt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatVersionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatS3ObjectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatStatus?: Prisma.NullableEnumCompatStatusFieldUpdateOperationsInput | $Enums.CompatStatus | null
+  compatReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  compatCdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatFilename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatSize?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  bucket?: Prisma.StringFieldUpdateOperationsInput | string
+  key?: Prisma.StringFieldUpdateOperationsInput | string
+  versionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.StringFieldUpdateOperationsInput | string
+  cacheControl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contentDisposition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contentEncoding?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  size?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  filename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  etag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checksumAlgo?: Prisma.EnumChecksumAlgoFieldUpdateOperationsInput | $Enums.ChecksumAlgo
+  checksumSha256?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  storageClass?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sseAlgorithm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  messageBlockId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentAttachmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rootAttachmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  childAttachments?: Prisma.AttachmentUncheckedUpdateManyWithoutParentAttachmentNestedInput
+  derivedAttachments?: Prisma.AttachmentUncheckedUpdateManyWithoutRootAttachmentNestedInput
+  videoTrim?: Prisma.VideoTrimUncheckedUpdateOneWithoutAttachmentNestedInput
+  ttsJob?: Prisma.TTSJobUncheckedUpdateOneWithoutAttachmentNestedInput
+  providerLinks?: Prisma.AttachmentProviderUncheckedUpdateManyWithoutAttachmentNestedInput
+  providerStoreDocs?: Prisma.ProviderStoreDocumentUncheckedUpdateManyWithoutAttachmentNestedInput
+  userStoreDoc?: Prisma.UserStoreDocUncheckedUpdateOneWithoutAttachmentNestedInput
+  image?: Prisma.ImageMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalImage?: Prisma.OriginalImageMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  video?: Prisma.VideoMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalVideo?: Prisma.OriginalVideoMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  document?: Prisma.DocumentMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  audio?: Prisma.AudioMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalAudio?: Prisma.OriginalAudioMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  imageGenOutput?: Prisma.ImageGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  audioGenOutput?: Prisma.AudioGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  videoGenOutput?: Prisma.VideoGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  inlineImageGenOutput?: Prisma.InlineImageGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  poster?: Prisma.PosterUncheckedUpdateOneWithoutAttachmentNestedInput
+  attBlocks?: Prisma.AttachmentBlockUncheckedUpdateManyWithoutAttachmentNestedInput
+  videoRefs?: Prisma.VideoRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  imageRefs?: Prisma.ImageRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  documentRefs?: Prisma.DocumentRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  keyframes?: Prisma.KeyframeUncheckedUpdateManyWithoutAttachmentNestedInput
+}
+
+export type AttachmentCreateWithoutAudioGenOutputInput = {
+  id?: string
+  ordinal?: number
+  draftId?: string | null
+  batchId?: string | null
+  generationGroupId?: string | null
+  seriesId?: string | null
+  s3ObjectId?: string | null
+  origin?: $Enums.AssetOrigin
+  status?: $Enums.AssetStatus
+  uploadMethod?: $Enums.UploadMethod
+  assetType?: $Enums.AssetType
+  uploadDuration?: number | null
+  cdnUrl?: string | null
+  publicUrl?: string | null
+  sourceUrl?: string | null
+  thumbnailKey?: string | null
+  compatMime?: string | null
+  compatExt?: string | null
+  compatVersionId?: string | null
+  compatKey?: string | null
+  compatS3ObjectId?: string | null
+  compatStatus?: $Enums.CompatStatus | null
+  compatReadyAt?: Date | string | null
+  compatCdnUrl?: string | null
+  compatFilename?: string | null
+  compatSize?: bigint | number | null
+  bucket: string
+  key: string
+  versionId?: string | null
+  region?: string
+  cacheControl?: string | null
+  contentDisposition?: string | null
+  contentEncoding?: string | null
+  expiresAt?: Date | string | null
+  size?: bigint | number | null
+  filename?: string | null
+  ext?: string | null
+  mime?: string | null
+  etag?: string | null
+  checksumAlgo?: $Enums.ChecksumAlgo
+  checksumSha256?: string | null
+  storageClass?: string | null
+  sseAlgorithm?: string | null
+  sseKmsKeyId?: string | null
+  s3LastModified?: Date | string | null
+  deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  parentAttachment?: Prisma.AttachmentCreateNestedOneWithoutChildAttachmentsInput
+  childAttachments?: Prisma.AttachmentCreateNestedManyWithoutParentAttachmentInput
+  rootAttachment?: Prisma.AttachmentCreateNestedOneWithoutDerivedAttachmentsInput
+  derivedAttachments?: Prisma.AttachmentCreateNestedManyWithoutRootAttachmentInput
+  videoTrim?: Prisma.VideoTrimCreateNestedOneWithoutAttachmentInput
+  ttsJob?: Prisma.TTSJobCreateNestedOneWithoutAttachmentInput
+  conversation?: Prisma.ConversationCreateNestedOneWithoutAttachmentsInput
+  message?: Prisma.MessageCreateNestedOneWithoutAttachmentsInput
+  providerLinks?: Prisma.AttachmentProviderCreateNestedManyWithoutAttachmentInput
+  providerStoreDocs?: Prisma.ProviderStoreDocumentCreateNestedManyWithoutAttachmentInput
+  userStoreDoc?: Prisma.UserStoreDocCreateNestedOneWithoutAttachmentInput
+  user: Prisma.UserCreateNestedOneWithoutAttachmentsInput
+  image?: Prisma.ImageMetadataCreateNestedOneWithoutAttachmentInput
+  originalImage?: Prisma.OriginalImageMetadataCreateNestedOneWithoutAttachmentInput
+  video?: Prisma.VideoMetadataCreateNestedOneWithoutAttachmentInput
+  originalVideo?: Prisma.OriginalVideoMetadataCreateNestedOneWithoutAttachmentInput
+  document?: Prisma.DocumentMetadataCreateNestedOneWithoutAttachmentInput
+  originalDocument?: Prisma.OriginalDocumentMetadataCreateNestedOneWithoutAttachmentInput
+  audio?: Prisma.AudioMetadataCreateNestedOneWithoutAttachmentInput
+  originalAudio?: Prisma.OriginalAudioMetadataCreateNestedOneWithoutAttachmentInput
+  imageGenOutput?: Prisma.ImageGenOutputCreateNestedOneWithoutAttachmentInput
+  videoGenOutput?: Prisma.VideoGenOutputCreateNestedOneWithoutAttachmentInput
+  messageBlock?: Prisma.MessageBlockCreateNestedOneWithoutAttachmentsInput
+  inlineImageGenOutput?: Prisma.InlineImageGenOutputCreateNestedOneWithoutAttachmentInput
+  poster?: Prisma.PosterCreateNestedOneWithoutAttachmentInput
+  attBlocks?: Prisma.AttachmentBlockCreateNestedManyWithoutAttachmentInput
+  audioRefs?: Prisma.AudioRefCreateNestedManyWithoutAttachmentInput
+  videoRefs?: Prisma.VideoRefCreateNestedManyWithoutAttachmentInput
+  imageRefs?: Prisma.ImageRefCreateNestedManyWithoutAttachmentInput
+  documentRefs?: Prisma.DocumentRefCreateNestedManyWithoutAttachmentInput
+  keyframes?: Prisma.KeyframeCreateNestedManyWithoutAttachmentInput
+}
+
+export type AttachmentUncheckedCreateWithoutAudioGenOutputInput = {
+  id?: string
+  ordinal?: number
+  conversationId?: string | null
+  draftId?: string | null
+  batchId?: string | null
+  generationGroupId?: string | null
+  seriesId?: string | null
+  userId: string
+  messageId?: string | null
+  s3ObjectId?: string | null
+  origin?: $Enums.AssetOrigin
+  status?: $Enums.AssetStatus
+  uploadMethod?: $Enums.UploadMethod
+  assetType?: $Enums.AssetType
+  uploadDuration?: number | null
+  cdnUrl?: string | null
+  publicUrl?: string | null
+  sourceUrl?: string | null
+  thumbnailKey?: string | null
+  compatMime?: string | null
+  compatExt?: string | null
+  compatVersionId?: string | null
+  compatKey?: string | null
+  compatS3ObjectId?: string | null
+  compatStatus?: $Enums.CompatStatus | null
+  compatReadyAt?: Date | string | null
+  compatCdnUrl?: string | null
+  compatFilename?: string | null
+  compatSize?: bigint | number | null
+  bucket: string
+  key: string
+  versionId?: string | null
+  region?: string
+  cacheControl?: string | null
+  contentDisposition?: string | null
+  contentEncoding?: string | null
+  expiresAt?: Date | string | null
+  size?: bigint | number | null
+  filename?: string | null
+  ext?: string | null
+  mime?: string | null
+  etag?: string | null
+  checksumAlgo?: $Enums.ChecksumAlgo
+  checksumSha256?: string | null
+  storageClass?: string | null
+  sseAlgorithm?: string | null
+  sseKmsKeyId?: string | null
+  s3LastModified?: Date | string | null
+  deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  messageBlockId?: string | null
+  parentAttachmentId?: string | null
+  rootAttachmentId?: string | null
+  childAttachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutParentAttachmentInput
+  derivedAttachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutRootAttachmentInput
+  videoTrim?: Prisma.VideoTrimUncheckedCreateNestedOneWithoutAttachmentInput
+  ttsJob?: Prisma.TTSJobUncheckedCreateNestedOneWithoutAttachmentInput
+  providerLinks?: Prisma.AttachmentProviderUncheckedCreateNestedManyWithoutAttachmentInput
+  providerStoreDocs?: Prisma.ProviderStoreDocumentUncheckedCreateNestedManyWithoutAttachmentInput
+  userStoreDoc?: Prisma.UserStoreDocUncheckedCreateNestedOneWithoutAttachmentInput
+  image?: Prisma.ImageMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalImage?: Prisma.OriginalImageMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  video?: Prisma.VideoMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalVideo?: Prisma.OriginalVideoMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  document?: Prisma.DocumentMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  audio?: Prisma.AudioMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalAudio?: Prisma.OriginalAudioMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  imageGenOutput?: Prisma.ImageGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  videoGenOutput?: Prisma.VideoGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  inlineImageGenOutput?: Prisma.InlineImageGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  poster?: Prisma.PosterUncheckedCreateNestedOneWithoutAttachmentInput
+  attBlocks?: Prisma.AttachmentBlockUncheckedCreateNestedManyWithoutAttachmentInput
+  audioRefs?: Prisma.AudioRefUncheckedCreateNestedManyWithoutAttachmentInput
+  videoRefs?: Prisma.VideoRefUncheckedCreateNestedManyWithoutAttachmentInput
+  imageRefs?: Prisma.ImageRefUncheckedCreateNestedManyWithoutAttachmentInput
+  documentRefs?: Prisma.DocumentRefUncheckedCreateNestedManyWithoutAttachmentInput
+  keyframes?: Prisma.KeyframeUncheckedCreateNestedManyWithoutAttachmentInput
+}
+
+export type AttachmentCreateOrConnectWithoutAudioGenOutputInput = {
+  where: Prisma.AttachmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.AttachmentCreateWithoutAudioGenOutputInput, Prisma.AttachmentUncheckedCreateWithoutAudioGenOutputInput>
+}
+
+export type AttachmentUpsertWithoutAudioGenOutputInput = {
+  update: Prisma.XOR<Prisma.AttachmentUpdateWithoutAudioGenOutputInput, Prisma.AttachmentUncheckedUpdateWithoutAudioGenOutputInput>
+  create: Prisma.XOR<Prisma.AttachmentCreateWithoutAudioGenOutputInput, Prisma.AttachmentUncheckedCreateWithoutAudioGenOutputInput>
+  where?: Prisma.AttachmentWhereInput
+}
+
+export type AttachmentUpdateToOneWithWhereWithoutAudioGenOutputInput = {
+  where?: Prisma.AttachmentWhereInput
+  data: Prisma.XOR<Prisma.AttachmentUpdateWithoutAudioGenOutputInput, Prisma.AttachmentUncheckedUpdateWithoutAudioGenOutputInput>
+}
+
+export type AttachmentUpdateWithoutAudioGenOutputInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
+  draftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  generationGroupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seriesId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  s3ObjectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  origin?: Prisma.EnumAssetOriginFieldUpdateOperationsInput | $Enums.AssetOrigin
+  status?: Prisma.EnumAssetStatusFieldUpdateOperationsInput | $Enums.AssetStatus
+  uploadMethod?: Prisma.EnumUploadMethodFieldUpdateOperationsInput | $Enums.UploadMethod
+  assetType?: Prisma.EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
+  uploadDuration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publicUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  thumbnailKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatExt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatVersionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatS3ObjectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatStatus?: Prisma.NullableEnumCompatStatusFieldUpdateOperationsInput | $Enums.CompatStatus | null
+  compatReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  compatCdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatFilename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatSize?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  bucket?: Prisma.StringFieldUpdateOperationsInput | string
+  key?: Prisma.StringFieldUpdateOperationsInput | string
+  versionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.StringFieldUpdateOperationsInput | string
+  cacheControl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contentDisposition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contentEncoding?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  size?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  filename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  etag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checksumAlgo?: Prisma.EnumChecksumAlgoFieldUpdateOperationsInput | $Enums.ChecksumAlgo
+  checksumSha256?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  storageClass?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sseAlgorithm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  parentAttachment?: Prisma.AttachmentUpdateOneWithoutChildAttachmentsNestedInput
+  childAttachments?: Prisma.AttachmentUpdateManyWithoutParentAttachmentNestedInput
+  rootAttachment?: Prisma.AttachmentUpdateOneWithoutDerivedAttachmentsNestedInput
+  derivedAttachments?: Prisma.AttachmentUpdateManyWithoutRootAttachmentNestedInput
+  videoTrim?: Prisma.VideoTrimUpdateOneWithoutAttachmentNestedInput
+  ttsJob?: Prisma.TTSJobUpdateOneWithoutAttachmentNestedInput
+  conversation?: Prisma.ConversationUpdateOneWithoutAttachmentsNestedInput
+  message?: Prisma.MessageUpdateOneWithoutAttachmentsNestedInput
+  providerLinks?: Prisma.AttachmentProviderUpdateManyWithoutAttachmentNestedInput
+  providerStoreDocs?: Prisma.ProviderStoreDocumentUpdateManyWithoutAttachmentNestedInput
+  userStoreDoc?: Prisma.UserStoreDocUpdateOneWithoutAttachmentNestedInput
+  user?: Prisma.UserUpdateOneRequiredWithoutAttachmentsNestedInput
+  image?: Prisma.ImageMetadataUpdateOneWithoutAttachmentNestedInput
+  originalImage?: Prisma.OriginalImageMetadataUpdateOneWithoutAttachmentNestedInput
+  video?: Prisma.VideoMetadataUpdateOneWithoutAttachmentNestedInput
+  originalVideo?: Prisma.OriginalVideoMetadataUpdateOneWithoutAttachmentNestedInput
+  document?: Prisma.DocumentMetadataUpdateOneWithoutAttachmentNestedInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUpdateOneWithoutAttachmentNestedInput
+  audio?: Prisma.AudioMetadataUpdateOneWithoutAttachmentNestedInput
+  originalAudio?: Prisma.OriginalAudioMetadataUpdateOneWithoutAttachmentNestedInput
+  imageGenOutput?: Prisma.ImageGenOutputUpdateOneWithoutAttachmentNestedInput
+  videoGenOutput?: Prisma.VideoGenOutputUpdateOneWithoutAttachmentNestedInput
+  messageBlock?: Prisma.MessageBlockUpdateOneWithoutAttachmentsNestedInput
+  inlineImageGenOutput?: Prisma.InlineImageGenOutputUpdateOneWithoutAttachmentNestedInput
+  poster?: Prisma.PosterUpdateOneWithoutAttachmentNestedInput
+  attBlocks?: Prisma.AttachmentBlockUpdateManyWithoutAttachmentNestedInput
+  audioRefs?: Prisma.AudioRefUpdateManyWithoutAttachmentNestedInput
+  videoRefs?: Prisma.VideoRefUpdateManyWithoutAttachmentNestedInput
+  imageRefs?: Prisma.ImageRefUpdateManyWithoutAttachmentNestedInput
+  documentRefs?: Prisma.DocumentRefUpdateManyWithoutAttachmentNestedInput
+  keyframes?: Prisma.KeyframeUpdateManyWithoutAttachmentNestedInput
+}
+
+export type AttachmentUncheckedUpdateWithoutAudioGenOutputInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
+  conversationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  draftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  generationGroupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seriesId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  messageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  s3ObjectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  origin?: Prisma.EnumAssetOriginFieldUpdateOperationsInput | $Enums.AssetOrigin
+  status?: Prisma.EnumAssetStatusFieldUpdateOperationsInput | $Enums.AssetStatus
+  uploadMethod?: Prisma.EnumUploadMethodFieldUpdateOperationsInput | $Enums.UploadMethod
+  assetType?: Prisma.EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
+  uploadDuration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publicUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  thumbnailKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatExt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatVersionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatS3ObjectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatStatus?: Prisma.NullableEnumCompatStatusFieldUpdateOperationsInput | $Enums.CompatStatus | null
+  compatReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  compatCdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatFilename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatSize?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  bucket?: Prisma.StringFieldUpdateOperationsInput | string
+  key?: Prisma.StringFieldUpdateOperationsInput | string
+  versionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.StringFieldUpdateOperationsInput | string
+  cacheControl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contentDisposition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contentEncoding?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  size?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  filename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  etag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checksumAlgo?: Prisma.EnumChecksumAlgoFieldUpdateOperationsInput | $Enums.ChecksumAlgo
+  checksumSha256?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  storageClass?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sseAlgorithm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  messageBlockId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentAttachmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rootAttachmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  childAttachments?: Prisma.AttachmentUncheckedUpdateManyWithoutParentAttachmentNestedInput
+  derivedAttachments?: Prisma.AttachmentUncheckedUpdateManyWithoutRootAttachmentNestedInput
+  videoTrim?: Prisma.VideoTrimUncheckedUpdateOneWithoutAttachmentNestedInput
+  ttsJob?: Prisma.TTSJobUncheckedUpdateOneWithoutAttachmentNestedInput
+  providerLinks?: Prisma.AttachmentProviderUncheckedUpdateManyWithoutAttachmentNestedInput
+  providerStoreDocs?: Prisma.ProviderStoreDocumentUncheckedUpdateManyWithoutAttachmentNestedInput
+  userStoreDoc?: Prisma.UserStoreDocUncheckedUpdateOneWithoutAttachmentNestedInput
+  image?: Prisma.ImageMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalImage?: Prisma.OriginalImageMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  video?: Prisma.VideoMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalVideo?: Prisma.OriginalVideoMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  document?: Prisma.DocumentMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  audio?: Prisma.AudioMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalAudio?: Prisma.OriginalAudioMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  imageGenOutput?: Prisma.ImageGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  videoGenOutput?: Prisma.VideoGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  inlineImageGenOutput?: Prisma.InlineImageGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  poster?: Prisma.PosterUncheckedUpdateOneWithoutAttachmentNestedInput
+  attBlocks?: Prisma.AttachmentBlockUncheckedUpdateManyWithoutAttachmentNestedInput
+  audioRefs?: Prisma.AudioRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  videoRefs?: Prisma.VideoRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  imageRefs?: Prisma.ImageRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  documentRefs?: Prisma.DocumentRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  keyframes?: Prisma.KeyframeUncheckedUpdateManyWithoutAttachmentNestedInput
+}
+
+export type AttachmentCreateWithoutConversationInput = {
+  id?: string
+  ordinal?: number
+  draftId?: string | null
+  batchId?: string | null
+  generationGroupId?: string | null
+  seriesId?: string | null
+  s3ObjectId?: string | null
+  origin?: $Enums.AssetOrigin
+  status?: $Enums.AssetStatus
+  uploadMethod?: $Enums.UploadMethod
+  assetType?: $Enums.AssetType
+  uploadDuration?: number | null
+  cdnUrl?: string | null
+  publicUrl?: string | null
+  sourceUrl?: string | null
+  thumbnailKey?: string | null
+  compatMime?: string | null
+  compatExt?: string | null
+  compatVersionId?: string | null
+  compatKey?: string | null
+  compatS3ObjectId?: string | null
+  compatStatus?: $Enums.CompatStatus | null
+  compatReadyAt?: Date | string | null
+  compatCdnUrl?: string | null
+  compatFilename?: string | null
+  compatSize?: bigint | number | null
+  bucket: string
+  key: string
+  versionId?: string | null
+  region?: string
+  cacheControl?: string | null
+  contentDisposition?: string | null
+  contentEncoding?: string | null
+  expiresAt?: Date | string | null
+  size?: bigint | number | null
+  filename?: string | null
+  ext?: string | null
+  mime?: string | null
+  etag?: string | null
+  checksumAlgo?: $Enums.ChecksumAlgo
+  checksumSha256?: string | null
+  storageClass?: string | null
+  sseAlgorithm?: string | null
+  sseKmsKeyId?: string | null
+  s3LastModified?: Date | string | null
+  deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  parentAttachment?: Prisma.AttachmentCreateNestedOneWithoutChildAttachmentsInput
+  childAttachments?: Prisma.AttachmentCreateNestedManyWithoutParentAttachmentInput
+  rootAttachment?: Prisma.AttachmentCreateNestedOneWithoutDerivedAttachmentsInput
+  derivedAttachments?: Prisma.AttachmentCreateNestedManyWithoutRootAttachmentInput
+  videoTrim?: Prisma.VideoTrimCreateNestedOneWithoutAttachmentInput
+  ttsJob?: Prisma.TTSJobCreateNestedOneWithoutAttachmentInput
+  message?: Prisma.MessageCreateNestedOneWithoutAttachmentsInput
+  providerLinks?: Prisma.AttachmentProviderCreateNestedManyWithoutAttachmentInput
+  providerStoreDocs?: Prisma.ProviderStoreDocumentCreateNestedManyWithoutAttachmentInput
+  userStoreDoc?: Prisma.UserStoreDocCreateNestedOneWithoutAttachmentInput
+  user: Prisma.UserCreateNestedOneWithoutAttachmentsInput
+  image?: Prisma.ImageMetadataCreateNestedOneWithoutAttachmentInput
+  originalImage?: Prisma.OriginalImageMetadataCreateNestedOneWithoutAttachmentInput
+  video?: Prisma.VideoMetadataCreateNestedOneWithoutAttachmentInput
+  originalVideo?: Prisma.OriginalVideoMetadataCreateNestedOneWithoutAttachmentInput
+  document?: Prisma.DocumentMetadataCreateNestedOneWithoutAttachmentInput
+  originalDocument?: Prisma.OriginalDocumentMetadataCreateNestedOneWithoutAttachmentInput
+  audio?: Prisma.AudioMetadataCreateNestedOneWithoutAttachmentInput
+  originalAudio?: Prisma.OriginalAudioMetadataCreateNestedOneWithoutAttachmentInput
+  imageGenOutput?: Prisma.ImageGenOutputCreateNestedOneWithoutAttachmentInput
+  audioGenOutput?: Prisma.AudioGenOutputCreateNestedOneWithoutAttachmentInput
+  videoGenOutput?: Prisma.VideoGenOutputCreateNestedOneWithoutAttachmentInput
+  messageBlock?: Prisma.MessageBlockCreateNestedOneWithoutAttachmentsInput
+  inlineImageGenOutput?: Prisma.InlineImageGenOutputCreateNestedOneWithoutAttachmentInput
+  poster?: Prisma.PosterCreateNestedOneWithoutAttachmentInput
+  attBlocks?: Prisma.AttachmentBlockCreateNestedManyWithoutAttachmentInput
+  audioRefs?: Prisma.AudioRefCreateNestedManyWithoutAttachmentInput
+  videoRefs?: Prisma.VideoRefCreateNestedManyWithoutAttachmentInput
+  imageRefs?: Prisma.ImageRefCreateNestedManyWithoutAttachmentInput
+  documentRefs?: Prisma.DocumentRefCreateNestedManyWithoutAttachmentInput
+  keyframes?: Prisma.KeyframeCreateNestedManyWithoutAttachmentInput
+}
+
+export type AttachmentUncheckedCreateWithoutConversationInput = {
+  id?: string
+  ordinal?: number
+  draftId?: string | null
+  batchId?: string | null
+  generationGroupId?: string | null
+  seriesId?: string | null
+  userId: string
+  messageId?: string | null
+  s3ObjectId?: string | null
+  origin?: $Enums.AssetOrigin
+  status?: $Enums.AssetStatus
+  uploadMethod?: $Enums.UploadMethod
+  assetType?: $Enums.AssetType
+  uploadDuration?: number | null
+  cdnUrl?: string | null
+  publicUrl?: string | null
+  sourceUrl?: string | null
+  thumbnailKey?: string | null
+  compatMime?: string | null
+  compatExt?: string | null
+  compatVersionId?: string | null
+  compatKey?: string | null
+  compatS3ObjectId?: string | null
+  compatStatus?: $Enums.CompatStatus | null
+  compatReadyAt?: Date | string | null
+  compatCdnUrl?: string | null
+  compatFilename?: string | null
+  compatSize?: bigint | number | null
+  bucket: string
+  key: string
+  versionId?: string | null
+  region?: string
+  cacheControl?: string | null
+  contentDisposition?: string | null
+  contentEncoding?: string | null
+  expiresAt?: Date | string | null
+  size?: bigint | number | null
+  filename?: string | null
+  ext?: string | null
+  mime?: string | null
+  etag?: string | null
+  checksumAlgo?: $Enums.ChecksumAlgo
+  checksumSha256?: string | null
+  storageClass?: string | null
+  sseAlgorithm?: string | null
+  sseKmsKeyId?: string | null
+  s3LastModified?: Date | string | null
+  deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  messageBlockId?: string | null
+  parentAttachmentId?: string | null
+  rootAttachmentId?: string | null
+  childAttachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutParentAttachmentInput
+  derivedAttachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutRootAttachmentInput
+  videoTrim?: Prisma.VideoTrimUncheckedCreateNestedOneWithoutAttachmentInput
+  ttsJob?: Prisma.TTSJobUncheckedCreateNestedOneWithoutAttachmentInput
+  providerLinks?: Prisma.AttachmentProviderUncheckedCreateNestedManyWithoutAttachmentInput
+  providerStoreDocs?: Prisma.ProviderStoreDocumentUncheckedCreateNestedManyWithoutAttachmentInput
+  userStoreDoc?: Prisma.UserStoreDocUncheckedCreateNestedOneWithoutAttachmentInput
+  image?: Prisma.ImageMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalImage?: Prisma.OriginalImageMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  video?: Prisma.VideoMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalVideo?: Prisma.OriginalVideoMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  document?: Prisma.DocumentMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  audio?: Prisma.AudioMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalAudio?: Prisma.OriginalAudioMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  imageGenOutput?: Prisma.ImageGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  audioGenOutput?: Prisma.AudioGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  videoGenOutput?: Prisma.VideoGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  inlineImageGenOutput?: Prisma.InlineImageGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  poster?: Prisma.PosterUncheckedCreateNestedOneWithoutAttachmentInput
+  attBlocks?: Prisma.AttachmentBlockUncheckedCreateNestedManyWithoutAttachmentInput
+  audioRefs?: Prisma.AudioRefUncheckedCreateNestedManyWithoutAttachmentInput
+  videoRefs?: Prisma.VideoRefUncheckedCreateNestedManyWithoutAttachmentInput
+  imageRefs?: Prisma.ImageRefUncheckedCreateNestedManyWithoutAttachmentInput
+  documentRefs?: Prisma.DocumentRefUncheckedCreateNestedManyWithoutAttachmentInput
+  keyframes?: Prisma.KeyframeUncheckedCreateNestedManyWithoutAttachmentInput
 }
 
 export type AttachmentCreateOrConnectWithoutConversationInput = {
@@ -3254,63 +7502,9 @@ export type AttachmentUpdateManyWithWhereWithoutConversationInput = {
   data: Prisma.XOR<Prisma.AttachmentUpdateManyMutationInput, Prisma.AttachmentUncheckedUpdateManyWithoutConversationInput>
 }
 
-export type AttachmentScalarWhereInput = {
-  AND?: Prisma.AttachmentScalarWhereInput | Prisma.AttachmentScalarWhereInput[]
-  OR?: Prisma.AttachmentScalarWhereInput[]
-  NOT?: Prisma.AttachmentScalarWhereInput | Prisma.AttachmentScalarWhereInput[]
-  id?: Prisma.StringFilter<"Attachment"> | string
-  conversationId?: Prisma.StringNullableFilter<"Attachment"> | string | null
-  draftId?: Prisma.StringNullableFilter<"Attachment"> | string | null
-  batchId?: Prisma.StringNullableFilter<"Attachment"> | string | null
-  generationGroupId?: Prisma.StringNullableFilter<"Attachment"> | string | null
-  seriesId?: Prisma.StringNullableFilter<"Attachment"> | string | null
-  userId?: Prisma.StringFilter<"Attachment"> | string
-  messageId?: Prisma.StringNullableFilter<"Attachment"> | string | null
-  s3ObjectId?: Prisma.StringNullableFilter<"Attachment"> | string | null
-  origin?: Prisma.EnumAssetOriginFilter<"Attachment"> | $Enums.AssetOrigin
-  status?: Prisma.EnumAssetStatusFilter<"Attachment"> | $Enums.AssetStatus
-  uploadMethod?: Prisma.EnumUploadMethodFilter<"Attachment"> | $Enums.UploadMethod
-  assetType?: Prisma.EnumAssetTypeFilter<"Attachment"> | $Enums.AssetType
-  uploadDuration?: Prisma.IntNullableFilter<"Attachment"> | number | null
-  cdnUrl?: Prisma.StringNullableFilter<"Attachment"> | string | null
-  publicUrl?: Prisma.StringNullableFilter<"Attachment"> | string | null
-  sourceUrl?: Prisma.StringNullableFilter<"Attachment"> | string | null
-  thumbnailKey?: Prisma.StringNullableFilter<"Attachment"> | string | null
-  compatMime?: Prisma.StringNullableFilter<"Attachment"> | string | null
-  compatExt?: Prisma.StringNullableFilter<"Attachment"> | string | null
-  compatVersionId?: Prisma.StringNullableFilter<"Attachment"> | string | null
-  compatKey?: Prisma.StringNullableFilter<"Attachment"> | string | null
-  compatS3ObjectId?: Prisma.StringNullableFilter<"Attachment"> | string | null
-  compatStatus?: Prisma.EnumCompatStatusNullableFilter<"Attachment"> | $Enums.CompatStatus | null
-  compatReadyAt?: Prisma.DateTimeNullableFilter<"Attachment"> | Date | string | null
-  compatCdnUrl?: Prisma.StringNullableFilter<"Attachment"> | string | null
-  bucket?: Prisma.StringFilter<"Attachment"> | string
-  key?: Prisma.StringFilter<"Attachment"> | string
-  versionId?: Prisma.StringNullableFilter<"Attachment"> | string | null
-  region?: Prisma.StringFilter<"Attachment"> | string
-  cacheControl?: Prisma.StringNullableFilter<"Attachment"> | string | null
-  contentDisposition?: Prisma.StringNullableFilter<"Attachment"> | string | null
-  contentEncoding?: Prisma.StringNullableFilter<"Attachment"> | string | null
-  expiresAt?: Prisma.DateTimeNullableFilter<"Attachment"> | Date | string | null
-  size?: Prisma.BigIntNullableFilter<"Attachment"> | bigint | number | null
-  filename?: Prisma.StringNullableFilter<"Attachment"> | string | null
-  ext?: Prisma.StringNullableFilter<"Attachment"> | string | null
-  mime?: Prisma.StringNullableFilter<"Attachment"> | string | null
-  etag?: Prisma.StringNullableFilter<"Attachment"> | string | null
-  checksumAlgo?: Prisma.EnumChecksumAlgoFilter<"Attachment"> | $Enums.ChecksumAlgo
-  checksumSha256?: Prisma.StringNullableFilter<"Attachment"> | string | null
-  storageClass?: Prisma.StringNullableFilter<"Attachment"> | string | null
-  sseAlgorithm?: Prisma.StringNullableFilter<"Attachment"> | string | null
-  sseKmsKeyId?: Prisma.StringNullableFilter<"Attachment"> | string | null
-  s3LastModified?: Prisma.DateTimeNullableFilter<"Attachment"> | Date | string | null
-  deletedAt?: Prisma.DateTimeNullableFilter<"Attachment"> | Date | string | null
-  createdAt?: Prisma.DateTimeFilter<"Attachment"> | Date | string
-  updatedAt?: Prisma.DateTimeFilter<"Attachment"> | Date | string
-  messageBlockId?: Prisma.StringNullableFilter<"Attachment"> | string | null
-}
-
-export type AttachmentCreateWithoutImageGenOutputInput = {
+export type AttachmentCreateWithoutDocumentRefsInput = {
   id?: string
+  ordinal?: number
   draftId?: string | null
   batchId?: string | null
   generationGroupId?: string | null
@@ -3333,6 +7527,8 @@ export type AttachmentCreateWithoutImageGenOutputInput = {
   compatStatus?: $Enums.CompatStatus | null
   compatReadyAt?: Date | string | null
   compatCdnUrl?: string | null
+  compatFilename?: string | null
+  compatSize?: bigint | number | null
   bucket: string
   key: string
   versionId?: string | null
@@ -3353,8 +7549,14 @@ export type AttachmentCreateWithoutImageGenOutputInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  parentAttachment?: Prisma.AttachmentCreateNestedOneWithoutChildAttachmentsInput
+  childAttachments?: Prisma.AttachmentCreateNestedManyWithoutParentAttachmentInput
+  rootAttachment?: Prisma.AttachmentCreateNestedOneWithoutDerivedAttachmentsInput
+  derivedAttachments?: Prisma.AttachmentCreateNestedManyWithoutRootAttachmentInput
+  videoTrim?: Prisma.VideoTrimCreateNestedOneWithoutAttachmentInput
   ttsJob?: Prisma.TTSJobCreateNestedOneWithoutAttachmentInput
   conversation?: Prisma.ConversationCreateNestedOneWithoutAttachmentsInput
   message?: Prisma.MessageCreateNestedOneWithoutAttachmentsInput
@@ -3363,16 +7565,29 @@ export type AttachmentCreateWithoutImageGenOutputInput = {
   userStoreDoc?: Prisma.UserStoreDocCreateNestedOneWithoutAttachmentInput
   user: Prisma.UserCreateNestedOneWithoutAttachmentsInput
   image?: Prisma.ImageMetadataCreateNestedOneWithoutAttachmentInput
+  originalImage?: Prisma.OriginalImageMetadataCreateNestedOneWithoutAttachmentInput
   video?: Prisma.VideoMetadataCreateNestedOneWithoutAttachmentInput
+  originalVideo?: Prisma.OriginalVideoMetadataCreateNestedOneWithoutAttachmentInput
   document?: Prisma.DocumentMetadataCreateNestedOneWithoutAttachmentInput
+  originalDocument?: Prisma.OriginalDocumentMetadataCreateNestedOneWithoutAttachmentInput
   audio?: Prisma.AudioMetadataCreateNestedOneWithoutAttachmentInput
+  originalAudio?: Prisma.OriginalAudioMetadataCreateNestedOneWithoutAttachmentInput
+  imageGenOutput?: Prisma.ImageGenOutputCreateNestedOneWithoutAttachmentInput
   audioGenOutput?: Prisma.AudioGenOutputCreateNestedOneWithoutAttachmentInput
+  videoGenOutput?: Prisma.VideoGenOutputCreateNestedOneWithoutAttachmentInput
   messageBlock?: Prisma.MessageBlockCreateNestedOneWithoutAttachmentsInput
   inlineImageGenOutput?: Prisma.InlineImageGenOutputCreateNestedOneWithoutAttachmentInput
+  poster?: Prisma.PosterCreateNestedOneWithoutAttachmentInput
+  attBlocks?: Prisma.AttachmentBlockCreateNestedManyWithoutAttachmentInput
+  audioRefs?: Prisma.AudioRefCreateNestedManyWithoutAttachmentInput
+  videoRefs?: Prisma.VideoRefCreateNestedManyWithoutAttachmentInput
+  imageRefs?: Prisma.ImageRefCreateNestedManyWithoutAttachmentInput
+  keyframes?: Prisma.KeyframeCreateNestedManyWithoutAttachmentInput
 }
 
-export type AttachmentUncheckedCreateWithoutImageGenOutputInput = {
+export type AttachmentUncheckedCreateWithoutDocumentRefsInput = {
   id?: string
+  ordinal?: number
   conversationId?: string | null
   draftId?: string | null
   batchId?: string | null
@@ -3398,6 +7613,8 @@ export type AttachmentUncheckedCreateWithoutImageGenOutputInput = {
   compatStatus?: $Enums.CompatStatus | null
   compatReadyAt?: Date | string | null
   compatCdnUrl?: string | null
+  compatFilename?: string | null
+  compatSize?: bigint | number | null
   bucket: string
   key: string
   versionId?: string | null
@@ -3418,19 +7635,733 @@ export type AttachmentUncheckedCreateWithoutImageGenOutputInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   messageBlockId?: string | null
+  parentAttachmentId?: string | null
+  rootAttachmentId?: string | null
+  childAttachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutParentAttachmentInput
+  derivedAttachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutRootAttachmentInput
+  videoTrim?: Prisma.VideoTrimUncheckedCreateNestedOneWithoutAttachmentInput
   ttsJob?: Prisma.TTSJobUncheckedCreateNestedOneWithoutAttachmentInput
   providerLinks?: Prisma.AttachmentProviderUncheckedCreateNestedManyWithoutAttachmentInput
   providerStoreDocs?: Prisma.ProviderStoreDocumentUncheckedCreateNestedManyWithoutAttachmentInput
   userStoreDoc?: Prisma.UserStoreDocUncheckedCreateNestedOneWithoutAttachmentInput
   image?: Prisma.ImageMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalImage?: Prisma.OriginalImageMetadataUncheckedCreateNestedOneWithoutAttachmentInput
   video?: Prisma.VideoMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalVideo?: Prisma.OriginalVideoMetadataUncheckedCreateNestedOneWithoutAttachmentInput
   document?: Prisma.DocumentMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUncheckedCreateNestedOneWithoutAttachmentInput
   audio?: Prisma.AudioMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalAudio?: Prisma.OriginalAudioMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  imageGenOutput?: Prisma.ImageGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
   audioGenOutput?: Prisma.AudioGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  videoGenOutput?: Prisma.VideoGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
   inlineImageGenOutput?: Prisma.InlineImageGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  poster?: Prisma.PosterUncheckedCreateNestedOneWithoutAttachmentInput
+  attBlocks?: Prisma.AttachmentBlockUncheckedCreateNestedManyWithoutAttachmentInput
+  audioRefs?: Prisma.AudioRefUncheckedCreateNestedManyWithoutAttachmentInput
+  videoRefs?: Prisma.VideoRefUncheckedCreateNestedManyWithoutAttachmentInput
+  imageRefs?: Prisma.ImageRefUncheckedCreateNestedManyWithoutAttachmentInput
+  keyframes?: Prisma.KeyframeUncheckedCreateNestedManyWithoutAttachmentInput
+}
+
+export type AttachmentCreateOrConnectWithoutDocumentRefsInput = {
+  where: Prisma.AttachmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.AttachmentCreateWithoutDocumentRefsInput, Prisma.AttachmentUncheckedCreateWithoutDocumentRefsInput>
+}
+
+export type AttachmentUpsertWithoutDocumentRefsInput = {
+  update: Prisma.XOR<Prisma.AttachmentUpdateWithoutDocumentRefsInput, Prisma.AttachmentUncheckedUpdateWithoutDocumentRefsInput>
+  create: Prisma.XOR<Prisma.AttachmentCreateWithoutDocumentRefsInput, Prisma.AttachmentUncheckedCreateWithoutDocumentRefsInput>
+  where?: Prisma.AttachmentWhereInput
+}
+
+export type AttachmentUpdateToOneWithWhereWithoutDocumentRefsInput = {
+  where?: Prisma.AttachmentWhereInput
+  data: Prisma.XOR<Prisma.AttachmentUpdateWithoutDocumentRefsInput, Prisma.AttachmentUncheckedUpdateWithoutDocumentRefsInput>
+}
+
+export type AttachmentUpdateWithoutDocumentRefsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
+  draftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  generationGroupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seriesId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  s3ObjectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  origin?: Prisma.EnumAssetOriginFieldUpdateOperationsInput | $Enums.AssetOrigin
+  status?: Prisma.EnumAssetStatusFieldUpdateOperationsInput | $Enums.AssetStatus
+  uploadMethod?: Prisma.EnumUploadMethodFieldUpdateOperationsInput | $Enums.UploadMethod
+  assetType?: Prisma.EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
+  uploadDuration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publicUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  thumbnailKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatExt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatVersionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatS3ObjectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatStatus?: Prisma.NullableEnumCompatStatusFieldUpdateOperationsInput | $Enums.CompatStatus | null
+  compatReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  compatCdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatFilename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatSize?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  bucket?: Prisma.StringFieldUpdateOperationsInput | string
+  key?: Prisma.StringFieldUpdateOperationsInput | string
+  versionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.StringFieldUpdateOperationsInput | string
+  cacheControl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contentDisposition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contentEncoding?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  size?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  filename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  etag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checksumAlgo?: Prisma.EnumChecksumAlgoFieldUpdateOperationsInput | $Enums.ChecksumAlgo
+  checksumSha256?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  storageClass?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sseAlgorithm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  parentAttachment?: Prisma.AttachmentUpdateOneWithoutChildAttachmentsNestedInput
+  childAttachments?: Prisma.AttachmentUpdateManyWithoutParentAttachmentNestedInput
+  rootAttachment?: Prisma.AttachmentUpdateOneWithoutDerivedAttachmentsNestedInput
+  derivedAttachments?: Prisma.AttachmentUpdateManyWithoutRootAttachmentNestedInput
+  videoTrim?: Prisma.VideoTrimUpdateOneWithoutAttachmentNestedInput
+  ttsJob?: Prisma.TTSJobUpdateOneWithoutAttachmentNestedInput
+  conversation?: Prisma.ConversationUpdateOneWithoutAttachmentsNestedInput
+  message?: Prisma.MessageUpdateOneWithoutAttachmentsNestedInput
+  providerLinks?: Prisma.AttachmentProviderUpdateManyWithoutAttachmentNestedInput
+  providerStoreDocs?: Prisma.ProviderStoreDocumentUpdateManyWithoutAttachmentNestedInput
+  userStoreDoc?: Prisma.UserStoreDocUpdateOneWithoutAttachmentNestedInput
+  user?: Prisma.UserUpdateOneRequiredWithoutAttachmentsNestedInput
+  image?: Prisma.ImageMetadataUpdateOneWithoutAttachmentNestedInput
+  originalImage?: Prisma.OriginalImageMetadataUpdateOneWithoutAttachmentNestedInput
+  video?: Prisma.VideoMetadataUpdateOneWithoutAttachmentNestedInput
+  originalVideo?: Prisma.OriginalVideoMetadataUpdateOneWithoutAttachmentNestedInput
+  document?: Prisma.DocumentMetadataUpdateOneWithoutAttachmentNestedInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUpdateOneWithoutAttachmentNestedInput
+  audio?: Prisma.AudioMetadataUpdateOneWithoutAttachmentNestedInput
+  originalAudio?: Prisma.OriginalAudioMetadataUpdateOneWithoutAttachmentNestedInput
+  imageGenOutput?: Prisma.ImageGenOutputUpdateOneWithoutAttachmentNestedInput
+  audioGenOutput?: Prisma.AudioGenOutputUpdateOneWithoutAttachmentNestedInput
+  videoGenOutput?: Prisma.VideoGenOutputUpdateOneWithoutAttachmentNestedInput
+  messageBlock?: Prisma.MessageBlockUpdateOneWithoutAttachmentsNestedInput
+  inlineImageGenOutput?: Prisma.InlineImageGenOutputUpdateOneWithoutAttachmentNestedInput
+  poster?: Prisma.PosterUpdateOneWithoutAttachmentNestedInput
+  attBlocks?: Prisma.AttachmentBlockUpdateManyWithoutAttachmentNestedInput
+  audioRefs?: Prisma.AudioRefUpdateManyWithoutAttachmentNestedInput
+  videoRefs?: Prisma.VideoRefUpdateManyWithoutAttachmentNestedInput
+  imageRefs?: Prisma.ImageRefUpdateManyWithoutAttachmentNestedInput
+  keyframes?: Prisma.KeyframeUpdateManyWithoutAttachmentNestedInput
+}
+
+export type AttachmentUncheckedUpdateWithoutDocumentRefsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
+  conversationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  draftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  generationGroupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seriesId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  messageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  s3ObjectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  origin?: Prisma.EnumAssetOriginFieldUpdateOperationsInput | $Enums.AssetOrigin
+  status?: Prisma.EnumAssetStatusFieldUpdateOperationsInput | $Enums.AssetStatus
+  uploadMethod?: Prisma.EnumUploadMethodFieldUpdateOperationsInput | $Enums.UploadMethod
+  assetType?: Prisma.EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
+  uploadDuration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publicUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  thumbnailKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatExt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatVersionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatS3ObjectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatStatus?: Prisma.NullableEnumCompatStatusFieldUpdateOperationsInput | $Enums.CompatStatus | null
+  compatReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  compatCdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatFilename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatSize?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  bucket?: Prisma.StringFieldUpdateOperationsInput | string
+  key?: Prisma.StringFieldUpdateOperationsInput | string
+  versionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.StringFieldUpdateOperationsInput | string
+  cacheControl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contentDisposition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contentEncoding?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  size?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  filename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  etag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checksumAlgo?: Prisma.EnumChecksumAlgoFieldUpdateOperationsInput | $Enums.ChecksumAlgo
+  checksumSha256?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  storageClass?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sseAlgorithm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  messageBlockId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentAttachmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rootAttachmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  childAttachments?: Prisma.AttachmentUncheckedUpdateManyWithoutParentAttachmentNestedInput
+  derivedAttachments?: Prisma.AttachmentUncheckedUpdateManyWithoutRootAttachmentNestedInput
+  videoTrim?: Prisma.VideoTrimUncheckedUpdateOneWithoutAttachmentNestedInput
+  ttsJob?: Prisma.TTSJobUncheckedUpdateOneWithoutAttachmentNestedInput
+  providerLinks?: Prisma.AttachmentProviderUncheckedUpdateManyWithoutAttachmentNestedInput
+  providerStoreDocs?: Prisma.ProviderStoreDocumentUncheckedUpdateManyWithoutAttachmentNestedInput
+  userStoreDoc?: Prisma.UserStoreDocUncheckedUpdateOneWithoutAttachmentNestedInput
+  image?: Prisma.ImageMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalImage?: Prisma.OriginalImageMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  video?: Prisma.VideoMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalVideo?: Prisma.OriginalVideoMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  document?: Prisma.DocumentMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  audio?: Prisma.AudioMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalAudio?: Prisma.OriginalAudioMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  imageGenOutput?: Prisma.ImageGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  audioGenOutput?: Prisma.AudioGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  videoGenOutput?: Prisma.VideoGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  inlineImageGenOutput?: Prisma.InlineImageGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  poster?: Prisma.PosterUncheckedUpdateOneWithoutAttachmentNestedInput
+  attBlocks?: Prisma.AttachmentBlockUncheckedUpdateManyWithoutAttachmentNestedInput
+  audioRefs?: Prisma.AudioRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  videoRefs?: Prisma.VideoRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  imageRefs?: Prisma.ImageRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  keyframes?: Prisma.KeyframeUncheckedUpdateManyWithoutAttachmentNestedInput
+}
+
+export type AttachmentCreateWithoutImageRefsInput = {
+  id?: string
+  ordinal?: number
+  draftId?: string | null
+  batchId?: string | null
+  generationGroupId?: string | null
+  seriesId?: string | null
+  s3ObjectId?: string | null
+  origin?: $Enums.AssetOrigin
+  status?: $Enums.AssetStatus
+  uploadMethod?: $Enums.UploadMethod
+  assetType?: $Enums.AssetType
+  uploadDuration?: number | null
+  cdnUrl?: string | null
+  publicUrl?: string | null
+  sourceUrl?: string | null
+  thumbnailKey?: string | null
+  compatMime?: string | null
+  compatExt?: string | null
+  compatVersionId?: string | null
+  compatKey?: string | null
+  compatS3ObjectId?: string | null
+  compatStatus?: $Enums.CompatStatus | null
+  compatReadyAt?: Date | string | null
+  compatCdnUrl?: string | null
+  compatFilename?: string | null
+  compatSize?: bigint | number | null
+  bucket: string
+  key: string
+  versionId?: string | null
+  region?: string
+  cacheControl?: string | null
+  contentDisposition?: string | null
+  contentEncoding?: string | null
+  expiresAt?: Date | string | null
+  size?: bigint | number | null
+  filename?: string | null
+  ext?: string | null
+  mime?: string | null
+  etag?: string | null
+  checksumAlgo?: $Enums.ChecksumAlgo
+  checksumSha256?: string | null
+  storageClass?: string | null
+  sseAlgorithm?: string | null
+  sseKmsKeyId?: string | null
+  s3LastModified?: Date | string | null
+  deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  parentAttachment?: Prisma.AttachmentCreateNestedOneWithoutChildAttachmentsInput
+  childAttachments?: Prisma.AttachmentCreateNestedManyWithoutParentAttachmentInput
+  rootAttachment?: Prisma.AttachmentCreateNestedOneWithoutDerivedAttachmentsInput
+  derivedAttachments?: Prisma.AttachmentCreateNestedManyWithoutRootAttachmentInput
+  videoTrim?: Prisma.VideoTrimCreateNestedOneWithoutAttachmentInput
+  ttsJob?: Prisma.TTSJobCreateNestedOneWithoutAttachmentInput
+  conversation?: Prisma.ConversationCreateNestedOneWithoutAttachmentsInput
+  message?: Prisma.MessageCreateNestedOneWithoutAttachmentsInput
+  providerLinks?: Prisma.AttachmentProviderCreateNestedManyWithoutAttachmentInput
+  providerStoreDocs?: Prisma.ProviderStoreDocumentCreateNestedManyWithoutAttachmentInput
+  userStoreDoc?: Prisma.UserStoreDocCreateNestedOneWithoutAttachmentInput
+  user: Prisma.UserCreateNestedOneWithoutAttachmentsInput
+  image?: Prisma.ImageMetadataCreateNestedOneWithoutAttachmentInput
+  originalImage?: Prisma.OriginalImageMetadataCreateNestedOneWithoutAttachmentInput
+  video?: Prisma.VideoMetadataCreateNestedOneWithoutAttachmentInput
+  originalVideo?: Prisma.OriginalVideoMetadataCreateNestedOneWithoutAttachmentInput
+  document?: Prisma.DocumentMetadataCreateNestedOneWithoutAttachmentInput
+  originalDocument?: Prisma.OriginalDocumentMetadataCreateNestedOneWithoutAttachmentInput
+  audio?: Prisma.AudioMetadataCreateNestedOneWithoutAttachmentInput
+  originalAudio?: Prisma.OriginalAudioMetadataCreateNestedOneWithoutAttachmentInput
+  imageGenOutput?: Prisma.ImageGenOutputCreateNestedOneWithoutAttachmentInput
+  audioGenOutput?: Prisma.AudioGenOutputCreateNestedOneWithoutAttachmentInput
+  videoGenOutput?: Prisma.VideoGenOutputCreateNestedOneWithoutAttachmentInput
+  messageBlock?: Prisma.MessageBlockCreateNestedOneWithoutAttachmentsInput
+  inlineImageGenOutput?: Prisma.InlineImageGenOutputCreateNestedOneWithoutAttachmentInput
+  poster?: Prisma.PosterCreateNestedOneWithoutAttachmentInput
+  attBlocks?: Prisma.AttachmentBlockCreateNestedManyWithoutAttachmentInput
+  audioRefs?: Prisma.AudioRefCreateNestedManyWithoutAttachmentInput
+  videoRefs?: Prisma.VideoRefCreateNestedManyWithoutAttachmentInput
+  documentRefs?: Prisma.DocumentRefCreateNestedManyWithoutAttachmentInput
+  keyframes?: Prisma.KeyframeCreateNestedManyWithoutAttachmentInput
+}
+
+export type AttachmentUncheckedCreateWithoutImageRefsInput = {
+  id?: string
+  ordinal?: number
+  conversationId?: string | null
+  draftId?: string | null
+  batchId?: string | null
+  generationGroupId?: string | null
+  seriesId?: string | null
+  userId: string
+  messageId?: string | null
+  s3ObjectId?: string | null
+  origin?: $Enums.AssetOrigin
+  status?: $Enums.AssetStatus
+  uploadMethod?: $Enums.UploadMethod
+  assetType?: $Enums.AssetType
+  uploadDuration?: number | null
+  cdnUrl?: string | null
+  publicUrl?: string | null
+  sourceUrl?: string | null
+  thumbnailKey?: string | null
+  compatMime?: string | null
+  compatExt?: string | null
+  compatVersionId?: string | null
+  compatKey?: string | null
+  compatS3ObjectId?: string | null
+  compatStatus?: $Enums.CompatStatus | null
+  compatReadyAt?: Date | string | null
+  compatCdnUrl?: string | null
+  compatFilename?: string | null
+  compatSize?: bigint | number | null
+  bucket: string
+  key: string
+  versionId?: string | null
+  region?: string
+  cacheControl?: string | null
+  contentDisposition?: string | null
+  contentEncoding?: string | null
+  expiresAt?: Date | string | null
+  size?: bigint | number | null
+  filename?: string | null
+  ext?: string | null
+  mime?: string | null
+  etag?: string | null
+  checksumAlgo?: $Enums.ChecksumAlgo
+  checksumSha256?: string | null
+  storageClass?: string | null
+  sseAlgorithm?: string | null
+  sseKmsKeyId?: string | null
+  s3LastModified?: Date | string | null
+  deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  messageBlockId?: string | null
+  parentAttachmentId?: string | null
+  rootAttachmentId?: string | null
+  childAttachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutParentAttachmentInput
+  derivedAttachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutRootAttachmentInput
+  videoTrim?: Prisma.VideoTrimUncheckedCreateNestedOneWithoutAttachmentInput
+  ttsJob?: Prisma.TTSJobUncheckedCreateNestedOneWithoutAttachmentInput
+  providerLinks?: Prisma.AttachmentProviderUncheckedCreateNestedManyWithoutAttachmentInput
+  providerStoreDocs?: Prisma.ProviderStoreDocumentUncheckedCreateNestedManyWithoutAttachmentInput
+  userStoreDoc?: Prisma.UserStoreDocUncheckedCreateNestedOneWithoutAttachmentInput
+  image?: Prisma.ImageMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalImage?: Prisma.OriginalImageMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  video?: Prisma.VideoMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalVideo?: Prisma.OriginalVideoMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  document?: Prisma.DocumentMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  audio?: Prisma.AudioMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalAudio?: Prisma.OriginalAudioMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  imageGenOutput?: Prisma.ImageGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  audioGenOutput?: Prisma.AudioGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  videoGenOutput?: Prisma.VideoGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  inlineImageGenOutput?: Prisma.InlineImageGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  poster?: Prisma.PosterUncheckedCreateNestedOneWithoutAttachmentInput
+  attBlocks?: Prisma.AttachmentBlockUncheckedCreateNestedManyWithoutAttachmentInput
+  audioRefs?: Prisma.AudioRefUncheckedCreateNestedManyWithoutAttachmentInput
+  videoRefs?: Prisma.VideoRefUncheckedCreateNestedManyWithoutAttachmentInput
+  documentRefs?: Prisma.DocumentRefUncheckedCreateNestedManyWithoutAttachmentInput
+  keyframes?: Prisma.KeyframeUncheckedCreateNestedManyWithoutAttachmentInput
+}
+
+export type AttachmentCreateOrConnectWithoutImageRefsInput = {
+  where: Prisma.AttachmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.AttachmentCreateWithoutImageRefsInput, Prisma.AttachmentUncheckedCreateWithoutImageRefsInput>
+}
+
+export type AttachmentUpsertWithoutImageRefsInput = {
+  update: Prisma.XOR<Prisma.AttachmentUpdateWithoutImageRefsInput, Prisma.AttachmentUncheckedUpdateWithoutImageRefsInput>
+  create: Prisma.XOR<Prisma.AttachmentCreateWithoutImageRefsInput, Prisma.AttachmentUncheckedCreateWithoutImageRefsInput>
+  where?: Prisma.AttachmentWhereInput
+}
+
+export type AttachmentUpdateToOneWithWhereWithoutImageRefsInput = {
+  where?: Prisma.AttachmentWhereInput
+  data: Prisma.XOR<Prisma.AttachmentUpdateWithoutImageRefsInput, Prisma.AttachmentUncheckedUpdateWithoutImageRefsInput>
+}
+
+export type AttachmentUpdateWithoutImageRefsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
+  draftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  generationGroupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seriesId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  s3ObjectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  origin?: Prisma.EnumAssetOriginFieldUpdateOperationsInput | $Enums.AssetOrigin
+  status?: Prisma.EnumAssetStatusFieldUpdateOperationsInput | $Enums.AssetStatus
+  uploadMethod?: Prisma.EnumUploadMethodFieldUpdateOperationsInput | $Enums.UploadMethod
+  assetType?: Prisma.EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
+  uploadDuration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publicUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  thumbnailKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatExt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatVersionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatS3ObjectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatStatus?: Prisma.NullableEnumCompatStatusFieldUpdateOperationsInput | $Enums.CompatStatus | null
+  compatReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  compatCdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatFilename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatSize?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  bucket?: Prisma.StringFieldUpdateOperationsInput | string
+  key?: Prisma.StringFieldUpdateOperationsInput | string
+  versionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.StringFieldUpdateOperationsInput | string
+  cacheControl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contentDisposition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contentEncoding?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  size?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  filename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  etag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checksumAlgo?: Prisma.EnumChecksumAlgoFieldUpdateOperationsInput | $Enums.ChecksumAlgo
+  checksumSha256?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  storageClass?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sseAlgorithm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  parentAttachment?: Prisma.AttachmentUpdateOneWithoutChildAttachmentsNestedInput
+  childAttachments?: Prisma.AttachmentUpdateManyWithoutParentAttachmentNestedInput
+  rootAttachment?: Prisma.AttachmentUpdateOneWithoutDerivedAttachmentsNestedInput
+  derivedAttachments?: Prisma.AttachmentUpdateManyWithoutRootAttachmentNestedInput
+  videoTrim?: Prisma.VideoTrimUpdateOneWithoutAttachmentNestedInput
+  ttsJob?: Prisma.TTSJobUpdateOneWithoutAttachmentNestedInput
+  conversation?: Prisma.ConversationUpdateOneWithoutAttachmentsNestedInput
+  message?: Prisma.MessageUpdateOneWithoutAttachmentsNestedInput
+  providerLinks?: Prisma.AttachmentProviderUpdateManyWithoutAttachmentNestedInput
+  providerStoreDocs?: Prisma.ProviderStoreDocumentUpdateManyWithoutAttachmentNestedInput
+  userStoreDoc?: Prisma.UserStoreDocUpdateOneWithoutAttachmentNestedInput
+  user?: Prisma.UserUpdateOneRequiredWithoutAttachmentsNestedInput
+  image?: Prisma.ImageMetadataUpdateOneWithoutAttachmentNestedInput
+  originalImage?: Prisma.OriginalImageMetadataUpdateOneWithoutAttachmentNestedInput
+  video?: Prisma.VideoMetadataUpdateOneWithoutAttachmentNestedInput
+  originalVideo?: Prisma.OriginalVideoMetadataUpdateOneWithoutAttachmentNestedInput
+  document?: Prisma.DocumentMetadataUpdateOneWithoutAttachmentNestedInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUpdateOneWithoutAttachmentNestedInput
+  audio?: Prisma.AudioMetadataUpdateOneWithoutAttachmentNestedInput
+  originalAudio?: Prisma.OriginalAudioMetadataUpdateOneWithoutAttachmentNestedInput
+  imageGenOutput?: Prisma.ImageGenOutputUpdateOneWithoutAttachmentNestedInput
+  audioGenOutput?: Prisma.AudioGenOutputUpdateOneWithoutAttachmentNestedInput
+  videoGenOutput?: Prisma.VideoGenOutputUpdateOneWithoutAttachmentNestedInput
+  messageBlock?: Prisma.MessageBlockUpdateOneWithoutAttachmentsNestedInput
+  inlineImageGenOutput?: Prisma.InlineImageGenOutputUpdateOneWithoutAttachmentNestedInput
+  poster?: Prisma.PosterUpdateOneWithoutAttachmentNestedInput
+  attBlocks?: Prisma.AttachmentBlockUpdateManyWithoutAttachmentNestedInput
+  audioRefs?: Prisma.AudioRefUpdateManyWithoutAttachmentNestedInput
+  videoRefs?: Prisma.VideoRefUpdateManyWithoutAttachmentNestedInput
+  documentRefs?: Prisma.DocumentRefUpdateManyWithoutAttachmentNestedInput
+  keyframes?: Prisma.KeyframeUpdateManyWithoutAttachmentNestedInput
+}
+
+export type AttachmentUncheckedUpdateWithoutImageRefsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
+  conversationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  draftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  generationGroupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seriesId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  messageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  s3ObjectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  origin?: Prisma.EnumAssetOriginFieldUpdateOperationsInput | $Enums.AssetOrigin
+  status?: Prisma.EnumAssetStatusFieldUpdateOperationsInput | $Enums.AssetStatus
+  uploadMethod?: Prisma.EnumUploadMethodFieldUpdateOperationsInput | $Enums.UploadMethod
+  assetType?: Prisma.EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
+  uploadDuration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publicUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  thumbnailKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatExt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatVersionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatS3ObjectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatStatus?: Prisma.NullableEnumCompatStatusFieldUpdateOperationsInput | $Enums.CompatStatus | null
+  compatReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  compatCdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatFilename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatSize?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  bucket?: Prisma.StringFieldUpdateOperationsInput | string
+  key?: Prisma.StringFieldUpdateOperationsInput | string
+  versionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.StringFieldUpdateOperationsInput | string
+  cacheControl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contentDisposition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contentEncoding?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  size?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  filename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  etag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checksumAlgo?: Prisma.EnumChecksumAlgoFieldUpdateOperationsInput | $Enums.ChecksumAlgo
+  checksumSha256?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  storageClass?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sseAlgorithm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  messageBlockId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentAttachmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rootAttachmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  childAttachments?: Prisma.AttachmentUncheckedUpdateManyWithoutParentAttachmentNestedInput
+  derivedAttachments?: Prisma.AttachmentUncheckedUpdateManyWithoutRootAttachmentNestedInput
+  videoTrim?: Prisma.VideoTrimUncheckedUpdateOneWithoutAttachmentNestedInput
+  ttsJob?: Prisma.TTSJobUncheckedUpdateOneWithoutAttachmentNestedInput
+  providerLinks?: Prisma.AttachmentProviderUncheckedUpdateManyWithoutAttachmentNestedInput
+  providerStoreDocs?: Prisma.ProviderStoreDocumentUncheckedUpdateManyWithoutAttachmentNestedInput
+  userStoreDoc?: Prisma.UserStoreDocUncheckedUpdateOneWithoutAttachmentNestedInput
+  image?: Prisma.ImageMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalImage?: Prisma.OriginalImageMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  video?: Prisma.VideoMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalVideo?: Prisma.OriginalVideoMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  document?: Prisma.DocumentMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  audio?: Prisma.AudioMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalAudio?: Prisma.OriginalAudioMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  imageGenOutput?: Prisma.ImageGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  audioGenOutput?: Prisma.AudioGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  videoGenOutput?: Prisma.VideoGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  inlineImageGenOutput?: Prisma.InlineImageGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  poster?: Prisma.PosterUncheckedUpdateOneWithoutAttachmentNestedInput
+  attBlocks?: Prisma.AttachmentBlockUncheckedUpdateManyWithoutAttachmentNestedInput
+  audioRefs?: Prisma.AudioRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  videoRefs?: Prisma.VideoRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  documentRefs?: Prisma.DocumentRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  keyframes?: Prisma.KeyframeUncheckedUpdateManyWithoutAttachmentNestedInput
+}
+
+export type AttachmentCreateWithoutImageGenOutputInput = {
+  id?: string
+  ordinal?: number
+  draftId?: string | null
+  batchId?: string | null
+  generationGroupId?: string | null
+  seriesId?: string | null
+  s3ObjectId?: string | null
+  origin?: $Enums.AssetOrigin
+  status?: $Enums.AssetStatus
+  uploadMethod?: $Enums.UploadMethod
+  assetType?: $Enums.AssetType
+  uploadDuration?: number | null
+  cdnUrl?: string | null
+  publicUrl?: string | null
+  sourceUrl?: string | null
+  thumbnailKey?: string | null
+  compatMime?: string | null
+  compatExt?: string | null
+  compatVersionId?: string | null
+  compatKey?: string | null
+  compatS3ObjectId?: string | null
+  compatStatus?: $Enums.CompatStatus | null
+  compatReadyAt?: Date | string | null
+  compatCdnUrl?: string | null
+  compatFilename?: string | null
+  compatSize?: bigint | number | null
+  bucket: string
+  key: string
+  versionId?: string | null
+  region?: string
+  cacheControl?: string | null
+  contentDisposition?: string | null
+  contentEncoding?: string | null
+  expiresAt?: Date | string | null
+  size?: bigint | number | null
+  filename?: string | null
+  ext?: string | null
+  mime?: string | null
+  etag?: string | null
+  checksumAlgo?: $Enums.ChecksumAlgo
+  checksumSha256?: string | null
+  storageClass?: string | null
+  sseAlgorithm?: string | null
+  sseKmsKeyId?: string | null
+  s3LastModified?: Date | string | null
+  deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  parentAttachment?: Prisma.AttachmentCreateNestedOneWithoutChildAttachmentsInput
+  childAttachments?: Prisma.AttachmentCreateNestedManyWithoutParentAttachmentInput
+  rootAttachment?: Prisma.AttachmentCreateNestedOneWithoutDerivedAttachmentsInput
+  derivedAttachments?: Prisma.AttachmentCreateNestedManyWithoutRootAttachmentInput
+  videoTrim?: Prisma.VideoTrimCreateNestedOneWithoutAttachmentInput
+  ttsJob?: Prisma.TTSJobCreateNestedOneWithoutAttachmentInput
+  conversation?: Prisma.ConversationCreateNestedOneWithoutAttachmentsInput
+  message?: Prisma.MessageCreateNestedOneWithoutAttachmentsInput
+  providerLinks?: Prisma.AttachmentProviderCreateNestedManyWithoutAttachmentInput
+  providerStoreDocs?: Prisma.ProviderStoreDocumentCreateNestedManyWithoutAttachmentInput
+  userStoreDoc?: Prisma.UserStoreDocCreateNestedOneWithoutAttachmentInput
+  user: Prisma.UserCreateNestedOneWithoutAttachmentsInput
+  image?: Prisma.ImageMetadataCreateNestedOneWithoutAttachmentInput
+  originalImage?: Prisma.OriginalImageMetadataCreateNestedOneWithoutAttachmentInput
+  video?: Prisma.VideoMetadataCreateNestedOneWithoutAttachmentInput
+  originalVideo?: Prisma.OriginalVideoMetadataCreateNestedOneWithoutAttachmentInput
+  document?: Prisma.DocumentMetadataCreateNestedOneWithoutAttachmentInput
+  originalDocument?: Prisma.OriginalDocumentMetadataCreateNestedOneWithoutAttachmentInput
+  audio?: Prisma.AudioMetadataCreateNestedOneWithoutAttachmentInput
+  originalAudio?: Prisma.OriginalAudioMetadataCreateNestedOneWithoutAttachmentInput
+  audioGenOutput?: Prisma.AudioGenOutputCreateNestedOneWithoutAttachmentInput
+  videoGenOutput?: Prisma.VideoGenOutputCreateNestedOneWithoutAttachmentInput
+  messageBlock?: Prisma.MessageBlockCreateNestedOneWithoutAttachmentsInput
+  inlineImageGenOutput?: Prisma.InlineImageGenOutputCreateNestedOneWithoutAttachmentInput
+  poster?: Prisma.PosterCreateNestedOneWithoutAttachmentInput
+  attBlocks?: Prisma.AttachmentBlockCreateNestedManyWithoutAttachmentInput
+  audioRefs?: Prisma.AudioRefCreateNestedManyWithoutAttachmentInput
+  videoRefs?: Prisma.VideoRefCreateNestedManyWithoutAttachmentInput
+  imageRefs?: Prisma.ImageRefCreateNestedManyWithoutAttachmentInput
+  documentRefs?: Prisma.DocumentRefCreateNestedManyWithoutAttachmentInput
+  keyframes?: Prisma.KeyframeCreateNestedManyWithoutAttachmentInput
+}
+
+export type AttachmentUncheckedCreateWithoutImageGenOutputInput = {
+  id?: string
+  ordinal?: number
+  conversationId?: string | null
+  draftId?: string | null
+  batchId?: string | null
+  generationGroupId?: string | null
+  seriesId?: string | null
+  userId: string
+  messageId?: string | null
+  s3ObjectId?: string | null
+  origin?: $Enums.AssetOrigin
+  status?: $Enums.AssetStatus
+  uploadMethod?: $Enums.UploadMethod
+  assetType?: $Enums.AssetType
+  uploadDuration?: number | null
+  cdnUrl?: string | null
+  publicUrl?: string | null
+  sourceUrl?: string | null
+  thumbnailKey?: string | null
+  compatMime?: string | null
+  compatExt?: string | null
+  compatVersionId?: string | null
+  compatKey?: string | null
+  compatS3ObjectId?: string | null
+  compatStatus?: $Enums.CompatStatus | null
+  compatReadyAt?: Date | string | null
+  compatCdnUrl?: string | null
+  compatFilename?: string | null
+  compatSize?: bigint | number | null
+  bucket: string
+  key: string
+  versionId?: string | null
+  region?: string
+  cacheControl?: string | null
+  contentDisposition?: string | null
+  contentEncoding?: string | null
+  expiresAt?: Date | string | null
+  size?: bigint | number | null
+  filename?: string | null
+  ext?: string | null
+  mime?: string | null
+  etag?: string | null
+  checksumAlgo?: $Enums.ChecksumAlgo
+  checksumSha256?: string | null
+  storageClass?: string | null
+  sseAlgorithm?: string | null
+  sseKmsKeyId?: string | null
+  s3LastModified?: Date | string | null
+  deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  messageBlockId?: string | null
+  parentAttachmentId?: string | null
+  rootAttachmentId?: string | null
+  childAttachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutParentAttachmentInput
+  derivedAttachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutRootAttachmentInput
+  videoTrim?: Prisma.VideoTrimUncheckedCreateNestedOneWithoutAttachmentInput
+  ttsJob?: Prisma.TTSJobUncheckedCreateNestedOneWithoutAttachmentInput
+  providerLinks?: Prisma.AttachmentProviderUncheckedCreateNestedManyWithoutAttachmentInput
+  providerStoreDocs?: Prisma.ProviderStoreDocumentUncheckedCreateNestedManyWithoutAttachmentInput
+  userStoreDoc?: Prisma.UserStoreDocUncheckedCreateNestedOneWithoutAttachmentInput
+  image?: Prisma.ImageMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalImage?: Prisma.OriginalImageMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  video?: Prisma.VideoMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalVideo?: Prisma.OriginalVideoMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  document?: Prisma.DocumentMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  audio?: Prisma.AudioMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalAudio?: Prisma.OriginalAudioMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  audioGenOutput?: Prisma.AudioGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  videoGenOutput?: Prisma.VideoGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  inlineImageGenOutput?: Prisma.InlineImageGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  poster?: Prisma.PosterUncheckedCreateNestedOneWithoutAttachmentInput
+  attBlocks?: Prisma.AttachmentBlockUncheckedCreateNestedManyWithoutAttachmentInput
+  audioRefs?: Prisma.AudioRefUncheckedCreateNestedManyWithoutAttachmentInput
+  videoRefs?: Prisma.VideoRefUncheckedCreateNestedManyWithoutAttachmentInput
+  imageRefs?: Prisma.ImageRefUncheckedCreateNestedManyWithoutAttachmentInput
+  documentRefs?: Prisma.DocumentRefUncheckedCreateNestedManyWithoutAttachmentInput
+  keyframes?: Prisma.KeyframeUncheckedCreateNestedManyWithoutAttachmentInput
 }
 
 export type AttachmentCreateOrConnectWithoutImageGenOutputInput = {
@@ -3451,6 +8382,7 @@ export type AttachmentUpdateToOneWithWhereWithoutImageGenOutputInput = {
 
 export type AttachmentUpdateWithoutImageGenOutputInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
   draftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   generationGroupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3460,7 +8392,7 @@ export type AttachmentUpdateWithoutImageGenOutputInput = {
   status?: Prisma.EnumAssetStatusFieldUpdateOperationsInput | $Enums.AssetStatus
   uploadMethod?: Prisma.EnumUploadMethodFieldUpdateOperationsInput | $Enums.UploadMethod
   assetType?: Prisma.EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
-  uploadDuration?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  uploadDuration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   publicUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3473,6 +8405,8 @@ export type AttachmentUpdateWithoutImageGenOutputInput = {
   compatStatus?: Prisma.NullableEnumCompatStatusFieldUpdateOperationsInput | $Enums.CompatStatus | null
   compatReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   compatCdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatFilename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatSize?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   bucket?: Prisma.StringFieldUpdateOperationsInput | string
   key?: Prisma.StringFieldUpdateOperationsInput | string
   versionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3493,8 +8427,14 @@ export type AttachmentUpdateWithoutImageGenOutputInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  parentAttachment?: Prisma.AttachmentUpdateOneWithoutChildAttachmentsNestedInput
+  childAttachments?: Prisma.AttachmentUpdateManyWithoutParentAttachmentNestedInput
+  rootAttachment?: Prisma.AttachmentUpdateOneWithoutDerivedAttachmentsNestedInput
+  derivedAttachments?: Prisma.AttachmentUpdateManyWithoutRootAttachmentNestedInput
+  videoTrim?: Prisma.VideoTrimUpdateOneWithoutAttachmentNestedInput
   ttsJob?: Prisma.TTSJobUpdateOneWithoutAttachmentNestedInput
   conversation?: Prisma.ConversationUpdateOneWithoutAttachmentsNestedInput
   message?: Prisma.MessageUpdateOneWithoutAttachmentsNestedInput
@@ -3503,16 +8443,29 @@ export type AttachmentUpdateWithoutImageGenOutputInput = {
   userStoreDoc?: Prisma.UserStoreDocUpdateOneWithoutAttachmentNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutAttachmentsNestedInput
   image?: Prisma.ImageMetadataUpdateOneWithoutAttachmentNestedInput
+  originalImage?: Prisma.OriginalImageMetadataUpdateOneWithoutAttachmentNestedInput
   video?: Prisma.VideoMetadataUpdateOneWithoutAttachmentNestedInput
+  originalVideo?: Prisma.OriginalVideoMetadataUpdateOneWithoutAttachmentNestedInput
   document?: Prisma.DocumentMetadataUpdateOneWithoutAttachmentNestedInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUpdateOneWithoutAttachmentNestedInput
   audio?: Prisma.AudioMetadataUpdateOneWithoutAttachmentNestedInput
+  originalAudio?: Prisma.OriginalAudioMetadataUpdateOneWithoutAttachmentNestedInput
   audioGenOutput?: Prisma.AudioGenOutputUpdateOneWithoutAttachmentNestedInput
+  videoGenOutput?: Prisma.VideoGenOutputUpdateOneWithoutAttachmentNestedInput
   messageBlock?: Prisma.MessageBlockUpdateOneWithoutAttachmentsNestedInput
   inlineImageGenOutput?: Prisma.InlineImageGenOutputUpdateOneWithoutAttachmentNestedInput
+  poster?: Prisma.PosterUpdateOneWithoutAttachmentNestedInput
+  attBlocks?: Prisma.AttachmentBlockUpdateManyWithoutAttachmentNestedInput
+  audioRefs?: Prisma.AudioRefUpdateManyWithoutAttachmentNestedInput
+  videoRefs?: Prisma.VideoRefUpdateManyWithoutAttachmentNestedInput
+  imageRefs?: Prisma.ImageRefUpdateManyWithoutAttachmentNestedInput
+  documentRefs?: Prisma.DocumentRefUpdateManyWithoutAttachmentNestedInput
+  keyframes?: Prisma.KeyframeUpdateManyWithoutAttachmentNestedInput
 }
 
 export type AttachmentUncheckedUpdateWithoutImageGenOutputInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
   conversationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   draftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3525,7 +8478,7 @@ export type AttachmentUncheckedUpdateWithoutImageGenOutputInput = {
   status?: Prisma.EnumAssetStatusFieldUpdateOperationsInput | $Enums.AssetStatus
   uploadMethod?: Prisma.EnumUploadMethodFieldUpdateOperationsInput | $Enums.UploadMethod
   assetType?: Prisma.EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
-  uploadDuration?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  uploadDuration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   publicUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3538,6 +8491,8 @@ export type AttachmentUncheckedUpdateWithoutImageGenOutputInput = {
   compatStatus?: Prisma.NullableEnumCompatStatusFieldUpdateOperationsInput | $Enums.CompatStatus | null
   compatReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   compatCdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatFilename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatSize?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   bucket?: Prisma.StringFieldUpdateOperationsInput | string
   key?: Prisma.StringFieldUpdateOperationsInput | string
   versionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3558,23 +8513,42 @@ export type AttachmentUncheckedUpdateWithoutImageGenOutputInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   messageBlockId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentAttachmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rootAttachmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  childAttachments?: Prisma.AttachmentUncheckedUpdateManyWithoutParentAttachmentNestedInput
+  derivedAttachments?: Prisma.AttachmentUncheckedUpdateManyWithoutRootAttachmentNestedInput
+  videoTrim?: Prisma.VideoTrimUncheckedUpdateOneWithoutAttachmentNestedInput
   ttsJob?: Prisma.TTSJobUncheckedUpdateOneWithoutAttachmentNestedInput
   providerLinks?: Prisma.AttachmentProviderUncheckedUpdateManyWithoutAttachmentNestedInput
   providerStoreDocs?: Prisma.ProviderStoreDocumentUncheckedUpdateManyWithoutAttachmentNestedInput
   userStoreDoc?: Prisma.UserStoreDocUncheckedUpdateOneWithoutAttachmentNestedInput
   image?: Prisma.ImageMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalImage?: Prisma.OriginalImageMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
   video?: Prisma.VideoMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalVideo?: Prisma.OriginalVideoMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
   document?: Prisma.DocumentMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
   audio?: Prisma.AudioMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalAudio?: Prisma.OriginalAudioMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
   audioGenOutput?: Prisma.AudioGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  videoGenOutput?: Prisma.VideoGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
   inlineImageGenOutput?: Prisma.InlineImageGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  poster?: Prisma.PosterUncheckedUpdateOneWithoutAttachmentNestedInput
+  attBlocks?: Prisma.AttachmentBlockUncheckedUpdateManyWithoutAttachmentNestedInput
+  audioRefs?: Prisma.AudioRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  videoRefs?: Prisma.VideoRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  imageRefs?: Prisma.ImageRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  documentRefs?: Prisma.DocumentRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  keyframes?: Prisma.KeyframeUncheckedUpdateManyWithoutAttachmentNestedInput
 }
 
 export type AttachmentCreateWithoutInlineImageGenOutputInput = {
   id?: string
+  ordinal?: number
   draftId?: string | null
   batchId?: string | null
   generationGroupId?: string | null
@@ -3597,6 +8571,8 @@ export type AttachmentCreateWithoutInlineImageGenOutputInput = {
   compatStatus?: $Enums.CompatStatus | null
   compatReadyAt?: Date | string | null
   compatCdnUrl?: string | null
+  compatFilename?: string | null
+  compatSize?: bigint | number | null
   bucket: string
   key: string
   versionId?: string | null
@@ -3617,8 +8593,14 @@ export type AttachmentCreateWithoutInlineImageGenOutputInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  parentAttachment?: Prisma.AttachmentCreateNestedOneWithoutChildAttachmentsInput
+  childAttachments?: Prisma.AttachmentCreateNestedManyWithoutParentAttachmentInput
+  rootAttachment?: Prisma.AttachmentCreateNestedOneWithoutDerivedAttachmentsInput
+  derivedAttachments?: Prisma.AttachmentCreateNestedManyWithoutRootAttachmentInput
+  videoTrim?: Prisma.VideoTrimCreateNestedOneWithoutAttachmentInput
   ttsJob?: Prisma.TTSJobCreateNestedOneWithoutAttachmentInput
   conversation?: Prisma.ConversationCreateNestedOneWithoutAttachmentsInput
   message?: Prisma.MessageCreateNestedOneWithoutAttachmentsInput
@@ -3627,16 +8609,29 @@ export type AttachmentCreateWithoutInlineImageGenOutputInput = {
   userStoreDoc?: Prisma.UserStoreDocCreateNestedOneWithoutAttachmentInput
   user: Prisma.UserCreateNestedOneWithoutAttachmentsInput
   image?: Prisma.ImageMetadataCreateNestedOneWithoutAttachmentInput
+  originalImage?: Prisma.OriginalImageMetadataCreateNestedOneWithoutAttachmentInput
   video?: Prisma.VideoMetadataCreateNestedOneWithoutAttachmentInput
+  originalVideo?: Prisma.OriginalVideoMetadataCreateNestedOneWithoutAttachmentInput
   document?: Prisma.DocumentMetadataCreateNestedOneWithoutAttachmentInput
+  originalDocument?: Prisma.OriginalDocumentMetadataCreateNestedOneWithoutAttachmentInput
   audio?: Prisma.AudioMetadataCreateNestedOneWithoutAttachmentInput
+  originalAudio?: Prisma.OriginalAudioMetadataCreateNestedOneWithoutAttachmentInput
   imageGenOutput?: Prisma.ImageGenOutputCreateNestedOneWithoutAttachmentInput
   audioGenOutput?: Prisma.AudioGenOutputCreateNestedOneWithoutAttachmentInput
+  videoGenOutput?: Prisma.VideoGenOutputCreateNestedOneWithoutAttachmentInput
   messageBlock?: Prisma.MessageBlockCreateNestedOneWithoutAttachmentsInput
+  poster?: Prisma.PosterCreateNestedOneWithoutAttachmentInput
+  attBlocks?: Prisma.AttachmentBlockCreateNestedManyWithoutAttachmentInput
+  audioRefs?: Prisma.AudioRefCreateNestedManyWithoutAttachmentInput
+  videoRefs?: Prisma.VideoRefCreateNestedManyWithoutAttachmentInput
+  imageRefs?: Prisma.ImageRefCreateNestedManyWithoutAttachmentInput
+  documentRefs?: Prisma.DocumentRefCreateNestedManyWithoutAttachmentInput
+  keyframes?: Prisma.KeyframeCreateNestedManyWithoutAttachmentInput
 }
 
 export type AttachmentUncheckedCreateWithoutInlineImageGenOutputInput = {
   id?: string
+  ordinal?: number
   conversationId?: string | null
   draftId?: string | null
   batchId?: string | null
@@ -3662,6 +8657,8 @@ export type AttachmentUncheckedCreateWithoutInlineImageGenOutputInput = {
   compatStatus?: $Enums.CompatStatus | null
   compatReadyAt?: Date | string | null
   compatCdnUrl?: string | null
+  compatFilename?: string | null
+  compatSize?: bigint | number | null
   bucket: string
   key: string
   versionId?: string | null
@@ -3682,19 +8679,37 @@ export type AttachmentUncheckedCreateWithoutInlineImageGenOutputInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   messageBlockId?: string | null
+  parentAttachmentId?: string | null
+  rootAttachmentId?: string | null
+  childAttachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutParentAttachmentInput
+  derivedAttachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutRootAttachmentInput
+  videoTrim?: Prisma.VideoTrimUncheckedCreateNestedOneWithoutAttachmentInput
   ttsJob?: Prisma.TTSJobUncheckedCreateNestedOneWithoutAttachmentInput
   providerLinks?: Prisma.AttachmentProviderUncheckedCreateNestedManyWithoutAttachmentInput
   providerStoreDocs?: Prisma.ProviderStoreDocumentUncheckedCreateNestedManyWithoutAttachmentInput
   userStoreDoc?: Prisma.UserStoreDocUncheckedCreateNestedOneWithoutAttachmentInput
   image?: Prisma.ImageMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalImage?: Prisma.OriginalImageMetadataUncheckedCreateNestedOneWithoutAttachmentInput
   video?: Prisma.VideoMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalVideo?: Prisma.OriginalVideoMetadataUncheckedCreateNestedOneWithoutAttachmentInput
   document?: Prisma.DocumentMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUncheckedCreateNestedOneWithoutAttachmentInput
   audio?: Prisma.AudioMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalAudio?: Prisma.OriginalAudioMetadataUncheckedCreateNestedOneWithoutAttachmentInput
   imageGenOutput?: Prisma.ImageGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
   audioGenOutput?: Prisma.AudioGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  videoGenOutput?: Prisma.VideoGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  poster?: Prisma.PosterUncheckedCreateNestedOneWithoutAttachmentInput
+  attBlocks?: Prisma.AttachmentBlockUncheckedCreateNestedManyWithoutAttachmentInput
+  audioRefs?: Prisma.AudioRefUncheckedCreateNestedManyWithoutAttachmentInput
+  videoRefs?: Prisma.VideoRefUncheckedCreateNestedManyWithoutAttachmentInput
+  imageRefs?: Prisma.ImageRefUncheckedCreateNestedManyWithoutAttachmentInput
+  documentRefs?: Prisma.DocumentRefUncheckedCreateNestedManyWithoutAttachmentInput
+  keyframes?: Prisma.KeyframeUncheckedCreateNestedManyWithoutAttachmentInput
 }
 
 export type AttachmentCreateOrConnectWithoutInlineImageGenOutputInput = {
@@ -3715,6 +8730,7 @@ export type AttachmentUpdateToOneWithWhereWithoutInlineImageGenOutputInput = {
 
 export type AttachmentUpdateWithoutInlineImageGenOutputInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
   draftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   generationGroupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3724,7 +8740,7 @@ export type AttachmentUpdateWithoutInlineImageGenOutputInput = {
   status?: Prisma.EnumAssetStatusFieldUpdateOperationsInput | $Enums.AssetStatus
   uploadMethod?: Prisma.EnumUploadMethodFieldUpdateOperationsInput | $Enums.UploadMethod
   assetType?: Prisma.EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
-  uploadDuration?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  uploadDuration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   publicUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3737,6 +8753,8 @@ export type AttachmentUpdateWithoutInlineImageGenOutputInput = {
   compatStatus?: Prisma.NullableEnumCompatStatusFieldUpdateOperationsInput | $Enums.CompatStatus | null
   compatReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   compatCdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatFilename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatSize?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   bucket?: Prisma.StringFieldUpdateOperationsInput | string
   key?: Prisma.StringFieldUpdateOperationsInput | string
   versionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3757,8 +8775,14 @@ export type AttachmentUpdateWithoutInlineImageGenOutputInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  parentAttachment?: Prisma.AttachmentUpdateOneWithoutChildAttachmentsNestedInput
+  childAttachments?: Prisma.AttachmentUpdateManyWithoutParentAttachmentNestedInput
+  rootAttachment?: Prisma.AttachmentUpdateOneWithoutDerivedAttachmentsNestedInput
+  derivedAttachments?: Prisma.AttachmentUpdateManyWithoutRootAttachmentNestedInput
+  videoTrim?: Prisma.VideoTrimUpdateOneWithoutAttachmentNestedInput
   ttsJob?: Prisma.TTSJobUpdateOneWithoutAttachmentNestedInput
   conversation?: Prisma.ConversationUpdateOneWithoutAttachmentsNestedInput
   message?: Prisma.MessageUpdateOneWithoutAttachmentsNestedInput
@@ -3767,16 +8791,29 @@ export type AttachmentUpdateWithoutInlineImageGenOutputInput = {
   userStoreDoc?: Prisma.UserStoreDocUpdateOneWithoutAttachmentNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutAttachmentsNestedInput
   image?: Prisma.ImageMetadataUpdateOneWithoutAttachmentNestedInput
+  originalImage?: Prisma.OriginalImageMetadataUpdateOneWithoutAttachmentNestedInput
   video?: Prisma.VideoMetadataUpdateOneWithoutAttachmentNestedInput
+  originalVideo?: Prisma.OriginalVideoMetadataUpdateOneWithoutAttachmentNestedInput
   document?: Prisma.DocumentMetadataUpdateOneWithoutAttachmentNestedInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUpdateOneWithoutAttachmentNestedInput
   audio?: Prisma.AudioMetadataUpdateOneWithoutAttachmentNestedInput
+  originalAudio?: Prisma.OriginalAudioMetadataUpdateOneWithoutAttachmentNestedInput
   imageGenOutput?: Prisma.ImageGenOutputUpdateOneWithoutAttachmentNestedInput
   audioGenOutput?: Prisma.AudioGenOutputUpdateOneWithoutAttachmentNestedInput
+  videoGenOutput?: Prisma.VideoGenOutputUpdateOneWithoutAttachmentNestedInput
   messageBlock?: Prisma.MessageBlockUpdateOneWithoutAttachmentsNestedInput
+  poster?: Prisma.PosterUpdateOneWithoutAttachmentNestedInput
+  attBlocks?: Prisma.AttachmentBlockUpdateManyWithoutAttachmentNestedInput
+  audioRefs?: Prisma.AudioRefUpdateManyWithoutAttachmentNestedInput
+  videoRefs?: Prisma.VideoRefUpdateManyWithoutAttachmentNestedInput
+  imageRefs?: Prisma.ImageRefUpdateManyWithoutAttachmentNestedInput
+  documentRefs?: Prisma.DocumentRefUpdateManyWithoutAttachmentNestedInput
+  keyframes?: Prisma.KeyframeUpdateManyWithoutAttachmentNestedInput
 }
 
 export type AttachmentUncheckedUpdateWithoutInlineImageGenOutputInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
   conversationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   draftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3789,7 +8826,7 @@ export type AttachmentUncheckedUpdateWithoutInlineImageGenOutputInput = {
   status?: Prisma.EnumAssetStatusFieldUpdateOperationsInput | $Enums.AssetStatus
   uploadMethod?: Prisma.EnumUploadMethodFieldUpdateOperationsInput | $Enums.UploadMethod
   assetType?: Prisma.EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
-  uploadDuration?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  uploadDuration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   publicUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3802,6 +8839,8 @@ export type AttachmentUncheckedUpdateWithoutInlineImageGenOutputInput = {
   compatStatus?: Prisma.NullableEnumCompatStatusFieldUpdateOperationsInput | $Enums.CompatStatus | null
   compatReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   compatCdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatFilename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatSize?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   bucket?: Prisma.StringFieldUpdateOperationsInput | string
   key?: Prisma.StringFieldUpdateOperationsInput | string
   versionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3822,23 +8861,42 @@ export type AttachmentUncheckedUpdateWithoutInlineImageGenOutputInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   messageBlockId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentAttachmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rootAttachmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  childAttachments?: Prisma.AttachmentUncheckedUpdateManyWithoutParentAttachmentNestedInput
+  derivedAttachments?: Prisma.AttachmentUncheckedUpdateManyWithoutRootAttachmentNestedInput
+  videoTrim?: Prisma.VideoTrimUncheckedUpdateOneWithoutAttachmentNestedInput
   ttsJob?: Prisma.TTSJobUncheckedUpdateOneWithoutAttachmentNestedInput
   providerLinks?: Prisma.AttachmentProviderUncheckedUpdateManyWithoutAttachmentNestedInput
   providerStoreDocs?: Prisma.ProviderStoreDocumentUncheckedUpdateManyWithoutAttachmentNestedInput
   userStoreDoc?: Prisma.UserStoreDocUncheckedUpdateOneWithoutAttachmentNestedInput
   image?: Prisma.ImageMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalImage?: Prisma.OriginalImageMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
   video?: Prisma.VideoMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalVideo?: Prisma.OriginalVideoMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
   document?: Prisma.DocumentMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
   audio?: Prisma.AudioMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalAudio?: Prisma.OriginalAudioMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
   imageGenOutput?: Prisma.ImageGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
   audioGenOutput?: Prisma.AudioGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  videoGenOutput?: Prisma.VideoGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  poster?: Prisma.PosterUncheckedUpdateOneWithoutAttachmentNestedInput
+  attBlocks?: Prisma.AttachmentBlockUncheckedUpdateManyWithoutAttachmentNestedInput
+  audioRefs?: Prisma.AudioRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  videoRefs?: Prisma.VideoRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  imageRefs?: Prisma.ImageRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  documentRefs?: Prisma.DocumentRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  keyframes?: Prisma.KeyframeUncheckedUpdateManyWithoutAttachmentNestedInput
 }
 
-export type AttachmentCreateWithoutMessageInput = {
+export type AttachmentCreateWithoutKeyframesInput = {
   id?: string
+  ordinal?: number
   draftId?: string | null
   batchId?: string | null
   generationGroupId?: string | null
@@ -3861,6 +8919,8 @@ export type AttachmentCreateWithoutMessageInput = {
   compatStatus?: $Enums.CompatStatus | null
   compatReadyAt?: Date | string | null
   compatCdnUrl?: string | null
+  compatFilename?: string | null
+  compatSize?: bigint | number | null
   bucket: string
   key: string
   versionId?: string | null
@@ -3881,8 +8941,362 @@ export type AttachmentCreateWithoutMessageInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  parentAttachment?: Prisma.AttachmentCreateNestedOneWithoutChildAttachmentsInput
+  childAttachments?: Prisma.AttachmentCreateNestedManyWithoutParentAttachmentInput
+  rootAttachment?: Prisma.AttachmentCreateNestedOneWithoutDerivedAttachmentsInput
+  derivedAttachments?: Prisma.AttachmentCreateNestedManyWithoutRootAttachmentInput
+  videoTrim?: Prisma.VideoTrimCreateNestedOneWithoutAttachmentInput
+  ttsJob?: Prisma.TTSJobCreateNestedOneWithoutAttachmentInput
+  conversation?: Prisma.ConversationCreateNestedOneWithoutAttachmentsInput
+  message?: Prisma.MessageCreateNestedOneWithoutAttachmentsInput
+  providerLinks?: Prisma.AttachmentProviderCreateNestedManyWithoutAttachmentInput
+  providerStoreDocs?: Prisma.ProviderStoreDocumentCreateNestedManyWithoutAttachmentInput
+  userStoreDoc?: Prisma.UserStoreDocCreateNestedOneWithoutAttachmentInput
+  user: Prisma.UserCreateNestedOneWithoutAttachmentsInput
+  image?: Prisma.ImageMetadataCreateNestedOneWithoutAttachmentInput
+  originalImage?: Prisma.OriginalImageMetadataCreateNestedOneWithoutAttachmentInput
+  video?: Prisma.VideoMetadataCreateNestedOneWithoutAttachmentInput
+  originalVideo?: Prisma.OriginalVideoMetadataCreateNestedOneWithoutAttachmentInput
+  document?: Prisma.DocumentMetadataCreateNestedOneWithoutAttachmentInput
+  originalDocument?: Prisma.OriginalDocumentMetadataCreateNestedOneWithoutAttachmentInput
+  audio?: Prisma.AudioMetadataCreateNestedOneWithoutAttachmentInput
+  originalAudio?: Prisma.OriginalAudioMetadataCreateNestedOneWithoutAttachmentInput
+  imageGenOutput?: Prisma.ImageGenOutputCreateNestedOneWithoutAttachmentInput
+  audioGenOutput?: Prisma.AudioGenOutputCreateNestedOneWithoutAttachmentInput
+  videoGenOutput?: Prisma.VideoGenOutputCreateNestedOneWithoutAttachmentInput
+  messageBlock?: Prisma.MessageBlockCreateNestedOneWithoutAttachmentsInput
+  inlineImageGenOutput?: Prisma.InlineImageGenOutputCreateNestedOneWithoutAttachmentInput
+  poster?: Prisma.PosterCreateNestedOneWithoutAttachmentInput
+  attBlocks?: Prisma.AttachmentBlockCreateNestedManyWithoutAttachmentInput
+  audioRefs?: Prisma.AudioRefCreateNestedManyWithoutAttachmentInput
+  videoRefs?: Prisma.VideoRefCreateNestedManyWithoutAttachmentInput
+  imageRefs?: Prisma.ImageRefCreateNestedManyWithoutAttachmentInput
+  documentRefs?: Prisma.DocumentRefCreateNestedManyWithoutAttachmentInput
+}
+
+export type AttachmentUncheckedCreateWithoutKeyframesInput = {
+  id?: string
+  ordinal?: number
+  conversationId?: string | null
+  draftId?: string | null
+  batchId?: string | null
+  generationGroupId?: string | null
+  seriesId?: string | null
+  userId: string
+  messageId?: string | null
+  s3ObjectId?: string | null
+  origin?: $Enums.AssetOrigin
+  status?: $Enums.AssetStatus
+  uploadMethod?: $Enums.UploadMethod
+  assetType?: $Enums.AssetType
+  uploadDuration?: number | null
+  cdnUrl?: string | null
+  publicUrl?: string | null
+  sourceUrl?: string | null
+  thumbnailKey?: string | null
+  compatMime?: string | null
+  compatExt?: string | null
+  compatVersionId?: string | null
+  compatKey?: string | null
+  compatS3ObjectId?: string | null
+  compatStatus?: $Enums.CompatStatus | null
+  compatReadyAt?: Date | string | null
+  compatCdnUrl?: string | null
+  compatFilename?: string | null
+  compatSize?: bigint | number | null
+  bucket: string
+  key: string
+  versionId?: string | null
+  region?: string
+  cacheControl?: string | null
+  contentDisposition?: string | null
+  contentEncoding?: string | null
+  expiresAt?: Date | string | null
+  size?: bigint | number | null
+  filename?: string | null
+  ext?: string | null
+  mime?: string | null
+  etag?: string | null
+  checksumAlgo?: $Enums.ChecksumAlgo
+  checksumSha256?: string | null
+  storageClass?: string | null
+  sseAlgorithm?: string | null
+  sseKmsKeyId?: string | null
+  s3LastModified?: Date | string | null
+  deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  messageBlockId?: string | null
+  parentAttachmentId?: string | null
+  rootAttachmentId?: string | null
+  childAttachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutParentAttachmentInput
+  derivedAttachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutRootAttachmentInput
+  videoTrim?: Prisma.VideoTrimUncheckedCreateNestedOneWithoutAttachmentInput
+  ttsJob?: Prisma.TTSJobUncheckedCreateNestedOneWithoutAttachmentInput
+  providerLinks?: Prisma.AttachmentProviderUncheckedCreateNestedManyWithoutAttachmentInput
+  providerStoreDocs?: Prisma.ProviderStoreDocumentUncheckedCreateNestedManyWithoutAttachmentInput
+  userStoreDoc?: Prisma.UserStoreDocUncheckedCreateNestedOneWithoutAttachmentInput
+  image?: Prisma.ImageMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalImage?: Prisma.OriginalImageMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  video?: Prisma.VideoMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalVideo?: Prisma.OriginalVideoMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  document?: Prisma.DocumentMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  audio?: Prisma.AudioMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalAudio?: Prisma.OriginalAudioMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  imageGenOutput?: Prisma.ImageGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  audioGenOutput?: Prisma.AudioGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  videoGenOutput?: Prisma.VideoGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  inlineImageGenOutput?: Prisma.InlineImageGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  poster?: Prisma.PosterUncheckedCreateNestedOneWithoutAttachmentInput
+  attBlocks?: Prisma.AttachmentBlockUncheckedCreateNestedManyWithoutAttachmentInput
+  audioRefs?: Prisma.AudioRefUncheckedCreateNestedManyWithoutAttachmentInput
+  videoRefs?: Prisma.VideoRefUncheckedCreateNestedManyWithoutAttachmentInput
+  imageRefs?: Prisma.ImageRefUncheckedCreateNestedManyWithoutAttachmentInput
+  documentRefs?: Prisma.DocumentRefUncheckedCreateNestedManyWithoutAttachmentInput
+}
+
+export type AttachmentCreateOrConnectWithoutKeyframesInput = {
+  where: Prisma.AttachmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.AttachmentCreateWithoutKeyframesInput, Prisma.AttachmentUncheckedCreateWithoutKeyframesInput>
+}
+
+export type AttachmentUpsertWithoutKeyframesInput = {
+  update: Prisma.XOR<Prisma.AttachmentUpdateWithoutKeyframesInput, Prisma.AttachmentUncheckedUpdateWithoutKeyframesInput>
+  create: Prisma.XOR<Prisma.AttachmentCreateWithoutKeyframesInput, Prisma.AttachmentUncheckedCreateWithoutKeyframesInput>
+  where?: Prisma.AttachmentWhereInput
+}
+
+export type AttachmentUpdateToOneWithWhereWithoutKeyframesInput = {
+  where?: Prisma.AttachmentWhereInput
+  data: Prisma.XOR<Prisma.AttachmentUpdateWithoutKeyframesInput, Prisma.AttachmentUncheckedUpdateWithoutKeyframesInput>
+}
+
+export type AttachmentUpdateWithoutKeyframesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
+  draftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  generationGroupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seriesId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  s3ObjectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  origin?: Prisma.EnumAssetOriginFieldUpdateOperationsInput | $Enums.AssetOrigin
+  status?: Prisma.EnumAssetStatusFieldUpdateOperationsInput | $Enums.AssetStatus
+  uploadMethod?: Prisma.EnumUploadMethodFieldUpdateOperationsInput | $Enums.UploadMethod
+  assetType?: Prisma.EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
+  uploadDuration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publicUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  thumbnailKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatExt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatVersionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatS3ObjectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatStatus?: Prisma.NullableEnumCompatStatusFieldUpdateOperationsInput | $Enums.CompatStatus | null
+  compatReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  compatCdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatFilename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatSize?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  bucket?: Prisma.StringFieldUpdateOperationsInput | string
+  key?: Prisma.StringFieldUpdateOperationsInput | string
+  versionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.StringFieldUpdateOperationsInput | string
+  cacheControl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contentDisposition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contentEncoding?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  size?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  filename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  etag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checksumAlgo?: Prisma.EnumChecksumAlgoFieldUpdateOperationsInput | $Enums.ChecksumAlgo
+  checksumSha256?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  storageClass?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sseAlgorithm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  parentAttachment?: Prisma.AttachmentUpdateOneWithoutChildAttachmentsNestedInput
+  childAttachments?: Prisma.AttachmentUpdateManyWithoutParentAttachmentNestedInput
+  rootAttachment?: Prisma.AttachmentUpdateOneWithoutDerivedAttachmentsNestedInput
+  derivedAttachments?: Prisma.AttachmentUpdateManyWithoutRootAttachmentNestedInput
+  videoTrim?: Prisma.VideoTrimUpdateOneWithoutAttachmentNestedInput
+  ttsJob?: Prisma.TTSJobUpdateOneWithoutAttachmentNestedInput
+  conversation?: Prisma.ConversationUpdateOneWithoutAttachmentsNestedInput
+  message?: Prisma.MessageUpdateOneWithoutAttachmentsNestedInput
+  providerLinks?: Prisma.AttachmentProviderUpdateManyWithoutAttachmentNestedInput
+  providerStoreDocs?: Prisma.ProviderStoreDocumentUpdateManyWithoutAttachmentNestedInput
+  userStoreDoc?: Prisma.UserStoreDocUpdateOneWithoutAttachmentNestedInput
+  user?: Prisma.UserUpdateOneRequiredWithoutAttachmentsNestedInput
+  image?: Prisma.ImageMetadataUpdateOneWithoutAttachmentNestedInput
+  originalImage?: Prisma.OriginalImageMetadataUpdateOneWithoutAttachmentNestedInput
+  video?: Prisma.VideoMetadataUpdateOneWithoutAttachmentNestedInput
+  originalVideo?: Prisma.OriginalVideoMetadataUpdateOneWithoutAttachmentNestedInput
+  document?: Prisma.DocumentMetadataUpdateOneWithoutAttachmentNestedInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUpdateOneWithoutAttachmentNestedInput
+  audio?: Prisma.AudioMetadataUpdateOneWithoutAttachmentNestedInput
+  originalAudio?: Prisma.OriginalAudioMetadataUpdateOneWithoutAttachmentNestedInput
+  imageGenOutput?: Prisma.ImageGenOutputUpdateOneWithoutAttachmentNestedInput
+  audioGenOutput?: Prisma.AudioGenOutputUpdateOneWithoutAttachmentNestedInput
+  videoGenOutput?: Prisma.VideoGenOutputUpdateOneWithoutAttachmentNestedInput
+  messageBlock?: Prisma.MessageBlockUpdateOneWithoutAttachmentsNestedInput
+  inlineImageGenOutput?: Prisma.InlineImageGenOutputUpdateOneWithoutAttachmentNestedInput
+  poster?: Prisma.PosterUpdateOneWithoutAttachmentNestedInput
+  attBlocks?: Prisma.AttachmentBlockUpdateManyWithoutAttachmentNestedInput
+  audioRefs?: Prisma.AudioRefUpdateManyWithoutAttachmentNestedInput
+  videoRefs?: Prisma.VideoRefUpdateManyWithoutAttachmentNestedInput
+  imageRefs?: Prisma.ImageRefUpdateManyWithoutAttachmentNestedInput
+  documentRefs?: Prisma.DocumentRefUpdateManyWithoutAttachmentNestedInput
+}
+
+export type AttachmentUncheckedUpdateWithoutKeyframesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
+  conversationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  draftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  generationGroupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seriesId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  messageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  s3ObjectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  origin?: Prisma.EnumAssetOriginFieldUpdateOperationsInput | $Enums.AssetOrigin
+  status?: Prisma.EnumAssetStatusFieldUpdateOperationsInput | $Enums.AssetStatus
+  uploadMethod?: Prisma.EnumUploadMethodFieldUpdateOperationsInput | $Enums.UploadMethod
+  assetType?: Prisma.EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
+  uploadDuration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publicUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  thumbnailKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatExt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatVersionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatS3ObjectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatStatus?: Prisma.NullableEnumCompatStatusFieldUpdateOperationsInput | $Enums.CompatStatus | null
+  compatReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  compatCdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatFilename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatSize?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  bucket?: Prisma.StringFieldUpdateOperationsInput | string
+  key?: Prisma.StringFieldUpdateOperationsInput | string
+  versionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.StringFieldUpdateOperationsInput | string
+  cacheControl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contentDisposition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contentEncoding?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  size?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  filename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  etag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checksumAlgo?: Prisma.EnumChecksumAlgoFieldUpdateOperationsInput | $Enums.ChecksumAlgo
+  checksumSha256?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  storageClass?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sseAlgorithm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  messageBlockId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentAttachmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rootAttachmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  childAttachments?: Prisma.AttachmentUncheckedUpdateManyWithoutParentAttachmentNestedInput
+  derivedAttachments?: Prisma.AttachmentUncheckedUpdateManyWithoutRootAttachmentNestedInput
+  videoTrim?: Prisma.VideoTrimUncheckedUpdateOneWithoutAttachmentNestedInput
+  ttsJob?: Prisma.TTSJobUncheckedUpdateOneWithoutAttachmentNestedInput
+  providerLinks?: Prisma.AttachmentProviderUncheckedUpdateManyWithoutAttachmentNestedInput
+  providerStoreDocs?: Prisma.ProviderStoreDocumentUncheckedUpdateManyWithoutAttachmentNestedInput
+  userStoreDoc?: Prisma.UserStoreDocUncheckedUpdateOneWithoutAttachmentNestedInput
+  image?: Prisma.ImageMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalImage?: Prisma.OriginalImageMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  video?: Prisma.VideoMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalVideo?: Prisma.OriginalVideoMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  document?: Prisma.DocumentMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  audio?: Prisma.AudioMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalAudio?: Prisma.OriginalAudioMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  imageGenOutput?: Prisma.ImageGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  audioGenOutput?: Prisma.AudioGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  videoGenOutput?: Prisma.VideoGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  inlineImageGenOutput?: Prisma.InlineImageGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  poster?: Prisma.PosterUncheckedUpdateOneWithoutAttachmentNestedInput
+  attBlocks?: Prisma.AttachmentBlockUncheckedUpdateManyWithoutAttachmentNestedInput
+  audioRefs?: Prisma.AudioRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  videoRefs?: Prisma.VideoRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  imageRefs?: Prisma.ImageRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  documentRefs?: Prisma.DocumentRefUncheckedUpdateManyWithoutAttachmentNestedInput
+}
+
+export type AttachmentCreateWithoutMessageInput = {
+  id?: string
+  ordinal?: number
+  draftId?: string | null
+  batchId?: string | null
+  generationGroupId?: string | null
+  seriesId?: string | null
+  s3ObjectId?: string | null
+  origin?: $Enums.AssetOrigin
+  status?: $Enums.AssetStatus
+  uploadMethod?: $Enums.UploadMethod
+  assetType?: $Enums.AssetType
+  uploadDuration?: number | null
+  cdnUrl?: string | null
+  publicUrl?: string | null
+  sourceUrl?: string | null
+  thumbnailKey?: string | null
+  compatMime?: string | null
+  compatExt?: string | null
+  compatVersionId?: string | null
+  compatKey?: string | null
+  compatS3ObjectId?: string | null
+  compatStatus?: $Enums.CompatStatus | null
+  compatReadyAt?: Date | string | null
+  compatCdnUrl?: string | null
+  compatFilename?: string | null
+  compatSize?: bigint | number | null
+  bucket: string
+  key: string
+  versionId?: string | null
+  region?: string
+  cacheControl?: string | null
+  contentDisposition?: string | null
+  contentEncoding?: string | null
+  expiresAt?: Date | string | null
+  size?: bigint | number | null
+  filename?: string | null
+  ext?: string | null
+  mime?: string | null
+  etag?: string | null
+  checksumAlgo?: $Enums.ChecksumAlgo
+  checksumSha256?: string | null
+  storageClass?: string | null
+  sseAlgorithm?: string | null
+  sseKmsKeyId?: string | null
+  s3LastModified?: Date | string | null
+  deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  parentAttachment?: Prisma.AttachmentCreateNestedOneWithoutChildAttachmentsInput
+  childAttachments?: Prisma.AttachmentCreateNestedManyWithoutParentAttachmentInput
+  rootAttachment?: Prisma.AttachmentCreateNestedOneWithoutDerivedAttachmentsInput
+  derivedAttachments?: Prisma.AttachmentCreateNestedManyWithoutRootAttachmentInput
+  videoTrim?: Prisma.VideoTrimCreateNestedOneWithoutAttachmentInput
   ttsJob?: Prisma.TTSJobCreateNestedOneWithoutAttachmentInput
   conversation?: Prisma.ConversationCreateNestedOneWithoutAttachmentsInput
   providerLinks?: Prisma.AttachmentProviderCreateNestedManyWithoutAttachmentInput
@@ -3890,17 +9304,30 @@ export type AttachmentCreateWithoutMessageInput = {
   userStoreDoc?: Prisma.UserStoreDocCreateNestedOneWithoutAttachmentInput
   user: Prisma.UserCreateNestedOneWithoutAttachmentsInput
   image?: Prisma.ImageMetadataCreateNestedOneWithoutAttachmentInput
+  originalImage?: Prisma.OriginalImageMetadataCreateNestedOneWithoutAttachmentInput
   video?: Prisma.VideoMetadataCreateNestedOneWithoutAttachmentInput
+  originalVideo?: Prisma.OriginalVideoMetadataCreateNestedOneWithoutAttachmentInput
   document?: Prisma.DocumentMetadataCreateNestedOneWithoutAttachmentInput
+  originalDocument?: Prisma.OriginalDocumentMetadataCreateNestedOneWithoutAttachmentInput
   audio?: Prisma.AudioMetadataCreateNestedOneWithoutAttachmentInput
+  originalAudio?: Prisma.OriginalAudioMetadataCreateNestedOneWithoutAttachmentInput
   imageGenOutput?: Prisma.ImageGenOutputCreateNestedOneWithoutAttachmentInput
   audioGenOutput?: Prisma.AudioGenOutputCreateNestedOneWithoutAttachmentInput
+  videoGenOutput?: Prisma.VideoGenOutputCreateNestedOneWithoutAttachmentInput
   messageBlock?: Prisma.MessageBlockCreateNestedOneWithoutAttachmentsInput
   inlineImageGenOutput?: Prisma.InlineImageGenOutputCreateNestedOneWithoutAttachmentInput
+  poster?: Prisma.PosterCreateNestedOneWithoutAttachmentInput
+  attBlocks?: Prisma.AttachmentBlockCreateNestedManyWithoutAttachmentInput
+  audioRefs?: Prisma.AudioRefCreateNestedManyWithoutAttachmentInput
+  videoRefs?: Prisma.VideoRefCreateNestedManyWithoutAttachmentInput
+  imageRefs?: Prisma.ImageRefCreateNestedManyWithoutAttachmentInput
+  documentRefs?: Prisma.DocumentRefCreateNestedManyWithoutAttachmentInput
+  keyframes?: Prisma.KeyframeCreateNestedManyWithoutAttachmentInput
 }
 
 export type AttachmentUncheckedCreateWithoutMessageInput = {
   id?: string
+  ordinal?: number
   conversationId?: string | null
   draftId?: string | null
   batchId?: string | null
@@ -3925,6 +9352,8 @@ export type AttachmentUncheckedCreateWithoutMessageInput = {
   compatStatus?: $Enums.CompatStatus | null
   compatReadyAt?: Date | string | null
   compatCdnUrl?: string | null
+  compatFilename?: string | null
+  compatSize?: bigint | number | null
   bucket: string
   key: string
   versionId?: string | null
@@ -3945,20 +9374,38 @@ export type AttachmentUncheckedCreateWithoutMessageInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   messageBlockId?: string | null
+  parentAttachmentId?: string | null
+  rootAttachmentId?: string | null
+  childAttachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutParentAttachmentInput
+  derivedAttachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutRootAttachmentInput
+  videoTrim?: Prisma.VideoTrimUncheckedCreateNestedOneWithoutAttachmentInput
   ttsJob?: Prisma.TTSJobUncheckedCreateNestedOneWithoutAttachmentInput
   providerLinks?: Prisma.AttachmentProviderUncheckedCreateNestedManyWithoutAttachmentInput
   providerStoreDocs?: Prisma.ProviderStoreDocumentUncheckedCreateNestedManyWithoutAttachmentInput
   userStoreDoc?: Prisma.UserStoreDocUncheckedCreateNestedOneWithoutAttachmentInput
   image?: Prisma.ImageMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalImage?: Prisma.OriginalImageMetadataUncheckedCreateNestedOneWithoutAttachmentInput
   video?: Prisma.VideoMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalVideo?: Prisma.OriginalVideoMetadataUncheckedCreateNestedOneWithoutAttachmentInput
   document?: Prisma.DocumentMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUncheckedCreateNestedOneWithoutAttachmentInput
   audio?: Prisma.AudioMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalAudio?: Prisma.OriginalAudioMetadataUncheckedCreateNestedOneWithoutAttachmentInput
   imageGenOutput?: Prisma.ImageGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
   audioGenOutput?: Prisma.AudioGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  videoGenOutput?: Prisma.VideoGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
   inlineImageGenOutput?: Prisma.InlineImageGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  poster?: Prisma.PosterUncheckedCreateNestedOneWithoutAttachmentInput
+  attBlocks?: Prisma.AttachmentBlockUncheckedCreateNestedManyWithoutAttachmentInput
+  audioRefs?: Prisma.AudioRefUncheckedCreateNestedManyWithoutAttachmentInput
+  videoRefs?: Prisma.VideoRefUncheckedCreateNestedManyWithoutAttachmentInput
+  imageRefs?: Prisma.ImageRefUncheckedCreateNestedManyWithoutAttachmentInput
+  documentRefs?: Prisma.DocumentRefUncheckedCreateNestedManyWithoutAttachmentInput
+  keyframes?: Prisma.KeyframeUncheckedCreateNestedManyWithoutAttachmentInput
 }
 
 export type AttachmentCreateOrConnectWithoutMessageInput = {
@@ -3989,6 +9436,7 @@ export type AttachmentUpdateManyWithWhereWithoutMessageInput = {
 
 export type AttachmentCreateWithoutMessageBlockInput = {
   id?: string
+  ordinal?: number
   draftId?: string | null
   batchId?: string | null
   generationGroupId?: string | null
@@ -4011,6 +9459,8 @@ export type AttachmentCreateWithoutMessageBlockInput = {
   compatStatus?: $Enums.CompatStatus | null
   compatReadyAt?: Date | string | null
   compatCdnUrl?: string | null
+  compatFilename?: string | null
+  compatSize?: bigint | number | null
   bucket: string
   key: string
   versionId?: string | null
@@ -4031,8 +9481,14 @@ export type AttachmentCreateWithoutMessageBlockInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  parentAttachment?: Prisma.AttachmentCreateNestedOneWithoutChildAttachmentsInput
+  childAttachments?: Prisma.AttachmentCreateNestedManyWithoutParentAttachmentInput
+  rootAttachment?: Prisma.AttachmentCreateNestedOneWithoutDerivedAttachmentsInput
+  derivedAttachments?: Prisma.AttachmentCreateNestedManyWithoutRootAttachmentInput
+  videoTrim?: Prisma.VideoTrimCreateNestedOneWithoutAttachmentInput
   ttsJob?: Prisma.TTSJobCreateNestedOneWithoutAttachmentInput
   conversation?: Prisma.ConversationCreateNestedOneWithoutAttachmentsInput
   message?: Prisma.MessageCreateNestedOneWithoutAttachmentsInput
@@ -4041,16 +9497,29 @@ export type AttachmentCreateWithoutMessageBlockInput = {
   userStoreDoc?: Prisma.UserStoreDocCreateNestedOneWithoutAttachmentInput
   user: Prisma.UserCreateNestedOneWithoutAttachmentsInput
   image?: Prisma.ImageMetadataCreateNestedOneWithoutAttachmentInput
+  originalImage?: Prisma.OriginalImageMetadataCreateNestedOneWithoutAttachmentInput
   video?: Prisma.VideoMetadataCreateNestedOneWithoutAttachmentInput
+  originalVideo?: Prisma.OriginalVideoMetadataCreateNestedOneWithoutAttachmentInput
   document?: Prisma.DocumentMetadataCreateNestedOneWithoutAttachmentInput
+  originalDocument?: Prisma.OriginalDocumentMetadataCreateNestedOneWithoutAttachmentInput
   audio?: Prisma.AudioMetadataCreateNestedOneWithoutAttachmentInput
+  originalAudio?: Prisma.OriginalAudioMetadataCreateNestedOneWithoutAttachmentInput
   imageGenOutput?: Prisma.ImageGenOutputCreateNestedOneWithoutAttachmentInput
   audioGenOutput?: Prisma.AudioGenOutputCreateNestedOneWithoutAttachmentInput
+  videoGenOutput?: Prisma.VideoGenOutputCreateNestedOneWithoutAttachmentInput
   inlineImageGenOutput?: Prisma.InlineImageGenOutputCreateNestedOneWithoutAttachmentInput
+  poster?: Prisma.PosterCreateNestedOneWithoutAttachmentInput
+  attBlocks?: Prisma.AttachmentBlockCreateNestedManyWithoutAttachmentInput
+  audioRefs?: Prisma.AudioRefCreateNestedManyWithoutAttachmentInput
+  videoRefs?: Prisma.VideoRefCreateNestedManyWithoutAttachmentInput
+  imageRefs?: Prisma.ImageRefCreateNestedManyWithoutAttachmentInput
+  documentRefs?: Prisma.DocumentRefCreateNestedManyWithoutAttachmentInput
+  keyframes?: Prisma.KeyframeCreateNestedManyWithoutAttachmentInput
 }
 
 export type AttachmentUncheckedCreateWithoutMessageBlockInput = {
   id?: string
+  ordinal?: number
   conversationId?: string | null
   draftId?: string | null
   batchId?: string | null
@@ -4076,6 +9545,8 @@ export type AttachmentUncheckedCreateWithoutMessageBlockInput = {
   compatStatus?: $Enums.CompatStatus | null
   compatReadyAt?: Date | string | null
   compatCdnUrl?: string | null
+  compatFilename?: string | null
+  compatSize?: bigint | number | null
   bucket: string
   key: string
   versionId?: string | null
@@ -4096,19 +9567,37 @@ export type AttachmentUncheckedCreateWithoutMessageBlockInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  parentAttachmentId?: string | null
+  rootAttachmentId?: string | null
+  childAttachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutParentAttachmentInput
+  derivedAttachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutRootAttachmentInput
+  videoTrim?: Prisma.VideoTrimUncheckedCreateNestedOneWithoutAttachmentInput
   ttsJob?: Prisma.TTSJobUncheckedCreateNestedOneWithoutAttachmentInput
   providerLinks?: Prisma.AttachmentProviderUncheckedCreateNestedManyWithoutAttachmentInput
   providerStoreDocs?: Prisma.ProviderStoreDocumentUncheckedCreateNestedManyWithoutAttachmentInput
   userStoreDoc?: Prisma.UserStoreDocUncheckedCreateNestedOneWithoutAttachmentInput
   image?: Prisma.ImageMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalImage?: Prisma.OriginalImageMetadataUncheckedCreateNestedOneWithoutAttachmentInput
   video?: Prisma.VideoMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalVideo?: Prisma.OriginalVideoMetadataUncheckedCreateNestedOneWithoutAttachmentInput
   document?: Prisma.DocumentMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUncheckedCreateNestedOneWithoutAttachmentInput
   audio?: Prisma.AudioMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalAudio?: Prisma.OriginalAudioMetadataUncheckedCreateNestedOneWithoutAttachmentInput
   imageGenOutput?: Prisma.ImageGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
   audioGenOutput?: Prisma.AudioGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  videoGenOutput?: Prisma.VideoGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
   inlineImageGenOutput?: Prisma.InlineImageGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  poster?: Prisma.PosterUncheckedCreateNestedOneWithoutAttachmentInput
+  attBlocks?: Prisma.AttachmentBlockUncheckedCreateNestedManyWithoutAttachmentInput
+  audioRefs?: Prisma.AudioRefUncheckedCreateNestedManyWithoutAttachmentInput
+  videoRefs?: Prisma.VideoRefUncheckedCreateNestedManyWithoutAttachmentInput
+  imageRefs?: Prisma.ImageRefUncheckedCreateNestedManyWithoutAttachmentInput
+  documentRefs?: Prisma.DocumentRefUncheckedCreateNestedManyWithoutAttachmentInput
+  keyframes?: Prisma.KeyframeUncheckedCreateNestedManyWithoutAttachmentInput
 }
 
 export type AttachmentCreateOrConnectWithoutMessageBlockInput = {
@@ -4137,8 +9626,9 @@ export type AttachmentUpdateManyWithWhereWithoutMessageBlockInput = {
   data: Prisma.XOR<Prisma.AttachmentUpdateManyMutationInput, Prisma.AttachmentUncheckedUpdateManyWithoutMessageBlockInput>
 }
 
-export type AttachmentCreateWithoutProviderLinksInput = {
+export type AttachmentCreateWithoutPosterInput = {
   id?: string
+  ordinal?: number
   draftId?: string | null
   batchId?: string | null
   generationGroupId?: string | null
@@ -4161,6 +9651,8 @@ export type AttachmentCreateWithoutProviderLinksInput = {
   compatStatus?: $Enums.CompatStatus | null
   compatReadyAt?: Date | string | null
   compatCdnUrl?: string | null
+  compatFilename?: string | null
+  compatSize?: bigint | number | null
   bucket: string
   key: string
   versionId?: string | null
@@ -4181,26 +9673,45 @@ export type AttachmentCreateWithoutProviderLinksInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  parentAttachment?: Prisma.AttachmentCreateNestedOneWithoutChildAttachmentsInput
+  childAttachments?: Prisma.AttachmentCreateNestedManyWithoutParentAttachmentInput
+  rootAttachment?: Prisma.AttachmentCreateNestedOneWithoutDerivedAttachmentsInput
+  derivedAttachments?: Prisma.AttachmentCreateNestedManyWithoutRootAttachmentInput
+  videoTrim?: Prisma.VideoTrimCreateNestedOneWithoutAttachmentInput
   ttsJob?: Prisma.TTSJobCreateNestedOneWithoutAttachmentInput
   conversation?: Prisma.ConversationCreateNestedOneWithoutAttachmentsInput
   message?: Prisma.MessageCreateNestedOneWithoutAttachmentsInput
+  providerLinks?: Prisma.AttachmentProviderCreateNestedManyWithoutAttachmentInput
   providerStoreDocs?: Prisma.ProviderStoreDocumentCreateNestedManyWithoutAttachmentInput
   userStoreDoc?: Prisma.UserStoreDocCreateNestedOneWithoutAttachmentInput
   user: Prisma.UserCreateNestedOneWithoutAttachmentsInput
   image?: Prisma.ImageMetadataCreateNestedOneWithoutAttachmentInput
+  originalImage?: Prisma.OriginalImageMetadataCreateNestedOneWithoutAttachmentInput
   video?: Prisma.VideoMetadataCreateNestedOneWithoutAttachmentInput
+  originalVideo?: Prisma.OriginalVideoMetadataCreateNestedOneWithoutAttachmentInput
   document?: Prisma.DocumentMetadataCreateNestedOneWithoutAttachmentInput
+  originalDocument?: Prisma.OriginalDocumentMetadataCreateNestedOneWithoutAttachmentInput
   audio?: Prisma.AudioMetadataCreateNestedOneWithoutAttachmentInput
+  originalAudio?: Prisma.OriginalAudioMetadataCreateNestedOneWithoutAttachmentInput
   imageGenOutput?: Prisma.ImageGenOutputCreateNestedOneWithoutAttachmentInput
   audioGenOutput?: Prisma.AudioGenOutputCreateNestedOneWithoutAttachmentInput
+  videoGenOutput?: Prisma.VideoGenOutputCreateNestedOneWithoutAttachmentInput
   messageBlock?: Prisma.MessageBlockCreateNestedOneWithoutAttachmentsInput
   inlineImageGenOutput?: Prisma.InlineImageGenOutputCreateNestedOneWithoutAttachmentInput
+  attBlocks?: Prisma.AttachmentBlockCreateNestedManyWithoutAttachmentInput
+  audioRefs?: Prisma.AudioRefCreateNestedManyWithoutAttachmentInput
+  videoRefs?: Prisma.VideoRefCreateNestedManyWithoutAttachmentInput
+  imageRefs?: Prisma.ImageRefCreateNestedManyWithoutAttachmentInput
+  documentRefs?: Prisma.DocumentRefCreateNestedManyWithoutAttachmentInput
+  keyframes?: Prisma.KeyframeCreateNestedManyWithoutAttachmentInput
 }
 
-export type AttachmentUncheckedCreateWithoutProviderLinksInput = {
+export type AttachmentUncheckedCreateWithoutPosterInput = {
   id?: string
+  ordinal?: number
   conversationId?: string | null
   draftId?: string | null
   batchId?: string | null
@@ -4226,6 +9737,8 @@ export type AttachmentUncheckedCreateWithoutProviderLinksInput = {
   compatStatus?: $Enums.CompatStatus | null
   compatReadyAt?: Date | string | null
   compatCdnUrl?: string | null
+  compatFilename?: string | null
+  compatSize?: bigint | number | null
   bucket: string
   key: string
   versionId?: string | null
@@ -4246,19 +9759,385 @@ export type AttachmentUncheckedCreateWithoutProviderLinksInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   messageBlockId?: string | null
+  parentAttachmentId?: string | null
+  rootAttachmentId?: string | null
+  childAttachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutParentAttachmentInput
+  derivedAttachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutRootAttachmentInput
+  videoTrim?: Prisma.VideoTrimUncheckedCreateNestedOneWithoutAttachmentInput
+  ttsJob?: Prisma.TTSJobUncheckedCreateNestedOneWithoutAttachmentInput
+  providerLinks?: Prisma.AttachmentProviderUncheckedCreateNestedManyWithoutAttachmentInput
+  providerStoreDocs?: Prisma.ProviderStoreDocumentUncheckedCreateNestedManyWithoutAttachmentInput
+  userStoreDoc?: Prisma.UserStoreDocUncheckedCreateNestedOneWithoutAttachmentInput
+  image?: Prisma.ImageMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalImage?: Prisma.OriginalImageMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  video?: Prisma.VideoMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalVideo?: Prisma.OriginalVideoMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  document?: Prisma.DocumentMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  audio?: Prisma.AudioMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalAudio?: Prisma.OriginalAudioMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  imageGenOutput?: Prisma.ImageGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  audioGenOutput?: Prisma.AudioGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  videoGenOutput?: Prisma.VideoGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  inlineImageGenOutput?: Prisma.InlineImageGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  attBlocks?: Prisma.AttachmentBlockUncheckedCreateNestedManyWithoutAttachmentInput
+  audioRefs?: Prisma.AudioRefUncheckedCreateNestedManyWithoutAttachmentInput
+  videoRefs?: Prisma.VideoRefUncheckedCreateNestedManyWithoutAttachmentInput
+  imageRefs?: Prisma.ImageRefUncheckedCreateNestedManyWithoutAttachmentInput
+  documentRefs?: Prisma.DocumentRefUncheckedCreateNestedManyWithoutAttachmentInput
+  keyframes?: Prisma.KeyframeUncheckedCreateNestedManyWithoutAttachmentInput
+}
+
+export type AttachmentCreateOrConnectWithoutPosterInput = {
+  where: Prisma.AttachmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.AttachmentCreateWithoutPosterInput, Prisma.AttachmentUncheckedCreateWithoutPosterInput>
+}
+
+export type AttachmentUpsertWithoutPosterInput = {
+  update: Prisma.XOR<Prisma.AttachmentUpdateWithoutPosterInput, Prisma.AttachmentUncheckedUpdateWithoutPosterInput>
+  create: Prisma.XOR<Prisma.AttachmentCreateWithoutPosterInput, Prisma.AttachmentUncheckedCreateWithoutPosterInput>
+  where?: Prisma.AttachmentWhereInput
+}
+
+export type AttachmentUpdateToOneWithWhereWithoutPosterInput = {
+  where?: Prisma.AttachmentWhereInput
+  data: Prisma.XOR<Prisma.AttachmentUpdateWithoutPosterInput, Prisma.AttachmentUncheckedUpdateWithoutPosterInput>
+}
+
+export type AttachmentUpdateWithoutPosterInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
+  draftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  generationGroupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seriesId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  s3ObjectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  origin?: Prisma.EnumAssetOriginFieldUpdateOperationsInput | $Enums.AssetOrigin
+  status?: Prisma.EnumAssetStatusFieldUpdateOperationsInput | $Enums.AssetStatus
+  uploadMethod?: Prisma.EnumUploadMethodFieldUpdateOperationsInput | $Enums.UploadMethod
+  assetType?: Prisma.EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
+  uploadDuration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publicUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  thumbnailKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatExt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatVersionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatS3ObjectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatStatus?: Prisma.NullableEnumCompatStatusFieldUpdateOperationsInput | $Enums.CompatStatus | null
+  compatReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  compatCdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatFilename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatSize?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  bucket?: Prisma.StringFieldUpdateOperationsInput | string
+  key?: Prisma.StringFieldUpdateOperationsInput | string
+  versionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.StringFieldUpdateOperationsInput | string
+  cacheControl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contentDisposition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contentEncoding?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  size?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  filename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  etag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checksumAlgo?: Prisma.EnumChecksumAlgoFieldUpdateOperationsInput | $Enums.ChecksumAlgo
+  checksumSha256?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  storageClass?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sseAlgorithm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  parentAttachment?: Prisma.AttachmentUpdateOneWithoutChildAttachmentsNestedInput
+  childAttachments?: Prisma.AttachmentUpdateManyWithoutParentAttachmentNestedInput
+  rootAttachment?: Prisma.AttachmentUpdateOneWithoutDerivedAttachmentsNestedInput
+  derivedAttachments?: Prisma.AttachmentUpdateManyWithoutRootAttachmentNestedInput
+  videoTrim?: Prisma.VideoTrimUpdateOneWithoutAttachmentNestedInput
+  ttsJob?: Prisma.TTSJobUpdateOneWithoutAttachmentNestedInput
+  conversation?: Prisma.ConversationUpdateOneWithoutAttachmentsNestedInput
+  message?: Prisma.MessageUpdateOneWithoutAttachmentsNestedInput
+  providerLinks?: Prisma.AttachmentProviderUpdateManyWithoutAttachmentNestedInput
+  providerStoreDocs?: Prisma.ProviderStoreDocumentUpdateManyWithoutAttachmentNestedInput
+  userStoreDoc?: Prisma.UserStoreDocUpdateOneWithoutAttachmentNestedInput
+  user?: Prisma.UserUpdateOneRequiredWithoutAttachmentsNestedInput
+  image?: Prisma.ImageMetadataUpdateOneWithoutAttachmentNestedInput
+  originalImage?: Prisma.OriginalImageMetadataUpdateOneWithoutAttachmentNestedInput
+  video?: Prisma.VideoMetadataUpdateOneWithoutAttachmentNestedInput
+  originalVideo?: Prisma.OriginalVideoMetadataUpdateOneWithoutAttachmentNestedInput
+  document?: Prisma.DocumentMetadataUpdateOneWithoutAttachmentNestedInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUpdateOneWithoutAttachmentNestedInput
+  audio?: Prisma.AudioMetadataUpdateOneWithoutAttachmentNestedInput
+  originalAudio?: Prisma.OriginalAudioMetadataUpdateOneWithoutAttachmentNestedInput
+  imageGenOutput?: Prisma.ImageGenOutputUpdateOneWithoutAttachmentNestedInput
+  audioGenOutput?: Prisma.AudioGenOutputUpdateOneWithoutAttachmentNestedInput
+  videoGenOutput?: Prisma.VideoGenOutputUpdateOneWithoutAttachmentNestedInput
+  messageBlock?: Prisma.MessageBlockUpdateOneWithoutAttachmentsNestedInput
+  inlineImageGenOutput?: Prisma.InlineImageGenOutputUpdateOneWithoutAttachmentNestedInput
+  attBlocks?: Prisma.AttachmentBlockUpdateManyWithoutAttachmentNestedInput
+  audioRefs?: Prisma.AudioRefUpdateManyWithoutAttachmentNestedInput
+  videoRefs?: Prisma.VideoRefUpdateManyWithoutAttachmentNestedInput
+  imageRefs?: Prisma.ImageRefUpdateManyWithoutAttachmentNestedInput
+  documentRefs?: Prisma.DocumentRefUpdateManyWithoutAttachmentNestedInput
+  keyframes?: Prisma.KeyframeUpdateManyWithoutAttachmentNestedInput
+}
+
+export type AttachmentUncheckedUpdateWithoutPosterInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
+  conversationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  draftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  generationGroupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seriesId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  messageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  s3ObjectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  origin?: Prisma.EnumAssetOriginFieldUpdateOperationsInput | $Enums.AssetOrigin
+  status?: Prisma.EnumAssetStatusFieldUpdateOperationsInput | $Enums.AssetStatus
+  uploadMethod?: Prisma.EnumUploadMethodFieldUpdateOperationsInput | $Enums.UploadMethod
+  assetType?: Prisma.EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
+  uploadDuration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publicUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  thumbnailKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatExt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatVersionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatS3ObjectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatStatus?: Prisma.NullableEnumCompatStatusFieldUpdateOperationsInput | $Enums.CompatStatus | null
+  compatReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  compatCdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatFilename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatSize?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  bucket?: Prisma.StringFieldUpdateOperationsInput | string
+  key?: Prisma.StringFieldUpdateOperationsInput | string
+  versionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.StringFieldUpdateOperationsInput | string
+  cacheControl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contentDisposition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contentEncoding?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  size?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  filename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  etag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checksumAlgo?: Prisma.EnumChecksumAlgoFieldUpdateOperationsInput | $Enums.ChecksumAlgo
+  checksumSha256?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  storageClass?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sseAlgorithm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  messageBlockId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentAttachmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rootAttachmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  childAttachments?: Prisma.AttachmentUncheckedUpdateManyWithoutParentAttachmentNestedInput
+  derivedAttachments?: Prisma.AttachmentUncheckedUpdateManyWithoutRootAttachmentNestedInput
+  videoTrim?: Prisma.VideoTrimUncheckedUpdateOneWithoutAttachmentNestedInput
+  ttsJob?: Prisma.TTSJobUncheckedUpdateOneWithoutAttachmentNestedInput
+  providerLinks?: Prisma.AttachmentProviderUncheckedUpdateManyWithoutAttachmentNestedInput
+  providerStoreDocs?: Prisma.ProviderStoreDocumentUncheckedUpdateManyWithoutAttachmentNestedInput
+  userStoreDoc?: Prisma.UserStoreDocUncheckedUpdateOneWithoutAttachmentNestedInput
+  image?: Prisma.ImageMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalImage?: Prisma.OriginalImageMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  video?: Prisma.VideoMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalVideo?: Prisma.OriginalVideoMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  document?: Prisma.DocumentMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  audio?: Prisma.AudioMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalAudio?: Prisma.OriginalAudioMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  imageGenOutput?: Prisma.ImageGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  audioGenOutput?: Prisma.AudioGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  videoGenOutput?: Prisma.VideoGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  inlineImageGenOutput?: Prisma.InlineImageGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  attBlocks?: Prisma.AttachmentBlockUncheckedUpdateManyWithoutAttachmentNestedInput
+  audioRefs?: Prisma.AudioRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  videoRefs?: Prisma.VideoRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  imageRefs?: Prisma.ImageRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  documentRefs?: Prisma.DocumentRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  keyframes?: Prisma.KeyframeUncheckedUpdateManyWithoutAttachmentNestedInput
+}
+
+export type AttachmentCreateWithoutProviderLinksInput = {
+  id?: string
+  ordinal?: number
+  draftId?: string | null
+  batchId?: string | null
+  generationGroupId?: string | null
+  seriesId?: string | null
+  s3ObjectId?: string | null
+  origin?: $Enums.AssetOrigin
+  status?: $Enums.AssetStatus
+  uploadMethod?: $Enums.UploadMethod
+  assetType?: $Enums.AssetType
+  uploadDuration?: number | null
+  cdnUrl?: string | null
+  publicUrl?: string | null
+  sourceUrl?: string | null
+  thumbnailKey?: string | null
+  compatMime?: string | null
+  compatExt?: string | null
+  compatVersionId?: string | null
+  compatKey?: string | null
+  compatS3ObjectId?: string | null
+  compatStatus?: $Enums.CompatStatus | null
+  compatReadyAt?: Date | string | null
+  compatCdnUrl?: string | null
+  compatFilename?: string | null
+  compatSize?: bigint | number | null
+  bucket: string
+  key: string
+  versionId?: string | null
+  region?: string
+  cacheControl?: string | null
+  contentDisposition?: string | null
+  contentEncoding?: string | null
+  expiresAt?: Date | string | null
+  size?: bigint | number | null
+  filename?: string | null
+  ext?: string | null
+  mime?: string | null
+  etag?: string | null
+  checksumAlgo?: $Enums.ChecksumAlgo
+  checksumSha256?: string | null
+  storageClass?: string | null
+  sseAlgorithm?: string | null
+  sseKmsKeyId?: string | null
+  s3LastModified?: Date | string | null
+  deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  parentAttachment?: Prisma.AttachmentCreateNestedOneWithoutChildAttachmentsInput
+  childAttachments?: Prisma.AttachmentCreateNestedManyWithoutParentAttachmentInput
+  rootAttachment?: Prisma.AttachmentCreateNestedOneWithoutDerivedAttachmentsInput
+  derivedAttachments?: Prisma.AttachmentCreateNestedManyWithoutRootAttachmentInput
+  videoTrim?: Prisma.VideoTrimCreateNestedOneWithoutAttachmentInput
+  ttsJob?: Prisma.TTSJobCreateNestedOneWithoutAttachmentInput
+  conversation?: Prisma.ConversationCreateNestedOneWithoutAttachmentsInput
+  message?: Prisma.MessageCreateNestedOneWithoutAttachmentsInput
+  providerStoreDocs?: Prisma.ProviderStoreDocumentCreateNestedManyWithoutAttachmentInput
+  userStoreDoc?: Prisma.UserStoreDocCreateNestedOneWithoutAttachmentInput
+  user: Prisma.UserCreateNestedOneWithoutAttachmentsInput
+  image?: Prisma.ImageMetadataCreateNestedOneWithoutAttachmentInput
+  originalImage?: Prisma.OriginalImageMetadataCreateNestedOneWithoutAttachmentInput
+  video?: Prisma.VideoMetadataCreateNestedOneWithoutAttachmentInput
+  originalVideo?: Prisma.OriginalVideoMetadataCreateNestedOneWithoutAttachmentInput
+  document?: Prisma.DocumentMetadataCreateNestedOneWithoutAttachmentInput
+  originalDocument?: Prisma.OriginalDocumentMetadataCreateNestedOneWithoutAttachmentInput
+  audio?: Prisma.AudioMetadataCreateNestedOneWithoutAttachmentInput
+  originalAudio?: Prisma.OriginalAudioMetadataCreateNestedOneWithoutAttachmentInput
+  imageGenOutput?: Prisma.ImageGenOutputCreateNestedOneWithoutAttachmentInput
+  audioGenOutput?: Prisma.AudioGenOutputCreateNestedOneWithoutAttachmentInput
+  videoGenOutput?: Prisma.VideoGenOutputCreateNestedOneWithoutAttachmentInput
+  messageBlock?: Prisma.MessageBlockCreateNestedOneWithoutAttachmentsInput
+  inlineImageGenOutput?: Prisma.InlineImageGenOutputCreateNestedOneWithoutAttachmentInput
+  poster?: Prisma.PosterCreateNestedOneWithoutAttachmentInput
+  attBlocks?: Prisma.AttachmentBlockCreateNestedManyWithoutAttachmentInput
+  audioRefs?: Prisma.AudioRefCreateNestedManyWithoutAttachmentInput
+  videoRefs?: Prisma.VideoRefCreateNestedManyWithoutAttachmentInput
+  imageRefs?: Prisma.ImageRefCreateNestedManyWithoutAttachmentInput
+  documentRefs?: Prisma.DocumentRefCreateNestedManyWithoutAttachmentInput
+  keyframes?: Prisma.KeyframeCreateNestedManyWithoutAttachmentInput
+}
+
+export type AttachmentUncheckedCreateWithoutProviderLinksInput = {
+  id?: string
+  ordinal?: number
+  conversationId?: string | null
+  draftId?: string | null
+  batchId?: string | null
+  generationGroupId?: string | null
+  seriesId?: string | null
+  userId: string
+  messageId?: string | null
+  s3ObjectId?: string | null
+  origin?: $Enums.AssetOrigin
+  status?: $Enums.AssetStatus
+  uploadMethod?: $Enums.UploadMethod
+  assetType?: $Enums.AssetType
+  uploadDuration?: number | null
+  cdnUrl?: string | null
+  publicUrl?: string | null
+  sourceUrl?: string | null
+  thumbnailKey?: string | null
+  compatMime?: string | null
+  compatExt?: string | null
+  compatVersionId?: string | null
+  compatKey?: string | null
+  compatS3ObjectId?: string | null
+  compatStatus?: $Enums.CompatStatus | null
+  compatReadyAt?: Date | string | null
+  compatCdnUrl?: string | null
+  compatFilename?: string | null
+  compatSize?: bigint | number | null
+  bucket: string
+  key: string
+  versionId?: string | null
+  region?: string
+  cacheControl?: string | null
+  contentDisposition?: string | null
+  contentEncoding?: string | null
+  expiresAt?: Date | string | null
+  size?: bigint | number | null
+  filename?: string | null
+  ext?: string | null
+  mime?: string | null
+  etag?: string | null
+  checksumAlgo?: $Enums.ChecksumAlgo
+  checksumSha256?: string | null
+  storageClass?: string | null
+  sseAlgorithm?: string | null
+  sseKmsKeyId?: string | null
+  s3LastModified?: Date | string | null
+  deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  messageBlockId?: string | null
+  parentAttachmentId?: string | null
+  rootAttachmentId?: string | null
+  childAttachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutParentAttachmentInput
+  derivedAttachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutRootAttachmentInput
+  videoTrim?: Prisma.VideoTrimUncheckedCreateNestedOneWithoutAttachmentInput
   ttsJob?: Prisma.TTSJobUncheckedCreateNestedOneWithoutAttachmentInput
   providerStoreDocs?: Prisma.ProviderStoreDocumentUncheckedCreateNestedManyWithoutAttachmentInput
   userStoreDoc?: Prisma.UserStoreDocUncheckedCreateNestedOneWithoutAttachmentInput
   image?: Prisma.ImageMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalImage?: Prisma.OriginalImageMetadataUncheckedCreateNestedOneWithoutAttachmentInput
   video?: Prisma.VideoMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalVideo?: Prisma.OriginalVideoMetadataUncheckedCreateNestedOneWithoutAttachmentInput
   document?: Prisma.DocumentMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUncheckedCreateNestedOneWithoutAttachmentInput
   audio?: Prisma.AudioMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalAudio?: Prisma.OriginalAudioMetadataUncheckedCreateNestedOneWithoutAttachmentInput
   imageGenOutput?: Prisma.ImageGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
   audioGenOutput?: Prisma.AudioGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  videoGenOutput?: Prisma.VideoGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
   inlineImageGenOutput?: Prisma.InlineImageGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  poster?: Prisma.PosterUncheckedCreateNestedOneWithoutAttachmentInput
+  attBlocks?: Prisma.AttachmentBlockUncheckedCreateNestedManyWithoutAttachmentInput
+  audioRefs?: Prisma.AudioRefUncheckedCreateNestedManyWithoutAttachmentInput
+  videoRefs?: Prisma.VideoRefUncheckedCreateNestedManyWithoutAttachmentInput
+  imageRefs?: Prisma.ImageRefUncheckedCreateNestedManyWithoutAttachmentInput
+  documentRefs?: Prisma.DocumentRefUncheckedCreateNestedManyWithoutAttachmentInput
+  keyframes?: Prisma.KeyframeUncheckedCreateNestedManyWithoutAttachmentInput
 }
 
 export type AttachmentCreateOrConnectWithoutProviderLinksInput = {
@@ -4279,6 +10158,7 @@ export type AttachmentUpdateToOneWithWhereWithoutProviderLinksInput = {
 
 export type AttachmentUpdateWithoutProviderLinksInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
   draftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   generationGroupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -4288,7 +10168,7 @@ export type AttachmentUpdateWithoutProviderLinksInput = {
   status?: Prisma.EnumAssetStatusFieldUpdateOperationsInput | $Enums.AssetStatus
   uploadMethod?: Prisma.EnumUploadMethodFieldUpdateOperationsInput | $Enums.UploadMethod
   assetType?: Prisma.EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
-  uploadDuration?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  uploadDuration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   publicUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -4301,6 +10181,8 @@ export type AttachmentUpdateWithoutProviderLinksInput = {
   compatStatus?: Prisma.NullableEnumCompatStatusFieldUpdateOperationsInput | $Enums.CompatStatus | null
   compatReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   compatCdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatFilename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatSize?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   bucket?: Prisma.StringFieldUpdateOperationsInput | string
   key?: Prisma.StringFieldUpdateOperationsInput | string
   versionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -4321,8 +10203,14 @@ export type AttachmentUpdateWithoutProviderLinksInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  parentAttachment?: Prisma.AttachmentUpdateOneWithoutChildAttachmentsNestedInput
+  childAttachments?: Prisma.AttachmentUpdateManyWithoutParentAttachmentNestedInput
+  rootAttachment?: Prisma.AttachmentUpdateOneWithoutDerivedAttachmentsNestedInput
+  derivedAttachments?: Prisma.AttachmentUpdateManyWithoutRootAttachmentNestedInput
+  videoTrim?: Prisma.VideoTrimUpdateOneWithoutAttachmentNestedInput
   ttsJob?: Prisma.TTSJobUpdateOneWithoutAttachmentNestedInput
   conversation?: Prisma.ConversationUpdateOneWithoutAttachmentsNestedInput
   message?: Prisma.MessageUpdateOneWithoutAttachmentsNestedInput
@@ -4330,17 +10218,30 @@ export type AttachmentUpdateWithoutProviderLinksInput = {
   userStoreDoc?: Prisma.UserStoreDocUpdateOneWithoutAttachmentNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutAttachmentsNestedInput
   image?: Prisma.ImageMetadataUpdateOneWithoutAttachmentNestedInput
+  originalImage?: Prisma.OriginalImageMetadataUpdateOneWithoutAttachmentNestedInput
   video?: Prisma.VideoMetadataUpdateOneWithoutAttachmentNestedInput
+  originalVideo?: Prisma.OriginalVideoMetadataUpdateOneWithoutAttachmentNestedInput
   document?: Prisma.DocumentMetadataUpdateOneWithoutAttachmentNestedInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUpdateOneWithoutAttachmentNestedInput
   audio?: Prisma.AudioMetadataUpdateOneWithoutAttachmentNestedInput
+  originalAudio?: Prisma.OriginalAudioMetadataUpdateOneWithoutAttachmentNestedInput
   imageGenOutput?: Prisma.ImageGenOutputUpdateOneWithoutAttachmentNestedInput
   audioGenOutput?: Prisma.AudioGenOutputUpdateOneWithoutAttachmentNestedInput
+  videoGenOutput?: Prisma.VideoGenOutputUpdateOneWithoutAttachmentNestedInput
   messageBlock?: Prisma.MessageBlockUpdateOneWithoutAttachmentsNestedInput
   inlineImageGenOutput?: Prisma.InlineImageGenOutputUpdateOneWithoutAttachmentNestedInput
+  poster?: Prisma.PosterUpdateOneWithoutAttachmentNestedInput
+  attBlocks?: Prisma.AttachmentBlockUpdateManyWithoutAttachmentNestedInput
+  audioRefs?: Prisma.AudioRefUpdateManyWithoutAttachmentNestedInput
+  videoRefs?: Prisma.VideoRefUpdateManyWithoutAttachmentNestedInput
+  imageRefs?: Prisma.ImageRefUpdateManyWithoutAttachmentNestedInput
+  documentRefs?: Prisma.DocumentRefUpdateManyWithoutAttachmentNestedInput
+  keyframes?: Prisma.KeyframeUpdateManyWithoutAttachmentNestedInput
 }
 
 export type AttachmentUncheckedUpdateWithoutProviderLinksInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
   conversationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   draftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -4353,7 +10254,7 @@ export type AttachmentUncheckedUpdateWithoutProviderLinksInput = {
   status?: Prisma.EnumAssetStatusFieldUpdateOperationsInput | $Enums.AssetStatus
   uploadMethod?: Prisma.EnumUploadMethodFieldUpdateOperationsInput | $Enums.UploadMethod
   assetType?: Prisma.EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
-  uploadDuration?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  uploadDuration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   publicUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -4366,6 +10267,8 @@ export type AttachmentUncheckedUpdateWithoutProviderLinksInput = {
   compatStatus?: Prisma.NullableEnumCompatStatusFieldUpdateOperationsInput | $Enums.CompatStatus | null
   compatReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   compatCdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatFilename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatSize?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   bucket?: Prisma.StringFieldUpdateOperationsInput | string
   key?: Prisma.StringFieldUpdateOperationsInput | string
   versionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -4386,23 +10289,42 @@ export type AttachmentUncheckedUpdateWithoutProviderLinksInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   messageBlockId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentAttachmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rootAttachmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  childAttachments?: Prisma.AttachmentUncheckedUpdateManyWithoutParentAttachmentNestedInput
+  derivedAttachments?: Prisma.AttachmentUncheckedUpdateManyWithoutRootAttachmentNestedInput
+  videoTrim?: Prisma.VideoTrimUncheckedUpdateOneWithoutAttachmentNestedInput
   ttsJob?: Prisma.TTSJobUncheckedUpdateOneWithoutAttachmentNestedInput
   providerStoreDocs?: Prisma.ProviderStoreDocumentUncheckedUpdateManyWithoutAttachmentNestedInput
   userStoreDoc?: Prisma.UserStoreDocUncheckedUpdateOneWithoutAttachmentNestedInput
   image?: Prisma.ImageMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalImage?: Prisma.OriginalImageMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
   video?: Prisma.VideoMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalVideo?: Prisma.OriginalVideoMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
   document?: Prisma.DocumentMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
   audio?: Prisma.AudioMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalAudio?: Prisma.OriginalAudioMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
   imageGenOutput?: Prisma.ImageGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
   audioGenOutput?: Prisma.AudioGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  videoGenOutput?: Prisma.VideoGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
   inlineImageGenOutput?: Prisma.InlineImageGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  poster?: Prisma.PosterUncheckedUpdateOneWithoutAttachmentNestedInput
+  attBlocks?: Prisma.AttachmentBlockUncheckedUpdateManyWithoutAttachmentNestedInput
+  audioRefs?: Prisma.AudioRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  videoRefs?: Prisma.VideoRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  imageRefs?: Prisma.ImageRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  documentRefs?: Prisma.DocumentRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  keyframes?: Prisma.KeyframeUncheckedUpdateManyWithoutAttachmentNestedInput
 }
 
 export type AttachmentCreateWithoutProviderStoreDocsInput = {
   id?: string
+  ordinal?: number
   draftId?: string | null
   batchId?: string | null
   generationGroupId?: string | null
@@ -4425,6 +10347,8 @@ export type AttachmentCreateWithoutProviderStoreDocsInput = {
   compatStatus?: $Enums.CompatStatus | null
   compatReadyAt?: Date | string | null
   compatCdnUrl?: string | null
+  compatFilename?: string | null
+  compatSize?: bigint | number | null
   bucket: string
   key: string
   versionId?: string | null
@@ -4445,8 +10369,14 @@ export type AttachmentCreateWithoutProviderStoreDocsInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  parentAttachment?: Prisma.AttachmentCreateNestedOneWithoutChildAttachmentsInput
+  childAttachments?: Prisma.AttachmentCreateNestedManyWithoutParentAttachmentInput
+  rootAttachment?: Prisma.AttachmentCreateNestedOneWithoutDerivedAttachmentsInput
+  derivedAttachments?: Prisma.AttachmentCreateNestedManyWithoutRootAttachmentInput
+  videoTrim?: Prisma.VideoTrimCreateNestedOneWithoutAttachmentInput
   ttsJob?: Prisma.TTSJobCreateNestedOneWithoutAttachmentInput
   conversation?: Prisma.ConversationCreateNestedOneWithoutAttachmentsInput
   message?: Prisma.MessageCreateNestedOneWithoutAttachmentsInput
@@ -4454,17 +10384,30 @@ export type AttachmentCreateWithoutProviderStoreDocsInput = {
   userStoreDoc?: Prisma.UserStoreDocCreateNestedOneWithoutAttachmentInput
   user: Prisma.UserCreateNestedOneWithoutAttachmentsInput
   image?: Prisma.ImageMetadataCreateNestedOneWithoutAttachmentInput
+  originalImage?: Prisma.OriginalImageMetadataCreateNestedOneWithoutAttachmentInput
   video?: Prisma.VideoMetadataCreateNestedOneWithoutAttachmentInput
+  originalVideo?: Prisma.OriginalVideoMetadataCreateNestedOneWithoutAttachmentInput
   document?: Prisma.DocumentMetadataCreateNestedOneWithoutAttachmentInput
+  originalDocument?: Prisma.OriginalDocumentMetadataCreateNestedOneWithoutAttachmentInput
   audio?: Prisma.AudioMetadataCreateNestedOneWithoutAttachmentInput
+  originalAudio?: Prisma.OriginalAudioMetadataCreateNestedOneWithoutAttachmentInput
   imageGenOutput?: Prisma.ImageGenOutputCreateNestedOneWithoutAttachmentInput
   audioGenOutput?: Prisma.AudioGenOutputCreateNestedOneWithoutAttachmentInput
+  videoGenOutput?: Prisma.VideoGenOutputCreateNestedOneWithoutAttachmentInput
   messageBlock?: Prisma.MessageBlockCreateNestedOneWithoutAttachmentsInput
   inlineImageGenOutput?: Prisma.InlineImageGenOutputCreateNestedOneWithoutAttachmentInput
+  poster?: Prisma.PosterCreateNestedOneWithoutAttachmentInput
+  attBlocks?: Prisma.AttachmentBlockCreateNestedManyWithoutAttachmentInput
+  audioRefs?: Prisma.AudioRefCreateNestedManyWithoutAttachmentInput
+  videoRefs?: Prisma.VideoRefCreateNestedManyWithoutAttachmentInput
+  imageRefs?: Prisma.ImageRefCreateNestedManyWithoutAttachmentInput
+  documentRefs?: Prisma.DocumentRefCreateNestedManyWithoutAttachmentInput
+  keyframes?: Prisma.KeyframeCreateNestedManyWithoutAttachmentInput
 }
 
 export type AttachmentUncheckedCreateWithoutProviderStoreDocsInput = {
   id?: string
+  ordinal?: number
   conversationId?: string | null
   draftId?: string | null
   batchId?: string | null
@@ -4490,6 +10433,8 @@ export type AttachmentUncheckedCreateWithoutProviderStoreDocsInput = {
   compatStatus?: $Enums.CompatStatus | null
   compatReadyAt?: Date | string | null
   compatCdnUrl?: string | null
+  compatFilename?: string | null
+  compatSize?: bigint | number | null
   bucket: string
   key: string
   versionId?: string | null
@@ -4510,19 +10455,37 @@ export type AttachmentUncheckedCreateWithoutProviderStoreDocsInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   messageBlockId?: string | null
+  parentAttachmentId?: string | null
+  rootAttachmentId?: string | null
+  childAttachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutParentAttachmentInput
+  derivedAttachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutRootAttachmentInput
+  videoTrim?: Prisma.VideoTrimUncheckedCreateNestedOneWithoutAttachmentInput
   ttsJob?: Prisma.TTSJobUncheckedCreateNestedOneWithoutAttachmentInput
   providerLinks?: Prisma.AttachmentProviderUncheckedCreateNestedManyWithoutAttachmentInput
   userStoreDoc?: Prisma.UserStoreDocUncheckedCreateNestedOneWithoutAttachmentInput
   image?: Prisma.ImageMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalImage?: Prisma.OriginalImageMetadataUncheckedCreateNestedOneWithoutAttachmentInput
   video?: Prisma.VideoMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalVideo?: Prisma.OriginalVideoMetadataUncheckedCreateNestedOneWithoutAttachmentInput
   document?: Prisma.DocumentMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUncheckedCreateNestedOneWithoutAttachmentInput
   audio?: Prisma.AudioMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalAudio?: Prisma.OriginalAudioMetadataUncheckedCreateNestedOneWithoutAttachmentInput
   imageGenOutput?: Prisma.ImageGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
   audioGenOutput?: Prisma.AudioGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  videoGenOutput?: Prisma.VideoGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
   inlineImageGenOutput?: Prisma.InlineImageGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  poster?: Prisma.PosterUncheckedCreateNestedOneWithoutAttachmentInput
+  attBlocks?: Prisma.AttachmentBlockUncheckedCreateNestedManyWithoutAttachmentInput
+  audioRefs?: Prisma.AudioRefUncheckedCreateNestedManyWithoutAttachmentInput
+  videoRefs?: Prisma.VideoRefUncheckedCreateNestedManyWithoutAttachmentInput
+  imageRefs?: Prisma.ImageRefUncheckedCreateNestedManyWithoutAttachmentInput
+  documentRefs?: Prisma.DocumentRefUncheckedCreateNestedManyWithoutAttachmentInput
+  keyframes?: Prisma.KeyframeUncheckedCreateNestedManyWithoutAttachmentInput
 }
 
 export type AttachmentCreateOrConnectWithoutProviderStoreDocsInput = {
@@ -4543,6 +10506,7 @@ export type AttachmentUpdateToOneWithWhereWithoutProviderStoreDocsInput = {
 
 export type AttachmentUpdateWithoutProviderStoreDocsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
   draftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   generationGroupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -4552,7 +10516,7 @@ export type AttachmentUpdateWithoutProviderStoreDocsInput = {
   status?: Prisma.EnumAssetStatusFieldUpdateOperationsInput | $Enums.AssetStatus
   uploadMethod?: Prisma.EnumUploadMethodFieldUpdateOperationsInput | $Enums.UploadMethod
   assetType?: Prisma.EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
-  uploadDuration?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  uploadDuration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   publicUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -4565,6 +10529,8 @@ export type AttachmentUpdateWithoutProviderStoreDocsInput = {
   compatStatus?: Prisma.NullableEnumCompatStatusFieldUpdateOperationsInput | $Enums.CompatStatus | null
   compatReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   compatCdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatFilename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatSize?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   bucket?: Prisma.StringFieldUpdateOperationsInput | string
   key?: Prisma.StringFieldUpdateOperationsInput | string
   versionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -4585,8 +10551,14 @@ export type AttachmentUpdateWithoutProviderStoreDocsInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  parentAttachment?: Prisma.AttachmentUpdateOneWithoutChildAttachmentsNestedInput
+  childAttachments?: Prisma.AttachmentUpdateManyWithoutParentAttachmentNestedInput
+  rootAttachment?: Prisma.AttachmentUpdateOneWithoutDerivedAttachmentsNestedInput
+  derivedAttachments?: Prisma.AttachmentUpdateManyWithoutRootAttachmentNestedInput
+  videoTrim?: Prisma.VideoTrimUpdateOneWithoutAttachmentNestedInput
   ttsJob?: Prisma.TTSJobUpdateOneWithoutAttachmentNestedInput
   conversation?: Prisma.ConversationUpdateOneWithoutAttachmentsNestedInput
   message?: Prisma.MessageUpdateOneWithoutAttachmentsNestedInput
@@ -4594,17 +10566,30 @@ export type AttachmentUpdateWithoutProviderStoreDocsInput = {
   userStoreDoc?: Prisma.UserStoreDocUpdateOneWithoutAttachmentNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutAttachmentsNestedInput
   image?: Prisma.ImageMetadataUpdateOneWithoutAttachmentNestedInput
+  originalImage?: Prisma.OriginalImageMetadataUpdateOneWithoutAttachmentNestedInput
   video?: Prisma.VideoMetadataUpdateOneWithoutAttachmentNestedInput
+  originalVideo?: Prisma.OriginalVideoMetadataUpdateOneWithoutAttachmentNestedInput
   document?: Prisma.DocumentMetadataUpdateOneWithoutAttachmentNestedInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUpdateOneWithoutAttachmentNestedInput
   audio?: Prisma.AudioMetadataUpdateOneWithoutAttachmentNestedInput
+  originalAudio?: Prisma.OriginalAudioMetadataUpdateOneWithoutAttachmentNestedInput
   imageGenOutput?: Prisma.ImageGenOutputUpdateOneWithoutAttachmentNestedInput
   audioGenOutput?: Prisma.AudioGenOutputUpdateOneWithoutAttachmentNestedInput
+  videoGenOutput?: Prisma.VideoGenOutputUpdateOneWithoutAttachmentNestedInput
   messageBlock?: Prisma.MessageBlockUpdateOneWithoutAttachmentsNestedInput
   inlineImageGenOutput?: Prisma.InlineImageGenOutputUpdateOneWithoutAttachmentNestedInput
+  poster?: Prisma.PosterUpdateOneWithoutAttachmentNestedInput
+  attBlocks?: Prisma.AttachmentBlockUpdateManyWithoutAttachmentNestedInput
+  audioRefs?: Prisma.AudioRefUpdateManyWithoutAttachmentNestedInput
+  videoRefs?: Prisma.VideoRefUpdateManyWithoutAttachmentNestedInput
+  imageRefs?: Prisma.ImageRefUpdateManyWithoutAttachmentNestedInput
+  documentRefs?: Prisma.DocumentRefUpdateManyWithoutAttachmentNestedInput
+  keyframes?: Prisma.KeyframeUpdateManyWithoutAttachmentNestedInput
 }
 
 export type AttachmentUncheckedUpdateWithoutProviderStoreDocsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
   conversationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   draftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -4617,7 +10602,7 @@ export type AttachmentUncheckedUpdateWithoutProviderStoreDocsInput = {
   status?: Prisma.EnumAssetStatusFieldUpdateOperationsInput | $Enums.AssetStatus
   uploadMethod?: Prisma.EnumUploadMethodFieldUpdateOperationsInput | $Enums.UploadMethod
   assetType?: Prisma.EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
-  uploadDuration?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  uploadDuration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   publicUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -4630,6 +10615,8 @@ export type AttachmentUncheckedUpdateWithoutProviderStoreDocsInput = {
   compatStatus?: Prisma.NullableEnumCompatStatusFieldUpdateOperationsInput | $Enums.CompatStatus | null
   compatReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   compatCdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatFilename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatSize?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   bucket?: Prisma.StringFieldUpdateOperationsInput | string
   key?: Prisma.StringFieldUpdateOperationsInput | string
   versionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -4650,23 +10637,42 @@ export type AttachmentUncheckedUpdateWithoutProviderStoreDocsInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   messageBlockId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentAttachmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rootAttachmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  childAttachments?: Prisma.AttachmentUncheckedUpdateManyWithoutParentAttachmentNestedInput
+  derivedAttachments?: Prisma.AttachmentUncheckedUpdateManyWithoutRootAttachmentNestedInput
+  videoTrim?: Prisma.VideoTrimUncheckedUpdateOneWithoutAttachmentNestedInput
   ttsJob?: Prisma.TTSJobUncheckedUpdateOneWithoutAttachmentNestedInput
   providerLinks?: Prisma.AttachmentProviderUncheckedUpdateManyWithoutAttachmentNestedInput
   userStoreDoc?: Prisma.UserStoreDocUncheckedUpdateOneWithoutAttachmentNestedInput
   image?: Prisma.ImageMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalImage?: Prisma.OriginalImageMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
   video?: Prisma.VideoMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalVideo?: Prisma.OriginalVideoMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
   document?: Prisma.DocumentMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
   audio?: Prisma.AudioMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalAudio?: Prisma.OriginalAudioMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
   imageGenOutput?: Prisma.ImageGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
   audioGenOutput?: Prisma.AudioGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  videoGenOutput?: Prisma.VideoGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
   inlineImageGenOutput?: Prisma.InlineImageGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  poster?: Prisma.PosterUncheckedUpdateOneWithoutAttachmentNestedInput
+  attBlocks?: Prisma.AttachmentBlockUncheckedUpdateManyWithoutAttachmentNestedInput
+  audioRefs?: Prisma.AudioRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  videoRefs?: Prisma.VideoRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  imageRefs?: Prisma.ImageRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  documentRefs?: Prisma.DocumentRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  keyframes?: Prisma.KeyframeUncheckedUpdateManyWithoutAttachmentNestedInput
 }
 
 export type AttachmentCreateWithoutUserInput = {
   id?: string
+  ordinal?: number
   draftId?: string | null
   batchId?: string | null
   generationGroupId?: string | null
@@ -4689,6 +10695,8 @@ export type AttachmentCreateWithoutUserInput = {
   compatStatus?: $Enums.CompatStatus | null
   compatReadyAt?: Date | string | null
   compatCdnUrl?: string | null
+  compatFilename?: string | null
+  compatSize?: bigint | number | null
   bucket: string
   key: string
   versionId?: string | null
@@ -4709,8 +10717,14 @@ export type AttachmentCreateWithoutUserInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  parentAttachment?: Prisma.AttachmentCreateNestedOneWithoutChildAttachmentsInput
+  childAttachments?: Prisma.AttachmentCreateNestedManyWithoutParentAttachmentInput
+  rootAttachment?: Prisma.AttachmentCreateNestedOneWithoutDerivedAttachmentsInput
+  derivedAttachments?: Prisma.AttachmentCreateNestedManyWithoutRootAttachmentInput
+  videoTrim?: Prisma.VideoTrimCreateNestedOneWithoutAttachmentInput
   ttsJob?: Prisma.TTSJobCreateNestedOneWithoutAttachmentInput
   conversation?: Prisma.ConversationCreateNestedOneWithoutAttachmentsInput
   message?: Prisma.MessageCreateNestedOneWithoutAttachmentsInput
@@ -4718,17 +10732,30 @@ export type AttachmentCreateWithoutUserInput = {
   providerStoreDocs?: Prisma.ProviderStoreDocumentCreateNestedManyWithoutAttachmentInput
   userStoreDoc?: Prisma.UserStoreDocCreateNestedOneWithoutAttachmentInput
   image?: Prisma.ImageMetadataCreateNestedOneWithoutAttachmentInput
+  originalImage?: Prisma.OriginalImageMetadataCreateNestedOneWithoutAttachmentInput
   video?: Prisma.VideoMetadataCreateNestedOneWithoutAttachmentInput
+  originalVideo?: Prisma.OriginalVideoMetadataCreateNestedOneWithoutAttachmentInput
   document?: Prisma.DocumentMetadataCreateNestedOneWithoutAttachmentInput
+  originalDocument?: Prisma.OriginalDocumentMetadataCreateNestedOneWithoutAttachmentInput
   audio?: Prisma.AudioMetadataCreateNestedOneWithoutAttachmentInput
+  originalAudio?: Prisma.OriginalAudioMetadataCreateNestedOneWithoutAttachmentInput
   imageGenOutput?: Prisma.ImageGenOutputCreateNestedOneWithoutAttachmentInput
   audioGenOutput?: Prisma.AudioGenOutputCreateNestedOneWithoutAttachmentInput
+  videoGenOutput?: Prisma.VideoGenOutputCreateNestedOneWithoutAttachmentInput
   messageBlock?: Prisma.MessageBlockCreateNestedOneWithoutAttachmentsInput
   inlineImageGenOutput?: Prisma.InlineImageGenOutputCreateNestedOneWithoutAttachmentInput
+  poster?: Prisma.PosterCreateNestedOneWithoutAttachmentInput
+  attBlocks?: Prisma.AttachmentBlockCreateNestedManyWithoutAttachmentInput
+  audioRefs?: Prisma.AudioRefCreateNestedManyWithoutAttachmentInput
+  videoRefs?: Prisma.VideoRefCreateNestedManyWithoutAttachmentInput
+  imageRefs?: Prisma.ImageRefCreateNestedManyWithoutAttachmentInput
+  documentRefs?: Prisma.DocumentRefCreateNestedManyWithoutAttachmentInput
+  keyframes?: Prisma.KeyframeCreateNestedManyWithoutAttachmentInput
 }
 
 export type AttachmentUncheckedCreateWithoutUserInput = {
   id?: string
+  ordinal?: number
   conversationId?: string | null
   draftId?: string | null
   batchId?: string | null
@@ -4753,6 +10780,8 @@ export type AttachmentUncheckedCreateWithoutUserInput = {
   compatStatus?: $Enums.CompatStatus | null
   compatReadyAt?: Date | string | null
   compatCdnUrl?: string | null
+  compatFilename?: string | null
+  compatSize?: bigint | number | null
   bucket: string
   key: string
   versionId?: string | null
@@ -4773,20 +10802,38 @@ export type AttachmentUncheckedCreateWithoutUserInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   messageBlockId?: string | null
+  parentAttachmentId?: string | null
+  rootAttachmentId?: string | null
+  childAttachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutParentAttachmentInput
+  derivedAttachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutRootAttachmentInput
+  videoTrim?: Prisma.VideoTrimUncheckedCreateNestedOneWithoutAttachmentInput
   ttsJob?: Prisma.TTSJobUncheckedCreateNestedOneWithoutAttachmentInput
   providerLinks?: Prisma.AttachmentProviderUncheckedCreateNestedManyWithoutAttachmentInput
   providerStoreDocs?: Prisma.ProviderStoreDocumentUncheckedCreateNestedManyWithoutAttachmentInput
   userStoreDoc?: Prisma.UserStoreDocUncheckedCreateNestedOneWithoutAttachmentInput
   image?: Prisma.ImageMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalImage?: Prisma.OriginalImageMetadataUncheckedCreateNestedOneWithoutAttachmentInput
   video?: Prisma.VideoMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalVideo?: Prisma.OriginalVideoMetadataUncheckedCreateNestedOneWithoutAttachmentInput
   document?: Prisma.DocumentMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUncheckedCreateNestedOneWithoutAttachmentInput
   audio?: Prisma.AudioMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalAudio?: Prisma.OriginalAudioMetadataUncheckedCreateNestedOneWithoutAttachmentInput
   imageGenOutput?: Prisma.ImageGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
   audioGenOutput?: Prisma.AudioGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  videoGenOutput?: Prisma.VideoGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
   inlineImageGenOutput?: Prisma.InlineImageGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  poster?: Prisma.PosterUncheckedCreateNestedOneWithoutAttachmentInput
+  attBlocks?: Prisma.AttachmentBlockUncheckedCreateNestedManyWithoutAttachmentInput
+  audioRefs?: Prisma.AudioRefUncheckedCreateNestedManyWithoutAttachmentInput
+  videoRefs?: Prisma.VideoRefUncheckedCreateNestedManyWithoutAttachmentInput
+  imageRefs?: Prisma.ImageRefUncheckedCreateNestedManyWithoutAttachmentInput
+  documentRefs?: Prisma.DocumentRefUncheckedCreateNestedManyWithoutAttachmentInput
+  keyframes?: Prisma.KeyframeUncheckedCreateNestedManyWithoutAttachmentInput
 }
 
 export type AttachmentCreateOrConnectWithoutUserInput = {
@@ -4817,6 +10864,7 @@ export type AttachmentUpdateManyWithWhereWithoutUserInput = {
 
 export type AttachmentCreateWithoutTtsJobInput = {
   id?: string
+  ordinal?: number
   draftId?: string | null
   batchId?: string | null
   generationGroupId?: string | null
@@ -4839,6 +10887,8 @@ export type AttachmentCreateWithoutTtsJobInput = {
   compatStatus?: $Enums.CompatStatus | null
   compatReadyAt?: Date | string | null
   compatCdnUrl?: string | null
+  compatFilename?: string | null
+  compatSize?: bigint | number | null
   bucket: string
   key: string
   versionId?: string | null
@@ -4859,8 +10909,14 @@ export type AttachmentCreateWithoutTtsJobInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  parentAttachment?: Prisma.AttachmentCreateNestedOneWithoutChildAttachmentsInput
+  childAttachments?: Prisma.AttachmentCreateNestedManyWithoutParentAttachmentInput
+  rootAttachment?: Prisma.AttachmentCreateNestedOneWithoutDerivedAttachmentsInput
+  derivedAttachments?: Prisma.AttachmentCreateNestedManyWithoutRootAttachmentInput
+  videoTrim?: Prisma.VideoTrimCreateNestedOneWithoutAttachmentInput
   conversation?: Prisma.ConversationCreateNestedOneWithoutAttachmentsInput
   message?: Prisma.MessageCreateNestedOneWithoutAttachmentsInput
   providerLinks?: Prisma.AttachmentProviderCreateNestedManyWithoutAttachmentInput
@@ -4868,17 +10924,30 @@ export type AttachmentCreateWithoutTtsJobInput = {
   userStoreDoc?: Prisma.UserStoreDocCreateNestedOneWithoutAttachmentInput
   user: Prisma.UserCreateNestedOneWithoutAttachmentsInput
   image?: Prisma.ImageMetadataCreateNestedOneWithoutAttachmentInput
+  originalImage?: Prisma.OriginalImageMetadataCreateNestedOneWithoutAttachmentInput
   video?: Prisma.VideoMetadataCreateNestedOneWithoutAttachmentInput
+  originalVideo?: Prisma.OriginalVideoMetadataCreateNestedOneWithoutAttachmentInput
   document?: Prisma.DocumentMetadataCreateNestedOneWithoutAttachmentInput
+  originalDocument?: Prisma.OriginalDocumentMetadataCreateNestedOneWithoutAttachmentInput
   audio?: Prisma.AudioMetadataCreateNestedOneWithoutAttachmentInput
+  originalAudio?: Prisma.OriginalAudioMetadataCreateNestedOneWithoutAttachmentInput
   imageGenOutput?: Prisma.ImageGenOutputCreateNestedOneWithoutAttachmentInput
   audioGenOutput?: Prisma.AudioGenOutputCreateNestedOneWithoutAttachmentInput
+  videoGenOutput?: Prisma.VideoGenOutputCreateNestedOneWithoutAttachmentInput
   messageBlock?: Prisma.MessageBlockCreateNestedOneWithoutAttachmentsInput
   inlineImageGenOutput?: Prisma.InlineImageGenOutputCreateNestedOneWithoutAttachmentInput
+  poster?: Prisma.PosterCreateNestedOneWithoutAttachmentInput
+  attBlocks?: Prisma.AttachmentBlockCreateNestedManyWithoutAttachmentInput
+  audioRefs?: Prisma.AudioRefCreateNestedManyWithoutAttachmentInput
+  videoRefs?: Prisma.VideoRefCreateNestedManyWithoutAttachmentInput
+  imageRefs?: Prisma.ImageRefCreateNestedManyWithoutAttachmentInput
+  documentRefs?: Prisma.DocumentRefCreateNestedManyWithoutAttachmentInput
+  keyframes?: Prisma.KeyframeCreateNestedManyWithoutAttachmentInput
 }
 
 export type AttachmentUncheckedCreateWithoutTtsJobInput = {
   id?: string
+  ordinal?: number
   conversationId?: string | null
   draftId?: string | null
   batchId?: string | null
@@ -4904,6 +10973,8 @@ export type AttachmentUncheckedCreateWithoutTtsJobInput = {
   compatStatus?: $Enums.CompatStatus | null
   compatReadyAt?: Date | string | null
   compatCdnUrl?: string | null
+  compatFilename?: string | null
+  compatSize?: bigint | number | null
   bucket: string
   key: string
   versionId?: string | null
@@ -4924,19 +10995,37 @@ export type AttachmentUncheckedCreateWithoutTtsJobInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   messageBlockId?: string | null
+  parentAttachmentId?: string | null
+  rootAttachmentId?: string | null
+  childAttachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutParentAttachmentInput
+  derivedAttachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutRootAttachmentInput
+  videoTrim?: Prisma.VideoTrimUncheckedCreateNestedOneWithoutAttachmentInput
   providerLinks?: Prisma.AttachmentProviderUncheckedCreateNestedManyWithoutAttachmentInput
   providerStoreDocs?: Prisma.ProviderStoreDocumentUncheckedCreateNestedManyWithoutAttachmentInput
   userStoreDoc?: Prisma.UserStoreDocUncheckedCreateNestedOneWithoutAttachmentInput
   image?: Prisma.ImageMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalImage?: Prisma.OriginalImageMetadataUncheckedCreateNestedOneWithoutAttachmentInput
   video?: Prisma.VideoMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalVideo?: Prisma.OriginalVideoMetadataUncheckedCreateNestedOneWithoutAttachmentInput
   document?: Prisma.DocumentMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUncheckedCreateNestedOneWithoutAttachmentInput
   audio?: Prisma.AudioMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalAudio?: Prisma.OriginalAudioMetadataUncheckedCreateNestedOneWithoutAttachmentInput
   imageGenOutput?: Prisma.ImageGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
   audioGenOutput?: Prisma.AudioGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  videoGenOutput?: Prisma.VideoGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
   inlineImageGenOutput?: Prisma.InlineImageGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  poster?: Prisma.PosterUncheckedCreateNestedOneWithoutAttachmentInput
+  attBlocks?: Prisma.AttachmentBlockUncheckedCreateNestedManyWithoutAttachmentInput
+  audioRefs?: Prisma.AudioRefUncheckedCreateNestedManyWithoutAttachmentInput
+  videoRefs?: Prisma.VideoRefUncheckedCreateNestedManyWithoutAttachmentInput
+  imageRefs?: Prisma.ImageRefUncheckedCreateNestedManyWithoutAttachmentInput
+  documentRefs?: Prisma.DocumentRefUncheckedCreateNestedManyWithoutAttachmentInput
+  keyframes?: Prisma.KeyframeUncheckedCreateNestedManyWithoutAttachmentInput
 }
 
 export type AttachmentCreateOrConnectWithoutTtsJobInput = {
@@ -4957,6 +11046,7 @@ export type AttachmentUpdateToOneWithWhereWithoutTtsJobInput = {
 
 export type AttachmentUpdateWithoutTtsJobInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
   draftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   generationGroupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -4966,7 +11056,7 @@ export type AttachmentUpdateWithoutTtsJobInput = {
   status?: Prisma.EnumAssetStatusFieldUpdateOperationsInput | $Enums.AssetStatus
   uploadMethod?: Prisma.EnumUploadMethodFieldUpdateOperationsInput | $Enums.UploadMethod
   assetType?: Prisma.EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
-  uploadDuration?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  uploadDuration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   publicUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -4979,6 +11069,8 @@ export type AttachmentUpdateWithoutTtsJobInput = {
   compatStatus?: Prisma.NullableEnumCompatStatusFieldUpdateOperationsInput | $Enums.CompatStatus | null
   compatReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   compatCdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatFilename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatSize?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   bucket?: Prisma.StringFieldUpdateOperationsInput | string
   key?: Prisma.StringFieldUpdateOperationsInput | string
   versionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -4999,8 +11091,14 @@ export type AttachmentUpdateWithoutTtsJobInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  parentAttachment?: Prisma.AttachmentUpdateOneWithoutChildAttachmentsNestedInput
+  childAttachments?: Prisma.AttachmentUpdateManyWithoutParentAttachmentNestedInput
+  rootAttachment?: Prisma.AttachmentUpdateOneWithoutDerivedAttachmentsNestedInput
+  derivedAttachments?: Prisma.AttachmentUpdateManyWithoutRootAttachmentNestedInput
+  videoTrim?: Prisma.VideoTrimUpdateOneWithoutAttachmentNestedInput
   conversation?: Prisma.ConversationUpdateOneWithoutAttachmentsNestedInput
   message?: Prisma.MessageUpdateOneWithoutAttachmentsNestedInput
   providerLinks?: Prisma.AttachmentProviderUpdateManyWithoutAttachmentNestedInput
@@ -5008,17 +11106,30 @@ export type AttachmentUpdateWithoutTtsJobInput = {
   userStoreDoc?: Prisma.UserStoreDocUpdateOneWithoutAttachmentNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutAttachmentsNestedInput
   image?: Prisma.ImageMetadataUpdateOneWithoutAttachmentNestedInput
+  originalImage?: Prisma.OriginalImageMetadataUpdateOneWithoutAttachmentNestedInput
   video?: Prisma.VideoMetadataUpdateOneWithoutAttachmentNestedInput
+  originalVideo?: Prisma.OriginalVideoMetadataUpdateOneWithoutAttachmentNestedInput
   document?: Prisma.DocumentMetadataUpdateOneWithoutAttachmentNestedInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUpdateOneWithoutAttachmentNestedInput
   audio?: Prisma.AudioMetadataUpdateOneWithoutAttachmentNestedInput
+  originalAudio?: Prisma.OriginalAudioMetadataUpdateOneWithoutAttachmentNestedInput
   imageGenOutput?: Prisma.ImageGenOutputUpdateOneWithoutAttachmentNestedInput
   audioGenOutput?: Prisma.AudioGenOutputUpdateOneWithoutAttachmentNestedInput
+  videoGenOutput?: Prisma.VideoGenOutputUpdateOneWithoutAttachmentNestedInput
   messageBlock?: Prisma.MessageBlockUpdateOneWithoutAttachmentsNestedInput
   inlineImageGenOutput?: Prisma.InlineImageGenOutputUpdateOneWithoutAttachmentNestedInput
+  poster?: Prisma.PosterUpdateOneWithoutAttachmentNestedInput
+  attBlocks?: Prisma.AttachmentBlockUpdateManyWithoutAttachmentNestedInput
+  audioRefs?: Prisma.AudioRefUpdateManyWithoutAttachmentNestedInput
+  videoRefs?: Prisma.VideoRefUpdateManyWithoutAttachmentNestedInput
+  imageRefs?: Prisma.ImageRefUpdateManyWithoutAttachmentNestedInput
+  documentRefs?: Prisma.DocumentRefUpdateManyWithoutAttachmentNestedInput
+  keyframes?: Prisma.KeyframeUpdateManyWithoutAttachmentNestedInput
 }
 
 export type AttachmentUncheckedUpdateWithoutTtsJobInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
   conversationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   draftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -5031,7 +11142,7 @@ export type AttachmentUncheckedUpdateWithoutTtsJobInput = {
   status?: Prisma.EnumAssetStatusFieldUpdateOperationsInput | $Enums.AssetStatus
   uploadMethod?: Prisma.EnumUploadMethodFieldUpdateOperationsInput | $Enums.UploadMethod
   assetType?: Prisma.EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
-  uploadDuration?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  uploadDuration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   publicUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -5044,6 +11155,8 @@ export type AttachmentUncheckedUpdateWithoutTtsJobInput = {
   compatStatus?: Prisma.NullableEnumCompatStatusFieldUpdateOperationsInput | $Enums.CompatStatus | null
   compatReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   compatCdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatFilename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatSize?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   bucket?: Prisma.StringFieldUpdateOperationsInput | string
   key?: Prisma.StringFieldUpdateOperationsInput | string
   versionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -5064,23 +11177,42 @@ export type AttachmentUncheckedUpdateWithoutTtsJobInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   messageBlockId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentAttachmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rootAttachmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  childAttachments?: Prisma.AttachmentUncheckedUpdateManyWithoutParentAttachmentNestedInput
+  derivedAttachments?: Prisma.AttachmentUncheckedUpdateManyWithoutRootAttachmentNestedInput
+  videoTrim?: Prisma.VideoTrimUncheckedUpdateOneWithoutAttachmentNestedInput
   providerLinks?: Prisma.AttachmentProviderUncheckedUpdateManyWithoutAttachmentNestedInput
   providerStoreDocs?: Prisma.ProviderStoreDocumentUncheckedUpdateManyWithoutAttachmentNestedInput
   userStoreDoc?: Prisma.UserStoreDocUncheckedUpdateOneWithoutAttachmentNestedInput
   image?: Prisma.ImageMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalImage?: Prisma.OriginalImageMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
   video?: Prisma.VideoMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalVideo?: Prisma.OriginalVideoMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
   document?: Prisma.DocumentMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
   audio?: Prisma.AudioMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalAudio?: Prisma.OriginalAudioMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
   imageGenOutput?: Prisma.ImageGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
   audioGenOutput?: Prisma.AudioGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  videoGenOutput?: Prisma.VideoGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
   inlineImageGenOutput?: Prisma.InlineImageGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  poster?: Prisma.PosterUncheckedUpdateOneWithoutAttachmentNestedInput
+  attBlocks?: Prisma.AttachmentBlockUncheckedUpdateManyWithoutAttachmentNestedInput
+  audioRefs?: Prisma.AudioRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  videoRefs?: Prisma.VideoRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  imageRefs?: Prisma.ImageRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  documentRefs?: Prisma.DocumentRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  keyframes?: Prisma.KeyframeUncheckedUpdateManyWithoutAttachmentNestedInput
 }
 
 export type AttachmentCreateWithoutUserStoreDocInput = {
   id?: string
+  ordinal?: number
   draftId?: string | null
   batchId?: string | null
   generationGroupId?: string | null
@@ -5103,6 +11235,8 @@ export type AttachmentCreateWithoutUserStoreDocInput = {
   compatStatus?: $Enums.CompatStatus | null
   compatReadyAt?: Date | string | null
   compatCdnUrl?: string | null
+  compatFilename?: string | null
+  compatSize?: bigint | number | null
   bucket: string
   key: string
   versionId?: string | null
@@ -5123,8 +11257,14 @@ export type AttachmentCreateWithoutUserStoreDocInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  parentAttachment?: Prisma.AttachmentCreateNestedOneWithoutChildAttachmentsInput
+  childAttachments?: Prisma.AttachmentCreateNestedManyWithoutParentAttachmentInput
+  rootAttachment?: Prisma.AttachmentCreateNestedOneWithoutDerivedAttachmentsInput
+  derivedAttachments?: Prisma.AttachmentCreateNestedManyWithoutRootAttachmentInput
+  videoTrim?: Prisma.VideoTrimCreateNestedOneWithoutAttachmentInput
   ttsJob?: Prisma.TTSJobCreateNestedOneWithoutAttachmentInput
   conversation?: Prisma.ConversationCreateNestedOneWithoutAttachmentsInput
   message?: Prisma.MessageCreateNestedOneWithoutAttachmentsInput
@@ -5132,17 +11272,30 @@ export type AttachmentCreateWithoutUserStoreDocInput = {
   providerStoreDocs?: Prisma.ProviderStoreDocumentCreateNestedManyWithoutAttachmentInput
   user: Prisma.UserCreateNestedOneWithoutAttachmentsInput
   image?: Prisma.ImageMetadataCreateNestedOneWithoutAttachmentInput
+  originalImage?: Prisma.OriginalImageMetadataCreateNestedOneWithoutAttachmentInput
   video?: Prisma.VideoMetadataCreateNestedOneWithoutAttachmentInput
+  originalVideo?: Prisma.OriginalVideoMetadataCreateNestedOneWithoutAttachmentInput
   document?: Prisma.DocumentMetadataCreateNestedOneWithoutAttachmentInput
+  originalDocument?: Prisma.OriginalDocumentMetadataCreateNestedOneWithoutAttachmentInput
   audio?: Prisma.AudioMetadataCreateNestedOneWithoutAttachmentInput
+  originalAudio?: Prisma.OriginalAudioMetadataCreateNestedOneWithoutAttachmentInput
   imageGenOutput?: Prisma.ImageGenOutputCreateNestedOneWithoutAttachmentInput
   audioGenOutput?: Prisma.AudioGenOutputCreateNestedOneWithoutAttachmentInput
+  videoGenOutput?: Prisma.VideoGenOutputCreateNestedOneWithoutAttachmentInput
   messageBlock?: Prisma.MessageBlockCreateNestedOneWithoutAttachmentsInput
   inlineImageGenOutput?: Prisma.InlineImageGenOutputCreateNestedOneWithoutAttachmentInput
+  poster?: Prisma.PosterCreateNestedOneWithoutAttachmentInput
+  attBlocks?: Prisma.AttachmentBlockCreateNestedManyWithoutAttachmentInput
+  audioRefs?: Prisma.AudioRefCreateNestedManyWithoutAttachmentInput
+  videoRefs?: Prisma.VideoRefCreateNestedManyWithoutAttachmentInput
+  imageRefs?: Prisma.ImageRefCreateNestedManyWithoutAttachmentInput
+  documentRefs?: Prisma.DocumentRefCreateNestedManyWithoutAttachmentInput
+  keyframes?: Prisma.KeyframeCreateNestedManyWithoutAttachmentInput
 }
 
 export type AttachmentUncheckedCreateWithoutUserStoreDocInput = {
   id?: string
+  ordinal?: number
   conversationId?: string | null
   draftId?: string | null
   batchId?: string | null
@@ -5168,6 +11321,8 @@ export type AttachmentUncheckedCreateWithoutUserStoreDocInput = {
   compatStatus?: $Enums.CompatStatus | null
   compatReadyAt?: Date | string | null
   compatCdnUrl?: string | null
+  compatFilename?: string | null
+  compatSize?: bigint | number | null
   bucket: string
   key: string
   versionId?: string | null
@@ -5188,19 +11343,37 @@ export type AttachmentUncheckedCreateWithoutUserStoreDocInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   messageBlockId?: string | null
+  parentAttachmentId?: string | null
+  rootAttachmentId?: string | null
+  childAttachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutParentAttachmentInput
+  derivedAttachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutRootAttachmentInput
+  videoTrim?: Prisma.VideoTrimUncheckedCreateNestedOneWithoutAttachmentInput
   ttsJob?: Prisma.TTSJobUncheckedCreateNestedOneWithoutAttachmentInput
   providerLinks?: Prisma.AttachmentProviderUncheckedCreateNestedManyWithoutAttachmentInput
   providerStoreDocs?: Prisma.ProviderStoreDocumentUncheckedCreateNestedManyWithoutAttachmentInput
   image?: Prisma.ImageMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalImage?: Prisma.OriginalImageMetadataUncheckedCreateNestedOneWithoutAttachmentInput
   video?: Prisma.VideoMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalVideo?: Prisma.OriginalVideoMetadataUncheckedCreateNestedOneWithoutAttachmentInput
   document?: Prisma.DocumentMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUncheckedCreateNestedOneWithoutAttachmentInput
   audio?: Prisma.AudioMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalAudio?: Prisma.OriginalAudioMetadataUncheckedCreateNestedOneWithoutAttachmentInput
   imageGenOutput?: Prisma.ImageGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
   audioGenOutput?: Prisma.AudioGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  videoGenOutput?: Prisma.VideoGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
   inlineImageGenOutput?: Prisma.InlineImageGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  poster?: Prisma.PosterUncheckedCreateNestedOneWithoutAttachmentInput
+  attBlocks?: Prisma.AttachmentBlockUncheckedCreateNestedManyWithoutAttachmentInput
+  audioRefs?: Prisma.AudioRefUncheckedCreateNestedManyWithoutAttachmentInput
+  videoRefs?: Prisma.VideoRefUncheckedCreateNestedManyWithoutAttachmentInput
+  imageRefs?: Prisma.ImageRefUncheckedCreateNestedManyWithoutAttachmentInput
+  documentRefs?: Prisma.DocumentRefUncheckedCreateNestedManyWithoutAttachmentInput
+  keyframes?: Prisma.KeyframeUncheckedCreateNestedManyWithoutAttachmentInput
 }
 
 export type AttachmentCreateOrConnectWithoutUserStoreDocInput = {
@@ -5221,6 +11394,7 @@ export type AttachmentUpdateToOneWithWhereWithoutUserStoreDocInput = {
 
 export type AttachmentUpdateWithoutUserStoreDocInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
   draftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   generationGroupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -5230,7 +11404,7 @@ export type AttachmentUpdateWithoutUserStoreDocInput = {
   status?: Prisma.EnumAssetStatusFieldUpdateOperationsInput | $Enums.AssetStatus
   uploadMethod?: Prisma.EnumUploadMethodFieldUpdateOperationsInput | $Enums.UploadMethod
   assetType?: Prisma.EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
-  uploadDuration?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  uploadDuration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   publicUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -5243,6 +11417,8 @@ export type AttachmentUpdateWithoutUserStoreDocInput = {
   compatStatus?: Prisma.NullableEnumCompatStatusFieldUpdateOperationsInput | $Enums.CompatStatus | null
   compatReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   compatCdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatFilename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatSize?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   bucket?: Prisma.StringFieldUpdateOperationsInput | string
   key?: Prisma.StringFieldUpdateOperationsInput | string
   versionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -5263,8 +11439,14 @@ export type AttachmentUpdateWithoutUserStoreDocInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  parentAttachment?: Prisma.AttachmentUpdateOneWithoutChildAttachmentsNestedInput
+  childAttachments?: Prisma.AttachmentUpdateManyWithoutParentAttachmentNestedInput
+  rootAttachment?: Prisma.AttachmentUpdateOneWithoutDerivedAttachmentsNestedInput
+  derivedAttachments?: Prisma.AttachmentUpdateManyWithoutRootAttachmentNestedInput
+  videoTrim?: Prisma.VideoTrimUpdateOneWithoutAttachmentNestedInput
   ttsJob?: Prisma.TTSJobUpdateOneWithoutAttachmentNestedInput
   conversation?: Prisma.ConversationUpdateOneWithoutAttachmentsNestedInput
   message?: Prisma.MessageUpdateOneWithoutAttachmentsNestedInput
@@ -5272,17 +11454,30 @@ export type AttachmentUpdateWithoutUserStoreDocInput = {
   providerStoreDocs?: Prisma.ProviderStoreDocumentUpdateManyWithoutAttachmentNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutAttachmentsNestedInput
   image?: Prisma.ImageMetadataUpdateOneWithoutAttachmentNestedInput
+  originalImage?: Prisma.OriginalImageMetadataUpdateOneWithoutAttachmentNestedInput
   video?: Prisma.VideoMetadataUpdateOneWithoutAttachmentNestedInput
+  originalVideo?: Prisma.OriginalVideoMetadataUpdateOneWithoutAttachmentNestedInput
   document?: Prisma.DocumentMetadataUpdateOneWithoutAttachmentNestedInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUpdateOneWithoutAttachmentNestedInput
   audio?: Prisma.AudioMetadataUpdateOneWithoutAttachmentNestedInput
+  originalAudio?: Prisma.OriginalAudioMetadataUpdateOneWithoutAttachmentNestedInput
   imageGenOutput?: Prisma.ImageGenOutputUpdateOneWithoutAttachmentNestedInput
   audioGenOutput?: Prisma.AudioGenOutputUpdateOneWithoutAttachmentNestedInput
+  videoGenOutput?: Prisma.VideoGenOutputUpdateOneWithoutAttachmentNestedInput
   messageBlock?: Prisma.MessageBlockUpdateOneWithoutAttachmentsNestedInput
   inlineImageGenOutput?: Prisma.InlineImageGenOutputUpdateOneWithoutAttachmentNestedInput
+  poster?: Prisma.PosterUpdateOneWithoutAttachmentNestedInput
+  attBlocks?: Prisma.AttachmentBlockUpdateManyWithoutAttachmentNestedInput
+  audioRefs?: Prisma.AudioRefUpdateManyWithoutAttachmentNestedInput
+  videoRefs?: Prisma.VideoRefUpdateManyWithoutAttachmentNestedInput
+  imageRefs?: Prisma.ImageRefUpdateManyWithoutAttachmentNestedInput
+  documentRefs?: Prisma.DocumentRefUpdateManyWithoutAttachmentNestedInput
+  keyframes?: Prisma.KeyframeUpdateManyWithoutAttachmentNestedInput
 }
 
 export type AttachmentUncheckedUpdateWithoutUserStoreDocInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
   conversationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   draftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -5295,7 +11490,7 @@ export type AttachmentUncheckedUpdateWithoutUserStoreDocInput = {
   status?: Prisma.EnumAssetStatusFieldUpdateOperationsInput | $Enums.AssetStatus
   uploadMethod?: Prisma.EnumUploadMethodFieldUpdateOperationsInput | $Enums.UploadMethod
   assetType?: Prisma.EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
-  uploadDuration?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  uploadDuration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   publicUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -5308,6 +11503,8 @@ export type AttachmentUncheckedUpdateWithoutUserStoreDocInput = {
   compatStatus?: Prisma.NullableEnumCompatStatusFieldUpdateOperationsInput | $Enums.CompatStatus | null
   compatReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   compatCdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatFilename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatSize?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   bucket?: Prisma.StringFieldUpdateOperationsInput | string
   key?: Prisma.StringFieldUpdateOperationsInput | string
   versionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -5328,23 +11525,1646 @@ export type AttachmentUncheckedUpdateWithoutUserStoreDocInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   messageBlockId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentAttachmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rootAttachmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  childAttachments?: Prisma.AttachmentUncheckedUpdateManyWithoutParentAttachmentNestedInput
+  derivedAttachments?: Prisma.AttachmentUncheckedUpdateManyWithoutRootAttachmentNestedInput
+  videoTrim?: Prisma.VideoTrimUncheckedUpdateOneWithoutAttachmentNestedInput
   ttsJob?: Prisma.TTSJobUncheckedUpdateOneWithoutAttachmentNestedInput
   providerLinks?: Prisma.AttachmentProviderUncheckedUpdateManyWithoutAttachmentNestedInput
   providerStoreDocs?: Prisma.ProviderStoreDocumentUncheckedUpdateManyWithoutAttachmentNestedInput
   image?: Prisma.ImageMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalImage?: Prisma.OriginalImageMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
   video?: Prisma.VideoMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalVideo?: Prisma.OriginalVideoMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
   document?: Prisma.DocumentMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
   audio?: Prisma.AudioMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalAudio?: Prisma.OriginalAudioMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  imageGenOutput?: Prisma.ImageGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  audioGenOutput?: Prisma.AudioGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  videoGenOutput?: Prisma.VideoGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  inlineImageGenOutput?: Prisma.InlineImageGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  poster?: Prisma.PosterUncheckedUpdateOneWithoutAttachmentNestedInput
+  attBlocks?: Prisma.AttachmentBlockUncheckedUpdateManyWithoutAttachmentNestedInput
+  audioRefs?: Prisma.AudioRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  videoRefs?: Prisma.VideoRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  imageRefs?: Prisma.ImageRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  documentRefs?: Prisma.DocumentRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  keyframes?: Prisma.KeyframeUncheckedUpdateManyWithoutAttachmentNestedInput
+}
+
+export type AttachmentCreateWithoutVideoRefsInput = {
+  id?: string
+  ordinal?: number
+  draftId?: string | null
+  batchId?: string | null
+  generationGroupId?: string | null
+  seriesId?: string | null
+  s3ObjectId?: string | null
+  origin?: $Enums.AssetOrigin
+  status?: $Enums.AssetStatus
+  uploadMethod?: $Enums.UploadMethod
+  assetType?: $Enums.AssetType
+  uploadDuration?: number | null
+  cdnUrl?: string | null
+  publicUrl?: string | null
+  sourceUrl?: string | null
+  thumbnailKey?: string | null
+  compatMime?: string | null
+  compatExt?: string | null
+  compatVersionId?: string | null
+  compatKey?: string | null
+  compatS3ObjectId?: string | null
+  compatStatus?: $Enums.CompatStatus | null
+  compatReadyAt?: Date | string | null
+  compatCdnUrl?: string | null
+  compatFilename?: string | null
+  compatSize?: bigint | number | null
+  bucket: string
+  key: string
+  versionId?: string | null
+  region?: string
+  cacheControl?: string | null
+  contentDisposition?: string | null
+  contentEncoding?: string | null
+  expiresAt?: Date | string | null
+  size?: bigint | number | null
+  filename?: string | null
+  ext?: string | null
+  mime?: string | null
+  etag?: string | null
+  checksumAlgo?: $Enums.ChecksumAlgo
+  checksumSha256?: string | null
+  storageClass?: string | null
+  sseAlgorithm?: string | null
+  sseKmsKeyId?: string | null
+  s3LastModified?: Date | string | null
+  deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  parentAttachment?: Prisma.AttachmentCreateNestedOneWithoutChildAttachmentsInput
+  childAttachments?: Prisma.AttachmentCreateNestedManyWithoutParentAttachmentInput
+  rootAttachment?: Prisma.AttachmentCreateNestedOneWithoutDerivedAttachmentsInput
+  derivedAttachments?: Prisma.AttachmentCreateNestedManyWithoutRootAttachmentInput
+  videoTrim?: Prisma.VideoTrimCreateNestedOneWithoutAttachmentInput
+  ttsJob?: Prisma.TTSJobCreateNestedOneWithoutAttachmentInput
+  conversation?: Prisma.ConversationCreateNestedOneWithoutAttachmentsInput
+  message?: Prisma.MessageCreateNestedOneWithoutAttachmentsInput
+  providerLinks?: Prisma.AttachmentProviderCreateNestedManyWithoutAttachmentInput
+  providerStoreDocs?: Prisma.ProviderStoreDocumentCreateNestedManyWithoutAttachmentInput
+  userStoreDoc?: Prisma.UserStoreDocCreateNestedOneWithoutAttachmentInput
+  user: Prisma.UserCreateNestedOneWithoutAttachmentsInput
+  image?: Prisma.ImageMetadataCreateNestedOneWithoutAttachmentInput
+  originalImage?: Prisma.OriginalImageMetadataCreateNestedOneWithoutAttachmentInput
+  video?: Prisma.VideoMetadataCreateNestedOneWithoutAttachmentInput
+  originalVideo?: Prisma.OriginalVideoMetadataCreateNestedOneWithoutAttachmentInput
+  document?: Prisma.DocumentMetadataCreateNestedOneWithoutAttachmentInput
+  originalDocument?: Prisma.OriginalDocumentMetadataCreateNestedOneWithoutAttachmentInput
+  audio?: Prisma.AudioMetadataCreateNestedOneWithoutAttachmentInput
+  originalAudio?: Prisma.OriginalAudioMetadataCreateNestedOneWithoutAttachmentInput
+  imageGenOutput?: Prisma.ImageGenOutputCreateNestedOneWithoutAttachmentInput
+  audioGenOutput?: Prisma.AudioGenOutputCreateNestedOneWithoutAttachmentInput
+  videoGenOutput?: Prisma.VideoGenOutputCreateNestedOneWithoutAttachmentInput
+  messageBlock?: Prisma.MessageBlockCreateNestedOneWithoutAttachmentsInput
+  inlineImageGenOutput?: Prisma.InlineImageGenOutputCreateNestedOneWithoutAttachmentInput
+  poster?: Prisma.PosterCreateNestedOneWithoutAttachmentInput
+  attBlocks?: Prisma.AttachmentBlockCreateNestedManyWithoutAttachmentInput
+  audioRefs?: Prisma.AudioRefCreateNestedManyWithoutAttachmentInput
+  imageRefs?: Prisma.ImageRefCreateNestedManyWithoutAttachmentInput
+  documentRefs?: Prisma.DocumentRefCreateNestedManyWithoutAttachmentInput
+  keyframes?: Prisma.KeyframeCreateNestedManyWithoutAttachmentInput
+}
+
+export type AttachmentUncheckedCreateWithoutVideoRefsInput = {
+  id?: string
+  ordinal?: number
+  conversationId?: string | null
+  draftId?: string | null
+  batchId?: string | null
+  generationGroupId?: string | null
+  seriesId?: string | null
+  userId: string
+  messageId?: string | null
+  s3ObjectId?: string | null
+  origin?: $Enums.AssetOrigin
+  status?: $Enums.AssetStatus
+  uploadMethod?: $Enums.UploadMethod
+  assetType?: $Enums.AssetType
+  uploadDuration?: number | null
+  cdnUrl?: string | null
+  publicUrl?: string | null
+  sourceUrl?: string | null
+  thumbnailKey?: string | null
+  compatMime?: string | null
+  compatExt?: string | null
+  compatVersionId?: string | null
+  compatKey?: string | null
+  compatS3ObjectId?: string | null
+  compatStatus?: $Enums.CompatStatus | null
+  compatReadyAt?: Date | string | null
+  compatCdnUrl?: string | null
+  compatFilename?: string | null
+  compatSize?: bigint | number | null
+  bucket: string
+  key: string
+  versionId?: string | null
+  region?: string
+  cacheControl?: string | null
+  contentDisposition?: string | null
+  contentEncoding?: string | null
+  expiresAt?: Date | string | null
+  size?: bigint | number | null
+  filename?: string | null
+  ext?: string | null
+  mime?: string | null
+  etag?: string | null
+  checksumAlgo?: $Enums.ChecksumAlgo
+  checksumSha256?: string | null
+  storageClass?: string | null
+  sseAlgorithm?: string | null
+  sseKmsKeyId?: string | null
+  s3LastModified?: Date | string | null
+  deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  messageBlockId?: string | null
+  parentAttachmentId?: string | null
+  rootAttachmentId?: string | null
+  childAttachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutParentAttachmentInput
+  derivedAttachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutRootAttachmentInput
+  videoTrim?: Prisma.VideoTrimUncheckedCreateNestedOneWithoutAttachmentInput
+  ttsJob?: Prisma.TTSJobUncheckedCreateNestedOneWithoutAttachmentInput
+  providerLinks?: Prisma.AttachmentProviderUncheckedCreateNestedManyWithoutAttachmentInput
+  providerStoreDocs?: Prisma.ProviderStoreDocumentUncheckedCreateNestedManyWithoutAttachmentInput
+  userStoreDoc?: Prisma.UserStoreDocUncheckedCreateNestedOneWithoutAttachmentInput
+  image?: Prisma.ImageMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalImage?: Prisma.OriginalImageMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  video?: Prisma.VideoMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalVideo?: Prisma.OriginalVideoMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  document?: Prisma.DocumentMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  audio?: Prisma.AudioMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalAudio?: Prisma.OriginalAudioMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  imageGenOutput?: Prisma.ImageGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  audioGenOutput?: Prisma.AudioGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  videoGenOutput?: Prisma.VideoGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  inlineImageGenOutput?: Prisma.InlineImageGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  poster?: Prisma.PosterUncheckedCreateNestedOneWithoutAttachmentInput
+  attBlocks?: Prisma.AttachmentBlockUncheckedCreateNestedManyWithoutAttachmentInput
+  audioRefs?: Prisma.AudioRefUncheckedCreateNestedManyWithoutAttachmentInput
+  imageRefs?: Prisma.ImageRefUncheckedCreateNestedManyWithoutAttachmentInput
+  documentRefs?: Prisma.DocumentRefUncheckedCreateNestedManyWithoutAttachmentInput
+  keyframes?: Prisma.KeyframeUncheckedCreateNestedManyWithoutAttachmentInput
+}
+
+export type AttachmentCreateOrConnectWithoutVideoRefsInput = {
+  where: Prisma.AttachmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.AttachmentCreateWithoutVideoRefsInput, Prisma.AttachmentUncheckedCreateWithoutVideoRefsInput>
+}
+
+export type AttachmentUpsertWithoutVideoRefsInput = {
+  update: Prisma.XOR<Prisma.AttachmentUpdateWithoutVideoRefsInput, Prisma.AttachmentUncheckedUpdateWithoutVideoRefsInput>
+  create: Prisma.XOR<Prisma.AttachmentCreateWithoutVideoRefsInput, Prisma.AttachmentUncheckedCreateWithoutVideoRefsInput>
+  where?: Prisma.AttachmentWhereInput
+}
+
+export type AttachmentUpdateToOneWithWhereWithoutVideoRefsInput = {
+  where?: Prisma.AttachmentWhereInput
+  data: Prisma.XOR<Prisma.AttachmentUpdateWithoutVideoRefsInput, Prisma.AttachmentUncheckedUpdateWithoutVideoRefsInput>
+}
+
+export type AttachmentUpdateWithoutVideoRefsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
+  draftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  generationGroupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seriesId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  s3ObjectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  origin?: Prisma.EnumAssetOriginFieldUpdateOperationsInput | $Enums.AssetOrigin
+  status?: Prisma.EnumAssetStatusFieldUpdateOperationsInput | $Enums.AssetStatus
+  uploadMethod?: Prisma.EnumUploadMethodFieldUpdateOperationsInput | $Enums.UploadMethod
+  assetType?: Prisma.EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
+  uploadDuration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publicUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  thumbnailKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatExt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatVersionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatS3ObjectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatStatus?: Prisma.NullableEnumCompatStatusFieldUpdateOperationsInput | $Enums.CompatStatus | null
+  compatReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  compatCdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatFilename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatSize?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  bucket?: Prisma.StringFieldUpdateOperationsInput | string
+  key?: Prisma.StringFieldUpdateOperationsInput | string
+  versionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.StringFieldUpdateOperationsInput | string
+  cacheControl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contentDisposition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contentEncoding?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  size?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  filename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  etag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checksumAlgo?: Prisma.EnumChecksumAlgoFieldUpdateOperationsInput | $Enums.ChecksumAlgo
+  checksumSha256?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  storageClass?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sseAlgorithm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  parentAttachment?: Prisma.AttachmentUpdateOneWithoutChildAttachmentsNestedInput
+  childAttachments?: Prisma.AttachmentUpdateManyWithoutParentAttachmentNestedInput
+  rootAttachment?: Prisma.AttachmentUpdateOneWithoutDerivedAttachmentsNestedInput
+  derivedAttachments?: Prisma.AttachmentUpdateManyWithoutRootAttachmentNestedInput
+  videoTrim?: Prisma.VideoTrimUpdateOneWithoutAttachmentNestedInput
+  ttsJob?: Prisma.TTSJobUpdateOneWithoutAttachmentNestedInput
+  conversation?: Prisma.ConversationUpdateOneWithoutAttachmentsNestedInput
+  message?: Prisma.MessageUpdateOneWithoutAttachmentsNestedInput
+  providerLinks?: Prisma.AttachmentProviderUpdateManyWithoutAttachmentNestedInput
+  providerStoreDocs?: Prisma.ProviderStoreDocumentUpdateManyWithoutAttachmentNestedInput
+  userStoreDoc?: Prisma.UserStoreDocUpdateOneWithoutAttachmentNestedInput
+  user?: Prisma.UserUpdateOneRequiredWithoutAttachmentsNestedInput
+  image?: Prisma.ImageMetadataUpdateOneWithoutAttachmentNestedInput
+  originalImage?: Prisma.OriginalImageMetadataUpdateOneWithoutAttachmentNestedInput
+  video?: Prisma.VideoMetadataUpdateOneWithoutAttachmentNestedInput
+  originalVideo?: Prisma.OriginalVideoMetadataUpdateOneWithoutAttachmentNestedInput
+  document?: Prisma.DocumentMetadataUpdateOneWithoutAttachmentNestedInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUpdateOneWithoutAttachmentNestedInput
+  audio?: Prisma.AudioMetadataUpdateOneWithoutAttachmentNestedInput
+  originalAudio?: Prisma.OriginalAudioMetadataUpdateOneWithoutAttachmentNestedInput
+  imageGenOutput?: Prisma.ImageGenOutputUpdateOneWithoutAttachmentNestedInput
+  audioGenOutput?: Prisma.AudioGenOutputUpdateOneWithoutAttachmentNestedInput
+  videoGenOutput?: Prisma.VideoGenOutputUpdateOneWithoutAttachmentNestedInput
+  messageBlock?: Prisma.MessageBlockUpdateOneWithoutAttachmentsNestedInput
+  inlineImageGenOutput?: Prisma.InlineImageGenOutputUpdateOneWithoutAttachmentNestedInput
+  poster?: Prisma.PosterUpdateOneWithoutAttachmentNestedInput
+  attBlocks?: Prisma.AttachmentBlockUpdateManyWithoutAttachmentNestedInput
+  audioRefs?: Prisma.AudioRefUpdateManyWithoutAttachmentNestedInput
+  imageRefs?: Prisma.ImageRefUpdateManyWithoutAttachmentNestedInput
+  documentRefs?: Prisma.DocumentRefUpdateManyWithoutAttachmentNestedInput
+  keyframes?: Prisma.KeyframeUpdateManyWithoutAttachmentNestedInput
+}
+
+export type AttachmentUncheckedUpdateWithoutVideoRefsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
+  conversationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  draftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  generationGroupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seriesId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  messageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  s3ObjectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  origin?: Prisma.EnumAssetOriginFieldUpdateOperationsInput | $Enums.AssetOrigin
+  status?: Prisma.EnumAssetStatusFieldUpdateOperationsInput | $Enums.AssetStatus
+  uploadMethod?: Prisma.EnumUploadMethodFieldUpdateOperationsInput | $Enums.UploadMethod
+  assetType?: Prisma.EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
+  uploadDuration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publicUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  thumbnailKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatExt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatVersionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatS3ObjectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatStatus?: Prisma.NullableEnumCompatStatusFieldUpdateOperationsInput | $Enums.CompatStatus | null
+  compatReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  compatCdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatFilename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatSize?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  bucket?: Prisma.StringFieldUpdateOperationsInput | string
+  key?: Prisma.StringFieldUpdateOperationsInput | string
+  versionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.StringFieldUpdateOperationsInput | string
+  cacheControl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contentDisposition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contentEncoding?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  size?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  filename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  etag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checksumAlgo?: Prisma.EnumChecksumAlgoFieldUpdateOperationsInput | $Enums.ChecksumAlgo
+  checksumSha256?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  storageClass?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sseAlgorithm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  messageBlockId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentAttachmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rootAttachmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  childAttachments?: Prisma.AttachmentUncheckedUpdateManyWithoutParentAttachmentNestedInput
+  derivedAttachments?: Prisma.AttachmentUncheckedUpdateManyWithoutRootAttachmentNestedInput
+  videoTrim?: Prisma.VideoTrimUncheckedUpdateOneWithoutAttachmentNestedInput
+  ttsJob?: Prisma.TTSJobUncheckedUpdateOneWithoutAttachmentNestedInput
+  providerLinks?: Prisma.AttachmentProviderUncheckedUpdateManyWithoutAttachmentNestedInput
+  providerStoreDocs?: Prisma.ProviderStoreDocumentUncheckedUpdateManyWithoutAttachmentNestedInput
+  userStoreDoc?: Prisma.UserStoreDocUncheckedUpdateOneWithoutAttachmentNestedInput
+  image?: Prisma.ImageMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalImage?: Prisma.OriginalImageMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  video?: Prisma.VideoMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalVideo?: Prisma.OriginalVideoMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  document?: Prisma.DocumentMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  audio?: Prisma.AudioMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalAudio?: Prisma.OriginalAudioMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  imageGenOutput?: Prisma.ImageGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  audioGenOutput?: Prisma.AudioGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  videoGenOutput?: Prisma.VideoGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  inlineImageGenOutput?: Prisma.InlineImageGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  poster?: Prisma.PosterUncheckedUpdateOneWithoutAttachmentNestedInput
+  attBlocks?: Prisma.AttachmentBlockUncheckedUpdateManyWithoutAttachmentNestedInput
+  audioRefs?: Prisma.AudioRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  imageRefs?: Prisma.ImageRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  documentRefs?: Prisma.DocumentRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  keyframes?: Prisma.KeyframeUncheckedUpdateManyWithoutAttachmentNestedInput
+}
+
+export type AttachmentCreateWithoutVideoTrimInput = {
+  id?: string
+  ordinal?: number
+  draftId?: string | null
+  batchId?: string | null
+  generationGroupId?: string | null
+  seriesId?: string | null
+  s3ObjectId?: string | null
+  origin?: $Enums.AssetOrigin
+  status?: $Enums.AssetStatus
+  uploadMethod?: $Enums.UploadMethod
+  assetType?: $Enums.AssetType
+  uploadDuration?: number | null
+  cdnUrl?: string | null
+  publicUrl?: string | null
+  sourceUrl?: string | null
+  thumbnailKey?: string | null
+  compatMime?: string | null
+  compatExt?: string | null
+  compatVersionId?: string | null
+  compatKey?: string | null
+  compatS3ObjectId?: string | null
+  compatStatus?: $Enums.CompatStatus | null
+  compatReadyAt?: Date | string | null
+  compatCdnUrl?: string | null
+  compatFilename?: string | null
+  compatSize?: bigint | number | null
+  bucket: string
+  key: string
+  versionId?: string | null
+  region?: string
+  cacheControl?: string | null
+  contentDisposition?: string | null
+  contentEncoding?: string | null
+  expiresAt?: Date | string | null
+  size?: bigint | number | null
+  filename?: string | null
+  ext?: string | null
+  mime?: string | null
+  etag?: string | null
+  checksumAlgo?: $Enums.ChecksumAlgo
+  checksumSha256?: string | null
+  storageClass?: string | null
+  sseAlgorithm?: string | null
+  sseKmsKeyId?: string | null
+  s3LastModified?: Date | string | null
+  deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  parentAttachment?: Prisma.AttachmentCreateNestedOneWithoutChildAttachmentsInput
+  childAttachments?: Prisma.AttachmentCreateNestedManyWithoutParentAttachmentInput
+  rootAttachment?: Prisma.AttachmentCreateNestedOneWithoutDerivedAttachmentsInput
+  derivedAttachments?: Prisma.AttachmentCreateNestedManyWithoutRootAttachmentInput
+  ttsJob?: Prisma.TTSJobCreateNestedOneWithoutAttachmentInput
+  conversation?: Prisma.ConversationCreateNestedOneWithoutAttachmentsInput
+  message?: Prisma.MessageCreateNestedOneWithoutAttachmentsInput
+  providerLinks?: Prisma.AttachmentProviderCreateNestedManyWithoutAttachmentInput
+  providerStoreDocs?: Prisma.ProviderStoreDocumentCreateNestedManyWithoutAttachmentInput
+  userStoreDoc?: Prisma.UserStoreDocCreateNestedOneWithoutAttachmentInput
+  user: Prisma.UserCreateNestedOneWithoutAttachmentsInput
+  image?: Prisma.ImageMetadataCreateNestedOneWithoutAttachmentInput
+  originalImage?: Prisma.OriginalImageMetadataCreateNestedOneWithoutAttachmentInput
+  video?: Prisma.VideoMetadataCreateNestedOneWithoutAttachmentInput
+  originalVideo?: Prisma.OriginalVideoMetadataCreateNestedOneWithoutAttachmentInput
+  document?: Prisma.DocumentMetadataCreateNestedOneWithoutAttachmentInput
+  originalDocument?: Prisma.OriginalDocumentMetadataCreateNestedOneWithoutAttachmentInput
+  audio?: Prisma.AudioMetadataCreateNestedOneWithoutAttachmentInput
+  originalAudio?: Prisma.OriginalAudioMetadataCreateNestedOneWithoutAttachmentInput
+  imageGenOutput?: Prisma.ImageGenOutputCreateNestedOneWithoutAttachmentInput
+  audioGenOutput?: Prisma.AudioGenOutputCreateNestedOneWithoutAttachmentInput
+  videoGenOutput?: Prisma.VideoGenOutputCreateNestedOneWithoutAttachmentInput
+  messageBlock?: Prisma.MessageBlockCreateNestedOneWithoutAttachmentsInput
+  inlineImageGenOutput?: Prisma.InlineImageGenOutputCreateNestedOneWithoutAttachmentInput
+  poster?: Prisma.PosterCreateNestedOneWithoutAttachmentInput
+  attBlocks?: Prisma.AttachmentBlockCreateNestedManyWithoutAttachmentInput
+  audioRefs?: Prisma.AudioRefCreateNestedManyWithoutAttachmentInput
+  videoRefs?: Prisma.VideoRefCreateNestedManyWithoutAttachmentInput
+  imageRefs?: Prisma.ImageRefCreateNestedManyWithoutAttachmentInput
+  documentRefs?: Prisma.DocumentRefCreateNestedManyWithoutAttachmentInput
+  keyframes?: Prisma.KeyframeCreateNestedManyWithoutAttachmentInput
+}
+
+export type AttachmentUncheckedCreateWithoutVideoTrimInput = {
+  id?: string
+  ordinal?: number
+  conversationId?: string | null
+  draftId?: string | null
+  batchId?: string | null
+  generationGroupId?: string | null
+  seriesId?: string | null
+  userId: string
+  messageId?: string | null
+  s3ObjectId?: string | null
+  origin?: $Enums.AssetOrigin
+  status?: $Enums.AssetStatus
+  uploadMethod?: $Enums.UploadMethod
+  assetType?: $Enums.AssetType
+  uploadDuration?: number | null
+  cdnUrl?: string | null
+  publicUrl?: string | null
+  sourceUrl?: string | null
+  thumbnailKey?: string | null
+  compatMime?: string | null
+  compatExt?: string | null
+  compatVersionId?: string | null
+  compatKey?: string | null
+  compatS3ObjectId?: string | null
+  compatStatus?: $Enums.CompatStatus | null
+  compatReadyAt?: Date | string | null
+  compatCdnUrl?: string | null
+  compatFilename?: string | null
+  compatSize?: bigint | number | null
+  bucket: string
+  key: string
+  versionId?: string | null
+  region?: string
+  cacheControl?: string | null
+  contentDisposition?: string | null
+  contentEncoding?: string | null
+  expiresAt?: Date | string | null
+  size?: bigint | number | null
+  filename?: string | null
+  ext?: string | null
+  mime?: string | null
+  etag?: string | null
+  checksumAlgo?: $Enums.ChecksumAlgo
+  checksumSha256?: string | null
+  storageClass?: string | null
+  sseAlgorithm?: string | null
+  sseKmsKeyId?: string | null
+  s3LastModified?: Date | string | null
+  deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  messageBlockId?: string | null
+  parentAttachmentId?: string | null
+  rootAttachmentId?: string | null
+  childAttachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutParentAttachmentInput
+  derivedAttachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutRootAttachmentInput
+  ttsJob?: Prisma.TTSJobUncheckedCreateNestedOneWithoutAttachmentInput
+  providerLinks?: Prisma.AttachmentProviderUncheckedCreateNestedManyWithoutAttachmentInput
+  providerStoreDocs?: Prisma.ProviderStoreDocumentUncheckedCreateNestedManyWithoutAttachmentInput
+  userStoreDoc?: Prisma.UserStoreDocUncheckedCreateNestedOneWithoutAttachmentInput
+  image?: Prisma.ImageMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalImage?: Prisma.OriginalImageMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  video?: Prisma.VideoMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalVideo?: Prisma.OriginalVideoMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  document?: Prisma.DocumentMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  audio?: Prisma.AudioMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalAudio?: Prisma.OriginalAudioMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  imageGenOutput?: Prisma.ImageGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  audioGenOutput?: Prisma.AudioGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  videoGenOutput?: Prisma.VideoGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  inlineImageGenOutput?: Prisma.InlineImageGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  poster?: Prisma.PosterUncheckedCreateNestedOneWithoutAttachmentInput
+  attBlocks?: Prisma.AttachmentBlockUncheckedCreateNestedManyWithoutAttachmentInput
+  audioRefs?: Prisma.AudioRefUncheckedCreateNestedManyWithoutAttachmentInput
+  videoRefs?: Prisma.VideoRefUncheckedCreateNestedManyWithoutAttachmentInput
+  imageRefs?: Prisma.ImageRefUncheckedCreateNestedManyWithoutAttachmentInput
+  documentRefs?: Prisma.DocumentRefUncheckedCreateNestedManyWithoutAttachmentInput
+  keyframes?: Prisma.KeyframeUncheckedCreateNestedManyWithoutAttachmentInput
+}
+
+export type AttachmentCreateOrConnectWithoutVideoTrimInput = {
+  where: Prisma.AttachmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.AttachmentCreateWithoutVideoTrimInput, Prisma.AttachmentUncheckedCreateWithoutVideoTrimInput>
+}
+
+export type AttachmentUpsertWithoutVideoTrimInput = {
+  update: Prisma.XOR<Prisma.AttachmentUpdateWithoutVideoTrimInput, Prisma.AttachmentUncheckedUpdateWithoutVideoTrimInput>
+  create: Prisma.XOR<Prisma.AttachmentCreateWithoutVideoTrimInput, Prisma.AttachmentUncheckedCreateWithoutVideoTrimInput>
+  where?: Prisma.AttachmentWhereInput
+}
+
+export type AttachmentUpdateToOneWithWhereWithoutVideoTrimInput = {
+  where?: Prisma.AttachmentWhereInput
+  data: Prisma.XOR<Prisma.AttachmentUpdateWithoutVideoTrimInput, Prisma.AttachmentUncheckedUpdateWithoutVideoTrimInput>
+}
+
+export type AttachmentUpdateWithoutVideoTrimInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
+  draftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  generationGroupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seriesId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  s3ObjectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  origin?: Prisma.EnumAssetOriginFieldUpdateOperationsInput | $Enums.AssetOrigin
+  status?: Prisma.EnumAssetStatusFieldUpdateOperationsInput | $Enums.AssetStatus
+  uploadMethod?: Prisma.EnumUploadMethodFieldUpdateOperationsInput | $Enums.UploadMethod
+  assetType?: Prisma.EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
+  uploadDuration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publicUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  thumbnailKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatExt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatVersionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatS3ObjectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatStatus?: Prisma.NullableEnumCompatStatusFieldUpdateOperationsInput | $Enums.CompatStatus | null
+  compatReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  compatCdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatFilename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatSize?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  bucket?: Prisma.StringFieldUpdateOperationsInput | string
+  key?: Prisma.StringFieldUpdateOperationsInput | string
+  versionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.StringFieldUpdateOperationsInput | string
+  cacheControl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contentDisposition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contentEncoding?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  size?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  filename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  etag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checksumAlgo?: Prisma.EnumChecksumAlgoFieldUpdateOperationsInput | $Enums.ChecksumAlgo
+  checksumSha256?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  storageClass?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sseAlgorithm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  parentAttachment?: Prisma.AttachmentUpdateOneWithoutChildAttachmentsNestedInput
+  childAttachments?: Prisma.AttachmentUpdateManyWithoutParentAttachmentNestedInput
+  rootAttachment?: Prisma.AttachmentUpdateOneWithoutDerivedAttachmentsNestedInput
+  derivedAttachments?: Prisma.AttachmentUpdateManyWithoutRootAttachmentNestedInput
+  ttsJob?: Prisma.TTSJobUpdateOneWithoutAttachmentNestedInput
+  conversation?: Prisma.ConversationUpdateOneWithoutAttachmentsNestedInput
+  message?: Prisma.MessageUpdateOneWithoutAttachmentsNestedInput
+  providerLinks?: Prisma.AttachmentProviderUpdateManyWithoutAttachmentNestedInput
+  providerStoreDocs?: Prisma.ProviderStoreDocumentUpdateManyWithoutAttachmentNestedInput
+  userStoreDoc?: Prisma.UserStoreDocUpdateOneWithoutAttachmentNestedInput
+  user?: Prisma.UserUpdateOneRequiredWithoutAttachmentsNestedInput
+  image?: Prisma.ImageMetadataUpdateOneWithoutAttachmentNestedInput
+  originalImage?: Prisma.OriginalImageMetadataUpdateOneWithoutAttachmentNestedInput
+  video?: Prisma.VideoMetadataUpdateOneWithoutAttachmentNestedInput
+  originalVideo?: Prisma.OriginalVideoMetadataUpdateOneWithoutAttachmentNestedInput
+  document?: Prisma.DocumentMetadataUpdateOneWithoutAttachmentNestedInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUpdateOneWithoutAttachmentNestedInput
+  audio?: Prisma.AudioMetadataUpdateOneWithoutAttachmentNestedInput
+  originalAudio?: Prisma.OriginalAudioMetadataUpdateOneWithoutAttachmentNestedInput
+  imageGenOutput?: Prisma.ImageGenOutputUpdateOneWithoutAttachmentNestedInput
+  audioGenOutput?: Prisma.AudioGenOutputUpdateOneWithoutAttachmentNestedInput
+  videoGenOutput?: Prisma.VideoGenOutputUpdateOneWithoutAttachmentNestedInput
+  messageBlock?: Prisma.MessageBlockUpdateOneWithoutAttachmentsNestedInput
+  inlineImageGenOutput?: Prisma.InlineImageGenOutputUpdateOneWithoutAttachmentNestedInput
+  poster?: Prisma.PosterUpdateOneWithoutAttachmentNestedInput
+  attBlocks?: Prisma.AttachmentBlockUpdateManyWithoutAttachmentNestedInput
+  audioRefs?: Prisma.AudioRefUpdateManyWithoutAttachmentNestedInput
+  videoRefs?: Prisma.VideoRefUpdateManyWithoutAttachmentNestedInput
+  imageRefs?: Prisma.ImageRefUpdateManyWithoutAttachmentNestedInput
+  documentRefs?: Prisma.DocumentRefUpdateManyWithoutAttachmentNestedInput
+  keyframes?: Prisma.KeyframeUpdateManyWithoutAttachmentNestedInput
+}
+
+export type AttachmentUncheckedUpdateWithoutVideoTrimInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
+  conversationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  draftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  generationGroupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seriesId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  messageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  s3ObjectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  origin?: Prisma.EnumAssetOriginFieldUpdateOperationsInput | $Enums.AssetOrigin
+  status?: Prisma.EnumAssetStatusFieldUpdateOperationsInput | $Enums.AssetStatus
+  uploadMethod?: Prisma.EnumUploadMethodFieldUpdateOperationsInput | $Enums.UploadMethod
+  assetType?: Prisma.EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
+  uploadDuration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publicUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  thumbnailKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatExt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatVersionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatS3ObjectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatStatus?: Prisma.NullableEnumCompatStatusFieldUpdateOperationsInput | $Enums.CompatStatus | null
+  compatReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  compatCdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatFilename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatSize?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  bucket?: Prisma.StringFieldUpdateOperationsInput | string
+  key?: Prisma.StringFieldUpdateOperationsInput | string
+  versionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.StringFieldUpdateOperationsInput | string
+  cacheControl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contentDisposition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contentEncoding?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  size?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  filename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  etag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checksumAlgo?: Prisma.EnumChecksumAlgoFieldUpdateOperationsInput | $Enums.ChecksumAlgo
+  checksumSha256?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  storageClass?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sseAlgorithm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  messageBlockId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentAttachmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rootAttachmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  childAttachments?: Prisma.AttachmentUncheckedUpdateManyWithoutParentAttachmentNestedInput
+  derivedAttachments?: Prisma.AttachmentUncheckedUpdateManyWithoutRootAttachmentNestedInput
+  ttsJob?: Prisma.TTSJobUncheckedUpdateOneWithoutAttachmentNestedInput
+  providerLinks?: Prisma.AttachmentProviderUncheckedUpdateManyWithoutAttachmentNestedInput
+  providerStoreDocs?: Prisma.ProviderStoreDocumentUncheckedUpdateManyWithoutAttachmentNestedInput
+  userStoreDoc?: Prisma.UserStoreDocUncheckedUpdateOneWithoutAttachmentNestedInput
+  image?: Prisma.ImageMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalImage?: Prisma.OriginalImageMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  video?: Prisma.VideoMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalVideo?: Prisma.OriginalVideoMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  document?: Prisma.DocumentMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  audio?: Prisma.AudioMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalAudio?: Prisma.OriginalAudioMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  imageGenOutput?: Prisma.ImageGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  audioGenOutput?: Prisma.AudioGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  videoGenOutput?: Prisma.VideoGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  inlineImageGenOutput?: Prisma.InlineImageGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  poster?: Prisma.PosterUncheckedUpdateOneWithoutAttachmentNestedInput
+  attBlocks?: Prisma.AttachmentBlockUncheckedUpdateManyWithoutAttachmentNestedInput
+  audioRefs?: Prisma.AudioRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  videoRefs?: Prisma.VideoRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  imageRefs?: Prisma.ImageRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  documentRefs?: Prisma.DocumentRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  keyframes?: Prisma.KeyframeUncheckedUpdateManyWithoutAttachmentNestedInput
+}
+
+export type AttachmentCreateWithoutVideoGenOutputInput = {
+  id?: string
+  ordinal?: number
+  draftId?: string | null
+  batchId?: string | null
+  generationGroupId?: string | null
+  seriesId?: string | null
+  s3ObjectId?: string | null
+  origin?: $Enums.AssetOrigin
+  status?: $Enums.AssetStatus
+  uploadMethod?: $Enums.UploadMethod
+  assetType?: $Enums.AssetType
+  uploadDuration?: number | null
+  cdnUrl?: string | null
+  publicUrl?: string | null
+  sourceUrl?: string | null
+  thumbnailKey?: string | null
+  compatMime?: string | null
+  compatExt?: string | null
+  compatVersionId?: string | null
+  compatKey?: string | null
+  compatS3ObjectId?: string | null
+  compatStatus?: $Enums.CompatStatus | null
+  compatReadyAt?: Date | string | null
+  compatCdnUrl?: string | null
+  compatFilename?: string | null
+  compatSize?: bigint | number | null
+  bucket: string
+  key: string
+  versionId?: string | null
+  region?: string
+  cacheControl?: string | null
+  contentDisposition?: string | null
+  contentEncoding?: string | null
+  expiresAt?: Date | string | null
+  size?: bigint | number | null
+  filename?: string | null
+  ext?: string | null
+  mime?: string | null
+  etag?: string | null
+  checksumAlgo?: $Enums.ChecksumAlgo
+  checksumSha256?: string | null
+  storageClass?: string | null
+  sseAlgorithm?: string | null
+  sseKmsKeyId?: string | null
+  s3LastModified?: Date | string | null
+  deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  parentAttachment?: Prisma.AttachmentCreateNestedOneWithoutChildAttachmentsInput
+  childAttachments?: Prisma.AttachmentCreateNestedManyWithoutParentAttachmentInput
+  rootAttachment?: Prisma.AttachmentCreateNestedOneWithoutDerivedAttachmentsInput
+  derivedAttachments?: Prisma.AttachmentCreateNestedManyWithoutRootAttachmentInput
+  videoTrim?: Prisma.VideoTrimCreateNestedOneWithoutAttachmentInput
+  ttsJob?: Prisma.TTSJobCreateNestedOneWithoutAttachmentInput
+  conversation?: Prisma.ConversationCreateNestedOneWithoutAttachmentsInput
+  message?: Prisma.MessageCreateNestedOneWithoutAttachmentsInput
+  providerLinks?: Prisma.AttachmentProviderCreateNestedManyWithoutAttachmentInput
+  providerStoreDocs?: Prisma.ProviderStoreDocumentCreateNestedManyWithoutAttachmentInput
+  userStoreDoc?: Prisma.UserStoreDocCreateNestedOneWithoutAttachmentInput
+  user: Prisma.UserCreateNestedOneWithoutAttachmentsInput
+  image?: Prisma.ImageMetadataCreateNestedOneWithoutAttachmentInput
+  originalImage?: Prisma.OriginalImageMetadataCreateNestedOneWithoutAttachmentInput
+  video?: Prisma.VideoMetadataCreateNestedOneWithoutAttachmentInput
+  originalVideo?: Prisma.OriginalVideoMetadataCreateNestedOneWithoutAttachmentInput
+  document?: Prisma.DocumentMetadataCreateNestedOneWithoutAttachmentInput
+  originalDocument?: Prisma.OriginalDocumentMetadataCreateNestedOneWithoutAttachmentInput
+  audio?: Prisma.AudioMetadataCreateNestedOneWithoutAttachmentInput
+  originalAudio?: Prisma.OriginalAudioMetadataCreateNestedOneWithoutAttachmentInput
+  imageGenOutput?: Prisma.ImageGenOutputCreateNestedOneWithoutAttachmentInput
+  audioGenOutput?: Prisma.AudioGenOutputCreateNestedOneWithoutAttachmentInput
+  messageBlock?: Prisma.MessageBlockCreateNestedOneWithoutAttachmentsInput
+  inlineImageGenOutput?: Prisma.InlineImageGenOutputCreateNestedOneWithoutAttachmentInput
+  poster?: Prisma.PosterCreateNestedOneWithoutAttachmentInput
+  attBlocks?: Prisma.AttachmentBlockCreateNestedManyWithoutAttachmentInput
+  audioRefs?: Prisma.AudioRefCreateNestedManyWithoutAttachmentInput
+  videoRefs?: Prisma.VideoRefCreateNestedManyWithoutAttachmentInput
+  imageRefs?: Prisma.ImageRefCreateNestedManyWithoutAttachmentInput
+  documentRefs?: Prisma.DocumentRefCreateNestedManyWithoutAttachmentInput
+  keyframes?: Prisma.KeyframeCreateNestedManyWithoutAttachmentInput
+}
+
+export type AttachmentUncheckedCreateWithoutVideoGenOutputInput = {
+  id?: string
+  ordinal?: number
+  conversationId?: string | null
+  draftId?: string | null
+  batchId?: string | null
+  generationGroupId?: string | null
+  seriesId?: string | null
+  userId: string
+  messageId?: string | null
+  s3ObjectId?: string | null
+  origin?: $Enums.AssetOrigin
+  status?: $Enums.AssetStatus
+  uploadMethod?: $Enums.UploadMethod
+  assetType?: $Enums.AssetType
+  uploadDuration?: number | null
+  cdnUrl?: string | null
+  publicUrl?: string | null
+  sourceUrl?: string | null
+  thumbnailKey?: string | null
+  compatMime?: string | null
+  compatExt?: string | null
+  compatVersionId?: string | null
+  compatKey?: string | null
+  compatS3ObjectId?: string | null
+  compatStatus?: $Enums.CompatStatus | null
+  compatReadyAt?: Date | string | null
+  compatCdnUrl?: string | null
+  compatFilename?: string | null
+  compatSize?: bigint | number | null
+  bucket: string
+  key: string
+  versionId?: string | null
+  region?: string
+  cacheControl?: string | null
+  contentDisposition?: string | null
+  contentEncoding?: string | null
+  expiresAt?: Date | string | null
+  size?: bigint | number | null
+  filename?: string | null
+  ext?: string | null
+  mime?: string | null
+  etag?: string | null
+  checksumAlgo?: $Enums.ChecksumAlgo
+  checksumSha256?: string | null
+  storageClass?: string | null
+  sseAlgorithm?: string | null
+  sseKmsKeyId?: string | null
+  s3LastModified?: Date | string | null
+  deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  messageBlockId?: string | null
+  parentAttachmentId?: string | null
+  rootAttachmentId?: string | null
+  childAttachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutParentAttachmentInput
+  derivedAttachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutRootAttachmentInput
+  videoTrim?: Prisma.VideoTrimUncheckedCreateNestedOneWithoutAttachmentInput
+  ttsJob?: Prisma.TTSJobUncheckedCreateNestedOneWithoutAttachmentInput
+  providerLinks?: Prisma.AttachmentProviderUncheckedCreateNestedManyWithoutAttachmentInput
+  providerStoreDocs?: Prisma.ProviderStoreDocumentUncheckedCreateNestedManyWithoutAttachmentInput
+  userStoreDoc?: Prisma.UserStoreDocUncheckedCreateNestedOneWithoutAttachmentInput
+  image?: Prisma.ImageMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalImage?: Prisma.OriginalImageMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  video?: Prisma.VideoMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalVideo?: Prisma.OriginalVideoMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  document?: Prisma.DocumentMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  audio?: Prisma.AudioMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  originalAudio?: Prisma.OriginalAudioMetadataUncheckedCreateNestedOneWithoutAttachmentInput
+  imageGenOutput?: Prisma.ImageGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  audioGenOutput?: Prisma.AudioGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  inlineImageGenOutput?: Prisma.InlineImageGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  poster?: Prisma.PosterUncheckedCreateNestedOneWithoutAttachmentInput
+  attBlocks?: Prisma.AttachmentBlockUncheckedCreateNestedManyWithoutAttachmentInput
+  audioRefs?: Prisma.AudioRefUncheckedCreateNestedManyWithoutAttachmentInput
+  videoRefs?: Prisma.VideoRefUncheckedCreateNestedManyWithoutAttachmentInput
+  imageRefs?: Prisma.ImageRefUncheckedCreateNestedManyWithoutAttachmentInput
+  documentRefs?: Prisma.DocumentRefUncheckedCreateNestedManyWithoutAttachmentInput
+  keyframes?: Prisma.KeyframeUncheckedCreateNestedManyWithoutAttachmentInput
+}
+
+export type AttachmentCreateOrConnectWithoutVideoGenOutputInput = {
+  where: Prisma.AttachmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.AttachmentCreateWithoutVideoGenOutputInput, Prisma.AttachmentUncheckedCreateWithoutVideoGenOutputInput>
+}
+
+export type AttachmentUpsertWithoutVideoGenOutputInput = {
+  update: Prisma.XOR<Prisma.AttachmentUpdateWithoutVideoGenOutputInput, Prisma.AttachmentUncheckedUpdateWithoutVideoGenOutputInput>
+  create: Prisma.XOR<Prisma.AttachmentCreateWithoutVideoGenOutputInput, Prisma.AttachmentUncheckedCreateWithoutVideoGenOutputInput>
+  where?: Prisma.AttachmentWhereInput
+}
+
+export type AttachmentUpdateToOneWithWhereWithoutVideoGenOutputInput = {
+  where?: Prisma.AttachmentWhereInput
+  data: Prisma.XOR<Prisma.AttachmentUpdateWithoutVideoGenOutputInput, Prisma.AttachmentUncheckedUpdateWithoutVideoGenOutputInput>
+}
+
+export type AttachmentUpdateWithoutVideoGenOutputInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
+  draftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  generationGroupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seriesId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  s3ObjectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  origin?: Prisma.EnumAssetOriginFieldUpdateOperationsInput | $Enums.AssetOrigin
+  status?: Prisma.EnumAssetStatusFieldUpdateOperationsInput | $Enums.AssetStatus
+  uploadMethod?: Prisma.EnumUploadMethodFieldUpdateOperationsInput | $Enums.UploadMethod
+  assetType?: Prisma.EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
+  uploadDuration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publicUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  thumbnailKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatExt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatVersionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatS3ObjectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatStatus?: Prisma.NullableEnumCompatStatusFieldUpdateOperationsInput | $Enums.CompatStatus | null
+  compatReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  compatCdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatFilename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatSize?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  bucket?: Prisma.StringFieldUpdateOperationsInput | string
+  key?: Prisma.StringFieldUpdateOperationsInput | string
+  versionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.StringFieldUpdateOperationsInput | string
+  cacheControl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contentDisposition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contentEncoding?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  size?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  filename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  etag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checksumAlgo?: Prisma.EnumChecksumAlgoFieldUpdateOperationsInput | $Enums.ChecksumAlgo
+  checksumSha256?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  storageClass?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sseAlgorithm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  parentAttachment?: Prisma.AttachmentUpdateOneWithoutChildAttachmentsNestedInput
+  childAttachments?: Prisma.AttachmentUpdateManyWithoutParentAttachmentNestedInput
+  rootAttachment?: Prisma.AttachmentUpdateOneWithoutDerivedAttachmentsNestedInput
+  derivedAttachments?: Prisma.AttachmentUpdateManyWithoutRootAttachmentNestedInput
+  videoTrim?: Prisma.VideoTrimUpdateOneWithoutAttachmentNestedInput
+  ttsJob?: Prisma.TTSJobUpdateOneWithoutAttachmentNestedInput
+  conversation?: Prisma.ConversationUpdateOneWithoutAttachmentsNestedInput
+  message?: Prisma.MessageUpdateOneWithoutAttachmentsNestedInput
+  providerLinks?: Prisma.AttachmentProviderUpdateManyWithoutAttachmentNestedInput
+  providerStoreDocs?: Prisma.ProviderStoreDocumentUpdateManyWithoutAttachmentNestedInput
+  userStoreDoc?: Prisma.UserStoreDocUpdateOneWithoutAttachmentNestedInput
+  user?: Prisma.UserUpdateOneRequiredWithoutAttachmentsNestedInput
+  image?: Prisma.ImageMetadataUpdateOneWithoutAttachmentNestedInput
+  originalImage?: Prisma.OriginalImageMetadataUpdateOneWithoutAttachmentNestedInput
+  video?: Prisma.VideoMetadataUpdateOneWithoutAttachmentNestedInput
+  originalVideo?: Prisma.OriginalVideoMetadataUpdateOneWithoutAttachmentNestedInput
+  document?: Prisma.DocumentMetadataUpdateOneWithoutAttachmentNestedInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUpdateOneWithoutAttachmentNestedInput
+  audio?: Prisma.AudioMetadataUpdateOneWithoutAttachmentNestedInput
+  originalAudio?: Prisma.OriginalAudioMetadataUpdateOneWithoutAttachmentNestedInput
+  imageGenOutput?: Prisma.ImageGenOutputUpdateOneWithoutAttachmentNestedInput
+  audioGenOutput?: Prisma.AudioGenOutputUpdateOneWithoutAttachmentNestedInput
+  messageBlock?: Prisma.MessageBlockUpdateOneWithoutAttachmentsNestedInput
+  inlineImageGenOutput?: Prisma.InlineImageGenOutputUpdateOneWithoutAttachmentNestedInput
+  poster?: Prisma.PosterUpdateOneWithoutAttachmentNestedInput
+  attBlocks?: Prisma.AttachmentBlockUpdateManyWithoutAttachmentNestedInput
+  audioRefs?: Prisma.AudioRefUpdateManyWithoutAttachmentNestedInput
+  videoRefs?: Prisma.VideoRefUpdateManyWithoutAttachmentNestedInput
+  imageRefs?: Prisma.ImageRefUpdateManyWithoutAttachmentNestedInput
+  documentRefs?: Prisma.DocumentRefUpdateManyWithoutAttachmentNestedInput
+  keyframes?: Prisma.KeyframeUpdateManyWithoutAttachmentNestedInput
+}
+
+export type AttachmentUncheckedUpdateWithoutVideoGenOutputInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
+  conversationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  draftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  generationGroupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seriesId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  messageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  s3ObjectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  origin?: Prisma.EnumAssetOriginFieldUpdateOperationsInput | $Enums.AssetOrigin
+  status?: Prisma.EnumAssetStatusFieldUpdateOperationsInput | $Enums.AssetStatus
+  uploadMethod?: Prisma.EnumUploadMethodFieldUpdateOperationsInput | $Enums.UploadMethod
+  assetType?: Prisma.EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
+  uploadDuration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publicUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  thumbnailKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatExt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatVersionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatS3ObjectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatStatus?: Prisma.NullableEnumCompatStatusFieldUpdateOperationsInput | $Enums.CompatStatus | null
+  compatReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  compatCdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatFilename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatSize?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  bucket?: Prisma.StringFieldUpdateOperationsInput | string
+  key?: Prisma.StringFieldUpdateOperationsInput | string
+  versionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.StringFieldUpdateOperationsInput | string
+  cacheControl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contentDisposition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contentEncoding?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  size?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  filename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  etag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checksumAlgo?: Prisma.EnumChecksumAlgoFieldUpdateOperationsInput | $Enums.ChecksumAlgo
+  checksumSha256?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  storageClass?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sseAlgorithm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  messageBlockId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentAttachmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rootAttachmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  childAttachments?: Prisma.AttachmentUncheckedUpdateManyWithoutParentAttachmentNestedInput
+  derivedAttachments?: Prisma.AttachmentUncheckedUpdateManyWithoutRootAttachmentNestedInput
+  videoTrim?: Prisma.VideoTrimUncheckedUpdateOneWithoutAttachmentNestedInput
+  ttsJob?: Prisma.TTSJobUncheckedUpdateOneWithoutAttachmentNestedInput
+  providerLinks?: Prisma.AttachmentProviderUncheckedUpdateManyWithoutAttachmentNestedInput
+  providerStoreDocs?: Prisma.ProviderStoreDocumentUncheckedUpdateManyWithoutAttachmentNestedInput
+  userStoreDoc?: Prisma.UserStoreDocUncheckedUpdateOneWithoutAttachmentNestedInput
+  image?: Prisma.ImageMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalImage?: Prisma.OriginalImageMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  video?: Prisma.VideoMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalVideo?: Prisma.OriginalVideoMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  document?: Prisma.DocumentMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  audio?: Prisma.AudioMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalAudio?: Prisma.OriginalAudioMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
   imageGenOutput?: Prisma.ImageGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
   audioGenOutput?: Prisma.AudioGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
   inlineImageGenOutput?: Prisma.InlineImageGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  poster?: Prisma.PosterUncheckedUpdateOneWithoutAttachmentNestedInput
+  attBlocks?: Prisma.AttachmentBlockUncheckedUpdateManyWithoutAttachmentNestedInput
+  audioRefs?: Prisma.AudioRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  videoRefs?: Prisma.VideoRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  imageRefs?: Prisma.ImageRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  documentRefs?: Prisma.DocumentRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  keyframes?: Prisma.KeyframeUncheckedUpdateManyWithoutAttachmentNestedInput
+}
+
+export type AttachmentCreateManyParentAttachmentInput = {
+  id?: string
+  ordinal?: number
+  conversationId?: string | null
+  draftId?: string | null
+  batchId?: string | null
+  generationGroupId?: string | null
+  seriesId?: string | null
+  userId: string
+  messageId?: string | null
+  s3ObjectId?: string | null
+  origin?: $Enums.AssetOrigin
+  status?: $Enums.AssetStatus
+  uploadMethod?: $Enums.UploadMethod
+  assetType?: $Enums.AssetType
+  uploadDuration?: number | null
+  cdnUrl?: string | null
+  publicUrl?: string | null
+  sourceUrl?: string | null
+  thumbnailKey?: string | null
+  compatMime?: string | null
+  compatExt?: string | null
+  compatVersionId?: string | null
+  compatKey?: string | null
+  compatS3ObjectId?: string | null
+  compatStatus?: $Enums.CompatStatus | null
+  compatReadyAt?: Date | string | null
+  compatCdnUrl?: string | null
+  compatFilename?: string | null
+  compatSize?: bigint | number | null
+  bucket: string
+  key: string
+  versionId?: string | null
+  region?: string
+  cacheControl?: string | null
+  contentDisposition?: string | null
+  contentEncoding?: string | null
+  expiresAt?: Date | string | null
+  size?: bigint | number | null
+  filename?: string | null
+  ext?: string | null
+  mime?: string | null
+  etag?: string | null
+  checksumAlgo?: $Enums.ChecksumAlgo
+  checksumSha256?: string | null
+  storageClass?: string | null
+  sseAlgorithm?: string | null
+  sseKmsKeyId?: string | null
+  s3LastModified?: Date | string | null
+  deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  messageBlockId?: string | null
+  rootAttachmentId?: string | null
+}
+
+export type AttachmentCreateManyRootAttachmentInput = {
+  id?: string
+  ordinal?: number
+  conversationId?: string | null
+  draftId?: string | null
+  batchId?: string | null
+  generationGroupId?: string | null
+  seriesId?: string | null
+  userId: string
+  messageId?: string | null
+  s3ObjectId?: string | null
+  origin?: $Enums.AssetOrigin
+  status?: $Enums.AssetStatus
+  uploadMethod?: $Enums.UploadMethod
+  assetType?: $Enums.AssetType
+  uploadDuration?: number | null
+  cdnUrl?: string | null
+  publicUrl?: string | null
+  sourceUrl?: string | null
+  thumbnailKey?: string | null
+  compatMime?: string | null
+  compatExt?: string | null
+  compatVersionId?: string | null
+  compatKey?: string | null
+  compatS3ObjectId?: string | null
+  compatStatus?: $Enums.CompatStatus | null
+  compatReadyAt?: Date | string | null
+  compatCdnUrl?: string | null
+  compatFilename?: string | null
+  compatSize?: bigint | number | null
+  bucket: string
+  key: string
+  versionId?: string | null
+  region?: string
+  cacheControl?: string | null
+  contentDisposition?: string | null
+  contentEncoding?: string | null
+  expiresAt?: Date | string | null
+  size?: bigint | number | null
+  filename?: string | null
+  ext?: string | null
+  mime?: string | null
+  etag?: string | null
+  checksumAlgo?: $Enums.ChecksumAlgo
+  checksumSha256?: string | null
+  storageClass?: string | null
+  sseAlgorithm?: string | null
+  sseKmsKeyId?: string | null
+  s3LastModified?: Date | string | null
+  deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  messageBlockId?: string | null
+  parentAttachmentId?: string | null
+}
+
+export type AttachmentUpdateWithoutParentAttachmentInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
+  draftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  generationGroupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seriesId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  s3ObjectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  origin?: Prisma.EnumAssetOriginFieldUpdateOperationsInput | $Enums.AssetOrigin
+  status?: Prisma.EnumAssetStatusFieldUpdateOperationsInput | $Enums.AssetStatus
+  uploadMethod?: Prisma.EnumUploadMethodFieldUpdateOperationsInput | $Enums.UploadMethod
+  assetType?: Prisma.EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
+  uploadDuration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publicUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  thumbnailKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatExt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatVersionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatS3ObjectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatStatus?: Prisma.NullableEnumCompatStatusFieldUpdateOperationsInput | $Enums.CompatStatus | null
+  compatReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  compatCdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatFilename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatSize?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  bucket?: Prisma.StringFieldUpdateOperationsInput | string
+  key?: Prisma.StringFieldUpdateOperationsInput | string
+  versionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.StringFieldUpdateOperationsInput | string
+  cacheControl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contentDisposition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contentEncoding?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  size?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  filename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  etag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checksumAlgo?: Prisma.EnumChecksumAlgoFieldUpdateOperationsInput | $Enums.ChecksumAlgo
+  checksumSha256?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  storageClass?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sseAlgorithm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  childAttachments?: Prisma.AttachmentUpdateManyWithoutParentAttachmentNestedInput
+  rootAttachment?: Prisma.AttachmentUpdateOneWithoutDerivedAttachmentsNestedInput
+  derivedAttachments?: Prisma.AttachmentUpdateManyWithoutRootAttachmentNestedInput
+  videoTrim?: Prisma.VideoTrimUpdateOneWithoutAttachmentNestedInput
+  ttsJob?: Prisma.TTSJobUpdateOneWithoutAttachmentNestedInput
+  conversation?: Prisma.ConversationUpdateOneWithoutAttachmentsNestedInput
+  message?: Prisma.MessageUpdateOneWithoutAttachmentsNestedInput
+  providerLinks?: Prisma.AttachmentProviderUpdateManyWithoutAttachmentNestedInput
+  providerStoreDocs?: Prisma.ProviderStoreDocumentUpdateManyWithoutAttachmentNestedInput
+  userStoreDoc?: Prisma.UserStoreDocUpdateOneWithoutAttachmentNestedInput
+  user?: Prisma.UserUpdateOneRequiredWithoutAttachmentsNestedInput
+  image?: Prisma.ImageMetadataUpdateOneWithoutAttachmentNestedInput
+  originalImage?: Prisma.OriginalImageMetadataUpdateOneWithoutAttachmentNestedInput
+  video?: Prisma.VideoMetadataUpdateOneWithoutAttachmentNestedInput
+  originalVideo?: Prisma.OriginalVideoMetadataUpdateOneWithoutAttachmentNestedInput
+  document?: Prisma.DocumentMetadataUpdateOneWithoutAttachmentNestedInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUpdateOneWithoutAttachmentNestedInput
+  audio?: Prisma.AudioMetadataUpdateOneWithoutAttachmentNestedInput
+  originalAudio?: Prisma.OriginalAudioMetadataUpdateOneWithoutAttachmentNestedInput
+  imageGenOutput?: Prisma.ImageGenOutputUpdateOneWithoutAttachmentNestedInput
+  audioGenOutput?: Prisma.AudioGenOutputUpdateOneWithoutAttachmentNestedInput
+  videoGenOutput?: Prisma.VideoGenOutputUpdateOneWithoutAttachmentNestedInput
+  messageBlock?: Prisma.MessageBlockUpdateOneWithoutAttachmentsNestedInput
+  inlineImageGenOutput?: Prisma.InlineImageGenOutputUpdateOneWithoutAttachmentNestedInput
+  poster?: Prisma.PosterUpdateOneWithoutAttachmentNestedInput
+  attBlocks?: Prisma.AttachmentBlockUpdateManyWithoutAttachmentNestedInput
+  audioRefs?: Prisma.AudioRefUpdateManyWithoutAttachmentNestedInput
+  videoRefs?: Prisma.VideoRefUpdateManyWithoutAttachmentNestedInput
+  imageRefs?: Prisma.ImageRefUpdateManyWithoutAttachmentNestedInput
+  documentRefs?: Prisma.DocumentRefUpdateManyWithoutAttachmentNestedInput
+  keyframes?: Prisma.KeyframeUpdateManyWithoutAttachmentNestedInput
+}
+
+export type AttachmentUncheckedUpdateWithoutParentAttachmentInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
+  conversationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  draftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  generationGroupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seriesId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  messageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  s3ObjectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  origin?: Prisma.EnumAssetOriginFieldUpdateOperationsInput | $Enums.AssetOrigin
+  status?: Prisma.EnumAssetStatusFieldUpdateOperationsInput | $Enums.AssetStatus
+  uploadMethod?: Prisma.EnumUploadMethodFieldUpdateOperationsInput | $Enums.UploadMethod
+  assetType?: Prisma.EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
+  uploadDuration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publicUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  thumbnailKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatExt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatVersionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatS3ObjectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatStatus?: Prisma.NullableEnumCompatStatusFieldUpdateOperationsInput | $Enums.CompatStatus | null
+  compatReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  compatCdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatFilename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatSize?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  bucket?: Prisma.StringFieldUpdateOperationsInput | string
+  key?: Prisma.StringFieldUpdateOperationsInput | string
+  versionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.StringFieldUpdateOperationsInput | string
+  cacheControl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contentDisposition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contentEncoding?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  size?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  filename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  etag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checksumAlgo?: Prisma.EnumChecksumAlgoFieldUpdateOperationsInput | $Enums.ChecksumAlgo
+  checksumSha256?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  storageClass?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sseAlgorithm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  messageBlockId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rootAttachmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  childAttachments?: Prisma.AttachmentUncheckedUpdateManyWithoutParentAttachmentNestedInput
+  derivedAttachments?: Prisma.AttachmentUncheckedUpdateManyWithoutRootAttachmentNestedInput
+  videoTrim?: Prisma.VideoTrimUncheckedUpdateOneWithoutAttachmentNestedInput
+  ttsJob?: Prisma.TTSJobUncheckedUpdateOneWithoutAttachmentNestedInput
+  providerLinks?: Prisma.AttachmentProviderUncheckedUpdateManyWithoutAttachmentNestedInput
+  providerStoreDocs?: Prisma.ProviderStoreDocumentUncheckedUpdateManyWithoutAttachmentNestedInput
+  userStoreDoc?: Prisma.UserStoreDocUncheckedUpdateOneWithoutAttachmentNestedInput
+  image?: Prisma.ImageMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalImage?: Prisma.OriginalImageMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  video?: Prisma.VideoMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalVideo?: Prisma.OriginalVideoMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  document?: Prisma.DocumentMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  audio?: Prisma.AudioMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalAudio?: Prisma.OriginalAudioMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  imageGenOutput?: Prisma.ImageGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  audioGenOutput?: Prisma.AudioGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  videoGenOutput?: Prisma.VideoGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  inlineImageGenOutput?: Prisma.InlineImageGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  poster?: Prisma.PosterUncheckedUpdateOneWithoutAttachmentNestedInput
+  attBlocks?: Prisma.AttachmentBlockUncheckedUpdateManyWithoutAttachmentNestedInput
+  audioRefs?: Prisma.AudioRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  videoRefs?: Prisma.VideoRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  imageRefs?: Prisma.ImageRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  documentRefs?: Prisma.DocumentRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  keyframes?: Prisma.KeyframeUncheckedUpdateManyWithoutAttachmentNestedInput
+}
+
+export type AttachmentUncheckedUpdateManyWithoutParentAttachmentInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
+  conversationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  draftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  generationGroupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seriesId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  messageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  s3ObjectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  origin?: Prisma.EnumAssetOriginFieldUpdateOperationsInput | $Enums.AssetOrigin
+  status?: Prisma.EnumAssetStatusFieldUpdateOperationsInput | $Enums.AssetStatus
+  uploadMethod?: Prisma.EnumUploadMethodFieldUpdateOperationsInput | $Enums.UploadMethod
+  assetType?: Prisma.EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
+  uploadDuration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publicUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  thumbnailKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatExt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatVersionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatS3ObjectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatStatus?: Prisma.NullableEnumCompatStatusFieldUpdateOperationsInput | $Enums.CompatStatus | null
+  compatReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  compatCdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatFilename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatSize?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  bucket?: Prisma.StringFieldUpdateOperationsInput | string
+  key?: Prisma.StringFieldUpdateOperationsInput | string
+  versionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.StringFieldUpdateOperationsInput | string
+  cacheControl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contentDisposition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contentEncoding?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  size?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  filename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  etag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checksumAlgo?: Prisma.EnumChecksumAlgoFieldUpdateOperationsInput | $Enums.ChecksumAlgo
+  checksumSha256?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  storageClass?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sseAlgorithm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  messageBlockId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rootAttachmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
+export type AttachmentUpdateWithoutRootAttachmentInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
+  draftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  generationGroupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seriesId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  s3ObjectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  origin?: Prisma.EnumAssetOriginFieldUpdateOperationsInput | $Enums.AssetOrigin
+  status?: Prisma.EnumAssetStatusFieldUpdateOperationsInput | $Enums.AssetStatus
+  uploadMethod?: Prisma.EnumUploadMethodFieldUpdateOperationsInput | $Enums.UploadMethod
+  assetType?: Prisma.EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
+  uploadDuration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publicUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  thumbnailKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatExt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatVersionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatS3ObjectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatStatus?: Prisma.NullableEnumCompatStatusFieldUpdateOperationsInput | $Enums.CompatStatus | null
+  compatReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  compatCdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatFilename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatSize?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  bucket?: Prisma.StringFieldUpdateOperationsInput | string
+  key?: Prisma.StringFieldUpdateOperationsInput | string
+  versionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.StringFieldUpdateOperationsInput | string
+  cacheControl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contentDisposition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contentEncoding?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  size?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  filename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  etag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checksumAlgo?: Prisma.EnumChecksumAlgoFieldUpdateOperationsInput | $Enums.ChecksumAlgo
+  checksumSha256?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  storageClass?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sseAlgorithm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  parentAttachment?: Prisma.AttachmentUpdateOneWithoutChildAttachmentsNestedInput
+  childAttachments?: Prisma.AttachmentUpdateManyWithoutParentAttachmentNestedInput
+  derivedAttachments?: Prisma.AttachmentUpdateManyWithoutRootAttachmentNestedInput
+  videoTrim?: Prisma.VideoTrimUpdateOneWithoutAttachmentNestedInput
+  ttsJob?: Prisma.TTSJobUpdateOneWithoutAttachmentNestedInput
+  conversation?: Prisma.ConversationUpdateOneWithoutAttachmentsNestedInput
+  message?: Prisma.MessageUpdateOneWithoutAttachmentsNestedInput
+  providerLinks?: Prisma.AttachmentProviderUpdateManyWithoutAttachmentNestedInput
+  providerStoreDocs?: Prisma.ProviderStoreDocumentUpdateManyWithoutAttachmentNestedInput
+  userStoreDoc?: Prisma.UserStoreDocUpdateOneWithoutAttachmentNestedInput
+  user?: Prisma.UserUpdateOneRequiredWithoutAttachmentsNestedInput
+  image?: Prisma.ImageMetadataUpdateOneWithoutAttachmentNestedInput
+  originalImage?: Prisma.OriginalImageMetadataUpdateOneWithoutAttachmentNestedInput
+  video?: Prisma.VideoMetadataUpdateOneWithoutAttachmentNestedInput
+  originalVideo?: Prisma.OriginalVideoMetadataUpdateOneWithoutAttachmentNestedInput
+  document?: Prisma.DocumentMetadataUpdateOneWithoutAttachmentNestedInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUpdateOneWithoutAttachmentNestedInput
+  audio?: Prisma.AudioMetadataUpdateOneWithoutAttachmentNestedInput
+  originalAudio?: Prisma.OriginalAudioMetadataUpdateOneWithoutAttachmentNestedInput
+  imageGenOutput?: Prisma.ImageGenOutputUpdateOneWithoutAttachmentNestedInput
+  audioGenOutput?: Prisma.AudioGenOutputUpdateOneWithoutAttachmentNestedInput
+  videoGenOutput?: Prisma.VideoGenOutputUpdateOneWithoutAttachmentNestedInput
+  messageBlock?: Prisma.MessageBlockUpdateOneWithoutAttachmentsNestedInput
+  inlineImageGenOutput?: Prisma.InlineImageGenOutputUpdateOneWithoutAttachmentNestedInput
+  poster?: Prisma.PosterUpdateOneWithoutAttachmentNestedInput
+  attBlocks?: Prisma.AttachmentBlockUpdateManyWithoutAttachmentNestedInput
+  audioRefs?: Prisma.AudioRefUpdateManyWithoutAttachmentNestedInput
+  videoRefs?: Prisma.VideoRefUpdateManyWithoutAttachmentNestedInput
+  imageRefs?: Prisma.ImageRefUpdateManyWithoutAttachmentNestedInput
+  documentRefs?: Prisma.DocumentRefUpdateManyWithoutAttachmentNestedInput
+  keyframes?: Prisma.KeyframeUpdateManyWithoutAttachmentNestedInput
+}
+
+export type AttachmentUncheckedUpdateWithoutRootAttachmentInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
+  conversationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  draftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  generationGroupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seriesId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  messageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  s3ObjectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  origin?: Prisma.EnumAssetOriginFieldUpdateOperationsInput | $Enums.AssetOrigin
+  status?: Prisma.EnumAssetStatusFieldUpdateOperationsInput | $Enums.AssetStatus
+  uploadMethod?: Prisma.EnumUploadMethodFieldUpdateOperationsInput | $Enums.UploadMethod
+  assetType?: Prisma.EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
+  uploadDuration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publicUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  thumbnailKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatExt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatVersionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatS3ObjectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatStatus?: Prisma.NullableEnumCompatStatusFieldUpdateOperationsInput | $Enums.CompatStatus | null
+  compatReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  compatCdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatFilename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatSize?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  bucket?: Prisma.StringFieldUpdateOperationsInput | string
+  key?: Prisma.StringFieldUpdateOperationsInput | string
+  versionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.StringFieldUpdateOperationsInput | string
+  cacheControl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contentDisposition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contentEncoding?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  size?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  filename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  etag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checksumAlgo?: Prisma.EnumChecksumAlgoFieldUpdateOperationsInput | $Enums.ChecksumAlgo
+  checksumSha256?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  storageClass?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sseAlgorithm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  messageBlockId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentAttachmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  childAttachments?: Prisma.AttachmentUncheckedUpdateManyWithoutParentAttachmentNestedInput
+  derivedAttachments?: Prisma.AttachmentUncheckedUpdateManyWithoutRootAttachmentNestedInput
+  videoTrim?: Prisma.VideoTrimUncheckedUpdateOneWithoutAttachmentNestedInput
+  ttsJob?: Prisma.TTSJobUncheckedUpdateOneWithoutAttachmentNestedInput
+  providerLinks?: Prisma.AttachmentProviderUncheckedUpdateManyWithoutAttachmentNestedInput
+  providerStoreDocs?: Prisma.ProviderStoreDocumentUncheckedUpdateManyWithoutAttachmentNestedInput
+  userStoreDoc?: Prisma.UserStoreDocUncheckedUpdateOneWithoutAttachmentNestedInput
+  image?: Prisma.ImageMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalImage?: Prisma.OriginalImageMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  video?: Prisma.VideoMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalVideo?: Prisma.OriginalVideoMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  document?: Prisma.DocumentMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  audio?: Prisma.AudioMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalAudio?: Prisma.OriginalAudioMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  imageGenOutput?: Prisma.ImageGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  audioGenOutput?: Prisma.AudioGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  videoGenOutput?: Prisma.VideoGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  inlineImageGenOutput?: Prisma.InlineImageGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  poster?: Prisma.PosterUncheckedUpdateOneWithoutAttachmentNestedInput
+  attBlocks?: Prisma.AttachmentBlockUncheckedUpdateManyWithoutAttachmentNestedInput
+  audioRefs?: Prisma.AudioRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  videoRefs?: Prisma.VideoRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  imageRefs?: Prisma.ImageRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  documentRefs?: Prisma.DocumentRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  keyframes?: Prisma.KeyframeUncheckedUpdateManyWithoutAttachmentNestedInput
+}
+
+export type AttachmentUncheckedUpdateManyWithoutRootAttachmentInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
+  conversationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  draftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  generationGroupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seriesId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  messageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  s3ObjectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  origin?: Prisma.EnumAssetOriginFieldUpdateOperationsInput | $Enums.AssetOrigin
+  status?: Prisma.EnumAssetStatusFieldUpdateOperationsInput | $Enums.AssetStatus
+  uploadMethod?: Prisma.EnumUploadMethodFieldUpdateOperationsInput | $Enums.UploadMethod
+  assetType?: Prisma.EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
+  uploadDuration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publicUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  thumbnailKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatExt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatVersionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatS3ObjectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatStatus?: Prisma.NullableEnumCompatStatusFieldUpdateOperationsInput | $Enums.CompatStatus | null
+  compatReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  compatCdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatFilename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatSize?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  bucket?: Prisma.StringFieldUpdateOperationsInput | string
+  key?: Prisma.StringFieldUpdateOperationsInput | string
+  versionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.StringFieldUpdateOperationsInput | string
+  cacheControl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contentDisposition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contentEncoding?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  size?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  filename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  etag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checksumAlgo?: Prisma.EnumChecksumAlgoFieldUpdateOperationsInput | $Enums.ChecksumAlgo
+  checksumSha256?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  storageClass?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sseAlgorithm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  messageBlockId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentAttachmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type AttachmentCreateManyConversationInput = {
   id?: string
+  ordinal?: number
   draftId?: string | null
   batchId?: string | null
   generationGroupId?: string | null
@@ -5369,6 +13189,8 @@ export type AttachmentCreateManyConversationInput = {
   compatStatus?: $Enums.CompatStatus | null
   compatReadyAt?: Date | string | null
   compatCdnUrl?: string | null
+  compatFilename?: string | null
+  compatSize?: bigint | number | null
   bucket: string
   key: string
   versionId?: string | null
@@ -5389,13 +13211,17 @@ export type AttachmentCreateManyConversationInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   messageBlockId?: string | null
+  parentAttachmentId?: string | null
+  rootAttachmentId?: string | null
 }
 
 export type AttachmentUpdateWithoutConversationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
   draftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   generationGroupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -5405,7 +13231,7 @@ export type AttachmentUpdateWithoutConversationInput = {
   status?: Prisma.EnumAssetStatusFieldUpdateOperationsInput | $Enums.AssetStatus
   uploadMethod?: Prisma.EnumUploadMethodFieldUpdateOperationsInput | $Enums.UploadMethod
   assetType?: Prisma.EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
-  uploadDuration?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  uploadDuration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   publicUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -5418,6 +13244,8 @@ export type AttachmentUpdateWithoutConversationInput = {
   compatStatus?: Prisma.NullableEnumCompatStatusFieldUpdateOperationsInput | $Enums.CompatStatus | null
   compatReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   compatCdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatFilename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatSize?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   bucket?: Prisma.StringFieldUpdateOperationsInput | string
   key?: Prisma.StringFieldUpdateOperationsInput | string
   versionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -5438,8 +13266,14 @@ export type AttachmentUpdateWithoutConversationInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  parentAttachment?: Prisma.AttachmentUpdateOneWithoutChildAttachmentsNestedInput
+  childAttachments?: Prisma.AttachmentUpdateManyWithoutParentAttachmentNestedInput
+  rootAttachment?: Prisma.AttachmentUpdateOneWithoutDerivedAttachmentsNestedInput
+  derivedAttachments?: Prisma.AttachmentUpdateManyWithoutRootAttachmentNestedInput
+  videoTrim?: Prisma.VideoTrimUpdateOneWithoutAttachmentNestedInput
   ttsJob?: Prisma.TTSJobUpdateOneWithoutAttachmentNestedInput
   message?: Prisma.MessageUpdateOneWithoutAttachmentsNestedInput
   providerLinks?: Prisma.AttachmentProviderUpdateManyWithoutAttachmentNestedInput
@@ -5447,17 +13281,30 @@ export type AttachmentUpdateWithoutConversationInput = {
   userStoreDoc?: Prisma.UserStoreDocUpdateOneWithoutAttachmentNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutAttachmentsNestedInput
   image?: Prisma.ImageMetadataUpdateOneWithoutAttachmentNestedInput
+  originalImage?: Prisma.OriginalImageMetadataUpdateOneWithoutAttachmentNestedInput
   video?: Prisma.VideoMetadataUpdateOneWithoutAttachmentNestedInput
+  originalVideo?: Prisma.OriginalVideoMetadataUpdateOneWithoutAttachmentNestedInput
   document?: Prisma.DocumentMetadataUpdateOneWithoutAttachmentNestedInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUpdateOneWithoutAttachmentNestedInput
   audio?: Prisma.AudioMetadataUpdateOneWithoutAttachmentNestedInput
+  originalAudio?: Prisma.OriginalAudioMetadataUpdateOneWithoutAttachmentNestedInput
   imageGenOutput?: Prisma.ImageGenOutputUpdateOneWithoutAttachmentNestedInput
   audioGenOutput?: Prisma.AudioGenOutputUpdateOneWithoutAttachmentNestedInput
+  videoGenOutput?: Prisma.VideoGenOutputUpdateOneWithoutAttachmentNestedInput
   messageBlock?: Prisma.MessageBlockUpdateOneWithoutAttachmentsNestedInput
   inlineImageGenOutput?: Prisma.InlineImageGenOutputUpdateOneWithoutAttachmentNestedInput
+  poster?: Prisma.PosterUpdateOneWithoutAttachmentNestedInput
+  attBlocks?: Prisma.AttachmentBlockUpdateManyWithoutAttachmentNestedInput
+  audioRefs?: Prisma.AudioRefUpdateManyWithoutAttachmentNestedInput
+  videoRefs?: Prisma.VideoRefUpdateManyWithoutAttachmentNestedInput
+  imageRefs?: Prisma.ImageRefUpdateManyWithoutAttachmentNestedInput
+  documentRefs?: Prisma.DocumentRefUpdateManyWithoutAttachmentNestedInput
+  keyframes?: Prisma.KeyframeUpdateManyWithoutAttachmentNestedInput
 }
 
 export type AttachmentUncheckedUpdateWithoutConversationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
   draftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   generationGroupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -5469,7 +13316,7 @@ export type AttachmentUncheckedUpdateWithoutConversationInput = {
   status?: Prisma.EnumAssetStatusFieldUpdateOperationsInput | $Enums.AssetStatus
   uploadMethod?: Prisma.EnumUploadMethodFieldUpdateOperationsInput | $Enums.UploadMethod
   assetType?: Prisma.EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
-  uploadDuration?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  uploadDuration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   publicUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -5482,6 +13329,8 @@ export type AttachmentUncheckedUpdateWithoutConversationInput = {
   compatStatus?: Prisma.NullableEnumCompatStatusFieldUpdateOperationsInput | $Enums.CompatStatus | null
   compatReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   compatCdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatFilename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatSize?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   bucket?: Prisma.StringFieldUpdateOperationsInput | string
   key?: Prisma.StringFieldUpdateOperationsInput | string
   versionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -5502,24 +13351,43 @@ export type AttachmentUncheckedUpdateWithoutConversationInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   messageBlockId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentAttachmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rootAttachmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  childAttachments?: Prisma.AttachmentUncheckedUpdateManyWithoutParentAttachmentNestedInput
+  derivedAttachments?: Prisma.AttachmentUncheckedUpdateManyWithoutRootAttachmentNestedInput
+  videoTrim?: Prisma.VideoTrimUncheckedUpdateOneWithoutAttachmentNestedInput
   ttsJob?: Prisma.TTSJobUncheckedUpdateOneWithoutAttachmentNestedInput
   providerLinks?: Prisma.AttachmentProviderUncheckedUpdateManyWithoutAttachmentNestedInput
   providerStoreDocs?: Prisma.ProviderStoreDocumentUncheckedUpdateManyWithoutAttachmentNestedInput
   userStoreDoc?: Prisma.UserStoreDocUncheckedUpdateOneWithoutAttachmentNestedInput
   image?: Prisma.ImageMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalImage?: Prisma.OriginalImageMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
   video?: Prisma.VideoMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalVideo?: Prisma.OriginalVideoMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
   document?: Prisma.DocumentMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
   audio?: Prisma.AudioMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalAudio?: Prisma.OriginalAudioMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
   imageGenOutput?: Prisma.ImageGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
   audioGenOutput?: Prisma.AudioGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  videoGenOutput?: Prisma.VideoGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
   inlineImageGenOutput?: Prisma.InlineImageGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  poster?: Prisma.PosterUncheckedUpdateOneWithoutAttachmentNestedInput
+  attBlocks?: Prisma.AttachmentBlockUncheckedUpdateManyWithoutAttachmentNestedInput
+  audioRefs?: Prisma.AudioRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  videoRefs?: Prisma.VideoRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  imageRefs?: Prisma.ImageRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  documentRefs?: Prisma.DocumentRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  keyframes?: Prisma.KeyframeUncheckedUpdateManyWithoutAttachmentNestedInput
 }
 
 export type AttachmentUncheckedUpdateManyWithoutConversationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
   draftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   generationGroupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -5531,7 +13399,7 @@ export type AttachmentUncheckedUpdateManyWithoutConversationInput = {
   status?: Prisma.EnumAssetStatusFieldUpdateOperationsInput | $Enums.AssetStatus
   uploadMethod?: Prisma.EnumUploadMethodFieldUpdateOperationsInput | $Enums.UploadMethod
   assetType?: Prisma.EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
-  uploadDuration?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  uploadDuration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   publicUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -5544,6 +13412,8 @@ export type AttachmentUncheckedUpdateManyWithoutConversationInput = {
   compatStatus?: Prisma.NullableEnumCompatStatusFieldUpdateOperationsInput | $Enums.CompatStatus | null
   compatReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   compatCdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatFilename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatSize?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   bucket?: Prisma.StringFieldUpdateOperationsInput | string
   key?: Prisma.StringFieldUpdateOperationsInput | string
   versionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -5564,13 +13434,17 @@ export type AttachmentUncheckedUpdateManyWithoutConversationInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   messageBlockId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentAttachmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rootAttachmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type AttachmentCreateManyMessageInput = {
   id?: string
+  ordinal?: number
   conversationId?: string | null
   draftId?: string | null
   batchId?: string | null
@@ -5595,6 +13469,8 @@ export type AttachmentCreateManyMessageInput = {
   compatStatus?: $Enums.CompatStatus | null
   compatReadyAt?: Date | string | null
   compatCdnUrl?: string | null
+  compatFilename?: string | null
+  compatSize?: bigint | number | null
   bucket: string
   key: string
   versionId?: string | null
@@ -5615,13 +13491,17 @@ export type AttachmentCreateManyMessageInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   messageBlockId?: string | null
+  parentAttachmentId?: string | null
+  rootAttachmentId?: string | null
 }
 
 export type AttachmentUpdateWithoutMessageInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
   draftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   generationGroupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -5631,7 +13511,7 @@ export type AttachmentUpdateWithoutMessageInput = {
   status?: Prisma.EnumAssetStatusFieldUpdateOperationsInput | $Enums.AssetStatus
   uploadMethod?: Prisma.EnumUploadMethodFieldUpdateOperationsInput | $Enums.UploadMethod
   assetType?: Prisma.EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
-  uploadDuration?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  uploadDuration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   publicUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -5644,6 +13524,8 @@ export type AttachmentUpdateWithoutMessageInput = {
   compatStatus?: Prisma.NullableEnumCompatStatusFieldUpdateOperationsInput | $Enums.CompatStatus | null
   compatReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   compatCdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatFilename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatSize?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   bucket?: Prisma.StringFieldUpdateOperationsInput | string
   key?: Prisma.StringFieldUpdateOperationsInput | string
   versionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -5664,8 +13546,14 @@ export type AttachmentUpdateWithoutMessageInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  parentAttachment?: Prisma.AttachmentUpdateOneWithoutChildAttachmentsNestedInput
+  childAttachments?: Prisma.AttachmentUpdateManyWithoutParentAttachmentNestedInput
+  rootAttachment?: Prisma.AttachmentUpdateOneWithoutDerivedAttachmentsNestedInput
+  derivedAttachments?: Prisma.AttachmentUpdateManyWithoutRootAttachmentNestedInput
+  videoTrim?: Prisma.VideoTrimUpdateOneWithoutAttachmentNestedInput
   ttsJob?: Prisma.TTSJobUpdateOneWithoutAttachmentNestedInput
   conversation?: Prisma.ConversationUpdateOneWithoutAttachmentsNestedInput
   providerLinks?: Prisma.AttachmentProviderUpdateManyWithoutAttachmentNestedInput
@@ -5673,17 +13561,30 @@ export type AttachmentUpdateWithoutMessageInput = {
   userStoreDoc?: Prisma.UserStoreDocUpdateOneWithoutAttachmentNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutAttachmentsNestedInput
   image?: Prisma.ImageMetadataUpdateOneWithoutAttachmentNestedInput
+  originalImage?: Prisma.OriginalImageMetadataUpdateOneWithoutAttachmentNestedInput
   video?: Prisma.VideoMetadataUpdateOneWithoutAttachmentNestedInput
+  originalVideo?: Prisma.OriginalVideoMetadataUpdateOneWithoutAttachmentNestedInput
   document?: Prisma.DocumentMetadataUpdateOneWithoutAttachmentNestedInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUpdateOneWithoutAttachmentNestedInput
   audio?: Prisma.AudioMetadataUpdateOneWithoutAttachmentNestedInput
+  originalAudio?: Prisma.OriginalAudioMetadataUpdateOneWithoutAttachmentNestedInput
   imageGenOutput?: Prisma.ImageGenOutputUpdateOneWithoutAttachmentNestedInput
   audioGenOutput?: Prisma.AudioGenOutputUpdateOneWithoutAttachmentNestedInput
+  videoGenOutput?: Prisma.VideoGenOutputUpdateOneWithoutAttachmentNestedInput
   messageBlock?: Prisma.MessageBlockUpdateOneWithoutAttachmentsNestedInput
   inlineImageGenOutput?: Prisma.InlineImageGenOutputUpdateOneWithoutAttachmentNestedInput
+  poster?: Prisma.PosterUpdateOneWithoutAttachmentNestedInput
+  attBlocks?: Prisma.AttachmentBlockUpdateManyWithoutAttachmentNestedInput
+  audioRefs?: Prisma.AudioRefUpdateManyWithoutAttachmentNestedInput
+  videoRefs?: Prisma.VideoRefUpdateManyWithoutAttachmentNestedInput
+  imageRefs?: Prisma.ImageRefUpdateManyWithoutAttachmentNestedInput
+  documentRefs?: Prisma.DocumentRefUpdateManyWithoutAttachmentNestedInput
+  keyframes?: Prisma.KeyframeUpdateManyWithoutAttachmentNestedInput
 }
 
 export type AttachmentUncheckedUpdateWithoutMessageInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
   conversationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   draftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -5695,7 +13596,7 @@ export type AttachmentUncheckedUpdateWithoutMessageInput = {
   status?: Prisma.EnumAssetStatusFieldUpdateOperationsInput | $Enums.AssetStatus
   uploadMethod?: Prisma.EnumUploadMethodFieldUpdateOperationsInput | $Enums.UploadMethod
   assetType?: Prisma.EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
-  uploadDuration?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  uploadDuration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   publicUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -5708,6 +13609,8 @@ export type AttachmentUncheckedUpdateWithoutMessageInput = {
   compatStatus?: Prisma.NullableEnumCompatStatusFieldUpdateOperationsInput | $Enums.CompatStatus | null
   compatReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   compatCdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatFilename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatSize?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   bucket?: Prisma.StringFieldUpdateOperationsInput | string
   key?: Prisma.StringFieldUpdateOperationsInput | string
   versionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -5728,24 +13631,43 @@ export type AttachmentUncheckedUpdateWithoutMessageInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   messageBlockId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentAttachmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rootAttachmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  childAttachments?: Prisma.AttachmentUncheckedUpdateManyWithoutParentAttachmentNestedInput
+  derivedAttachments?: Prisma.AttachmentUncheckedUpdateManyWithoutRootAttachmentNestedInput
+  videoTrim?: Prisma.VideoTrimUncheckedUpdateOneWithoutAttachmentNestedInput
   ttsJob?: Prisma.TTSJobUncheckedUpdateOneWithoutAttachmentNestedInput
   providerLinks?: Prisma.AttachmentProviderUncheckedUpdateManyWithoutAttachmentNestedInput
   providerStoreDocs?: Prisma.ProviderStoreDocumentUncheckedUpdateManyWithoutAttachmentNestedInput
   userStoreDoc?: Prisma.UserStoreDocUncheckedUpdateOneWithoutAttachmentNestedInput
   image?: Prisma.ImageMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalImage?: Prisma.OriginalImageMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
   video?: Prisma.VideoMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalVideo?: Prisma.OriginalVideoMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
   document?: Prisma.DocumentMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
   audio?: Prisma.AudioMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalAudio?: Prisma.OriginalAudioMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
   imageGenOutput?: Prisma.ImageGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
   audioGenOutput?: Prisma.AudioGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  videoGenOutput?: Prisma.VideoGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
   inlineImageGenOutput?: Prisma.InlineImageGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  poster?: Prisma.PosterUncheckedUpdateOneWithoutAttachmentNestedInput
+  attBlocks?: Prisma.AttachmentBlockUncheckedUpdateManyWithoutAttachmentNestedInput
+  audioRefs?: Prisma.AudioRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  videoRefs?: Prisma.VideoRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  imageRefs?: Prisma.ImageRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  documentRefs?: Prisma.DocumentRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  keyframes?: Prisma.KeyframeUncheckedUpdateManyWithoutAttachmentNestedInput
 }
 
 export type AttachmentUncheckedUpdateManyWithoutMessageInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
   conversationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   draftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -5757,7 +13679,7 @@ export type AttachmentUncheckedUpdateManyWithoutMessageInput = {
   status?: Prisma.EnumAssetStatusFieldUpdateOperationsInput | $Enums.AssetStatus
   uploadMethod?: Prisma.EnumUploadMethodFieldUpdateOperationsInput | $Enums.UploadMethod
   assetType?: Prisma.EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
-  uploadDuration?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  uploadDuration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   publicUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -5770,6 +13692,8 @@ export type AttachmentUncheckedUpdateManyWithoutMessageInput = {
   compatStatus?: Prisma.NullableEnumCompatStatusFieldUpdateOperationsInput | $Enums.CompatStatus | null
   compatReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   compatCdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatFilename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatSize?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   bucket?: Prisma.StringFieldUpdateOperationsInput | string
   key?: Prisma.StringFieldUpdateOperationsInput | string
   versionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -5790,13 +13714,17 @@ export type AttachmentUncheckedUpdateManyWithoutMessageInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   messageBlockId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentAttachmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rootAttachmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type AttachmentCreateManyMessageBlockInput = {
   id?: string
+  ordinal?: number
   conversationId?: string | null
   draftId?: string | null
   batchId?: string | null
@@ -5822,6 +13750,8 @@ export type AttachmentCreateManyMessageBlockInput = {
   compatStatus?: $Enums.CompatStatus | null
   compatReadyAt?: Date | string | null
   compatCdnUrl?: string | null
+  compatFilename?: string | null
+  compatSize?: bigint | number | null
   bucket: string
   key: string
   versionId?: string | null
@@ -5842,12 +13772,16 @@ export type AttachmentCreateManyMessageBlockInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  parentAttachmentId?: string | null
+  rootAttachmentId?: string | null
 }
 
 export type AttachmentUpdateWithoutMessageBlockInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
   draftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   generationGroupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -5857,7 +13791,7 @@ export type AttachmentUpdateWithoutMessageBlockInput = {
   status?: Prisma.EnumAssetStatusFieldUpdateOperationsInput | $Enums.AssetStatus
   uploadMethod?: Prisma.EnumUploadMethodFieldUpdateOperationsInput | $Enums.UploadMethod
   assetType?: Prisma.EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
-  uploadDuration?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  uploadDuration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   publicUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -5870,6 +13804,8 @@ export type AttachmentUpdateWithoutMessageBlockInput = {
   compatStatus?: Prisma.NullableEnumCompatStatusFieldUpdateOperationsInput | $Enums.CompatStatus | null
   compatReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   compatCdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatFilename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatSize?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   bucket?: Prisma.StringFieldUpdateOperationsInput | string
   key?: Prisma.StringFieldUpdateOperationsInput | string
   versionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -5890,8 +13826,14 @@ export type AttachmentUpdateWithoutMessageBlockInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  parentAttachment?: Prisma.AttachmentUpdateOneWithoutChildAttachmentsNestedInput
+  childAttachments?: Prisma.AttachmentUpdateManyWithoutParentAttachmentNestedInput
+  rootAttachment?: Prisma.AttachmentUpdateOneWithoutDerivedAttachmentsNestedInput
+  derivedAttachments?: Prisma.AttachmentUpdateManyWithoutRootAttachmentNestedInput
+  videoTrim?: Prisma.VideoTrimUpdateOneWithoutAttachmentNestedInput
   ttsJob?: Prisma.TTSJobUpdateOneWithoutAttachmentNestedInput
   conversation?: Prisma.ConversationUpdateOneWithoutAttachmentsNestedInput
   message?: Prisma.MessageUpdateOneWithoutAttachmentsNestedInput
@@ -5900,16 +13842,29 @@ export type AttachmentUpdateWithoutMessageBlockInput = {
   userStoreDoc?: Prisma.UserStoreDocUpdateOneWithoutAttachmentNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutAttachmentsNestedInput
   image?: Prisma.ImageMetadataUpdateOneWithoutAttachmentNestedInput
+  originalImage?: Prisma.OriginalImageMetadataUpdateOneWithoutAttachmentNestedInput
   video?: Prisma.VideoMetadataUpdateOneWithoutAttachmentNestedInput
+  originalVideo?: Prisma.OriginalVideoMetadataUpdateOneWithoutAttachmentNestedInput
   document?: Prisma.DocumentMetadataUpdateOneWithoutAttachmentNestedInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUpdateOneWithoutAttachmentNestedInput
   audio?: Prisma.AudioMetadataUpdateOneWithoutAttachmentNestedInput
+  originalAudio?: Prisma.OriginalAudioMetadataUpdateOneWithoutAttachmentNestedInput
   imageGenOutput?: Prisma.ImageGenOutputUpdateOneWithoutAttachmentNestedInput
   audioGenOutput?: Prisma.AudioGenOutputUpdateOneWithoutAttachmentNestedInput
+  videoGenOutput?: Prisma.VideoGenOutputUpdateOneWithoutAttachmentNestedInput
   inlineImageGenOutput?: Prisma.InlineImageGenOutputUpdateOneWithoutAttachmentNestedInput
+  poster?: Prisma.PosterUpdateOneWithoutAttachmentNestedInput
+  attBlocks?: Prisma.AttachmentBlockUpdateManyWithoutAttachmentNestedInput
+  audioRefs?: Prisma.AudioRefUpdateManyWithoutAttachmentNestedInput
+  videoRefs?: Prisma.VideoRefUpdateManyWithoutAttachmentNestedInput
+  imageRefs?: Prisma.ImageRefUpdateManyWithoutAttachmentNestedInput
+  documentRefs?: Prisma.DocumentRefUpdateManyWithoutAttachmentNestedInput
+  keyframes?: Prisma.KeyframeUpdateManyWithoutAttachmentNestedInput
 }
 
 export type AttachmentUncheckedUpdateWithoutMessageBlockInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
   conversationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   draftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -5922,7 +13877,7 @@ export type AttachmentUncheckedUpdateWithoutMessageBlockInput = {
   status?: Prisma.EnumAssetStatusFieldUpdateOperationsInput | $Enums.AssetStatus
   uploadMethod?: Prisma.EnumUploadMethodFieldUpdateOperationsInput | $Enums.UploadMethod
   assetType?: Prisma.EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
-  uploadDuration?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  uploadDuration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   publicUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -5935,6 +13890,8 @@ export type AttachmentUncheckedUpdateWithoutMessageBlockInput = {
   compatStatus?: Prisma.NullableEnumCompatStatusFieldUpdateOperationsInput | $Enums.CompatStatus | null
   compatReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   compatCdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatFilename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatSize?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   bucket?: Prisma.StringFieldUpdateOperationsInput | string
   key?: Prisma.StringFieldUpdateOperationsInput | string
   versionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -5955,23 +13912,42 @@ export type AttachmentUncheckedUpdateWithoutMessageBlockInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  parentAttachmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rootAttachmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  childAttachments?: Prisma.AttachmentUncheckedUpdateManyWithoutParentAttachmentNestedInput
+  derivedAttachments?: Prisma.AttachmentUncheckedUpdateManyWithoutRootAttachmentNestedInput
+  videoTrim?: Prisma.VideoTrimUncheckedUpdateOneWithoutAttachmentNestedInput
   ttsJob?: Prisma.TTSJobUncheckedUpdateOneWithoutAttachmentNestedInput
   providerLinks?: Prisma.AttachmentProviderUncheckedUpdateManyWithoutAttachmentNestedInput
   providerStoreDocs?: Prisma.ProviderStoreDocumentUncheckedUpdateManyWithoutAttachmentNestedInput
   userStoreDoc?: Prisma.UserStoreDocUncheckedUpdateOneWithoutAttachmentNestedInput
   image?: Prisma.ImageMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalImage?: Prisma.OriginalImageMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
   video?: Prisma.VideoMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalVideo?: Prisma.OriginalVideoMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
   document?: Prisma.DocumentMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
   audio?: Prisma.AudioMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalAudio?: Prisma.OriginalAudioMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
   imageGenOutput?: Prisma.ImageGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
   audioGenOutput?: Prisma.AudioGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  videoGenOutput?: Prisma.VideoGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
   inlineImageGenOutput?: Prisma.InlineImageGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  poster?: Prisma.PosterUncheckedUpdateOneWithoutAttachmentNestedInput
+  attBlocks?: Prisma.AttachmentBlockUncheckedUpdateManyWithoutAttachmentNestedInput
+  audioRefs?: Prisma.AudioRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  videoRefs?: Prisma.VideoRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  imageRefs?: Prisma.ImageRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  documentRefs?: Prisma.DocumentRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  keyframes?: Prisma.KeyframeUncheckedUpdateManyWithoutAttachmentNestedInput
 }
 
 export type AttachmentUncheckedUpdateManyWithoutMessageBlockInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
   conversationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   draftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -5984,7 +13960,7 @@ export type AttachmentUncheckedUpdateManyWithoutMessageBlockInput = {
   status?: Prisma.EnumAssetStatusFieldUpdateOperationsInput | $Enums.AssetStatus
   uploadMethod?: Prisma.EnumUploadMethodFieldUpdateOperationsInput | $Enums.UploadMethod
   assetType?: Prisma.EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
-  uploadDuration?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  uploadDuration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   publicUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -5997,6 +13973,8 @@ export type AttachmentUncheckedUpdateManyWithoutMessageBlockInput = {
   compatStatus?: Prisma.NullableEnumCompatStatusFieldUpdateOperationsInput | $Enums.CompatStatus | null
   compatReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   compatCdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatFilename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatSize?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   bucket?: Prisma.StringFieldUpdateOperationsInput | string
   key?: Prisma.StringFieldUpdateOperationsInput | string
   versionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -6017,12 +13995,16 @@ export type AttachmentUncheckedUpdateManyWithoutMessageBlockInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  parentAttachmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rootAttachmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type AttachmentCreateManyUserInput = {
   id?: string
+  ordinal?: number
   conversationId?: string | null
   draftId?: string | null
   batchId?: string | null
@@ -6047,6 +14029,8 @@ export type AttachmentCreateManyUserInput = {
   compatStatus?: $Enums.CompatStatus | null
   compatReadyAt?: Date | string | null
   compatCdnUrl?: string | null
+  compatFilename?: string | null
+  compatSize?: bigint | number | null
   bucket: string
   key: string
   versionId?: string | null
@@ -6067,13 +14051,17 @@ export type AttachmentCreateManyUserInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   messageBlockId?: string | null
+  parentAttachmentId?: string | null
+  rootAttachmentId?: string | null
 }
 
 export type AttachmentUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
   draftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   generationGroupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -6083,7 +14071,7 @@ export type AttachmentUpdateWithoutUserInput = {
   status?: Prisma.EnumAssetStatusFieldUpdateOperationsInput | $Enums.AssetStatus
   uploadMethod?: Prisma.EnumUploadMethodFieldUpdateOperationsInput | $Enums.UploadMethod
   assetType?: Prisma.EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
-  uploadDuration?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  uploadDuration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   publicUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -6096,6 +14084,8 @@ export type AttachmentUpdateWithoutUserInput = {
   compatStatus?: Prisma.NullableEnumCompatStatusFieldUpdateOperationsInput | $Enums.CompatStatus | null
   compatReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   compatCdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatFilename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatSize?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   bucket?: Prisma.StringFieldUpdateOperationsInput | string
   key?: Prisma.StringFieldUpdateOperationsInput | string
   versionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -6116,8 +14106,14 @@ export type AttachmentUpdateWithoutUserInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  parentAttachment?: Prisma.AttachmentUpdateOneWithoutChildAttachmentsNestedInput
+  childAttachments?: Prisma.AttachmentUpdateManyWithoutParentAttachmentNestedInput
+  rootAttachment?: Prisma.AttachmentUpdateOneWithoutDerivedAttachmentsNestedInput
+  derivedAttachments?: Prisma.AttachmentUpdateManyWithoutRootAttachmentNestedInput
+  videoTrim?: Prisma.VideoTrimUpdateOneWithoutAttachmentNestedInput
   ttsJob?: Prisma.TTSJobUpdateOneWithoutAttachmentNestedInput
   conversation?: Prisma.ConversationUpdateOneWithoutAttachmentsNestedInput
   message?: Prisma.MessageUpdateOneWithoutAttachmentsNestedInput
@@ -6125,17 +14121,30 @@ export type AttachmentUpdateWithoutUserInput = {
   providerStoreDocs?: Prisma.ProviderStoreDocumentUpdateManyWithoutAttachmentNestedInput
   userStoreDoc?: Prisma.UserStoreDocUpdateOneWithoutAttachmentNestedInput
   image?: Prisma.ImageMetadataUpdateOneWithoutAttachmentNestedInput
+  originalImage?: Prisma.OriginalImageMetadataUpdateOneWithoutAttachmentNestedInput
   video?: Prisma.VideoMetadataUpdateOneWithoutAttachmentNestedInput
+  originalVideo?: Prisma.OriginalVideoMetadataUpdateOneWithoutAttachmentNestedInput
   document?: Prisma.DocumentMetadataUpdateOneWithoutAttachmentNestedInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUpdateOneWithoutAttachmentNestedInput
   audio?: Prisma.AudioMetadataUpdateOneWithoutAttachmentNestedInput
+  originalAudio?: Prisma.OriginalAudioMetadataUpdateOneWithoutAttachmentNestedInput
   imageGenOutput?: Prisma.ImageGenOutputUpdateOneWithoutAttachmentNestedInput
   audioGenOutput?: Prisma.AudioGenOutputUpdateOneWithoutAttachmentNestedInput
+  videoGenOutput?: Prisma.VideoGenOutputUpdateOneWithoutAttachmentNestedInput
   messageBlock?: Prisma.MessageBlockUpdateOneWithoutAttachmentsNestedInput
   inlineImageGenOutput?: Prisma.InlineImageGenOutputUpdateOneWithoutAttachmentNestedInput
+  poster?: Prisma.PosterUpdateOneWithoutAttachmentNestedInput
+  attBlocks?: Prisma.AttachmentBlockUpdateManyWithoutAttachmentNestedInput
+  audioRefs?: Prisma.AudioRefUpdateManyWithoutAttachmentNestedInput
+  videoRefs?: Prisma.VideoRefUpdateManyWithoutAttachmentNestedInput
+  imageRefs?: Prisma.ImageRefUpdateManyWithoutAttachmentNestedInput
+  documentRefs?: Prisma.DocumentRefUpdateManyWithoutAttachmentNestedInput
+  keyframes?: Prisma.KeyframeUpdateManyWithoutAttachmentNestedInput
 }
 
 export type AttachmentUncheckedUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
   conversationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   draftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -6147,7 +14156,7 @@ export type AttachmentUncheckedUpdateWithoutUserInput = {
   status?: Prisma.EnumAssetStatusFieldUpdateOperationsInput | $Enums.AssetStatus
   uploadMethod?: Prisma.EnumUploadMethodFieldUpdateOperationsInput | $Enums.UploadMethod
   assetType?: Prisma.EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
-  uploadDuration?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  uploadDuration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   publicUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -6160,6 +14169,8 @@ export type AttachmentUncheckedUpdateWithoutUserInput = {
   compatStatus?: Prisma.NullableEnumCompatStatusFieldUpdateOperationsInput | $Enums.CompatStatus | null
   compatReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   compatCdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatFilename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatSize?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   bucket?: Prisma.StringFieldUpdateOperationsInput | string
   key?: Prisma.StringFieldUpdateOperationsInput | string
   versionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -6180,24 +14191,43 @@ export type AttachmentUncheckedUpdateWithoutUserInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   messageBlockId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentAttachmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rootAttachmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  childAttachments?: Prisma.AttachmentUncheckedUpdateManyWithoutParentAttachmentNestedInput
+  derivedAttachments?: Prisma.AttachmentUncheckedUpdateManyWithoutRootAttachmentNestedInput
+  videoTrim?: Prisma.VideoTrimUncheckedUpdateOneWithoutAttachmentNestedInput
   ttsJob?: Prisma.TTSJobUncheckedUpdateOneWithoutAttachmentNestedInput
   providerLinks?: Prisma.AttachmentProviderUncheckedUpdateManyWithoutAttachmentNestedInput
   providerStoreDocs?: Prisma.ProviderStoreDocumentUncheckedUpdateManyWithoutAttachmentNestedInput
   userStoreDoc?: Prisma.UserStoreDocUncheckedUpdateOneWithoutAttachmentNestedInput
   image?: Prisma.ImageMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalImage?: Prisma.OriginalImageMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
   video?: Prisma.VideoMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalVideo?: Prisma.OriginalVideoMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
   document?: Prisma.DocumentMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalDocument?: Prisma.OriginalDocumentMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
   audio?: Prisma.AudioMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
+  originalAudio?: Prisma.OriginalAudioMetadataUncheckedUpdateOneWithoutAttachmentNestedInput
   imageGenOutput?: Prisma.ImageGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
   audioGenOutput?: Prisma.AudioGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  videoGenOutput?: Prisma.VideoGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
   inlineImageGenOutput?: Prisma.InlineImageGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  poster?: Prisma.PosterUncheckedUpdateOneWithoutAttachmentNestedInput
+  attBlocks?: Prisma.AttachmentBlockUncheckedUpdateManyWithoutAttachmentNestedInput
+  audioRefs?: Prisma.AudioRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  videoRefs?: Prisma.VideoRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  imageRefs?: Prisma.ImageRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  documentRefs?: Prisma.DocumentRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  keyframes?: Prisma.KeyframeUncheckedUpdateManyWithoutAttachmentNestedInput
 }
 
 export type AttachmentUncheckedUpdateManyWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
   conversationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   draftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -6209,7 +14239,7 @@ export type AttachmentUncheckedUpdateManyWithoutUserInput = {
   status?: Prisma.EnumAssetStatusFieldUpdateOperationsInput | $Enums.AssetStatus
   uploadMethod?: Prisma.EnumUploadMethodFieldUpdateOperationsInput | $Enums.UploadMethod
   assetType?: Prisma.EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
-  uploadDuration?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  uploadDuration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   publicUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -6222,6 +14252,8 @@ export type AttachmentUncheckedUpdateManyWithoutUserInput = {
   compatStatus?: Prisma.NullableEnumCompatStatusFieldUpdateOperationsInput | $Enums.CompatStatus | null
   compatReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   compatCdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatFilename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compatSize?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   bucket?: Prisma.StringFieldUpdateOperationsInput | string
   key?: Prisma.StringFieldUpdateOperationsInput | string
   versionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -6242,9 +14274,12 @@ export type AttachmentUncheckedUpdateManyWithoutUserInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   messageBlockId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentAttachmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rootAttachmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 
@@ -6253,13 +14288,29 @@ export type AttachmentUncheckedUpdateManyWithoutUserInput = {
  */
 
 export type AttachmentCountOutputType = {
+  childAttachments: number
+  derivedAttachments: number
   providerLinks: number
   providerStoreDocs: number
+  attBlocks: number
+  audioRefs: number
+  videoRefs: number
+  imageRefs: number
+  documentRefs: number
+  keyframes: number
 }
 
 export type AttachmentCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  childAttachments?: boolean | AttachmentCountOutputTypeCountChildAttachmentsArgs
+  derivedAttachments?: boolean | AttachmentCountOutputTypeCountDerivedAttachmentsArgs
   providerLinks?: boolean | AttachmentCountOutputTypeCountProviderLinksArgs
   providerStoreDocs?: boolean | AttachmentCountOutputTypeCountProviderStoreDocsArgs
+  attBlocks?: boolean | AttachmentCountOutputTypeCountAttBlocksArgs
+  audioRefs?: boolean | AttachmentCountOutputTypeCountAudioRefsArgs
+  videoRefs?: boolean | AttachmentCountOutputTypeCountVideoRefsArgs
+  imageRefs?: boolean | AttachmentCountOutputTypeCountImageRefsArgs
+  documentRefs?: boolean | AttachmentCountOutputTypeCountDocumentRefsArgs
+  keyframes?: boolean | AttachmentCountOutputTypeCountKeyframesArgs
 }
 
 /**
@@ -6270,6 +14321,20 @@ export type AttachmentCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.E
    * Select specific fields to fetch from the AttachmentCountOutputType
    */
   select?: Prisma.AttachmentCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * AttachmentCountOutputType without action
+ */
+export type AttachmentCountOutputTypeCountChildAttachmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AttachmentWhereInput
+}
+
+/**
+ * AttachmentCountOutputType without action
+ */
+export type AttachmentCountOutputTypeCountDerivedAttachmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AttachmentWhereInput
 }
 
 /**
@@ -6286,9 +14351,52 @@ export type AttachmentCountOutputTypeCountProviderStoreDocsArgs<ExtArgs extends 
   where?: Prisma.ProviderStoreDocumentWhereInput
 }
 
+/**
+ * AttachmentCountOutputType without action
+ */
+export type AttachmentCountOutputTypeCountAttBlocksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AttachmentBlockWhereInput
+}
+
+/**
+ * AttachmentCountOutputType without action
+ */
+export type AttachmentCountOutputTypeCountAudioRefsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AudioRefWhereInput
+}
+
+/**
+ * AttachmentCountOutputType without action
+ */
+export type AttachmentCountOutputTypeCountVideoRefsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.VideoRefWhereInput
+}
+
+/**
+ * AttachmentCountOutputType without action
+ */
+export type AttachmentCountOutputTypeCountImageRefsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ImageRefWhereInput
+}
+
+/**
+ * AttachmentCountOutputType without action
+ */
+export type AttachmentCountOutputTypeCountDocumentRefsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.DocumentRefWhereInput
+}
+
+/**
+ * AttachmentCountOutputType without action
+ */
+export type AttachmentCountOutputTypeCountKeyframesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.KeyframeWhereInput
+}
+
 
 export type AttachmentSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  ordinal?: boolean
   conversationId?: boolean
   draftId?: boolean
   batchId?: boolean
@@ -6314,6 +14422,8 @@ export type AttachmentSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   compatStatus?: boolean
   compatReadyAt?: boolean
   compatCdnUrl?: boolean
+  compatFilename?: boolean
+  compatSize?: boolean
   bucket?: boolean
   key?: boolean
   versionId?: boolean
@@ -6334,9 +14444,17 @@ export type AttachmentSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   sseKmsKeyId?: boolean
   s3LastModified?: boolean
   deletedAt?: boolean
+  allBlocksDeletedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   messageBlockId?: boolean
+  parentAttachmentId?: boolean
+  rootAttachmentId?: boolean
+  parentAttachment?: boolean | Prisma.Attachment$parentAttachmentArgs<ExtArgs>
+  childAttachments?: boolean | Prisma.Attachment$childAttachmentsArgs<ExtArgs>
+  rootAttachment?: boolean | Prisma.Attachment$rootAttachmentArgs<ExtArgs>
+  derivedAttachments?: boolean | Prisma.Attachment$derivedAttachmentsArgs<ExtArgs>
+  videoTrim?: boolean | Prisma.Attachment$videoTrimArgs<ExtArgs>
   ttsJob?: boolean | Prisma.Attachment$ttsJobArgs<ExtArgs>
   conversation?: boolean | Prisma.Attachment$conversationArgs<ExtArgs>
   message?: boolean | Prisma.Attachment$messageArgs<ExtArgs>
@@ -6345,18 +14463,31 @@ export type AttachmentSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   userStoreDoc?: boolean | Prisma.Attachment$userStoreDocArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   image?: boolean | Prisma.Attachment$imageArgs<ExtArgs>
+  originalImage?: boolean | Prisma.Attachment$originalImageArgs<ExtArgs>
   video?: boolean | Prisma.Attachment$videoArgs<ExtArgs>
+  originalVideo?: boolean | Prisma.Attachment$originalVideoArgs<ExtArgs>
   document?: boolean | Prisma.Attachment$documentArgs<ExtArgs>
+  originalDocument?: boolean | Prisma.Attachment$originalDocumentArgs<ExtArgs>
   audio?: boolean | Prisma.Attachment$audioArgs<ExtArgs>
+  originalAudio?: boolean | Prisma.Attachment$originalAudioArgs<ExtArgs>
   imageGenOutput?: boolean | Prisma.Attachment$imageGenOutputArgs<ExtArgs>
   audioGenOutput?: boolean | Prisma.Attachment$audioGenOutputArgs<ExtArgs>
+  videoGenOutput?: boolean | Prisma.Attachment$videoGenOutputArgs<ExtArgs>
   messageBlock?: boolean | Prisma.Attachment$messageBlockArgs<ExtArgs>
   inlineImageGenOutput?: boolean | Prisma.Attachment$inlineImageGenOutputArgs<ExtArgs>
+  poster?: boolean | Prisma.Attachment$posterArgs<ExtArgs>
+  attBlocks?: boolean | Prisma.Attachment$attBlocksArgs<ExtArgs>
+  audioRefs?: boolean | Prisma.Attachment$audioRefsArgs<ExtArgs>
+  videoRefs?: boolean | Prisma.Attachment$videoRefsArgs<ExtArgs>
+  imageRefs?: boolean | Prisma.Attachment$imageRefsArgs<ExtArgs>
+  documentRefs?: boolean | Prisma.Attachment$documentRefsArgs<ExtArgs>
+  keyframes?: boolean | Prisma.Attachment$keyframesArgs<ExtArgs>
   _count?: boolean | Prisma.AttachmentCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["attachment"]>
 
 export type AttachmentSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  ordinal?: boolean
   conversationId?: boolean
   draftId?: boolean
   batchId?: boolean
@@ -6382,6 +14513,8 @@ export type AttachmentSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   compatStatus?: boolean
   compatReadyAt?: boolean
   compatCdnUrl?: boolean
+  compatFilename?: boolean
+  compatSize?: boolean
   bucket?: boolean
   key?: boolean
   versionId?: boolean
@@ -6402,9 +14535,14 @@ export type AttachmentSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   sseKmsKeyId?: boolean
   s3LastModified?: boolean
   deletedAt?: boolean
+  allBlocksDeletedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   messageBlockId?: boolean
+  parentAttachmentId?: boolean
+  rootAttachmentId?: boolean
+  parentAttachment?: boolean | Prisma.Attachment$parentAttachmentArgs<ExtArgs>
+  rootAttachment?: boolean | Prisma.Attachment$rootAttachmentArgs<ExtArgs>
   conversation?: boolean | Prisma.Attachment$conversationArgs<ExtArgs>
   message?: boolean | Prisma.Attachment$messageArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -6413,6 +14551,7 @@ export type AttachmentSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
 
 export type AttachmentSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  ordinal?: boolean
   conversationId?: boolean
   draftId?: boolean
   batchId?: boolean
@@ -6438,6 +14577,8 @@ export type AttachmentSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   compatStatus?: boolean
   compatReadyAt?: boolean
   compatCdnUrl?: boolean
+  compatFilename?: boolean
+  compatSize?: boolean
   bucket?: boolean
   key?: boolean
   versionId?: boolean
@@ -6458,9 +14599,14 @@ export type AttachmentSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   sseKmsKeyId?: boolean
   s3LastModified?: boolean
   deletedAt?: boolean
+  allBlocksDeletedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   messageBlockId?: boolean
+  parentAttachmentId?: boolean
+  rootAttachmentId?: boolean
+  parentAttachment?: boolean | Prisma.Attachment$parentAttachmentArgs<ExtArgs>
+  rootAttachment?: boolean | Prisma.Attachment$rootAttachmentArgs<ExtArgs>
   conversation?: boolean | Prisma.Attachment$conversationArgs<ExtArgs>
   message?: boolean | Prisma.Attachment$messageArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -6469,6 +14615,7 @@ export type AttachmentSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
 
 export type AttachmentSelectScalar = {
   id?: boolean
+  ordinal?: boolean
   conversationId?: boolean
   draftId?: boolean
   batchId?: boolean
@@ -6494,6 +14641,8 @@ export type AttachmentSelectScalar = {
   compatStatus?: boolean
   compatReadyAt?: boolean
   compatCdnUrl?: boolean
+  compatFilename?: boolean
+  compatSize?: boolean
   bucket?: boolean
   key?: boolean
   versionId?: boolean
@@ -6514,13 +14663,21 @@ export type AttachmentSelectScalar = {
   sseKmsKeyId?: boolean
   s3LastModified?: boolean
   deletedAt?: boolean
+  allBlocksDeletedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   messageBlockId?: boolean
+  parentAttachmentId?: boolean
+  rootAttachmentId?: boolean
 }
 
-export type AttachmentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "conversationId" | "draftId" | "batchId" | "generationGroupId" | "seriesId" | "userId" | "messageId" | "s3ObjectId" | "origin" | "status" | "uploadMethod" | "assetType" | "uploadDuration" | "cdnUrl" | "publicUrl" | "sourceUrl" | "thumbnailKey" | "compatMime" | "compatExt" | "compatVersionId" | "compatKey" | "compatS3ObjectId" | "compatStatus" | "compatReadyAt" | "compatCdnUrl" | "bucket" | "key" | "versionId" | "region" | "cacheControl" | "contentDisposition" | "contentEncoding" | "expiresAt" | "size" | "filename" | "ext" | "mime" | "etag" | "checksumAlgo" | "checksumSha256" | "storageClass" | "sseAlgorithm" | "sseKmsKeyId" | "s3LastModified" | "deletedAt" | "createdAt" | "updatedAt" | "messageBlockId", ExtArgs["result"]["attachment"]>
+export type AttachmentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "ordinal" | "conversationId" | "draftId" | "batchId" | "generationGroupId" | "seriesId" | "userId" | "messageId" | "s3ObjectId" | "origin" | "status" | "uploadMethod" | "assetType" | "uploadDuration" | "cdnUrl" | "publicUrl" | "sourceUrl" | "thumbnailKey" | "compatMime" | "compatExt" | "compatVersionId" | "compatKey" | "compatS3ObjectId" | "compatStatus" | "compatReadyAt" | "compatCdnUrl" | "compatFilename" | "compatSize" | "bucket" | "key" | "versionId" | "region" | "cacheControl" | "contentDisposition" | "contentEncoding" | "expiresAt" | "size" | "filename" | "ext" | "mime" | "etag" | "checksumAlgo" | "checksumSha256" | "storageClass" | "sseAlgorithm" | "sseKmsKeyId" | "s3LastModified" | "deletedAt" | "allBlocksDeletedAt" | "createdAt" | "updatedAt" | "messageBlockId" | "parentAttachmentId" | "rootAttachmentId", ExtArgs["result"]["attachment"]>
 export type AttachmentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  parentAttachment?: boolean | Prisma.Attachment$parentAttachmentArgs<ExtArgs>
+  childAttachments?: boolean | Prisma.Attachment$childAttachmentsArgs<ExtArgs>
+  rootAttachment?: boolean | Prisma.Attachment$rootAttachmentArgs<ExtArgs>
+  derivedAttachments?: boolean | Prisma.Attachment$derivedAttachmentsArgs<ExtArgs>
+  videoTrim?: boolean | Prisma.Attachment$videoTrimArgs<ExtArgs>
   ttsJob?: boolean | Prisma.Attachment$ttsJobArgs<ExtArgs>
   conversation?: boolean | Prisma.Attachment$conversationArgs<ExtArgs>
   message?: boolean | Prisma.Attachment$messageArgs<ExtArgs>
@@ -6529,22 +14686,38 @@ export type AttachmentInclude<ExtArgs extends runtime.Types.Extensions.InternalA
   userStoreDoc?: boolean | Prisma.Attachment$userStoreDocArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   image?: boolean | Prisma.Attachment$imageArgs<ExtArgs>
+  originalImage?: boolean | Prisma.Attachment$originalImageArgs<ExtArgs>
   video?: boolean | Prisma.Attachment$videoArgs<ExtArgs>
+  originalVideo?: boolean | Prisma.Attachment$originalVideoArgs<ExtArgs>
   document?: boolean | Prisma.Attachment$documentArgs<ExtArgs>
+  originalDocument?: boolean | Prisma.Attachment$originalDocumentArgs<ExtArgs>
   audio?: boolean | Prisma.Attachment$audioArgs<ExtArgs>
+  originalAudio?: boolean | Prisma.Attachment$originalAudioArgs<ExtArgs>
   imageGenOutput?: boolean | Prisma.Attachment$imageGenOutputArgs<ExtArgs>
   audioGenOutput?: boolean | Prisma.Attachment$audioGenOutputArgs<ExtArgs>
+  videoGenOutput?: boolean | Prisma.Attachment$videoGenOutputArgs<ExtArgs>
   messageBlock?: boolean | Prisma.Attachment$messageBlockArgs<ExtArgs>
   inlineImageGenOutput?: boolean | Prisma.Attachment$inlineImageGenOutputArgs<ExtArgs>
+  poster?: boolean | Prisma.Attachment$posterArgs<ExtArgs>
+  attBlocks?: boolean | Prisma.Attachment$attBlocksArgs<ExtArgs>
+  audioRefs?: boolean | Prisma.Attachment$audioRefsArgs<ExtArgs>
+  videoRefs?: boolean | Prisma.Attachment$videoRefsArgs<ExtArgs>
+  imageRefs?: boolean | Prisma.Attachment$imageRefsArgs<ExtArgs>
+  documentRefs?: boolean | Prisma.Attachment$documentRefsArgs<ExtArgs>
+  keyframes?: boolean | Prisma.Attachment$keyframesArgs<ExtArgs>
   _count?: boolean | Prisma.AttachmentCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type AttachmentIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  parentAttachment?: boolean | Prisma.Attachment$parentAttachmentArgs<ExtArgs>
+  rootAttachment?: boolean | Prisma.Attachment$rootAttachmentArgs<ExtArgs>
   conversation?: boolean | Prisma.Attachment$conversationArgs<ExtArgs>
   message?: boolean | Prisma.Attachment$messageArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   messageBlock?: boolean | Prisma.Attachment$messageBlockArgs<ExtArgs>
 }
 export type AttachmentIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  parentAttachment?: boolean | Prisma.Attachment$parentAttachmentArgs<ExtArgs>
+  rootAttachment?: boolean | Prisma.Attachment$rootAttachmentArgs<ExtArgs>
   conversation?: boolean | Prisma.Attachment$conversationArgs<ExtArgs>
   message?: boolean | Prisma.Attachment$messageArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -6554,6 +14727,11 @@ export type AttachmentIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.E
 export type $AttachmentPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Attachment"
   objects: {
+    parentAttachment: Prisma.$AttachmentPayload<ExtArgs> | null
+    childAttachments: Prisma.$AttachmentPayload<ExtArgs>[]
+    rootAttachment: Prisma.$AttachmentPayload<ExtArgs> | null
+    derivedAttachments: Prisma.$AttachmentPayload<ExtArgs>[]
+    videoTrim: Prisma.$VideoTrimPayload<ExtArgs> | null
     ttsJob: Prisma.$TTSJobPayload<ExtArgs> | null
     conversation: Prisma.$ConversationPayload<ExtArgs> | null
     message: Prisma.$MessagePayload<ExtArgs> | null
@@ -6562,16 +14740,29 @@ export type $AttachmentPayload<ExtArgs extends runtime.Types.Extensions.Internal
     userStoreDoc: Prisma.$UserStoreDocPayload<ExtArgs> | null
     user: Prisma.$UserPayload<ExtArgs>
     image: Prisma.$ImageMetadataPayload<ExtArgs> | null
+    originalImage: Prisma.$OriginalImageMetadataPayload<ExtArgs> | null
     video: Prisma.$VideoMetadataPayload<ExtArgs> | null
+    originalVideo: Prisma.$OriginalVideoMetadataPayload<ExtArgs> | null
     document: Prisma.$DocumentMetadataPayload<ExtArgs> | null
+    originalDocument: Prisma.$OriginalDocumentMetadataPayload<ExtArgs> | null
     audio: Prisma.$AudioMetadataPayload<ExtArgs> | null
+    originalAudio: Prisma.$OriginalAudioMetadataPayload<ExtArgs> | null
     imageGenOutput: Prisma.$ImageGenOutputPayload<ExtArgs> | null
     audioGenOutput: Prisma.$AudioGenOutputPayload<ExtArgs> | null
+    videoGenOutput: Prisma.$VideoGenOutputPayload<ExtArgs> | null
     messageBlock: Prisma.$MessageBlockPayload<ExtArgs> | null
     inlineImageGenOutput: Prisma.$InlineImageGenOutputPayload<ExtArgs> | null
+    poster: Prisma.$PosterPayload<ExtArgs> | null
+    attBlocks: Prisma.$AttachmentBlockPayload<ExtArgs>[]
+    audioRefs: Prisma.$AudioRefPayload<ExtArgs>[]
+    videoRefs: Prisma.$VideoRefPayload<ExtArgs>[]
+    imageRefs: Prisma.$ImageRefPayload<ExtArgs>[]
+    documentRefs: Prisma.$DocumentRefPayload<ExtArgs>[]
+    keyframes: Prisma.$KeyframePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
+    ordinal: number
     conversationId: string | null
     draftId: string | null
     batchId: string | null
@@ -6584,6 +14775,9 @@ export type $AttachmentPayload<ExtArgs extends runtime.Types.Extensions.Internal
     status: $Enums.AssetStatus
     uploadMethod: $Enums.UploadMethod
     assetType: $Enums.AssetType
+    /**
+     * milliseconds
+     */
     uploadDuration: number | null
     cdnUrl: string | null
     publicUrl: string | null
@@ -6597,6 +14791,8 @@ export type $AttachmentPayload<ExtArgs extends runtime.Types.Extensions.Internal
     compatStatus: $Enums.CompatStatus | null
     compatReadyAt: Date | null
     compatCdnUrl: string | null
+    compatFilename: string | null
+    compatSize: bigint | null
     bucket: string
     key: string
     versionId: string | null
@@ -6617,9 +14813,18 @@ export type $AttachmentPayload<ExtArgs extends runtime.Types.Extensions.Internal
     sseKmsKeyId: string | null
     s3LastModified: Date | null
     deletedAt: Date | null
+    allBlocksDeletedAt: Date | null
     createdAt: Date
     updatedAt: Date
     messageBlockId: string | null
+    /**
+     * Immediate attachment this asset was derived from.
+     */
+    parentAttachmentId: string | null
+    /**
+     * Original ancestor. Null on root attachments.
+     */
+    rootAttachmentId: string | null
   }, ExtArgs["result"]["attachment"]>
   composites: {}
 }
@@ -7014,6 +15219,11 @@ readonly fields: AttachmentFieldRefs;
  */
 export interface Prisma__AttachmentClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  parentAttachment<T extends Prisma.Attachment$parentAttachmentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Attachment$parentAttachmentArgs<ExtArgs>>): Prisma.Prisma__AttachmentClient<runtime.Types.Result.GetResult<Prisma.$AttachmentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  childAttachments<T extends Prisma.Attachment$childAttachmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Attachment$childAttachmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AttachmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  rootAttachment<T extends Prisma.Attachment$rootAttachmentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Attachment$rootAttachmentArgs<ExtArgs>>): Prisma.Prisma__AttachmentClient<runtime.Types.Result.GetResult<Prisma.$AttachmentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  derivedAttachments<T extends Prisma.Attachment$derivedAttachmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Attachment$derivedAttachmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AttachmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  videoTrim<T extends Prisma.Attachment$videoTrimArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Attachment$videoTrimArgs<ExtArgs>>): Prisma.Prisma__VideoTrimClient<runtime.Types.Result.GetResult<Prisma.$VideoTrimPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   ttsJob<T extends Prisma.Attachment$ttsJobArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Attachment$ttsJobArgs<ExtArgs>>): Prisma.Prisma__TTSJobClient<runtime.Types.Result.GetResult<Prisma.$TTSJobPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   conversation<T extends Prisma.Attachment$conversationArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Attachment$conversationArgs<ExtArgs>>): Prisma.Prisma__ConversationClient<runtime.Types.Result.GetResult<Prisma.$ConversationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   message<T extends Prisma.Attachment$messageArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Attachment$messageArgs<ExtArgs>>): Prisma.Prisma__MessageClient<runtime.Types.Result.GetResult<Prisma.$MessagePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
@@ -7022,13 +15232,25 @@ export interface Prisma__AttachmentClient<T, Null = never, ExtArgs extends runti
   userStoreDoc<T extends Prisma.Attachment$userStoreDocArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Attachment$userStoreDocArgs<ExtArgs>>): Prisma.Prisma__UserStoreDocClient<runtime.Types.Result.GetResult<Prisma.$UserStoreDocPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   image<T extends Prisma.Attachment$imageArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Attachment$imageArgs<ExtArgs>>): Prisma.Prisma__ImageMetadataClient<runtime.Types.Result.GetResult<Prisma.$ImageMetadataPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  originalImage<T extends Prisma.Attachment$originalImageArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Attachment$originalImageArgs<ExtArgs>>): Prisma.Prisma__OriginalImageMetadataClient<runtime.Types.Result.GetResult<Prisma.$OriginalImageMetadataPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   video<T extends Prisma.Attachment$videoArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Attachment$videoArgs<ExtArgs>>): Prisma.Prisma__VideoMetadataClient<runtime.Types.Result.GetResult<Prisma.$VideoMetadataPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  originalVideo<T extends Prisma.Attachment$originalVideoArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Attachment$originalVideoArgs<ExtArgs>>): Prisma.Prisma__OriginalVideoMetadataClient<runtime.Types.Result.GetResult<Prisma.$OriginalVideoMetadataPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   document<T extends Prisma.Attachment$documentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Attachment$documentArgs<ExtArgs>>): Prisma.Prisma__DocumentMetadataClient<runtime.Types.Result.GetResult<Prisma.$DocumentMetadataPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  originalDocument<T extends Prisma.Attachment$originalDocumentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Attachment$originalDocumentArgs<ExtArgs>>): Prisma.Prisma__OriginalDocumentMetadataClient<runtime.Types.Result.GetResult<Prisma.$OriginalDocumentMetadataPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   audio<T extends Prisma.Attachment$audioArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Attachment$audioArgs<ExtArgs>>): Prisma.Prisma__AudioMetadataClient<runtime.Types.Result.GetResult<Prisma.$AudioMetadataPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  originalAudio<T extends Prisma.Attachment$originalAudioArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Attachment$originalAudioArgs<ExtArgs>>): Prisma.Prisma__OriginalAudioMetadataClient<runtime.Types.Result.GetResult<Prisma.$OriginalAudioMetadataPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   imageGenOutput<T extends Prisma.Attachment$imageGenOutputArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Attachment$imageGenOutputArgs<ExtArgs>>): Prisma.Prisma__ImageGenOutputClient<runtime.Types.Result.GetResult<Prisma.$ImageGenOutputPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   audioGenOutput<T extends Prisma.Attachment$audioGenOutputArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Attachment$audioGenOutputArgs<ExtArgs>>): Prisma.Prisma__AudioGenOutputClient<runtime.Types.Result.GetResult<Prisma.$AudioGenOutputPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  videoGenOutput<T extends Prisma.Attachment$videoGenOutputArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Attachment$videoGenOutputArgs<ExtArgs>>): Prisma.Prisma__VideoGenOutputClient<runtime.Types.Result.GetResult<Prisma.$VideoGenOutputPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   messageBlock<T extends Prisma.Attachment$messageBlockArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Attachment$messageBlockArgs<ExtArgs>>): Prisma.Prisma__MessageBlockClient<runtime.Types.Result.GetResult<Prisma.$MessageBlockPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   inlineImageGenOutput<T extends Prisma.Attachment$inlineImageGenOutputArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Attachment$inlineImageGenOutputArgs<ExtArgs>>): Prisma.Prisma__InlineImageGenOutputClient<runtime.Types.Result.GetResult<Prisma.$InlineImageGenOutputPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  poster<T extends Prisma.Attachment$posterArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Attachment$posterArgs<ExtArgs>>): Prisma.Prisma__PosterClient<runtime.Types.Result.GetResult<Prisma.$PosterPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  attBlocks<T extends Prisma.Attachment$attBlocksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Attachment$attBlocksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AttachmentBlockPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  audioRefs<T extends Prisma.Attachment$audioRefsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Attachment$audioRefsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AudioRefPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  videoRefs<T extends Prisma.Attachment$videoRefsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Attachment$videoRefsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$VideoRefPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  imageRefs<T extends Prisma.Attachment$imageRefsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Attachment$imageRefsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ImageRefPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  documentRefs<T extends Prisma.Attachment$documentRefsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Attachment$documentRefsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DocumentRefPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  keyframes<T extends Prisma.Attachment$keyframesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Attachment$keyframesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$KeyframePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -7059,6 +15281,7 @@ export interface Prisma__AttachmentClient<T, Null = never, ExtArgs extends runti
  */
 export interface AttachmentFieldRefs {
   readonly id: Prisma.FieldRef<"Attachment", 'String'>
+  readonly ordinal: Prisma.FieldRef<"Attachment", 'Int'>
   readonly conversationId: Prisma.FieldRef<"Attachment", 'String'>
   readonly draftId: Prisma.FieldRef<"Attachment", 'String'>
   readonly batchId: Prisma.FieldRef<"Attachment", 'String'>
@@ -7071,7 +15294,7 @@ export interface AttachmentFieldRefs {
   readonly status: Prisma.FieldRef<"Attachment", 'AssetStatus'>
   readonly uploadMethod: Prisma.FieldRef<"Attachment", 'UploadMethod'>
   readonly assetType: Prisma.FieldRef<"Attachment", 'AssetType'>
-  readonly uploadDuration: Prisma.FieldRef<"Attachment", 'Int'>
+  readonly uploadDuration: Prisma.FieldRef<"Attachment", 'Float'>
   readonly cdnUrl: Prisma.FieldRef<"Attachment", 'String'>
   readonly publicUrl: Prisma.FieldRef<"Attachment", 'String'>
   readonly sourceUrl: Prisma.FieldRef<"Attachment", 'String'>
@@ -7084,6 +15307,8 @@ export interface AttachmentFieldRefs {
   readonly compatStatus: Prisma.FieldRef<"Attachment", 'CompatStatus'>
   readonly compatReadyAt: Prisma.FieldRef<"Attachment", 'DateTime'>
   readonly compatCdnUrl: Prisma.FieldRef<"Attachment", 'String'>
+  readonly compatFilename: Prisma.FieldRef<"Attachment", 'String'>
+  readonly compatSize: Prisma.FieldRef<"Attachment", 'BigInt'>
   readonly bucket: Prisma.FieldRef<"Attachment", 'String'>
   readonly key: Prisma.FieldRef<"Attachment", 'String'>
   readonly versionId: Prisma.FieldRef<"Attachment", 'String'>
@@ -7104,9 +15329,12 @@ export interface AttachmentFieldRefs {
   readonly sseKmsKeyId: Prisma.FieldRef<"Attachment", 'String'>
   readonly s3LastModified: Prisma.FieldRef<"Attachment", 'DateTime'>
   readonly deletedAt: Prisma.FieldRef<"Attachment", 'DateTime'>
+  readonly allBlocksDeletedAt: Prisma.FieldRef<"Attachment", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"Attachment", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Attachment", 'DateTime'>
   readonly messageBlockId: Prisma.FieldRef<"Attachment", 'String'>
+  readonly parentAttachmentId: Prisma.FieldRef<"Attachment", 'String'>
+  readonly rootAttachmentId: Prisma.FieldRef<"Attachment", 'String'>
 }
     
 
@@ -7517,6 +15745,111 @@ export type AttachmentDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.In
 }
 
 /**
+ * Attachment.parentAttachment
+ */
+export type Attachment$parentAttachmentArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Attachment
+   */
+  select?: Prisma.AttachmentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Attachment
+   */
+  omit?: Prisma.AttachmentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AttachmentInclude<ExtArgs> | null
+  where?: Prisma.AttachmentWhereInput
+}
+
+/**
+ * Attachment.childAttachments
+ */
+export type Attachment$childAttachmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Attachment
+   */
+  select?: Prisma.AttachmentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Attachment
+   */
+  omit?: Prisma.AttachmentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AttachmentInclude<ExtArgs> | null
+  where?: Prisma.AttachmentWhereInput
+  orderBy?: Prisma.AttachmentOrderByWithRelationInput | Prisma.AttachmentOrderByWithRelationInput[]
+  cursor?: Prisma.AttachmentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AttachmentScalarFieldEnum | Prisma.AttachmentScalarFieldEnum[]
+}
+
+/**
+ * Attachment.rootAttachment
+ */
+export type Attachment$rootAttachmentArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Attachment
+   */
+  select?: Prisma.AttachmentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Attachment
+   */
+  omit?: Prisma.AttachmentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AttachmentInclude<ExtArgs> | null
+  where?: Prisma.AttachmentWhereInput
+}
+
+/**
+ * Attachment.derivedAttachments
+ */
+export type Attachment$derivedAttachmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Attachment
+   */
+  select?: Prisma.AttachmentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Attachment
+   */
+  omit?: Prisma.AttachmentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AttachmentInclude<ExtArgs> | null
+  where?: Prisma.AttachmentWhereInput
+  orderBy?: Prisma.AttachmentOrderByWithRelationInput | Prisma.AttachmentOrderByWithRelationInput[]
+  cursor?: Prisma.AttachmentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AttachmentScalarFieldEnum | Prisma.AttachmentScalarFieldEnum[]
+}
+
+/**
+ * Attachment.videoTrim
+ */
+export type Attachment$videoTrimArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the VideoTrim
+   */
+  select?: Prisma.VideoTrimSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the VideoTrim
+   */
+  omit?: Prisma.VideoTrimOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.VideoTrimInclude<ExtArgs> | null
+  where?: Prisma.VideoTrimWhereInput
+}
+
+/**
  * Attachment.ttsJob
  */
 export type Attachment$ttsJobArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -7660,6 +15993,25 @@ export type Attachment$imageArgs<ExtArgs extends runtime.Types.Extensions.Intern
 }
 
 /**
+ * Attachment.originalImage
+ */
+export type Attachment$originalImageArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the OriginalImageMetadata
+   */
+  select?: Prisma.OriginalImageMetadataSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the OriginalImageMetadata
+   */
+  omit?: Prisma.OriginalImageMetadataOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OriginalImageMetadataInclude<ExtArgs> | null
+  where?: Prisma.OriginalImageMetadataWhereInput
+}
+
+/**
  * Attachment.video
  */
 export type Attachment$videoArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -7676,6 +16028,25 @@ export type Attachment$videoArgs<ExtArgs extends runtime.Types.Extensions.Intern
    */
   include?: Prisma.VideoMetadataInclude<ExtArgs> | null
   where?: Prisma.VideoMetadataWhereInput
+}
+
+/**
+ * Attachment.originalVideo
+ */
+export type Attachment$originalVideoArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the OriginalVideoMetadata
+   */
+  select?: Prisma.OriginalVideoMetadataSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the OriginalVideoMetadata
+   */
+  omit?: Prisma.OriginalVideoMetadataOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OriginalVideoMetadataInclude<ExtArgs> | null
+  where?: Prisma.OriginalVideoMetadataWhereInput
 }
 
 /**
@@ -7698,6 +16069,25 @@ export type Attachment$documentArgs<ExtArgs extends runtime.Types.Extensions.Int
 }
 
 /**
+ * Attachment.originalDocument
+ */
+export type Attachment$originalDocumentArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the OriginalDocumentMetadata
+   */
+  select?: Prisma.OriginalDocumentMetadataSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the OriginalDocumentMetadata
+   */
+  omit?: Prisma.OriginalDocumentMetadataOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OriginalDocumentMetadataInclude<ExtArgs> | null
+  where?: Prisma.OriginalDocumentMetadataWhereInput
+}
+
+/**
  * Attachment.audio
  */
 export type Attachment$audioArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -7714,6 +16104,25 @@ export type Attachment$audioArgs<ExtArgs extends runtime.Types.Extensions.Intern
    */
   include?: Prisma.AudioMetadataInclude<ExtArgs> | null
   where?: Prisma.AudioMetadataWhereInput
+}
+
+/**
+ * Attachment.originalAudio
+ */
+export type Attachment$originalAudioArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the OriginalAudioMetadata
+   */
+  select?: Prisma.OriginalAudioMetadataSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the OriginalAudioMetadata
+   */
+  omit?: Prisma.OriginalAudioMetadataOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OriginalAudioMetadataInclude<ExtArgs> | null
+  where?: Prisma.OriginalAudioMetadataWhereInput
 }
 
 /**
@@ -7755,6 +16164,25 @@ export type Attachment$audioGenOutputArgs<ExtArgs extends runtime.Types.Extensio
 }
 
 /**
+ * Attachment.videoGenOutput
+ */
+export type Attachment$videoGenOutputArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the VideoGenOutput
+   */
+  select?: Prisma.VideoGenOutputSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the VideoGenOutput
+   */
+  omit?: Prisma.VideoGenOutputOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.VideoGenOutputInclude<ExtArgs> | null
+  where?: Prisma.VideoGenOutputWhereInput
+}
+
+/**
  * Attachment.messageBlock
  */
 export type Attachment$messageBlockArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -7790,6 +16218,169 @@ export type Attachment$inlineImageGenOutputArgs<ExtArgs extends runtime.Types.Ex
    */
   include?: Prisma.InlineImageGenOutputInclude<ExtArgs> | null
   where?: Prisma.InlineImageGenOutputWhereInput
+}
+
+/**
+ * Attachment.poster
+ */
+export type Attachment$posterArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Poster
+   */
+  select?: Prisma.PosterSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Poster
+   */
+  omit?: Prisma.PosterOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PosterInclude<ExtArgs> | null
+  where?: Prisma.PosterWhereInput
+}
+
+/**
+ * Attachment.attBlocks
+ */
+export type Attachment$attBlocksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AttachmentBlock
+   */
+  select?: Prisma.AttachmentBlockSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AttachmentBlock
+   */
+  omit?: Prisma.AttachmentBlockOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AttachmentBlockInclude<ExtArgs> | null
+  where?: Prisma.AttachmentBlockWhereInput
+  orderBy?: Prisma.AttachmentBlockOrderByWithRelationInput | Prisma.AttachmentBlockOrderByWithRelationInput[]
+  cursor?: Prisma.AttachmentBlockWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AttachmentBlockScalarFieldEnum | Prisma.AttachmentBlockScalarFieldEnum[]
+}
+
+/**
+ * Attachment.audioRefs
+ */
+export type Attachment$audioRefsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AudioRef
+   */
+  select?: Prisma.AudioRefSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AudioRef
+   */
+  omit?: Prisma.AudioRefOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AudioRefInclude<ExtArgs> | null
+  where?: Prisma.AudioRefWhereInput
+  orderBy?: Prisma.AudioRefOrderByWithRelationInput | Prisma.AudioRefOrderByWithRelationInput[]
+  cursor?: Prisma.AudioRefWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AudioRefScalarFieldEnum | Prisma.AudioRefScalarFieldEnum[]
+}
+
+/**
+ * Attachment.videoRefs
+ */
+export type Attachment$videoRefsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the VideoRef
+   */
+  select?: Prisma.VideoRefSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the VideoRef
+   */
+  omit?: Prisma.VideoRefOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.VideoRefInclude<ExtArgs> | null
+  where?: Prisma.VideoRefWhereInput
+  orderBy?: Prisma.VideoRefOrderByWithRelationInput | Prisma.VideoRefOrderByWithRelationInput[]
+  cursor?: Prisma.VideoRefWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.VideoRefScalarFieldEnum | Prisma.VideoRefScalarFieldEnum[]
+}
+
+/**
+ * Attachment.imageRefs
+ */
+export type Attachment$imageRefsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ImageRef
+   */
+  select?: Prisma.ImageRefSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ImageRef
+   */
+  omit?: Prisma.ImageRefOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ImageRefInclude<ExtArgs> | null
+  where?: Prisma.ImageRefWhereInput
+  orderBy?: Prisma.ImageRefOrderByWithRelationInput | Prisma.ImageRefOrderByWithRelationInput[]
+  cursor?: Prisma.ImageRefWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ImageRefScalarFieldEnum | Prisma.ImageRefScalarFieldEnum[]
+}
+
+/**
+ * Attachment.documentRefs
+ */
+export type Attachment$documentRefsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the DocumentRef
+   */
+  select?: Prisma.DocumentRefSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the DocumentRef
+   */
+  omit?: Prisma.DocumentRefOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DocumentRefInclude<ExtArgs> | null
+  where?: Prisma.DocumentRefWhereInput
+  orderBy?: Prisma.DocumentRefOrderByWithRelationInput | Prisma.DocumentRefOrderByWithRelationInput[]
+  cursor?: Prisma.DocumentRefWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.DocumentRefScalarFieldEnum | Prisma.DocumentRefScalarFieldEnum[]
+}
+
+/**
+ * Attachment.keyframes
+ */
+export type Attachment$keyframesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Keyframe
+   */
+  select?: Prisma.KeyframeSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Keyframe
+   */
+  omit?: Prisma.KeyframeOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.KeyframeInclude<ExtArgs> | null
+  where?: Prisma.KeyframeWhereInput
+  orderBy?: Prisma.KeyframeOrderByWithRelationInput | Prisma.KeyframeOrderByWithRelationInput[]
+  cursor?: Prisma.KeyframeWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.KeyframeScalarFieldEnum | Prisma.KeyframeScalarFieldEnum[]
 }
 
 /**

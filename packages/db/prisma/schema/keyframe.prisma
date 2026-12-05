@@ -1,0 +1,28 @@
+  model Keyframe {
+    id                String      @id @default(cuid(2))
+    createdAt         DateTime    @default(now())
+    updatedAt         DateTime    @updatedAt
+    videoGenJobId     String
+    ordinal           Int
+    /// grid position: seconds = tick / 3 (grok 1.5 keyframes sit on the 1/3-second grid)
+    tick              Int
+    cdnUrl            String
+    compatCdnUrl      String?
+    width             Float
+    height            Float
+    compatWidth       Float?
+    compatHeight      Float?
+    aspectRatio       Float?
+    compatAspectRatio Float?
+    mime              String?
+    compatMime        String?
+    attachmentId      String?
+    sourceBatchId     String?
+    name              String?
+    attachment        Attachment? @relation("KeyframeAttachment", fields: [attachmentId], references: [id], onDelete: Cascade)
+    videoGenJob       VideoGenJob @relation("KeyframeToVideoGenJob", fields: [videoGenJobId], references: [id], onDelete: Cascade)
+
+    @@unique([videoGenJobId, ordinal])
+    @@unique([videoGenJobId, tick])
+    @@index([attachmentId])
+  }

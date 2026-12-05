@@ -1,5 +1,8 @@
+import type { PrismaUtilsService } from "@/prisma/utils.ts";
+import type { AiChatRequestType } from "@/types/index.ts";
 import type { Voyage } from "@/voyage/types.ts";
-import type { $Enums } from "@slipstream/db/node/generated/client";
+import type { PrismaClient } from "@slipstream/db/factory";
+import type { $Enums, Prisma } from "@slipstream/db/node/generated/client";
 import type { AttachmentUncheckedCreateWithoutMessageInput } from "@slipstream/db/node/generated/models";
 import type { XOR } from "@slipstream/types";
 
@@ -280,3 +283,98 @@ export type InlineImageGenAggWorkupRT = {
     ordinal: number;
   }[];
 };
+export type Operation =
+  | "findFirst"
+  | "findFirstOrThrow"
+  | "findUnique"
+  | "findUniqueOrThrow"
+  | "findMany"
+  | "create"
+  | "createMany"
+  | "createManyAndReturn"
+  | "update"
+  | "updateMany"
+  | "updateManyAndReturn"
+  | "upsert"
+  | "delete"
+  | "deleteMany"
+  | "aggregate"
+  | "count"
+  | "groupBy"
+  | "$queryRaw"
+  | "$executeRaw"
+  | "$queryRawUnsafe"
+  | "$executeRawUnsafe"
+  | "findRaw"
+  | "aggregateRaw"
+  | "$runCommandRaw";
+
+export type PrismaFlexi<
+  E extends keyof PrismaClient = keyof PrismaClient,
+  F extends Operation = Operation,
+  T extends object = { include: PrismaUtilsService["convoInclude"] }
+> = Prisma.Result<PrismaClient[E], T, F>;
+
+export type WithAssetInfo = {
+  assetCounts: number;
+  assets:
+    | {
+        type: Exclude<$Enums.AssetType, "UNKNOWN">;
+        compatStatus: $Enums.CompatStatus;
+        url: string;
+        mime: string;
+        ext: string;
+      }[]
+    | undefined;
+};
+
+export type ToCompatPropsExtendedProps = {
+  /**
+   * count of assets bound to the current user messsage
+   */
+  jobId?: string;
+  requestMessageId?: string;
+  assetCounts: number;
+  assets?: {
+    type: $Enums.AssetType;
+    compatStatus: $Enums.CompatStatus;
+    url: string;
+    mime: string;
+    ext: string;
+  }[];
+};
+
+export type PrismaChatReqNestedConvoRTProps = {
+  convo: PrismaFlexi<
+    "conversation",
+    "update",
+    { include: PrismaUtilsService["convoInclude"] }
+  >;
+  requestType: AiChatRequestType;
+  apiKey?: string | null;
+  withAssetInfo?: WithAssetInfo;
+};
+
+export type PrismaPromise<T> = Prisma.PrismaPromise<T>;
+export type ImageCompatPipelineUpdateProps = {
+  createdAt?: Date;
+  updatedAt?: string;
+      animated: boolean;
+    aspectRatio: number;
+    cameraMake: string |null;
+    cameraModel:string| null;
+    colorModel: $Enums.ColorModel;
+    colorSpace:  $Enums.ColorSpace
+    dominantColorHex: string|null;
+    exifDateTimeOriginal: Date | null;
+    format:  $Enums.ImageFormat;
+    frames: number;
+    gpsLat: number |null;
+    gpsLon: number |null;
+    hasAlpha: boolean | null;
+       height: number;
+    iccProfile: string | null;
+    lensModel: string |null;
+    orientation: number | null;
+    width: number;
+}

@@ -1,7 +1,7 @@
 {
-  "text_tokens": 43116,
-  "image_pixels": 10569617,
+  "text_tokens": 109821,
+  "image_pixels": 7863026,
   "video_pixels": 0,
-  "total_tokens": 61986,
+  "total_tokens": 123860,
   "model": "voyage-multimodal-3.5"
 }

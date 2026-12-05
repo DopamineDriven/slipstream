@@ -1,10 +1,8 @@
 export const modelIdsByProviderVideoGen = {
   gemini: [
+    "gemini-omni-1.2-flash",
     "gemini-omni-1.1-flash",
-    "gemini-omni-flash-preview",
-    "veo-3.1-generate-preview",
-    "veo-3.1-fast-generate-preview",
-    "veo-3.1-lite-generate-preview"
+    "gemini-omni-flash-preview"
   ],
   grok: [
     "grok-imagine-video-1.5",

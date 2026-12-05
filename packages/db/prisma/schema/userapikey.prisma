@@ -12,6 +12,7 @@ model UserKey {
   messages            Message[]            @relation("MessageToUserKey")
   imageGenJobs        ImageGenJob[]        @relation("ImageGenJobToUserKey")
   audioGenJobs        AudioGenJob[]        @relation("AudioGenJobToUserKey")
+  videoGenJobs        VideoGenJob[]        @relation("VideoGenJobToUserKey")
   attachmentProviders AttachmentProvider[]
   isDefault           Boolean              @default(false)
 

@@ -1,8 +1,15 @@
 export const displayNameModelsByProvider = {
   openai: [
+    "GPT-6.2 Sol Healthcare",
+    "GPT-6.2 Sol",
+    "GPT-6.2 Astra Healthcare",
+    "GPT-6.2 Astra",
+    "GPT-6.1 Terra",
+    "GPT-6.1 Sol Healthcare",
     "GPT-6.1 Sol",
     "GPT-6 Sol",
     "GPT-6 Luna",
+    "GPT-6 Astra Healthcare",
     "GPT-6 Astra",
     "GPT-5.6 Sol",
     "GPT-5.6 Terra",
@@ -16,33 +23,27 @@ export const displayNameModelsByProvider = {
     "GPT-5.2",
     "GPT-5.2 Pro",
     "GPT-5.1",
+    "GPT-5 Pro",
     "GPT-5",
     "GPT-5 Mini",
     "GPT-5 nano",
-    "GPT-5 Pro",
     "GPT-4.1",
     "GPT-4.1 Mini",
-    "GPT-4.1 nano",
     "GPT-4o",
     "GPT-4o Mini",
-    "o3",
     "GPT-5.3-Codex",
+    "GPT-Image-2.6 Sunburst",
+    "GPT-Image-2.6 Flare",
     "GPT-Image-2.5 Sunburst",
     "GPT-Image-2.5 Flare",
     "GPT-Image-2",
-    "GPT-Image-1.5",
-    "GPT-Image-1",
-    "GPT-Image-1 mini",
-    "o4-mini",
     "o3-pro",
-    "o3-mini",
-    "o1",
-    "o1-pro",
-    "GPT-4",
-    "GPT-4 Turbo",
-    "GPT-3.5 Turbo"
+    "o3"
   ],
   gemini: [
+    "Gemini 4 Neon",
+    "Gemini 4 Carbon",
+    "Gemini 4 Hydrogen",
     "Gemini 4 Argon",
     "Gemini 3.8 Flash",
     "Gemini 3.7 Flash",
@@ -61,11 +62,9 @@ export const displayNameModelsByProvider = {
     "Lyria 3.5",
     "Lyria 3 Pro Preview",
     "Lyria 3 Clip Preview",
+    "Gemini Omni 1.2 Flash",
     "Gemini Omni 1.1 Flash",
     "Gemini Omni Flash Preview",
-    "Veo 3.1",
-    "Veo 3.1 fast",
-    "Veo 3.1 lite",
     "Gemini 2.5 Pro",
     "Gemini 2.5 Flash",
     "Gemini 2.5 Flash-Lite",
@@ -83,12 +82,12 @@ export const displayNameModelsByProvider = {
     "Grok Build 0.1",
     "Grok Imagine Image 2.0",
     "Grok Imagine Image",
-    "Grok Imagine Image Quality",
     "Grok Imagine Video 1.5",
     "Grok Imagine Video 1.5 Lite",
     "Grok Imagine Video"
   ],
   anthropic: [
+    "Claude Fable 5.2",
     "Claude Haiku 5.5",
     "Claude Sonnet 5.5",
     "Claude Opus 5.5",
@@ -100,12 +99,12 @@ export const displayNameModelsByProvider = {
     "Claude Opus 4.7",
     "Claude Opus 4.6",
     "Claude Sonnet 4.6",
-    "Claude Sonnet 4.5",
     "Claude Opus 4.5",
     "Claude Haiku 4.5"
   ],
   meta: [
     "Muse Wonder 1.0",
+    "Muse Ember 1.0",
     "Muse Spark 1.3",
     "Muse Spark 1.2",
     "Muse Spark 1.1",
@@ -120,6 +119,7 @@ export const displayNameModelsByProvider = {
   ],
   cohere: ["Command A Plus", "Command A Reasoning", "Command A"],
   moonshotai: [
+    "Kimi K3.1 Pro",
     "Kimi K3",
     "Kimi K3 Fast",
     "Kimi K2.7 Code",
@@ -137,10 +137,12 @@ export const displayNameModelsByProvider = {
     "DeepSeek R1"
   ],
   zai: [
+    "GLM 5.4",
     "GLM 5.3",
     "GLM 5.3 Fast",
     "GLM 5.3 Flash",
     "GLM 5.3 FlashX",
+    "GLM 5.3 FlashX Legal",
     "GLM 5.2",
     "GLM 5.2 Fast",
     "GLM 5.1",
@@ -150,6 +152,7 @@ export const displayNameModelsByProvider = {
     "GLM 4.5"
   ],
   alibaba: [
+    "Qwen 4 Max",
     "Qwen 3.8 Max 0902",
     "Qwen 3.8 Max",
     "Qwen 3.8 Flash Next",
@@ -161,6 +164,13 @@ export const displayNameModelsByProvider = {
     "Qwen 3.5 Plus",
     "Qwen 3.5 Flash"
   ],
-  minimax: ["MiniMax-M3", "MiniMax-M2.7", "MiniMax-M2.5", "MiniMax-M2.1"],
+  minimax: [
+    "MiniMax-M4",
+    "MiniMax-M3.1-Flash",
+    "MiniMax-M3",
+    "MiniMax-M2.7",
+    "MiniMax-M2.5",
+    "MiniMax-M2.1"
+  ],
   sakana: ["Fugu Max", "Fugu Ultra", "Fugu", "Fugu Cyber", "Sakana Namazu"]
 } as const;

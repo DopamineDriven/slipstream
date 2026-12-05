@@ -1,23 +1,27 @@
+import type { PrismaDbService } from "@slipstream/db/factory";
+import type { AttachmentSingleton, ProviderRosters } from "@slipstream/types";
+import type { VideoGenValidation } from "@slipstream/video-gen";
 import type { ExtractService } from "@/extract/index.ts";
 import type { LoggerService } from "@/logger/index.ts";
+import type { PrismaFlexi } from "@/prisma/types.ts";
+import type { PrismaUtilsService } from "@/prisma/utils.ts";
 import { PrismaUserMetaService } from "@/prisma/user-meta.ts";
-import type { PrismaDbService } from "@slipstream/db/factory";
-import type { AttachmentWhereInput } from "@slipstream/db/node/generated/models";
-import type { AttachmentSingleton } from "@slipstream/types";
 
 export class PrismaAttachmentHydrationService extends PrismaUserMetaService {
   constructor(
     prisma: PrismaDbService,
     extractor: ExtractService,
     logger: LoggerService,
+    videoGen: VideoGenValidation,
+    roster: ProviderRosters,
     isProd: boolean
   ) {
-    super(prisma, extractor, logger, isProd);
+    super(prisma, extractor, logger, videoGen, roster, isProd);
     this.extractor = extractor;
   }
 
-  protected ATTACHMENT_HYDRATION_PAGE_SIZE = 50;
-  protected MAX_ATTACHMENT_HYDRATION_PAGE_SIZE = 200;
+  protected ATTACHMENT_HYDRATION_PAGE_SIZE = 50 as const;
+  protected MAX_ATTACHMENT_HYDRATION_PAGE_SIZE = 200 as const;
   public NEW_CHAT = "new-chat" as const;
 
   /**
@@ -97,73 +101,121 @@ export class PrismaAttachmentHydrationService extends PrismaUserMetaService {
     userId: string,
     conversationId: string | null
   ) {
-    const rows = await this.prismaClient.attachment.findMany({
+    const rows = (await this.prismaClient.attachment.findMany({
       where: { userId, conversationId, ...this.attachmentFilter },
       orderBy: { createdAt: "asc" },
       include: {
-        image: true,
-        audioGenOutput: true,
-        document: true,
-        audio: true,
-        imageGenOutput: true,
-        inlineImageGenOutput: true,
-        messageBlock: true
+        ...this.attachmentInclude
       }
+    })) satisfies PrismaFlexi<
+      "attachment",
+      "findMany",
+      { include: PrismaUtilsService["attachmentInclude"] }
+    >;
+    return rows.map((t) => {
+      const { inlineImageGenOutput, compatSize, messageBlock, size, ...rest } =
+        t;
+
+      return {
+        ...rest,
+        size: size ? Number(size) : null,
+        compatSize: compatSize ? Number(compatSize) : null,
+        inlineImageGenOutput: inlineImageGenOutput ?? undefined,
+        messageBlock: messageBlock ?? undefined
+      } satisfies AttachmentSingleton<true>;
     });
-    return rows.map(
-      ({ inlineImageGenOutput, messageBlock, size, ...rest }) =>
-        ({
-          ...rest,
-          size: size ? Number(size) : null,
-          inlineImageGenOutput: inlineImageGenOutput ?? undefined,
-          messageBlock: messageBlock ?? undefined
-        }) satisfies AttachmentSingleton<true>
-    );
   }
 
   /** one row on demand — the by-id miss path; user-scoped, same filter */
   public async attachmentById(userId: string, attachmentId: string) {
-    const row = await this.prismaClient.attachment.findFirst({
+    const row = (await this.prismaClient.attachment.findFirst({
       where: { id: attachmentId, userId, ...this.attachmentFilter },
       include: {
-        image: true,
-        audioGenOutput: true,
-        document: true,
-        audio: true,
-        imageGenOutput: true,
-        inlineImageGenOutput: true,
-        messageBlock: true
+        ...this.attachmentInclude
       }
-    });
+    })) satisfies PrismaFlexi<
+      "attachment",
+      "findFirst",
+      { include: PrismaUtilsService["attachmentInclude"] }
+    >;
     if (!row) return;
-    const { inlineImageGenOutput, messageBlock, size, ...rest } = row;
+    const { inlineImageGenOutput, compatSize, messageBlock, size, ...rest } =
+      row;
     return {
       ...rest,
+      compatSize: compatSize ? Number(compatSize) : null,
       size: size ? Number(size) : null,
       inlineImageGenOutput: inlineImageGenOutput ?? undefined,
       messageBlock: messageBlock ?? undefined
     } satisfies AttachmentSingleton<true>;
   }
 
-  private get attachmentFilter() {
-    return {
-      status: { not: "FAILED" },
-      OR: [
-        { origin: { not: "GENERATED" } },
-        {
-          AND: [{ origin: "GENERATED" }, { imageGenOutput: { kind: "FINAL" } }]
-        },
-        {
-          AND: [
-            { origin: "GENERATED" },
-            { inlineImageGenOutput: { kind: "FINAL" } }
-          ]
-        },
-        {
-          AND: [{ origin: "GENERATED" }, { audioGenOutput: { kind: "FINAL" } }]
-        }
-      ]
-    } as const satisfies AttachmentWhereInput;
+  private async *attachmentHydrationGenHelper(
+    userId: string,
+    unbound: PrismaFlexi<"attachment", "count", {}>,
+    convos: PrismaFlexi<
+      "conversation",
+      "findMany",
+      {
+        select: {
+          id: true;
+          _count: {
+            select: {
+              attachments: { where: PrismaUtilsService["attachmentFilter"] };
+            };
+          };
+        };
+      }
+    >,
+    take?: number
+  ) {
+    const pageSize = Math.max(
+      1,
+      Math.min(
+        take && Number.isInteger(take)
+          ? take
+          : this.ATTACHMENT_HYDRATION_PAGE_SIZE,
+        this.MAX_ATTACHMENT_HYDRATION_PAGE_SIZE
+      )
+    );
+    const convoBuckets = convos.map(({ id, _count }) => ({
+      conversationId: id,
+      total: _count.attachments
+    }));
+
+    const buckets = [{ conversationId: null, total: unbound }, ...convoBuckets];
+
+    for (const { conversationId, total } of buckets) {
+      for (let skip = 0; skip < total; skip += pageSize) {
+        const rows = await this.prismaClient.attachment.findMany({
+          where: { userId, conversationId, ...this.attachmentFilter },
+          orderBy: { createdAt: "asc" },
+          skip,
+          take: pageSize,
+          include: {
+            ...this.attachmentInclude
+          }
+        });
+        if (rows.length === 0) break;
+
+        const attachments = rows.map(
+          ({ inlineImageGenOutput, compatSize, messageBlock, size, ...rest }) =>
+            ({
+              ...rest,
+              compatSize: compatSize ? Number(compatSize) : null,
+              size: size ? Number(size) : null,
+              inlineImageGenOutput: inlineImageGenOutput ?? undefined,
+              messageBlock: messageBlock ?? undefined
+            }) satisfies AttachmentSingleton<true>
+        );
+        yield {
+          conversationId: conversationId ?? this.NEW_CHAT,
+          attachments: attachments satisfies AttachmentSingleton<true>[]
+        };
+
+        if (rows.length < pageSize) break;
+      }
+    }
   }
 
   /**
@@ -181,15 +233,6 @@ export class PrismaAttachmentHydrationService extends PrismaUserMetaService {
    * reads come from that cache, never from here.
    */
   public async *attachmentHydrationGenerator(userId: string, take?: number) {
-    const pageSize = Math.max(
-      1,
-      Math.min(
-        take && Number.isInteger(take)
-          ? take
-          : this.ATTACHMENT_HYDRATION_PAGE_SIZE,
-        this.MAX_ATTACHMENT_HYDRATION_PAGE_SIZE
-      )
-    );
     const [unbound, convos] = await Promise.all([
       this.prismaClient.attachment.count({
         where: { userId, conversationId: null, ...this.attachmentFilter }
@@ -203,49 +246,6 @@ export class PrismaAttachmentHydrationService extends PrismaUserMetaService {
         }
       })
     ]);
-
-    const convoBuckets = convos.map(({ id, _count }) => ({
-      conversationId: id,
-      total: _count.attachments
-    }));
-
-    const buckets = [{ conversationId: null, total: unbound }, ...convoBuckets];
-
-    for (const { conversationId, total } of buckets) {
-      for (let skip = 0; skip < total; skip += pageSize) {
-        const rows = await this.prismaClient.attachment.findMany({
-          where: { userId, conversationId, ...this.attachmentFilter },
-          orderBy: { createdAt: "asc" },
-          skip,
-          take: pageSize,
-          include: {
-            image: true,
-            audioGenOutput: true,
-            document: true,
-            audio: true,
-            imageGenOutput: true,
-            inlineImageGenOutput: true,
-            messageBlock: true
-          }
-        });
-        if (rows.length === 0) break;
-
-        const attachments = rows.map(
-          ({ inlineImageGenOutput, messageBlock, size, ...rest }) =>
-            ({
-              ...rest,
-              size: size ? Number(size) : null,
-              inlineImageGenOutput: inlineImageGenOutput ?? undefined,
-              messageBlock: messageBlock ?? undefined
-            }) satisfies AttachmentSingleton<true>
-        );
-        yield {
-          conversationId: conversationId ?? this.NEW_CHAT,
-          attachments: attachments satisfies AttachmentSingleton<true>[]
-        };
-
-        if (rows.length < pageSize) break;
-      }
-    }
+    yield* this.attachmentHydrationGenHelper(userId, unbound, convos, take);
   }
 }

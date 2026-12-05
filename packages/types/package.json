@@ -100,7 +100,7 @@
     "postgen:tsdown": "prettier --write tsdown.config.ts --ignore-unknown --cache",
     "build": "tsdown",
     "dev": "pnpm build",
-    "lint": "eslint",
+    "lint": "oxlint",
     "format": "prettier --write \"src/**/*.{ts,cts,mts,js,mjs,cjs,json,yaml,yml}\" --ignore-unknown --cache",
     "clean": "git clean -xdf .turbo dist node_modules",
     "gen:audio": "tsx src/codegen/index.ts --target audio",
@@ -110,7 +110,7 @@
     "gen": "pnpm gen:audio && pnpm gen:image && pnpm gen:video && pnpm gen:default",
     "postgen": "pnpm format",
     "pregen": "tsx src/codegen/index.ts --target pregen",
-    "typecheck": "tsgo --noEmit"
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@d0paminedriven/fs": "catalog:dd",
@@ -120,20 +120,22 @@
     "ws": "catalog:ws"
   },
   "devDependencies": {
-    "@slipstream/eslint-config": "workspace:*",
+    "@d0paminedriven/audiodown": "catalog:dd",
+    "@d0paminedriven/mimedown": "catalog:dd",
+    "@d0paminedriven/pdfdown": "catalog:dd",
+    "@d0paminedriven/videodown": "catalog:dd",
+    "@slipstream/oxlint": "workspace:*",
     "@slipstream/prettier-config": "workspace:*",
     "@slipstream/tsconfig": "workspace:*",
     "@types/node": "catalog:node",
-    "@typescript/native-preview": "catalog:tsgo",
     "dotenv-expand": "catalog:dotenv",
-    "eslint": "catalog:eslint",
-    "jiti": "catalog:jiti",
+    "oxlint": "catalog:ox",
     "prettier": "catalog:prettier",
     "tsdown": "catalog:tsdown",
     "tslib": "catalog:tslib",
+    "tsrs": "catalog:tsrs",
     "tsx": "catalog:tsx",
-    "typescript": "catalog:ts",
-    "typescript-eslint": "catalog:tseslint"
+    "typescript": "catalog:ts"
   },
   "prettier": "@slipstream/prettier-config"
 }

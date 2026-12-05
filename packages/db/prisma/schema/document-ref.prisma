@@ -1,0 +1,35 @@
+enum DocumentRefDesignation {
+  SOURCE
+  REFERENCE
+}
+
+model DocumentRef {
+  id                   String                 @id @default(cuid(2))
+  createdAt            DateTime               @default(now())
+  updatedAt            DateTime               @updatedAt
+  videoGenJobId        String?
+  audioGenJobId        String?
+  imageGenJobId        String?
+  ordinal              Int
+  cdnUrl               String
+  compatCdnUrl         String?
+  compatMime           String?
+  designation          DocumentRefDesignation @default(REFERENCE)
+  attachmentId         String?
+  sourceBatchId        String?
+  name                 String?
+  mime                 String?
+  generatingModel      String?
+  generatingProvider   Provider?
+  facilitatingProvider Provider?
+  facilitatingModel    String?
+  attachment           Attachment?            @relation("DocumentRefAttachment", fields: [attachmentId], references: [id], onDelete: Cascade)
+  audioGenJob          AudioGenJob?           @relation("DocumentRefToAudioGenJob", fields: [audioGenJobId], references: [id], onDelete: Cascade)
+  imageGenJob          ImageGenJob?           @relation("DocumentRefToImageGenJob", fields: [imageGenJobId], references: [id], onDelete: Cascade)
+  videoGenJob          VideoGenJob?           @relation("DocumentRefToVideoGenJob", fields: [videoGenJobId], references: [id], onDelete: Cascade)
+
+  @@unique([audioGenJobId, designation, ordinal])
+  @@unique([imageGenJobId, designation, ordinal])
+  @@unique([videoGenJobId, designation, ordinal])
+  @@index([attachmentId])
+}

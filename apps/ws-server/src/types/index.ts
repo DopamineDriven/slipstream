@@ -1,23 +1,30 @@
 import type { ExpandedImgSpecs } from "@d0paminedriven/fs";
+import type { VideoAnalysis } from "@d0paminedriven/videodown";
 import { WebSocket } from "ws";
 import type { $Enums, Attachment } from "@slipstream/db/node/generated/client";
 import type {
+  ImageGenJobUncheckedCreateWithoutRequestMessageInput,
+  VideoGenJobUncheckedCreateWithoutRequestMessageInput
+} from "@slipstream/db/node/generated/models";
+import type {
   AIChatRequestImgGenFields,
+  AIChatRequestVideoGenFields,
   AllModelsUnion,
-  AudioSingleton,
+  AudioMetadataSingleton,
   ClientContextWorkupProps,
   ConversationSingletonOneOff as ConversationSingleton,
   CTR,
-  DocumentSingleton,
+  DocumentMetadataSingleton,
   EventTypeMap,
-  GetModelUtilRT,
-  ImageSingleton,
+  ImageMetadataSingleton,
   ImgMetadataEntity,
   LocalToolCapabilities,
   MessageSingleton,
   Provider,
+  Rm,
   RTC,
-  S3StorageClass
+  S3StorageClass,
+  VideoMetadataSingleton
 } from "@slipstream/types";
 
 export type Include<T, U extends T> = Exclude<T, Exclude<T, U>>;
@@ -40,6 +47,47 @@ export type InlinePostImageUploadProps = {
   uploadDuration: number;
   s3LastModified: Date;
   size: number;
+};
+
+export type VideoPostUploadProps = {
+  analysis: VideoAnalysis;
+  s3RTHelper: S3FinalizePayload;
+  userId: string;
+  conversationId: string;
+  jobId: string;
+  seriesId: string;
+  requestMessageId: string;
+  generationGroupId: string;
+  filename: string;
+  ext: string;
+  mime: string;
+  size: number;
+  content: string | null;
+  generatingModel: string;
+  facilitatingModel: string;
+  provider: $Enums.Provider;
+  poster: { cdnUrl: string; width: number; height: number };
+  uploadDuration: number;
+};
+
+export type PosterPostUploadProps = {
+  specs: ExpandedImgSpecs;
+  s3RTHelper: S3FinalizePayload;
+  conversationId: string;
+  userId: string;
+  jobId: string;
+  seriesId: string;
+  requestMessageId: string;
+  generationGroupId: string;
+  filename: string;
+  mime: string;
+  size: number;
+  source: $Enums.PosterSource;
+  timestampMs: number | null;
+  generatingModel: string | null;
+  generatingProvider: $Enums.Provider | null;
+  facilitatingModel: string | null;
+  uploadDuration: number;
 };
 
 export type S3FinalizePayload = {
@@ -86,9 +134,7 @@ export type S3FinalizePayload = {
     | undefined;
 };
 
-export type HandleAiChatRequestRT = (
-  ImageGenReqDbRes<true> | ConversationSingleton<true>
-) & {
+export type HandleAiChatRequestRT = ConversationSingleton<true> & {
   apiKey?: string | null;
   requestMessageId?: string;
   jobId?: string;
@@ -100,58 +146,6 @@ export type HandleAiChatRequestRT = (
     mime: string;
     ext: string;
   }[];
-};
-
-export type IncludeCreateConvoWithImgGenOrAudioGenProps = {
-  conversationSettings: true;
-  messages: {
-    orderBy: {
-      // ordinal is the authoritative dense sequence — createdAt can tie
-      ordinal: "asc";
-    };
-    include: {
-      audioGenJob: true;
-      imageGenJob: true;
-      messageBlocks: { orderBy: { ordinal: "asc" } };
-      attachments: {
-        where: {
-          OR: [
-            { origin: { not: "GENERATED" } },
-            {
-              AND: [
-                { origin: "GENERATED" },
-                { audioGenOutput: { kind: "FINAL" } }
-              ];
-            },
-            {
-              AND: [
-                { origin: "GENERATED" },
-                { imageGenOutput: { kind: "FINAL" } }
-              ];
-            },
-            {
-              AND: [
-                { origin: "GENERATED" },
-                { inlineImageGenOutput: { kind: "FINAL" } }
-              ];
-            }
-          ];
-        };
-        orderBy: {
-          createdAt: "asc";
-        };
-        include: {
-          messageBlock: true;
-          image: true;
-          document: true;
-          inlineImageGenOutput: true;
-          audio: true;
-          audioGenOutput: true;
-          imageGenOutput: true;
-        };
-      };
-    };
-  };
 };
 
 export type MessageDataWithAudioGenProps = {
@@ -180,6 +174,18 @@ export type MessageDataWithAudioGenProps = {
     };
   };
 };
+export type MessageDataWithVideoGenProps = {
+  content: string;
+  provider: $Enums.Provider;
+  senderType: "USER";
+  messageType: "VIDEO_GEN";
+  model?: AllModelsUnion;
+  userId: string;
+  userKeyId: string | null;
+  videoGenJob: {
+    create: VideoGenJobUncheckedCreateWithoutRequestMessageInput;
+  };
+};
 
 export type MessageDataWithImgGenProps = {
   content: string;
@@ -189,30 +195,7 @@ export type MessageDataWithImgGenProps = {
   userId: string;
   userKeyId: string | null;
   imageGenJob: {
-    create: {
-      userKeyId: string | null;
-      userId: string;
-      inputFidelity: "low" | "high" | (string & {}) | undefined;
-      moderation: (string & {}) | "auto" | "low" | undefined;
-      negativePrompt: string | undefined;
-      nRequested: number | undefined;
-      nCompleted: 0;
-      outputBackground: "transparent" | "opaque" | "auto" | undefined;
-      outputCompression: number | undefined;
-      outputFormat: string;
-      partialImagesRequested: number | undefined;
-      outputSize: string | undefined;
-      progress: 0;
-      seed: number | undefined;
-      personGeneration:
-        (string & {}) | "DONT_ALLOW" | "ALLOW_ADULT" | "ALLOW_ALL" | undefined;
-      stage: "QUEUED";
-      outputQuality: string | undefined;
-      topP: number | undefined;
-      model: GetModelUtilRT<Provider>;
-      prompt: string;
-      provider: $Enums.Provider;
-    };
+    create: ImageGenJobUncheckedCreateWithoutRequestMessageInput;
   };
 };
 
@@ -224,7 +207,7 @@ export type ConversationSettingsCreatePropsWithAssetGen = {
   temperature: number | undefined;
 };
 
-export type HandleAiChatReqCreateSansAssetGenWithAttachmentsProps = {
+export type CreateWithAttachmentsProps = {
   batchId: string;
   prompt: string;
   provider: Provider;
@@ -235,7 +218,7 @@ export type HandleAiChatReqCreateSansAssetGenWithAttachmentsProps = {
   create: ConversationSettingsCreatePropsSansAssetGen;
 };
 
-export type HandleAiChatReqUpdateSansAssetGenWithAttachmentsProps = {
+export type UpdateWithAttachmentsProps = {
   batchId: string;
   prompt: string;
   conversationId: string;
@@ -247,7 +230,7 @@ export type HandleAiChatReqUpdateSansAssetGenWithAttachmentsProps = {
   update: ConversationSettingsCreatePropsSansAssetGen;
 };
 
-export type HandleAiChatReqCreateSansAssetGenSansAttachmentsProps = {
+export type CreateSansAttachmentsProps = {
   prompt: string;
   provider: Provider;
   model?: AllModelsUnion;
@@ -257,7 +240,7 @@ export type HandleAiChatReqCreateSansAssetGenSansAttachmentsProps = {
   create: ConversationSettingsCreatePropsSansAssetGen;
 };
 
-export type HandleAiChatReqUpdateSansAssetGenSansAttachmentsProps = {
+export type UpdateSansAttachmentsProps = {
   prompt: string;
   provider: Provider;
   model?: AllModelsUnion;
@@ -274,38 +257,35 @@ export type ConversationSettingsCreatePropsSansAssetGen = {
   temperature: number | undefined;
 };
 
-export type HandleAiChatReqCreateWithImgGenWithAttachmentsProps = {
+export type CreateWithAttachmentsWithImgGenProps = {
   batchId: string;
   userId: string;
   apiKey: string | null;
   keyId: string | null;
   create: ConversationSettingsCreatePropsWithAssetGen;
-  includeWithAttachments: IncludeCreateConvoWithImgGenOrAudioGenProps;
   messageData: MessageDataWithImgGenProps;
 };
 
-export type HandleAiChatReqCreateWithAudioGenWithAttachmentsProps = {
+export type CreateWithAttachmentsWithAudioGenProps = {
   batchId: string;
   userId: string;
   apiKey: string | null;
   keyId: string | null;
   create: ConversationSettingsCreatePropsWithAssetGen;
-  includeWithAttachments: IncludeCreateConvoWithImgGenOrAudioGenProps;
   messageData: MessageDataWithAudioGenProps;
 };
 
-export type HandleAiChatReqUpdateWithImgGenWithAttachmentsProps = {
+export type UpdateWithAttachmentsWithImgGenProps = {
   batchId: string;
   userId: string;
   conversationId: string;
   apiKey: string | null;
   keyId: string | null;
   update: ConversationSettingsCreatePropsWithAssetGen;
-  includeWithAttachments: IncludeCreateConvoWithImgGenOrAudioGenProps;
   messageData: MessageDataWithImgGenProps;
 };
 
-export type HandleAiChatReqUpdateWithAudioGenWithAttachmentsProps = {
+export type UpdateWithAttachmentsWithAudioGenProps = {
   batchId: string;
   userId: string;
   conversationId: string;
@@ -315,35 +295,68 @@ export type HandleAiChatReqUpdateWithAudioGenWithAttachmentsProps = {
   messageData: MessageDataWithAudioGenProps;
 };
 
-export type HandleAiChatReqCreateWithAudioGenSansAttachmentsProps = {
+export type CreateWithAttachmentsWithVideoGenProps = {
+  batchId: string;
   userId: string;
   apiKey: string | null;
   keyId: string | null;
   create: ConversationSettingsCreatePropsWithAssetGen;
-  includeSansAttachments: IncludeCreateConvoWithImgGenOrAudioGenProps;
+  messageData: MessageDataWithVideoGenProps;
+};
+
+export type CreateSansAttachmentsWithVideoGenProps = {
+  userId: string;
+  apiKey: string | null;
+  keyId: string | null;
+  create: ConversationSettingsCreatePropsWithAssetGen;
+  messageData: MessageDataWithVideoGenProps;
+};
+
+export type CreateSansAttachmentsWithAudioGenProps = {
+  userId: string;
+  apiKey: string | null;
+  keyId: string | null;
+  create: ConversationSettingsCreatePropsWithAssetGen;
   messageData: MessageDataWithAudioGenProps;
 };
 
-export type HandleAiChatReqCreateWithImgGenSansAttachmentsProps = {
-  userId: string;
-  apiKey: string | null;
-  keyId: string | null;
-  create: ConversationSettingsCreatePropsWithAssetGen;
-  includeSansAttachments: IncludeCreateConvoWithImgGenOrAudioGenProps;
-  messageData: MessageDataWithImgGenProps;
-};
-
-export type HandleAiChatReqUpdateWithImgGenSansAttachmentsProps = {
+export type UpdateSansAttachmentsWithVideoGenProps = {
   userId: string;
   apiKey: string | null;
   keyId: string | null;
   conversationId: string;
   update: ConversationSettingsCreatePropsWithAssetGen;
-  includeSansAttachments: IncludeCreateConvoWithImgGenOrAudioGenProps;
+  messageData: MessageDataWithVideoGenProps;
+};
+
+export type UpdateWithAttachmentsWithVideoGenProps = {
+  batchId: string;
+  userId: string;
+  apiKey: string | null;
+  keyId: string | null;
+  conversationId: string;
+  update: ConversationSettingsCreatePropsWithAssetGen;
+  messageData: MessageDataWithVideoGenProps;
+};
+
+export type CreateSansAttachmentsWithImgGenProps = {
+  userId: string;
+  apiKey: string | null;
+  keyId: string | null;
+  create: ConversationSettingsCreatePropsWithAssetGen;
   messageData: MessageDataWithImgGenProps;
 };
 
-export type HandleAiChatReqUpdateWithAudioGenSansAttachmentsProps = {
+export type UpdateSansAttachmentsWithImgGenProps = {
+  userId: string;
+  apiKey: string | null;
+  keyId: string | null;
+  conversationId: string;
+  update: ConversationSettingsCreatePropsWithAssetGen;
+  messageData: MessageDataWithImgGenProps;
+};
+
+export type UpdateSansAttachmentsWithAudioGenProps = {
   userId: string;
   apiKey: string | null;
   keyId: string | null;
@@ -362,7 +375,10 @@ export type UpdateAttachment = CTR<
   "id" | "userId" | "conversationId" | "bucket" | "key" | "versionId"
 >;
 export type AiChatRequestType =
-  "image_gen_request" | "ai_chat_request" | "audio_gen_request";
+  | "image_gen_request"
+  | "ai_chat_request"
+  | "audio_gen_request"
+  | "video_gen_request";
 export type BigIntToCompatProps<T extends AiChatRequestType> =
   T extends "image_gen_request"
     ? {
@@ -401,10 +417,11 @@ export type BigIntToCompatProps<T extends AiChatRequestType> =
       };
 
 export type UpdateAttachmentMetadata = {
-  img?: ImageSingleton | undefined;
-  doc?: DocumentSingleton | undefined;
-  audio: AudioSingleton | undefined;
-  type: "IMAGE" | "DOCUMENT" | "AUDIO" | "VIDEO";
+  img?: Rm<ImageMetadataSingleton, "createdAt" | "updatedAt"> | undefined;
+  doc?: Rm<DocumentMetadataSingleton, "createdAt" | "updatedAt"> | undefined;
+  audio?: Rm<AudioMetadataSingleton, "createdAt" | "updatedAt"> | undefined;
+  video?: Rm<VideoMetadataSingleton, "createdAt" | "updatedAt"> | undefined;
+  type?: "IMAGE" | "DOCUMENT" | "AUDIO" | "VIDEO";
 };
 
 export type UpdateAttachmentCompatProps = {
@@ -413,10 +430,37 @@ export type UpdateAttachmentCompatProps = {
   compatStatus: $Enums.CompatStatus;
   compatCdnUrl: string;
   compatReadyAt: Date;
+  compatSize: bigint | null;
+  compatFilename: string;
   compatVersionId?: string;
   compatS3ObjectId?: string;
   compatMime?: string;
   compatExt?: string;
+  cacheControl?: string | null;
+  contentDisposition?: string | null;
+  s3LastModified?: string | Date | null;
+  checksumAlgo?: $Enums.ChecksumAlgo;
+  checksumSha256?: string | null;
+  image:  {
+    animated: boolean;
+    aspectRatio: number;
+    cameraMake: string | null;
+    cameraModel:string | null;
+    colorModel: $Enums.ColorModel;
+    colorSpace: $Enums.ColorSpace;
+    dominantColorHex: null;
+    exifDateTimeOriginal: Date | null;
+    format: $Enums.ImageFormat;
+    frames: number;
+    gpsLat: number |null;
+    gpsLon: number |null;
+    hasAlpha: boolean | null;
+    height: number;
+    iccProfile: string | null;
+    lensModel:string | null;
+    orientation: number | null;
+    width: number;
+} | null
 };
 export interface WSServerOptions {
   port: number;
@@ -496,9 +540,12 @@ export interface ProviderChatRequestEntity {
   requestMessageId?: string;
   partialImgArr?: { b64image_url: string }[];
   imgGenFields?: AIChatRequestImgGenFields;
-
+  videoGenFields?: AIChatRequestVideoGenFields;
+  videoGenEnabled?: boolean;
   docCounts: number;
   imgCounts: number;
+  videoCounts: number;
+  audioCounts: number;
   hasUserStoreDocs: boolean;
   /**
    * Local read-only tool capability advertisement (Sovereign CLI) — rides

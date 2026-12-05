@@ -8,7 +8,7 @@ function Card({ className, ...props }: ComponentPropsWithRef<"div">) {
     <div
       data-slot="card"
       className={cn(
-        "bg-card text-card-foreground flex flex-col gap-6 rounded-xl border py-3 shadow-sm",
+        "aic:bg-card aic:text-card-foreground aic:flex aic:flex-col aic:gap-6 aic:rounded-xl aic:border aic:py-3 aic:shadow-sm",
         className
       )}
       {...props}
@@ -21,7 +21,7 @@ function CardHeader({ className, ...props }: ComponentPropsWithRef<"div">) {
     <div
       data-slot="card-header"
       className={cn(
-        "@container/card-header grid auto-rows-min grid-rows-[auto_auto] items-start gap-1.5 px-6 has-data-[slot=card-action]:grid-cols-[1fr_auto] [.border-b]:pb-6",
+        "aic:@container/card-header aic:grid aic:auto-rows-min aic:grid-rows-[auto_auto] aic:items-start aic:gap-1.5 aic:px-6 aic:has-data-[slot=card-action]:grid-cols-[1fr_auto] aic:[.border-b,[class~='aic:border-b']]:pb-6",
         className
       )}
       {...props}
@@ -33,7 +33,7 @@ function CardTitle({ className, ...props }: ComponentPropsWithRef<"div">) {
   return (
     <div
       data-slot="card-title"
-      className={cn("leading-none font-semibold", className)}
+      className={cn("aic:leading-none aic:font-semibold", className)}
       {...props}
     />
   );
@@ -46,7 +46,7 @@ function CardDescription({
   return (
     <div
       data-slot="card-description"
-      className={cn("text-muted-foreground text-sm", className)}
+      className={cn("aic:text-muted-foreground aic:text-sm", className)}
       {...props}
     />
   );
@@ -57,7 +57,7 @@ function CardAction({ className, ...props }: ComponentPropsWithRef<"div">) {
     <div
       data-slot="card-action"
       className={cn(
-        "col-start-2 row-span-2 row-start-1 self-start justify-self-end",
+        "aic:col-start-2 aic:row-span-2 aic:row-start-1 aic:self-start aic:justify-self-end",
         className
       )}
       {...props}
@@ -69,7 +69,7 @@ function CardContent({ className, ...props }: ComponentPropsWithRef<"div">) {
   return (
     <div
       data-slot="card-content"
-      className={cn("px-6", className)}
+      className={cn("aic:px-6", className)}
       {...props}
     />
   );
@@ -79,7 +79,7 @@ function CardFooter({ className, ...props }: ComponentPropsWithRef<"div">) {
   return (
     <div
       data-slot="card-footer"
-      className={cn("flex items-center px-6 [.border-t]:pt-6", className)}
+      className={cn("aic:flex aic:items-center aic:px-6 aic:[.border-t,[class~='aic:border-t']]:pt-6", className)}
       {...props}
     />
   );

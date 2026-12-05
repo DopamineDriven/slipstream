@@ -94,6 +94,7 @@ export class S3Storage extends S3Utils {
 
   public BUCKET_MAP = {
     GENERATED: "pyGenAssets",
+    USER_EDITED: "wsAssets",
     UPLOAD: "wsAssets",
     REMOTE: "wsAssets",
     PASTED: "wsAssets",

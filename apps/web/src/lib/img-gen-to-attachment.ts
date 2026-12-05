@@ -76,7 +76,19 @@ function imgGenToAttachmentWorkup(
           : null,
         messageId: t.requestMessageId ?? "",
         uploadMethod: "GENERATED",
-        generationGroupId: t.generationGroupId
+        generationGroupId: t.generationGroupId,
+        ordinal: t.index,
+        compatFilename: t.filename,
+        compatSize: t.size,
+        allBlocksDeletedAt: null,
+        parentAttachmentId: null,
+        rootAttachmentId: null,
+        originalImage: null,
+        originalDocument: null,
+        originalAudio: null,
+        video: null,
+        originalVideo: null,
+        videoGenOutput: null
       } as AttachmentSingleton<true>;
     });
   } else {
@@ -144,7 +156,19 @@ function imgGenToAttachmentWorkup(
         : null,
       messageId: t.requestMessageId ?? "",
       uploadMethod: "GENERATED",
-      generationGroupId: t.generationGroupId
+      generationGroupId: t.generationGroupId,
+      ordinal: t.index,
+      compatFilename: t.filename,
+      compatSize: t.size,
+      allBlocksDeletedAt: null,
+      parentAttachmentId: null,
+      rootAttachmentId: null,
+      originalImage: null,
+      originalDocument: null,
+      originalAudio: null,
+      video: null,
+      originalVideo: null,
+      videoGenOutput: null
     } as AttachmentSingleton<true>;
   }
 }

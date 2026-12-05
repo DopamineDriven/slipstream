@@ -42,7 +42,7 @@ export function NativeTruncatedText({
   return (
     <span
       ref={ref}
-      className={cn("block w-full truncate", className)}
+      className={cn("aic:block aic:w-full aic:truncate", className)}
       style={{ maxWidth: `${chars}ch` }}
       title={isTruncated ? text : undefined}>
       {text}

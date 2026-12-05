@@ -71,12 +71,14 @@ export class ResolverChatService extends ResolverTTSService {
       isImgGenEnabled = event.imgGenEnabled,
       isAudioGenEnabled = event.audioGenEnabled,
       imgGenFields = event.imgGenFields,
-      sttBatchId = event.sttBatchId;
+      sttBatchId = event.sttBatchId,
+      videoGenFields = event.videoGenFields,
+      videoGenEnabled = event.videoGenEnabled;
 
     // Quick server-side guardrail: limit free-tier (fallback key) usage
     // Trust client-provided hasProviderConfigured to avoid extra lookups.
     if (event.hasProviderConfigured === false) {
-      this.handleFreeMsgQuota(
+     await this.handleFreeMsgQuota(
         ws,
         userId,
         conversationIdInitial,
@@ -102,6 +104,8 @@ export class ResolverChatService extends ResolverTTSService {
       isDefaultProvider,
       systemPrompt,
       imgGenFields,
+      videoGenEnabled,
+      videoGenFields,
       temperature,
       topP,
       model,
@@ -150,7 +154,8 @@ export class ResolverChatService extends ResolverTTSService {
       return;
     }
 
-    const { docCounts, imgCounts } = this.getCurrentMsgAttCounts(res);
+    const { docCounts, imgCounts, audioCounts, videoCounts } =
+      this.getCurrentMsgAttCounts(res);
 
     const user_location = {
       type: "approximate",
@@ -193,7 +198,7 @@ export class ResolverChatService extends ResolverTTSService {
         );
       }
     }
-
+    // oxlint-disable-next-line
     void this.coupleDictations({
       conversationId,
       messageOrdinal,
@@ -201,13 +206,14 @@ export class ResolverChatService extends ResolverTTSService {
       messageId: requestMessageId,
       sttBatchId
     });
-
+    // oxlint-disable-next-line
     void this.handleAIChatRequestIndexing(msgs, requestMessageId);
 
     let chunks = Array.of<string>(),
       thinkingChunks = Array.of<string>(),
       resumedFromChunk = 0,
       thinkingAgg = "",
+      // oxlint-disable-next-line
       thinkingDuration = 0;
     let tit: string | undefined;
     if (!res.title) {
@@ -269,6 +275,7 @@ export class ResolverChatService extends ResolverTTSService {
           conversationId,
           userId,
           userMsgId,
+          videoGenEnabled,
           imgGenEnabled: isImgGenEnabled,
           audioGenEnabled: isAudioGenEnabled,
           chunk: replayChunk.length > 0 ? replayChunk : undefined,
@@ -316,8 +323,12 @@ export class ResolverChatService extends ResolverTTSService {
       ws,
       apiKey,
       docCounts,
+      videoGenEnabled,
       imgCounts,
+      audioCounts,
+      videoCounts,
       jobId,
+      videoGenFields,
       requestMessageId,
       audioGenEnabled: isAudioGenEnabled,
       keyId,

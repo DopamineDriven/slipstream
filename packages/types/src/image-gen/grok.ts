@@ -130,7 +130,6 @@ export interface GrokImagineImageGenOptsExtended extends GrokImagineImageGenOpts
 }
 
 export type GrokModelOptsUnion =
-  | GrokImagineImageGenOpts<"grok-imagine-image-quality">
   | GrokImagineImageGenOpts<"grok-imagine-image">
   | GrokImagineImageGenOptsExtended;
 
@@ -142,8 +141,6 @@ export type GrokImgGenUnionOpts<
   ? GrokImagineImageGenOptsExtended
   : T extends "grok-imagine-image-2.0"
     ? GrokImagineImageGenOptsExtended
-    : T extends "grok-imagine-image-quality"
-      ? GrokImagineImageGenOpts<"grok-imagine-image-quality">
-      : T extends "grok-imagine-image"
-        ? GrokImagineImageGenOpts<"grok-imagine-image">
-        : never;
+    : T extends "grok-imagine-image"
+      ? GrokImagineImageGenOpts<"grok-imagine-image">
+      : never;

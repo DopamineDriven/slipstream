@@ -1,0 +1,20 @@
+{
+  "extends": "@slipstream/tsconfig/node-pkg.json",
+  "compilerOptions": {
+    "paths": {
+      "@/*": ["./src/*"]
+    },
+    "tsBuildInfoFile": "node_modules/.cache/tsbuildinfo.json",
+    "sourceMap": false,
+    "declarationMap": false,
+    "types": ["*"]
+  },
+  "include": [
+    "**/*.ts",
+    "src/**/*.ts",
+    "**/*.mjs",
+    "**/*.preset.ts",
+    "tsdown.config.ts"
+  ],
+  "exclude": ["dist"]
+}

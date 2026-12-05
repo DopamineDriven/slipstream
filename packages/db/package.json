@@ -9,7 +9,7 @@
   "scripts": {
     "build": "tsdown",
     "dev": "tsdown",
-    "lint": "eslint",
+    "lint": "oxlint",
     "format": "prisma format",
     "clean": "git clean -xdf .turbo dist node_modules",
     "prebuild": "pnpm db:generate",
@@ -21,7 +21,7 @@
     "precp:binaries": "tsx src/test/scan-output.ts --scan output",
     "cp:binaries": "cp -r ./src/generated/prisma/*.x.so.node ./dist/generated/prisma",
     "backfill:prod:msg:ordinals": "tsx src/test/backfill-message-ordinals.ts --env prod --target exe",
-    "typecheck": "tsgo --noEmit"
+    "typecheck": "tsc --noEmit"
   },
   "files": [
     "dist/**",
@@ -75,26 +75,29 @@
   "devDependencies": {
     "@d0paminedriven/audiodown": "catalog:dd",
     "@d0paminedriven/fs": "catalog:dd",
+    "@d0paminedriven/mimedown": "catalog:dd",
+    "@d0paminedriven/pdfdown": "catalog:dd",
+    "@d0paminedriven/type-utils": "catalog:dd",
+    "@d0paminedriven/videodown": "catalog:dd",
     "@paralleldrive/cuid2": "catalog:cuid2",
     "@slipstream/credentials": "workspace:*",
-    "@slipstream/eslint-config": "workspace:*",
+    "@slipstream/oxlint": "workspace:*",
     "@slipstream/prettier-config": "workspace:*",
     "@slipstream/tsconfig": "workspace:*",
     "@types/node": "catalog:node",
     "@types/pg": "catalog:pg",
-    "@typescript/native-preview": "catalog:tsgo",
     "dotenv": "catalog:dotenv",
-    "eslint": "catalog:eslint",
-    "jiti": "catalog:jiti",
+    "oxlint": "catalog:ox",
     "pg": "catalog:pg",
     "prettier": "catalog:prettier",
     "prisma": "catalog:prisma",
     "prisma-erd-generator": "catalog:prisma",
+    "rolldown": "catalog:rolldown",
     "tsdown": "catalog:tsdown",
     "tslib": "catalog:tslib",
+    "tsrs": "catalog:tsrs",
     "tsx": "catalog:tsx",
-    "typescript": "catalog:ts",
-    "typescript-eslint": "catalog:tseslint"
+    "typescript": "catalog:ts"
   },
   "prettier": "@slipstream/prettier-config"
 }

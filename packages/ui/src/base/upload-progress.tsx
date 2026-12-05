@@ -53,7 +53,7 @@ export function UploadProgress({
 
   return (
     <motion.div
-      className="relative inline-flex items-center justify-center"
+      className="aic:relative aic:inline-flex aic:items-center aic:justify-center"
       style={{ scale, opacity }}
       initial={{ scale: 0.95, opacity: 0 }}
       animate={{ scale: 1, opacity: 1 }}
@@ -61,7 +61,7 @@ export function UploadProgress({
       <svg
         width={dimensions.size}
         height={dimensions.size}
-        className="-rotate-90">
+        className="aic:-rotate-90">
         <circle
           cx={center}
           cy={center}
@@ -69,7 +69,7 @@ export function UploadProgress({
           fill="none"
           stroke="currentColor"
           strokeWidth={dimensions.strokeWidth}
-          className="opacity-10"
+          className="aic:opacity-10"
         />
         {/* Progress circle */}
         <motion.circle
@@ -82,7 +82,7 @@ export function UploadProgress({
           strokeWidth={dimensions.strokeWidth}
           strokeDasharray={circumference}
           strokeLinecap="round"
-          className={cn(withDefaultColor ? "text-primary" : "", className)}
+          className={cn(withDefaultColor ? "aic:text-primary" : "", className)}
           style={{
             ...style,
             strokeDashoffset
@@ -92,14 +92,14 @@ export function UploadProgress({
       </svg>
       {showPercentage && (
         <div
-          className="absolute inset-0 flex items-center justify-center"
+          className="aic:absolute aic:inset-0 aic:flex aic:items-center aic:justify-center"
           style={{ fontSize: dimensions.fontSize }}>
-          <motion.span className="font-medium tabular-nums">
+          <motion.span className="aic:font-medium aic:tabular-nums">
             {roundedProgress}
           </motion.span>
         </div>
       )}
-      <span className="sr-only">Upload progress: {Math.round(progress)}%</span>
+      <span className="aic:sr-only">Upload progress: {Math.round(progress)}%</span>
     </motion.div>
   );
 }

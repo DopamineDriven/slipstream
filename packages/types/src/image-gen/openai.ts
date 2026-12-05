@@ -5,6 +5,208 @@ import type {
 } from "@/models.ts";
 import type { DX, UTR } from "@/utils.ts";
 
+export type OpenAIGifFrames =
+  2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16;
+export type OpenAIGifFrameDurationMs =
+  | 20
+  | 30
+  | 40
+  | 50
+  | 60
+  | 70
+  | 80
+  | 90
+  | 100
+  | 110
+  | 120
+  | 130
+  | 140
+  | 150
+  | 160
+  | 170
+  | 180
+  | 190
+  | 200
+  | 210
+  | 220
+  | 230
+  | 240
+  | 250
+  | 260
+  | 270
+  | 280
+  | 290
+  | 300
+  | 310
+  | 320
+  | 330
+  | 340
+  | 350
+  | 360
+  | 370
+  | 380
+  | 390
+  | 400
+  | 410
+  | 420
+  | 430
+  | 440
+  | 450
+  | 460
+  | 470
+  | 480
+  | 490
+  | 500
+  | 510
+  | 520
+  | 530
+  | 540
+  | 550
+  | 560
+  | 570
+  | 580
+  | 590
+  | 600
+  | 610
+  | 620
+  | 630
+  | 640
+  | 650
+  | 660
+  | 670
+  | 680
+  | 690
+  | 700
+  | 710
+  | 720
+  | 730
+  | 740
+  | 750
+  | 760
+  | 770
+  | 780
+  | 790
+  | 800
+  | 810
+  | 820
+  | 830
+  | 840
+  | 850
+  | 860
+  | 870
+  | 880
+  | 890
+  | 900
+  | 910
+  | 920
+  | 930
+  | 940
+  | 950
+  | 960
+  | 970
+  | 980
+  | 990
+  | 1000
+  | 1010
+  | 1020
+  | 1030
+  | 1040
+  | 1050
+  | 1060
+  | 1070
+  | 1080
+  | 1090
+  | 1100
+  | 1110
+  | 1120
+  | 1130
+  | 1140
+  | 1150
+  | 1160
+  | 1170
+  | 1180
+  | 1190
+  | 1200
+  | 1210
+  | 1220
+  | 1230
+  | 1240
+  | 1250
+  | 1260
+  | 1270
+  | 1280
+  | 1290
+  | 1300
+  | 1310
+  | 1320
+  | 1330
+  | 1340
+  | 1350
+  | 1360
+  | 1370
+  | 1380
+  | 1390
+  | 1400
+  | 1410
+  | 1420
+  | 1430
+  | 1440
+  | 1450
+  | 1460
+  | 1470
+  | 1480
+  | 1490
+  | 1500
+  | 1510
+  | 1520
+  | 1530
+  | 1540
+  | 1550
+  | 1560
+  | 1570
+  | 1580
+  | 1590
+  | 1600
+  | 1610
+  | 1620
+  | 1630
+  | 1640
+  | 1650
+  | 1660
+  | 1670
+  | 1680
+  | 1690
+  | 1700
+  | 1710
+  | 1720
+  | 1730
+  | 1740
+  | 1750
+  | 1760
+  | 1770
+  | 1780
+  | 1790
+  | 1800
+  | 1810
+  | 1820
+  | 1830
+  | 1840
+  | 1850
+  | 1860
+  | 1870
+  | 1880
+  | 1890
+  | 1900
+  | 1910
+  | 1920
+  | 1930
+  | 1940
+  | 1950
+  | 1960
+  | 1970
+  | 1980
+  | 1990
+  | 2000;
 export type BaseOpenAISize = "1536x1024" | "1024x1536" | "1024x1024" | "auto";
 
 export type GPT1x2 = {
@@ -123,12 +325,11 @@ export type OpenAIModelAspectRatioWorkup = DX<
 >;
 
 export type OpenAIImgNativeGPTImgAR = {
-  "gpt-image-1.5": BaseOpenAISize;
-  "gpt-image-1": BaseOpenAISize;
-  "gpt-image-1-mini": BaseOpenAISize;
   "gpt-image-2": GPTSizesUnion["sizes"] | "auto";
   "gpt-image-2.5-sunburst": GPTSizesUnion["sizes"] | "auto";
   "gpt-image-2.5-flare": GPTSizesUnion["sizes"] | "auto";
+  "gpt-image-2.6-sunburst": GPTSizesUnion["sizes"] | "auto";
+  "gpt-image-2.6-flare": GPTSizesUnion["sizes"] | "auto";
 };
 
 export type OpenAIAspectRatioRecord = DX<
@@ -139,10 +340,6 @@ export type OpenAIAspectRatioRecord = DX<
     >,
     GPTSizesUnion["sizes"] | "auto"
   > &
-    Record<
-      "gpt-image-1" | "gpt-image-1-mini" | "gpt-image-1.5",
-      "1024x1024" | "1024x1536" | "1536x1024" | "auto"
-    > &
     Record<Exclude<OpenAIModelIdUnion, OpenAIImgCapableModels>, undefined>
 >;
 
@@ -163,25 +360,18 @@ export type OpenAIGptImage2Point5Quality =
   "low" | "medium" | "high" | "xhigh" | "max" | "auto";
 
 export type OpenAINativeImgModelQualityWorkup = {
-  "gpt-image-1.5": OpenAIBaseQuality;
-  "gpt-image-1": OpenAIBaseQuality;
-  "gpt-image-1-mini": OpenAIBaseQuality;
   "gpt-image-2": OpenAIBaseQuality;
   "gpt-image-2.5-sunburst": OpenAIGptImage2Point5Quality;
   "gpt-image-2.5-flare": OpenAIGptImage2Point5Quality;
+  "gpt-image-2.6-sunburst": OpenAIGptImage2Point5Quality;
+  "gpt-image-2.6-flare": OpenAIGptImage2Point5Quality;
 };
 export type OpenAIImgGenQualityRecord = DX<
   Record<
-    Exclude<
-      OpenAIImgCapableModels,
-      "gpt-image-1" | "gpt-image-1-mini" | "gpt-image-1.5" | "gpt-image-2"
-    >,
+    Exclude<OpenAIImgCapableModels, "gpt-image-2">,
     OpenAIGptImage2Point5Quality
   > &
-    Record<
-      "gpt-image-1" | "gpt-image-1-mini" | "gpt-image-1.5" | "gpt-image-2",
-      OpenAIBaseQuality
-    > &
+    Record<"gpt-image-2", OpenAIBaseQuality> &
     Record<Exclude<OpenAIModelIdUnion, OpenAIImgCapableModels>, undefined>
 >;
 /**
@@ -230,7 +420,8 @@ export interface SharedOpenAIImageOpts<T extends OpenAIImgCapableModels> {
 }
 
 export type GPTImgOpts<
-  T extends OpenAIModelIdUnion = "gpt-image-2.5-sunburst"
+  T extends OpenAIModelIdUnion = "gpt-image-2.6-sunburst",
+  E extends "png" | "jpeg" | "webp" | "gif" | "svg" = "png"
 > =
   T extends Exclude<OpenAIModelIdUnion, OpenAIImgCapableModels>
     ? never
@@ -239,7 +430,7 @@ export type GPTImgOpts<
           OpenAIImgGenFacilitatingModels,
           OpenAIImgGenModels
         >
-          ? "gpt-image-2.5-sunburst"
+          ? "gpt-image-2.6-sunburst"
           : T;
         /**
          *
@@ -286,11 +477,35 @@ export type GPTImgOpts<
          *
          */
         output_compression?: number;
+
+        frame_count?: T extends Exclude<
+          OpenAIImgCapableModels,
+          "gpt-image-2.5-sunburst" | "gpt-image-2.5-flare" | "gpt-image-2"
+        >
+          ? E extends "gif"
+            ? OpenAIGifFrames
+            : never
+          : never;
+
+        frame_duration_ms?: T extends Exclude<
+          OpenAIImgCapableModels,
+          "gpt-image-2.5-sunburst" | "gpt-image-2.5-flare" | "gpt-image-2"
+        >
+          ? E extends "gif"
+            ? OpenAIGifFrameDurationMs
+            : never
+          : never;
+
         /**
          *
          * default: "png"
          */
-        output_format?: "png" | "webp" | "jpeg";
+        output_format?: T extends Exclude<
+          OpenAIImgCapableModels,
+          "gpt-image-2.5-sunburst" | "gpt-image-2.5-flare" | "gpt-image-2"
+        >
+          ? E
+          : Exclude<E, "gif" | "svg">;
         /**
          *
          * default: "auto"
@@ -316,35 +531,16 @@ export type GPTImgOpts<
         partial_images?: number;
       };
 
-type GPTImage1and1Point5Opts<T extends "gpt-image-1" | "gpt-image-1.5"> =
-  GPTImgOpts<T> & InputFidelity;
-
-export type InputFidelity = {
-  /**
-   *
-   * **Only supported for `gpt-image-1` and `gpt-image-1.5`. Unsupported for `gpt-image-1-mini`, `gpt-image-2`, `gpt-image-2.5-sunburst`, and `gpt-image-2.5-flare`**
-   *
-   * Control how much effort the model will exert to match the style and features,
-   * especially facial features, of input images. Supports `high` and
-   * `low`. Defaults to `low`.
-   */
-  input_fidelity?: "high" | "low";
-};
-
 export type OpenAIImgOpts<
-  T extends OpenAIModelIdUnion = "gpt-image-2.5-sunburst"
-> = DX<
-  T extends "gpt-image-1" | "gpt-image-1.5"
-    ? GPTImage1and1Point5Opts<T>
-    : GPTImgOpts<T>
->;
+  T extends OpenAIModelIdUnion = "gpt-image-2.6-sunburst"
+> = DX<GPTImgOpts<T>>;
 
 export type OpenAIImageGenOpts<
-  T extends OpenAIModelIdUnion = "gpt-image-2.5-sunburst"
+  T extends OpenAIModelIdUnion = "gpt-image-2.6-sunburst"
 > = OpenAIImgOpts<T>;
 
 export type GptImageAndFacilitatorsImgGenWorkupRT<
-  T extends OpenAIImgCapableModels = "gpt-image-2.5-sunburst"
+  T extends OpenAIImgCapableModels = "gpt-image-2.6-sunburst"
 > = {
   input_image_mask:
     | {
@@ -359,7 +555,7 @@ export type GptImageAndFacilitatorsImgGenWorkupRT<
   output_format: "jpeg" | "webp" | "png";
   output_compression: number | undefined;
   model: T extends OpenAIImgGenFacilitatingModels
-    ? "gpt-image-2.5-sunburst"
+    ? "gpt-image-2.6-sunburst"
     : T;
   output_quality: SharedOpenAIImageOpts<T>["quality"];
   output_size: SharedOpenAIImageOpts<T>["size"];
@@ -376,17 +572,12 @@ export type ImgGenWorkupRT<T extends OpenAIModelIdUnion> =
 
 export type ImgGenWorkupRTObj = DX<
   Record<
-    Exclude<
-      OpenAIImgCapableModels,
-      "gpt-image-1" | "gpt-image-1-mini" | "gpt-image-1.5" | "gpt-image-2"
-    >,
+    Exclude<OpenAIImgCapableModels, "gpt-image-2">,
     GptImageAndFacilitatorsImgGenWorkupRT<"gpt-image-2.5-sunburst">
   > &
     Record<
-      "gpt-image-1" | "gpt-image-1-mini" | "gpt-image-1.5" | "gpt-image-2",
-      GptImageAndFacilitatorsImgGenWorkupRT<
-        "gpt-image-1" | "gpt-image-1-mini" | "gpt-image-1.5" | "gpt-image-2"
-      >
+      "gpt-image-2",
+      GptImageAndFacilitatorsImgGenWorkupRT<"gpt-image-2">
     > &
     Record<Exclude<OpenAIModelIdUnion, OpenAIImgCapableModels>, undefined>
 >;
