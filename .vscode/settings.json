@@ -12,7 +12,7 @@
   "tailwindCSS.lint.invalidApply": "warning",
   "tailwindCSS.validate": true,
   "[typescript]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode"
+    "editor.defaultFormatter": "oxc.oxc-vscode"
   },
   "[typescriptreact]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode"
@@ -102,5 +102,6 @@
   },
   "[env]": {
     "editor.defaultFormatter": "IronGeek.vscode-env"
-  }
+  },
+  "oxc.fixKind": "safe_fix"
 }

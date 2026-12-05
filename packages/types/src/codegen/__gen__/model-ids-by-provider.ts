@@ -141,6 +141,7 @@ export const modelIdsByProvider = {
     "deepseek-r1"
   ],
   zai: [
+    "glm-5.4",
     "glm-5.3",
     "glm-5.3-fast",
     "glm-5.3-flash",
@@ -168,6 +169,7 @@ export const modelIdsByProvider = {
     "qwen3.5-flash"
   ],
   minimax: [
+    "minimax-m4",
     "minimax-m3.1-flash",
     "minimax-m3",
     "minimax-m2.7",

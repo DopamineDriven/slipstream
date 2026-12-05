@@ -33,7 +33,7 @@ export type ImageGenModels =
   | "muse-image-1.0";
 
 export type VideoGenModels =
-| "gemini-omni-1.2-flash"
+  | "gemini-omni-1.2-flash"
   | "gemini-omni-1.1-flash"
   | "gemini-omni-flash-preview"
   | "grok-imagine-video"
@@ -97,15 +97,16 @@ export const providerModelImageGenApi = {
     "deep-research-max-preview-04-2026",
     "deep-research-preview-04-2026"
   ],
-  grok: [
-    "grok-imagine-image-2.0",
-    "grok-imagine-image"
-  ],
+  grok: ["grok-imagine-image-2.0", "grok-imagine-image"],
   meta: ["muse-image-1.0"]
 } as const;
 
 export const providerModelVideoGenApi = {
-  gemini: ["gemini-omni-1.2-flash","gemini-omni-1.1-flash", "gemini-omni-flash-preview"],
+  gemini: [
+    "gemini-omni-1.2-flash",
+    "gemini-omni-1.1-flash",
+    "gemini-omni-flash-preview"
+  ],
   grok: [
     "grok-imagine-video-1.5",
     "grok-imagine-video-1.5-lite",
@@ -141,37 +142,37 @@ export function isProvider(s: string) {
 
 export const providerModelImageGenFacilitatingApi = {
   openai: [
-      "gpt-6.2-sol-healthcare",
-      "gpt-6.2-sol",
-      "gpt-6.2-astra-healthcare",
-      "gpt-6.2-astra",
-      "gpt-6.1-terra",
-      "gpt-6.1-sol-healthcare",
-      "gpt-6.1-sol",
-      "gpt-6-sol",
-      "gpt-6-luna",
-      "gpt-6-astra-healthcare",
-      "gpt-6-astra",
-      "gpt-5.6-sol",
-      "gpt-5.6-terra",
-      "gpt-5.6-luna",
-      "gpt-5.5",
-      "gpt-5.5-pro",
-      "gpt-5.4",
-      "gpt-5.4-mini",
-      "gpt-5.4-nano",
-      "gpt-5.4-pro",
-      "gpt-5.2",
-      "gpt-5.2-pro",
-      "gpt-5.1",
-      "gpt-5-pro",
-      "gpt-5",
-      "gpt-5-mini",
-      "gpt-5-nano",
-      "gpt-4.1",
-      "gpt-4.1-mini",
-      "gpt-4o",
-      "gpt-4o-mini"
+    "gpt-6.2-sol-healthcare",
+    "gpt-6.2-sol",
+    "gpt-6.2-astra-healthcare",
+    "gpt-6.2-astra",
+    "gpt-6.1-terra",
+    "gpt-6.1-sol-healthcare",
+    "gpt-6.1-sol",
+    "gpt-6-sol",
+    "gpt-6-luna",
+    "gpt-6-astra-healthcare",
+    "gpt-6-astra",
+    "gpt-5.6-sol",
+    "gpt-5.6-terra",
+    "gpt-5.6-luna",
+    "gpt-5.5",
+    "gpt-5.5-pro",
+    "gpt-5.4",
+    "gpt-5.4-mini",
+    "gpt-5.4-nano",
+    "gpt-5.4-pro",
+    "gpt-5.2",
+    "gpt-5.2-pro",
+    "gpt-5.1",
+    "gpt-5-pro",
+    "gpt-5",
+    "gpt-5-mini",
+    "gpt-5-nano",
+    "gpt-4.1",
+    "gpt-4.1-mini",
+    "gpt-4o",
+    "gpt-4o-mini"
   ],
   gemini: [
     "gemini-3.1-flash-image-preview",
@@ -382,7 +383,8 @@ export type MiniMaxChatModels = ModelMap["minimax"];
 
 export type AllModelsUnion = ModelMap[Lowercase<$Enums.Provider>];
 
-export type AllDisplayNamesUnion = DisplayNameModelMap[Lowercase<$Enums.Provider>];
+export type AllDisplayNamesUnion =
+  DisplayNameModelMap[Lowercase<$Enums.Provider>];
 
 // export type DiscriminatedUnionProviderModels = {
 //   type: "deepseek", model: DeepSeekChatModels

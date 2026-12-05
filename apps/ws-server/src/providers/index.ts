@@ -44,11 +44,10 @@ export class ProviderStore<M extends Provider = Provider> {
   #store = {} as { [K in M]?: ProviderEntry<K> };
 
   set(provider: M, entry: ProviderEntry<M>) {
-    if (typeof this.#store?.[provider] !== "undefined")
-      this.#store[provider] = entry;
-    return this;
+   this.#store[provider] = entry;
+  return this;
   }
-  
+
   get(provider: M) {
     return this.#store[provider];
   }
@@ -57,9 +56,9 @@ export class ProviderStore<M extends Provider = Provider> {
     return this.#store[provider]?.instance;
   }
 
-  initializeProvider<const P extends M>(
-    provider: P,
-    instance: ServiceFromProvider<typeof provider>,
+  initializeProvider(
+    provider: M,
+    instance: ServiceFromProvider<M>,
     hasProviderApiKeySet = false
   ) {
     const now = performance.now();
@@ -82,7 +81,7 @@ export class ProviderStore<M extends Provider = Provider> {
         initialized: true,
         lastAccessed: now,
         initTime: now
-      } satisfies ProviderEntry<typeof provider>);
+      } satisfies ProviderEntry<M>);
       return this;
     }
   }
@@ -202,8 +201,7 @@ export class ProviderService extends KimiMixin(
         return direct;
       }
       case "gemini": {
-        const storeCheck = this.#store.get("gemini") as
-          ProviderEntry<"gemini"> | undefined;
+        const storeCheck = this.#store.get("gemini") as ProviderEntry<"gemini"> | undefined;
         if (
           typeof storeCheck?.instance !== "undefined" &&
           storeCheck.available

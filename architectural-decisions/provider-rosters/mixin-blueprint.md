@@ -177,52 +177,320 @@ export class ProviderRosters extends ProviderRostersMixin(RosterRoot) {}
 
 - `tsdown.config.ts` entries come from `gen:tsdown` at prebuild, so `base.ts` and `rosters.ts` are picked up without hand edits.
 
-## Picking a provider by key
+## The umbrella class, with `get` (2026-12-04, revised 2026-12-05)
 
-The united class is one flat namespace with suffixed members (`chatGrok`, `filterForGrok`), so targeting a provider held in a variable needs a keyed map. Added on `ProviderRosters` only; the single-provider classes do not need it.
+Written against the mixins as they now exist in `packages/types/src/providers/` (`cohereMixin`, `grokMixin`, …, `Constructor` in `types.ts`). The earlier sections of this doc use the names from the first sketch (`CohereRosterMixin`, `RosterBaseMixin`); the shape is the same.
+
+Requirement: one class that carries every provider's members, is consumed by codegen and everywhere else, and has a `get` method that targets one provider. Fully typed, with nothing suppressed.
+
+### What goes in the base and what goes on top
+
+The base sits underneath the mixins, so it cannot see any provider's members. That decides the split:
+
+- **Base (`ProviderRostersBase`):** what does not depend on any provider's members: the list of provider keys (the same job `ProviderServiceBase.providers` has in ws-server) and the methods that narrow a string to a set of providers. `RosterProvider`, `ImageProvider`, `VideoProvider` and `AudioProvider` are derived from it.
+- **Top (`ProviderRosters`):** everything that spans providers, because only the final class can see `chatGrok`, `COHERE_NAME_OVERRIDES` and the rest.
+
+The base is a plain class, not a mixin. A base mixin is needed when the base has to go over some other class, or when the provider mixins must require its members through an interface, as `HasOpts` and `HasDbOpts` do. Neither applies while the provider mixins read only their own members.
+
+In ws-server the base also carries `opts`, because every provider mixin there reads `this.opts`. The roster mixins read only their own members and take no options, so there is no `opts` here until something needs one.
+
+### Members
+
+| Member | Where | What it gives |
+|---|---|---|
+| `providers` | base | the provider keys, in the order written |
+| `narrowProviders(p)` | base | narrows a string to a provider key; derived from `providers` |
+| `narrowImageProviders(p)`, `narrowVideoProviders(p)`, `narrowAudioProviders(p)` | base | narrow a string to the providers with that modality. Plain equality chains, so the compiler infers the predicate |
+| `listsByProvider` | top | per provider: `chat`, `image`, `video`, `audio`. A provider without a modality has an empty list, so every provider has the same four fields |
+| `namesByProvider` | top | per provider: its `X_NAME_OVERRIDES` |
+| `get(provider)` | top | that provider's four lists and its names |
+| `has(provider, id)` | top | narrows `id` to that provider's ids |
+| `displayName(provider, id)` | top | the display name; `id` must be one of that provider's ids |
+| `providerOf(id)` | top | which provider owns an id, or `undefined` |
+
+The two maps are fields, built once when the class is constructed. They are this class's version of the ws-server `#store`, written as a literal so each key keeps its own type. A loop over `providers` cannot build them: the member names differ per provider (`chatGrok`, `chatCohere`), so the only typed route from a key to its members is to write the entry.
+
+### What the compiler checks
+
+- `listsByProvider` is checked against the base: a provider in the list with no entry is an error, and so is an entry whose key is not in the list.
+- The same check ties each modality to the base's narrowing methods. A provider the base calls an image provider must have a non-empty `image` list, and every other provider must have an empty one. Likewise for video and audio. So the hand-written predicates cannot drift from the lists.
+- After `narrowImageProviders(p)`, `get(p).image` is known to be non-empty.
+- `namesByProvider` is checked against the chat lists: a chat id with no display name is an error, and so is pointing a provider at another provider's names.
+- A value read from a map by a generic key is typed by that key, so `get("grok")` is Grok's exact members and `get(p)` for a `p` only known at runtime is the union, from one signature. No overloads and no `switch`.
+- The one written type predicate is on `has`, because `Object.hasOwn` does not narrow by itself.
+
+The class extends the mixin chain directly, the way `ProviderService` does in ws-server. A wrapper function around the chain would only earn its place if the whole set had to go over a second base class, and it would carry the flat members only, not `get` or the maps.
+
+Two maps, not one nested map, because of how TypeScript types the name lookup: `names[id]` only type-checks for a generic provider when `names` comes straight from a map indexed by that provider. Reading it through a nested object's property loses the link.
 
 ```ts
-export class ProviderRosters extends ProviderRostersMixin(RosterBase) {
-  public get chatByProvider() {
-    return {
-      openai: this.chatOpenAI,
-      gemini: this.chatGemini,
-      grok: this.chatGrok,
-      anthropic: this.chatAnthropic,
-      meta: this.chatMeta,
-      vercel: this.chatVercel,
-      mistral: this.chatMistral,
-      cohere: this.chatCohere,
-      moonshotai: this.chatMoonshotAI,
-      deepseek: this.chatDeepSeek,
-      zai: this.chatZai,
-      alibaba: this.chatAlibaba,
-      minimax: this.chatMiniMax,
-      sakana: this.chatSakana
-    } as const satisfies Record<Provider, readonly string[]>;
+import type { Provider } from "@/models.ts";
+import { alibabaMixin } from "@/providers/alibaba.ts";
+import { anthropicMixin } from "@/providers/anthropic.ts";
+import { cohereMixin } from "@/providers/cohere.ts";
+import { deepSeekMixin } from "@/providers/deepseek.ts";
+import { geminiMixin } from "@/providers/gemini.ts";
+import { metaMixin } from "@/providers/meta.ts";
+import { miniMaxMixin } from "@/providers/minimax.ts";
+import { mistralMixin } from "@/providers/mistral.ts";
+import { moonshotaiMixin } from "@/providers/moonshotai.ts";
+import { openaiMixin } from "@/providers/openai.ts";
+import { sakanaMixin } from "@/providers/sakana.ts";
+import { vercelMixin } from "@/providers/vercel.ts";
+import { grokMixin } from "@/providers/xai.ts";
+import { zaiMixin } from "@/providers/zai.ts";
+
+class ProviderRostersBase {
+  public readonly providers = [
+    "anthropic",
+    "mistral",
+    "cohere",
+    "gemini",
+    "grok",
+    "meta",
+    "openai",
+    "vercel",
+    "deepseek",
+    "moonshotai",
+    "zai",
+    "alibaba",
+    "minimax",
+    "sakana"
+  ] as const satisfies Provider[];
+
+  public narrowProviders(p: string) {
+    return (
+      p === "anthropic" ||
+      p === "mistral" ||
+      p === "cohere" ||
+      p === "gemini" ||
+      p === "grok" ||
+      p === "meta" ||
+      p === "openai" ||
+      p === "vercel" ||
+      p === "deepseek" ||
+      p === "moonshotai" ||
+      p === "zai" ||
+      p === "alibaba" ||
+      p === "minimax" ||
+      p === "sakana"
+    );
   }
 
-  public chatFor<const P extends Provider>(provider: P) {
-    return this.chatByProvider[provider];
+  public narrowImageProviders(p: string) {
+    return p === "gemini" || p === "grok" || p === "meta" || p === "openai";
   }
 
-  public isModelOf<const P extends Provider>(
-    provider: P,
-    id: string
-  ): id is (typeof this.chatByProvider)[P][number] {
-    const ids: readonly string[] = this.chatByProvider[provider];
-    return ids.includes(id);
+  public narrowVideoProviders(p: string) {
+    return p === "gemini" || p === "grok";
+  }
+
+  public narrowAudioProviders(p: string) {
+    return p === "gemini";
   }
 }
+
+type Narrowed<F> = F extends (p: string) => p is (infer T extends string)
+  ? T
+  : never;
+
+export type RosterProvider = ProviderRostersBase["providers"][number];
+
+export type ImageProvider = Narrowed<ProviderRostersBase["narrowImageProviders"]>;
+
+export type VideoProvider = Narrowed<ProviderRostersBase["narrowVideoProviders"]>;
+
+export type AudioProvider = Narrowed<ProviderRostersBase["narrowAudioProviders"]>;
+
+type Some = readonly [string, ...string[]];
+
+export class ProviderRosters extends openaiMixin(
+  metaMixin(
+    alibabaMixin(
+      deepSeekMixin(
+        grokMixin(
+          geminiMixin(
+            anthropicMixin(
+              moonshotaiMixin(
+                zaiMixin(
+                  sakanaMixin(
+                    miniMaxMixin(
+                      mistralMixin(vercelMixin(cohereMixin(ProviderRostersBase)))
+                    )
+                  )
+                )
+              )
+            )
+          )
+        )
+      )
+    )
+  )
+  ) {
+  public readonly listsByProvider = {
+    openai: {
+      chat: this.chatOpenAI,
+      image: this.imageOpenAI,
+      video: [],
+      audio: []
+    },
+    gemini: {
+      chat: this.chatGemini,
+      image: this.imageGemini,
+      video: this.videoGemini,
+      audio: this.audioGemini
+    },
+    grok: {
+      chat: this.chatGrok,
+      image: this.imageGrok,
+      video: this.videoGrok,
+      audio: []
+    },
+    anthropic: {
+      chat: this.chatAnthropic,
+      image: [],
+      video: [],
+      audio: []
+    },
+    meta: {
+      chat: this.chatMeta,
+      image: this.imageMeta,
+      video: [],
+      audio: []
+    },
+    vercel: {
+      chat: this.chatVercel,
+      image: [],
+      video: [],
+      audio: []
+    },
+    mistral: {
+      chat: this.chatMistral,
+      image: [],
+      video: [],
+      audio: []
+    },
+    cohere: {
+      chat: this.chatCohere,
+      image: [],
+      video: [],
+      audio: []
+    },
+    moonshotai: {
+      chat: this.chatMoonshotAI,
+      image: [],
+      video: [],
+      audio: []
+    },
+    deepseek: {
+      chat: this.chatDeepSeek,
+      image: [],
+      video: [],
+      audio: []
+    },
+    zai: {
+      chat: this.chatZai,
+      image: [],
+      video: [],
+      audio: []
+    },
+    alibaba: {
+      chat: this.chatAlibaba,
+      image: [],
+      video: [],
+      audio: []
+    },
+    minimax: {
+      chat: this.chatMiniMax,
+      image: [],
+      video: [],
+      audio: []
+    },
+    sakana: {
+      chat: this.chatSakana,
+      image: [],
+      video: [],
+      audio: []
+    }
+  } as const satisfies {
+    [P in RosterProvider]: {
+      chat: Some;
+      image: P extends ImageProvider ? Some : readonly [];
+      video: P extends VideoProvider ? Some : readonly [];
+      audio: P extends AudioProvider ? Some : readonly [];
+    };
+  };
+
+  public readonly namesByProvider = {
+    openai: this.OPENAI_NAME_OVERRIDES,
+    gemini: this.GEMINI_NAME_OVERRIDES,
+    grok: this.GROK_NAME_OVERRIDES,
+    anthropic: this.ANTHROPIC_NAME_OVERRIDES,
+    meta: this.META_NAME_OVERRIDES,
+    vercel: this.VERCEL_NAME_OVERRIDES,
+    mistral: this.MISTRAL_NAME_OVERRIDES,
+    cohere: this.COHERE_NAME_OVERRIDES,
+    moonshotai: this.MOONSHOTAI_NAME_OVERRIDES,
+    deepseek: this.DEEPSEEK_NAME_OVERRIDES,
+    zai: this.ZAI_NAME_OVERRIDES,
+    alibaba: this.ALIBABA_NAME_OVERRIDES,
+    minimax: this.MINIMAX_NAME_OVERRIDES,
+    sakana: this.SAKANA_NAME_OVERRIDES
+  } as const satisfies {
+    [P in RosterProvider]: Readonly<
+      Record<ProviderRosters["listsByProvider"][P]["chat"][number], string>
+    >;
+  };
+
+  public get<const P extends RosterProvider>(provider: P) {
+    return {
+      ...this.listsByProvider[provider],
+      names: this.namesByProvider[provider]
+    } as const;
+  }
+
+  public has<const P extends RosterProvider>(
+    provider: P,
+    id: string
+  ): id is ModelIdOf<P> {
+    return Object.hasOwn(this.namesByProvider[provider], id);
+  }
+
+  public displayName<const P extends RosterProvider>(
+    provider: P,
+    id: ModelIdOf<P>
+  ) {
+    return this.namesByProvider[provider][id];
+  }
+
+  public providerOf(id: string) {
+    return this.providers.find(provider => this.has(provider, id));
+  }
+}
+
+export type ModelIdOf<P extends RosterProvider> =
+  keyof ProviderRosters["namesByProvider"][P] | (string & {});
 ```
 
-- A lookup by key is typed by the key, so there is no `switch`, no assertion and nothing to suppress. `chatFor("grok")` is Grok's exact tuple, and `isModelOf("cohere", m)` narrows `m` to Cohere's ids.
-- A key only known at runtime works too; the result is then the union over providers.
-- `satisfies Record<Provider, …>` makes the map complete by construction: a provider added to `Provider` is a compile error until it has an entry.
-- `isModelOf` carries a written predicate because `includes` does not narrow on its own.
-- The same four maps already exist for lists in `src/codegen/index.ts` (`providerModelImageApi`, `providerModelVideoApi`, `providerModelAudioApi`, `providerModelChatApi`, lines 14 to 60). They could move up onto `ProviderRosters` unchanged, and codegen would inherit them. Optional, and a codegen edit, so left as a decision.
+Checked against the real mixins:
 
-Compiled and narrowed in a probe over the scratch build.
+| Check | Result |
+|---|---|
+| Strict compile of the class and a file of call-site assertions | clean |
+| `get("grok").image`, `get("cohere").audio`, `displayName("cohere", id)` | exact literal types |
+| `displayName("cohere", "grok-4.7")`, `get("nope")`, a Cohere id used as a Grok id | rejected by the compiler |
+| A provider only known at runtime | `get(p).chat`, `has(p, id)`, `displayName(p, id)` all usable without narrowing `p` |
+| Removing `sakana` from `listsByProvider` | error: property `sakana` is missing |
+| Pointing `cohere` at Grok's names | error |
+| Adding a key that is not in the base list | error |
+| Base says `mistral` is an image provider while its `image` list is empty | error |
+| Base leaves `meta` out of the image providers while it has an image list | error |
+| Base says `grok` has audio | error |
+| `narrowImageProviders(s)`, `narrowVideoProviders(s)`, `narrowAudioProviders(s)`, `narrowProviders(s)` | narrow `s` to the right provider keys |
+| `has` and `displayName` against every `filterForX` and `toXDisplayName` | 2,427 comparisons over 159 ids and three non-ids, no differences |
+| `providerOf` | resolves all 159 ids; `undefined` for an unknown id |
+
+Not checked: the real build, lint, and codegen (which still extends the old chain classes that sit beside each mixin).
 
 ## Order of work
 

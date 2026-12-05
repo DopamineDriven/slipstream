@@ -29,6 +29,13 @@ export const base = {
       "off",
       { checksVoidReturn: { attributes: false } }
     ],
+    "typescript/consistent-type-imports": [
+      "warn",
+      {
+        prefer: "type-imports",
+        fixStyle: "separate-type-imports"
+      }
+    ],
     "import/no-namespace": "off",
     "prefer-const": "warn",
     "typescript/prefer-for-of": "off",
@@ -50,13 +57,21 @@ export const base = {
       }
     ]
   },
-  plugins: ["import", "typescript", "node", "jsx-a11y"]
+  plugins: ["import", "typescript", "node", "jsx-a11y", "oxc"]
 } satisfies OxlintConfig;
 
 export const react = {
   ...base,
   env: { browser: true, es2026: true },
-  plugins: ["import", "typescript", "node", "react", "react-perf", "jsx-a11y"],
+  plugins: [
+    "import",
+    "typescript",
+    "node",
+    "react",
+    "react-perf",
+    "jsx-a11y",
+    "oxc"
+  ],
   settings: {
     react: {
       version: getReactVersion(fs)
@@ -64,7 +79,7 @@ export const react = {
   }
 } satisfies OxlintConfig;
 
-export const next = {
+export const next = <const T extends "apps/web/" | "apps/about/" = "apps/web/">(rootDir: T) => ({
   ...base,
   plugins: [
     "import",
@@ -73,13 +88,14 @@ export const next = {
     "react",
     "react-perf",
     "nextjs",
-    "jsx-a11y"
+    "jsx-a11y",
+    "oxc"
   ],
   env: { "shared-node-browser": true, es2026: true },
   settings: {
-    next: { rootDir: "apps/web/" },
+    next: { rootDir },
     react: {
       version: getReactVersion(fs)
     }
   }
-} satisfies OxlintConfig;
+} satisfies OxlintConfig);

@@ -1,7 +1,11 @@
 import type { GeminiModelAspectRatio } from "@/image-gen/google.ts";
 import type { GrokModelAspectRatio } from "@/image-gen/grok.ts";
 import type { MetaImgSizeMap } from "@/image-gen/meta.ts";
-import type { OpenAIAspectRatioRecord, OpenAIGifFrameDurationMs, OpenAIGifFrames } from "@/image-gen/openai.ts";
+import type {
+  OpenAIAspectRatioRecord,
+  OpenAIGifFrameDurationMs,
+  OpenAIGifFrames
+} from "@/image-gen/openai.ts";
 import type { GetModelUtilRT } from "@/models.ts";
 import type {
   DocumentMetadataSingleton,

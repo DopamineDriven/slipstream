@@ -1,4 +1,4 @@
-import { defineConfig } from "oxlint";
 import { next } from "@slipstream/oxlint";
+import { defineConfig } from "oxlint";
 
-export default defineConfig({ ...next });
+export default defineConfig({ ...next("apps/about/") });

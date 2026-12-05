@@ -141,6 +141,6 @@ export type GrokImgGenUnionOpts<
   ? GrokImagineImageGenOptsExtended
   : T extends "grok-imagine-image-2.0"
     ? GrokImagineImageGenOptsExtended
-      : T extends "grok-imagine-image"
-        ? GrokImagineImageGenOpts<"grok-imagine-image">
-        : never;
+    : T extends "grok-imagine-image"
+      ? GrokImagineImageGenOpts<"grok-imagine-image">
+      : never;

@@ -71,7 +71,10 @@ catalogs:
     "@d0paminedriven/pdfdown": ^0.22.0
     "@d0paminedriven/pdfdown-ocr": ^0.22.0
     "@d0paminedriven/pdfdown-wasm": ^0.22.0
+    "@d0paminedriven/rtfdown": ^0.3.0
+    "@d0paminedriven/rtfdown-wasm": ^0.3.0
     "@d0paminedriven/stt-worklet": ^1.0.6
+    "@d0paminedriven/tiffdown-ocr": ^0.3.0
     "@d0paminedriven/type-utils": ^1.3.0
     "@d0paminedriven/videodown": ^0.4.0
     "@d0paminedriven/xlsdown": ^0.6.0

@@ -42,7 +42,7 @@ export type Include<T, U extends T> = Exclude<T, Exclude<T, U>>;
 export type XOR<T, U> =
   [T, U] extends [object, object]
     ? ((Without<T, U> & U) | (Without<U, T> & T))
-    : T | U
+    : T | U;
 
 // xor from prisma
 // type Without<T, U> = { [P in Exclude<keyof T, keyof U>]?: never; };

@@ -145,6 +145,7 @@ export const displayNameToModelId = {
     "DeepSeek R1": "deepseek-r1"
   },
   zai: {
+    "GLM 5.4": "glm-5.4",
     "GLM 5.3": "glm-5.3",
     "GLM 5.3 Fast": "glm-5.3-fast",
     "GLM 5.3 Flash": "glm-5.3-flash",
@@ -172,6 +173,7 @@ export const displayNameToModelId = {
     "Qwen 3.5 Flash": "qwen3.5-flash"
   },
   minimax: {
+    "MiniMax-M4": "minimax-m4",
     "MiniMax-M3.1-Flash": "minimax-m3.1-flash",
     "MiniMax-M3": "minimax-m3",
     "MiniMax-M2.7": "minimax-m2.7",

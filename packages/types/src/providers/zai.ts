@@ -5,6 +5,7 @@ export function zaiMixin<TBase extends Constructor>(Base: TBase) {
   return class ZaiRosterMixinClass extends Base {
     public get chatGlm5Zai() {
       return [
+        "glm-5.4",
         "glm-5.3",
         "glm-5.3-fast",
         "glm-5.3-flash",
@@ -26,6 +27,7 @@ export function zaiMixin<TBase extends Constructor>(Base: TBase) {
     }
 
     public ZAI_NAME_OVERRIDES = {
+      "glm-5.4": "GLM 5.4",
       "glm-5.3": "GLM 5.3",
       "glm-5.3-flashx-legal": "GLM 5.3 FlashX Legal",
       "glm-5.3-flashx": "GLM 5.3 FlashX",
@@ -42,6 +44,7 @@ export function zaiMixin<TBase extends Constructor>(Base: TBase) {
 
     public filterForZai(id: string) {
       return (
+        id === "glm-5.4" ||
         id === "glm-5.3" ||
         id === "glm-5.3-fast" ||
         id === "glm-5.3-flash" ||
@@ -67,6 +70,7 @@ export function zaiMixin<TBase extends Constructor>(Base: TBase) {
 export class ZaiRoster extends SakanaRoster {
   public get chatGlm5Zai() {
     return [
+      "glm-5.4",
       "glm-5.3",
       "glm-5.3-fast",
       "glm-5.3-flash",
@@ -88,6 +92,7 @@ export class ZaiRoster extends SakanaRoster {
   }
 
   public ZAI_NAME_OVERRIDES = {
+    "glm-5.4": "GLM 5.4",
     "glm-5.3": "GLM 5.3",
     "glm-5.3-flashx-legal": "GLM 5.3 FlashX Legal",
     "glm-5.3-flashx": "GLM 5.3 FlashX",
@@ -104,6 +109,7 @@ export class ZaiRoster extends SakanaRoster {
 
   public filterForZai(id: string) {
     return (
+      id === "glm-5.4" ||
       id === "glm-5.3" ||
       id === "glm-5.3-fast" ||
       id === "glm-5.3-flash" ||

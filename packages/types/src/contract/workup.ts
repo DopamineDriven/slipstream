@@ -106,15 +106,14 @@ export interface SpreadSheetDocSpecs extends SpreadSheetSpecs {}
 
 export interface PresentationDocSpecs extends PresentationSpecs {}
 
-export interface DocSpecs extends ExpandedDocSpecs {
-}
+export interface DocSpecs extends ExpandedDocSpecs {}
 
 export interface VideoSpecs extends OriginalVideoSingleton {
   type: "VIDEO";
 }
 
 export interface AudioSpecs extends OriginalAudioSingleton {
-  type: "AUDIO"
+  type: "AUDIO";
 }
 
 export type UnknownSpecs = {
@@ -122,20 +121,32 @@ export type UnknownSpecs = {
   [record: string | number | symbol]: unknown;
 };
 
-export type MetadataUnion = ImageSpecs | DocSpecs | RTC<VideoSpecs, "createdAt" | "updatedAt"> | RTC<AudioSpecs, "createdAt" |"updatedAt">;
+export type MetadataUnion =
+  | ImageSpecs
+  | DocSpecs
+  | RTC<VideoSpecs, "createdAt" | "updatedAt">
+  | RTC<AudioSpecs, "createdAt" | "updatedAt">;
 
 export type MetadataTypeUnion = MetadataUnion["type"];
 
-export type MetadataMapper<T extends boolean = false> = UTR<MetadataUnion, "type", T>;
+export type MetadataMapper<T extends boolean = false> = UTR<
+  MetadataUnion,
+  "type",
+  T
+>;
 
-export type MetadataUnioned<T extends boolean = false> = MetadataMapper<T>[keyof MetadataMapper<T>];
+export type MetadataUnioned<T extends boolean = false> =
+  MetadataMapper<T>[keyof MetadataMapper<T>];
 
 export type MetadataTypeMap = {
   image_specs: ImageSpecs;
   doc_specs: DocSpecs;
 };
 
-export type MetadataMap<T extends boolean =false,S extends keyof MetadataMapper<T> = keyof MetadataMapper<T>> = {
+export type MetadataMap<
+  T extends boolean = false,
+  S extends keyof MetadataMapper<T> = keyof MetadataMapper<T>
+> = {
   [P in S]: MetadataMapper<T>[P];
 }[S];
 
