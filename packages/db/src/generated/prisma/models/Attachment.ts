@@ -90,6 +90,7 @@ export type AttachmentMinAggregateOutputType = {
   sseKmsKeyId: string | null
   s3LastModified: Date | null
   deletedAt: Date | null
+  allBlocksDeletedAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
   messageBlockId: string | null
@@ -147,6 +148,7 @@ export type AttachmentMaxAggregateOutputType = {
   sseKmsKeyId: string | null
   s3LastModified: Date | null
   deletedAt: Date | null
+  allBlocksDeletedAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
   messageBlockId: string | null
@@ -204,6 +206,7 @@ export type AttachmentCountAggregateOutputType = {
   sseKmsKeyId: number
   s3LastModified: number
   deletedAt: number
+  allBlocksDeletedAt: number
   createdAt: number
   updatedAt: number
   messageBlockId: number
@@ -277,6 +280,7 @@ export type AttachmentMinAggregateInputType = {
   sseKmsKeyId?: true
   s3LastModified?: true
   deletedAt?: true
+  allBlocksDeletedAt?: true
   createdAt?: true
   updatedAt?: true
   messageBlockId?: true
@@ -334,6 +338,7 @@ export type AttachmentMaxAggregateInputType = {
   sseKmsKeyId?: true
   s3LastModified?: true
   deletedAt?: true
+  allBlocksDeletedAt?: true
   createdAt?: true
   updatedAt?: true
   messageBlockId?: true
@@ -391,6 +396,7 @@ export type AttachmentCountAggregateInputType = {
   sseKmsKeyId?: true
   s3LastModified?: true
   deletedAt?: true
+  allBlocksDeletedAt?: true
   createdAt?: true
   updatedAt?: true
   messageBlockId?: true
@@ -535,6 +541,7 @@ export type AttachmentGroupByOutputType = {
   sseKmsKeyId: string | null
   s3LastModified: Date | null
   deletedAt: Date | null
+  allBlocksDeletedAt: Date | null
   createdAt: Date
   updatedAt: Date
   messageBlockId: string | null
@@ -615,6 +622,7 @@ export type AttachmentWhereInput = {
   sseKmsKeyId?: Prisma.StringNullableFilter<"Attachment"> | string | null
   s3LastModified?: Prisma.DateTimeNullableFilter<"Attachment"> | Date | string | null
   deletedAt?: Prisma.DateTimeNullableFilter<"Attachment"> | Date | string | null
+  allBlocksDeletedAt?: Prisma.DateTimeNullableFilter<"Attachment"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Attachment"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Attachment"> | Date | string
   messageBlockId?: Prisma.StringNullableFilter<"Attachment"> | string | null
@@ -704,6 +712,7 @@ export type AttachmentOrderByWithRelationInput = {
   sseKmsKeyId?: Prisma.SortOrderInput | Prisma.SortOrder
   s3LastModified?: Prisma.SortOrderInput | Prisma.SortOrder
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  allBlocksDeletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   messageBlockId?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -796,6 +805,7 @@ export type AttachmentWhereUniqueInput = Prisma.AtLeast<{
   sseKmsKeyId?: Prisma.StringNullableFilter<"Attachment"> | string | null
   s3LastModified?: Prisma.DateTimeNullableFilter<"Attachment"> | Date | string | null
   deletedAt?: Prisma.DateTimeNullableFilter<"Attachment"> | Date | string | null
+  allBlocksDeletedAt?: Prisma.DateTimeNullableFilter<"Attachment"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Attachment"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Attachment"> | Date | string
   messageBlockId?: Prisma.StringNullableFilter<"Attachment"> | string | null
@@ -885,6 +895,7 @@ export type AttachmentOrderByWithAggregationInput = {
   sseKmsKeyId?: Prisma.SortOrderInput | Prisma.SortOrder
   s3LastModified?: Prisma.SortOrderInput | Prisma.SortOrder
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  allBlocksDeletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   messageBlockId?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -950,6 +961,7 @@ export type AttachmentScalarWhereWithAggregatesInput = {
   sseKmsKeyId?: Prisma.StringNullableWithAggregatesFilter<"Attachment"> | string | null
   s3LastModified?: Prisma.DateTimeNullableWithAggregatesFilter<"Attachment"> | Date | string | null
   deletedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Attachment"> | Date | string | null
+  allBlocksDeletedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Attachment"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Attachment"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Attachment"> | Date | string
   messageBlockId?: Prisma.StringNullableWithAggregatesFilter<"Attachment"> | string | null
@@ -1004,6 +1016,7 @@ export type AttachmentCreateInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   parentAttachment?: Prisma.AttachmentCreateNestedOneWithoutChildAttachmentsInput
@@ -1090,6 +1103,7 @@ export type AttachmentUncheckedCreateInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   messageBlockId?: string | null
@@ -1170,6 +1184,7 @@ export type AttachmentUpdateInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   parentAttachment?: Prisma.AttachmentUpdateOneWithoutChildAttachmentsNestedInput
@@ -1256,6 +1271,7 @@ export type AttachmentUncheckedUpdateInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   messageBlockId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1339,6 +1355,7 @@ export type AttachmentCreateManyInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   messageBlockId?: string | null
@@ -1393,6 +1410,7 @@ export type AttachmentUpdateManyMutationInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1447,6 +1465,7 @@ export type AttachmentUncheckedUpdateManyInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   messageBlockId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1524,6 +1543,7 @@ export type AttachmentCountOrderByAggregateInput = {
   sseKmsKeyId?: Prisma.SortOrder
   s3LastModified?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
+  allBlocksDeletedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   messageBlockId?: Prisma.SortOrder
@@ -1588,6 +1608,7 @@ export type AttachmentMaxOrderByAggregateInput = {
   sseKmsKeyId?: Prisma.SortOrder
   s3LastModified?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
+  allBlocksDeletedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   messageBlockId?: Prisma.SortOrder
@@ -1645,6 +1666,7 @@ export type AttachmentMinOrderByAggregateInput = {
   sseKmsKeyId?: Prisma.SortOrder
   s3LastModified?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
+  allBlocksDeletedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   messageBlockId?: Prisma.SortOrder
@@ -1735,14 +1757,6 @@ export type EnumUploadMethodFieldUpdateOperationsInput = {
 
 export type EnumAssetTypeFieldUpdateOperationsInput = {
   set?: $Enums.AssetType
-}
-
-export type NullableFloatFieldUpdateOperationsInput = {
-  set?: number | null
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
 }
 
 export type NullableEnumCompatStatusFieldUpdateOperationsInput = {
@@ -2374,6 +2388,7 @@ export type AttachmentCreateWithoutAttBlocksInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   parentAttachment?: Prisma.AttachmentCreateNestedOneWithoutChildAttachmentsInput
@@ -2459,6 +2474,7 @@ export type AttachmentUncheckedCreateWithoutAttBlocksInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   messageBlockId?: string | null
@@ -2554,6 +2570,7 @@ export type AttachmentUpdateWithoutAttBlocksInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   parentAttachment?: Prisma.AttachmentUpdateOneWithoutChildAttachmentsNestedInput
@@ -2639,6 +2656,7 @@ export type AttachmentUncheckedUpdateWithoutAttBlocksInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   messageBlockId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2718,6 +2736,7 @@ export type AttachmentCreateWithoutChildAttachmentsInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   parentAttachment?: Prisma.AttachmentCreateNestedOneWithoutChildAttachmentsInput
@@ -2803,6 +2822,7 @@ export type AttachmentUncheckedCreateWithoutChildAttachmentsInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   messageBlockId?: string | null
@@ -2887,6 +2907,7 @@ export type AttachmentCreateWithoutParentAttachmentInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   childAttachments?: Prisma.AttachmentCreateNestedManyWithoutParentAttachmentInput
@@ -2972,6 +2993,7 @@ export type AttachmentUncheckedCreateWithoutParentAttachmentInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   messageBlockId?: string | null
@@ -3061,6 +3083,7 @@ export type AttachmentCreateWithoutDerivedAttachmentsInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   parentAttachment?: Prisma.AttachmentCreateNestedOneWithoutChildAttachmentsInput
@@ -3146,6 +3169,7 @@ export type AttachmentUncheckedCreateWithoutDerivedAttachmentsInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   messageBlockId?: string | null
@@ -3230,6 +3254,7 @@ export type AttachmentCreateWithoutRootAttachmentInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   parentAttachment?: Prisma.AttachmentCreateNestedOneWithoutChildAttachmentsInput
@@ -3315,6 +3340,7 @@ export type AttachmentUncheckedCreateWithoutRootAttachmentInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   messageBlockId?: string | null
@@ -3415,6 +3441,7 @@ export type AttachmentUpdateWithoutChildAttachmentsInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   parentAttachment?: Prisma.AttachmentUpdateOneWithoutChildAttachmentsNestedInput
@@ -3500,6 +3527,7 @@ export type AttachmentUncheckedUpdateWithoutChildAttachmentsInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   messageBlockId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3601,6 +3629,7 @@ export type AttachmentScalarWhereInput = {
   sseKmsKeyId?: Prisma.StringNullableFilter<"Attachment"> | string | null
   s3LastModified?: Prisma.DateTimeNullableFilter<"Attachment"> | Date | string | null
   deletedAt?: Prisma.DateTimeNullableFilter<"Attachment"> | Date | string | null
+  allBlocksDeletedAt?: Prisma.DateTimeNullableFilter<"Attachment"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Attachment"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Attachment"> | Date | string
   messageBlockId?: Prisma.StringNullableFilter<"Attachment"> | string | null
@@ -3666,6 +3695,7 @@ export type AttachmentUpdateWithoutDerivedAttachmentsInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   parentAttachment?: Prisma.AttachmentUpdateOneWithoutChildAttachmentsNestedInput
@@ -3751,6 +3781,7 @@ export type AttachmentUncheckedUpdateWithoutDerivedAttachmentsInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   messageBlockId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3846,6 +3877,7 @@ export type AttachmentCreateWithoutImageInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   parentAttachment?: Prisma.AttachmentCreateNestedOneWithoutChildAttachmentsInput
@@ -3931,6 +3963,7 @@ export type AttachmentUncheckedCreateWithoutImageInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   messageBlockId?: string | null
@@ -4026,6 +4059,7 @@ export type AttachmentUpdateWithoutImageInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   parentAttachment?: Prisma.AttachmentUpdateOneWithoutChildAttachmentsNestedInput
@@ -4111,6 +4145,7 @@ export type AttachmentUncheckedUpdateWithoutImageInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   messageBlockId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -4190,6 +4225,7 @@ export type AttachmentCreateWithoutOriginalImageInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   parentAttachment?: Prisma.AttachmentCreateNestedOneWithoutChildAttachmentsInput
@@ -4275,6 +4311,7 @@ export type AttachmentUncheckedCreateWithoutOriginalImageInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   messageBlockId?: string | null
@@ -4370,6 +4407,7 @@ export type AttachmentUpdateWithoutOriginalImageInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   parentAttachment?: Prisma.AttachmentUpdateOneWithoutChildAttachmentsNestedInput
@@ -4455,6 +4493,7 @@ export type AttachmentUncheckedUpdateWithoutOriginalImageInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   messageBlockId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -4534,6 +4573,7 @@ export type AttachmentCreateWithoutVideoInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   parentAttachment?: Prisma.AttachmentCreateNestedOneWithoutChildAttachmentsInput
@@ -4619,6 +4659,7 @@ export type AttachmentUncheckedCreateWithoutVideoInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   messageBlockId?: string | null
@@ -4714,6 +4755,7 @@ export type AttachmentUpdateWithoutVideoInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   parentAttachment?: Prisma.AttachmentUpdateOneWithoutChildAttachmentsNestedInput
@@ -4799,6 +4841,7 @@ export type AttachmentUncheckedUpdateWithoutVideoInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   messageBlockId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -4878,6 +4921,7 @@ export type AttachmentCreateWithoutOriginalVideoInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   parentAttachment?: Prisma.AttachmentCreateNestedOneWithoutChildAttachmentsInput
@@ -4963,6 +5007,7 @@ export type AttachmentUncheckedCreateWithoutOriginalVideoInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   messageBlockId?: string | null
@@ -5058,6 +5103,7 @@ export type AttachmentUpdateWithoutOriginalVideoInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   parentAttachment?: Prisma.AttachmentUpdateOneWithoutChildAttachmentsNestedInput
@@ -5143,6 +5189,7 @@ export type AttachmentUncheckedUpdateWithoutOriginalVideoInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   messageBlockId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -5222,6 +5269,7 @@ export type AttachmentCreateWithoutAudioInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   parentAttachment?: Prisma.AttachmentCreateNestedOneWithoutChildAttachmentsInput
@@ -5307,6 +5355,7 @@ export type AttachmentUncheckedCreateWithoutAudioInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   messageBlockId?: string | null
@@ -5402,6 +5451,7 @@ export type AttachmentUpdateWithoutAudioInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   parentAttachment?: Prisma.AttachmentUpdateOneWithoutChildAttachmentsNestedInput
@@ -5487,6 +5537,7 @@ export type AttachmentUncheckedUpdateWithoutAudioInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   messageBlockId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -5566,6 +5617,7 @@ export type AttachmentCreateWithoutOriginalAudioInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   parentAttachment?: Prisma.AttachmentCreateNestedOneWithoutChildAttachmentsInput
@@ -5651,6 +5703,7 @@ export type AttachmentUncheckedCreateWithoutOriginalAudioInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   messageBlockId?: string | null
@@ -5746,6 +5799,7 @@ export type AttachmentUpdateWithoutOriginalAudioInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   parentAttachment?: Prisma.AttachmentUpdateOneWithoutChildAttachmentsNestedInput
@@ -5831,6 +5885,7 @@ export type AttachmentUncheckedUpdateWithoutOriginalAudioInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   messageBlockId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -5910,6 +5965,7 @@ export type AttachmentCreateWithoutDocumentInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   parentAttachment?: Prisma.AttachmentCreateNestedOneWithoutChildAttachmentsInput
@@ -5995,6 +6051,7 @@ export type AttachmentUncheckedCreateWithoutDocumentInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   messageBlockId?: string | null
@@ -6090,6 +6147,7 @@ export type AttachmentUpdateWithoutDocumentInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   parentAttachment?: Prisma.AttachmentUpdateOneWithoutChildAttachmentsNestedInput
@@ -6175,6 +6233,7 @@ export type AttachmentUncheckedUpdateWithoutDocumentInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   messageBlockId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -6254,6 +6313,7 @@ export type AttachmentCreateWithoutOriginalDocumentInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   parentAttachment?: Prisma.AttachmentCreateNestedOneWithoutChildAttachmentsInput
@@ -6339,6 +6399,7 @@ export type AttachmentUncheckedCreateWithoutOriginalDocumentInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   messageBlockId?: string | null
@@ -6434,6 +6495,7 @@ export type AttachmentUpdateWithoutOriginalDocumentInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   parentAttachment?: Prisma.AttachmentUpdateOneWithoutChildAttachmentsNestedInput
@@ -6519,6 +6581,7 @@ export type AttachmentUncheckedUpdateWithoutOriginalDocumentInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   messageBlockId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -6598,6 +6661,7 @@ export type AttachmentCreateWithoutAudioRefsInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   parentAttachment?: Prisma.AttachmentCreateNestedOneWithoutChildAttachmentsInput
@@ -6683,6 +6747,7 @@ export type AttachmentUncheckedCreateWithoutAudioRefsInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   messageBlockId?: string | null
@@ -6778,6 +6843,7 @@ export type AttachmentUpdateWithoutAudioRefsInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   parentAttachment?: Prisma.AttachmentUpdateOneWithoutChildAttachmentsNestedInput
@@ -6863,6 +6929,7 @@ export type AttachmentUncheckedUpdateWithoutAudioRefsInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   messageBlockId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -6942,6 +7009,7 @@ export type AttachmentCreateWithoutAudioGenOutputInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   parentAttachment?: Prisma.AttachmentCreateNestedOneWithoutChildAttachmentsInput
@@ -7027,6 +7095,7 @@ export type AttachmentUncheckedCreateWithoutAudioGenOutputInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   messageBlockId?: string | null
@@ -7122,6 +7191,7 @@ export type AttachmentUpdateWithoutAudioGenOutputInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   parentAttachment?: Prisma.AttachmentUpdateOneWithoutChildAttachmentsNestedInput
@@ -7207,6 +7277,7 @@ export type AttachmentUncheckedUpdateWithoutAudioGenOutputInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   messageBlockId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -7286,6 +7357,7 @@ export type AttachmentCreateWithoutConversationInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   parentAttachment?: Prisma.AttachmentCreateNestedOneWithoutChildAttachmentsInput
@@ -7370,6 +7442,7 @@ export type AttachmentUncheckedCreateWithoutConversationInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   messageBlockId?: string | null
@@ -7476,6 +7549,7 @@ export type AttachmentCreateWithoutDocumentRefsInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   parentAttachment?: Prisma.AttachmentCreateNestedOneWithoutChildAttachmentsInput
@@ -7561,6 +7635,7 @@ export type AttachmentUncheckedCreateWithoutDocumentRefsInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   messageBlockId?: string | null
@@ -7656,6 +7731,7 @@ export type AttachmentUpdateWithoutDocumentRefsInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   parentAttachment?: Prisma.AttachmentUpdateOneWithoutChildAttachmentsNestedInput
@@ -7741,6 +7817,7 @@ export type AttachmentUncheckedUpdateWithoutDocumentRefsInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   messageBlockId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -7820,6 +7897,7 @@ export type AttachmentCreateWithoutImageRefsInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   parentAttachment?: Prisma.AttachmentCreateNestedOneWithoutChildAttachmentsInput
@@ -7905,6 +7983,7 @@ export type AttachmentUncheckedCreateWithoutImageRefsInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   messageBlockId?: string | null
@@ -8000,6 +8079,7 @@ export type AttachmentUpdateWithoutImageRefsInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   parentAttachment?: Prisma.AttachmentUpdateOneWithoutChildAttachmentsNestedInput
@@ -8085,6 +8165,7 @@ export type AttachmentUncheckedUpdateWithoutImageRefsInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   messageBlockId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -8164,6 +8245,7 @@ export type AttachmentCreateWithoutImageGenOutputInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   parentAttachment?: Prisma.AttachmentCreateNestedOneWithoutChildAttachmentsInput
@@ -8249,6 +8331,7 @@ export type AttachmentUncheckedCreateWithoutImageGenOutputInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   messageBlockId?: string | null
@@ -8344,6 +8427,7 @@ export type AttachmentUpdateWithoutImageGenOutputInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   parentAttachment?: Prisma.AttachmentUpdateOneWithoutChildAttachmentsNestedInput
@@ -8429,6 +8513,7 @@ export type AttachmentUncheckedUpdateWithoutImageGenOutputInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   messageBlockId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -8508,6 +8593,7 @@ export type AttachmentCreateWithoutInlineImageGenOutputInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   parentAttachment?: Prisma.AttachmentCreateNestedOneWithoutChildAttachmentsInput
@@ -8593,6 +8679,7 @@ export type AttachmentUncheckedCreateWithoutInlineImageGenOutputInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   messageBlockId?: string | null
@@ -8688,6 +8775,7 @@ export type AttachmentUpdateWithoutInlineImageGenOutputInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   parentAttachment?: Prisma.AttachmentUpdateOneWithoutChildAttachmentsNestedInput
@@ -8773,6 +8861,7 @@ export type AttachmentUncheckedUpdateWithoutInlineImageGenOutputInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   messageBlockId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -8852,6 +8941,7 @@ export type AttachmentCreateWithoutKeyframesInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   parentAttachment?: Prisma.AttachmentCreateNestedOneWithoutChildAttachmentsInput
@@ -8937,6 +9027,7 @@ export type AttachmentUncheckedCreateWithoutKeyframesInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   messageBlockId?: string | null
@@ -9032,6 +9123,7 @@ export type AttachmentUpdateWithoutKeyframesInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   parentAttachment?: Prisma.AttachmentUpdateOneWithoutChildAttachmentsNestedInput
@@ -9117,6 +9209,7 @@ export type AttachmentUncheckedUpdateWithoutKeyframesInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   messageBlockId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -9196,6 +9289,7 @@ export type AttachmentCreateWithoutMessageInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   parentAttachment?: Prisma.AttachmentCreateNestedOneWithoutChildAttachmentsInput
@@ -9280,6 +9374,7 @@ export type AttachmentUncheckedCreateWithoutMessageInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   messageBlockId?: string | null
@@ -9386,6 +9481,7 @@ export type AttachmentCreateWithoutMessageBlockInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   parentAttachment?: Prisma.AttachmentCreateNestedOneWithoutChildAttachmentsInput
@@ -9471,6 +9567,7 @@ export type AttachmentUncheckedCreateWithoutMessageBlockInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   parentAttachmentId?: string | null
@@ -9576,6 +9673,7 @@ export type AttachmentCreateWithoutPosterInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   parentAttachment?: Prisma.AttachmentCreateNestedOneWithoutChildAttachmentsInput
@@ -9661,6 +9759,7 @@ export type AttachmentUncheckedCreateWithoutPosterInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   messageBlockId?: string | null
@@ -9756,6 +9855,7 @@ export type AttachmentUpdateWithoutPosterInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   parentAttachment?: Prisma.AttachmentUpdateOneWithoutChildAttachmentsNestedInput
@@ -9841,6 +9941,7 @@ export type AttachmentUncheckedUpdateWithoutPosterInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   messageBlockId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -9920,6 +10021,7 @@ export type AttachmentCreateWithoutProviderLinksInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   parentAttachment?: Prisma.AttachmentCreateNestedOneWithoutChildAttachmentsInput
@@ -10005,6 +10107,7 @@ export type AttachmentUncheckedCreateWithoutProviderLinksInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   messageBlockId?: string | null
@@ -10100,6 +10203,7 @@ export type AttachmentUpdateWithoutProviderLinksInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   parentAttachment?: Prisma.AttachmentUpdateOneWithoutChildAttachmentsNestedInput
@@ -10185,6 +10289,7 @@ export type AttachmentUncheckedUpdateWithoutProviderLinksInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   messageBlockId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -10264,6 +10369,7 @@ export type AttachmentCreateWithoutProviderStoreDocsInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   parentAttachment?: Prisma.AttachmentCreateNestedOneWithoutChildAttachmentsInput
@@ -10349,6 +10455,7 @@ export type AttachmentUncheckedCreateWithoutProviderStoreDocsInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   messageBlockId?: string | null
@@ -10444,6 +10551,7 @@ export type AttachmentUpdateWithoutProviderStoreDocsInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   parentAttachment?: Prisma.AttachmentUpdateOneWithoutChildAttachmentsNestedInput
@@ -10529,6 +10637,7 @@ export type AttachmentUncheckedUpdateWithoutProviderStoreDocsInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   messageBlockId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -10608,6 +10717,7 @@ export type AttachmentCreateWithoutUserInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   parentAttachment?: Prisma.AttachmentCreateNestedOneWithoutChildAttachmentsInput
@@ -10692,6 +10802,7 @@ export type AttachmentUncheckedCreateWithoutUserInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   messageBlockId?: string | null
@@ -10798,6 +10909,7 @@ export type AttachmentCreateWithoutTtsJobInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   parentAttachment?: Prisma.AttachmentCreateNestedOneWithoutChildAttachmentsInput
@@ -10883,6 +10995,7 @@ export type AttachmentUncheckedCreateWithoutTtsJobInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   messageBlockId?: string | null
@@ -10978,6 +11091,7 @@ export type AttachmentUpdateWithoutTtsJobInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   parentAttachment?: Prisma.AttachmentUpdateOneWithoutChildAttachmentsNestedInput
@@ -11063,6 +11177,7 @@ export type AttachmentUncheckedUpdateWithoutTtsJobInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   messageBlockId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -11142,6 +11257,7 @@ export type AttachmentCreateWithoutUserStoreDocInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   parentAttachment?: Prisma.AttachmentCreateNestedOneWithoutChildAttachmentsInput
@@ -11227,6 +11343,7 @@ export type AttachmentUncheckedCreateWithoutUserStoreDocInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   messageBlockId?: string | null
@@ -11322,6 +11439,7 @@ export type AttachmentUpdateWithoutUserStoreDocInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   parentAttachment?: Prisma.AttachmentUpdateOneWithoutChildAttachmentsNestedInput
@@ -11407,6 +11525,7 @@ export type AttachmentUncheckedUpdateWithoutUserStoreDocInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   messageBlockId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -11486,6 +11605,7 @@ export type AttachmentCreateWithoutVideoRefsInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   parentAttachment?: Prisma.AttachmentCreateNestedOneWithoutChildAttachmentsInput
@@ -11571,6 +11691,7 @@ export type AttachmentUncheckedCreateWithoutVideoRefsInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   messageBlockId?: string | null
@@ -11666,6 +11787,7 @@ export type AttachmentUpdateWithoutVideoRefsInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   parentAttachment?: Prisma.AttachmentUpdateOneWithoutChildAttachmentsNestedInput
@@ -11751,6 +11873,7 @@ export type AttachmentUncheckedUpdateWithoutVideoRefsInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   messageBlockId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -11830,6 +11953,7 @@ export type AttachmentCreateWithoutVideoTrimInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   parentAttachment?: Prisma.AttachmentCreateNestedOneWithoutChildAttachmentsInput
@@ -11915,6 +12039,7 @@ export type AttachmentUncheckedCreateWithoutVideoTrimInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   messageBlockId?: string | null
@@ -12010,6 +12135,7 @@ export type AttachmentUpdateWithoutVideoTrimInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   parentAttachment?: Prisma.AttachmentUpdateOneWithoutChildAttachmentsNestedInput
@@ -12095,6 +12221,7 @@ export type AttachmentUncheckedUpdateWithoutVideoTrimInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   messageBlockId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -12174,6 +12301,7 @@ export type AttachmentCreateWithoutVideoGenOutputInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   parentAttachment?: Prisma.AttachmentCreateNestedOneWithoutChildAttachmentsInput
@@ -12259,6 +12387,7 @@ export type AttachmentUncheckedCreateWithoutVideoGenOutputInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   messageBlockId?: string | null
@@ -12354,6 +12483,7 @@ export type AttachmentUpdateWithoutVideoGenOutputInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   parentAttachment?: Prisma.AttachmentUpdateOneWithoutChildAttachmentsNestedInput
@@ -12439,6 +12569,7 @@ export type AttachmentUncheckedUpdateWithoutVideoGenOutputInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   messageBlockId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -12521,6 +12652,7 @@ export type AttachmentCreateManyParentAttachmentInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   messageBlockId?: string | null
@@ -12577,6 +12709,7 @@ export type AttachmentCreateManyRootAttachmentInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   messageBlockId?: string | null
@@ -12630,6 +12763,7 @@ export type AttachmentUpdateWithoutParentAttachmentInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   childAttachments?: Prisma.AttachmentUpdateManyWithoutParentAttachmentNestedInput
@@ -12715,6 +12849,7 @@ export type AttachmentUncheckedUpdateWithoutParentAttachmentInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   messageBlockId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -12797,6 +12932,7 @@ export type AttachmentUncheckedUpdateManyWithoutParentAttachmentInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   messageBlockId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -12850,6 +12986,7 @@ export type AttachmentUpdateWithoutRootAttachmentInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   parentAttachment?: Prisma.AttachmentUpdateOneWithoutChildAttachmentsNestedInput
@@ -12935,6 +13072,7 @@ export type AttachmentUncheckedUpdateWithoutRootAttachmentInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   messageBlockId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -13017,6 +13155,7 @@ export type AttachmentUncheckedUpdateManyWithoutRootAttachmentInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   messageBlockId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -13072,6 +13211,7 @@ export type AttachmentCreateManyConversationInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   messageBlockId?: string | null
@@ -13126,6 +13266,7 @@ export type AttachmentUpdateWithoutConversationInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   parentAttachment?: Prisma.AttachmentUpdateOneWithoutChildAttachmentsNestedInput
@@ -13210,6 +13351,7 @@ export type AttachmentUncheckedUpdateWithoutConversationInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   messageBlockId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -13292,6 +13434,7 @@ export type AttachmentUncheckedUpdateManyWithoutConversationInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   messageBlockId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -13348,6 +13491,7 @@ export type AttachmentCreateManyMessageInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   messageBlockId?: string | null
@@ -13402,6 +13546,7 @@ export type AttachmentUpdateWithoutMessageInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   parentAttachment?: Prisma.AttachmentUpdateOneWithoutChildAttachmentsNestedInput
@@ -13486,6 +13631,7 @@ export type AttachmentUncheckedUpdateWithoutMessageInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   messageBlockId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -13568,6 +13714,7 @@ export type AttachmentUncheckedUpdateManyWithoutMessageInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   messageBlockId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -13625,6 +13772,7 @@ export type AttachmentCreateManyMessageBlockInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   parentAttachmentId?: string | null
@@ -13678,6 +13826,7 @@ export type AttachmentUpdateWithoutMessageBlockInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   parentAttachment?: Prisma.AttachmentUpdateOneWithoutChildAttachmentsNestedInput
@@ -13763,6 +13912,7 @@ export type AttachmentUncheckedUpdateWithoutMessageBlockInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   parentAttachmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -13845,6 +13995,7 @@ export type AttachmentUncheckedUpdateManyWithoutMessageBlockInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   parentAttachmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -13900,6 +14051,7 @@ export type AttachmentCreateManyUserInput = {
   sseKmsKeyId?: string | null
   s3LastModified?: Date | string | null
   deletedAt?: Date | string | null
+  allBlocksDeletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   messageBlockId?: string | null
@@ -13954,6 +14106,7 @@ export type AttachmentUpdateWithoutUserInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   parentAttachment?: Prisma.AttachmentUpdateOneWithoutChildAttachmentsNestedInput
@@ -14038,6 +14191,7 @@ export type AttachmentUncheckedUpdateWithoutUserInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   messageBlockId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -14120,6 +14274,7 @@ export type AttachmentUncheckedUpdateManyWithoutUserInput = {
   sseKmsKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   messageBlockId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -14289,6 +14444,7 @@ export type AttachmentSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   sseKmsKeyId?: boolean
   s3LastModified?: boolean
   deletedAt?: boolean
+  allBlocksDeletedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   messageBlockId?: boolean
@@ -14379,6 +14535,7 @@ export type AttachmentSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   sseKmsKeyId?: boolean
   s3LastModified?: boolean
   deletedAt?: boolean
+  allBlocksDeletedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   messageBlockId?: boolean
@@ -14442,6 +14599,7 @@ export type AttachmentSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   sseKmsKeyId?: boolean
   s3LastModified?: boolean
   deletedAt?: boolean
+  allBlocksDeletedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   messageBlockId?: boolean
@@ -14505,6 +14663,7 @@ export type AttachmentSelectScalar = {
   sseKmsKeyId?: boolean
   s3LastModified?: boolean
   deletedAt?: boolean
+  allBlocksDeletedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   messageBlockId?: boolean
@@ -14512,7 +14671,7 @@ export type AttachmentSelectScalar = {
   rootAttachmentId?: boolean
 }
 
-export type AttachmentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "ordinal" | "conversationId" | "draftId" | "batchId" | "generationGroupId" | "seriesId" | "userId" | "messageId" | "s3ObjectId" | "origin" | "status" | "uploadMethod" | "assetType" | "uploadDuration" | "cdnUrl" | "publicUrl" | "sourceUrl" | "thumbnailKey" | "compatMime" | "compatExt" | "compatVersionId" | "compatKey" | "compatS3ObjectId" | "compatStatus" | "compatReadyAt" | "compatCdnUrl" | "compatFilename" | "compatSize" | "bucket" | "key" | "versionId" | "region" | "cacheControl" | "contentDisposition" | "contentEncoding" | "expiresAt" | "size" | "filename" | "ext" | "mime" | "etag" | "checksumAlgo" | "checksumSha256" | "storageClass" | "sseAlgorithm" | "sseKmsKeyId" | "s3LastModified" | "deletedAt" | "createdAt" | "updatedAt" | "messageBlockId" | "parentAttachmentId" | "rootAttachmentId", ExtArgs["result"]["attachment"]>
+export type AttachmentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "ordinal" | "conversationId" | "draftId" | "batchId" | "generationGroupId" | "seriesId" | "userId" | "messageId" | "s3ObjectId" | "origin" | "status" | "uploadMethod" | "assetType" | "uploadDuration" | "cdnUrl" | "publicUrl" | "sourceUrl" | "thumbnailKey" | "compatMime" | "compatExt" | "compatVersionId" | "compatKey" | "compatS3ObjectId" | "compatStatus" | "compatReadyAt" | "compatCdnUrl" | "compatFilename" | "compatSize" | "bucket" | "key" | "versionId" | "region" | "cacheControl" | "contentDisposition" | "contentEncoding" | "expiresAt" | "size" | "filename" | "ext" | "mime" | "etag" | "checksumAlgo" | "checksumSha256" | "storageClass" | "sseAlgorithm" | "sseKmsKeyId" | "s3LastModified" | "deletedAt" | "allBlocksDeletedAt" | "createdAt" | "updatedAt" | "messageBlockId" | "parentAttachmentId" | "rootAttachmentId", ExtArgs["result"]["attachment"]>
 export type AttachmentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   parentAttachment?: boolean | Prisma.Attachment$parentAttachmentArgs<ExtArgs>
   childAttachments?: boolean | Prisma.Attachment$childAttachmentsArgs<ExtArgs>
@@ -14654,6 +14813,7 @@ export type $AttachmentPayload<ExtArgs extends runtime.Types.Extensions.Internal
     sseKmsKeyId: string | null
     s3LastModified: Date | null
     deletedAt: Date | null
+    allBlocksDeletedAt: Date | null
     createdAt: Date
     updatedAt: Date
     messageBlockId: string | null
@@ -15169,6 +15329,7 @@ export interface AttachmentFieldRefs {
   readonly sseKmsKeyId: Prisma.FieldRef<"Attachment", 'String'>
   readonly s3LastModified: Prisma.FieldRef<"Attachment", 'DateTime'>
   readonly deletedAt: Prisma.FieldRef<"Attachment", 'DateTime'>
+  readonly allBlocksDeletedAt: Prisma.FieldRef<"Attachment", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"Attachment", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Attachment", 'DateTime'>
   readonly messageBlockId: Prisma.FieldRef<"Attachment", 'String'>

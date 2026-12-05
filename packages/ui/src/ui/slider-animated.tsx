@@ -38,34 +38,34 @@ export function ImageGenCostSlider({
   // };
 
   return (
-    <div className="space-y-2">
+    <div className="aic:space-y-2">
       <Slider.Root
-        className="relative flex h-5 w-full touch-none items-center select-none"
+        className="aic:relative aic:flex aic:h-5 aic:w-full aic:touch-none aic:items-center aic:select-none"
         onValueChange={setValue}
         value={value}
         defaultValue={[1]}
         min={min}
         max={max}
         step={1}>
-        <Slider.Track className="bg-muted-foreground relative h-0.75 grow rounded-full">
-          <Slider.Range className="bg-primary absolute h-full rounded-full" />
+        <Slider.Track className="aic:bg-muted-foreground aic:relative aic:h-0.75 aic:grow aic:rounded-full">
+          <Slider.Range className="aic:bg-primary aic:absolute aic:h-full aic:rounded-full" />
         </Slider.Track>
         <Slider.Thumb
-          className="bg-primary hover:bg-primary/90 focus:ring-primary focus:ring-offset-background block h-5 w-5 rounded-full focus:ring-2 focus:ring-offset-2 focus:outline-none"
+          className="aic:bg-primary aic:hover:bg-primary/90 aic:focus:ring-primary aic:focus:ring-offset-background aic:block aic:h-5 aic:w-5 aic:rounded-full aic:focus:ring-2 aic:focus:ring-offset-2 aic:focus:outline-none"
           aria-label="Image count">
-          <div className="absolute top-[calc(-100%-12px)] left-1/2 flex w-px -translate-x-1/2 items-center justify-center">
+          <div className="aic:absolute aic:top-[calc(-100%-12px)] aic:left-1/2 aic:flex aic:w-px aic:-translate-x-1/2 aic:items-center aic:justify-center">
             <AnimateNumber
               transition={{ duration: 0.2, ease: "easeOut" }}
               locales="en-US"
-              className="bg-background text-foreground block size-5 rounded px-2 py-1 text-sm font-medium focus:[box-shadow:0_0_0_2px_#9911ff] focus:outline-none"
+              className="aic:bg-background aic:text-foreground aic:block aic:size-5 aic:rounded aic:px-2 aic:py-1 aic:text-sm aic:font-medium aic:focus:[box-shadow:0_0_0_2px_#9911ff] aic:focus:outline-none"
               style={{ originX: 0.5, originY: 1.5, rotate: rotate.get() }}>
               {value as any}
             </AnimateNumber>
           </div>
         </Slider.Thumb>
       </Slider.Root>
-      <div className="text-muted-foreground flex items-center justify-between text-sm">
-        <span className="sr-only">Number of images</span>
+      <div className="aic:text-muted-foreground aic:flex aic:items-center aic:justify-between aic:text-sm">
+        <span className="aic:sr-only">Number of images</span>
         <AnimateNumber
           format={{
             minimumFractionDigits: 2,
@@ -73,7 +73,7 @@ export function ImageGenCostSlider({
             currency: "USD",
             style: "currency"
           }}
-          className={`font-mono font-[530] tracking-[-0.04em] tabular-nums [font-variation-settings:"opsz"_30,"wght"_530]`}
+          className={`aic:font-mono aic:font-[530] aic:tracking-[-0.04em] aic:tabular-nums aic:[font-variation-settings:"opsz"_30,"wght"_530]`}
           locales="en-US"
           transition={{
             visualDuration: 0.6,

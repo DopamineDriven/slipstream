@@ -10,20 +10,21 @@ import type {
   AIChatRequestImgGenFields,
   AIChatRequestVideoGenFields,
   AllModelsUnion,
-  AudioSingleton,
+  AudioMetadataSingleton,
   ClientContextWorkupProps,
   ConversationSingletonOneOff as ConversationSingleton,
   CTR,
-  DocumentSingleton,
+  DocumentMetadataSingleton,
   EventTypeMap,
-  ImageSingleton,
+  ImageMetadataSingleton,
   ImgMetadataEntity,
   LocalToolCapabilities,
   MessageSingleton,
   Provider,
+  Rm,
   RTC,
   S3StorageClass,
-  VideoSingleton
+  VideoMetadataSingleton
 } from "@slipstream/types";
 
 export type Include<T, U extends T> = Exclude<T, Exclude<T, U>>;
@@ -416,11 +417,11 @@ export type BigIntToCompatProps<T extends AiChatRequestType> =
       };
 
 export type UpdateAttachmentMetadata = {
-  img?: ImageSingleton | undefined;
-  doc?: DocumentSingleton | undefined;
-  audio: AudioSingleton | undefined;
-  video?: VideoSingleton | undefined;
-  type: "IMAGE" | "DOCUMENT" | "AUDIO" | "VIDEO";
+  img?: Rm<ImageMetadataSingleton, "createdAt" | "updatedAt"> | undefined;
+  doc?: Rm<DocumentMetadataSingleton, "createdAt" | "updatedAt"> | undefined;
+  audio?: Rm<AudioMetadataSingleton, "createdAt" | "updatedAt"> | undefined;
+  video?: Rm<VideoMetadataSingleton, "createdAt" | "updatedAt"> | undefined;
+  type?: "IMAGE" | "DOCUMENT" | "AUDIO" | "VIDEO";
 };
 
 export type UpdateAttachmentCompatProps = {

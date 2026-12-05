@@ -17,7 +17,7 @@
         "aicoalesce-og-img.png",
         "aicoalesce-twitter-img.png",
         "next-env.d.ts",
-        "eslint.config.ts",
+        "oxlint.config.ts",
         "postcss.config.ts",
         "next.config.ts"
       ]

@@ -9,11 +9,11 @@ import type {
   VideoService,
   WaveformOptions as VideoWaveformOptions
 } from "@d0paminedriven/videodown";
-import { Fs } from "@d0paminedriven/fs";
 import type { $Enums } from "@slipstream/db/node/generated/client";
 import { WAVEFORM_PEAK_SCALE } from "@slipstream/types";
+import { RangedSpecs } from "@/range/index.ts";
 
-export class ExtractService extends Fs {
+export class ExtractService extends RangedSpecs {
   constructor(
     public audiodown: AudioService,
     public videoDown: VideoService

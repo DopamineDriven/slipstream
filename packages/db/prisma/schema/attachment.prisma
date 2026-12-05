@@ -108,6 +108,7 @@ model Attachment {
   sseKmsKeyId        String?
   s3LastModified     DateTime? // from HeadObject
   deletedAt          DateTime? // soft deletes
+  allBlocksDeletedAt DateTime?
   createdAt          DateTime  @default(now())
   updatedAt          DateTime  @updatedAt
   messageBlockId     String?

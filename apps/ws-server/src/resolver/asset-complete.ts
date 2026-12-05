@@ -8,9 +8,21 @@ import type { WSServer } from "@/ws-server/index.ts";
 import type { ExpandedImgSpecs } from "@d0paminedriven/fs";
 import type { WebSocket } from "ws";
 import { ResolverAssetFetchService } from "@/resolver/asset-fetch.ts";
+import type { $Enums } from "@slipstream/db/node/generated/client";
 import type { S3Storage } from "@slipstream/storage-s3";
-import type { AttachmentSingleton, EventTypeMap } from "@slipstream/types";
+import type {
+  AttachmentSingleton,
+  AudioMetadataSingleton,
+  DocumentMetadataSingleton,
+  EventTypeMap,
+  ImageMetadataSingleton,
+  Rm,
+  VideoMetadataSingleton
+} from "@slipstream/types";
 
+export type UnwrapPromise<T> = T extends Promise<infer U> | PromiseLike<infer U>
+  ? U
+  : T;
 export class ResolverAssetCompleteService extends ResolverAssetFetchService {
   constructor(
     wsServer: WSServer,
@@ -113,6 +125,181 @@ export class ResolverAssetCompleteService extends ResolverAssetFetchService {
     }
   }
 
+  /** mimedown's extension for an image, to the ImageFormat it is stored as; any other image is "unknown" */
+  private get imageFormatByExt() {
+    return {
+      jpg: "jpeg",
+      png: "png",
+      gif: "gif",
+      webp: "webp",
+      avif: "avif",
+      heic: "heic",
+      heif: "heic",
+      apng: "apng",
+      bmp: "bmp",
+      tiff: "tiff",
+      ico: "ico",
+      jxl: "jxl",
+      jp2: "jp2",
+      jpx: "jpx",
+      jxr: "jxr",
+      jls: "jls",
+      svg: "svg",
+      raw: "raw"
+    } as const satisfies Record<string, $Enums.ImageFormat>;
+  }
+
+  private async getSpecs(
+    cdnUrl:
+      | `https://assets-dev.aicoalesce.com/${string}`
+      | `https://assets.aicoalesce.com/${string}`
+  ) {
+    const fileName = this.wsServer.prisma.getFileNameWithExt(cdnUrl);
+    const fsRemote = await this.wsServer.prisma.extractor.specs(cdnUrl, {
+      fileName
+    });
+    let x: UnwrapPromise<
+      ReturnType<typeof this.wsServer.prisma.extractor.specs>
+    > | null;
+    if (!fsRemote.ok) {
+      x = null;
+    } else {
+      x = fsRemote;
+    }
+    return x;
+  }
+
+  private async handleSpecs(
+    cdnUrl:
+      | `https://assets-dev.aicoalesce.com/${string}`
+      | `https://assets.aicoalesce.com/${string}`
+  ) {
+    const rt = await this.getSpecs(cdnUrl);
+    if (!rt) return null;
+    if (!rt?.ok) return null;
+    if (rt.specs.facts.type === "image") {
+      const i = rt.specs.facts.image;
+      return {
+        animated: i.animated,
+        aspectRatio: i.aspectRatio,
+        cameraMake: i.cameraMake,
+        cameraModel: i.cameraModel,
+        colorModel: i.colorModel,
+        colorSpace: i.colorSpace,
+        dominantColorHex: null,
+        exifDateTimeOriginal: i.exifDateTimeOriginal
+          ? new Date(i.exifDateTimeOriginal)
+          : null,
+        format:
+          Object.entries(this.imageFormatByExt).find(
+            ([ext]) => ext === rt.specs.ext
+          )?.[1] ?? "unknown",
+        frames: i.frames,
+        gpsLat: i.gpsLat,
+        gpsLon: i.gpsLon,
+        hasAlpha: i.hasAlpha,
+        height: i.height,
+        width: i.width,
+        iccProfile: i.iccProfile,
+        lensModel: i.lensModel,
+        orientation: i.orientation,
+        type: "IMAGE"
+      } satisfies Rm<
+        ImageMetadataSingleton,
+        "attachmentId" | "createdAt" | "updatedAt"
+      > & { type: "IMAGE" };
+    } else if (rt.specs.facts.type === "document") {
+      const d = rt.specs.facts.document;
+      return {
+        annotCount: d.annotCount ?? 0,
+        author: d.author,
+        encoding: null,
+        format: rt.specs.ext,
+        imageCount: d.imageCount ?? 0,
+        isEncrypted:
+          d.detail.type === "pdf" ? (d.detail.pdf.isEncrypted ?? false) : false,
+        isLinearized:
+          d.detail.type === "pdf"
+            ? (d.detail.pdf.isLinearized ?? false)
+            : false,
+        isSearchable:
+          d.detail.type === "pdf"
+            ? (d.detail.pdf.isSearchable ?? false)
+            : false,
+        keywords: d.keywords,
+        language: d.language,
+        lineCount: null,
+        pageCount: d.pageCount,
+        pageHeight: d.pageHeight,
+        pageWidth: d.pageWidth,
+        pageSizeUniform: d.pageSizeUniform,
+        paperSize: (d.paperSize as $Enums.PaperSize) ?? "UNKNOWN",
+        pdfVersion: d.detail.type === "pdf" ? d.detail.pdf.version : null,
+        subject: d.subject,
+        textPreview: d.textPreview,
+        title: d.title,
+        wordCount: d.wordCount,
+        type: "DOCUMENT"
+      } satisfies Rm<
+        DocumentMetadataSingleton,
+        "attachmentId" | "createdAt" | "updatedAt"
+      > & { type: "DOCUMENT" };
+    } else if (rt.specs.facts.type === "audio") {
+      const a = rt.specs.facts.audio;
+      return {
+        type: "AUDIO",
+        album: a.album,
+        artist: a.artist,
+        bitrate: a.bitrateKbps,
+        channels: a.channels,
+        codec: a.codec,
+        duration: a.durationMs ?? 0,
+        format: rt.specs.ext,
+        genre: a.genre,
+        sampleRate: a.sampleRate,
+        title: a.title,
+        year: a.year,
+        waveformPeaks: a.sound.ok
+          ? a.sound.envelope.map(
+              p => Math.round(Math.min(1, Math.max(0, p)) * 10_000) / 100
+            )
+          : [0]
+      } satisfies Rm<
+        AudioMetadataSingleton,
+        "attachmentId" | "createdAt" | "updatedAt"
+      > & { type: "AUDIO" };
+    } else if (rt.specs.facts.type === "video") {
+      const v = rt.specs.facts.video;
+      return {
+        type: "VIDEO",
+        aspectRatio: v.aspectRatio,
+        bitrate: v.bitrateKbps,
+        codec: v.codec,
+        duration: v.durationMs ?? 0,
+        format: rt.specs.ext,
+        frameRate: v.frameRate,
+        hasAudio: v.hasAudio,
+        height: v.height,
+        keyframeTimes: v.keyframeTimesMs,
+        orientation: null,
+        resolution: v.resolution,
+        rotation: v.rotation,
+        thumbnailCount: null,
+        waveformPeaks: v.sound.ok
+          ? v.sound.envelope.map(
+              p => Math.round(Math.min(1, Math.max(0, p)) * 10_000) / 100
+            )
+          : [0],
+        width: v.width
+      } satisfies Rm<
+        VideoMetadataSingleton,
+        "attachmentId" | "createdAt" | "updatedAt"
+      > & { type: "VIDEO" };
+    } else {
+      return { type: "UNKNOWN" } as const;
+    }
+  }
+
   protected async handleAssetUploadComplete(
     event: EventTypeMap["asset_upload_complete"],
     ws: WebSocket,
@@ -145,7 +332,7 @@ export class ResolverAssetCompleteService extends ResolverAssetFetchService {
         contentDisposition,
         contentType,
         etag: finalEtag,
-        expires: expires,
+        expires,
         s3ObjectId: finalS3ObjectId,
         extension,
         key: finalKey,
@@ -168,6 +355,54 @@ export class ResolverAssetCompleteService extends ResolverAssetFetchService {
         64 * 4096
       );
 
+      const spec = await this.handleSpecs(cdnUrl);
+
+      const metadata = spec
+        ? spec?.type === "IMAGE"
+          ? {
+              img: (({ type: _type, ...row }) => ({ attachmentId, ...row }))(
+                spec
+              ),
+              doc: undefined,
+              video: undefined,
+              type: spec.type,
+              audio: undefined
+            }
+          : spec?.type === "DOCUMENT"
+            ? {
+                img: undefined,
+                doc: (({ type: _type, ...row }) => ({ attachmentId, ...row }))(
+                  spec
+                ),
+                video: undefined,
+                type: spec.type,
+                audio: undefined
+              }
+            : spec?.type === "AUDIO"
+              ? {
+                  img: undefined,
+                  doc: undefined,
+                  video: undefined,
+                  type: spec.type,
+                  audio: (({ type: _type, ...row }) => ({
+                    attachmentId,
+                    ...row
+                  }))(spec)
+                }
+              : spec?.type === "VIDEO"
+                ? {
+                    img: undefined,
+                    doc: undefined,
+                    video: (({ type: _type, ...row }) => ({
+                      attachmentId,
+                      ...row
+                    }))(spec),
+                    type: spec.type,
+                    audio: undefined
+                  }
+                : {}
+        : {};
+
       const compatStatus = this.handleCompatStatus(specs, extension);
 
       const {
@@ -178,7 +413,9 @@ export class ResolverAssetCompleteService extends ResolverAssetFetchService {
       } = this.wsServer.prisma.urlParseNonCompat(cdnUrl);
 
       const filename = `${fileName}.${ext}`;
-      const s3ModDate = new Date(Number.parseInt(lastModified ?? timestamp));
+      const s3ModDate = new Date(
+        lastModified ?? Number.parseInt(timestamp, 10)
+      );
       const compatCdnUrl = compatStatus === "ALIASED" ? cdnUrl : undefined,
         compatExt = compatStatus === "ALIASED" ? ext : undefined,
         compatKey = compatStatus === "ALIASED" ? key : undefined,
@@ -226,103 +463,25 @@ export class ResolverAssetCompleteService extends ResolverAssetFetchService {
           mime: contentType,
           size: this.wsServer.prisma.toBigInt(size, bytesUploaded)
         },
-        metadata:
-          specs?.type === "IMAGE"
-            ? {
-                audio: undefined,
-                type: "IMAGE",
-                img: {
-                  attachmentId,
-                  animated: specs.animated,
-                  aspectRatio: specs.width / specs.height,
-                  cameraMake: null,
-                  cameraModel: null,
-                  colorSpace: specs.colorSpace,
-                  createdAt: new Date(Date.now()),
-                  updatedAt: new Date(Date.now()),
-                  lensModel: null,
-                  colorModel:
-                    specs.colorModel === "grayscale-alpha"
-                      ? "grayscale_alpha"
-                      : (specs.colorModel ?? null),
-                  iccProfile: specs.iccProfile,
-                  orientation: specs.orientation,
-                  dominantColorHex: null,
-                  exifDateTimeOriginal: specs.exifDateTimeOriginal
-                    ? new Date(specs.exifDateTimeOriginal)
-                    : null,
-                  format: specs.format !== "unknown" ? specs.format : "jpeg",
-                  frames: specs.frames,
-                  gpsLat: null,
-                  gpsLon: null,
-                  hasAlpha: specs.hasAlpha ?? false,
-                  width: specs.width,
-                  height: specs.height
-                },
-                doc: undefined
-              }
-            : specs.type === "DOCUMENT"
-              ? {
-                  type: "DOCUMENT",
-                  img: undefined,
-                  audio: undefined,
-                  doc: {
-                    attachmentId,
-                    author: specs.author ?? null,
-                    createdAt: specs.createdDate
-                      ? new Date(specs.createdDate)
-                      : new Date(Date.now()),
-                    updatedAt: specs.modifiedDate
-                      ? new Date(specs.modifiedDate)
-                      : new Date(Date.now()),
-                    encoding: specs.encoding ?? null,
-                    format: specs.format ?? ext,
-                    isEncrypted: specs.isEncrypted ?? false,
-                    isLinearized: specs.isLinearized ?? false,
-                    language: specs.language ?? null,
-                    subject: specs.subject ?? null,
-                    textPreview: specs.textPreview ?? null,
-                    title: null,
-                    isSearchable: specs.isSearchable ?? true,
-                    wordCount: specs.wordCount ?? null,
-                    lineCount: specs.lineCount ?? null,
-                    keywords: specs.keywords ? [...specs.keywords] : [],
-                    pageCount: specs.pageCount ?? null,
-                    pdfVersion: specs.pdfVersion ?? null
-                  }
-                }
-              : {
-                  img: undefined,
-                  doc: undefined,
-                  type: "AUDIO",
-                  audio: {
-                    duration: 0,
-                    format: cdnUrl.slice(cdnUrl.lastIndexOf(".") + 1),
-                    genre: null,
-                    sampleRate: null,
-                    title: null,
-                    updatedAt: new Date(Date.now()),
-                    waveformPeaks: [0],
-                    year: null,
-                    createdAt: new Date(Date.now()),
-                    album: null,
-                    artist: null,
-                    attachmentId,
-                    bitrate: null,
-                    channels: null,
-                    codec: cdnUrl.slice(cdnUrl.lastIndexOf(".") + 1)
-                  }
-                }
+        metadata
       });
 
       // registry write-through at finalize: a user upload has no generated
       // lineage, so the two gen relations are null by construction; the key
       // is the row's conversationId, or "new-chat" for an unbound upload
+
       const registryRow = {
         ...attachment,
         size: attachment.size ? Number(attachment.size) : null,
         imageGenOutput: null,
-        audioGenOutput: null
+        compatSize: attachment.compatSize
+          ? Number(attachment.compatSize)
+          : null,
+        audioGenOutput: null,
+        originalAudio: null,
+        originalDocument: null,
+        originalImage: null,
+        originalVideo: null
       } satisfies AttachmentSingleton<true>;
       const registryKey = this.wsServer.prisma.setRegistryAttachment(
         userId,
@@ -336,30 +495,48 @@ export class ResolverAssetCompleteService extends ResolverAssetFetchService {
         } satisfies EventTypeMap["hydrate_attachment_by_id_ack"])
       );
 
-      const meta = (
-        metadata?.type === "DOCUMENT"
+      const _meta = (
+        metadata.type === "IMAGE"
           ? {
-              duration,
-              extractedText: attachment.document
-                ? (attachment.document.textPreview ?? undefined)
-                : undefined,
-              filename: attachment.filename ?? "",
-              uploadedAt: attachment.updatedAt.toISOString()
+              ...metadata.img,
+              aspectRatio:
+                metadata.img.aspectRatio ??
+                metadata.img.width / metadata.img.height,
+              colorModel:
+                metadata.img.colorModel === "grayscale_alpha"
+                  ? "grayscale-alpha"
+                  : metadata.img.colorModel,
+              exifDateTimeOriginal: metadata.img.exifDateTimeOriginal
+                ? new Date(metadata.img.exifDateTimeOriginal).toISOString()
+                : null,
+              format: metadata.img.format as
+                | "apng"
+                | "avif"
+                | "bmp"
+                | "gif"
+                | "heic"
+                | "ico"
+                | "jpeg"
+                | "png"
+                | "svg"
+                | "tiff"
+                | "unknown"
+                | "webp",
+              type: "IMAGE"
             }
-          : metadata?.type === "IMAGE"
-            ? {
-                duration: duration,
-                dimensions: attachment.image
-                  ? {
-                      width: attachment.image.width,
-                      height: attachment.image.height
-                    }
-                  : undefined,
-                filename: attachment.filename ?? "",
-                uploadDuration: duration,
-                uploadedAt: attachment.updatedAt.toISOString()
-              }
-            : undefined
+          : metadata.type === "AUDIO"
+            ? { ...metadata.audio, type: "AUDIO" }
+            : metadata.type === "DOCUMENT"
+              ? {
+                  type: "DOCUMENT",
+                  ...metadata.doc,
+                  mimeType: contentType ?? null,
+                  modifiedDate: null,
+                  createdDate: null
+                }
+              : metadata.type === "VIDEO"
+                ? { ...metadata.video, type: "VIDEO" }
+                : undefined
       ) satisfies EventTypeMap["asset_ready"]["metadata"];
 
       const assetReady = {
@@ -371,13 +548,49 @@ export class ResolverAssetCompleteService extends ResolverAssetFetchService {
         s3ObjectId: finalS3ObjectId,
         batchId,
         draftId,
-        metadata: meta,
-        mime:
-          attachment.mime ??
-          contentType ??
-          (metadata?.type === "IMAGE" || metadata?.type === "DOCUMENT"
-            ? this.wsServer.prisma.extToContentType(metadata)
-            : ""),
+        metadata:
+          metadata.type === "IMAGE"
+            ? {
+                ...metadata.img,
+                aspectRatio:
+                  metadata.img.aspectRatio ??
+                  metadata.img.width / metadata.img.height,
+                colorModel:
+                  metadata.img.colorModel === "grayscale_alpha"
+                    ? "grayscale-alpha"
+                    : metadata.img.colorModel,
+                exifDateTimeOriginal: metadata.img.exifDateTimeOriginal
+                  ? new Date(metadata.img.exifDateTimeOriginal).toISOString()
+                  : null,
+                format: metadata.img.format as
+                  | "apng"
+                  | "avif"
+                  | "bmp"
+                  | "gif"
+                  | "heic"
+                  | "ico"
+                  | "jpeg"
+                  | "png"
+                  | "svg"
+                  | "tiff"
+                  | "unknown"
+                  | "webp",
+                type: "IMAGE"
+              }
+            : metadata.type === "AUDIO"
+              ? { ...metadata.audio, type: "AUDIO" }
+              : metadata.type === "DOCUMENT"
+                ? {
+                    type: "DOCUMENT",
+                    ...metadata.doc,
+                    mimeType: contentType ?? null,
+                    modifiedDate: null,
+                    createdDate: null
+                  }
+                : metadata.type === "VIDEO"
+                  ? { ...metadata.video, type: "VIDEO" }
+                  : undefined,
+        mime: attachment.mime ?? contentType ?? "",
         origin: attachment.origin,
         size:
           this.wsServer.prisma.fromBigInt(attachment.size) ??

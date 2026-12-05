@@ -22,7 +22,7 @@ function BaseCommand({
     <CommandPrimitive
       data-slot="command"
       className={cn(
-        "bg-popover text-popover-foreground flex size-full flex-col overflow-hidden rounded-xl! p-1",
+        "aic:bg-popover aic:text-popover-foreground aic:flex aic:size-full aic:flex-col aic:overflow-hidden aic:rounded-xl! aic:p-1",
         className
       )}
       {...props}
@@ -46,13 +46,13 @@ function BaseCommandDialog({
 }) {
   return (
     <BaseDialog {...props}>
-      <BaseDialogHeader className="sr-only">
+      <BaseDialogHeader className="aic:sr-only">
         <BaseDialogTitle>{title}</BaseDialogTitle>
         <BaseDialogDescription>{description}</BaseDialogDescription>
       </BaseDialogHeader>
       <BaseDialogContent
         className={cn(
-          "top-1/3 translate-y-0 overflow-hidden rounded-xl! p-0",
+          "aic:top-1/3 aic:translate-y-0 aic:overflow-hidden aic:rounded-xl! aic:p-0",
           className
         )}
         showCloseButton={showCloseButton}>
@@ -67,18 +67,18 @@ function BaseCommandInput({
   ...props
 }: ComponentPropsWithRef<typeof CommandPrimitive.Input>) {
   return (
-    <div data-slot="command-input-wrapper" className="p-1 pb-0">
-      <BaseInputGroup className="border-input/30 bg-input/30 h-8! rounded-lg! shadow-none! *:data-[slot=input-group-addon]:pl-2!">
+    <div data-slot="command-input-wrapper" className="aic:p-1 aic:pb-0">
+      <BaseInputGroup className="aic:border-input/30 aic:bg-input/30 aic:h-8! aic:rounded-lg! aic:shadow-none! aic:*:data-[slot=input-group-addon]:pl-2!">
         <CommandPrimitive.Input
           data-slot="command-input"
           className={cn(
-            "w-full text-sm outline-hidden disabled:cursor-not-allowed disabled:opacity-50",
+            "aic:w-full aic:text-sm aic:outline-hidden aic:disabled:cursor-not-allowed aic:disabled:opacity-50",
             className
           )}
           {...props}
         />
         <BaseInputGroupAddon>
-          <Search className="size-4 shrink-0 opacity-50" />
+          <Search className="aic:size-4 aic:shrink-0 aic:opacity-50" />
         </BaseInputGroupAddon>
       </BaseInputGroup>
     </div>
@@ -93,7 +93,7 @@ function BaseCommandList({
     <CommandPrimitive.List
       data-slot="command-list"
       className={cn(
-        "no-scrollbar max-h-72 scroll-py-1 overflow-x-hidden overflow-y-auto outline-none",
+        "aic:no-scrollbar aic:max-h-72 aic:scroll-py-1 aic:overflow-x-hidden aic:overflow-y-auto aic:outline-none",
         className
       )}
       {...props}
@@ -108,7 +108,7 @@ function BaseCommandEmpty({
   return (
     <CommandPrimitive.Empty
       data-slot="command-empty"
-      className={cn("py-6 text-center text-sm", className)}
+      className={cn("aic:py-6 aic:text-center aic:text-sm", className)}
       {...props}
     />
   );
@@ -122,7 +122,7 @@ function BaseCommandGroup({
     <CommandPrimitive.Group
       data-slot="command-group"
       className={cn(
-        "text-foreground **:[[cmdk-group-heading]]:text-muted-foreground overflow-hidden p-1 **:[[cmdk-group-heading]]:px-2 **:[[cmdk-group-heading]]:py-1.5 **:[[cmdk-group-heading]]:text-xs **:[[cmdk-group-heading]]:font-medium",
+        "aic:text-foreground aic:**:[[cmdk-group-heading]]:text-muted-foreground aic:overflow-hidden aic:p-1 aic:**:[[cmdk-group-heading]]:px-2 aic:**:[[cmdk-group-heading]]:py-1.5 aic:**:[[cmdk-group-heading]]:text-xs aic:**:[[cmdk-group-heading]]:font-medium",
         className
       )}
       {...props}
@@ -137,7 +137,7 @@ function BaseCommandSeparator({
   return (
     <CommandPrimitive.Separator
       data-slot="command-separator"
-      className={cn("bg-border -mx-1 h-px", className)}
+      className={cn("aic:bg-border aic:-mx-1 aic:h-px", className)}
       {...props}
     />
   );
@@ -152,12 +152,12 @@ function BaseCommandItem({
     <CommandPrimitive.Item
       data-slot="command-item"
       className={cn(
-        "group/command-item data-selected:bg-muted data-selected:text-foreground data-selected:*:[svg]:text-foreground relative flex cursor-default items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-hidden select-none in-data-[slot=dialog-content]:rounded-lg! data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "aic:group/command-item aic:data-selected:bg-muted aic:data-selected:text-foreground aic:data-selected:*:[svg]:text-foreground aic:relative aic:flex aic:cursor-default aic:items-center aic:gap-2 aic:rounded-sm aic:px-2 aic:py-1.5 aic:text-sm aic:outline-hidden aic:select-none aic:in-data-[slot=dialog-content]:rounded-lg! aic:data-[disabled=true]:pointer-events-none aic:data-[disabled=true]:opacity-50 aic:svg:pointer-events-none aic:svg:shrink-0 aic:[&_svg:not([class*='size-'])]:size-4",
         className
       )}
       {...props}>
       {children}
-      <Check className="ml-auto opacity-0 group-has-data-[slot=command-shortcut]/command-item:hidden group-data-[checked=true]/command-item:opacity-100" />
+      <Check className="aic:ml-auto aic:opacity-0 aic:group-has-data-[slot=command-shortcut]/command-item:hidden aic:group-data-[checked=true]/command-item:opacity-100" />
     </CommandPrimitive.Item>
   );
 }
@@ -170,7 +170,7 @@ function BaseCommandShortcut({
     <span
       data-slot="command-shortcut"
       className={cn(
-        "text-muted-foreground group-data-selected/command-item:text-foreground ml-auto text-xs tracking-widest",
+        "aic:text-muted-foreground aic:group-data-selected/command-item:text-foreground aic:ml-auto aic:text-xs aic:tracking-widest",
         className
       )}
       {...props}

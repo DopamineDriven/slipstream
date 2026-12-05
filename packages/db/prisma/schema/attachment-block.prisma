@@ -26,11 +26,14 @@ model AttachmentBlock {
   contentDisposition String?
   s3LastModified     DateTime?
   readyAt            DateTime?
+  sourceUrl          String?
+  uploadDuration     Float?
   // delta 3: publicUrl storageClass contentEncoding sseAlgorithm sseKmsKeyId expiresAt
   //          carried only if the census in §7 finds them set
 
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  deletedAt DateTime?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
 
   attachment Attachment @relation("AttachmentBlocks", fields: [attachmentId], references: [id], onDelete: Cascade)
   image      Image?

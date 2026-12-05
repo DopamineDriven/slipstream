@@ -48,6 +48,7 @@ export class AnthropicBaseService {
        * Avoid paying the prompt-cache cost twice when you retry a refused Claude Fable 5 request on another model.
        * https://platform.claude.com/docs/en/build-with-claude/fallback-credit
        */
+      case "claude-fable-5-2":
       case "claude-haiku-5-5":
       case "claude-sonnet-5-5":
       case "claude-opus-5-5":
@@ -97,24 +98,6 @@ export class AnthropicBaseService {
           ] satisfies Anthropic.Beta.AnthropicBeta[];
         }
       }
-      case "claude-sonnet-4-5-20250929": {
-        if (withLocalStore) {
-          return [
-            "advanced-tool-use-2025-11-20",
-            "files-api-2025-04-14",
-            "extended-cache-ttl-2025-04-11",
-            "web-fetch-2025-09-10",
-            "code-execution-2025-08-25"
-          ] satisfies Anthropic.Beta.AnthropicBeta[];
-        } else {
-          return [
-            "files-api-2025-04-14",
-            "extended-cache-ttl-2025-04-11",
-            "web-fetch-2025-09-10",
-            "code-execution-2025-08-25"
-          ] satisfies Anthropic.Beta.AnthropicBeta[];
-        }
-      }
       case "claude-haiku-4-5-20251001": {
         return [
           "files-api-2025-04-14",
@@ -126,6 +109,7 @@ export class AnthropicBaseService {
   }
 
   protected outputTokenCeilingByModel = {
+    "claude-fable-5-2": 128000,
     "claude-haiku-5-5": 128000,
     "claude-sonnet-5-5": 128000,
     "claude-opus-5-5": 128000,
@@ -138,11 +122,11 @@ export class AnthropicBaseService {
     "claude-sonnet-4-6": 128000,
     "claude-opus-4-6": 128000,
     "claude-opus-4-5-20251101": 64000,
-    "claude-haiku-4-5-20251001": 64000,
-    "claude-sonnet-4-5-20250929": 64000
+    "claude-haiku-4-5-20251001": 64000
   } as const;
 
   protected inputTokenCeilingByModel = {
+    "claude-fable-5-2": 1000000,
     "claude-haiku-5-5": 1000000,
     "claude-sonnet-5-5": 1000000,
     "claude-opus-5-5": 1000000,
@@ -154,7 +138,6 @@ export class AnthropicBaseService {
     "claude-opus-4-7": 1000000,
     "claude-sonnet-4-6": 1000000,
     "claude-opus-4-6": 1000000,
-    "claude-sonnet-4-5-20250929": 200000,
     "claude-opus-4-5-20251101": 200000,
     "claude-haiku-4-5-20251001": 200000
   } as const;

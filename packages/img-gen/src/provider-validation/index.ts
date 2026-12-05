@@ -1,10 +1,8 @@
 import type {
   AllModelsUnion,
   BaseNanoBananaOutputAR,
-  BaseOpenAISize,
   GeminiImageQuality,
   GeminiImgGenModels,
-  GetModelUtilRT,
   GoogleImgSizeQualityOpts,
   GoogleSafetyFilterLevel,
   GPTImage2Size,
@@ -47,10 +45,13 @@ export type AllNonImgGenCapableUnion = Exclude<
   AllImgGenCapableModelUnion
 >;
 export type OutputQualityRT =
-OpenAIGptImage2Point5Quality | GrokQualityAnd2Resolution |GeminiImageQuality['gemini-3.1-flash-image-preview']
+  | OpenAIGptImage2Point5Quality
+  | GrokQualityAnd2Resolution
+  | GeminiImageQuality["gemini-3.1-flash-image-preview"]
   | undefined;
 
-export type OutputSizeRT = GPTImage2Size | NanoBanana2OutputAR | GrokImagine2ARUnion | undefined;
+export type OutputSizeRT =
+  GPTImage2Size | NanoBanana2OutputAR | GrokImagine2ARUnion | undefined;
 
 export type ModelToAspectRatioOpts<T extends AllModelsUnion> =
   T extends AllNonImgGenCapableUnion
@@ -73,25 +74,16 @@ export type ModelToAspectRatioOpts<T extends AllModelsUnion> =
                   | "gemini-3.1-flash-lite-image"
                 >
               ? BaseNanoBananaOutputAR
-              : T extends "gpt-image-1-mini" | "gpt-image-1" | "gpt-image-1.5"
-                ? BaseOpenAISize
-                : T extends Exclude<
-                      OpenAIImgCapableModels,
-                      "gpt-image-1-mini" | "gpt-image-1" | "gpt-image-1.5"
-                    >
-                  ? GPTImage2Size
-                  : never;
+              : T extends OpenAIImgCapableModels
+                ? GPTImage2Size
+                : never;
 
 export type ModelToQuality<T extends AllModelsUnion> =
   T extends AllNonImgGenCapableUnion
     ? undefined
-    : T extends
-          "gpt-image-1-mini" | "gpt-image-1" | "gpt-image-1.5" | "gpt-image-2"
+    : T extends "gpt-image-2"
       ? OpenAIBaseQuality
-      : T extends Exclude<
-            OpenAIImgCapableModels,
-            "gpt-image-1-mini" | "gpt-image-1" | "gpt-image-1.5" | "gpt-image-2"
-          >
+      : T extends Exclude<OpenAIImgCapableModels, "gpt-image-2">
         ? OpenAIGptImage2Point5Quality
         : T extends "grok-imagine-image"
           ? GrokResolutionBase
@@ -110,11 +102,13 @@ export type ModelToQuality<T extends AllModelsUnion> =
                         | "deep-research-preview-04-2026"
                     ? GeminiImageQuality[T]
                     : undefined;
-
+export type GPTImage2dot6 = "gpt-image-2.6-sunburst" | "gpt-image-2.6-flare";
 export type ModelToOutputFormatOpts<Q extends AllModelsUnion> =
-  Q extends OpenAIImgCapableModels
-    ? "png" | "jpeg" | "webp" | undefined
-    : undefined;
+  Q extends GPTImage2dot6
+    ? "png" | "jpeg" | "webp" | "gif" | "svg" | undefined
+    : Q extends OpenAIImgCapableModels
+      ? "png" | "jpeg" | "webp" | undefined
+      : undefined;
 
 export type BackgroundFormattingOpts = {
   background?: "auto" | "transparent" | "opaque";
@@ -139,11 +133,7 @@ export class ProviderValidation {
   }
 
   public grokImagineImgGenModel(m: string) {
-    return (
-      m === "grok-imagine-image" ||
-      m === "grok-imagine-image-quality" ||
-      m === "grok-imagine-image-2.0"
-    );
+    return m === "grok-imagine-image" || m === "grok-imagine-image-2.0";
   }
 
   public grokFacilitatingImgGenModel(model: string) {
@@ -154,12 +144,6 @@ export class ProviderValidation {
     return m === "muse-image-1.0";
   }
 
-  public baseOpenAIGptImgModel(m: string) {
-    return (
-      m === "gpt-image-1" || m === "gpt-image-1-mini" || m === "gpt-image-1.5"
-    );
-  }
-
   public gptImg2Model(m: string) {
     return m === "gpt-image-2";
   }
@@ -167,10 +151,13 @@ export class ProviderValidation {
   public gptImg2dot5Model(m: string) {
     return m === "gpt-image-2.5-flare" || m === "gpt-image-2.5-sunburst";
   }
+  public gptImg2dot6Model(m: string) {
+    return m === "gpt-image-2.6-flare" || m === "gpt-image-2.6-sunburst";
+  }
 
   public openAIGptImgModel(m: string) {
     return (
-      this.baseOpenAIGptImgModel(m) ||
+      this.gptImg2dot6Model(m) ||
       this.gptImg2Model(m) ||
       this.gptImg2dot5Model(m)
     );
@@ -178,15 +165,13 @@ export class ProviderValidation {
   public isPureImageGenModel(m: string) {
     return (
       m === "muse-image-1.0" ||
-      m === "grok-imagine-image-quality" ||
       m === "grok-imagine-image-2.0" ||
       m === "grok-imagine-image" ||
       m === "gpt-image-2.5-sunburst" ||
       m === "gpt-image-2.5-flare" ||
       m === "gpt-image-2" ||
-      m === "gpt-image-1.5" ||
-      m === "gpt-image-1" ||
-      m === "gpt-image-1-mini" ||
+      m === "gpt-image-2.6-flare" ||
+      m === "gpt-image-2.6-sunburst" ||
       m === "gemini-nano-banana-2.1" ||
       m === "gemini-2.5-flash-image" ||
       m === "gemini-3-pro-image-preview" ||
@@ -200,6 +185,10 @@ export class ProviderValidation {
       this.isPureImageGenModel(m) ||
       m === "grok-2-image-1212" ||
       m === "grok-imagine-image-pro" ||
+      m === "grok-imagine-image-quality" ||
+      m === "gpt-image-1" ||
+      m === "gpt-image-1.5" ||
+      m === "gpt-image-1-mini" ||
       m === "dall-e-2" ||
       m === "dall-e-3"
     );
@@ -213,6 +202,8 @@ export class ProviderValidation {
       "grok-imagine-image": "Grok Imagine Image",
       "grok-2-image-1212": "Grok-2 Image 1212",
       "muse-image-1.0": "Muse Image 1.0",
+      "gpt-image-2.6-sunburst": "GPT-Image-2.6 Sunburst",
+      "gpt-image-2.6-flare": "GPT-Image-2.6 Flare",
       "gpt-image-2.5-sunburst": "GPT-Image-2.5 Sunburst",
       "gpt-image-2.5-flare": "GPT-Image-2.5 Flare",
       "gpt-image-1": "GPT-Image-1",
@@ -229,34 +220,39 @@ export class ProviderValidation {
     } as const;
   }
 
-  public openAIFacilitatingImgGenModel(model: string) {
+  public openAIFacilitatingImgGenModel(s: string) {
     return (
-      model === "gpt-6.1-sol" ||
-      model === "gpt-6-sol" ||
-      model === "gpt-6-luna" ||
-      model === "gpt-6-astra" ||
-      model === "gpt-5.6-sol" ||
-      model === "gpt-5.6-terra" ||
-      model === "gpt-5.6-luna" ||
-      model === "gpt-5.5" ||
-      model === "gpt-5.5-pro" ||
-      model === "gpt-5.4" ||
-      model === "gpt-5.4-mini" ||
-      model === "gpt-5.4-nano" ||
-      model === "gpt-5.4-pro" ||
-      model === "gpt-4.1" ||
-      model === "gpt-4.1-mini" ||
-      model === "gpt-4.1-nano" ||
-      model === "gpt-5" ||
-      model === "gpt-5-mini" ||
-      model === "gpt-5-nano" ||
-      model === "gpt-5-pro" ||
-      model === "gpt-4o" ||
-      model === "gpt-4o-mini" ||
-      model === "o3" ||
-      model === "gpt-5.1" ||
-      model === "gpt-5.2-pro" ||
-      model === "gpt-5.2"
+      s === "gpt-6.2-astra" ||
+      s === "gpt-6.2-astra-healthcare" ||
+      s === "gpt-6.2-sol" ||
+      s === "gpt-6.2-sol-healthcare" ||
+      s === "gpt-6.1-sol" ||
+      s === "gpt-6.1-sol-healthcare" ||
+      s === "gpt-6.1-terra" ||
+      s === "gpt-6-astra" ||
+      s === "gpt-6-astra-healthcare" ||
+      s === "gpt-6-sol" ||
+      s === "gpt-6-luna" ||
+      s === "gpt-5.6-sol" ||
+      s === "gpt-5.6-terra" ||
+      s === "gpt-5.6-luna" ||
+      s === "gpt-5.5" ||
+      s === "gpt-5.5-pro" ||
+      s === "gpt-5.4" ||
+      s === "gpt-5.4-pro" ||
+      s === "gpt-5.4-mini" ||
+      s === "gpt-5.4-nano" ||
+      s === "gpt-5.2" ||
+      s === "gpt-5.2-pro" ||
+      s === "gpt-5.1" ||
+      s === "gpt-5" ||
+      s === "gpt-5-pro" ||
+      s === "gpt-5-mini" ||
+      s === "gpt-5-nano" ||
+      s === "gpt-4.1" ||
+      s === "gpt-4.1-mini" ||
+      s === "gpt-4o" ||
+      s === "gpt-4o-mini"
     );
   }
   public openAIImgGenCapable(model: string) {
@@ -306,7 +302,7 @@ export class ProviderValidation {
   }
 
   public isImgGenCapableModel<const V extends string = string>(
-    model = "gpt-6.1-sol" as V
+    model = "gpt-6.2-sol" as V
   ) {
     if (this.imgGenCapableModel(model)) return true;
     else return false;
@@ -355,7 +351,7 @@ export class ProviderValidation {
     data?: { n?: number }
   ): undefined;
   public handleImgGenCount(
-    model: AllModelsUnion = "gpt-6.1-sol",
+    model: AllModelsUnion = "gpt-6.2-sol",
     data?: { n?: number }
   ) {
     if (this.grokImgGenCapable(model)) {
@@ -389,7 +385,7 @@ export class ProviderValidation {
     return format === "image/png" || format === "image/jpeg";
   }
   public isValidOpenAIOutputFormat(f: string) {
-    return f === "png" || f === "jpeg" || f === "webp";
+    return f === "png" || f === "jpeg" || f === "webp" || f==="gif" || f==="svg";
   }
   public isValidOpenAIBg(b: string) {
     return b === "auto" || b === "transparent" || b === "opaque";
@@ -409,6 +405,7 @@ export class ProviderValidation {
         return f;
       } else return "webp" as const;
     }
+
     if (!this.openAIImgGenCapable(m)) return;
     if (f && this.isValidOpenAIOutputFormat(f)) {
       return f;
@@ -422,7 +419,7 @@ export class ProviderValidation {
     model?: string,
     data?: {
       background?: "transparent" | "opaque" | "auto";
-      format?: "png" | "jpeg" | "webp";
+      format?: "png" | "jpeg" | "webp" | "svg" | "gif";
     }
   ) {
     if (!model) return;
@@ -432,27 +429,6 @@ export class ProviderValidation {
     if (data?.background && this.isValidOpenAIBg(data.background))
       return data.background;
     else return "auto";
-  }
-
-  /**
-   * **gpt-image-1 and gpt-image-1.5 only and gpt-image-2 **
-   */
-  public handleInputFidelity(
-    provider: Provider,
-    model?: GetModelUtilRT<typeof provider>,
-    data?: {
-      input_fidelity?: "low" | "high" | (string & {}) | null;
-    }
-  ) {
-    if (!model) return;
-    if (!this.openAIImgGenCapable(model)) return;
-    if (!(model === "gpt-image-1" || model === "gpt-image-1.5")) return;
-
-    const d = data?.input_fidelity;
-
-    if (d && /^(low|high)$/gm.test(d)) {
-      return d;
-    } else return "high";
   }
 
   public handleImgGenCompression(
@@ -768,7 +744,6 @@ export class ProviderValidation {
     } else if (this.grokImgGenCapable(m)) {
       if (
         m === "grok-imagine-image-2.0" ||
-        m === "grok-imagine-image-quality" ||
         m === "grok-4.6" ||
         m === "grok-4.7"
       ) {
@@ -780,11 +755,7 @@ export class ProviderValidation {
         else return "1k";
       }
     } else if (this.openAIImgGenCapable(m)) {
-      if (
-        (this.baseOpenAIGptImgModel(m) || this.gptImg2Model(m)) &&
-        q &&
-        this.isValidOpenAIQuality(q)
-      ) {
+      if (this.gptImg2Model(m) && q && this.isValidOpenAIQuality(q)) {
         return q;
       } else if (q && this.isValidGpt2Dot5OutputQuality(q)) {
         return q;
@@ -801,7 +772,7 @@ export class ProviderValidation {
         return "grok-imagine-image-2.0" satisfies AllModelsUnion;
       }
       case "openai": {
-        return "gpt-6.1-sol" satisfies AllModelsUnion;
+        return "gpt-6.2-sol" satisfies AllModelsUnion;
       }
       case "meta": {
         return "muse-image-1.0" satisfies AllModelsUnion;
@@ -994,15 +965,9 @@ export class ProviderValidation {
         } else return "1:1" as const;
       }
     } else {
-      if (this.baseOpenAIGptImgModel(m)) {
-        if (ar && this.isValidOpenAISize(ar)) {
-          return ar;
-        } else return "auto";
-      } else {
-        if (ar && this.isValidGPTImage2Size(ar)) {
-          return ar;
-        } else return "auto" as const;
-      }
+      if (ar && this.isValidGPTImage2Size(ar)) {
+        return ar;
+      } else return "auto" as const;
     }
   }
 

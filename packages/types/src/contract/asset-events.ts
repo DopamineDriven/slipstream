@@ -3,9 +3,7 @@ import type {
   AssetStatus,
   AssetUploadAbortReason,
   AssetUploadInstructionsMethod,
-  AttachmentMetadata,
   MetadataUnion,
-  MetadataUnioned,
   S3ObjectId,
   WithExpiry
 } from "@/contract/workup.ts";
@@ -54,7 +52,7 @@ export type AssetPasteEvent = {
   size: number;
   width?: number;
   height?: number;
-  metadata?: MetadataUnioned;
+  metadata?: MetadataUnion;
 };
 
 export type AssetReady = DX<
@@ -82,7 +80,7 @@ export type AssetReady = DX<
     mime: string;
     origin: $Enums.AssetOrigin;
     status: $Enums.AssetStatus;
-    metadata?: AttachmentMetadata;
+    metadata?: MetadataUnion;
   } & WithExpiry<"downloadUrl"> &
     Partial<WithExpiry<"thumbnailUrl">>
 >;

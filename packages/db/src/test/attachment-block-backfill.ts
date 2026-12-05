@@ -199,7 +199,11 @@ export class AttachmentBlockBackfill extends BaseService {
             FROM "Attachment" a` as const;
   }
 
-  /** ORIGINAL rows of the payload: the upload's storage identity off the attachment row, the size off disk */
+  /**
+   * ORIGINAL rows of the payload: the upload's storage identity off the attachment row, the size off disk.
+   * A last-modified before 2000 is the finalize bug (`new Date(Number.parseInt(isoString))` lands on
+   * 1970-01-01T00:00:02.026Z), so it is read as absent.
+   */
   private get originalBlockSql() {
     // prettier-ignore
     return `INSERT INTO "AttachmentBlock"
@@ -210,8 +214,9 @@ export class AttachmentBlockBackfill extends BaseService {
                    CASE WHEN u."swapped" THEN 'SHA256'::"ChecksumAlgo" ELSE a."checksumAlgo" END,
                    CASE WHEN u."swapped" THEN u."sha256" ELSE a."checksumSha256" END,
                    a."cacheControl", a."contentDisposition",
-                   CASE WHEN u."swapped" THEN NULL ELSE a."s3LastModified" END,
-                   CASE WHEN u."swapped" THEN a."createdAt" ELSE coalesce(a."s3LastModified", a."createdAt") END,
+                   CASE WHEN u."swapped" OR a."s3LastModified" < '2000-01-01' THEN NULL ELSE a."s3LastModified" END,
+                   CASE WHEN u."swapped" OR a."s3LastModified" IS NULL OR a."s3LastModified" < '2000-01-01'
+                     THEN a."createdAt" ELSE a."s3LastModified" END,
                    a."createdAt", now()
             FROM jsonb_to_recordset($1::jsonb)
               AS u("id" text, "attachmentId" text, "kind" text, "size" bigint, "mime" text, "sha256" text, "swapped" boolean)
@@ -666,6 +671,21 @@ export class AttachmentBlockBackfill extends BaseService {
       const compats = await client.query(this.compatBlockSql, [blockPayload]);
       console.log(`${compats.rowCount ?? 0}\tCOMPAT blocks inserted`);
 
+      // blocks written before the 1970 guard above existed carry the bad date; an insert skips them, so they are corrected here
+      // prettier-ignore
+      const redated = await client.query(
+        `UPDATE "AttachmentBlock" AS b
+         SET "s3LastModified" = NULL,
+             "readyAt" = a."createdAt"
+         FROM "Attachment" a
+         WHERE a."id" = b."attachmentId"
+           AND b."kind" = 'ORIGINAL'
+           AND (b."s3LastModified" < '2000-01-01' OR b."readyAt" < '2000-01-01')
+           AND ($1::text[] IS NULL OR a."id" = ANY($1::text[]))`,
+        [only ? Array.from(only) : null]
+      );
+      console.log(`${redated.rowCount ?? 0}\tORIGINAL blocks with a 1970 date corrected`);
+
       const image = await client.query(this.imageSql, [JSON.stringify(images)]);
       console.log(`${image.rowCount ?? 0}\tImage rows inserted (of ${images.length} read)`);
       const document = await client.query(this.documentSql, [JSON.stringify(documents)]);
@@ -738,6 +758,14 @@ export class AttachmentBlockBackfill extends BaseService {
            + (SELECT count(*) FROM "Video" x WHERE x."attBlockId" = b."id") > 1`
     );
     console.log(`${twice.rows[0]?.n ?? 0}\tblocks with more than one metadata row`);
+
+    // prettier-ignore
+    const dated = await client.query<{ n: number }>(
+      `SELECT count(*)::int AS n
+       FROM "AttachmentBlock" b
+       WHERE b."s3LastModified" < '2000-01-01' OR b."readyAt" < '2000-01-01'`
+    );
+    console.log(`${dated.rows[0]?.n ?? 0}\tblocks dated before 2000`);
 
     // prettier-ignore
     const ordinals = await client.query<{ n: number }>(

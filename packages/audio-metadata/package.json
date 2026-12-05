@@ -52,27 +52,26 @@
     "build": "tsdown",
     "dev": "pnpm build",
     "test": "node --test --import tsx --test-reporter spec",
-    "lint": "eslint",
+    "lint": "oxlint",
     "format": "prettier --write \"src/**/*.{ts,cts,mts,js,mjs,cjs,json,yaml,yml}\" --ignore-unknown --cache",
     "clean": "git clean -xdf .turbo dist node_modules",
-    "typecheck": "tsgo --noEmit"
+    "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
     "@d0paminedriven/fs": "catalog:dd",
-    "@slipstream/eslint-config": "workspace:*",
+    "@slipstream/oxlint": "workspace:*",
     "@slipstream/prettier-config": "workspace:*",
     "@slipstream/tsconfig": "workspace:*",
     "@types/node": "catalog:node",
-
     "dotenv-expand": "catalog:dotenv",
-    "eslint": "catalog:eslint",
+    "oxlint": "catalog:ox",
     "jiti": "catalog:jiti",
     "prettier": "catalog:prettier",
     "tsdown": "catalog:tsdown",
     "tslib": "catalog:tslib",
+    "tsrs": "catalog:tsrs",
     "tsx": "catalog:tsx",
-    "typescript": "catalog:ts",
-    "typescript-eslint": "catalog:tseslint"
+    "typescript": "catalog:ts"
   },
   "prettier": "@slipstream/prettier-config"
 }

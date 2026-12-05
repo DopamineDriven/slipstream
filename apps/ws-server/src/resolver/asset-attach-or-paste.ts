@@ -9,9 +9,10 @@ import type { WebSocket } from "ws";
 import { ResolverAttachmentHydrationService } from "@/resolver/attachment-hydration.ts";
 import type { S3Storage } from "@slipstream/storage-s3";
 import type {
-  DocumentSingleton,
   EventTypeMap,
-  ImageSingleton,
+  OriginalDocumentSingleton,
+  OriginalImageSingleton,
+  Rm,
   RTC
 } from "@slipstream/types";
 
@@ -46,9 +47,9 @@ export class ResolverAssetAttachOrPasteService extends ResolverAttachmentHydrati
     userId: string,
     userData?: UserData
   ) {
-      console.log(
-        `user ${userId} from ${userData?.city}, ${userData?.region} ${userData?.postalCode} ${userData?.country} attached an asset in chat driving this event.`
-      );
+    console.log(
+      `user ${userId} from ${userData?.city}, ${userData?.region} ${userData?.postalCode} ${userData?.country} attached an asset in chat driving this event.`
+    );
     const {
       conversationId,
       filename,
@@ -60,9 +61,8 @@ export class ResolverAssetAttachOrPasteService extends ResolverAttachmentHydrati
       // TODO implement this handling
       height,
       width,
-      metadata: metadata
+      metadata
     } = event;
-
 
     const streamChannel = this.resolveChannel(conversationId, userId);
     let attachmentId = "";
@@ -101,7 +101,7 @@ export class ResolverAssetAttachOrPasteService extends ResolverAttachmentHydrati
       // Create attachment record in database
       const docOrImg =
         mimeType.startsWith("image") && metadata?.type === "IMAGE"
-          ? {
+          ? ({
               originalImage: {
                 cameraMake: null,
                 cameraModel: null,
@@ -127,11 +127,11 @@ export class ResolverAssetAttachOrPasteService extends ResolverAttachmentHydrati
                 width: width ?? 0,
                 height: height ?? 0
               }
-            } as const
+            } as const)
           : metadata?.type === "DOCUMENT" &&
               (mimeType.startsWith("application") ||
                 mimeType.startsWith("text"))
-            ? {
+            ? ({
                 originalDocument: {
                   title: filename,
                   isLinearized: metadata.isLinearized,
@@ -149,13 +149,15 @@ export class ResolverAssetAttachOrPasteService extends ResolverAttachmentHydrati
                   lineCount: metadata.lineCount,
                   textPreview: metadata.textPreview
                 }
-              } as const
+              } as const)
             : {};
 
       const attachment = await this.wsServer.prisma.createAttachment({
         conversationId,
-        userId,cacheControl: null,
-        batchId, checksumAlgo: "CRC32",
+        userId,
+        cacheControl: null,
+        batchId,
+        checksumAlgo: "CRC32",
         filename: properFilename,
         draftId,
         region: this.region ?? "us-east-1",
@@ -179,8 +181,7 @@ export class ResolverAssetAttachOrPasteService extends ResolverAttachmentHydrati
         size: BigInt(size),
         origin: "UPLOAD",
         status: "REQUESTED",
-        uploadMethod: "PRESIGNED",
-
+        uploadMethod: "PRESIGNED"
       });
       console.log(
         `[Asset Attached] Created attachment ${attachment.id} with key: ${presignedData.key}`
@@ -306,8 +307,11 @@ export class ResolverAssetAttachOrPasteService extends ResolverAttachmentHydrati
         3600 // 1 hour expiry
       );
 
+      if (metadata) {
+      }
+
       const docOrImg =
-        metadata && mimeType.startsWith("image") && metadata?.type === "IMAGE"
+        metadata && mimeType.startsWith("image") && metadata.type === "IMAGE"
           ? {
               originalImage: {
                 cameraMake: null,
@@ -335,7 +339,7 @@ export class ResolverAssetAttachOrPasteService extends ResolverAttachmentHydrati
                 width: width ?? metadata.width,
                 height: height ?? metadata.height
               } satisfies RTC<
-                ImageSingleton,
+                OriginalImageSingleton,
                 "attachmentId" | "createdAt" | "updatedAt"
               >
             }
@@ -345,7 +349,6 @@ export class ResolverAssetAttachOrPasteService extends ResolverAttachmentHydrati
             ? {
                 originalDocument: {
                   title: filename,
-                  attachmentId: undefined,
                   format: metadata?.format ?? extension,
                   pageCount: metadata.pageCount,
                   wordCount: metadata.wordCount,
@@ -353,6 +356,12 @@ export class ResolverAssetAttachOrPasteService extends ResolverAttachmentHydrati
                   author: metadata.author,
                   isLinearized: metadata.isLinearized ?? false,
                   subject: metadata.subject,
+                  pageHeight: null,
+                  annotCount: 0,
+                  imageCount: 0,
+                  pageSizeUniform: null,
+                  pageWidth: null,
+                  paperSize: "UNKNOWN",
                   keywords: metadata.keywords ?? [""],
                   pdfVersion: metadata.pdfVersion,
                   isEncrypted: metadata.isEncrypted ?? false,
@@ -360,8 +369,8 @@ export class ResolverAssetAttachOrPasteService extends ResolverAttachmentHydrati
                   encoding: metadata.encoding,
                   lineCount: metadata.lineCount,
                   textPreview: metadata.textPreview
-                } satisfies RTC<
-                  DocumentSingleton,
+                } satisfies Rm<
+                  OriginalDocumentSingleton,
                   "attachmentId" | "createdAt" | "updatedAt"
                 >
               }
@@ -381,7 +390,11 @@ export class ResolverAssetAttachOrPasteService extends ResolverAttachmentHydrati
                 mimeType.startsWith("application")) &&
               typeof docOrImg.originalDocument !== "undefined"
             ? { originalDocument: docOrImg?.originalDocument }
-            : metadata.type ==="VIDEO" && mimeType.startsWith("video") ?  {originalVideo: {}}),
+            : metadata?.type === "VIDEO" && mimeType.startsWith("video")
+              ? { originalVideo: {} }
+              : mimeType.startsWith("audio")
+                ? { originalAudio: {} }
+                : {}),
         mime: mimeType,
         assetType: this.wsServer.prisma.handleAssetType(mimeType),
         ext: extension,

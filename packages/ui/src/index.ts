@@ -122,6 +122,8 @@ export {
 export { UploadProgress } from "@/base/upload-progress";
 
 export { useAspectCh } from "@/hooks/use-aspect-ch";
+export { useAutoDismiss } from "@/hooks/use-auto-dismiss";
+export { useDocumentHidden } from "@/hooks/use-document-hidden";
 export { useElementDimensions } from "@/hooks/use-element-dimensions";
 export { useFallingEdgeTimer } from "@/hooks/use-falling-edge-timer";
 export type { KeyboardShortcut } from "@/hooks/use-keyboard-shortcuts";

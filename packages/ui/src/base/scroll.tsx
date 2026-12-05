@@ -11,11 +11,11 @@ function BaseScrollArea({
   return (
     <ScrollAreaPrimitive.Root
       data-slot="scroll-area"
-      className={cn("relative", className)}
+      className={cn("aic:relative", className)}
       {...props}>
       <ScrollAreaPrimitive.Viewport
         data-slot="scroll-area-viewport"
-        className="focus-visible:ring-ring/50 size-full rounded-[inherit] transition-[color,box-shadow] outline-none focus-visible:ring-[3px] focus-visible:outline-1">
+        className="aic:focus-visible:ring-ring/50 aic:size-full aic:rounded-[inherit] aic:transition-[color,box-shadow] aic:outline-none aic:focus-visible:ring-[3px] aic:focus-visible:outline-1">
         {children}
       </ScrollAreaPrimitive.Viewport>
       <BaseScrollBar />
@@ -35,13 +35,13 @@ function BaseScrollBar({
       data-orientation={orientation}
       orientation={orientation}
       className={cn(
-        "flex touch-none p-px transition-colors select-none data-horizontal:h-2.5 data-horizontal:flex-col data-horizontal:border-t data-horizontal:border-t-transparent data-vertical:h-full data-vertical:w-2.5 data-vertical:border-l data-vertical:border-l-transparent",
+        "aic:flex aic:touch-none aic:p-px aic:transition-colors aic:select-none aic:data-horizontal:h-2.5 aic:data-horizontal:flex-col aic:data-horizontal:border-t aic:data-horizontal:border-t-transparent aic:data-vertical:h-full aic:data-vertical:w-2.5 aic:data-vertical:border-l aic:data-vertical:border-l-transparent",
         className
       )}
       {...props}>
       <ScrollAreaPrimitive.Thumb
         data-slot="scroll-area-thumb"
-        className="bg-border relative flex-1 rounded-full"
+        className="aic:bg-border aic:relative aic:flex-1 aic:rounded-full"
       />
     </ScrollAreaPrimitive.Scrollbar>
   );

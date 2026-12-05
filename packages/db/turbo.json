@@ -1,5 +1,5 @@
 {
-  "$schema": "https://turborepo.com/schema.json",
+  "$schema": "https://turborepo.org/schema.json",
   "extends": ["//"],
   "tasks": {
     "build": {
@@ -14,7 +14,7 @@
         "tsdown.config.ts",
         "tsconfig.json",
         "package.json",
-        "eslint.config.ts"
+        "oxlint.config.ts"
       ]
     }
   }

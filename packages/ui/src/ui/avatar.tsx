@@ -12,7 +12,7 @@ function Avatar({ className, ...props }: AvatarProps<"Root">) {
     <AvatarPrimitive.Root
       data-slot="avatar"
       className={cn(
-        "relative flex size-8 shrink-0 overflow-hidden rounded-full",
+        "aic:relative aic:flex aic:size-8 aic:shrink-0 aic:overflow-hidden aic:rounded-full",
         className
       )}
       {...props}
@@ -25,7 +25,7 @@ function AvatarImage({ className, src, ...props }: AvatarProps<"Image">) {
     <AvatarPrimitive.Image
       src={src}
       data-slot="avatar-image"
-      className={cn("aspect-square size-full", className)}
+      className={cn("aic:aspect-square aic:size-full", className)}
       {...props}
     />
   );
@@ -36,7 +36,7 @@ function AvatarFallback({ className, ...props }: AvatarProps<"Fallback">) {
     <AvatarPrimitive.Fallback
       data-slot="avatar-fallback"
       className={cn(
-        "bg-muted flex size-full items-center justify-center rounded-full",
+        "aic:bg-muted aic:flex aic:size-full aic:items-center aic:justify-center aic:rounded-full",
         className
       )}
       {...props}

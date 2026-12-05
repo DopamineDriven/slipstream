@@ -175,6 +175,9 @@ export const AttachmentBlockScalarFieldEnum = {
   contentDisposition: 'contentDisposition',
   s3LastModified: 's3LastModified',
   readyAt: 'readyAt',
+  sourceUrl: 'sourceUrl',
+  uploadDuration: 'uploadDuration',
+  deletedAt: 'deletedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -232,6 +235,7 @@ export const AttachmentScalarFieldEnum = {
   sseKmsKeyId: 'sseKmsKeyId',
   s3LastModified: 's3LastModified',
   deletedAt: 'deletedAt',
+  allBlocksDeletedAt: 'allBlocksDeletedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   messageBlockId: 'messageBlockId',

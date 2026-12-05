@@ -2,7 +2,6 @@ import { relative } from "node:path";
 import type { UserConfig } from "tsdown";
 import { defineConfig } from "tsdown";
 
-
 export default defineConfig(
   options =>
     ({
@@ -37,7 +36,7 @@ export default defineConfig(
       dts: true,
       watch: process.env.NODE_ENV === "development",
       format: ["esm"],
-      sourcemap: false,
+      sourcemap: true,
       tsconfig: relative(process.cwd(), "tsconfig.json"),
       clean: true,
       outDir: "dist",

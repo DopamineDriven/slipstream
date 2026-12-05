@@ -13,7 +13,7 @@ function BaseProgress({
     <ProgressPrimitive.Root
       value={value}
       data-slot="progress"
-      className={cn("flex flex-wrap gap-3", className)}
+      className={cn("aic:flex aic:flex-wrap aic:gap-3", className)}
       {...props}>
       {children}
       <BaseProgressTrack>
@@ -30,7 +30,7 @@ function BaseProgressTrack({
   return (
     <ProgressPrimitive.Track
       className={cn(
-        "bg-muted relative flex h-1 w-full items-center overflow-x-hidden rounded-full",
+        "aic:bg-muted aic:relative aic:flex aic:h-1 aic:w-full aic:items-center aic:overflow-x-hidden aic:rounded-full",
         className
       )}
       data-slot="progress-track"
@@ -46,7 +46,7 @@ function BaseProgressIndicator({
   return (
     <ProgressPrimitive.Indicator
       data-slot="progress-indicator"
-      className={cn("bg-primary h-full transition-all", className)}
+      className={cn("aic:bg-primary aic:h-full aic:transition-all", className)}
       {...props}
     />
   );
@@ -58,7 +58,7 @@ function BaseProgressLabel({
 }: ProgressPrimitive.Label.Props) {
   return (
     <ProgressPrimitive.Label
-      className={cn("text-sm font-medium", className)}
+      className={cn("aic:text-sm aic:font-medium", className)}
       data-slot="progress-label"
       {...props}
     />
@@ -72,7 +72,7 @@ function BaseProgressValue({
   return (
     <ProgressPrimitive.Value
       className={cn(
-        "text-muted-foreground ml-auto text-sm tabular-nums",
+        "aic:text-muted-foreground aic:ml-auto aic:text-sm aic:tabular-nums",
         className
       )}
       data-slot="progress-value"

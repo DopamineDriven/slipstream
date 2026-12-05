@@ -116,7 +116,6 @@ export class OpenAIBaseService {
     const {
       moderation,
       n,
-      input_fidelity,
       input_image_mask,
       pureImgGenModel,
       output_background,
@@ -166,11 +165,7 @@ export class OpenAIBaseService {
         : ("images" as const),
       partialImagesRequested: this.prisma.handlePartialImgGen(model, {
         partialImagesRequested: output_partial_images
-      }),
-      input_fidelity:
-        input_fidelity && msgBoundImgAssets
-          ? this.prisma.handleInputFidelity("openai", model, { input_fidelity })
-          : undefined
+      })
     };
     return sharedOpts as ImgGenWorkupResRT<typeof model>;
   }
@@ -322,9 +317,6 @@ export class OpenAIBaseService {
       case "gpt-5-pro": {
         return { effort: "high", summary } as const satisfies Reasoning;
       }
-      case "o1":
-      case "o1-pro":
-      case "o3":
       case "o3-pro": {
         if (imgGenEnabled === true) {
           return { effort: "low", summary } as const satisfies Reasoning;
@@ -426,10 +418,8 @@ export class OpenAIBaseService {
       }
       case "o3-mini":
       case "gpt-image-2":
-      case "gpt-image-1.5":
       case "gpt-image-2.5-flare":
       case "gpt-image-2.5-sunburst":
-      case "o4-mini":
       default: {
         if (effort && this.isEffortHighMedLow(effort)) {
           return { effort, summary } as const satisfies Reasoning;

@@ -595,8 +595,6 @@ export class AnthropicVectorStoreWorkup extends AnthropicWorkup {
     max_tokens,
     model: m,
     systemPrompt,
-    temperature,
-    topP,
     user_location
   }: MessageInputParams) {
     const model = this.handleModel(m);
@@ -625,8 +623,6 @@ export class AnthropicVectorStoreWorkup extends AnthropicWorkup {
         max_tokens: maxTokens,
         stream: true,
         thinking,
-        top_p: topP,
-        temperature,
         system,
         container,
         model,

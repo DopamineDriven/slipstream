@@ -1,6 +1,27 @@
-@import "tailwindcss/theme.css" layer(theme) source("../src");
+@import "tailwindcss/theme.css" layer(theme) source("../src") prefix(aic);
 
-@import "tailwindcss/utilities.css" layer(utilities);
+@import "tailwindcss/utilities.css" layer(utilities) prefix(aic);
+
+@import "tw-animate-css";
+
+@custom-variant li (& li);
+@custom-variant h2 (& h2);
+@custom-variant p (& p);
+@custom-variant h3 (& h3);
+@custom-variant ul (& ul);
+@custom-variant ol (& ol);
+@custom-variant img (& img);
+@custom-variant audio (& audio);
+@custom-variant a (& a);
+@custom-variant pp (& p+p);
+@custom-variant strong (& strong);
+@custom-variant svg (& svg);
+@custom-variant h1 (& h1);
+@custom-variant h4 (& h4);
+@custom-variant detailsopen (& details[open]);
+@custom-variant detailsopensummary (& details[open] summary);
+@custom-variant input-inline-start (&:has(> [data-align="inline-start"]) > input);
+
 
 @custom-variant dark (&:where([data-theme=dark], .dark, [data-theme=dark] *));
 @theme {

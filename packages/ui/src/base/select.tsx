@@ -13,7 +13,7 @@ function BaseSelectGroup({ className, ...props }: SelectPrimitive.Group.Props) {
   return (
     <SelectPrimitive.Group
       data-slot="select-group"
-      className={cn("scroll-my-1 p-1", className)}
+      className={cn("aic:scroll-my-1 aic:p-1", className)}
       {...props}
     />
   );
@@ -23,7 +23,7 @@ function BaseSelectValue({ className, ...props }: SelectPrimitive.Value.Props) {
   return (
     <SelectPrimitive.Value
       data-slot="select-value"
-      className={cn("flex flex-1 text-left", className)}
+      className={cn("aic:flex aic:flex-1 aic:text-left", className)}
       {...props}
     />
   );
@@ -42,14 +42,14 @@ function BaseSelectTrigger({
       data-slot="select-trigger"
       data-size={size}
       className={cn(
-        "border-input focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 data-placeholder:text-muted-foreground dark:bg-input/30 dark:hover:bg-input/50 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 flex w-fit items-center justify-between gap-1.5 rounded-lg border bg-transparent py-2 pr-2 pl-2.5 text-sm whitespace-nowrap transition-colors outline-none select-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:ring-3 data-[size=default]:h-8 data-[size=sm]:h-7 data-[size=sm]:rounded-[min(var(--radius-md),10px)] *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-1.5 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "aic:border-input aic:focus-visible:border-ring aic:focus-visible:ring-ring/50 aic:aria-invalid:border-destructive aic:aria-invalid:ring-destructive/20 aic:data-placeholder:text-muted-foreground aic:dark:bg-input/30 aic:dark:hover:bg-input/50 aic:dark:aria-invalid:border-destructive/50 aic:dark:aria-invalid:ring-destructive/40 aic:flex aic:w-fit aic:items-center aic:justify-between aic:gap-1.5 aic:rounded-lg aic:border aic:bg-transparent aic:py-2 aic:pr-2 aic:pl-2.5 aic:text-sm aic:whitespace-nowrap aic:transition-colors aic:outline-none aic:select-none aic:focus-visible:ring-3 aic:disabled:cursor-not-allowed aic:disabled:opacity-50 aic:aria-invalid:ring-3 aic:data-[size=default]:h-8 aic:data-[size=sm]:h-7 aic:data-[size=sm]:rounded-[min(var(--aic-radius-md),10px)] aic:*:data-[slot=select-value]:line-clamp-1 aic:*:data-[slot=select-value]:flex aic:*:data-[slot=select-value]:items-center aic:*:data-[slot=select-value]:gap-1.5 aic:svg:pointer-events-none aic:svg:shrink-0 aic:[&_svg:not([class*='size-'])]:size-4",
         className
       )}
       {...props}>
       {children}
       <SelectPrimitive.Icon
         render={
-          <ChevronDown className="text-muted-foreground pointer-events-none size-4" />
+          <ChevronDown className="aic:text-muted-foreground aic:pointer-events-none aic:size-4" />
         }
       />
     </SelectPrimitive.Trigger>
@@ -78,12 +78,12 @@ function BaseSelectContent({
         align={align}
         alignOffset={alignOffset}
         alignItemWithTrigger={alignItemWithTrigger}
-        className="isolate z-50">
+        className="aic:isolate aic:z-50">
         <SelectPrimitive.Popup
           data-slot="select-content"
           data-align-trigger={alignItemWithTrigger}
           className={cn(
-            "bg-popover text-popover-foreground ring-foreground/10 data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 relative isolate z-50 max-h-(--available-height) w-(--anchor-width) min-w-36 origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-lg shadow-md ring-1 duration-100 data-[align-trigger=true]:animate-none",
+            "aic:bg-popover aic:text-popover-foreground aic:ring-foreground/10 aic:data-[side=bottom]:slide-in-from-top-2 aic:data-[side=inline-end]:slide-in-from-left-2 aic:data-[side=inline-start]:slide-in-from-right-2 aic:data-[side=left]:slide-in-from-right-2 aic:data-[side=right]:slide-in-from-left-2 aic:data-[side=top]:slide-in-from-bottom-2 aic:data-open:animate-in aic:data-open:fade-in-0 aic:data-open:zoom-in-95 aic:data-closed:animate-out aic:data-closed:fade-out-0 aic:data-closed:zoom-out-95 aic:relative aic:isolate aic:z-50 aic:max-h-(--available-height) aic:w-(--anchor-width) aic:min-w-36 aic:origin-(--transform-origin) aic:overflow-x-hidden aic:overflow-y-auto aic:rounded-lg aic:shadow-md aic:ring-1 aic:duration-100 aic:data-[align-trigger=true]:animate-none",
             className
           )}
           {...props}>
@@ -103,7 +103,7 @@ function BaseSelectLabel({
   return (
     <SelectPrimitive.GroupLabel
       data-slot="select-label"
-      className={cn("text-muted-foreground px-1.5 py-1 text-xs", className)}
+      className={cn("aic:text-muted-foreground aic:px-1.5 aic:py-1 aic:text-xs", className)}
       {...props}
     />
   );
@@ -118,18 +118,18 @@ function BaseSelectItem({
     <SelectPrimitive.Item
       data-slot="select-item"
       className={cn(
-        "focus:bg-accent focus:text-accent-foreground not-data-[variant=destructive]:focus:**:text-accent-foreground relative flex w-full cursor-default items-center gap-1.5 rounded-md py-1 pr-8 pl-1.5 text-sm outline-hidden select-none data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 *:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2",
+        "aic:focus:bg-accent aic:focus:text-accent-foreground aic:not-data-[variant=destructive]:focus:**:text-accent-foreground aic:relative aic:flex aic:w-full aic:cursor-default aic:items-center aic:gap-1.5 aic:rounded-md aic:py-1 aic:pr-8 aic:pl-1.5 aic:text-sm aic:outline-hidden aic:select-none aic:data-disabled:pointer-events-none aic:data-disabled:opacity-50 aic:svg:pointer-events-none aic:svg:shrink-0 aic:[&_svg:not([class*='size-'])]:size-4 aic:*:[span]:last:flex aic:*:[span]:last:items-center aic:*:[span]:last:gap-2",
         className
       )}
       {...props}>
-      <SelectPrimitive.ItemText className="flex flex-1 shrink-0 gap-2 whitespace-nowrap">
+      <SelectPrimitive.ItemText className="aic:flex aic:flex-1 aic:shrink-0 aic:gap-2 aic:whitespace-nowrap">
         {children}
       </SelectPrimitive.ItemText>
       <SelectPrimitive.ItemIndicator
         render={
-          <span className="pointer-events-none absolute right-2 flex size-4 items-center justify-center" />
+          <span className="aic:pointer-events-none aic:absolute aic:right-2 aic:flex aic:size-4 aic:items-center aic:justify-center" />
         }>
-        <Check className="pointer-events-none" />
+        <Check className="aic:pointer-events-none" />
       </SelectPrimitive.ItemIndicator>
     </SelectPrimitive.Item>
   );
@@ -142,7 +142,7 @@ function BaseSelectSeparator({
   return (
     <SelectPrimitive.Separator
       data-slot="select-separator"
-      className={cn("bg-border pointer-events-none -mx-1 my-1 h-px", className)}
+      className={cn("aic:bg-border aic:pointer-events-none aic:-mx-1 aic:my-1 aic:h-px", className)}
       {...props}
     />
   );
@@ -156,7 +156,7 @@ function BaseSelectScrollUpButton({
     <SelectPrimitive.ScrollUpArrow
       data-slot="select-scroll-up-button"
       className={cn(
-        "bg-popover top-0 z-10 flex w-full cursor-default items-center justify-center py-1 [&_svg:not([class*='size-'])]:size-4",
+        "aic:bg-popover aic:top-0 aic:z-10 aic:flex aic:w-full aic:cursor-default aic:items-center aic:justify-center aic:py-1 aic:[&_svg:not([class*='size-'])]:size-4",
         className
       )}
       {...props}>
@@ -173,7 +173,7 @@ function BaseSelectScrollDownButton({
     <SelectPrimitive.ScrollDownArrow
       data-slot="select-scroll-down-button"
       className={cn(
-        "bg-popover bottom-0 z-10 flex w-full cursor-default items-center justify-center py-1 [&_svg:not([class*='size-'])]:size-4",
+        "aic:bg-popover aic:bottom-0 aic:z-10 aic:flex aic:w-full aic:cursor-default aic:items-center aic:justify-center aic:py-1 aic:[&_svg:not([class*='size-'])]:size-4",
         className
       )}
       {...props}>

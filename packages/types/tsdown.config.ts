@@ -2,7 +2,6 @@ import { relative } from "node:path";
 import type { UserConfig } from "tsdown";
 import { defineConfig } from "tsdown";
 
-
 export default defineConfig(
   options =>
     ({
@@ -58,6 +57,22 @@ export default defineConfig(
         "src/image-gen/openai.ts",
         "src/index.ts",
         "src/models.ts",
+        "src/providers/alibaba.ts",
+        "src/providers/anthropic.ts",
+        "src/providers/cohere.ts",
+        "src/providers/deepseek.ts",
+        "src/providers/gemini.ts",
+        "src/providers/index.ts",
+        "src/providers/meta.ts",
+        "src/providers/minimax.ts",
+        "src/providers/mistral.ts",
+        "src/providers/moonshotai.ts",
+        "src/providers/openai.ts",
+        "src/providers/sakana.ts",
+        "src/providers/types.ts",
+        "src/providers/vercel.ts",
+        "src/providers/xai.ts",
+        "src/providers/zai.ts",
         "src/stt.ts",
         "src/tts.ts",
         "src/types.ts",

@@ -7,18 +7,18 @@ import * as TogglePrimitive from "@radix-ui/react-toggle";
 import { cva } from "class-variance-authority";
 
 const toggleVariants = cva(
-  "inline-flex items-center justify-center gap-2 rounded-md text-sm font-medium hover:bg-muted hover:text-muted-foreground disabled:pointer-events-none disabled:opacity-50 data-[state=on]:bg-accent data-[state=on]:text-accent-foreground [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 [&_svg]:shrink-0 focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] outline-none transition-[color,box-shadow] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive whitespace-nowrap",
+  "aic:inline-flex aic:items-center aic:justify-center aic:gap-2 aic:rounded-md aic:text-sm aic:font-medium aic:hover:bg-muted aic:hover:text-muted-foreground aic:disabled:pointer-events-none aic:disabled:opacity-50 aic:data-[state=on]:bg-accent aic:data-[state=on]:text-accent-foreground aic:[&_svg]:pointer-events-none aic:[&_svg:not([class*='size-'])]:size-4 aic:[&_svg]:shrink-0 aic:focus-visible:border-ring aic:focus-visible:ring-ring/50 aic:focus-visible:ring-[3px] aic:outline-none aic:transition-[color,box-shadow] aic:aria-invalid:ring-destructive/20 aic:dark:aria-invalid:ring-destructive/40 aic:aria-invalid:border-destructive aic:whitespace-nowrap",
   {
     variants: {
       variant: {
-        default: "bg-transparent",
+        default: "aic:bg-transparent",
         outline:
-          "border border-input bg-transparent shadow-xs hover:bg-accent hover:text-accent-foreground"
+          "aic:border aic:border-input aic:bg-transparent aic:shadow-xs aic:hover:bg-accent aic:hover:text-accent-foreground"
       },
       size: {
-        default: "h-9 px-2 min-w-9",
-        sm: "h-8 px-1.5 min-w-8",
-        lg: "h-10 px-2.5 min-w-10"
+        default: "aic:h-9 aic:px-2 aic:min-w-9",
+        sm: "aic:h-8 aic:px-1.5 aic:min-w-8",
+        lg: "aic:h-10 aic:px-2.5 aic:min-w-10"
       }
     },
     defaultVariants: {

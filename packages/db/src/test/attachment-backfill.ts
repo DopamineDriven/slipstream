@@ -329,13 +329,14 @@ if (arg2 === "--env" && arg3 && (arg3 === "dev" || arg3 === "prod")) {
           m.specsAsync(),
           m.waveformAsync()
         ]);
+
             const out =
       waveform.type === "made"
         ? { ...specs, waveformSuccess: true, waveform: ab.waveformToJson(waveform.waveform) } as const
         : { ...specs, waveformSuccess: false, waveform: waveform.why } as const;
         fs.withWs(`${sansExt}.json`, JSON.stringify(out, null, 2));
       } else {
-      const [specs] = await Promise.all([m.specsAsync()]);
+      const specs = await m.specsAsync();
 
       fs.withWs(`${sansExt}.json`, JSON.stringify(specs, null, 2));
       }}

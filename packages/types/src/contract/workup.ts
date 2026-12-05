@@ -2,7 +2,7 @@ import type {
   OriginalAudioSingleton,
   OriginalVideoSingleton
 } from "@/types.ts";
-import type { UTR } from "@/utils.ts";
+import type { RTC, UTR } from "@/utils.ts";
 import type {
   ExpandedDocSpecs,
   ExpandedImgSpecs,
@@ -10,6 +10,7 @@ import type {
   PresentationDocSpecs as PresentationSpecs,
   SpreadSheetDocSpecs as SpreadSheetSpecs
 } from "@d0paminedriven/fs";
+// import type {AudioFacts,Facts,ImageFacts,} from "@d0paminedriven/mimedown";
 import type { $Enums } from "@slipstream/db/node/generated/client";
 
 export type SpreadSheetExtensions = "xlsx" | "xls" | "ods" | "csv";
@@ -97,9 +98,7 @@ export type ImgColorModel = $Enums.ColorModel;
 
 export type ImgFormat = $Enums.ImageFormat;
 
-export interface ImageSpecs extends ExpandedImgSpecs {
-  __type: "IMAGE";
-}
+export interface ImageSpecs extends ExpandedImgSpecs {}
 
 export interface PdfDocSpecs extends PdfSpecs {}
 
@@ -108,15 +107,14 @@ export interface SpreadSheetDocSpecs extends SpreadSheetSpecs {}
 export interface PresentationDocSpecs extends PresentationSpecs {}
 
 export interface DocSpecs extends ExpandedDocSpecs {
-  __type: "DOCUMENT";
 }
 
 export interface VideoSpecs extends OriginalVideoSingleton {
-  __type: "VIDEO";
+  type: "VIDEO";
 }
 
 export interface AudioSpecs extends OriginalAudioSingleton {
-  __type: "AUDIO";
+  type: "AUDIO"
 }
 
 export type UnknownSpecs = {
@@ -124,22 +122,22 @@ export type UnknownSpecs = {
   [record: string | number | symbol]: unknown;
 };
 
-export type MetadataUnion = ImageSpecs | DocSpecs | VideoSpecs | AudioSpecs;
+export type MetadataUnion = ImageSpecs | DocSpecs | RTC<VideoSpecs, "createdAt" | "updatedAt"> | RTC<AudioSpecs, "createdAt" |"updatedAt">;
 
-export type MetadataTypeUnion = MetadataUnion["__type"];
+export type MetadataTypeUnion = MetadataUnion["type"];
 
-export type MetadataMapper = UTR<MetadataUnion, "__type", true>;
+export type MetadataMapper<T extends boolean = false> = UTR<MetadataUnion, "type", T>;
 
-export type MetadataUnioned = MetadataMapper[keyof MetadataMapper];
+export type MetadataUnioned<T extends boolean = false> = MetadataMapper<T>[keyof MetadataMapper<T>];
 
 export type MetadataTypeMap = {
   image_specs: ImageSpecs;
   doc_specs: DocSpecs;
 };
 
-export type MetadataMap<T extends keyof MetadataMapper> = {
-  [P in T]: MetadataMapper[P];
-}[T];
+export type MetadataMap<T extends boolean =false,S extends keyof MetadataMapper<T> = keyof MetadataMapper<T>> = {
+  [P in S]: MetadataMapper<T>[P];
+}[S];
 
 export type AttachmentMetadata = {
   filename: string;

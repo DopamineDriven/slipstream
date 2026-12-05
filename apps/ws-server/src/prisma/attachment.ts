@@ -172,6 +172,10 @@ export class PrismaAttachmentService extends PrismaUserStoreService {
       metadata?.type === "AUDIO" && metadata.audio
         ? (({ attachmentId: _fk, ...m }) => m)(metadata.audio)
         : undefined;
+    const videoMeta =
+      metadata?.type === "VIDEO" && metadata.video
+        ? (({ attachmentId: _fk, ...m }) => m)(metadata.video)
+        : undefined;
 
     return await this.prismaClient.attachment.update({
       where: {
@@ -210,6 +214,15 @@ export class PrismaAttachmentService extends PrismaUserStoreService {
                 where: { attachmentId: rest.id },
                 create: { ...audioMeta },
                 update: { ...audioMeta }
+              }
+            }
+          : undefined,
+        video: videoMeta
+          ? {
+              upsert: {
+                where: { attachmentId: rest.id },
+                create: { ...videoMeta },
+                update: { ...videoMeta }
               }
             }
           : undefined,

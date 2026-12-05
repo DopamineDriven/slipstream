@@ -5,20 +5,20 @@ import { useRender } from "@base-ui/react/use-render";
 import { cva } from "class-variance-authority";
 
 const baseBadgeVariants = cva(
-  "group/badge inline-flex h-5 w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-4xl border border-transparent px-2 py-0.5 text-xs font-medium whitespace-nowrap transition-all focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&>svg]:pointer-events-none [&>svg]:size-3!",
+  "aic:group/badge aic:inline-flex aic:h-5 aic:w-fit aic:shrink-0 aic:items-center aic:justify-center aic:gap-1 aic:overflow-hidden aic:rounded-4xl aic:border aic:border-transparent aic:px-2 aic:py-0.5 aic:text-xs aic:font-medium aic:whitespace-nowrap aic:transition-all aic:focus-visible:border-ring aic:focus-visible:ring-[3px] aic:focus-visible:ring-ring/50 aic:has-data-[icon=inline-end]:pr-1.5 aic:has-data-[icon=inline-start]:pl-1.5 aic:aria-invalid:border-destructive aic:aria-invalid:ring-destructive/20 aic:dark:aria-invalid:ring-destructive/40 aic:[&>svg]:pointer-events-none aic:[&>svg]:size-3!",
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground [a]:hover:bg-primary/80",
+        default: "aic:bg-primary aic:text-primary-foreground aic:[a]:hover:bg-primary/80",
         secondary:
-          "bg-secondary text-secondary-foreground [a]:hover:bg-secondary/80",
+          "aic:bg-secondary aic:text-secondary-foreground aic:[a]:hover:bg-secondary/80",
         destructive:
-          "bg-destructive/10 text-destructive focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:focus-visible:ring-destructive/40 [a]:hover:bg-destructive/20",
+          "aic:bg-destructive/10 aic:text-destructive aic:focus-visible:ring-destructive/20 aic:dark:bg-destructive/20 aic:dark:focus-visible:ring-destructive/40 aic:[a]:hover:bg-destructive/20",
         outline:
-          "border-border text-foreground [a]:hover:bg-muted [a]:hover:text-muted-foreground",
+          "aic:border-border aic:text-foreground aic:[a]:hover:bg-muted aic:[a]:hover:text-muted-foreground",
         ghost:
-          "hover:bg-muted hover:text-muted-foreground dark:hover:bg-muted/50",
-        link: "text-primary underline-offset-4 hover:underline"
+          "aic:hover:bg-muted aic:hover:text-muted-foreground aic:dark:hover:bg-muted/50",
+        link: "aic:text-primary aic:underline-offset-4 aic:hover:underline"
       }
     },
     defaultVariants: {

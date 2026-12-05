@@ -93,49 +93,49 @@ export class ModelService extends ModelToolDefsService {
     }
   }
 
-  public isOpenAIImgGenFacilitating(m: string) {
+  public isOpenAIImgGenFacilitating(s: string) {
     return (
-      m === "gpt-6.1-sol" ||
-      m === "gpt-6-sol" ||
-      m === "gpt-6-luna" ||
-      m === "gpt-6-astra" ||
-      m === "gpt-5.6-sol" ||
-      m === "gpt-5.6-terra" ||
-      m === "gpt-5.6-luna" ||
-      m === "gpt-5.5" ||
-      m === "gpt-5.5-pro" ||
-      m === "gpt-5.4-mini" ||
-      m === "gpt-5.4-nano" ||
-      m === "gpt-4.1" ||
-      m === "gpt-4.1-mini" ||
-      m === "gpt-4.1-nano" ||
-      m === "gpt-5" ||
-      m === "gpt-5-mini" ||
-      m === "gpt-5-nano" ||
-      m === "gpt-5-pro" ||
-      m === "gpt-5.1" ||
-      m === "gpt-5.2" ||
-      m === "gpt-5.2-pro" ||
-      m === "gpt-5.4" ||
-      m === "gpt-5.4-pro" ||
-      m === "o3" ||
-      m === "gpt-4o" ||
-      m === "gpt-4o-mini"
+      s === "gpt-6.2-astra" ||
+      s === "gpt-6.2-astra-healthcare" ||
+      s === "gpt-6.2-sol" ||
+      s === "gpt-6.2-sol-healthcare" ||
+      s === "gpt-6.1-sol" ||
+      s === "gpt-6.1-sol-healthcare" ||
+      s === "gpt-6.1-terra" ||
+      s === "gpt-6-astra" ||
+      s === "gpt-6-astra-healthcare" ||
+      s === "gpt-6-sol" ||
+      s === "gpt-6-luna" ||
+      s === "gpt-5.6-sol" ||
+      s === "gpt-5.6-terra" ||
+      s === "gpt-5.6-luna" ||
+      s === "gpt-5.5" ||
+      s === "gpt-5.5-pro" ||
+      s === "gpt-5.4" ||
+      s === "gpt-5.4-pro" ||
+      s === "gpt-5.4-mini" ||
+      s === "gpt-5.4-nano" ||
+      s === "gpt-5.2" ||
+      s === "gpt-5.2-pro" ||
+      s === "gpt-5.1" ||
+      s === "gpt-5" ||
+      s === "gpt-5-pro" ||
+      s === "gpt-5-mini" ||
+      s === "gpt-5-nano" ||
+      s === "gpt-4.1" ||
+      s === "gpt-4.1-mini" ||
+      s === "gpt-4o" ||
+      s === "gpt-4o-mini"
     );
   }
 
   public isOpenAINonReasoningModel(m: string) {
     return (
-      m === "gpt-3.5-turbo" ||
-      m === "gpt-4" ||
-      m === "gpt-4-turbo" ||
       m === "gpt-4.1" ||
       m === "gpt-4.1-mini" ||
       m === "gpt-4.1-nano" ||
       m === "gpt-4o" ||
-      m === "gpt-4o-mini" ||
-      m === "gpt-image-1" ||
-      m === "gpt-image-1-mini"
+      m === "gpt-4o-mini"
     );
   }
 
@@ -145,12 +145,11 @@ export class ModelService extends ModelToolDefsService {
 
   public isOpenAIImgModel(m: string) {
     return (
+      m === "gpt-image-2.6-sunburst" ||
+      m === "gpt-image-2.6-flare" ||
       m === "gpt-image-2.5-sunburst" ||
       m === "gpt-image-2.5-flare" ||
-      m === "gpt-image-2" ||
-      m === "gpt-image-1.5" ||
-      m === "gpt-image-1" ||
-      m === "gpt-image-1-mini"
+      m === "gpt-image-2"
     );
   }
 
@@ -163,14 +162,8 @@ export class ModelService extends ModelToolDefsService {
       this.isOpenAIImgGenFacilitating(m) ||
       this.isOpenAIImgModel(m) ||
       this.isOpenAICodexModel(m) ||
-      m === "o4-mini" ||
       m === "o3-pro" ||
-      m === "o3-mini" ||
-      m === "o1" ||
-      m === "o1-pro" ||
-      m === "gpt-4" ||
-      m === "gpt-4-turbo" ||
-      m === "gpt-3.5-turbo"
+      m === "o3-mini"
     );
   }
 
@@ -188,7 +181,7 @@ export class ModelService extends ModelToolDefsService {
   }
 
   public isGeminiVideoModel(m: string) {
-    return m === "gemini-omni-1.1-flash" || m === "gemini-omni-flash-preview";
+    return m === "gemini-omni-1.2-flash" || m === "gemini-omni-1.1-flash" || m === "gemini-omni-flash-preview";
   }
 
   public isGeminiDeepResearchModel(m: string) {
@@ -206,9 +199,15 @@ export class ModelService extends ModelToolDefsService {
     );
   }
 
+  public isGemini4Model(m: string) {
+    return (      m==="gemini-4-neon" ||
+      m==="gemini-4-hydrogen" ||
+      m ==="gemini-4-carbon" ||
+      m === "gemini-4-argon");
+  }
   public isGeminiModel(m: string) {
     return (
-      m === "gemini-4-argon" ||
+      this.isGemini4Model(m) ||
       m === "gemini-3.8-flash" ||
       m === "gemini-3.7-flash" ||
       m === "gemini-3.6-flash" ||
@@ -230,7 +229,6 @@ export class ModelService extends ModelToolDefsService {
 
   public isGrokImgModel(m: string) {
     return (
-      m === "grok-imagine-image-quality" ||
       m === "grok-imagine-image" ||
       m === "grok-imagine-image-2.0"
     );
@@ -282,6 +280,7 @@ export class ModelService extends ModelToolDefsService {
   }
   public isAnthropicAdaptiveModel(mod: string) {
     return (
+      mod ==="claude-fable-5-2" ||
       mod === "claude-haiku-5-5" ||
       mod === "claude-sonnet-5-5" ||
       mod === "claude-opus-5-5" ||
@@ -299,7 +298,6 @@ export class ModelService extends ModelToolDefsService {
   public isAnthropicNonAdaptiveModel(m: string) {
     return (
       m === "claude-opus-4-5-20251101" ||
-      m === "claude-sonnet-4-5-20250929" ||
       m === "claude-haiku-4-5-20251001"
     );
   }
@@ -316,6 +314,7 @@ export class ModelService extends ModelToolDefsService {
   public isMetaModel(m: string) {
     return (
       m === "muse-wonder-1.0" ||
+      m ==="muse-ember-1.0" ||
       this.isMetaImgModel(m) ||
       m === "muse-spark-1.1" ||
       m === "muse-spark-1.2" ||
@@ -350,6 +349,7 @@ export class ModelService extends ModelToolDefsService {
 
   public isKimiModel(m: string) {
     return (
+      m ==="kimi-k3.1-pro" ||
       m === "kimi-k3" ||
       m === "kimi-k3-fast" ||
       m === "kimi-k2.7-code" ||
@@ -377,6 +377,7 @@ export class ModelService extends ModelToolDefsService {
       m === "glm-5.3-fast" ||
       m === "glm-5.3-flash" ||
       m === "glm-5.3-flashx" ||
+      m === "glm-5.3-flashx-legal" ||
       m === "glm-5.2" ||
       m === "glm-5.2-fast" ||
       m === "glm-5.1" ||
@@ -389,6 +390,7 @@ export class ModelService extends ModelToolDefsService {
 
   public isQwenModel(m: string) {
     return (
+      m ==="qwen4-max" ||
       m === "qwen3.8-max-0902" ||
       m === "qwen3.8-flash-next" ||
       m === "qwen3.8-flash" ||
@@ -404,6 +406,7 @@ export class ModelService extends ModelToolDefsService {
 
   public isMinimaxModel(m: string) {
     return (
+      m === "minimax-m3.1-flash"||
       m === "minimax-m3" ||
       m === "minimax-m2.7" ||
       m === "minimax-m2.5" ||

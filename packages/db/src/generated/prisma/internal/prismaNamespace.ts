@@ -4487,6 +4487,9 @@ export const AttachmentBlockScalarFieldEnum = {
   contentDisposition: 'contentDisposition',
   s3LastModified: 's3LastModified',
   readyAt: 'readyAt',
+  sourceUrl: 'sourceUrl',
+  uploadDuration: 'uploadDuration',
+  deletedAt: 'deletedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -4544,6 +4547,7 @@ export const AttachmentScalarFieldEnum = {
   sseKmsKeyId: 'sseKmsKeyId',
   s3LastModified: 's3LastModified',
   deletedAt: 'deletedAt',
+  allBlocksDeletedAt: 'allBlocksDeletedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   messageBlockId: 'messageBlockId',
@@ -5881,6 +5885,20 @@ export type ListEnumChecksumAlgoFieldRefInput<$PrismaModel> = FieldRefInputType<
 
 
 /**
+ * Reference to a field of type 'Float'
+ */
+export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
+    
+
+
+/**
+ * Reference to a field of type 'Float[]'
+ */
+export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float[]'>
+    
+
+
+/**
  * Reference to a field of type 'AssetOrigin'
  */
 export type EnumAssetOriginFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AssetOrigin'>
@@ -5933,20 +5951,6 @@ export type EnumAssetTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$Prisma
  * Reference to a field of type 'AssetType[]'
  */
 export type ListEnumAssetTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AssetType[]'>
-    
-
-
-/**
- * Reference to a field of type 'Float'
- */
-export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
-    
-
-
-/**
- * Reference to a field of type 'Float[]'
- */
-export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float[]'>
     
 
 

@@ -28,10 +28,12 @@ export type AggregateAttachmentBlock = {
 
 export type AttachmentBlockAvgAggregateOutputType = {
   size: number | null
+  uploadDuration: number | null
 }
 
 export type AttachmentBlockSumAggregateOutputType = {
   size: bigint | null
+  uploadDuration: number | null
 }
 
 export type AttachmentBlockMinAggregateOutputType = {
@@ -55,6 +57,9 @@ export type AttachmentBlockMinAggregateOutputType = {
   contentDisposition: string | null
   s3LastModified: Date | null
   readyAt: Date | null
+  sourceUrl: string | null
+  uploadDuration: number | null
+  deletedAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -80,6 +85,9 @@ export type AttachmentBlockMaxAggregateOutputType = {
   contentDisposition: string | null
   s3LastModified: Date | null
   readyAt: Date | null
+  sourceUrl: string | null
+  uploadDuration: number | null
+  deletedAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -105,6 +113,9 @@ export type AttachmentBlockCountAggregateOutputType = {
   contentDisposition: number
   s3LastModified: number
   readyAt: number
+  sourceUrl: number
+  uploadDuration: number
+  deletedAt: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -113,10 +124,12 @@ export type AttachmentBlockCountAggregateOutputType = {
 
 export type AttachmentBlockAvgAggregateInputType = {
   size?: true
+  uploadDuration?: true
 }
 
 export type AttachmentBlockSumAggregateInputType = {
   size?: true
+  uploadDuration?: true
 }
 
 export type AttachmentBlockMinAggregateInputType = {
@@ -140,6 +153,9 @@ export type AttachmentBlockMinAggregateInputType = {
   contentDisposition?: true
   s3LastModified?: true
   readyAt?: true
+  sourceUrl?: true
+  uploadDuration?: true
+  deletedAt?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -165,6 +181,9 @@ export type AttachmentBlockMaxAggregateInputType = {
   contentDisposition?: true
   s3LastModified?: true
   readyAt?: true
+  sourceUrl?: true
+  uploadDuration?: true
+  deletedAt?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -190,6 +209,9 @@ export type AttachmentBlockCountAggregateInputType = {
   contentDisposition?: true
   s3LastModified?: true
   readyAt?: true
+  sourceUrl?: true
+  uploadDuration?: true
+  deletedAt?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -302,6 +324,9 @@ export type AttachmentBlockGroupByOutputType = {
   contentDisposition: string | null
   s3LastModified: Date | null
   readyAt: Date | null
+  sourceUrl: string | null
+  uploadDuration: number | null
+  deletedAt: Date | null
   createdAt: Date
   updatedAt: Date
   _count: AttachmentBlockCountAggregateOutputType | null
@@ -350,6 +375,9 @@ export type AttachmentBlockWhereInput = {
   contentDisposition?: Prisma.StringNullableFilter<"AttachmentBlock"> | string | null
   s3LastModified?: Prisma.DateTimeNullableFilter<"AttachmentBlock"> | Date | string | null
   readyAt?: Prisma.DateTimeNullableFilter<"AttachmentBlock"> | Date | string | null
+  sourceUrl?: Prisma.StringNullableFilter<"AttachmentBlock"> | string | null
+  uploadDuration?: Prisma.FloatNullableFilter<"AttachmentBlock"> | number | null
+  deletedAt?: Prisma.DateTimeNullableFilter<"AttachmentBlock"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"AttachmentBlock"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"AttachmentBlock"> | Date | string
   attachment?: Prisma.XOR<Prisma.AttachmentScalarRelationFilter, Prisma.AttachmentWhereInput>
@@ -380,6 +408,9 @@ export type AttachmentBlockOrderByWithRelationInput = {
   contentDisposition?: Prisma.SortOrderInput | Prisma.SortOrder
   s3LastModified?: Prisma.SortOrderInput | Prisma.SortOrder
   readyAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  sourceUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  uploadDuration?: Prisma.SortOrderInput | Prisma.SortOrder
+  deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   attachment?: Prisma.AttachmentOrderByWithRelationInput
@@ -414,6 +445,9 @@ export type AttachmentBlockWhereUniqueInput = Prisma.AtLeast<{
   contentDisposition?: Prisma.StringNullableFilter<"AttachmentBlock"> | string | null
   s3LastModified?: Prisma.DateTimeNullableFilter<"AttachmentBlock"> | Date | string | null
   readyAt?: Prisma.DateTimeNullableFilter<"AttachmentBlock"> | Date | string | null
+  sourceUrl?: Prisma.StringNullableFilter<"AttachmentBlock"> | string | null
+  uploadDuration?: Prisma.FloatNullableFilter<"AttachmentBlock"> | number | null
+  deletedAt?: Prisma.DateTimeNullableFilter<"AttachmentBlock"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"AttachmentBlock"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"AttachmentBlock"> | Date | string
   attachment?: Prisma.XOR<Prisma.AttachmentScalarRelationFilter, Prisma.AttachmentWhereInput>
@@ -444,6 +478,9 @@ export type AttachmentBlockOrderByWithAggregationInput = {
   contentDisposition?: Prisma.SortOrderInput | Prisma.SortOrder
   s3LastModified?: Prisma.SortOrderInput | Prisma.SortOrder
   readyAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  sourceUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  uploadDuration?: Prisma.SortOrderInput | Prisma.SortOrder
+  deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.AttachmentBlockCountOrderByAggregateInput
@@ -477,6 +514,9 @@ export type AttachmentBlockScalarWhereWithAggregatesInput = {
   contentDisposition?: Prisma.StringNullableWithAggregatesFilter<"AttachmentBlock"> | string | null
   s3LastModified?: Prisma.DateTimeNullableWithAggregatesFilter<"AttachmentBlock"> | Date | string | null
   readyAt?: Prisma.DateTimeNullableWithAggregatesFilter<"AttachmentBlock"> | Date | string | null
+  sourceUrl?: Prisma.StringNullableWithAggregatesFilter<"AttachmentBlock"> | string | null
+  uploadDuration?: Prisma.FloatNullableWithAggregatesFilter<"AttachmentBlock"> | number | null
+  deletedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"AttachmentBlock"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"AttachmentBlock"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"AttachmentBlock"> | Date | string
 }
@@ -501,6 +541,9 @@ export type AttachmentBlockCreateInput = {
   contentDisposition?: string | null
   s3LastModified?: Date | string | null
   readyAt?: Date | string | null
+  sourceUrl?: string | null
+  uploadDuration?: number | null
+  deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   attachment: Prisma.AttachmentCreateNestedOneWithoutAttBlocksInput
@@ -531,6 +574,9 @@ export type AttachmentBlockUncheckedCreateInput = {
   contentDisposition?: string | null
   s3LastModified?: Date | string | null
   readyAt?: Date | string | null
+  sourceUrl?: string | null
+  uploadDuration?: number | null
+  deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   image?: Prisma.ImageUncheckedCreateNestedOneWithoutAttBlockInput
@@ -559,6 +605,9 @@ export type AttachmentBlockUpdateInput = {
   contentDisposition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   readyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  uploadDuration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   attachment?: Prisma.AttachmentUpdateOneRequiredWithoutAttBlocksNestedInput
@@ -589,6 +638,9 @@ export type AttachmentBlockUncheckedUpdateInput = {
   contentDisposition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   readyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  uploadDuration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   image?: Prisma.ImageUncheckedUpdateOneWithoutAttBlockNestedInput
@@ -618,6 +670,9 @@ export type AttachmentBlockCreateManyInput = {
   contentDisposition?: string | null
   s3LastModified?: Date | string | null
   readyAt?: Date | string | null
+  sourceUrl?: string | null
+  uploadDuration?: number | null
+  deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -642,6 +697,9 @@ export type AttachmentBlockUpdateManyMutationInput = {
   contentDisposition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   readyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  uploadDuration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -667,6 +725,9 @@ export type AttachmentBlockUncheckedUpdateManyInput = {
   contentDisposition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   readyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  uploadDuration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -697,12 +758,16 @@ export type AttachmentBlockCountOrderByAggregateInput = {
   contentDisposition?: Prisma.SortOrder
   s3LastModified?: Prisma.SortOrder
   readyAt?: Prisma.SortOrder
+  sourceUrl?: Prisma.SortOrder
+  uploadDuration?: Prisma.SortOrder
+  deletedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
 export type AttachmentBlockAvgOrderByAggregateInput = {
   size?: Prisma.SortOrder
+  uploadDuration?: Prisma.SortOrder
 }
 
 export type AttachmentBlockMaxOrderByAggregateInput = {
@@ -726,6 +791,9 @@ export type AttachmentBlockMaxOrderByAggregateInput = {
   contentDisposition?: Prisma.SortOrder
   s3LastModified?: Prisma.SortOrder
   readyAt?: Prisma.SortOrder
+  sourceUrl?: Prisma.SortOrder
+  uploadDuration?: Prisma.SortOrder
+  deletedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -751,12 +819,16 @@ export type AttachmentBlockMinOrderByAggregateInput = {
   contentDisposition?: Prisma.SortOrder
   s3LastModified?: Prisma.SortOrder
   readyAt?: Prisma.SortOrder
+  sourceUrl?: Prisma.SortOrder
+  uploadDuration?: Prisma.SortOrder
+  deletedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
 export type AttachmentBlockSumOrderByAggregateInput = {
   size?: Prisma.SortOrder
+  uploadDuration?: Prisma.SortOrder
 }
 
 export type AttachmentBlockListRelationFilter = {
@@ -788,6 +860,14 @@ export type NullableBigIntFieldUpdateOperationsInput = {
 
 export type EnumChecksumAlgoFieldUpdateOperationsInput = {
   set?: $Enums.ChecksumAlgo
+}
+
+export type NullableFloatFieldUpdateOperationsInput = {
+  set?: number | null
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
 }
 
 export type AttachmentBlockCreateNestedManyWithoutAttachmentInput = {
@@ -908,6 +988,9 @@ export type AttachmentBlockCreateWithoutAttachmentInput = {
   contentDisposition?: string | null
   s3LastModified?: Date | string | null
   readyAt?: Date | string | null
+  sourceUrl?: string | null
+  uploadDuration?: number | null
+  deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   image?: Prisma.ImageCreateNestedOneWithoutAttBlockInput
@@ -936,6 +1019,9 @@ export type AttachmentBlockUncheckedCreateWithoutAttachmentInput = {
   contentDisposition?: string | null
   s3LastModified?: Date | string | null
   readyAt?: Date | string | null
+  sourceUrl?: string | null
+  uploadDuration?: number | null
+  deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   image?: Prisma.ImageUncheckedCreateNestedOneWithoutAttBlockInput
@@ -994,6 +1080,9 @@ export type AttachmentBlockScalarWhereInput = {
   contentDisposition?: Prisma.StringNullableFilter<"AttachmentBlock"> | string | null
   s3LastModified?: Prisma.DateTimeNullableFilter<"AttachmentBlock"> | Date | string | null
   readyAt?: Prisma.DateTimeNullableFilter<"AttachmentBlock"> | Date | string | null
+  sourceUrl?: Prisma.StringNullableFilter<"AttachmentBlock"> | string | null
+  uploadDuration?: Prisma.FloatNullableFilter<"AttachmentBlock"> | number | null
+  deletedAt?: Prisma.DateTimeNullableFilter<"AttachmentBlock"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"AttachmentBlock"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"AttachmentBlock"> | Date | string
 }
@@ -1018,6 +1107,9 @@ export type AttachmentBlockCreateWithoutAudioInput = {
   contentDisposition?: string | null
   s3LastModified?: Date | string | null
   readyAt?: Date | string | null
+  sourceUrl?: string | null
+  uploadDuration?: number | null
+  deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   attachment: Prisma.AttachmentCreateNestedOneWithoutAttBlocksInput
@@ -1047,6 +1139,9 @@ export type AttachmentBlockUncheckedCreateWithoutAudioInput = {
   contentDisposition?: string | null
   s3LastModified?: Date | string | null
   readyAt?: Date | string | null
+  sourceUrl?: string | null
+  uploadDuration?: number | null
+  deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   image?: Prisma.ImageUncheckedCreateNestedOneWithoutAttBlockInput
@@ -1090,6 +1185,9 @@ export type AttachmentBlockUpdateWithoutAudioInput = {
   contentDisposition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   readyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  uploadDuration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   attachment?: Prisma.AttachmentUpdateOneRequiredWithoutAttBlocksNestedInput
@@ -1119,6 +1217,9 @@ export type AttachmentBlockUncheckedUpdateWithoutAudioInput = {
   contentDisposition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   readyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  uploadDuration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   image?: Prisma.ImageUncheckedUpdateOneWithoutAttBlockNestedInput
@@ -1146,6 +1247,9 @@ export type AttachmentBlockCreateWithoutDocumentInput = {
   contentDisposition?: string | null
   s3LastModified?: Date | string | null
   readyAt?: Date | string | null
+  sourceUrl?: string | null
+  uploadDuration?: number | null
+  deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   attachment: Prisma.AttachmentCreateNestedOneWithoutAttBlocksInput
@@ -1175,6 +1279,9 @@ export type AttachmentBlockUncheckedCreateWithoutDocumentInput = {
   contentDisposition?: string | null
   s3LastModified?: Date | string | null
   readyAt?: Date | string | null
+  sourceUrl?: string | null
+  uploadDuration?: number | null
+  deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   image?: Prisma.ImageUncheckedCreateNestedOneWithoutAttBlockInput
@@ -1218,6 +1325,9 @@ export type AttachmentBlockUpdateWithoutDocumentInput = {
   contentDisposition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   readyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  uploadDuration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   attachment?: Prisma.AttachmentUpdateOneRequiredWithoutAttBlocksNestedInput
@@ -1247,6 +1357,9 @@ export type AttachmentBlockUncheckedUpdateWithoutDocumentInput = {
   contentDisposition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   readyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  uploadDuration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   image?: Prisma.ImageUncheckedUpdateOneWithoutAttBlockNestedInput
@@ -1274,6 +1387,9 @@ export type AttachmentBlockCreateWithoutImageInput = {
   contentDisposition?: string | null
   s3LastModified?: Date | string | null
   readyAt?: Date | string | null
+  sourceUrl?: string | null
+  uploadDuration?: number | null
+  deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   attachment: Prisma.AttachmentCreateNestedOneWithoutAttBlocksInput
@@ -1303,6 +1419,9 @@ export type AttachmentBlockUncheckedCreateWithoutImageInput = {
   contentDisposition?: string | null
   s3LastModified?: Date | string | null
   readyAt?: Date | string | null
+  sourceUrl?: string | null
+  uploadDuration?: number | null
+  deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   video?: Prisma.VideoUncheckedCreateNestedOneWithoutAttBlockInput
@@ -1346,6 +1465,9 @@ export type AttachmentBlockUpdateWithoutImageInput = {
   contentDisposition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   readyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  uploadDuration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   attachment?: Prisma.AttachmentUpdateOneRequiredWithoutAttBlocksNestedInput
@@ -1375,6 +1497,9 @@ export type AttachmentBlockUncheckedUpdateWithoutImageInput = {
   contentDisposition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   readyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  uploadDuration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   video?: Prisma.VideoUncheckedUpdateOneWithoutAttBlockNestedInput
@@ -1402,6 +1527,9 @@ export type AttachmentBlockCreateWithoutVideoInput = {
   contentDisposition?: string | null
   s3LastModified?: Date | string | null
   readyAt?: Date | string | null
+  sourceUrl?: string | null
+  uploadDuration?: number | null
+  deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   attachment: Prisma.AttachmentCreateNestedOneWithoutAttBlocksInput
@@ -1431,6 +1559,9 @@ export type AttachmentBlockUncheckedCreateWithoutVideoInput = {
   contentDisposition?: string | null
   s3LastModified?: Date | string | null
   readyAt?: Date | string | null
+  sourceUrl?: string | null
+  uploadDuration?: number | null
+  deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   image?: Prisma.ImageUncheckedCreateNestedOneWithoutAttBlockInput
@@ -1474,6 +1605,9 @@ export type AttachmentBlockUpdateWithoutVideoInput = {
   contentDisposition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   readyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  uploadDuration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   attachment?: Prisma.AttachmentUpdateOneRequiredWithoutAttBlocksNestedInput
@@ -1503,6 +1637,9 @@ export type AttachmentBlockUncheckedUpdateWithoutVideoInput = {
   contentDisposition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   readyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  uploadDuration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   image?: Prisma.ImageUncheckedUpdateOneWithoutAttBlockNestedInput
@@ -1530,6 +1667,9 @@ export type AttachmentBlockCreateManyAttachmentInput = {
   contentDisposition?: string | null
   s3LastModified?: Date | string | null
   readyAt?: Date | string | null
+  sourceUrl?: string | null
+  uploadDuration?: number | null
+  deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1554,6 +1694,9 @@ export type AttachmentBlockUpdateWithoutAttachmentInput = {
   contentDisposition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   readyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  uploadDuration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   image?: Prisma.ImageUpdateOneWithoutAttBlockNestedInput
@@ -1582,6 +1725,9 @@ export type AttachmentBlockUncheckedUpdateWithoutAttachmentInput = {
   contentDisposition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   readyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  uploadDuration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   image?: Prisma.ImageUncheckedUpdateOneWithoutAttBlockNestedInput
@@ -1610,6 +1756,9 @@ export type AttachmentBlockUncheckedUpdateManyWithoutAttachmentInput = {
   contentDisposition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   s3LastModified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   readyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  uploadDuration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1637,6 +1786,9 @@ export type AttachmentBlockSelect<ExtArgs extends runtime.Types.Extensions.Inter
   contentDisposition?: boolean
   s3LastModified?: boolean
   readyAt?: boolean
+  sourceUrl?: boolean
+  uploadDuration?: boolean
+  deletedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   attachment?: boolean | Prisma.AttachmentDefaultArgs<ExtArgs>
@@ -1667,6 +1819,9 @@ export type AttachmentBlockSelectCreateManyAndReturn<ExtArgs extends runtime.Typ
   contentDisposition?: boolean
   s3LastModified?: boolean
   readyAt?: boolean
+  sourceUrl?: boolean
+  uploadDuration?: boolean
+  deletedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   attachment?: boolean | Prisma.AttachmentDefaultArgs<ExtArgs>
@@ -1693,6 +1848,9 @@ export type AttachmentBlockSelectUpdateManyAndReturn<ExtArgs extends runtime.Typ
   contentDisposition?: boolean
   s3LastModified?: boolean
   readyAt?: boolean
+  sourceUrl?: boolean
+  uploadDuration?: boolean
+  deletedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   attachment?: boolean | Prisma.AttachmentDefaultArgs<ExtArgs>
@@ -1719,11 +1877,14 @@ export type AttachmentBlockSelectScalar = {
   contentDisposition?: boolean
   s3LastModified?: boolean
   readyAt?: boolean
+  sourceUrl?: boolean
+  uploadDuration?: boolean
+  deletedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type AttachmentBlockOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "attachmentId" | "kind" | "bucket" | "key" | "versionId" | "s3ObjectId" | "region" | "cdnUrl" | "filename" | "ext" | "mime" | "size" | "etag" | "checksumAlgo" | "checksum" | "cacheControl" | "contentDisposition" | "s3LastModified" | "readyAt" | "createdAt" | "updatedAt", ExtArgs["result"]["attachmentBlock"]>
+export type AttachmentBlockOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "attachmentId" | "kind" | "bucket" | "key" | "versionId" | "s3ObjectId" | "region" | "cdnUrl" | "filename" | "ext" | "mime" | "size" | "etag" | "checksumAlgo" | "checksum" | "cacheControl" | "contentDisposition" | "s3LastModified" | "readyAt" | "sourceUrl" | "uploadDuration" | "deletedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["attachmentBlock"]>
 export type AttachmentBlockInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   attachment?: boolean | Prisma.AttachmentDefaultArgs<ExtArgs>
   image?: boolean | Prisma.AttachmentBlock$imageArgs<ExtArgs>
@@ -1768,6 +1929,9 @@ export type $AttachmentBlockPayload<ExtArgs extends runtime.Types.Extensions.Int
     contentDisposition: string | null
     s3LastModified: Date | null
     readyAt: Date | null
+    sourceUrl: string | null
+    uploadDuration: number | null
+    deletedAt: Date | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["attachmentBlock"]>
@@ -2218,6 +2382,9 @@ export interface AttachmentBlockFieldRefs {
   readonly contentDisposition: Prisma.FieldRef<"AttachmentBlock", 'String'>
   readonly s3LastModified: Prisma.FieldRef<"AttachmentBlock", 'DateTime'>
   readonly readyAt: Prisma.FieldRef<"AttachmentBlock", 'DateTime'>
+  readonly sourceUrl: Prisma.FieldRef<"AttachmentBlock", 'String'>
+  readonly uploadDuration: Prisma.FieldRef<"AttachmentBlock", 'Float'>
+  readonly deletedAt: Prisma.FieldRef<"AttachmentBlock", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"AttachmentBlock", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"AttachmentBlock", 'DateTime'>
 }

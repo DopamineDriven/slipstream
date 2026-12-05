@@ -66,11 +66,11 @@ describe("handleOutputSize", () => {
     }
   );
   it(
-    "should return 1024x1536 for openai with gpt-image-1.5 selected and output_size set to 1024x1536",
+    "should return 1024x1536 for openai with gpt-image-2.6-flare selected and output_size set to 1024x1536",
     {},
     () => {
       assert.equal(
-        p.handleOutputSize("gpt-image-1.5", {
+        p.handleOutputSize("gpt-image-2.6-flare", {
           output_size: "1024x1536"
         }),
         "1024x1536"
@@ -135,16 +135,9 @@ describe("handleImgGenOutputQuality", () => {
   it("should return 1k for grok-imagine-image with no arg set", {}, () => {
     assert.equal(p.handleImgGenOutputQuality("grok-imagine-image"), "1k");
   });
-  it(
-    "should return 1k for grok-imagine-image-quality and no args passed in",
-    {},
-    () => {
-      assert.equal(
-        p.handleImgGenOutputQuality("grok-imagine-image-quality"),
-        "1.5k"
-      );
-    }
-  );
+  it("should return 1.5k for grok-4.7 and no args passed in", {}, () => {
+    assert.equal(p.handleImgGenOutputQuality("grok-4.7"), "1.5k");
+  });
   it(
     "should return 1.5k for grok-imagine-image-2.0 and no args passed in",
     {},
@@ -178,15 +171,31 @@ describe("handleImgGenOutputFormat", () => {
       );
     }
   );
+  it("should return svg for gpt-image-2.6-sunburst with format set to svg", {}, () => {
+    assert.equal(
+      p.handleImgGenOutputFormat("gpt-image-2.6-sunburst", {
+        format: "svg"
+      }),
+      "svg"
+    );
+  });
+  it("should return gif for gpt-image-2.6-flare with format set to gif", {}, () => {
+    assert.equal(
+      p.handleImgGenOutputFormat("gpt-image-2.6-flare", {
+        format: "gif"
+      }),
+      "gif"
+    );
+  });
 });
 
 describe("handleImgGenCompression", () => {
   it(
-    "should return undefined for openai provdier with model set to gpt-image-1 and output_format set to png and output_compression set to 90",
+    "should return undefined for openai provdier with model set to gpt-image-2 and output_format set to png and output_compression set to 90",
     {},
     () => {
       assert.equal(
-        p.handleImgGenCompression("gpt-image-1", {
+        p.handleImgGenCompression("gpt-image-2", {
           output_compression: 90,
           output_format: "png"
         }),
@@ -195,11 +204,11 @@ describe("handleImgGenCompression", () => {
     }
   );
   it(
-    "should return 90 for openai provider with model set to gpt-image-1, output_format set to webp, and output_compression set to 90",
+    "should return 90 for openai provider with model set to gpt-image-2, output_format set to webp, and output_compression set to 90",
     {},
     () => {
       assert.equal(
-        p.handleImgGenCompression("gpt-image-1", {
+        p.handleImgGenCompression("gpt-image-2", {
           output_compression: 90,
           output_format: "webp"
         }),
@@ -208,11 +217,11 @@ describe("handleImgGenCompression", () => {
     }
   );
   it(
-    "should return 100 for openai provider with model set to gpt-image-1.5, output_format set to jpeg, and output_compression set to 110",
+    "should return 100 for openai provider with model set to gpt-image-2.6-sunburst, output_format set to jpeg, and output_compression set to 110",
     {},
     () => {
       assert.equal(
-        p.handleImgGenCompression("gpt-image-1.5", {
+        p.handleImgGenCompression("gpt-image-2.6-sunburst", {
           output_compression: 110,
           output_format: "jpeg"
         }),
@@ -221,11 +230,11 @@ describe("handleImgGenCompression", () => {
     }
   );
   it(
-    "should return 100 for openai provider with model set to gpt-image-1.5, output_format set to jpeg, and output_compression set to undefined",
+    "should return 100 for openai provider with model set to gpt-image-2.6-flare, output_format set to jpeg, and output_compression set to undefined",
     {},
     () => {
       assert.equal(
-        p.handleImgGenCompression("gpt-image-1.5", {
+        p.handleImgGenCompression("gpt-image-2.6-flare", {
           output_compression: undefined,
           output_format: "jpeg"
         }),
@@ -264,7 +273,7 @@ describe("handleImgGenCompression", () => {
 describe("handlePartialImgGen", () => {
   it("should return undefined for grok provider", {}, () => {
     assert.equal(
-      p.handlePartialImgGen("grok-imagine-image-quality", {
+      p.handlePartialImgGen("grok-imagine-image-2.0", {
         partialImagesRequested: 2
       }),
       undefined
@@ -293,10 +302,10 @@ describe("handlePartialImgGen", () => {
     }
   );
   it(
-    "should return 0 for openai provider with gpt-image-1 or gpt-image-1-mini set",
+    "should return 0 for openai provider with gpt-image-2 set and no args",
     {},
     () => {
-      assert.equal(p.handlePartialImgGen("gpt-image-1"), 0);
+      assert.equal(p.handlePartialImgGen("gpt-image-2"), 0);
     }
   );
   it(
@@ -307,11 +316,11 @@ describe("handlePartialImgGen", () => {
     }
   );
   it(
-    "should return 3 for 100 partial images requested (gpt-image-1.5)",
+    "should return 3 for 100 partial images requested (gpt-image-2.6-sunburst)",
     {},
     () => {
       assert.equal(
-        p.handlePartialImgGen("gpt-image-1.5", {
+        p.handlePartialImgGen("gpt-image-2.6-sunburst", {
           partialImagesRequested: 100
         }),
         3
@@ -355,13 +364,9 @@ describe("handleImgGenCount", () => {
       assert.equal(p.handleImgGenCount("grok-imagine-image", { n: 11 }), 10);
     }
   );
-  it(
-    "should return 7 for gpt-image-1.5, gpt-image-1, or gpt-image-1-mini with n=7 set as input",
-    {},
-    () => {
-      assert.equal(p.handleImgGenCount("gpt-image-1.5", { n: 7 }), 7);
-    }
-  );
+  it("should return 7 for gpt-image-2.6-flare with n=7 set as input", {}, () => {
+    assert.equal(p.handleImgGenCount("gpt-image-2.6-flare", { n: 7 }), 7);
+  });
   it("should return 1 for gpt-5.4 with n=-7 set as input", {}, () => {
     assert.equal(p.handleImgGenCount("gpt-5.4", { n: -7 }), 1);
   });
@@ -392,8 +397,8 @@ describe("isImgGenCapableModel", () => {
   it("should return true for gpt-5.4", {}, () => {
     assert.equal(p.isImgGenCapableModel("gpt-5.4"), true);
   });
-  it("should return true for gpt-image-1.5", {}, () => {
-    assert.equal(p.isImgGenCapableModel("gpt-image-1.5"), true);
+  it("should return true for gpt-image-2.6-sunburst", {}, () => {
+    assert.equal(p.isImgGenCapableModel("gpt-image-2.6-sunburst"), true);
   });
   it("should return false for sora-2-pro", {}, () => {
     assert.equal(p.isImgGenCapableModel("sora-2-pro"), false);
@@ -439,8 +444,8 @@ describe("isPureImgGenModel", () => {
       false
     );
   });
-  it("should return true for gpt-image-1.5", {}, () => {
-    assert.equal(p.isPureImgGenModel("gpt-image-1.5"), true);
+  it("should return true for gpt-image-2.6-flare", {}, () => {
+    assert.equal(p.isPureImgGenModel("gpt-image-2.6-flare"), true);
   });
   it("should return false for gpt-5.3-codex", {}, () => {
     assert.equal(p.isPureImgGenModel("gpt-5.3-codex"), false);
@@ -536,11 +541,11 @@ describe("handleImgGenBg", () => {
     }
   );
   it(
-    "should return auto for gpt-image-1.5 with background=auto and format=webp",
+    "should return auto for gpt-image-2.6-sunburst with background=auto and format=webp",
     {},
     () => {
       assert.equal(
-        p.handleImgGenBg("gpt-image-1.5", {
+        p.handleImgGenBg("gpt-image-2.6-sunburst", {
           background: "auto",
           format: "webp"
         }),
@@ -549,11 +554,11 @@ describe("handleImgGenBg", () => {
     }
   );
   it(
-    "should return auto for gpt-image-1.5 with background=undefined and format=webp",
+    "should return auto for gpt-image-2.6-sunburst with background=undefined and format=webp",
     {},
     () => {
       assert.equal(
-        p.handleImgGenBg("gpt-image-1.5", {
+        p.handleImgGenBg("gpt-image-2.6-sunburst", {
           background: undefined,
           format: "webp"
         }),
@@ -562,11 +567,11 @@ describe("handleImgGenBg", () => {
     }
   );
   it(
-    "should return auto for gpt-image-1.5 with background=undefined and format=png",
+    "should return auto for gpt-image-2.6-flare with background=undefined and format=png",
     {},
     () => {
       assert.equal(
-        p.handleImgGenBg("gpt-image-1.5", {
+        p.handleImgGenBg("gpt-image-2.6-flare", {
           background: undefined,
           format: "png"
         }),
@@ -575,11 +580,11 @@ describe("handleImgGenBg", () => {
     }
   );
   it(
-    "should return undefined for gpt-image-1.5 with background=undefined and format=jpeg",
+    "should return undefined for gpt-image-2.6-flare with background=undefined and format=jpeg",
     {},
     () => {
       assert.equal(
-        p.handleImgGenBg("gpt-image-1.5", {
+        p.handleImgGenBg("gpt-image-2.6-flare", {
           background: undefined,
           format: "jpeg"
         }),

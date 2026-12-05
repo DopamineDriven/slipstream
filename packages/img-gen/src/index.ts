@@ -4,6 +4,7 @@ export type {
   AllNonImgGenCapableUnion,
   AllPureImgGenModelsUnion,
   BackgroundFormattingOpts,
+  GPTImage2dot6,
   ModelToAspectRatioOpts,
   ModelToBackgroundFormatOpts,
   ModelToOutputFormatOpts,

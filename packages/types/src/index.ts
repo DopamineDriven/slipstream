@@ -685,6 +685,21 @@ export type {
   VideoTrimSingleton
 } from "@/types.ts";
 
+export { AlibabaRoster } from "@/providers/alibaba.ts";
+export { AnthropicRoster } from "@/providers/anthropic.ts";
+export { CohereRoster } from "@/providers/cohere.ts";
+export { DeepSeekRoster } from "@/providers/deepseek.ts";
+export { GeminiRoster } from "@/providers/gemini.ts";
+export { MetaRoster } from "@/providers/meta.ts";
+export { MiniMaxRoster } from "@/providers/minimax.ts";
+export { MistralRoster } from "@/providers/mistral.ts";
+export { MoonshotaiRoster } from "@/providers/moonshotai.ts";
+export { OpenAIRoster } from "@/providers/openai.ts";
+export { SakanaRoster } from "@/providers/sakana.ts";
+export { VercelRoster } from "@/providers/vercel.ts";
+export { GrokRoster } from "@/providers/xai.ts";
+export { ZaiRoster } from "@/providers/zai.ts";
+
 export type { VideoGen } from "@/video/index.ts";
 
 declare global {
