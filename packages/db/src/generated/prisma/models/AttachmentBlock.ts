@@ -27,11 +27,15 @@ export type AggregateAttachmentBlock = {
 }
 
 export type AttachmentBlockAvgAggregateOutputType = {
+  width: number | null
+  height: number | null
   size: number | null
   uploadDuration: number | null
 }
 
 export type AttachmentBlockSumAggregateOutputType = {
+  width: number | null
+  height: number | null
   size: bigint | null
   uploadDuration: number | null
 }
@@ -47,6 +51,8 @@ export type AttachmentBlockMinAggregateOutputType = {
   region: string | null
   cdnUrl: string | null
   filename: string | null
+  width: number | null
+  height: number | null
   ext: string | null
   mime: string | null
   size: bigint | null
@@ -75,6 +81,8 @@ export type AttachmentBlockMaxAggregateOutputType = {
   region: string | null
   cdnUrl: string | null
   filename: string | null
+  width: number | null
+  height: number | null
   ext: string | null
   mime: string | null
   size: bigint | null
@@ -103,6 +111,8 @@ export type AttachmentBlockCountAggregateOutputType = {
   region: number
   cdnUrl: number
   filename: number
+  width: number
+  height: number
   ext: number
   mime: number
   size: number
@@ -123,11 +133,15 @@ export type AttachmentBlockCountAggregateOutputType = {
 
 
 export type AttachmentBlockAvgAggregateInputType = {
+  width?: true
+  height?: true
   size?: true
   uploadDuration?: true
 }
 
 export type AttachmentBlockSumAggregateInputType = {
+  width?: true
+  height?: true
   size?: true
   uploadDuration?: true
 }
@@ -143,6 +157,8 @@ export type AttachmentBlockMinAggregateInputType = {
   region?: true
   cdnUrl?: true
   filename?: true
+  width?: true
+  height?: true
   ext?: true
   mime?: true
   size?: true
@@ -171,6 +187,8 @@ export type AttachmentBlockMaxAggregateInputType = {
   region?: true
   cdnUrl?: true
   filename?: true
+  width?: true
+  height?: true
   ext?: true
   mime?: true
   size?: true
@@ -199,6 +217,8 @@ export type AttachmentBlockCountAggregateInputType = {
   region?: true
   cdnUrl?: true
   filename?: true
+  width?: true
+  height?: true
   ext?: true
   mime?: true
   size?: true
@@ -314,6 +334,8 @@ export type AttachmentBlockGroupByOutputType = {
   region: string
   cdnUrl: string
   filename: string | null
+  width: number | null
+  height: number | null
   ext: string | null
   mime: string | null
   size: bigint | null
@@ -365,6 +387,8 @@ export type AttachmentBlockWhereInput = {
   region?: Prisma.StringFilter<"AttachmentBlock"> | string
   cdnUrl?: Prisma.StringFilter<"AttachmentBlock"> | string
   filename?: Prisma.StringNullableFilter<"AttachmentBlock"> | string | null
+  width?: Prisma.FloatNullableFilter<"AttachmentBlock"> | number | null
+  height?: Prisma.FloatNullableFilter<"AttachmentBlock"> | number | null
   ext?: Prisma.StringNullableFilter<"AttachmentBlock"> | string | null
   mime?: Prisma.StringNullableFilter<"AttachmentBlock"> | string | null
   size?: Prisma.BigIntNullableFilter<"AttachmentBlock"> | bigint | number | null
@@ -398,6 +422,8 @@ export type AttachmentBlockOrderByWithRelationInput = {
   region?: Prisma.SortOrder
   cdnUrl?: Prisma.SortOrder
   filename?: Prisma.SortOrderInput | Prisma.SortOrder
+  width?: Prisma.SortOrderInput | Prisma.SortOrder
+  height?: Prisma.SortOrderInput | Prisma.SortOrder
   ext?: Prisma.SortOrderInput | Prisma.SortOrder
   mime?: Prisma.SortOrderInput | Prisma.SortOrder
   size?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -435,6 +461,8 @@ export type AttachmentBlockWhereUniqueInput = Prisma.AtLeast<{
   region?: Prisma.StringFilter<"AttachmentBlock"> | string
   cdnUrl?: Prisma.StringFilter<"AttachmentBlock"> | string
   filename?: Prisma.StringNullableFilter<"AttachmentBlock"> | string | null
+  width?: Prisma.FloatNullableFilter<"AttachmentBlock"> | number | null
+  height?: Prisma.FloatNullableFilter<"AttachmentBlock"> | number | null
   ext?: Prisma.StringNullableFilter<"AttachmentBlock"> | string | null
   mime?: Prisma.StringNullableFilter<"AttachmentBlock"> | string | null
   size?: Prisma.BigIntNullableFilter<"AttachmentBlock"> | bigint | number | null
@@ -468,6 +496,8 @@ export type AttachmentBlockOrderByWithAggregationInput = {
   region?: Prisma.SortOrder
   cdnUrl?: Prisma.SortOrder
   filename?: Prisma.SortOrderInput | Prisma.SortOrder
+  width?: Prisma.SortOrderInput | Prisma.SortOrder
+  height?: Prisma.SortOrderInput | Prisma.SortOrder
   ext?: Prisma.SortOrderInput | Prisma.SortOrder
   mime?: Prisma.SortOrderInput | Prisma.SortOrder
   size?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -504,6 +534,8 @@ export type AttachmentBlockScalarWhereWithAggregatesInput = {
   region?: Prisma.StringWithAggregatesFilter<"AttachmentBlock"> | string
   cdnUrl?: Prisma.StringWithAggregatesFilter<"AttachmentBlock"> | string
   filename?: Prisma.StringNullableWithAggregatesFilter<"AttachmentBlock"> | string | null
+  width?: Prisma.FloatNullableWithAggregatesFilter<"AttachmentBlock"> | number | null
+  height?: Prisma.FloatNullableWithAggregatesFilter<"AttachmentBlock"> | number | null
   ext?: Prisma.StringNullableWithAggregatesFilter<"AttachmentBlock"> | string | null
   mime?: Prisma.StringNullableWithAggregatesFilter<"AttachmentBlock"> | string | null
   size?: Prisma.BigIntNullableWithAggregatesFilter<"AttachmentBlock"> | bigint | number | null
@@ -531,6 +563,8 @@ export type AttachmentBlockCreateInput = {
   region?: string
   cdnUrl: string
   filename?: string | null
+  width?: number | null
+  height?: number | null
   ext?: string | null
   mime?: string | null
   size?: bigint | number | null
@@ -564,6 +598,8 @@ export type AttachmentBlockUncheckedCreateInput = {
   region?: string
   cdnUrl: string
   filename?: string | null
+  width?: number | null
+  height?: number | null
   ext?: string | null
   mime?: string | null
   size?: bigint | number | null
@@ -595,6 +631,8 @@ export type AttachmentBlockUpdateInput = {
   region?: Prisma.StringFieldUpdateOperationsInput | string
   cdnUrl?: Prisma.StringFieldUpdateOperationsInput | string
   filename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  width?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  height?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   ext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   size?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
@@ -628,6 +666,8 @@ export type AttachmentBlockUncheckedUpdateInput = {
   region?: Prisma.StringFieldUpdateOperationsInput | string
   cdnUrl?: Prisma.StringFieldUpdateOperationsInput | string
   filename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  width?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  height?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   ext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   size?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
@@ -660,6 +700,8 @@ export type AttachmentBlockCreateManyInput = {
   region?: string
   cdnUrl: string
   filename?: string | null
+  width?: number | null
+  height?: number | null
   ext?: string | null
   mime?: string | null
   size?: bigint | number | null
@@ -687,6 +729,8 @@ export type AttachmentBlockUpdateManyMutationInput = {
   region?: Prisma.StringFieldUpdateOperationsInput | string
   cdnUrl?: Prisma.StringFieldUpdateOperationsInput | string
   filename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  width?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  height?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   ext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   size?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
@@ -715,6 +759,8 @@ export type AttachmentBlockUncheckedUpdateManyInput = {
   region?: Prisma.StringFieldUpdateOperationsInput | string
   cdnUrl?: Prisma.StringFieldUpdateOperationsInput | string
   filename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  width?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  height?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   ext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   size?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
@@ -748,6 +794,8 @@ export type AttachmentBlockCountOrderByAggregateInput = {
   region?: Prisma.SortOrder
   cdnUrl?: Prisma.SortOrder
   filename?: Prisma.SortOrder
+  width?: Prisma.SortOrder
+  height?: Prisma.SortOrder
   ext?: Prisma.SortOrder
   mime?: Prisma.SortOrder
   size?: Prisma.SortOrder
@@ -766,6 +814,8 @@ export type AttachmentBlockCountOrderByAggregateInput = {
 }
 
 export type AttachmentBlockAvgOrderByAggregateInput = {
+  width?: Prisma.SortOrder
+  height?: Prisma.SortOrder
   size?: Prisma.SortOrder
   uploadDuration?: Prisma.SortOrder
 }
@@ -781,6 +831,8 @@ export type AttachmentBlockMaxOrderByAggregateInput = {
   region?: Prisma.SortOrder
   cdnUrl?: Prisma.SortOrder
   filename?: Prisma.SortOrder
+  width?: Prisma.SortOrder
+  height?: Prisma.SortOrder
   ext?: Prisma.SortOrder
   mime?: Prisma.SortOrder
   size?: Prisma.SortOrder
@@ -809,6 +861,8 @@ export type AttachmentBlockMinOrderByAggregateInput = {
   region?: Prisma.SortOrder
   cdnUrl?: Prisma.SortOrder
   filename?: Prisma.SortOrder
+  width?: Prisma.SortOrder
+  height?: Prisma.SortOrder
   ext?: Prisma.SortOrder
   mime?: Prisma.SortOrder
   size?: Prisma.SortOrder
@@ -827,6 +881,8 @@ export type AttachmentBlockMinOrderByAggregateInput = {
 }
 
 export type AttachmentBlockSumOrderByAggregateInput = {
+  width?: Prisma.SortOrder
+  height?: Prisma.SortOrder
   size?: Prisma.SortOrder
   uploadDuration?: Prisma.SortOrder
 }
@@ -850,6 +906,14 @@ export type EnumAttachmentBlockKindFieldUpdateOperationsInput = {
   set?: $Enums.AttachmentBlockKind
 }
 
+export type NullableFloatFieldUpdateOperationsInput = {
+  set?: number | null
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
+}
+
 export type NullableBigIntFieldUpdateOperationsInput = {
   set?: bigint | number | null
   increment?: bigint | number
@@ -860,14 +924,6 @@ export type NullableBigIntFieldUpdateOperationsInput = {
 
 export type EnumChecksumAlgoFieldUpdateOperationsInput = {
   set?: $Enums.ChecksumAlgo
-}
-
-export type NullableFloatFieldUpdateOperationsInput = {
-  set?: number | null
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
 }
 
 export type AttachmentBlockCreateNestedManyWithoutAttachmentInput = {
@@ -978,6 +1034,8 @@ export type AttachmentBlockCreateWithoutAttachmentInput = {
   region?: string
   cdnUrl: string
   filename?: string | null
+  width?: number | null
+  height?: number | null
   ext?: string | null
   mime?: string | null
   size?: bigint | number | null
@@ -1009,6 +1067,8 @@ export type AttachmentBlockUncheckedCreateWithoutAttachmentInput = {
   region?: string
   cdnUrl: string
   filename?: string | null
+  width?: number | null
+  height?: number | null
   ext?: string | null
   mime?: string | null
   size?: bigint | number | null
@@ -1070,6 +1130,8 @@ export type AttachmentBlockScalarWhereInput = {
   region?: Prisma.StringFilter<"AttachmentBlock"> | string
   cdnUrl?: Prisma.StringFilter<"AttachmentBlock"> | string
   filename?: Prisma.StringNullableFilter<"AttachmentBlock"> | string | null
+  width?: Prisma.FloatNullableFilter<"AttachmentBlock"> | number | null
+  height?: Prisma.FloatNullableFilter<"AttachmentBlock"> | number | null
   ext?: Prisma.StringNullableFilter<"AttachmentBlock"> | string | null
   mime?: Prisma.StringNullableFilter<"AttachmentBlock"> | string | null
   size?: Prisma.BigIntNullableFilter<"AttachmentBlock"> | bigint | number | null
@@ -1097,6 +1159,8 @@ export type AttachmentBlockCreateWithoutAudioInput = {
   region?: string
   cdnUrl: string
   filename?: string | null
+  width?: number | null
+  height?: number | null
   ext?: string | null
   mime?: string | null
   size?: bigint | number | null
@@ -1129,6 +1193,8 @@ export type AttachmentBlockUncheckedCreateWithoutAudioInput = {
   region?: string
   cdnUrl: string
   filename?: string | null
+  width?: number | null
+  height?: number | null
   ext?: string | null
   mime?: string | null
   size?: bigint | number | null
@@ -1175,6 +1241,8 @@ export type AttachmentBlockUpdateWithoutAudioInput = {
   region?: Prisma.StringFieldUpdateOperationsInput | string
   cdnUrl?: Prisma.StringFieldUpdateOperationsInput | string
   filename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  width?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  height?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   ext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   size?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
@@ -1207,6 +1275,8 @@ export type AttachmentBlockUncheckedUpdateWithoutAudioInput = {
   region?: Prisma.StringFieldUpdateOperationsInput | string
   cdnUrl?: Prisma.StringFieldUpdateOperationsInput | string
   filename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  width?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  height?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   ext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   size?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
@@ -1237,6 +1307,8 @@ export type AttachmentBlockCreateWithoutDocumentInput = {
   region?: string
   cdnUrl: string
   filename?: string | null
+  width?: number | null
+  height?: number | null
   ext?: string | null
   mime?: string | null
   size?: bigint | number | null
@@ -1269,6 +1341,8 @@ export type AttachmentBlockUncheckedCreateWithoutDocumentInput = {
   region?: string
   cdnUrl: string
   filename?: string | null
+  width?: number | null
+  height?: number | null
   ext?: string | null
   mime?: string | null
   size?: bigint | number | null
@@ -1315,6 +1389,8 @@ export type AttachmentBlockUpdateWithoutDocumentInput = {
   region?: Prisma.StringFieldUpdateOperationsInput | string
   cdnUrl?: Prisma.StringFieldUpdateOperationsInput | string
   filename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  width?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  height?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   ext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   size?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
@@ -1347,6 +1423,8 @@ export type AttachmentBlockUncheckedUpdateWithoutDocumentInput = {
   region?: Prisma.StringFieldUpdateOperationsInput | string
   cdnUrl?: Prisma.StringFieldUpdateOperationsInput | string
   filename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  width?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  height?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   ext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   size?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
@@ -1377,6 +1455,8 @@ export type AttachmentBlockCreateWithoutImageInput = {
   region?: string
   cdnUrl: string
   filename?: string | null
+  width?: number | null
+  height?: number | null
   ext?: string | null
   mime?: string | null
   size?: bigint | number | null
@@ -1409,6 +1489,8 @@ export type AttachmentBlockUncheckedCreateWithoutImageInput = {
   region?: string
   cdnUrl: string
   filename?: string | null
+  width?: number | null
+  height?: number | null
   ext?: string | null
   mime?: string | null
   size?: bigint | number | null
@@ -1455,6 +1537,8 @@ export type AttachmentBlockUpdateWithoutImageInput = {
   region?: Prisma.StringFieldUpdateOperationsInput | string
   cdnUrl?: Prisma.StringFieldUpdateOperationsInput | string
   filename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  width?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  height?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   ext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   size?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
@@ -1487,6 +1571,8 @@ export type AttachmentBlockUncheckedUpdateWithoutImageInput = {
   region?: Prisma.StringFieldUpdateOperationsInput | string
   cdnUrl?: Prisma.StringFieldUpdateOperationsInput | string
   filename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  width?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  height?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   ext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   size?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
@@ -1517,6 +1603,8 @@ export type AttachmentBlockCreateWithoutVideoInput = {
   region?: string
   cdnUrl: string
   filename?: string | null
+  width?: number | null
+  height?: number | null
   ext?: string | null
   mime?: string | null
   size?: bigint | number | null
@@ -1549,6 +1637,8 @@ export type AttachmentBlockUncheckedCreateWithoutVideoInput = {
   region?: string
   cdnUrl: string
   filename?: string | null
+  width?: number | null
+  height?: number | null
   ext?: string | null
   mime?: string | null
   size?: bigint | number | null
@@ -1595,6 +1685,8 @@ export type AttachmentBlockUpdateWithoutVideoInput = {
   region?: Prisma.StringFieldUpdateOperationsInput | string
   cdnUrl?: Prisma.StringFieldUpdateOperationsInput | string
   filename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  width?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  height?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   ext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   size?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
@@ -1627,6 +1719,8 @@ export type AttachmentBlockUncheckedUpdateWithoutVideoInput = {
   region?: Prisma.StringFieldUpdateOperationsInput | string
   cdnUrl?: Prisma.StringFieldUpdateOperationsInput | string
   filename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  width?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  height?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   ext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   size?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
@@ -1657,6 +1751,8 @@ export type AttachmentBlockCreateManyAttachmentInput = {
   region?: string
   cdnUrl: string
   filename?: string | null
+  width?: number | null
+  height?: number | null
   ext?: string | null
   mime?: string | null
   size?: bigint | number | null
@@ -1684,6 +1780,8 @@ export type AttachmentBlockUpdateWithoutAttachmentInput = {
   region?: Prisma.StringFieldUpdateOperationsInput | string
   cdnUrl?: Prisma.StringFieldUpdateOperationsInput | string
   filename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  width?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  height?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   ext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   size?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
@@ -1715,6 +1813,8 @@ export type AttachmentBlockUncheckedUpdateWithoutAttachmentInput = {
   region?: Prisma.StringFieldUpdateOperationsInput | string
   cdnUrl?: Prisma.StringFieldUpdateOperationsInput | string
   filename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  width?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  height?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   ext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   size?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
@@ -1746,6 +1846,8 @@ export type AttachmentBlockUncheckedUpdateManyWithoutAttachmentInput = {
   region?: Prisma.StringFieldUpdateOperationsInput | string
   cdnUrl?: Prisma.StringFieldUpdateOperationsInput | string
   filename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  width?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  height?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   ext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   size?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
@@ -1776,6 +1878,8 @@ export type AttachmentBlockSelect<ExtArgs extends runtime.Types.Extensions.Inter
   region?: boolean
   cdnUrl?: boolean
   filename?: boolean
+  width?: boolean
+  height?: boolean
   ext?: boolean
   mime?: boolean
   size?: boolean
@@ -1809,6 +1913,8 @@ export type AttachmentBlockSelectCreateManyAndReturn<ExtArgs extends runtime.Typ
   region?: boolean
   cdnUrl?: boolean
   filename?: boolean
+  width?: boolean
+  height?: boolean
   ext?: boolean
   mime?: boolean
   size?: boolean
@@ -1838,6 +1944,8 @@ export type AttachmentBlockSelectUpdateManyAndReturn<ExtArgs extends runtime.Typ
   region?: boolean
   cdnUrl?: boolean
   filename?: boolean
+  width?: boolean
+  height?: boolean
   ext?: boolean
   mime?: boolean
   size?: boolean
@@ -1867,6 +1975,8 @@ export type AttachmentBlockSelectScalar = {
   region?: boolean
   cdnUrl?: boolean
   filename?: boolean
+  width?: boolean
+  height?: boolean
   ext?: boolean
   mime?: boolean
   size?: boolean
@@ -1884,7 +1994,7 @@ export type AttachmentBlockSelectScalar = {
   updatedAt?: boolean
 }
 
-export type AttachmentBlockOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "attachmentId" | "kind" | "bucket" | "key" | "versionId" | "s3ObjectId" | "region" | "cdnUrl" | "filename" | "ext" | "mime" | "size" | "etag" | "checksumAlgo" | "checksum" | "cacheControl" | "contentDisposition" | "s3LastModified" | "readyAt" | "sourceUrl" | "uploadDuration" | "deletedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["attachmentBlock"]>
+export type AttachmentBlockOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "attachmentId" | "kind" | "bucket" | "key" | "versionId" | "s3ObjectId" | "region" | "cdnUrl" | "filename" | "width" | "height" | "ext" | "mime" | "size" | "etag" | "checksumAlgo" | "checksum" | "cacheControl" | "contentDisposition" | "s3LastModified" | "readyAt" | "sourceUrl" | "uploadDuration" | "deletedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["attachmentBlock"]>
 export type AttachmentBlockInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   attachment?: boolean | Prisma.AttachmentDefaultArgs<ExtArgs>
   image?: boolean | Prisma.AttachmentBlock$imageArgs<ExtArgs>
@@ -1919,6 +2029,8 @@ export type $AttachmentBlockPayload<ExtArgs extends runtime.Types.Extensions.Int
     region: string
     cdnUrl: string
     filename: string | null
+    width: number | null
+    height: number | null
     ext: string | null
     mime: string | null
     size: bigint | null
@@ -2372,6 +2484,8 @@ export interface AttachmentBlockFieldRefs {
   readonly region: Prisma.FieldRef<"AttachmentBlock", 'String'>
   readonly cdnUrl: Prisma.FieldRef<"AttachmentBlock", 'String'>
   readonly filename: Prisma.FieldRef<"AttachmentBlock", 'String'>
+  readonly width: Prisma.FieldRef<"AttachmentBlock", 'Float'>
+  readonly height: Prisma.FieldRef<"AttachmentBlock", 'Float'>
   readonly ext: Prisma.FieldRef<"AttachmentBlock", 'String'>
   readonly mime: Prisma.FieldRef<"AttachmentBlock", 'String'>
   readonly size: Prisma.FieldRef<"AttachmentBlock", 'BigInt'>

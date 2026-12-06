@@ -60,6 +60,7 @@ docker-out/
 
 apps/ws-server/src/test/__out__/
 apps/ws-server/src/__out__/
+packages/db/src/test/__out__/
 apps/ws-server/src/tests/fixtures/
 infra/
 apps/ws-server/notes/

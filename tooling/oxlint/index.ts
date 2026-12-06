@@ -36,6 +36,8 @@ export const base = {
         fixStyle: "separate-type-imports"
       }
     ],
+    "typescript/no-floating-promises": "off",
+    "no-unused-expressions": "off",
     "import/no-namespace": "off",
     "prefer-const": "warn",
     "typescript/prefer-for-of": "off",
