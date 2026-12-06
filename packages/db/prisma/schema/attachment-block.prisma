@@ -16,6 +16,8 @@ model AttachmentBlock {
   region             String       @default("us-east-1")
   cdnUrl             String       // delta 1: required
   filename           String?
+  width              Float?
+  height             Float?
   ext                String?
   mime               String?
   size               BigInt?

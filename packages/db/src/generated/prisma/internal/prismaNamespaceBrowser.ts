@@ -165,6 +165,8 @@ export const AttachmentBlockScalarFieldEnum = {
   region: 'region',
   cdnUrl: 'cdnUrl',
   filename: 'filename',
+  width: 'width',
+  height: 'height',
   ext: 'ext',
   mime: 'mime',
   size: 'size',

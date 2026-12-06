@@ -159,10 +159,11 @@ interface AudioInput {
  * the bytes, `read` writes mimedown's specs (and waveforms) beside them. The bytes and the specs
  * are the source for every metadata row; the legacy tables are read only for audio tags.
  *
- * Two block columns are carried over after the inserts, for new and existing blocks alike: an
- * ORIGINAL block's `uploadDuration` (off its attachment) and a COMPAT block's `sourceUrl` (its
- * ORIGINAL's cdnUrl). An ORIGINAL block's `sourceUrl` and every block's `deletedAt` are left as
- * they are.
+ * Block columns carried over after the inserts, for new and existing blocks alike: an ORIGINAL
+ * block's `uploadDuration` (off its attachment), a COMPAT block's `sourceUrl` (its ORIGINAL's
+ * cdnUrl), and an image block's display `width` / `height` (off its Image row; skipped on a
+ * database that does not have those two columns yet). An ORIGINAL block's `sourceUrl` and every
+ * block's `deletedAt` are left as they are.
  *
  * Everything runs in one transaction. `rehearse` rolls it back after the cross-checks, `exe` commits.
  * Every statement skips what already exists, so a second run only adds what is new.
@@ -281,6 +282,43 @@ export class AttachmentBlockBackfill extends BaseService {
               AND c."kind" = 'COMPAT'
               AND c."sourceUrl" IS DISTINCT FROM o."cdnUrl"
               AND ($1::text[] IS NULL OR c."attachmentId" = ANY($1::text[]))` as const;
+  }
+
+  /**
+   * The size a picture is shown at, per image block. An Image row keeps the stored pixel size
+   * (mimedown's), so a quarter-turn EXIF orientation (5 to 8) swaps the two.
+   */
+  private get displayDimsSql() {
+    // prettier-ignore
+    return `SELECT i."attBlockId",
+                   CASE WHEN i."orientation" BETWEEN 5 AND 8 THEN i."height" ELSE i."width" END AS "width",
+                   CASE WHEN i."orientation" BETWEEN 5 AND 8 THEN i."width" ELSE i."height" END AS "height"
+            FROM "Image" i` as const;
+  }
+
+  /** an image block takes its display size off its Image row; runs after the Image inserts */
+  private get blockDimsSql() {
+    // prettier-ignore
+    return `UPDATE "AttachmentBlock" AS b
+            SET "width" = d."width",
+                "height" = d."height"
+            FROM (${this.displayDimsSql}) d
+            WHERE d."attBlockId" = b."id"
+              AND (b."width" IS DISTINCT FROM d."width" OR b."height" IS DISTINCT FROM d."height")
+              AND ($1::text[] IS NULL OR b."attachmentId" = ANY($1::text[]))` as const;
+  }
+
+  /** `AttachmentBlock.width` / `height` arrive with a later migration than the blocks, so a database may not have them yet */
+  private async hasBlockDims(client: pg.Client) {
+    // prettier-ignore
+    const res = await client.query<{ n: number }>(
+      `SELECT count(*)::int AS n
+       FROM information_schema.columns
+       WHERE table_schema = current_schema()
+         AND table_name = 'AttachmentBlock'
+         AND column_name IN ('width', 'height')`
+    );
+    return (res.rows[0]?.n ?? 0) === 2;
   }
 
   private get imageSql() {
@@ -630,6 +668,19 @@ export class AttachmentBlockBackfill extends BaseService {
       console.log(`${c?.durations ?? 0}\texisting ORIGINAL blocks that would take their upload duration`);
       console.log(`${c?.sources ?? 0}\texisting COMPAT blocks that would take their ORIGINAL's cdnUrl as sourceUrl`);
       console.log(`${c?.deleted ?? 0}\tsoft-deleted attachments (deletedAt is not carried onto blocks by this script)`);
+
+      if (await this.hasBlockDims(client)) {
+        // prettier-ignore
+        const dims = await client.query<{ n: number }>(
+          `SELECT count(*)::int AS n
+           FROM "AttachmentBlock" b
+           JOIN (${this.displayDimsSql}) d ON d."attBlockId" = b."id"
+           WHERE b."width" IS DISTINCT FROM d."width" OR b."height" IS DISTINCT FROM d."height"`
+        );
+        console.log(`${dims.rows[0]?.n ?? 0}\texisting image blocks that would take their display width and height`);
+      } else {
+        console.log("skipped\tblock width / height (the columns are not migrated on this database)");
+      }
     } catch (err) {
       throw new Error(this.safeErrMsg(err));
     } finally {
@@ -745,6 +796,12 @@ export class AttachmentBlockBackfill extends BaseService {
 
       const image = await client.query(this.imageSql, [JSON.stringify(images)]);
       console.log(`${image.rowCount ?? 0}\tImage rows inserted (of ${images.length} read)`);
+      if (await this.hasBlockDims(client)) {
+        const dims = await client.query(this.blockDimsSql, scope);
+        console.log(`${dims.rowCount ?? 0}\timage blocks given their display width and height`);
+      } else {
+        console.log("skipped\tblock width / height (the columns are not migrated on this database)");
+      }
       const document = await client.query(this.documentSql, [JSON.stringify(documents)]);
       console.log(`${document.rowCount ?? 0}\tDocument rows inserted (of ${documents.length} read)`);
       const audio = await client.query(this.audioSql, [JSON.stringify(audios)]);
@@ -804,6 +861,17 @@ export class AttachmentBlockBackfill extends BaseService {
       `SELECT count(*)::int AS n FROM "Attachment" a WHERE a."deletedAt" IS NOT NULL`
     );
     console.log(`${deleted.rows[0]?.n ?? 0}\tsoft-deleted attachments (deletedAt is not carried onto blocks by this script)`);
+
+    if (await this.hasBlockDims(client)) {
+      // prettier-ignore
+      const dims = await client.query<{ n: number }>(
+        `SELECT count(*)::int AS n
+         FROM "AttachmentBlock" b
+         JOIN (${this.displayDimsSql}) d ON d."attBlockId" = b."id"
+         WHERE b."width" IS DISTINCT FROM d."width" OR b."height" IS DISTINCT FROM d."height"`
+      );
+      console.log(`${dims.rows[0]?.n ?? 0}\timage blocks whose width / height differ from their Image row's display size`);
+    }
 
     // prettier-ignore
     const originals = await client.query<{ n: number }>(
