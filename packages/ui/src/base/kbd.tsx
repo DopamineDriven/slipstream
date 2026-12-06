@@ -6,7 +6,7 @@ function BaseKbd({ className, ...props }: ComponentPropsWithRef<"kbd">) {
     <kbd
       data-slot="kbd"
       className={cn(
-        "aic:bg-muted aic:text-muted-foreground aic:in-data-[slot=tooltip-content]:bg-background/20 aic:in-data-[slot=tooltip-content]:text-background aic:dark:in-data-[slot=tooltip-content]:bg-background/10 aic:pointer-events-none aic:inline-flex aic:h-5 aic:w-fit aic:min-w-5 aic:items-center aic:justify-center aic:gap-1 aic:rounded-sm aic:px-1 aic:font-[inherit] aic:text-xs aic:font-medium aic:select-none aic:[&_svg:not([class*='size-'])]:size-3",
+        "bg-muted text-muted-foreground in-data-[slot=tooltip-content]:bg-background/20 in-data-[slot=tooltip-content]:text-background dark:in-data-[slot=tooltip-content]:bg-background/10 pointer-events-none inline-flex h-5 w-fit min-w-5 items-center justify-center gap-1 rounded-sm px-1 font-[inherit] text-xs font-medium select-none [&_svg:not([class*='size-'])]:size-3",
         className
       )}
       {...props}
@@ -18,7 +18,7 @@ function BaseKbdGroup({ className, ...props }: ComponentPropsWithRef<"div">) {
   return (
     <kbd
       data-slot="kbd-group"
-      className={cn("aic:inline-flex aic:items-center aic:gap-1", className)}
+      className={cn("inline-flex items-center gap-1", className)}
       {...props}
     />
   );

@@ -45,7 +45,7 @@ function DialogOverlay({ className, ...props }: DialogProps<"Overlay">) {
     <DialogPrimitive.Overlay
       data-slot="dialog-overlay"
       className={cn(
-        "aic:data-[state=open]:animate-in aic:data-[state=closed]:animate-out aic:data-[state=closed]:fade-out-0 aic:data-[state=open]:fade-in-0 aic:fixed aic:inset-0 aic:z-50 aic:bg-black/50",
+        "data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 fixed inset-0 z-50 bg-black/50",
         className
       )}
       {...props}
@@ -66,7 +66,7 @@ function DialogContent({
       <DialogPrimitive.Content
         data-slot="dialog-content"
         className={cn(
-          "aic:bg-background aic:data-[state=open]:animate-in aic:data-[state=closed]:animate-out aic:data-[state=closed]:fade-out-0 aic:data-[state=open]:fade-in-0 aic:data-[state=closed]:zoom-out-95 aic:data-[state=open]:zoom-in-95 aic:fixed aic:top-[50%] aic:left-[50%] aic:z-50 aic:grid aic:w-full aic:max-w-[calc(100%-2rem)] aic:translate-x-[-50%] aic:translate-y-[-50%] aic:gap-4 aic:rounded-lg aic:border aic:p-6 aic:shadow-lg aic:duration-200 aic:sm:max-w-lg",
+          "bg-background data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 fixed top-[50%] left-[50%] z-50 grid w-full max-w-[calc(100%-2rem)] translate-x-[-50%] translate-y-[-50%] gap-4 rounded-lg border p-6 shadow-lg duration-200 sm:max-w-lg",
           className
         )}
         {...props}>
@@ -74,9 +74,9 @@ function DialogContent({
         {showCloseButton && (
           <DialogPrimitive.Close
             data-slot="dialog-close"
-            className="aic:ring-offset-background aic:data-[state=open]:bg-accent aic:data-[state=open]:text-muted-foreground aic:absolute aic:top-4 aic:right-4 aic:rounded-xs aic:opacity-70 aic:transition-opacity aic:hover:opacity-100 aic:focus:ring-2 aic:focus:ring-offset-2 aic:focus:outline-hidden aic:focus:outline-transparent aic:disabled:pointer-events-none aic:svg:pointer-events-none aic:svg:shrink-0 aic:[&_svg:not([class*='size-'])]:size-5">
+            className="ring-offset-background data-[state=open]:bg-accent data-[state=open]:text-muted-foreground absolute top-4 right-4 rounded-xs opacity-70 transition-opacity hover:opacity-100 focus:ring-2 focus:ring-offset-2 focus:outline-hidden focus:outline-transparent disabled:pointer-events-none svg:pointer-events-none svg:shrink-0 [&_svg:not([class*='size-'])]:size-5">
             <X className={cn(closeButtonClassName)} />
-            <span className="aic:sr-only">Close</span>
+            <span className="sr-only">Close</span>
           </DialogPrimitive.Close>
         )}
       </DialogPrimitive.Content>
@@ -88,7 +88,7 @@ function DialogHeader({ className, ...props }: ComponentPropsWithRef<"div">) {
   return (
     <div
       data-slot="dialog-header"
-      className={cn("aic:flex aic:flex-col aic:gap-2 aic:text-center aic:sm:text-left", className)}
+      className={cn("flex flex-col gap-2 text-center sm:text-left", className)}
       {...props}
     />
   );
@@ -99,7 +99,7 @@ function DialogFooter({ className, ...props }: ComponentPropsWithRef<"div">) {
     <div
       data-slot="dialog-footer"
       className={cn(
-        "aic:flex aic:flex-col-reverse aic:gap-2 aic:sm:flex-row aic:sm:justify-end",
+        "flex flex-col-reverse gap-2 sm:flex-row sm:justify-end",
         className
       )}
       {...props}
@@ -111,7 +111,7 @@ function DialogTitle({ className, ...props }: DialogProps<"Title">) {
   return (
     <DialogPrimitive.Title
       data-slot="dialog-title"
-      className={cn("aic:text-lg aic:leading-none aic:font-semibold", className)}
+      className={cn("text-lg leading-none font-semibold", className)}
       {...props}
     />
   );
@@ -124,7 +124,7 @@ function DialogDescription({
   return (
     <DialogPrimitive.Description
       data-slot="dialog-description"
-      className={cn("aic:text-muted-foreground aic:text-sm", className)}
+      className={cn("text-muted-foreground text-sm", className)}
       {...props}
     />
   );

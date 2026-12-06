@@ -12,7 +12,7 @@ function BaseAspectRatio({ ratio, className, ...props }: BaseAspectRatioProps) {
       style={{
         "--ratio": ratio
       }}
-      className={cn("aic:relative aic:aspect-(--ratio)", className)}
+      className={cn("relative aspect-(--ratio)", className)}
       {...props}
     />
   );

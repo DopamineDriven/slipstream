@@ -34,7 +34,7 @@ function BaseSheetOverlay({
     <SheetPrimitive.Backdrop
       data-slot="sheet-overlay"
       className={cn(
-        "aic:fixed aic:inset-0 aic:z-50 aic:bg-black/10 aic:transition-opacity aic:duration-150 aic:data-ending-style:opacity-0 aic:data-starting-style:opacity-0 aic:supports-backdrop-filter:backdrop-blur-xs",
+        "fixed inset-0 z-50 bg-black/10 transition-opacity duration-150 data-ending-style:opacity-0 data-starting-style:opacity-0 supports-backdrop-filter:backdrop-blur-xs",
         className
       )}
       {...props}
@@ -59,7 +59,7 @@ function BaseSheetContent({
         data-slot="sheet-content"
         data-side={side}
         className={cn(
-          "aic:bg-popover aic:text-popover-foreground aic:fixed aic:z-50 aic:flex aic:flex-col aic:gap-4 aic:bg-clip-padding aic:text-sm aic:shadow-lg aic:transition aic:duration-200 aic:ease-in-out aic:data-ending-style:opacity-0 aic:data-starting-style:opacity-0 aic:data-[side=bottom]:inset-x-0 aic:data-[side=bottom]:bottom-0 aic:data-[side=bottom]:h-auto aic:data-[side=bottom]:border-t aic:data-[side=bottom]:data-ending-style:translate-y-10 aic:data-[side=bottom]:data-starting-style:translate-y-10 aic:data-[side=left]:inset-y-0 aic:data-[side=left]:left-0 aic:data-[side=left]:h-full aic:data-[side=left]:w-3/4 aic:data-[side=left]:border-r aic:data-[side=left]:data-ending-style:-translate-x-10 aic:data-[side=left]:data-starting-style:-translate-x-10 aic:data-[side=right]:inset-y-0 aic:data-[side=right]:right-0 aic:data-[side=right]:h-full aic:data-[side=right]:w-3/4 aic:data-[side=right]:border-l aic:data-[side=right]:data-ending-style:translate-x-10 aic:data-[side=right]:data-starting-style:translate-x-10 aic:data-[side=top]:inset-x-0 aic:data-[side=top]:top-0 aic:data-[side=top]:h-auto aic:data-[side=top]:border-b aic:data-[side=top]:data-ending-style:-translate-y-10 aic:data-[side=top]:data-starting-style:-translate-y-10 aic:data-[side=left]:sm:max-w-sm aic:data-[side=right]:sm:max-w-sm",
+          "bg-popover text-popover-foreground fixed z-50 flex flex-col gap-4 bg-clip-padding text-sm shadow-lg transition duration-200 ease-in-out data-ending-style:opacity-0 data-starting-style:opacity-0 data-[side=bottom]:inset-x-0 data-[side=bottom]:bottom-0 data-[side=bottom]:h-auto data-[side=bottom]:border-t data-[side=bottom]:data-ending-style:translate-y-10 data-[side=bottom]:data-starting-style:translate-y-10 data-[side=left]:inset-y-0 data-[side=left]:left-0 data-[side=left]:h-full data-[side=left]:w-3/4 data-[side=left]:border-r data-[side=left]:data-ending-style:-translate-x-10 data-[side=left]:data-starting-style:-translate-x-10 data-[side=right]:inset-y-0 data-[side=right]:right-0 data-[side=right]:h-full data-[side=right]:w-3/4 data-[side=right]:border-l data-[side=right]:data-ending-style:translate-x-10 data-[side=right]:data-starting-style:translate-x-10 data-[side=top]:inset-x-0 data-[side=top]:top-0 data-[side=top]:h-auto data-[side=top]:border-b data-[side=top]:data-ending-style:-translate-y-10 data-[side=top]:data-starting-style:-translate-y-10 data-[side=left]:sm:max-w-sm data-[side=right]:sm:max-w-sm",
           className
         )}
         {...props}>
@@ -70,10 +70,10 @@ function BaseSheetContent({
             render={
               <BaseButton
                 variant="ghost"
-                className="aic:absolute aic:top-3 aic:right-3"
+                className="absolute top-3 right-3"
                 size="icon-sm">
                 <X />
-                <span className="aic:sr-only">Close</span>
+                <span className="sr-only">Close</span>
               </BaseButton>
             }
           />
@@ -90,7 +90,7 @@ function BaseSheetHeader({
   return (
     <div
       data-slot="sheet-header"
-      className={cn("aic:flex aic:flex-col aic:gap-0.5 aic:p-4", className)}
+      className={cn("flex flex-col gap-0.5 p-4", className)}
       {...props}
     />
   );
@@ -103,7 +103,7 @@ function BaseSheetFooter({
   return (
     <div
       data-slot="sheet-footer"
-      className={cn("aic:mt-auto aic:flex aic:flex-col aic:gap-2 aic:p-4", className)}
+      className={cn("mt-auto flex flex-col gap-2 p-4", className)}
       {...props}
     />
   );
@@ -114,7 +114,7 @@ function BaseSheetTitle({ className, ...props }: SheetPrimitive.Title.Props) {
     <SheetPrimitive.Title
       data-slot="sheet-title"
       className={cn(
-        "aic:cn-font-heading aic:text-foreground aic:text-base aic:font-medium",
+        "cn-font-heading text-foreground text-base font-medium",
         className
       )}
       {...props}
@@ -129,7 +129,7 @@ function BaseSheetDescription({
   return (
     <SheetPrimitive.Description
       data-slot="sheet-description"
-      className={cn("aic:text-muted-foreground aic:text-sm", className)}
+      className={cn("text-muted-foreground text-sm", className)}
       {...props}
     />
   );

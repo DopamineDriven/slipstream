@@ -12,7 +12,7 @@ function BaseInput({
       type={type}
       data-slot="input"
       className={cn(
-        "aic:border-input aic:file:text-foreground aic:placeholder:text-muted-foreground aic:focus-visible:border-ring aic:focus-visible:ring-ring/50 aic:disabled:bg-input/50 aic:aria-invalid:border-destructive aic:aria-invalid:ring-destructive/20 aic:dark:bg-input/30 aic:dark:disabled:bg-input/80 aic:dark:aria-invalid:border-destructive/50 aic:dark:aria-invalid:ring-destructive/40 aic:h-8 aic:w-full aic:min-w-0 aic:rounded-lg aic:border aic:bg-transparent aic:px-2.5 aic:py-1 aic:text-base aic:transition-colors aic:outline-none aic:file:inline-flex aic:file:h-6 aic:file:border-0 aic:file:bg-transparent aic:file:text-sm aic:file:font-medium aic:focus-visible:ring-3 aic:disabled:pointer-events-none aic:disabled:cursor-not-allowed aic:disabled:opacity-50 aic:aria-invalid:ring-3 aic:md:text-sm",
+        "border-input file:text-foreground placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-ring/50 disabled:bg-input/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:bg-input/30 dark:disabled:bg-input/80 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 h-8 w-full min-w-0 rounded-lg border bg-transparent px-2.5 py-1 text-base transition-colors outline-none file:inline-flex file:h-6 file:border-0 file:bg-transparent file:text-sm file:font-medium focus-visible:ring-3 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:ring-3 md:text-sm",
         className
       )}
       {...props}

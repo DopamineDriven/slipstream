@@ -582,7 +582,7 @@ export class AnthropicVectorStoreWorkup extends AnthropicWorkup {
   }
 
   private handleModel(m: string | undefined) {
-    if (!m || !this.prisma.isAnthropicModel(m)) return "claude-opus-4-6" as const;
+    if (!m || !this.prisma.roster.filterForAnthropic(m)) return "claude-opus-4-6" as const;
     else return m;
   }
 
@@ -597,8 +597,7 @@ export class AnthropicVectorStoreWorkup extends AnthropicWorkup {
     systemPrompt,
     user_location
   }: MessageInputParams) {
-    if (!m || !this.prisma.roster.filterForAnthropic(m)) throw new Error("non anothropic model used");
-    const model = m;
+    const model = this.handleModel(m)
 
     const keyFingerprint = keyId ?? "server";
 

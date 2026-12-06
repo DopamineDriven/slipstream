@@ -1,6 +1,6 @@
-@import "tailwindcss/theme.css" layer(theme) source("../src") prefix(aic);
+@import "tailwindcss/theme.css" layer(theme) source("../src");
 
-@import "tailwindcss/utilities.css" layer(utilities) prefix(aic);
+@import "tailwindcss/utilities.css" layer(utilities);
 
 @import "tw-animate-css";
 

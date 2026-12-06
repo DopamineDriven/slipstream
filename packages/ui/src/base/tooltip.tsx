@@ -44,16 +44,16 @@ function BaseTooltipContent({
         alignOffset={alignOffset}
         side={side}
         sideOffset={sideOffset}
-        className="aic:isolate aic:z-50">
+        className="isolate z-50">
         <TooltipPrimitive.Popup
           data-slot="tooltip-content"
           className={cn(
-            "aic:bg-foreground aic:text-background aic:data-[side=bottom]:slide-in-from-top-2 aic:data-[side=inline-end]:slide-in-from-left-2 aic:data-[side=inline-start]:slide-in-from-right-2 aic:data-[side=left]:slide-in-from-right-2 aic:data-[side=right]:slide-in-from-left-2 aic:data-[side=top]:slide-in-from-bottom-2 aic:data-[state=delayed-open]:animate-in aic:data-[state=delayed-open]:fade-in-0 aic:data-[state=delayed-open]:zoom-in-95 aic:data-open:animate-in aic:data-open:fade-in-0 aic:data-open:zoom-in-95 aic:data-closed:animate-out aic:data-closed:fade-out-0 aic:data-closed:zoom-out-95 aic:z-50 aic:inline-flex aic:w-fit aic:max-w-xs aic:origin-(--transform-origin) aic:items-center aic:gap-1.5 aic:rounded-md aic:px-3 aic:py-1.5 aic:text-xs aic:has-data-[slot=kbd]:pr-1.5 aic:**:data-[slot=kbd]:relative aic:**:data-[slot=kbd]:isolate aic:**:data-[slot=kbd]:z-50 aic:**:data-[slot=kbd]:rounded-sm",
+            "bg-foreground text-background data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=delayed-open]:animate-in data-[state=delayed-open]:fade-in-0 data-[state=delayed-open]:zoom-in-95 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 z-50 inline-flex w-fit max-w-xs origin-(--transform-origin) items-center gap-1.5 rounded-md px-3 py-1.5 text-xs has-data-[slot=kbd]:pr-1.5 **:data-[slot=kbd]:relative **:data-[slot=kbd]:isolate **:data-[slot=kbd]:z-50 **:data-[slot=kbd]:rounded-sm",
             className
           )}
           {...props}>
           {children}
-          <TooltipPrimitive.Arrow className="aic:bg-foreground aic:fill-foreground aic:z-50 aic:size-2.5 aic:translate-y-[calc(-50%-2px)] aic:rotate-45 aic:rounded-xs aic:data-[side=bottom]:top-1 aic:data-[side=inline-end]:top-1/2! aic:data-[side=inline-end]:-left-1 aic:data-[side=inline-end]:-translate-y-1/2 aic:data-[side=inline-start]:top-1/2! aic:data-[side=inline-start]:-right-1 aic:data-[side=inline-start]:-translate-y-1/2 aic:data-[side=left]:top-1/2! aic:data-[side=left]:-right-1 aic:data-[side=left]:-translate-y-1/2 aic:data-[side=right]:top-1/2! aic:data-[side=right]:-left-1 aic:data-[side=right]:-translate-y-1/2 aic:data-[side=top]:-bottom-2.5" />
+          <TooltipPrimitive.Arrow className="bg-foreground fill-foreground z-50 size-2.5 translate-y-[calc(-50%-2px)] rotate-45 rounded-xs data-[side=bottom]:top-1 data-[side=inline-end]:top-1/2! data-[side=inline-end]:-left-1 data-[side=inline-end]:-translate-y-1/2 data-[side=inline-start]:top-1/2! data-[side=inline-start]:-right-1 data-[side=inline-start]:-translate-y-1/2 data-[side=left]:top-1/2! data-[side=left]:-right-1 data-[side=left]:-translate-y-1/2 data-[side=right]:top-1/2! data-[side=right]:-left-1 data-[side=right]:-translate-y-1/2 data-[side=top]:-bottom-2.5" />
         </TooltipPrimitive.Popup>
       </TooltipPrimitive.Positioner>
     </TooltipPrimitive.Portal>

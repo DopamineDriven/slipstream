@@ -147,13 +147,7 @@ export class ModelService extends ModelToolDefsService {
   }
 
   public isOpenAIImgModel(m: string) {
-    return (
-      m === "gpt-image-2.6-sunburst" ||
-      m === "gpt-image-2.6-flare" ||
-      m === "gpt-image-2.5-sunburst" ||
-      m === "gpt-image-2.5-flare" ||
-      m === "gpt-image-2"
-    );
+    return this.roster.filterForOpenAIImgModel(m)
   }
 
   public isOpenAICodexModel(m: string) {
@@ -275,7 +269,7 @@ export class ModelService extends ModelToolDefsService {
     );
   }
   public isAnthropicModel(m: string) {
-    return this.roster.filterForGemini(m);
+    return this.roster.filterForAnthropic(m);
   }
 
   public isMetaImgModel(m: string) {
