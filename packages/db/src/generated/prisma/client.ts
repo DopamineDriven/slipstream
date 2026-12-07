@@ -57,46 +57,6 @@ export type AttachmentBlock = Prisma.AttachmentBlockModel
  */
 export type Attachment = Prisma.AttachmentModel
 /**
- * Model ImageMetadata
- * 
- */
-export type ImageMetadata = Prisma.ImageMetadataModel
-/**
- * Model OriginalImageMetadata
- * 
- */
-export type OriginalImageMetadata = Prisma.OriginalImageMetadataModel
-/**
- * Model VideoMetadata
- * 
- */
-export type VideoMetadata = Prisma.VideoMetadataModel
-/**
- * Model OriginalVideoMetadata
- * 
- */
-export type OriginalVideoMetadata = Prisma.OriginalVideoMetadataModel
-/**
- * Model AudioMetadata
- * 
- */
-export type AudioMetadata = Prisma.AudioMetadataModel
-/**
- * Model OriginalAudioMetadata
- * 
- */
-export type OriginalAudioMetadata = Prisma.OriginalAudioMetadataModel
-/**
- * Model DocumentMetadata
- * 
- */
-export type DocumentMetadata = Prisma.DocumentMetadataModel
-/**
- * Model OriginalDocumentMetadata
- * 
- */
-export type OriginalDocumentMetadata = Prisma.OriginalDocumentMetadataModel
-/**
  * Model AudioRef
  * 
  */

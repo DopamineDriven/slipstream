@@ -71,87 +71,68 @@ export class GeminiInteractionsService extends GeminiWorkupService {
           for (const attachment of msg.attachments) {
             if (attachment.messageBlock) continue;
             try {
-              if (
-                attachment?.compatCdnUrl &&
-                attachment?.cdnUrl &&
-                attachment?.mime &&
-                attachment?.compatMime &&
-                attachment?.compatStatus
-              ) {
-                const url =
-                  attachment.compatStatus === "ACTIVE"
-                    ? attachment.compatCdnUrl
-                    : attachment.cdnUrl;
+              const { cdnUrl, assetType, name, channels, sampleRate } =
+                this.prisma.attBlockGeminiHistory(attachment);
+              const url = cdnUrl;
 
-                const [filename, ext] = this.prisma.filenameToHexExtTuple(
-                  url,
-                  attachment.compatStatus,
-                  false
-                );
-                const name = `${filename}.${ext}`;
-                const { fileUri, mimeType } = await this.ensureAssetUploaded(
-                  attachment,
-                  keyFingerprint,
-                  keyId ?? undefined,
-                  apiKey
-                );
+              const { fileUri, mimeType } = await this.ensureAssetUploaded(
+                attachment,
+                keyFingerprint,
+                keyId ?? undefined,
+                apiKey
+              );
 
-                if (attachment.assetType === "DOCUMENT") {
-                  // DocumentContent carries no resolution field, so the
-                  // gemini-3 mediaResolution branching from the
-                  // generateContent twin collapses to one push here
-                  if (isFreshContext) {
-                    contentArr.push({
-                      type: "document",
-                      uri: fileUri,
-                      mime_type: mimeType
-                    } as const);
-                  } else {
-                    textParts.push(`[${name}](${fileUri})`);
-                  }
-                } else if (attachment.assetType === "IMAGE") {
-                  if (isFreshContext) {
-                    contentArr.push({
-                      type: "image",
-                      uri: fileUri,
-                      mime_type: mimeType,
-                      resolution: "ultra_high"
-                    } as const);
-                  } else {
-                    textParts.push(`![${name}](${fileUri})`);
-                  }
-                } else if (attachment.assetType === "AUDIO") {
-                  if (isFreshContext) {
-                    contentArr.push({
-                      type: "audio",
-                      channels: attachment.audio?.channels ?? undefined,
-                      mime_type: mimeType,
-                      uri: fileUri,
-                      sample_rate: attachment.audio?.sampleRate ?? undefined
-                    } as const);
-                  } else {
-                    textParts.push(
-                      `[${attachment.filename}](${attachment.cdnUrl})`
-                    );
-                  }
-                } else if (attachment.assetType === "VIDEO") {
-                  if (isFreshContext) {
-                    contentArr.push({
-                      type: "video",
-                      resolution: "ultra_high",
-                      processing: "static",
-                      mime_type: mimeType,
-                      name: attachment.filename ?? undefined,
-                      uri: fileUri
-                    } as const);
-                  } else {
-                    textParts.push(
-                      `[${attachment.filename}](${attachment.cdnUrl})`
-                    );
-                  }
+              if (assetType === "DOCUMENT") {
+                // DocumentContent carries no resolution field, so the
+                // gemini-3 mediaResolution branching from the
+                // generateContent twin collapses to one push here
+                if (isFreshContext) {
+                  contentArr.push({
+                    type: "document",
+                    uri: fileUri,
+                    mime_type: mimeType
+                  } as const);
+                } else {
+                  textParts.push(`[${name}](${fileUri})`);
+                }
+              } else if (assetType === "IMAGE") {
+                if (isFreshContext) {
+                  contentArr.push({
+                    type: "image",
+                    uri: fileUri,
+                    mime_type: mimeType,
+                    resolution: "ultra_high"
+                  } as const);
+                } else {
+                  textParts.push(`![${name}](${fileUri})`);
+                }
+              } else if (assetType === "AUDIO") {
+                if (isFreshContext) {
+                  contentArr.push({
+                    type: "audio",
+                    channels,
+                    mime_type: mimeType,
+                    uri: fileUri,
+                    sample_rate: sampleRate
+                  } as const);
                 } else {
                   textParts.push(`[${name}](${url})`);
                 }
+              } else if (assetType === "VIDEO") {
+                if (isFreshContext) {
+                  contentArr.push({
+                    type: "video",
+                    resolution: "ultra_high",
+                    processing: "static",
+                    mime_type: mimeType,
+                    name,
+                    uri: fileUri
+                  } as const);
+                } else {
+                  textParts.push(`[${name}](${url})`);
+                }
+              } else {
+                textParts.push(`[${name}](${url})`);
               }
             } catch (err) {
               this.logger.warn(
@@ -205,11 +186,9 @@ export class GeminiInteractionsService extends GeminiWorkupService {
             if (attachment.messageBlock) continue;
             try {
               // AI-generated assets should have these fields populated
-              if (
-                attachment?.cdnUrl &&
-                attachment?.mime &&
-                attachment.origin === "GENERATED"
-              ) {
+              const { cdnUrl, mime, channels, sampleRate } =
+                this.prisma.attBlockGeminiHistory(attachment);
+              if (mime && attachment.origin === "GENERATED") {
                 if (attachment.assetType === "IMAGE") {
                   const { fileUri, mimeType } = await this.ensureAssetUploaded(
                     attachment,
@@ -226,7 +205,7 @@ export class GeminiInteractionsService extends GeminiWorkupService {
                     } as const);
                   } else {
                     textParts.push(
-                      `![${modelIdentifier}, ${attachment.mime}](${attachment.cdnUrl})`
+                      `![${modelIdentifier}, ${mime}](${cdnUrl})`
                     );
                   }
                 } else if (attachment.assetType === "DOCUMENT") {
@@ -244,7 +223,7 @@ export class GeminiInteractionsService extends GeminiWorkupService {
                     } as const);
                   } else {
                     textParts.push(
-                      `[${modelIdentifier}, ${attachment.mime}](${attachment.cdnUrl})`
+                      `[${modelIdentifier}, ${mime}](${cdnUrl})`
                     );
                   }
                 } else if (attachment.assetType === "AUDIO") {
@@ -257,14 +236,14 @@ export class GeminiInteractionsService extends GeminiWorkupService {
                   if (isFreshContext) {
                     contentArr.push({
                       type: "audio",
-                      channels: attachment.audio?.channels ?? undefined,
+                      channels,
                       mime_type: mimeType,
                       uri: fileUri,
-                      sample_rate: attachment.audio?.sampleRate ?? undefined
+                      sample_rate: sampleRate
                     });
                   } else {
                     textParts.push(
-                      `[${modelIdentifier}, ${attachment.mime}](${attachment.cdnUrl})`
+                      `[${modelIdentifier}, ${mime}](${cdnUrl})`
                     );
                   }
                 } else if (attachment.assetType === "VIDEO") {
@@ -283,12 +262,12 @@ export class GeminiInteractionsService extends GeminiWorkupService {
                     });
                   } else {
                     textParts.push(
-                      `[${modelIdentifier}, ${attachment.mime}](${attachment.cdnUrl})`
+                      `[${modelIdentifier}, ${mime}](${cdnUrl})`
                     );
                   }
                 } else {
                   textParts.push(
-                    `[${modelIdentifier}, ${attachment.mime}](${attachment.cdnUrl})`
+                    `[${modelIdentifier}, ${mime}](${cdnUrl})`
                   );
                 }
               }

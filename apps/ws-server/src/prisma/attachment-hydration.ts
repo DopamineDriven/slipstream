@@ -1,11 +1,15 @@
-import type { PrismaDbService } from "@slipstream/db/factory";
-import type { AttachmentSingleton, ProviderRosters } from "@slipstream/types";
-import type { VideoGenValidation } from "@slipstream/video-gen";
 import type { ExtractService } from "@/extract/index.ts";
 import type { LoggerService } from "@/logger/index.ts";
 import type { PrismaFlexi } from "@/prisma/types.ts";
 import type { PrismaUtilsService } from "@/prisma/utils.ts";
 import { PrismaUserMetaService } from "@/prisma/user-meta.ts";
+import type { PrismaDbService } from "@slipstream/db/factory";
+import type {
+  AttachmentBlockSingleton,
+  AttachmentSingleton,
+  ProviderRosters
+} from "@slipstream/types";
+import type { VideoGenValidation } from "@slipstream/video-gen";
 
 export class PrismaAttachmentHydrationService extends PrismaUserMetaService {
   constructor(
@@ -112,14 +116,25 @@ export class PrismaAttachmentHydrationService extends PrismaUserMetaService {
       "findMany",
       { include: PrismaUtilsService["attachmentInclude"] }
     >;
-    return rows.map((t) => {
-      const { inlineImageGenOutput, compatSize, messageBlock, size, ...rest } =
-        t;
-
+    return rows.map(t => {
+      const { inlineImageGenOutput, messageBlock, attBlocks, ...rest } = t;
+      const blocks = attBlocks.map(v => {
+        return {
+          ...v,
+          size: v.size ? Number(v.size) : null,
+          document: v.document ?? undefined,
+          video: v.video
+            ? { ...v.video, poster: v.video.poster ?? undefined }
+            : undefined,
+          audio: v.audio
+            ? { ...v.audio, poster: v.audio.poster ?? undefined }
+            : undefined,
+          image: v.image ?? undefined
+        };
+      }) satisfies AttachmentBlockSingleton<true>[];
       return {
         ...rest,
-        size: size ? Number(size) : null,
-        compatSize: compatSize ? Number(compatSize) : null,
+        attBlocks: blocks,
         inlineImageGenOutput: inlineImageGenOutput ?? undefined,
         messageBlock: messageBlock ?? undefined
       } satisfies AttachmentSingleton<true>;
@@ -139,12 +154,24 @@ export class PrismaAttachmentHydrationService extends PrismaUserMetaService {
       { include: PrismaUtilsService["attachmentInclude"] }
     >;
     if (!row) return;
-    const { inlineImageGenOutput, compatSize, messageBlock, size, ...rest } =
-      row;
+    const { inlineImageGenOutput, messageBlock, attBlocks, ...rest } = row;
+    const blocks = attBlocks.map(v => {
+      return {
+        ...v,
+        size: v.size ? Number(v.size) : null,
+        document: v.document ?? undefined,
+        video: v.video
+          ? { ...v.video, poster: v.video.poster ?? undefined }
+          : undefined,
+        audio: v.audio
+          ? { ...v.audio, poster: v.audio.poster ?? undefined }
+          : undefined,
+        image: v.image ?? undefined
+      };
+    }) satisfies AttachmentBlockSingleton<true>[];
     return {
       ...rest,
-      compatSize: compatSize ? Number(compatSize) : null,
-      size: size ? Number(size) : null,
+      attBlocks: blocks,
       inlineImageGenOutput: inlineImageGenOutput ?? undefined,
       messageBlock: messageBlock ?? undefined
     } satisfies AttachmentSingleton<true>;
@@ -197,17 +224,29 @@ export class PrismaAttachmentHydrationService extends PrismaUserMetaService {
           }
         });
         if (rows.length === 0) break;
-
-        const attachments = rows.map(
-          ({ inlineImageGenOutput, compatSize, messageBlock, size, ...rest }) =>
-            ({
-              ...rest,
-              compatSize: compatSize ? Number(compatSize) : null,
-              size: size ? Number(size) : null,
-              inlineImageGenOutput: inlineImageGenOutput ?? undefined,
-              messageBlock: messageBlock ?? undefined
-            }) satisfies AttachmentSingleton<true>
-        );
+        const attachments = rows.map(t => {
+          const { inlineImageGenOutput, messageBlock, attBlocks, ...rest } = t;
+          const blocks = attBlocks.map(v => {
+            return {
+              ...v,
+              size: v.size ? Number(v.size) : null,
+              document: v.document ?? undefined,
+              video: v.video
+                ? { ...v.video, poster: v.video.poster ?? undefined }
+                : undefined,
+              audio: v.audio
+                ? { ...v.audio, poster: v.audio.poster ?? undefined }
+                : undefined,
+              image: v.image ?? undefined
+            };
+          }) satisfies AttachmentBlockSingleton<true>[];
+          return {
+            ...rest,
+            attBlocks: blocks,
+            inlineImageGenOutput: inlineImageGenOutput ?? undefined,
+            messageBlock: messageBlock ?? undefined
+          };
+        }) satisfies AttachmentSingleton<true>[];
         yield {
           conversationId: conversationId ?? this.NEW_CHAT,
           attachments: attachments satisfies AttachmentSingleton<true>[]

@@ -1,6 +1,6 @@
-import type { ExpandedImgSpecs } from "@d0paminedriven/fs";
+import type { ImageFacts } from "@d0paminedriven/mimedown";
 import type { VideoAnalysis } from "@d0paminedriven/videodown";
-import { WebSocket } from "ws";
+import type { WebSocket } from "ws";
 import type { $Enums, Attachment } from "@slipstream/db/node/generated/client";
 import type {
   ImageGenJobUncheckedCreateWithoutRequestMessageInput,
@@ -10,13 +10,13 @@ import type {
   AIChatRequestImgGenFields,
   AIChatRequestVideoGenFields,
   AllModelsUnion,
-  AudioMetadataSingleton,
+  AudioSingleton,
   ClientContextWorkupProps,
   ConversationSingletonOneOff as ConversationSingleton,
   CTR,
-  DocumentMetadataSingleton,
+  DocumentSingleton,
   EventTypeMap,
-  ImageMetadataSingleton,
+  ImageSingleton,
   ImgMetadataEntity,
   LocalToolCapabilities,
   MessageSingleton,
@@ -24,12 +24,12 @@ import type {
   Rm,
   RTC,
   S3StorageClass,
-  VideoMetadataSingleton
+  VideoSingleton
 } from "@slipstream/types";
 
 export type Include<T, U extends T> = Exclude<T, Exclude<T, U>>;
 export type InlinePostImageUploadProps = {
-  specs: ExpandedImgSpecs;
+  specs: ImageFacts;
   s3RTHelper: S3FinalizePayload;
   userId: string;
   filename: string;
@@ -71,7 +71,7 @@ export type VideoPostUploadProps = {
 };
 
 export type PosterPostUploadProps = {
-  specs: ExpandedImgSpecs;
+  specs: ImageFacts;
   s3RTHelper: S3FinalizePayload;
   conversationId: string;
   userId: string;
@@ -372,7 +372,7 @@ export type InferTopLevelMime<T extends string> =
 
 export type UpdateAttachment = CTR<
   RTC<Attachment>,
-  "id" | "userId" | "conversationId" | "bucket" | "key" | "versionId"
+  "id" | "userId" | "conversationId"
 >;
 export type AiChatRequestType =
   | "image_gen_request"
@@ -417,10 +417,54 @@ export type BigIntToCompatProps<T extends AiChatRequestType> =
       };
 
 export type UpdateAttachmentMetadata = {
-  img?: Rm<ImageMetadataSingleton, "createdAt" | "updatedAt"> | undefined;
-  doc?: Rm<DocumentMetadataSingleton, "createdAt" | "updatedAt"> | undefined;
-  audio?: Rm<AudioMetadataSingleton, "createdAt" | "updatedAt"> | undefined;
-  video?: Rm<VideoMetadataSingleton, "createdAt" | "updatedAt"> | undefined;
+  img?:
+    | Rm<
+        ImageSingleton<true>,
+        | "createdAt"
+        | "updatedAt"
+        | "id"
+        | "attBlock"
+        | "attBlockId"
+        | "attachmentId"
+      >
+    | undefined;
+  doc?:
+    | Rm<
+        DocumentSingleton<true>,
+        | "createdAt"
+        | "updatedAt"
+        | "id"
+        | "attBlock"
+        | "attBlockId"
+        | "attachmentId"
+      >
+    | undefined;
+  audio?:
+    | Rm<
+        AudioSingleton<true>,
+        | "createdAt"
+        | "poster"
+        | "posterId"
+        | "updatedAt"
+        | "id"
+        | "attBlock"
+        | "attBlockId"
+        | "attachmentId"
+      >
+    | undefined;
+  video?:
+    | Rm<
+        VideoSingleton<true>,
+        | "createdAt"
+        | "updatedAt"
+        | "poster"
+        | "posterId"
+        | "id"
+        | "attBlock"
+        | "attBlockId"
+        | "attachmentId"
+      >
+    | undefined;
   type?: "IMAGE" | "DOCUMENT" | "AUDIO" | "VIDEO";
 };
 
@@ -441,26 +485,26 @@ export type UpdateAttachmentCompatProps = {
   s3LastModified?: string | Date | null;
   checksumAlgo?: $Enums.ChecksumAlgo;
   checksumSha256?: string | null;
-  image:  {
+  image: {
     animated: boolean;
     aspectRatio: number;
     cameraMake: string | null;
-    cameraModel:string | null;
+    cameraModel: string | null;
     colorModel: $Enums.ColorModel;
     colorSpace: $Enums.ColorSpace;
     dominantColorHex: null;
     exifDateTimeOriginal: Date | null;
-    format: $Enums.ImageFormat;
+    format: string;
     frames: number;
-    gpsLat: number |null;
-    gpsLon: number |null;
+    gpsLat: number | null;
+    gpsLon: number | null;
     hasAlpha: boolean | null;
     height: number;
     iccProfile: string | null;
-    lensModel:string | null;
+    lensModel: string | null;
     orientation: number | null;
     width: number;
-} | null
+  } | null;
 };
 export interface WSServerOptions {
   port: number;
@@ -619,5 +663,5 @@ export type ImageGenPostS3Arr = [
   string | undefined, // requestMessageId
   string | undefined, // revised_prompt
   S3FinalizePayload,
-  ExpandedImgSpecs
+  ImageFacts
 ];

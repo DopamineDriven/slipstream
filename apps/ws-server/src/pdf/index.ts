@@ -1,8 +1,8 @@
-import http from "http";
+import type http from "http";
 import { timingSafeEqual } from "node:crypto";
 import type { $Enums } from "@slipstream/db/node/generated/client";
-import { S3Storage } from "@slipstream/storage-s3";
-import { PrismaService } from "@/prisma/index.ts";
+import type { S3Storage } from "@slipstream/storage-s3";
+import type { PrismaService } from "@/prisma/index.ts";
 
 export type AccessTokenResProps = {
   access_token: string;

@@ -41,9 +41,8 @@ export class GeminiEnsureService extends FileSearchStoreService {
           return {
             fileUri: cached.fileUri,
             mimeType:
-              (attachment?.compatStatus === "ALIASED"
-                ? attachment.mime
-                : attachment.compatMime) ?? "application/octet-stream"
+              this.prisma.attBlockConvoHistory(attachment).mime ??
+              "application/octet-stream"
           };
         } else {
           // File has expired in registry

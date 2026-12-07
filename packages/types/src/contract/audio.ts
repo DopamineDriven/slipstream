@@ -1,10 +1,9 @@
-import type { AttachmentExcludeUnion } from "@/contract/index.ts";
 import type { TTSTypes } from "@/tts.ts";
 import type {
+  AttachmentBlockSingleton,
   AttachmentSingleton,
   AudioGenOutputSingleton,
-  AudioMetadataSingleton,
-  OriginalAudioSingleton
+  AudioSingleton
 } from "@/types.ts";
 import type { DX, Rm } from "@/utils.ts";
 
@@ -358,18 +357,40 @@ export interface GrokTTSReqShape {
 }
 
 export type AIChatResponseAudioGenSubFields = DX<
-  Rm<AttachmentSingleton<true>, AttachmentExcludeUnion> & {
+  Rm<
+    AttachmentSingleton<true>,
+    | "id"
+    | "createdAt"
+    | "updatedAt"
+    | "audioGenOutput"
+    | "imageGenOutput"
+    | "poster"
+    | "attBlocks"
+    | "draftId"
+    | "batchId"
+    | "messageId"
+    | "childAttachments"
+    | "allBlocksDeletedAt"
+  > & {
+    attBlock: Rm<
+      AttachmentBlockSingleton<true>,
+      | "id"
+      | "attachment"
+      | "attachmentId"
+      | "image"
+      | "video"
+      | "audio"
+      | "document"
+      | "createdAt"
+      | "updatedAt"
+    > | null;
     audioGenOutput: Rm<
       AudioGenOutputSingleton<true>,
-      "id" | "attachmentId" | "createdAt" | "updatedAt" | "job"
+      "id" | "attachmentId" | "createdAt" | "updatedAt" | "job" | "jobId"
     > | null;
     audio: Rm<
-      AudioMetadataSingleton,
-      "attachmentId" | "createdAt" | "updatedAt"
-    > | null;
-    originalAudio: Rm<
-      OriginalAudioSingleton,
-      "createdAt" | "updatedAt" | "attachmentId"
+      AudioSingleton,
+      "attachmentId" | "createdAt" | "updatedAt" | "attBlockId" | "attBlock"
     > | null;
   }
 >;

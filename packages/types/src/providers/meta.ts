@@ -50,7 +50,9 @@ export function metaMixin<TBase extends Constructor>(Base: TBase) {
         id === "muse-image-1.0"
       );
     }
-
+    public filterForMetaImgGenModel(id: string) {
+      return id === "muse-image-1.0";
+    }
     public toMetaDisplayName(id: string) {
       if (this.filterForMeta(id)) {
         return this.META_NAME_OVERRIDES[id];
@@ -107,7 +109,9 @@ export class MetaRoster extends AlibabaRoster {
       id === "muse-image-1.0"
     );
   }
-
+  public filterForMetaImgGenModel(id: string) {
+    return id === "muse-image-1.0";
+  }
   public toMetaDisplayName(id: string) {
     if (this.filterForMeta(id)) {
       return this.META_NAME_OVERRIDES[id];

@@ -378,6 +378,10 @@ export type CliConfigNullableScalarRelationFilter = {
   isNot?: Prisma.CliConfigWhereInput | null
 }
 
+export type BoolFieldUpdateOperationsInput = {
+  set?: boolean
+}
+
 export type EnumCliConfigSchemaVersionFieldUpdateOperationsInput = {
   set?: $Enums.CliConfigSchemaVersion
 }

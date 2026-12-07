@@ -8,15 +8,19 @@ import type { WSServer } from "@/ws-server/index.ts";
 import type { WebSocket } from "ws";
 import { ResolverAttachmentHydrationService } from "@/resolver/attachment-hydration.ts";
 import type { S3Storage } from "@slipstream/storage-s3";
-import type {
-  EventTypeMap,
-  OriginalDocumentSingleton,
-  OriginalImageSingleton,
-  Rm,
-  RTC
-} from "@slipstream/types";
+import type { EventTypeMap } from "@slipstream/types";
 
+export interface AssetDraft {
+  attachmentId: string;
+  filename: string;
+  mime: string;
+  bucket: string;
+  key: string;
+  expiresAt: number;
+  batchId: string;
+}
 export class ResolverAssetAttachOrPasteService extends ResolverAttachmentHydrationService {
+  protected assetDraftCacheByDraftId = new Map<string, AssetDraft>();
   constructor(
     wsServer: WSServer,
     providers: ProviderService,
@@ -50,22 +54,10 @@ export class ResolverAssetAttachOrPasteService extends ResolverAttachmentHydrati
     console.log(
       `user ${userId} from ${userData?.city}, ${userData?.region} ${userData?.postalCode} ${userData?.country} attached an asset in chat driving this event.`
     );
-    const {
-      conversationId,
-      filename,
-      mime,
-      size,
-      batchId,
-      type,
-      draftId,
-      // TODO implement this handling
-      height,
-      width,
-      metadata
-    } = event;
+    const { conversationId, filename, mime, size, batchId, type, draftId } =
+      event;
 
     const streamChannel = this.resolveChannel(conversationId, userId);
-    let attachmentId = "";
     try {
       const mimeType =
         mime === "text/markdown"
@@ -73,7 +65,6 @@ export class ResolverAssetAttachOrPasteService extends ResolverAttachmentHydrati
           : mime === "application/text"
             ? "text/plain"
             : mime;
-
       const extension = this.wsServer.prisma.contentTypeToExt(mime) ?? "bin";
 
       const properFilename = filename.includes(".")
@@ -98,87 +89,21 @@ export class ResolverAssetAttachOrPasteService extends ResolverAttachmentHydrati
         },
         604800 // 1 hour expiry
       );
-      // Create attachment record in database
-      const docOrImg =
-        mimeType.startsWith("image") && metadata?.type === "IMAGE"
-          ? ({
-              originalImage: {
-                cameraMake: null,
-                cameraModel: null,
-                colorSpace: metadata?.colorSpace ?? null,
-                dominantColorHex: null,
-                format: metadata?.format ?? "unknown",
-                frames: metadata?.frames ?? 1,
-                gpsLat: null,
-                gpsLon: null,
-                hasAlpha: metadata?.hasAlpha ?? false,
-                iccProfile: metadata?.iccProfile ?? null,
-                lensModel: null,
-                colorModel:
-                  metadata.colorModel === "grayscale-alpha"
-                    ? "grayscale_alpha"
-                    : metadata.colorModel,
-                orientation: metadata?.orientation ?? null,
-                exifDateTimeOriginal: metadata?.exifDateTimeOriginal
-                  ? new Date(metadata.exifDateTimeOriginal)
-                  : null,
-                animated: metadata?.animated ?? false,
-                aspectRatio: metadata?.aspectRatio ?? (1.0 as const),
-                width: width ?? 0,
-                height: height ?? 0
-              }
-            } as const)
-          : metadata?.type === "DOCUMENT" &&
-              (mimeType.startsWith("application") ||
-                mimeType.startsWith("text"))
-            ? ({
-                originalDocument: {
-                  title: filename,
-                  isLinearized: metadata.isLinearized,
-                  format: extension === "md" ? "txt" : extension,
-                  pageCount: metadata.pageCount,
-                  wordCount: metadata.wordCount,
-                  language: metadata.language,
-                  author: metadata.author,
-                  subject: metadata.subject,
-                  keywords: metadata.keywords ?? [""],
-                  pdfVersion: metadata.pdfVersion,
-                  isEncrypted: metadata.isEncrypted ?? false,
-                  isSearchable: metadata.isSearchable ?? false,
-                  encoding: metadata.encoding,
-                  lineCount: metadata.lineCount,
-                  textPreview: metadata.textPreview
-                }
-              } as const)
-            : {};
 
       const attachment = await this.wsServer.prisma.createAttachment({
         conversationId,
         userId,
-        cacheControl: null,
+        seriesId: null,
+        ordinal: Number.parseInt(
+          draftId.slice(draftId.lastIndexOf(`~`) + 1),
+          10
+        ),
         batchId,
-        checksumAlgo: "CRC32",
-        filename: properFilename,
+        allBlocksDeletedAt: null,
+        compatStatus: "PENDING",
+        generationGroupId: null,
         draftId,
-        region: this.region ?? "us-east-1",
-        ...(mimeType.startsWith("image") &&
-        typeof docOrImg.originalImage !== "undefined"
-          ? { originalImage: docOrImg.originalImage }
-          : (mimeType.startsWith("text") ||
-                mimeType.startsWith("application")) &&
-              typeof docOrImg?.originalDocument !== "undefined"
-            ? { orignalDocument: docOrImg?.originalDocument ?? undefined }
-            : {}),
-        mime: mimeType,
         assetType: this.wsServer.prisma.handleAssetType(mimeType),
-        ext: extension === "md" ? "txt" : extension,
-        bucket: presignedData.bucket,
-        // INIT: the object does not exist yet — cdnUrl is written by
-        // s3 finalize on upload_complete, never here
-        publicUrl: presignedData.publicUrl,
-        sourceUrl: presignedData.uploadUrl,
-        key: presignedData.key,
-        size: BigInt(size),
         origin: "UPLOAD",
         status: "REQUESTED",
         uploadMethod: "PRESIGNED"
@@ -203,7 +128,15 @@ export class ResolverAssetAttachOrPasteService extends ResolverAttachmentHydrati
         requiredHeaders: presignedData.requiredHeaders
       } satisfies EventTypeMap["asset_upload_instructions"];
       // Send presigned URL to client for direct upload
-
+      this.assetDraftCacheByDraftId.set(draftId, {
+        attachmentId: attachment.id,
+        bucket: presignedData.bucket,
+        expiresAt: presignedData.expiresAt,
+        filename: properFilename,
+        key: presignedData.key,
+        mime: mimeType,
+        batchId
+      });
       ws.send(JSON.stringify(uploadInstructions));
 
       // Notify other participants via Redis
@@ -229,7 +162,7 @@ export class ResolverAssetAttachOrPasteService extends ResolverAttachmentHydrati
       const uploadError = {
         type: "asset_upload_error",
         userId,
-        attachmentId,
+        attachmentId: "",
         batchId,
         draftId,
         conversationId: event.conversationId,
@@ -264,20 +197,8 @@ export class ResolverAssetAttachOrPasteService extends ResolverAttachmentHydrati
         `user ${userId} from ${userData.city}, ${userData.region} ${userData?.postalCode} ${userData.country} pasted an asset in chat driving this event.`
       );
     }
-    const {
-      conversationId,
-      filename,
-      mime,
-      size,
-      batchId,
-      draftId,
-      // TODO address integrating these fields
-      height,
-      width,
-      metadata
-    } = event;
+    const { conversationId, filename, mime, size, batchId, draftId } = event;
     const streamChannel = this.resolveChannel(conversationId, userId);
-    let attachmentId = "";
     try {
       const mimeType = mime;
 
@@ -307,105 +228,21 @@ export class ResolverAssetAttachOrPasteService extends ResolverAttachmentHydrati
         3600 // 1 hour expiry
       );
 
-      if (metadata) {
-      }
-
-      const docOrImg =
-        metadata && mimeType.startsWith("image") && metadata.type === "IMAGE"
-          ? {
-              originalImage: {
-                cameraMake: null,
-                cameraModel: null,
-                colorSpace: metadata?.colorSpace ?? null,
-                dominantColorHex: null,
-                format: metadata?.format,
-                frames: metadata?.frames ?? 1,
-                gpsLat: null,
-                gpsLon: null,
-                colorModel:
-                  metadata.colorModel === "grayscale-alpha"
-                    ? "grayscale_alpha"
-                    : metadata.colorModel,
-                hasAlpha: metadata?.hasAlpha ?? false,
-                iccProfile: metadata?.iccProfile ?? null,
-                lensModel: null,
-                orientation: metadata?.orientation ?? null,
-                updatedAt: undefined,
-                exifDateTimeOriginal: metadata?.exifDateTimeOriginal
-                  ? new Date(metadata.exifDateTimeOriginal)
-                  : null,
-                animated: metadata?.animated ?? false,
-                aspectRatio: metadata?.aspectRatio ?? (1.0 as const),
-                width: width ?? metadata.width,
-                height: height ?? metadata.height
-              } satisfies RTC<
-                OriginalImageSingleton,
-                "attachmentId" | "createdAt" | "updatedAt"
-              >
-            }
-          : metadata?.type === "DOCUMENT" &&
-              (mimeType.startsWith("application") ||
-                mimeType.startsWith("text"))
-            ? {
-                originalDocument: {
-                  title: filename,
-                  format: metadata?.format ?? extension,
-                  pageCount: metadata.pageCount,
-                  wordCount: metadata.wordCount,
-                  language: metadata.language,
-                  author: metadata.author,
-                  isLinearized: metadata.isLinearized ?? false,
-                  subject: metadata.subject,
-                  pageHeight: null,
-                  annotCount: 0,
-                  imageCount: 0,
-                  pageSizeUniform: null,
-                  pageWidth: null,
-                  paperSize: "UNKNOWN",
-                  keywords: metadata.keywords ?? [""],
-                  pdfVersion: metadata.pdfVersion,
-                  isEncrypted: metadata.isEncrypted ?? false,
-                  isSearchable: metadata.isSearchable ?? true,
-                  encoding: metadata.encoding,
-                  lineCount: metadata.lineCount,
-                  textPreview: metadata.textPreview
-                } satisfies Rm<
-                  OriginalDocumentSingleton,
-                  "attachmentId" | "createdAt" | "updatedAt"
-                >
-              }
-            : {};
-
       // Create attachment record in database
       const attachment = await this.wsServer.prisma.createAttachment({
         conversationId,
         userId,
+        seriesId: null,
+        ordinal: Number.parseInt(
+          draftId.slice(draftId.lastIndexOf(`~`) + 1),
+          10
+        ),
         batchId,
-        filename: properFilename,
-        region: this.region,
-        ...(mimeType.startsWith("image") &&
-        typeof docOrImg.originalImage !== "undefined"
-          ? { originalImage: docOrImg.originalImage }
-          : (mimeType.startsWith("text") ||
-                mimeType.startsWith("application")) &&
-              typeof docOrImg.originalDocument !== "undefined"
-            ? { originalDocument: docOrImg?.originalDocument }
-            : metadata?.type === "VIDEO" && mimeType.startsWith("video")
-              ? { originalVideo: {} }
-              : mimeType.startsWith("audio")
-                ? { originalAudio: {} }
-                : {}),
-        mime: mimeType,
-        assetType: this.wsServer.prisma.handleAssetType(mimeType),
-        ext: extension,
+        allBlocksDeletedAt: null,
+        compatStatus: "PENDING",
+        generationGroupId: null,
         draftId,
-        bucket: presignedData.bucket,
-        // INIT: the object does not exist yet — cdnUrl is written by
-        // s3 finalize on upload_complete, never here
-        publicUrl: presignedData.publicUrl,
-        sourceUrl: presignedData.uploadUrl,
-        key: presignedData.key,
-        size: BigInt(size),
+        assetType: this.wsServer.prisma.handleAssetType(mimeType),
         origin: "PASTED",
         status: "REQUESTED",
         uploadMethod: "PRESIGNED"
@@ -430,7 +267,15 @@ export class ResolverAssetAttachOrPasteService extends ResolverAttachmentHydrati
         requiredHeaders: presignedData.requiredHeaders
       } satisfies EventTypeMap["asset_upload_instructions"];
       // Send presigned URL to client for direct upload
-
+      this.assetDraftCacheByDraftId.set(draftId, {
+        attachmentId: attachment.id,
+        bucket: presignedData.bucket,
+        expiresAt: presignedData.expiresAt,
+        filename: properFilename,
+        key: presignedData.key,
+        mime: mimeType,
+        batchId
+      });
       ws.send(JSON.stringify(uploadInstructions));
 
       // Notify other participants via Redis
@@ -455,7 +300,7 @@ export class ResolverAssetAttachOrPasteService extends ResolverAttachmentHydrati
       const uploadError = {
         type: "asset_upload_error",
         userId,
-        attachmentId,
+        attachmentId: "",
         batchId,
         draftId,
         conversationId: event.conversationId,

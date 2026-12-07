@@ -20,6 +20,29 @@ export function geminiMixin<TBase extends Constructor>(Base: TBase) {
       ] as const;
     }
 
+    public filterForGeminiImgModels(s: string) {
+      return (
+        s === "gemini-nano-banana-2.1" ||
+        s === "gemini-3.1-flash-lite-image" ||
+        s === "gemini-3.1-flash-image-preview" ||
+        s === "gemini-3-pro-image-preview" ||
+        s === "gemini-2.5-flash-image"
+      );
+    }
+
+    public filterForGeminiImgFacilitatingModels(s: string) {
+      return (
+        s === "deep-research-max-preview-04-2026" ||
+        s === "deep-research-preview-04-2026"
+      );
+    }
+
+    public filterForGeminiImgGenCapableModels(s: string) {
+      return (
+        this.filterForGeminiImgModels(s) ||
+        this.filterForGeminiImgFacilitatingModels(s)
+      );
+    }
     public get imageGemini() {
       return [
         ...this.imagePureGemini,
@@ -47,6 +70,14 @@ export function geminiMixin<TBase extends Constructor>(Base: TBase) {
       ] as const;
     }
 
+    public filterForGeminiAudioGenModels(s: string) {
+      return (
+        s === "lyria-3-clip-preview" ||
+        s === "lyria-3-pro-preview" ||
+        s === "lyria-3.5"
+      );
+    }
+
     public get audioGemini() {
       return [...this.audioLyriaGemini] as const;
     }
@@ -57,6 +88,23 @@ export function geminiMixin<TBase extends Constructor>(Base: TBase) {
         "gemini-4-hydrogen",
         "gemini-4-argon"
       ] as const;
+    }
+
+    public filterForGeminiGen4Models(s: string) {
+      return (
+        s === "gemini-4-neon" ||
+        s === "gemini-4-carbon" ||
+        s === "gemini-4-hydrogen" ||
+        s === "gemini-4-argon"
+      );
+    }
+
+    public filterForGeminiVideoGenModels(id: string) {
+      return (
+        id === "gemini-omni-1.2-flash" ||
+        id === "gemini-omni-1.1-flash" ||
+        id === "gemini-omni-flash-preview"
+      );
     }
 
     public get chatGen3Gemini() {
@@ -327,5 +375,53 @@ export class GeminiRoster extends AnthropicRoster {
     if (this.filterForGemini(id)) {
       return this.GEMINI_NAME_OVERRIDES[id];
     } else throw new Error("error in toGeminiDisplayName");
+  }
+  public filterForGeminiImgModels(s: string) {
+    return (
+      s === "gemini-nano-banana-2.1" ||
+      s === "gemini-3.1-flash-lite-image" ||
+      s === "gemini-3.1-flash-image-preview" ||
+      s === "gemini-3-pro-image-preview" ||
+      s === "gemini-2.5-flash-image"
+    );
+  }
+
+  public filterForGeminiImgFacilitatingModels(s: string) {
+    return (
+      s === "deep-research-max-preview-04-2026" ||
+      s === "deep-research-preview-04-2026"
+    );
+  }
+
+  public filterForGeminiImgGenCapableModels(s: string) {
+    return (
+      this.filterForGeminiImgModels(s) ||
+      this.filterForGeminiImgFacilitatingModels(s)
+    );
+  }
+
+  public filterForGeminiAudioGenModels(s: string) {
+    return (
+      s === "lyria-3-clip-preview" ||
+      s === "lyria-3-pro-preview" ||
+      s === "lyria-3.5"
+    );
+  }
+
+  public filterForGeminiGen4Models(s: string) {
+    return (
+      s === "gemini-4-neon" ||
+      s === "gemini-4-carbon" ||
+      s === "gemini-4-hydrogen" ||
+      s === "gemini-4-argon"
+    );
+  }
+
+  public filterForGeminiVideoGenModels(id: string) {
+    return (
+      id === "gemini-omni-1.2-flash" ||
+      id === "gemini-omni-1.1-flash" ||
+      id === "gemini-omni-flash-preview"
+    );
   }
 }

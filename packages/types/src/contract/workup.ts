@@ -1,27 +1,11 @@
+import type { $Enums } from "@slipstream/db/node/generated/client";
 import type {
-  OriginalAudioSingleton,
-  OriginalVideoSingleton
+  AudioSingleton,
+  ImageSingleton,
+  DocumentSingleton,
+  VideoSingleton
 } from "@/types.ts";
 import type { RTC, UTR } from "@/utils.ts";
-import type {
-  ExpandedDocSpecs,
-  ExpandedImgSpecs,
-  PdfDocSpecs as PdfSpecs,
-  PresentationDocSpecs as PresentationSpecs,
-  SpreadSheetDocSpecs as SpreadSheetSpecs
-} from "@d0paminedriven/fs";
-// import type {AudioFacts,Facts,ImageFacts,} from "@d0paminedriven/mimedown";
-import type { $Enums } from "@slipstream/db/node/generated/client";
-
-export type SpreadSheetExtensions = "xlsx" | "xls" | "ods" | "csv";
-
-export type PresentationExtensions = "pptx" | "ppt" | "odp";
-
-export type DocExtensions = "pdf" | "docx" | "doc" | "odt" | "rtf" | "ai";
-
-export type TextExtensions = "txt" | "tex";
-
-export type EbookExtensions = "epub" | "mobi";
 
 export type UploadMethod = $Enums.UploadMethod;
 
@@ -88,7 +72,11 @@ export type AssetReadyPayload = {
 export type AssetStatus = $Enums.AssetStatus;
 
 export type AssetUploadAbortReason =
-  "SERVER" | "USER" | "NETWORK" | "TIMEOUT" | "UNKNOWN";
+  | "SERVER"
+  | "USER"
+  | "NETWORK"
+  | "TIMEOUT"
+  | "UNKNOWN";
 
 export type UserRxnAction = "like" | "dislike";
 
@@ -96,23 +84,19 @@ export type ImgColorSpace = $Enums.ColorSpace;
 
 export type ImgColorModel = $Enums.ColorModel;
 
-export type ImgFormat = $Enums.ImageFormat;
+export interface ImageSpecs extends ImageSingleton<true> {
+  type: "IMAGE";
+}
 
-export interface ImageSpecs extends ExpandedImgSpecs {}
+export interface DocSpecs extends DocumentSingleton<true> {
+  type: "DOCUMENT";
+}
 
-export interface PdfDocSpecs extends PdfSpecs {}
-
-export interface SpreadSheetDocSpecs extends SpreadSheetSpecs {}
-
-export interface PresentationDocSpecs extends PresentationSpecs {}
-
-export interface DocSpecs extends ExpandedDocSpecs {}
-
-export interface VideoSpecs extends OriginalVideoSingleton {
+export interface VideoSpecs extends VideoSingleton<true> {
   type: "VIDEO";
 }
 
-export interface AudioSpecs extends OriginalAudioSingleton {
+export interface AudioSpecs extends AudioSingleton<true> {
   type: "AUDIO";
 }
 
@@ -122,10 +106,10 @@ export type UnknownSpecs = {
 };
 
 export type MetadataUnion =
-  | ImageSpecs
-  | DocSpecs
-  | RTC<VideoSpecs, "createdAt" | "updatedAt">
-  | RTC<AudioSpecs, "createdAt" | "updatedAt">;
+  | RTC<ImageSpecs, "createdAt" | "updatedAt" | "attachmentId" | "attBlockId" | "id">
+  | RTC<DocSpecs, "createdAt" | "updatedAt" | "attachmentId" | "attBlockId" | "id">
+  | RTC<VideoSpecs, "createdAt" | "updatedAt" | "attachmentId" | "attBlockId" | "id">
+  | RTC<AudioSpecs, "createdAt" | "updatedAt" | "attachmentId" | "attBlockId" | "id">;
 
 export type MetadataTypeUnion = MetadataUnion["type"];
 
@@ -150,23 +134,6 @@ export type MetadataMap<
   [P in S]: MetadataMapper<T>[P];
 }[S];
 
-export type AttachmentMetadata = {
-  filename: string;
-  originalName?: string;
-  uploadMethod?: UploadMethod;
-  uploadDuration?: number;
-  uploadedAt: string;
-  scannedAt?: string;
-  scanResult?: "clean" | "infected";
-  thumbnailGenerated?: boolean;
-  extractedText?: string;
-  dimensions?: { width: number; height: number };
-  thumbnailDimensions?: { width: number; height: number };
-  quality?: number;
-  duration?: number;
-  [key: string]: unknown;
-};
-
 export type UserMetadata = {
   providerContext?: ClientContextWorkupProps;
   ip?: string;
@@ -187,7 +154,10 @@ export type UserMetadata = {
 };
 
 export type AIChatEventTypeUnion =
-  "chunk" | "error" | "inline_data" | "response";
+  | "chunk"
+  | "error"
+  | "inline_data"
+  | "response";
 
 export type S3ObjectId = `s3://${string}/${string}#${string}`;
 

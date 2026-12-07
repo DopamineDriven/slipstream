@@ -10,7 +10,7 @@ import type {
 import type { Logger as PinoLogger } from "pino";
 import { createZaiSSEParser } from "@/zai/sse.ts";
 import type { EnhancedRedisPubSub } from "@slipstream/redis-service";
-import type { LocalToolName, ZaiModelIdUnion } from "@slipstream/types";
+import type { LocalToolName } from "@slipstream/types";
 import { LOCAL_TOOL_DEFINITIONS } from "@slipstream/types";
 
 export class ZaiWorkupService {
@@ -33,8 +33,13 @@ export class ZaiWorkupService {
       );
   }
 
+  private handleModel(s: string | undefined){
+    if (!s || !this.prisma.roster.filterForZai(s)) return "glm-5.4" as const;
+    else return s;
+  }
+
   protected async *stream(
-    model = "glm-5.2" satisfies ZaiModelIdUnion,
+    model: string | undefined,
     messages: readonly ZaiRequestMessage[],
     apiKey?: string,
     options?: {
@@ -45,6 +50,7 @@ export class ZaiWorkupService {
     }
   ): AsyncGenerator<ZaiChatCompletionsRes, void, unknown> {
     const key = apiKey ?? this.apiKey;
+    const m = this.handleModel(model);
 
     const response = await fetch(this.baseUrl, {
       method: "POST",
@@ -53,7 +59,7 @@ export class ZaiWorkupService {
         "Content-Type": "application/json"
       },
       body: JSON.stringify({
-        model: `zai/${model}`,
+        model: `zai/${m}`,
         messages,
         stream: true,
         tools: options?.tools,

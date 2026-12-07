@@ -1,13 +1,14 @@
+import type { ExtractService } from "@/extract/index.ts";
+import type { LoggerService } from "@/logger/index.ts";
+import { PrismaAttachmentHydrationService } from "@/prisma/attachment-hydration.ts";
 import type { PrismaDbService } from "@slipstream/db/factory";
 import type { $Enums } from "@slipstream/db/node/generated/client";
 import type {
   AttachmentProviderSingleton,
+  AttachmentSingleton,
   ProviderRosters
 } from "@slipstream/types";
 import type { VideoGenValidation } from "@slipstream/video-gen";
-import type { ExtractService } from "@/extract/index.ts";
-import type { LoggerService } from "@/logger/index.ts";
-import { PrismaAttachmentHydrationService } from "@/prisma/attachment-hydration.ts";
 
 export class PrismaAttachmentProviderService extends PrismaAttachmentHydrationService {
   constructor(
@@ -278,7 +279,7 @@ export class PrismaAttachmentProviderService extends PrismaAttachmentHydrationSe
 
   public async deleteStaleIds(ids: string[]) {
     if (ids.length > 0) {
-      return await this.prismaClient.$transaction(async (t) => {
+      return await this.prismaClient.$transaction(async t => {
         await t.attachmentProvider.deleteMany({ where: { id: { in: ids } } });
         return;
       });
@@ -294,7 +295,7 @@ export class PrismaAttachmentProviderService extends PrismaAttachmentHydrationSe
 
   public async findManyByProvider(provider: $Enums.Provider, userId: string) {
     const prismaTransaction = await this.prismaClient.$transaction(
-      async (prisma) => {
+      async prisma => {
         const attachmentFindManyRes = await prisma.attachment.findMany({
           where: { AND: [{ providerLinks: { some: { provider } }, userId }] },
           select: {
@@ -312,8 +313,7 @@ export class PrismaAttachmentProviderService extends PrismaAttachmentHydrationSe
                 providerUri: true,
                 createdAt: true
               }
-            },
-            key: true
+            }
           }
         });
         const aggArr = Array.of<{
@@ -392,15 +392,15 @@ export class PrismaAttachmentProviderService extends PrismaAttachmentHydrationSe
         }
         if (aggArr.length > 0) {
           const idsToDelete = aggArr
-            .filter((aggArrregate) => aggArrregate.isExpired === true)
-            .map((aggArrregate) => aggArrregate.id);
+            .filter(aggArrregate => aggArrregate.isExpired === true)
+            .map(aggArrregate => aggArrregate.id);
           if (idsToDelete.length > 0) {
             await prisma.attachmentProvider.deleteMany({
               where: { id: { in: idsToDelete } }
             });
           }
         }
-        return aggArr.filter((v) => v.isExpired === false);
+        return aggArr.filter(v => v.isExpired === false);
       }
     );
     return prismaTransaction;
@@ -418,7 +418,7 @@ export class PrismaAttachmentProviderService extends PrismaAttachmentHydrationSe
     docId: string,
     provider: $Enums.Provider
   ) {
-    return await this.prismaClient.$transaction(async (p) => {
+    return await this.prismaClient.$transaction(async p => {
       const fileCount = await p.attachmentProvider.count({
         where: { id: fileId, provider }
       });
@@ -474,48 +474,60 @@ export class PrismaAttachmentProviderService extends PrismaAttachmentHydrationSe
   public async getTargetedAtt(id: string) {
     const attachment = await this.prismaClient.attachment.findUniqueOrThrow({
       where: { id },
-      include: {
-        image: true,
-        document: true,
-        imageGenOutput: true,
-        originalVideo: true,
-        originalAudio: true,
-        originalDocument: true,
-        originalImage: true,
-        videoGenOutput: true,
-        video: true,
-        audioGenOutput: true,
-        audio: true
-      }
+      include: this.attachmentInclude
     });
-    const att = {
+
+    return {
       ...attachment,
-      compatSize: attachment.compatSize ? Number(attachment.compatSize) : null,
-      size: attachment.size ? Number(attachment.size) : null
-    };
-    return att;
+      inlineImageGenOutput: attachment.inlineImageGenOutput ?? undefined,
+      messageBlock: attachment.messageBlock ?? undefined,
+      attBlocks: attachment.attBlocks.map(t => {
+        const { document, image, audio, video, ...rest } = t;
+        return {
+          ...rest,
+          size: rest.size ? Number(rest.size) : null,
+          document: document ?? undefined,
+          image: image ?? undefined,
+          audio: audio
+            ? { ...audio, poster: audio?.poster ?? undefined }
+            : undefined,
+          video: video
+            ? { ...video, poster: video?.poster ?? undefined }
+            : undefined
+        };
+      })
+    } satisfies AttachmentSingleton<true>;
   }
 
   public async getManyAttachments(ids: string[]) {
     const attachments = await this.prismaClient.attachment.findMany({
       where: { id: { in: ids } },
       include: {
-        image: true,
-        document: true,
-        audio: true,
+        attBlocks: {
+          include: { document: true, image: true, video: true, audio: true }
+        },
         imageGenOutput: true,
-        video: true,originalAudio: true,originalDocument: true,originalImage: true,originalVideo: true,
         videoGenOutput: true,
         audioGenOutput: true
       }
     });
 
-    return attachments.map((v) => {
-      const { size, ...rest } = v;
-      return {
-        ...rest,
-        size: size ? Number(size) : null
-      };
+    return attachments.map(attachment => {
+      const att = {
+        ...attachment,
+        attBlocks: attachment.attBlocks.map(t => {
+          const { size, document, image, audio, video, ...rest } = t;
+          return {
+            ...rest,
+            size: size ? Number(size) : null,
+            document: document ?? undefined,
+            image: image ?? undefined,
+            audio: audio ?? undefined,
+            video: video ?? undefined
+          };
+        })
+      } satisfies AttachmentSingleton<true>;
+      return att;
     });
   }
 }

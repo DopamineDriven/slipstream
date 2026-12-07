@@ -1,3 +1,11 @@
+import type { ExtractService } from "@/extract/index.ts";
+import type { LoggerService } from "@/logger/index.ts";
+import type {
+  InlinePostImageUploadProps,
+  PosterPostUploadProps,
+  VideoPostUploadProps
+} from "@/types/index.ts";
+import { PrismaUtilsService } from "@/prisma/utils.ts";
 import type { PrismaDbService } from "@slipstream/db/factory";
 import type { $Enums } from "@slipstream/db/node/generated/client";
 import type {
@@ -20,14 +28,6 @@ import type {
   ProviderRosters
 } from "@slipstream/types";
 import type { VideoGenValidation } from "@slipstream/video-gen";
-import type { ExtractService } from "@/extract/index.ts";
-import type { LoggerService } from "@/logger/index.ts";
-import type {
-  InlinePostImageUploadProps,
-  PosterPostUploadProps,
-  VideoPostUploadProps
-} from "@/types/index.ts";
-import { PrismaUtilsService } from "@/prisma/utils.ts";
 
 export class PrismaDtoService extends PrismaUtilsService {
   constructor(
@@ -52,8 +52,8 @@ export class PrismaDtoService extends PrismaUtilsService {
     kind,
     size,
     provider,
-    revisedPrompt,
     s3LastModified,
+    revisedPrompt,
     s3RTHelper,
     seriesId,
     seriesOrdinal,
@@ -61,81 +61,82 @@ export class PrismaDtoService extends PrismaUtilsService {
     uploadDuration,
     userId
   }: InlinePostImageUploadProps) {
+    const {
+      bucket,
+      versionId,
+      s3ObjectId,
+      cacheControl,
+      checksum,
+      contentDisposition,
+      etag,
+      key,
+      lastModified,
+      size: s3Size,
+      extension
+    } = s3RTHelper;
     return {
-      assetType: specs.type,
-      batchId: null,
-      bucket: s3RTHelper.bucket,
-      cacheControl: s3RTHelper.cacheControl ?? null,
-      cdnUrl,
-      checksumAlgo: s3RTHelper.checksum?.algo ?? "CRC32",
-      checksumSha256: s3RTHelper.checksum?.value ?? null,
-      compatCdnUrl: cdnUrl,
-      compatExt: specs.format,
-      compatKey: s3RTHelper.key,
-      compatMime: mime,
-      generationGroupId: null,
-      compatReadyAt: null,
-      compatS3ObjectId: s3RTHelper.s3ObjectId,
+      parentAttachmentId: null,
+      rootAttachmentId: null,
+      attBlock: {
+        bucket,
+        cacheControl: cacheControl ?? null,
+        cdnUrl,
+        checksum: checksum?.value ?? null,
+        checksumAlgo: checksum?.algo ?? "CRC32",
+        contentDisposition: contentDisposition ?? null,
+        deletedAt: null,
+        etag: etag ?? null,
+        ext: extension ?? specs.detail.type,
+        filename,
+        height: specs.height,
+        width: specs.width,
+        key,
+        kind: "ORIGINAL",
+        mime,
+        readyAt: new Date(Date.now()),
+        region: "us-east-1",
+        s3LastModified: lastModified ? new Date(lastModified) : s3LastModified,
+        s3ObjectId,
+        size: s3Size ?? size,
+        sourceUrl: "buffer",
+        uploadDuration,
+        versionId
+      },
       compatStatus: "ALIASED",
-      compatVersionId: s3RTHelper.versionId,
-      contentDisposition: s3RTHelper.contentDisposition ?? null,
-      contentEncoding: null,
+
+      assetType: "IMAGE",
+      generationGroupId: null,
       conversationId,
-      draftId: null,
-      etag: s3RTHelper.etag ?? null,
-      expiresAt: s3RTHelper.expires,
-      ext: format,
-      filename,
-      key: s3RTHelper.key,
-      mime,
       origin: "GENERATED",
-      publicUrl: s3RTHelper.publicUrl,
-      region: "us-east-1",
-      s3LastModified,
-      s3ObjectId: s3RTHelper.s3ObjectId,
-      compatFilename: filename,
-      compatSize: size,
-      allBlocksDeletedAt: null,
       ordinal: Number.parseInt(
         cdnUrl.slice(cdnUrl.lastIndexOf("-") + 1).slice(0, 1)
       ),
-
       seriesId,
-      size,
-      sourceUrl: "buffer",
-      sseAlgorithm: null,
-      sseKmsKeyId: null,
+      videoGenOutput: null,
       status: "READY",
-      storageClass: s3RTHelper.storageClass ?? null,
-      uploadDuration,
-      thumbnailKey: null,
       uploadMethod: "SERVER",
       userId,
-      versionId: s3RTHelper.versionId,
       image: {
         isAnimated: specs.animated,
         cdnUrl,
         width: specs.width,
         height: specs.height,
         aspectRatio: specs.width / specs.height,
-        cameraMake: null,
-        cameraModel: null,
+        cameraMake: specs.cameraMake,
+        cameraModel: specs.cameraModel,
         colorSpace: specs.colorSpace,
-        colorModel:
-          specs.colorModel === "grayscale-alpha"
-            ? "grayscale_alpha"
-            : specs.colorModel,
+        colorModel: specs.colorModel,
         dominantColorHex: null,
         exifDateTimeOriginal: specs.exifDateTimeOriginal
           ? new Date(specs.exifDateTimeOriginal)
           : null,
-        format: specs.format,
+        format: specs.detail.type,
         frames: specs.frames,
-        gpsLat: null,
-        gpsLon: null,
+        gpsLat: specs.gpsLat,
+        gpsLon: specs.gpsLon,
         hasAlpha: specs.hasAlpha,
         iccProfile: specs.iccProfile,
-        lensModel: null,
+        lensModel: specs.lensModel,
         orientation: specs.orientation
       },
       inlineImageGenOutput: {
@@ -184,57 +185,58 @@ export class PrismaDtoService extends PrismaUtilsService {
     const { specs, keyframes, waveform } = analysis;
     const width = specs.displayWidth ?? specs.width ?? 0;
     const height = specs.displayHeight ?? specs.height ?? 0;
+    const {
+      bucket,
+      versionId,
+      s3ObjectId,
+      cacheControl,
+      cdnUrl,
+      checksum,
+      contentDisposition,
+      etag,
+      key,
+      lastModified,
+      size: s3Size,
+      extension
+    } = s3RTHelper;
     return {
       allBlocksDeletedAt: null,
-      attBlocks: [],
+      parentAttachmentId: null,
+      rootAttachmentId: null,
+      attBlock: {
+        bucket,
+        cacheControl: cacheControl ?? null,
+        cdnUrl,
+        checksum: checksum?.value ?? null,
+        checksumAlgo: checksum?.algo ?? "CRC32",
+        contentDisposition: contentDisposition ?? null,
+        deletedAt: null,
+        etag: etag ?? null,
+        ext: extension ?? ext,
+        filename,
+        height,
+        width,
+        key,
+        kind: "ORIGINAL",
+        mime,
+        readyAt: new Date(Date.now()),
+        region: "us-east-1",
+        s3LastModified: lastModified ? new Date(lastModified) : null,
+        s3ObjectId,
+        size: s3Size ?? size,
+        sourceUrl: "buffer",
+        uploadDuration,
+        versionId
+      },
       ordinal: 0,
       seriesId,
-      draftId: null,
-      batchId: null,
-      s3ObjectId: s3RTHelper.s3ObjectId,
       userId,
       assetType: "VIDEO",
       uploadMethod: "GENERATED",
-      compatFilename: filename,
-      compatSize: size,
       conversationId,
       origin: "GENERATED",
       status: "READY",
-      size,
-      compatKey: s3RTHelper.key,
       compatStatus: "ALIASED",
-      compatCdnUrl: s3RTHelper.cdnUrl,
-      compatReadyAt: new Date(Date.now()),
-      compatVersionId: s3RTHelper.versionId,
-      compatS3ObjectId: s3RTHelper.s3ObjectId,
-      compatMime: mime,
-      compatExt: ext,
-      uploadDuration,
-      cdnUrl: s3RTHelper.cdnUrl,
-      publicUrl: s3RTHelper.publicUrl,
-      sourceUrl: "buffer",
-      // the row-level hot-path copy of the poster's cdn url
-      thumbnailKey: poster.cdnUrl,
-      bucket: s3RTHelper.bucket,
-      key: s3RTHelper.key,
-      versionId: s3RTHelper.versionId,
-      region: "us-east-1",
-      cacheControl: s3RTHelper.cacheControl ?? null,
-      contentDisposition: s3RTHelper.contentDisposition ?? null,
-      contentEncoding: null,
-      expiresAt: s3RTHelper.expires,
-      filename,
-      ext,
-      mime,
-      etag: s3RTHelper.etag ?? null,
-      checksumAlgo: s3RTHelper.checksum?.algo ?? "CRC32",
-      checksumSha256: s3RTHelper.checksum?.value ?? null,
-      storageClass: s3RTHelper.storageClass ?? null,
-      sseAlgorithm: null,
-      sseKmsKeyId: null,
-      s3LastModified: s3RTHelper.lastModified
-        ? new Date(s3RTHelper.lastModified)
-        : null,
       video: {
         cdnUrl: s3RTHelper.cdnUrl,
         format: specs.format,
@@ -250,7 +252,9 @@ export class PrismaDtoService extends PrismaUtilsService {
         codec: specs.videoCodec,
         hasAudio: specs.hasAudio,
         resolution: specs.resolution,
-        orientation: null,
+        orientation: specs.orientation
+          ? Number.parseInt(specs.orientation, 10)
+          : null,
         rotation: specs.rotation,
         waveformPeaks: this.extractor.waveformPeaksColumn(waveform),
         thumbnailCount: 1,
@@ -299,72 +303,74 @@ export class PrismaDtoService extends PrismaUtilsService {
     uploadDuration,
     userId
   }: PosterPostUploadProps) {
+    const {
+      bucket,
+      versionId,
+      s3ObjectId,
+      cacheControl,
+      cdnUrl,
+      checksum,
+      contentDisposition,
+      etag,
+      key,
+      lastModified,
+      size: s3Size,
+      extension
+    } = s3RTHelper;
     return {
+      attBlock: {
+        bucket,
+        cacheControl: cacheControl ?? null,
+        cdnUrl,
+        checksum: checksum?.value ?? null,
+        checksumAlgo: checksum?.algo ?? "CRC32",
+        contentDisposition: contentDisposition ?? null,
+        deletedAt: null,
+        etag: etag ?? null,
+        ext: extension ?? specs.detail.type,
+        filename,
+        height: specs.height,
+        width: specs.width,
+        key,
+        kind: "ORIGINAL",
+        mime,
+        readyAt: new Date(Date.now()),
+        region: "us-east-1",
+        s3LastModified: lastModified ? new Date(lastModified) : null,
+        s3ObjectId,
+        size: s3Size ?? size,
+        sourceUrl: "buffer",
+        uploadDuration,
+        versionId
+      },
       seriesId,
-      draftId: null,
-      batchId: null,
-      s3ObjectId: s3RTHelper.s3ObjectId,
       userId,
       origin: "GENERATED",
       status: "READY",
-      size,
-      compatKey: s3RTHelper.key,
       compatStatus: "ALIASED",
-      compatCdnUrl: s3RTHelper.cdnUrl,
-      compatReadyAt: new Date(Date.now()),
-      compatVersionId: s3RTHelper.versionId,
-      compatS3ObjectId: s3RTHelper.s3ObjectId,
-      compatMime: mime,
-      compatExt: specs.format,
-      uploadDuration,
-      cdnUrl: s3RTHelper.cdnUrl,
-      publicUrl: s3RTHelper.publicUrl,
-      sourceUrl: "buffer",
-      thumbnailKey: null,
-      bucket: s3RTHelper.bucket,
-      key: s3RTHelper.key,
-      versionId: s3RTHelper.versionId,
-      region: "us-east-1",
-      cacheControl: s3RTHelper.cacheControl ?? null,
-      contentDisposition: s3RTHelper.contentDisposition ?? null,
-      contentEncoding: null,
-      expiresAt: s3RTHelper.expires,
-      filename,
-      ext: specs.format,
-      mime,
-      etag: s3RTHelper.etag ?? null,
-      checksumAlgo: s3RTHelper.checksum?.algo ?? "CRC32",
-      checksumSha256: s3RTHelper.checksum?.value ?? null,
-      storageClass: s3RTHelper.storageClass ?? null,
-      sseAlgorithm: null,
-      sseKmsKeyId: null,
-      s3LastModified: s3RTHelper.lastModified
-        ? new Date(s3RTHelper.lastModified)
-        : null,
+      parentAttachmentId: null,
+      rootAttachmentId: null,
       image: {
         isAnimated: specs.animated,
         width: specs.width,
         cdnUrl: s3RTHelper.cdnUrl,
         height: specs.height,
         aspectRatio: specs.width / specs.height,
-        cameraMake: null,
-        cameraModel: null,
+        cameraMake: specs.cameraMake,
+        cameraModel: specs.cameraModel,
         colorSpace: specs.colorSpace,
-        colorModel:
-          specs.colorModel === "grayscale-alpha"
-            ? "grayscale_alpha"
-            : specs.colorModel,
+        colorModel: specs.colorModel,
         dominantColorHex: null,
         exifDateTimeOriginal: specs.exifDateTimeOriginal
           ? new Date(specs.exifDateTimeOriginal)
           : null,
-        format: specs.format,
+        format: specs.detail.type,
         frames: specs.frames,
-        gpsLat: null,
-        gpsLon: null,
+        gpsLat: specs.gpsLat,
+        gpsLon: specs.gpsLon,
         hasAlpha: specs.hasAlpha,
         iccProfile: specs.iccProfile,
-        lensModel: null,
+        lensModel: specs.lensModel,
         orientation: specs.orientation
       },
       poster: {
@@ -383,10 +389,7 @@ export class PrismaDtoService extends PrismaUtilsService {
       generationGroupId,
       allBlocksDeletedAt: null,
       ordinal: 0,
-
       assetType: "IMAGE",
-      compatFilename: filename,
-      compatSize: specs.byteSize ?? 0,
       conversationId
     } satisfies AIChatResponsePosterSubFields;
   }

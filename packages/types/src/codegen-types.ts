@@ -1,4 +1,4 @@
-import { XOR } from "@/utils.ts";
+import type { XOR } from "@/utils.ts";
 
 export interface ListModelsSingleton {
   id: string;

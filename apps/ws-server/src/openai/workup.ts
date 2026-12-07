@@ -79,9 +79,7 @@ export class OpenAIServiceWorkup extends OpenAIBaseService {
     if (!client) return content;
 
     for (const att of attachments) {
-      const url = att.compatCdnUrl ?? att.cdnUrl ?? att.sourceUrl;
-      const mime = att.compatMime ?? att.mime ?? "";
-      if (!url) continue;
+      const mime = this.prisma.attBlockConvoHistory(att).mime ?? "";
 
       if (mime.startsWith("image/")) {
         try {

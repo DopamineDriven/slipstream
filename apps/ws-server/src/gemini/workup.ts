@@ -73,24 +73,10 @@ export class GeminiWorkupService extends GeminiEnsureService {
         if (msg.attachments.length > 0) {
           for (const attachment of msg.attachments) {
             try {
-              if (
-                attachment?.compatCdnUrl &&
-                attachment?.cdnUrl &&
-                attachment?.mime &&
-                attachment?.compatMime &&
-                attachment?.compatStatus
-              ) {
-                const url =
-                  attachment.compatStatus === "ACTIVE"
-                    ? attachment.compatCdnUrl
-                    : attachment.cdnUrl;
-
-                const [filename, ext] = this.prisma.filenameToHexExtTuple(
-                  url,
-                  attachment.compatStatus,
-                  false
-                );
-                const name = `${filename}.${ext}`;
+              const { cdnUrl, mime, name } =
+                this.prisma.attBlockConvoHistory(attachment);
+              if (mime) {
+                const url = cdnUrl;
                 const { fileUri, mimeType } = await this.ensureAssetUploaded(
                   attachment,
                   keyFingerprint,
@@ -188,11 +174,9 @@ export class GeminiWorkupService extends GeminiEnsureService {
           for (const attachment of msg.attachments) {
             try {
               // AI-generated assets should have these fields populated
-              if (
-                attachment?.cdnUrl &&
-                attachment?.mime &&
-                attachment.origin === "GENERATED"
-              ) {
+              const { cdnUrl, mime } =
+                this.prisma.attBlockConvoHistory(attachment);
+              if (mime && attachment.origin === "GENERATED") {
                 if (attachment.assetType === "IMAGE") {
                   const { fileUri, mimeType } = await this.ensureAssetUploaded(
                     attachment,
@@ -206,7 +190,7 @@ export class GeminiWorkupService extends GeminiEnsureService {
                     });
                   } else {
                     textParts.push(
-                      `![${modelIdentifier}, ${attachment.mime}](${attachment.cdnUrl})`
+                      `![${modelIdentifier}, ${mime}](${cdnUrl})`
                     );
                   }
                 } else if (attachment.assetType === "DOCUMENT") {
@@ -222,12 +206,12 @@ export class GeminiWorkupService extends GeminiEnsureService {
                     });
                   } else {
                     textParts.push(
-                      `[${modelIdentifier}, ${attachment.mime}](${attachment.cdnUrl})`
+                      `[${modelIdentifier}, ${mime}](${cdnUrl})`
                     );
                   }
                 } else {
                   textParts.push(
-                    `[${modelIdentifier}, ${attachment.mime}](${attachment.cdnUrl})`
+                    `[${modelIdentifier}, ${mime}](${cdnUrl})`
                   );
                 }
               }

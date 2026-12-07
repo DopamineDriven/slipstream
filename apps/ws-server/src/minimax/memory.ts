@@ -13,9 +13,9 @@ import type {
 } from "@/minimax/types.ts";
 import type { PrismaService } from "@/prisma/index.ts";
 import type { UserStoreVectorService } from "@/store/vector-store.ts";
+import { MiniMaxWorkupService } from "@/minimax/workup.ts";
 import type { EnhancedRedisPubSub } from "@slipstream/redis-service";
 import type { MessageSingleton } from "@slipstream/types";
-import { MiniMaxWorkupService } from "@/minimax/workup.ts";
 
 export class MiniMaxMemoryService extends MiniMaxWorkupService {
   constructor(
@@ -65,25 +65,11 @@ export class MiniMaxMemoryService extends MiniMaxWorkupService {
           if (msg.attachments && msg.attachments.length > 0) {
             for (const att of msg.attachments) {
               if (att.messageBlock) continue;
-              const {
-                cdnUrl,
-                mime: ogMime,
-                compatStatus,
-                compatCdnUrl,
-                compatMime,
-                assetType
-              } = att;
-              const url = compatStatus === "ACTIVE" ? compatCdnUrl : cdnUrl;
-              const mime = compatStatus === "ACTIVE" ? compatMime : ogMime;
+              const { cdnUrl, assetType, mime, name } =
+                this.prisma.attBlockConvoHistory(att);
+              const url = cdnUrl;
 
-              if (url && mime) {
-                const [filename, ext] = this.prisma.filenameToHexExtTuple(
-                  url,
-                  compatStatus,
-                  false
-                );
-                const name = `${filename}.${ext}`;
-
+              if (mime) {
                 if (assetType === "IMAGE") {
                   if (isFreshContext && isCurrentUserMsg) {
                     content.push({
@@ -137,25 +123,10 @@ export class MiniMaxMemoryService extends MiniMaxWorkupService {
           if (msg.attachments && msg.attachments.length > 0) {
             for (const att of msg.attachments) {
               if (att.messageBlock) continue;
-              const {
-                cdnUrl,
-                mime: ogMime,
-                compatStatus,
-                assetType,
-                compatCdnUrl,
-                compatMime
-              } = att;
-              const url = compatStatus === "ACTIVE" ? compatCdnUrl : cdnUrl;
-              const mime = compatStatus === "ACTIVE" ? compatMime : ogMime;
-
-              if (url && mime) {
-                const [filename, ext] = this.prisma.filenameToHexExtTuple(
-                  url,
-                  att.compatStatus,
-                  false
-                );
-                const name = `${filename}.${ext}`;
-
+              const { cdnUrl, assetType, mime, name } =
+                this.prisma.attBlockConvoHistory(att);
+              const url = cdnUrl;
+              if (mime) {
                 if (assetType === "IMAGE") {
                   textParts.push(`${modelIdentifier}\n![${name}](${url})`);
                 } else {

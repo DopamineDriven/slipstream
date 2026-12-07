@@ -1,4 +1,3 @@
-import type { SerializeBigInt } from "@/utils.ts";
 import type {
   Account,
   Attachment,
@@ -7,7 +6,6 @@ import type {
   Audio,
   AudioGenJob,
   AudioGenOutput,
-  AudioMetadata,
   AudioRef,
   CliConfig,
   CliConversationActivity,
@@ -18,21 +16,15 @@ import type {
   ConversationSettings,
   Dictation,
   Document,
-  DocumentMetadata,
   DocumentRef,
   Image,
   ImageGenJob,
   ImageGenOutput,
-  ImageMetadata,
   ImageRef,
   InlineImageGenOutput,
   Keyframe,
   Message,
   MessageBlock,
-  OriginalAudioMetadata,
-  OriginalDocumentMetadata,
-  OriginalImageMetadata,
-  OriginalVideoMetadata,
   Poster,
   Profile,
   ProviderStore,
@@ -49,10 +41,10 @@ import type {
   Video,
   VideoGenJob,
   VideoGenOutput,
-  VideoMetadata,
   VideoRef,
   VideoTrim
 } from "@slipstream/db/node/generated/client";
+import type { SerializeBigInt } from "@/utils.ts";
 
 export interface UserSingleton<T extends boolean = false> extends User {
   conversations?: ConversationSingleton<T>[];
@@ -252,15 +244,6 @@ export interface UserStoreDocChunkSingleton<
   doc?: UserStoreDocSingleton<T>;
 }
 
-export interface AudioMetadataSingleton extends AudioMetadata {}
-export interface OriginalAudioSingleton extends OriginalAudioMetadata {}
-export interface DocumentMetadataSingleton extends DocumentMetadata {}
-export interface OriginalDocumentSingleton extends OriginalDocumentMetadata {}
-export interface ImageMetadataSingleton extends ImageMetadata {}
-export interface OriginalImageSingleton extends OriginalImageMetadata {}
-export interface VideoMetadataSingleton extends VideoMetadata {}
-export interface OriginalVideoSingleton extends OriginalVideoMetadata {}
-
 export interface AttachmentProviderSingleton<
   T extends boolean = false
 > extends SerializeBigInt<AttachmentProvider, T> {
@@ -351,14 +334,6 @@ export interface AttachmentSingleton<
 > extends SerializeBigInt<Attachment, T> {
   providerLinks?: AttachmentProviderSingleton<T>[];
   providerStoreDocs?: ProviderStoreDocumentSingleton<T>[];
-  image: ImageMetadataSingleton | null;
-  originalImage: OriginalImageSingleton | null;
-  document: DocumentMetadataSingleton | null;
-  originalDocument: OriginalDocumentSingleton | null;
-  audio: AudioMetadataSingleton | null;
-  originalAudio: OriginalAudioSingleton | null;
-  video: VideoMetadataSingleton | null;
-  originalVideo: OriginalVideoSingleton | null;
   imageGenOutput: ImageGenOutputSingleton<T> | null;
   audioGenOutput: AudioGenOutputSingleton<T> | null;
   videoGenOutput: VideoGenOutputSingleton<T> | null;

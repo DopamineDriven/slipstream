@@ -604,44 +604,6 @@ export class TTSService {
               ? "audio/basic"
               : `audio/${uploadCodec}`;
 
-      const attachment = await this.prisma.createAttachment({
-        userId,
-        bucket: s3Result.bucket,
-        key: s3Result.key,
-        versionId: s3Result.versionId ?? undefined,
-        s3ObjectId: s3Result.s3ObjectId,
-        compatKey: s3Result.key,
-        compatReadyAt: new Date(uploadDurFinal),
-        compatS3ObjectId: s3Result.s3ObjectId,
-        compatVersionId: s3Result.versionId,
-        etag: s3Result.etag,
-        region: "us-east-1",
-        storageClass: s3Result.storageClass,
-        s3LastModified: new Date(s3Result.lastModified ?? uploadDurFinal),
-        cdnUrl: s3Result.cdnUrl,
-        publicUrl: s3Result.publicUrl,
-        mime,
-        ext: uploadCodec,
-        filename,
-        size: BigInt(s3Result.size ?? uploadBuffer.byteLength),
-        conversationId,
-        messageId,
-        compatStatus: "ALIASED",
-        origin: "GENERATED",
-        status: "READY",
-        assetType: "AUDIO",
-        uploadMethod: "GENERATED",
-        cacheControl: s3Result.cacheControl,
-        checksumAlgo: s3Result.checksum?.algo,
-        checksumSha256: s3Result.checksum?.value,
-        uploadDuration: uploadDurFinal - uploadDurInitial,
-        compatCdnUrl: s3Result.cdnUrl,
-        compatExt: uploadCodec,
-        compatMime: mime,
-        contentDisposition: s3Result.contentDisposition
-      });
-
-
       const { waveform } =
         uploadCodec === "mp3" || uploadCodec === "wav"
           ? await this.prisma.extractor.analyzeBuffer(uploadBuffer, {
@@ -649,19 +611,43 @@ export class TTSService {
             })
           : { waveform: null };
 
-      await this.prisma.updateAudioPostAttCreate({
-          format: contentType,
-          title: `${conversationId}-${messageId}-${ttsJob.id}`,
-          album: conversationId,
+      const attachment = await this.prisma.createTTSAttachment({
+        userId,
+        conversationId,
+        messageId,
+        attBlock: {
+          bucket: s3Result.bucket,
+          key: s3Result.key,
+          versionId: s3Result.versionId,
+          s3ObjectId: s3Result.s3ObjectId,
+          region: "us-east-1",
+          cdnUrl: s3Result.cdnUrl,
+          filename,
+          ext: uploadCodec,
+          mime,
+          size: BigInt(s3Result.size ?? uploadBuffer.byteLength),
+          etag: s3Result.etag,
+          checksumAlgo: s3Result.checksum?.algo,
+          checksum: s3Result.checksum?.value,
+          cacheControl: s3Result.cacheControl,
+          contentDisposition: s3Result.contentDisposition,
+          s3LastModified: s3Result.lastModified
+            ? new Date(s3Result.lastModified)
+            : null,
+          readyAt: new Date(Date.now()),
+          sourceUrl: "buffer",
+          uploadDuration: uploadDurFinal - uploadDurInitial
+        },
+        audio: {
+          format: uploadCodec,
           artist: `${provider.slice(0, 1).concat(provider.slice(1).toLowerCase())}, ${model}`,
           duration: durationMs,
           bitrate: bitRate,
           sampleRate,
           channels: 1,
-          createdAt: new Date(Date.now()),
           year: new Date(Date.now()).getFullYear(),
           codec: uploadCodec,
-          attachmentId: attachment.id,genre: null,updatedAt: new Date(Date.now()),
+          genre: null,
           waveformPeaks: waveform
             ? Array.from(
                 waveform.envelope,
@@ -671,7 +657,8 @@ export class TTSService {
                   ) / 1000
               )
             : []
-        })
+        }
+      });
       await this.prisma.updateTTSJobStatus(ttsJob.id, "COUPLED", {
         durationMs,
         generationMs,

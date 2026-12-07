@@ -52,15 +52,9 @@ export class OpenAIGPTImageService extends OpenAIMemoryService {
     const rsArr = Array.of<Response>();
     for (const x of findUser.attachments) {
       if (x.assetType !== "IMAGE") continue;
-      let url: string | null;
-      if (x.compatStatus === "ACTIVE") {
-        url = x.compatCdnUrl ?? x.cdnUrl;
-      } else {
-        url = x.cdnUrl ?? x.compatCdnUrl;
-      }
-      if (!url) continue;
+      const { cdnUrl } = this.prisma.attBlockConvoHistory(x);
 
-      const fetcher = await fetch(url);
+      const fetcher = await fetch(cdnUrl);
       rsArr.push(fetcher);
     }
     return { images: rsArr, text: this.messageText(findUser) };

@@ -315,6 +315,21 @@ export type PrismaFlexi<
   T extends object = { include: PrismaUtilsService["convoInclude"] }
 > = Prisma.Result<PrismaClient[E], T, F>;
 
+export type PrismaFindManyAtts = PrismaFlexi<
+  "attachment",
+  "findMany",
+  {
+    include: {
+      attBlocks: {
+        include: { document: true; image: true; video: true; audio: true };
+      };
+      imageGenOutput: true;
+      videoGenOutput: true;
+      audioGenOutput: true;
+    };
+  }
+>;
+
 export type WithAssetInfo = {
   assetCounts: number;
   assets:
@@ -359,22 +374,22 @@ export type PrismaPromise<T> = Prisma.PrismaPromise<T>;
 export type ImageCompatPipelineUpdateProps = {
   createdAt?: Date;
   updatedAt?: string;
-      animated: boolean;
-    aspectRatio: number;
-    cameraMake: string |null;
-    cameraModel:string| null;
-    colorModel: $Enums.ColorModel;
-    colorSpace:  $Enums.ColorSpace
-    dominantColorHex: string|null;
-    exifDateTimeOriginal: Date | null;
-    format:  $Enums.ImageFormat;
-    frames: number;
-    gpsLat: number |null;
-    gpsLon: number |null;
-    hasAlpha: boolean | null;
-       height: number;
-    iccProfile: string | null;
-    lensModel: string |null;
-    orientation: number | null;
-    width: number;
-}
+  animated: boolean;
+  aspectRatio: number;
+  cameraMake: string | null;
+  cameraModel: string | null;
+  colorModel: $Enums.ColorModel;
+  colorSpace: $Enums.ColorSpace;
+  dominantColorHex: string | null;
+  exifDateTimeOriginal: Date | null;
+  format: string;
+  frames: number;
+  gpsLat: number | null;
+  gpsLon: number | null;
+  hasAlpha: boolean | null;
+  height: number;
+  iccProfile: string | null;
+  lensModel: string | null;
+  orientation: number | null;
+  width: number;
+};

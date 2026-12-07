@@ -567,8 +567,8 @@ export class UserStoreWorkupService {
       const att = await this.prisma.findAttachmentByCdnUrl(uri);
       if (att) {
         return {
-          linkedDocId: att.userStoreDoc?.id ?? null,
-          attachmentId: att.id
+          linkedDocId: att.attachment.userStoreDoc?.id ?? null,
+          attachmentId: att.attachmentId
         };
       }
       return { linkedDocId: null, attachmentId: null };

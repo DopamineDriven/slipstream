@@ -8,16 +8,15 @@ import type { WSServer } from "@/ws-server/index.ts";
 import type { ExpandedImgSpecs } from "@d0paminedriven/fs";
 import type { WebSocket } from "ws";
 import { ResolverAssetFetchService } from "@/resolver/asset-fetch.ts";
-import type { $Enums } from "@slipstream/db/node/generated/client";
 import type { S3Storage } from "@slipstream/storage-s3";
 import type {
   AttachmentSingleton,
-  AudioMetadataSingleton,
-  DocumentMetadataSingleton,
+  AudioSingleton,
+  DocumentSingleton,
   EventTypeMap,
-  ImageMetadataSingleton,
+  ImageSingleton,
   Rm,
-  VideoMetadataSingleton
+  VideoSingleton
 } from "@slipstream/types";
 
 export type UnwrapPromise<T> = T extends Promise<infer U> | PromiseLike<infer U>
@@ -56,7 +55,7 @@ export class ResolverAssetCompleteService extends ResolverAssetFetchService {
   ) {
     try {
       const {
-        conversationId = "new-chat",
+        conversationId,
         attachmentId,
         batchId,
         draftId,
@@ -146,7 +145,7 @@ export class ResolverAssetCompleteService extends ResolverAssetFetchService {
       jls: "jls",
       svg: "svg",
       raw: "raw"
-    } as const satisfies Record<string, $Enums.ImageFormat>;
+    } as const;
   }
 
   private async getSpecs(
@@ -180,7 +179,7 @@ export class ResolverAssetCompleteService extends ResolverAssetFetchService {
     if (rt.specs.facts.type === "image") {
       const i = rt.specs.facts.image;
       return {
-        animated: i.animated,
+        isAnimated: i.animated,
         aspectRatio: i.aspectRatio,
         cameraMake: i.cameraMake,
         cameraModel: i.cameraModel,
@@ -201,15 +200,22 @@ export class ResolverAssetCompleteService extends ResolverAssetFetchService {
         height: i.height,
         width: i.width,
         iccProfile: i.iccProfile,
+        cdnUrl: cdnUrl,
         lensModel: i.lensModel,
         orientation: i.orientation,
         type: "IMAGE"
       } satisfies Rm<
-        ImageMetadataSingleton,
-        "attachmentId" | "createdAt" | "updatedAt"
+        ImageSingleton<true>,
+        | "attachmentId"
+        | "createdAt"
+        | "updatedAt"
+        | "id"
+        | "attBlockId"
+        | "attBlock"
       > & { type: "IMAGE" };
     } else if (rt.specs.facts.type === "document") {
       const d = rt.specs.facts.document;
+
       return {
         annotCount: d.annotCount ?? 0,
         author: d.author,
@@ -233,16 +239,26 @@ export class ResolverAssetCompleteService extends ResolverAssetFetchService {
         pageHeight: d.pageHeight,
         pageWidth: d.pageWidth,
         pageSizeUniform: d.pageSizeUniform,
-        paperSize: (d.paperSize as $Enums.PaperSize) ?? "UNKNOWN",
+        paperSize:
+          d.paperSize &&
+          this.wsServer.prisma.filterForDocumentPaperSize(d.paperSize)
+            ? d.paperSize
+            : "UNKNOWN",
         pdfVersion: d.detail.type === "pdf" ? d.detail.pdf.version : null,
         subject: d.subject,
         textPreview: d.textPreview,
         title: d.title,
         wordCount: d.wordCount,
+        cdnUrl,
         type: "DOCUMENT"
       } satisfies Rm<
-        DocumentMetadataSingleton,
-        "attachmentId" | "createdAt" | "updatedAt"
+        DocumentSingleton<true>,
+        | "attachmentId"
+        | "createdAt"
+        | "updatedAt"
+        | "attBlock"
+        | "attBlockId"
+        | "id"
       > & { type: "DOCUMENT" };
     } else if (rt.specs.facts.type === "audio") {
       const a = rt.specs.facts.audio;
@@ -257,16 +273,23 @@ export class ResolverAssetCompleteService extends ResolverAssetFetchService {
         format: rt.specs.ext,
         genre: a.genre,
         sampleRate: a.sampleRate,
+        cdnUrl,
         title: a.title,
         year: a.year,
         waveformPeaks: a.sound.ok
           ? a.sound.envelope.map(
-              p => Math.round(Math.min(1, Math.max(0, p)) * 10_000) / 100
+              p => Math.round(Math.min(1, Math.max(0, p)) * 100_000) / 1000
             )
           : [0]
       } satisfies Rm<
-        AudioMetadataSingleton,
-        "attachmentId" | "createdAt" | "updatedAt"
+        AudioSingleton<true>,
+        | "attachmentId"
+        | "createdAt"
+        | "updatedAt"
+        | "id"
+        | "poster"
+        | "posterId"
+        | "attBlockId"
       > & { type: "AUDIO" };
     } else if (rt.specs.facts.type === "video") {
       const v = rt.specs.facts.video;
@@ -285,15 +308,23 @@ export class ResolverAssetCompleteService extends ResolverAssetFetchService {
         resolution: v.resolution,
         rotation: v.rotation,
         thumbnailCount: null,
+        cdnUrl,
         waveformPeaks: v.sound.ok
           ? v.sound.envelope.map(
-              p => Math.round(Math.min(1, Math.max(0, p)) * 10_000) / 100
+              p => Math.round(Math.min(1, Math.max(0, p)) * 100_000) / 1000
             )
           : [0],
         width: v.width
       } satisfies Rm<
-        VideoMetadataSingleton,
-        "attachmentId" | "createdAt" | "updatedAt"
+        VideoSingleton<true>,
+        | "attachmentId"
+        | "createdAt"
+        | "updatedAt"
+        | "id"
+        | "posterId"
+        | "poster"
+        | "attBlock"
+        | "attBlockId"
       > & { type: "VIDEO" };
     } else {
       return { type: "UNKNOWN" } as const;
@@ -307,7 +338,7 @@ export class ResolverAssetCompleteService extends ResolverAssetFetchService {
     _userData?: UserData
   ) {
     const {
-      conversationId = "new-chat",
+      conversationId,
       attachmentId,
       publicUrl,
       bucket,
@@ -416,54 +447,62 @@ export class ResolverAssetCompleteService extends ResolverAssetFetchService {
       const s3ModDate = new Date(
         lastModified ?? Number.parseInt(timestamp, 10)
       );
-      const compatCdnUrl = compatStatus === "ALIASED" ? cdnUrl : undefined,
-        compatExt = compatStatus === "ALIASED" ? ext : undefined,
-        compatKey = compatStatus === "ALIASED" ? key : undefined,
-        compatMime = compatStatus === "ALIASED" ? contentType : undefined,
-        compatReadyAt = compatStatus === "ALIASED" ? s3ModDate : undefined,
-        compatS3ObjectId =
-          compatStatus === "ALIASED" ? finalS3ObjectId : undefined,
-        compatVersionId = compatStatus === "ALIASED" ? versionId : undefined;
+
+      const getAtt = await this.wsServer.prisma.getAttachment(attachmentId);
 
       const attachment = await this.wsServer.prisma.updateAttachment({
-        data: {
-          bucket: finalBucket,
-          cacheControl,
-          filename,
-          checksumAlgo: checksum?.algo,
-          checksumSha256: checksum?.value,
-          contentDisposition,
-          draftId,
-          compatStatus,
-          expiresAt: expires,
-          s3LastModified: s3ModDate,
-          storageClass,
-          conversationId,
-          id: attachmentId,
-          key: finalKey,
-          sourceUrl: presignedUrl,
-          region: this.region,
-          uploadDuration: duration,
-          userId,
-          publicUrl,
-          compatCdnUrl,
-          compatExt,
-          compatKey,
-          compatMime,
-          compatReadyAt,
-          compatS3ObjectId,
-          compatVersionId,
-          cdnUrl,
-          versionId: finalVersion,
-          s3ObjectId: finalS3ObjectId,
-          etag: finalEtag ?? etag,
-          status: "READY",
-          ext,
-          origin,
-          mime: contentType,
-          size: this.wsServer.prisma.toBigInt(size, bytesUploaded)
-        },
-        metadata
+        id: attachmentId,
+        allBlocksDeletedAt: null,
+        assetType: metadata.type ? metadata.type : "UNKNOWN",
+        audioGenOutput: null,
+        batchId: batchId ?? null,
+        ordinal: getAtt.ordinal,
+        createdAt: getAtt.createdAt,
+        generationGroupId: getAtt.generationGroupId,
+        imageGenOutput: null,
+        messageBlockId: getAtt.messageBlockId,
+        messageId: getAtt.messageId,
+        rootAttachmentId: null,
+        parentAttachmentId: null,
+        seriesId: getAtt.seriesId,
+        uploadMethod: getAtt.uploadMethod,
+        videoGenOutput: null,
+        inlineImageGenOutput: undefined,
+        attBlocks: [
+          {
+            kind: "ORIGINAL",
+            s3LastModified: s3ModDate,
+            readyAt: new Date(Date.now()),
+            uploadDuration: duration,
+            etag: finalEtag ?? null,
+            deletedAt: null,
+            filename: filename,
+            sourceUrl: "buffer",
+            bucket: bucket,
+            attachmentId,
+            cacheControl: cacheControl ?? null,
+            cdnUrl: cdnUrl,
+            checksum: checksum?.value ?? null,
+            checksumAlgo: checksum?.algo ?? "CRC32",
+            contentDisposition: "",
+            key: key,
+            s3ObjectId: finalS3ObjectId,
+            width: width ?? null,
+            height: height ?? null,
+            size: size ?? null,
+            region: this.region,
+            ext: extension ?? ext,
+            mime: contentType ?? null,
+            versionId: finalVersion
+          }
+        ],
+        userId,
+        compatStatus,
+        conversationId,
+        draftId: draftId ?? "",
+        updatedAt: new Date(),
+        status: "READY",
+        origin
       });
 
       // registry write-through at finalize: a user upload has no generated
@@ -502,13 +541,8 @@ export class ResolverAssetCompleteService extends ResolverAssetFetchService {
               aspectRatio:
                 metadata.img.aspectRatio ??
                 metadata.img.width / metadata.img.height,
-              colorModel:
-                metadata.img.colorModel === "grayscale_alpha"
-                  ? "grayscale-alpha"
-                  : metadata.img.colorModel,
-              exifDateTimeOriginal: metadata.img.exifDateTimeOriginal
-                ? new Date(metadata.img.exifDateTimeOriginal).toISOString()
-                : null,
+              colorModel: metadata.img.colorModel,
+              exifDateTimeOriginal: metadata.img.exifDateTimeOriginal,
               format: metadata.img.format as
                 | "apng"
                 | "avif"
@@ -555,26 +589,11 @@ export class ResolverAssetCompleteService extends ResolverAssetFetchService {
                 aspectRatio:
                   metadata.img.aspectRatio ??
                   metadata.img.width / metadata.img.height,
-                colorModel:
-                  metadata.img.colorModel === "grayscale_alpha"
-                    ? "grayscale-alpha"
-                    : metadata.img.colorModel,
+                colorModel: metadata.img.colorModel,
                 exifDateTimeOriginal: metadata.img.exifDateTimeOriginal
                   ? new Date(metadata.img.exifDateTimeOriginal).toISOString()
                   : null,
-                format: metadata.img.format as
-                  | "apng"
-                  | "avif"
-                  | "bmp"
-                  | "gif"
-                  | "heic"
-                  | "ico"
-                  | "jpeg"
-                  | "png"
-                  | "svg"
-                  | "tiff"
-                  | "unknown"
-                  | "webp",
+                format: metadata.img.format,
                 type: "IMAGE"
               }
             : metadata.type === "AUDIO"

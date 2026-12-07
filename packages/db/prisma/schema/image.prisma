@@ -1,9 +1,37 @@
+enum ColorModel {
+  rgb
+  rgba
+  grayscale
+  grayscale_alpha
+  indexed
+  cmyk
+  ycbcr
+  ycck
+  vector
+  lab
+  unknown
+}
+
+enum ColorSpace {
+  srgb
+  display_p3
+  adobe_rgb
+  prophoto_rgb
+  rec2020
+  rec709
+  cmyk
+  lab
+  xyz
+  gray
+  unknown
+}
+
 model Image {
   id                   String          @id @default(cuid(2))
   attBlockId           String          @unique
   attachmentId         String?
   format               String
-    cdnUrl         String
+  cdnUrl         String
   width                Float
   height               Float
   aspectRatio          Float?          @default(1.0)

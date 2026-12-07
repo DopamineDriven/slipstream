@@ -72,8 +72,7 @@ export class OpenAIBaseService {
       const base64 = fileBuffer.toString("base64");
       const contentType =
         mime ??
-        attachment.compatMime ??
-        attachment.mime ??
+        this.prisma.attBlockConvoHistory(attachment).mime ??
         "application/octet-stream";
       return `data:${contentType};base64,${base64}`;
     } finally {

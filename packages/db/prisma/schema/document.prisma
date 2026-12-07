@@ -57,25 +57,25 @@ enum DocumentPaperSize {
 }
 
 model Document {
-  id           String  @id @default(cuid(2))
-  attBlockId      String          @unique
-  attachmentId String?
-  format       String
-    cdnUrl         String
-  pageCount    Int?
-  wordCount    Int?
-  language     String? // ISO 639-1 code
-  title    String?
-  author   String?
-  subject  String?
-  keywords String[] // array of keywords
-  pdfVersion   String? // "1.4", "1.7", etc.
-  isEncrypted  Boolean  @default(false)
-  isSearchable Boolean  @default(true) // has text layer
-  isLinearized Boolean?
-  encoding  String? // UTF-8, etc.
-  lineCount Int?
-  textPreview String? @db.Text
+  id              String            @id @default(cuid(2))
+  attBlockId      String            @unique
+  attachmentId    String?
+  format          String
+  cdnUrl          String
+  pageCount       Int?
+  wordCount       Int?
+  language        String? // ISO 639-1 code
+  title           String?
+  author          String?
+  subject         String?
+  keywords        String[] // array of keywords
+  pdfVersion      String? // "1.4", "1.7", etc.
+  isEncrypted     Boolean           @default(false)
+  isSearchable    Boolean           @default(true) // has text layer
+  isLinearized    Boolean?
+  encoding        String? // UTF-8, etc.
+  lineCount       Int?
+  textPreview     String?           @db.Text
   pageWidth       Float?
   pageHeight      Float?
   paperSize       DocumentPaperSize @default(UNKNOWN)
@@ -83,9 +83,10 @@ model Document {
   imageCount      Int               @default(0)
   annotCount      Int               @default(0)
 
-  createdAt  DateTime    @default(now())
-  updatedAt  DateTime    @updatedAt
-  attBlock        AttachmentBlock @relation(fields: [attBlockId], references: [id], onDelete: Cascade)
+  createdAt DateTime        @default(now())
+  updatedAt DateTime        @updatedAt
+  attBlock  AttachmentBlock @relation(fields: [attBlockId], references: [id], onDelete: Cascade)
+
   @@index([pageCount])
   @@index([language])
   @@index([format])

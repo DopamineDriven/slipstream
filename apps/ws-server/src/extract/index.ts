@@ -233,11 +233,15 @@ export class ExtractService extends RangedSpecs {
     }
   }
 
-  /** Prisma `AudioMetadata.waveformPeaks` wants `Int[]`: 0..100 per bucket. */
+  /** `waveformPeaks` is `Float[]`: 0..100 per bucket, kept to three decimals. */
   public waveformPeaksColumn(waveform: WaveformPeaks | null) {
     return waveform
-      ? Array.from(waveform.envelope, v =>
-          Math.round(Math.min(1, Math.max(0, v)) * WAVEFORM_PEAK_SCALE)
+      ? Array.from(
+          waveform.envelope,
+          v =>
+            Math.round(
+              Math.min(1, Math.max(0, v)) * WAVEFORM_PEAK_SCALE * 1000
+            ) / 1000
         )
       : [];
   }
