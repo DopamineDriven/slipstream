@@ -65,7 +65,7 @@ const NANO_BANANA_2_ASPECT_RATIOS = [
 ] satisfies NanoBanana2AR[];
 
 const MODEL_ASPECT_RATIOS = new Map<GeminiImgModelId, GoogleAspectRatio[]>([
-  ["gemini-nano-banana-3", NANO_BANANA_ASPECT_RATIOS],
+  ["gemini-nano-banana-3", NANO_BANANA_2_ASPECT_RATIOS],
   ["gemini-nano-banana-2.1", NANO_BANANA_2_ASPECT_RATIOS],
   ["gemini-3.1-flash-lite-image", NANO_BANANA_2_ASPECT_RATIOS],
   ["gemini-3.1-flash-image-preview", NANO_BANANA_2_ASPECT_RATIOS],
@@ -119,6 +119,7 @@ const NANO_BANANA_DEFAULTS = {
 } satisfies GoogleImageSettings;
 
 const MODEL_DEFAULTS = new Map<GeminiImgModelId, GoogleImageSettings>([
+  ["gemini-nano-banana-3", NANO_BANANA_DEFAULTS],
   ["gemini-3.1-flash-lite-image", NANO_BANANA_2_LITE_DEFAULTS],
   ["gemini-nano-banana-2.1", NANO_BANANA_DEFAULTS],
   ["gemini-3.1-flash-image-preview", NANO_BANANA_DEFAULTS],
