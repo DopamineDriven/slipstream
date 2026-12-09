@@ -2,6 +2,11 @@ import type { PrismaClientBase } from "@/lib/prisma";
 import { ErrorHelperService } from "@/orm/err-helper";
 import type { $Enums } from "@slipstream/db/node/generated/client";
 import type {
+  AttachmentBlockInclude,
+  AttachmentInclude
+} from "@slipstream/db/node/generated/models";
+import type {
+  AttachmentBlockSingleton,
   AttachmentSingleton,
   ConversationSingleton,
   MessageSingleton,
@@ -12,6 +17,28 @@ import type {
 export class PrismaUserMessageService extends ErrorHelperService {
   constructor(public prismaClient: PrismaClientBase) {
     super();
+  }
+
+  private get attBlockInclude() {
+    return {
+      image: true,
+      video: { include: { poster: true } },
+      document: true,
+      audio: { include: { poster: true } }
+    } as const satisfies AttachmentBlockInclude;
+  }
+
+  private get attachmentInclude() {
+    return {
+      audioGenOutput: true,
+      imageRefs: true,
+      attBlocks: { include: { ...this.attBlockInclude } },
+      audioRefs: true,
+      imageGenOutput: true,
+      inlineImageGenOutput: true,
+      messageBlock: true,
+      videoGenOutput: { include: { poster: true } }
+    } as const satisfies AttachmentInclude;
   }
 
   public sanitizeTitle(generatedTitle: string) {
@@ -58,7 +85,7 @@ export class PrismaUserMessageService extends ErrorHelperService {
         t = undefined;
       }
       const atts = attachments.map(att => {
-        const { size, ...attRest } = att;
+        const { attBlocks, ...attRest } = att;
         return {
           ttsJob: t
             ? ({
@@ -67,7 +94,9 @@ export class PrismaUserMessageService extends ErrorHelperService {
               } as const)
             : undefined,
           ...attRest,
-          size: size ? Number(size) : null
+          attBlocks: attBlocks?.map(block => {
+            return { ...block, size: block.size ? Number(block.size) : null };
+          })
         } as Rm<AttachmentSingleton<true>, "providerLinks">;
       });
       return {
@@ -90,7 +119,7 @@ export class PrismaUserMessageService extends ErrorHelperService {
     const data = await this.prismaClient.attachment.findUnique({
       where: { id: attachmentId },
       select: {
-        cdnUrl: true,
+        attBlocks: { where: { kind: "ORIGINAL" }, select: { cdnUrl: true } },
         conversationId: true,
         inlineImageGenOutput: {
           select: {
@@ -105,7 +134,8 @@ export class PrismaUserMessageService extends ErrorHelperService {
         }
       }
     });
-    if (!data?.cdnUrl || !data.inlineImageGenOutput || !data.conversationId) {
+    const cdnUrl = data?.attBlocks[0]?.cdnUrl;
+    if (!cdnUrl || !data?.inlineImageGenOutput || !data.conversationId) {
       return;
     }
     const attr = {
@@ -115,7 +145,7 @@ export class PrismaUserMessageService extends ErrorHelperService {
       provider: data.inlineImageGenOutput.provider
     };
     const img = {
-      src: data.cdnUrl,
+      src: cdnUrl,
       width: data.inlineImageGenOutput.width,
       height: data.inlineImageGenOutput.height,
       caption: data.inlineImageGenOutput.revisedPrompt ?? undefined,
@@ -168,32 +198,33 @@ export class PrismaUserMessageService extends ErrorHelperService {
         messageBlocks: { orderBy: { ordinal: "asc" } },
         attachments: {
           orderBy: { createdAt: "asc" },
-          include: {
-            image: true,
-            originalImage: true,
-            audioGenOutput: true,
-            inlineImageGenOutput: true,
-            document: true,
-            originalDocument: true,
-            imageGenOutput: true,
-            audio: true,
-            originalAudio: true,
-            video: true,
-            originalVideo: true,
-            videoGenOutput: true
-          }
+          include: { ...this.attachmentInclude }
         }
       }
     });
     const s = getMany.map(p => {
       const { attachments, ttsJob, ...rest } = p;
       const att = attachments.map(v => {
+        const attBlocks = v.attBlocks.map(tt => {
+          return {
+            ...tt,
+            size: tt.size ? Number(tt.size) : null,
+            video: tt.video
+              ? { ...tt.video, poster: tt.video.poster ?? undefined }
+              : undefined,
+            audio: tt.audio
+              ? { ...tt.audio, poster: tt.audio.poster ?? undefined }
+              : undefined,
+            image: tt.image ?? undefined,
+            document: tt.document ?? undefined
+          };
+        }) satisfies AttachmentBlockSingleton<true>[];
         return {
           ...v,
-          size: v.size ? Number(v.size) : null,
-          compatSize: v.compatSize ? Number(v.compatSize) : null,
-          inlineImageGenOutput: v.inlineImageGenOutput ?? undefined
-        };
+          attBlocks,
+          inlineImageGenOutput: v.inlineImageGenOutput ?? undefined,
+          messageBlock: v.messageBlock ?? undefined
+        } satisfies AttachmentSingleton<true>;
       });
 
       const tts = ttsJob
@@ -244,20 +275,7 @@ export class PrismaUserMessageService extends ErrorHelperService {
             messageBlocks: { orderBy: { ordinal: "asc" } },
             attachments: {
               orderBy: { createdAt: "asc" },
-              include: {
-                audioGenOutput: true,
-                image: true,
-                originalImage: true,
-                video: true,
-                originalVideo: true,
-                videoGenOutput: true,
-                inlineImageGenOutput: true,
-                document: true,
-                originalDocument: true,
-                imageGenOutput: true,
-                audio: true,
-                originalAudio: true
-              }
+              include: { ...this.attachmentInclude }
             }
           }
         },
@@ -268,12 +286,26 @@ export class PrismaUserMessageService extends ErrorHelperService {
     const s = messages.map(p => {
       const { attachments, ttsJob, ...rest } = p;
       const att = attachments.map(v => {
+        const attBlocks = v.attBlocks.map(tt => {
+          return {
+            ...tt,
+            size: tt.size ? Number(tt.size) : null,
+            video: tt.video
+              ? { ...tt.video, poster: tt.video.poster ?? undefined }
+              : undefined,
+            audio: tt.audio
+              ? { ...tt.audio, poster: tt.audio.poster ?? undefined }
+              : undefined,
+            image: tt.image ?? undefined,
+            document: tt.document ?? undefined
+          };
+        }) satisfies AttachmentBlockSingleton<true>[];
         return {
           ...v,
-          size: v.size ? Number(v.size) : null,
-          compatSize: v.compatSize ? Number(v.compatSize) : null,
-          inlineImageGenOutput: v.inlineImageGenOutput ?? undefined
-        };
+          attBlocks,
+          inlineImageGenOutput: v.inlineImageGenOutput ?? undefined,
+          messageBlock: v.messageBlock ?? undefined
+        } satisfies AttachmentSingleton<true>;
       });
 
       const tts = ttsJob
@@ -336,20 +368,7 @@ export class PrismaUserMessageService extends ErrorHelperService {
             messageBlocks: { orderBy: { ordinal: "asc" } },
             attachments: {
               orderBy: { createdAt: "asc" },
-              include: {
-                image: true,
-                originalImage: true,
-                document: true,
-                originalDocument: true,
-                inlineImageGenOutput: true,
-                audioGenOutput: true,
-                imageGenOutput: true,
-                audio: true,
-                originalAudio: true,
-                video: true,
-                originalVideo: true,
-                videoGenOutput: true
-              }
+              include: { ...this.attachmentInclude }
             }
           }
         },
@@ -360,12 +379,26 @@ export class PrismaUserMessageService extends ErrorHelperService {
     const s = messages.map(p => {
       const { attachments, ttsJob, ...rest } = p;
       const att = attachments.map(v => {
+        const attBlocks = v.attBlocks.map(tt => {
+          return {
+            ...tt,
+            size: tt.size ? Number(tt.size) : null,
+            video: tt.video
+              ? { ...tt.video, poster: tt.video.poster ?? undefined }
+              : undefined,
+            audio: tt.audio
+              ? { ...tt.audio, poster: tt.audio.poster ?? undefined }
+              : undefined,
+            image: tt.image ?? undefined,
+            document: tt.document ?? undefined
+          };
+        }) satisfies AttachmentBlockSingleton<true>[];
         return {
           ...v,
-          size: v.size ? Number(v.size) : null,
-          compatSize: v.compatSize ? Number(v.compatSize) : null,
-          inlineImageGenOutput: v.inlineImageGenOutput ?? undefined
-        };
+          attBlocks,
+          inlineImageGenOutput: v.inlineImageGenOutput ?? undefined,
+          messageBlock: v.messageBlock ?? undefined
+        } satisfies AttachmentSingleton<true>;
       });
 
       const tts = ttsJob

@@ -1,4 +1,3 @@
-import type { $Enums } from "@slipstream/db/node/generated/client";
 import type { AIChatResponsePosterSubFields } from "@/contract/poster.ts";
 import type {
   AttachmentBlockSingleton,
@@ -13,6 +12,7 @@ import type {
 } from "@/types.ts";
 import type { DX, Repeater, Rm, UTR } from "@/utils.ts";
 import type { VideoGen } from "@/video/index.ts";
+import type { $Enums } from "@slipstream/db/node/generated/client";
 
 export type ImageRefWireProps = Rm<
   ImageRefSingleton<true>,
@@ -141,8 +141,7 @@ export type AIChatRequestVideoGenFields = {
   intent: VideoGen.Google.Params.Task;
   setIntent: boolean;
   aspectRatio?:
-    | VideoGen.Grok.Params.AspectRatio
-    | VideoGen.Google.Params.AspectRatio;
+    VideoGen.Grok.Params.AspectRatio | VideoGen.Google.Params.AspectRatio;
   resolution?:
     | VideoGen.Google.Params.Resolution
     | VideoGen.Grok.Params.Resolution<"grok-imagine-video-1.5", false>;

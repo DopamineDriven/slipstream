@@ -1,5 +1,4 @@
 import type { LoggerService } from "@/logger/index.ts";
-import type { MiniMaxChatCompletionsRes } from "@/minimax/sse.ts";
 import type {
   MiniMaxFunctionTool,
   MiniMaxLocalToolFunctionTool,
@@ -10,7 +9,7 @@ import type { UserStoreVectorService } from "@/store/vector-store.ts";
 import type { Logger as PinoLogger } from "pino";
 import { createMiniMaxSSEParser } from "@/minimax/sse.ts";
 import type { EnhancedRedisPubSub } from "@slipstream/redis-service";
-import type { LocalToolName, MiniMaxModelIdUnion } from "@slipstream/types";
+import type { LocalToolName } from "@slipstream/types";
 import { LOCAL_TOOL_DEFINITIONS } from "@slipstream/types";
 
 export class MiniMaxWorkupService {
@@ -50,8 +49,13 @@ export class MiniMaxWorkupService {
       maxToolRounds: number;
     };
   }
+
+    protected handleMinimaxModel(s: string | undefined){
+    if (!s || !this.prisma.filterForMinimax(s)) return "minimax-m4" as const;
+    else return s;
+  }
   protected async *stream(
-    model = "minimax-m3" satisfies MiniMaxModelIdUnion,
+    model: string | undefined,
     messages: readonly MiniMaxRequestMessage[],
     apiKey?: string,
     options?: {
@@ -60,9 +64,9 @@ export class MiniMaxWorkupService {
       max_completion_tokens?: number;
       tools?: readonly (MiniMaxFunctionTool | MiniMaxLocalToolFunctionTool)[];
     }
-  ): AsyncGenerator<MiniMaxChatCompletionsRes, void, unknown> {
+  ) {
     const key = apiKey ?? this.apiKey;
-
+    const m=this.handleMinimaxModel(model);
     const response = await fetch(this.baseUrl, {
       method: "POST",
       headers: {
@@ -70,7 +74,7 @@ export class MiniMaxWorkupService {
         "Content-Type": "application/json"
       },
       body: JSON.stringify({
-        model: `minimax/${model}`,
+        model: `minimax/${m}` as const,
         messages,
         stream: true,
         tools: options?.tools,

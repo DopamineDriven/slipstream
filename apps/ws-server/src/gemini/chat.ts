@@ -5,7 +5,6 @@ import type { ConversationMemoryVectorService } from "@/memory/vector-store.ts";
 import type { PrismaService } from "@/prisma/index.ts";
 import type { FileSearchToolInput } from "@/store/types.ts";
 import type { UserStoreVectorService } from "@/store/vector-store.ts";
-import type { ExpandedImgSpecs } from "@d0paminedriven/fs";
 import type {
   Blob,
   Content,
@@ -22,7 +21,6 @@ import type {
   EventTypeMap,
   GeminiModelIdUnion
 } from "@slipstream/types";
-import { isLocalToolName } from "@slipstream/types";
 
 interface GeminiActiveMessageBlock {
   content: string;
@@ -258,7 +256,7 @@ export class GeminiChatService extends GeminiWorkupService {
       topP,
       requestMessageId,
       localToolNames: localToolTurn
-        ? [...localToolTurn.advertised].filter(isLocalToolName)
+        ? [...localToolTurn.advertised].filter(m => this.prisma.isLocalToolName(m))
         : []
     });
     if (localToolTurn) {
@@ -709,7 +707,7 @@ export class GeminiChatService extends GeminiWorkupService {
         const toolName = functionCall.name;
         if (
           toolName &&
-          isLocalToolName(toolName) &&
+          this.prisma.isLocalToolName(toolName) &&
           localToolTurn?.advertised.has(toolName)
         ) {
           // gemini function-call ids are optional — synthesize a
@@ -821,11 +819,14 @@ export class GeminiChatService extends GeminiWorkupService {
       const duration = performance.now() - tInitial;
 
       const b64 = Buffer.from(finalImg.data, "base64");
-      const getIt = (await this.prisma.extractor.extractRemote(
-        b64,
-        4096 * 48
-      )) as ExpandedImgSpecs;
-      const format = getIt.format;
+      const getSpecs = await this.prisma.extractor.specsRaw(
+        new Uint8Array(b64)
+      );
+      if (!getSpecs.ok || getSpecs.specs.facts.type !=="image") throw new Error("")
+        const specs = getSpecs.specs;
+      const size = getSpecs.size;
+        const getIt = getSpecs.specs.facts.image;
+      const format = specs.ext;
       const filename = seriesId
         .concat("-")
         .concat((geminiDataArr?.length - 1).toString())
@@ -834,10 +835,10 @@ export class GeminiChatService extends GeminiWorkupService {
       uploadtInitial = performance.now();
 
       const rt = await this.s3.uploadGenerated(b64, this.prisma.isProd, {
-        contentType: finalImg.mimeType,
+        contentType: finalImg.mimeType ?? specs.mime,
         filename: filename,
         userId,
-        size: getIt.byteSize,
+        size,
         conversationId,
         origin: "GENERATED"
       });
@@ -846,9 +847,9 @@ export class GeminiChatService extends GeminiWorkupService {
 
       const generationGroupId = seriesId;
 
-      const imgMeta = this.prisma.handleAssetMetadata(getIt).img;
-      const height = getIt?.height ?? 0,
-        width = getIt?.width ?? 0;
+
+      const height = getIt?.height,
+        width = getIt.width;
       const imgFinal = {
         cdnUrl: rt.cdnUrl,
         index: geminiDataArr.length - 1,
@@ -861,9 +862,9 @@ export class GeminiChatService extends GeminiWorkupService {
         versionId: rt.versionId,
         s3ObjectId: rt.s3ObjectId,
         filename,
-        ext: getIt.format,
+        ext: specs.ext,
         etag: rt.etag ?? null,
-        size: getIt.byteSize ?? rt.size ?? null,
+        size,
         s3LastModified: rt?.lastModified ? new Date(rt.lastModified) : null,
         contentDisposition: rt.contentDisposition ?? null,
         cacheControl: rt.cacheControl ?? null,
@@ -872,30 +873,29 @@ export class GeminiChatService extends GeminiWorkupService {
         storageClass: rt.storageClass ?? null,
         generationGroupId,
         image: {
-          ...imgMeta,
+          ...getIt,
+          cdnUrl: rt.cdnUrl,
           width: getIt.width,
           height: getIt.height,
-          animated: getIt.animated,
+          isAnimated: getIt.animated,
           colorModel:
-            getIt.colorModel === "grayscale-alpha"
-              ? "grayscale_alpha"
-              : getIt.colorModel,
+            getIt.colorModel,
           aspectRatio: getIt.width / getIt.height,
-          cameraMake: null,
-          cameraModel: null,
+          cameraMake: getIt.cameraMake,
+          cameraModel: getIt.cameraModel,
           colorSpace: getIt.colorSpace,
           dominantColorHex: null,
           exifDateTimeOriginal: getIt.exifDateTimeOriginal
             ? new Date(getIt.exifDateTimeOriginal)
             : null,
           frames: getIt.frames,
-          gpsLat: null,
-          gpsLon: null,
+          gpsLat: getIt.gpsLat,
+          gpsLon: getIt.gpsLon,
           hasAlpha: getIt.hasAlpha,
           iccProfile: getIt.iccProfile,
-          lensModel: null,
+          lensModel: getIt.lensModel,
           orientation: getIt.orientation,
-          format: imgMeta?.format ?? "jpeg"
+          format: specs.ext
         },
         document: null,
         uploadDuration: uploadtDelta,
@@ -909,9 +909,9 @@ export class GeminiChatService extends GeminiWorkupService {
         region: "us-east-1",
         batchId: null,
         compatCdnUrl: rt.cdnUrl,
-        compatExt: rt.extension ?? getIt.format,
+        compatExt: specs.ext,
         compatKey: rt.key,
-        compatMime: finalImg.mimeType,
+        compatMime: finalImg.mimeType ?? specs.mime,
         compatReadyAt: null,
         compatStatus: "ALIASED",
         compatS3ObjectId: rt.s3ObjectId,
@@ -934,14 +934,14 @@ export class GeminiChatService extends GeminiWorkupService {
           facilitatingModel: model,
           generatingModel: model,
           provider: "GEMINI",
-          ext: getIt.format,
+          ext: specs.ext,
           height: getIt.height,
           width: getIt.width,
           isPartial: false,
           jobId: jobId ?? "",
           jobIndex: 0,
           kind: "FINAL",
-          mime: finalImg.mimeType,
+          mime: finalImg.mimeType ?? specs.mime,
           revisedPrompt: null,
           seriesId: seriesId.concat(`-${geminiDataArr.length - 1}`),
           seriesIndex: geminiDataArr.length - 1
@@ -969,7 +969,7 @@ export class GeminiChatService extends GeminiWorkupService {
           outputMime: finalImg.mimeType,
           outputHeight: height,
           outputQuality: undefined,
-          outputSize: getIt.byteSize?.toString(),
+          outputSize: size.toString(10),
           outputWidth: width,
           partialImages: undefined,
           partialImagesActual: 0,
@@ -977,7 +977,7 @@ export class GeminiChatService extends GeminiWorkupService {
           requestedCount: imgGenFields?.n,
           revisedPrompt: undefined,
           seed: imgGenFields?.seed,
-          size: getIt.byteSize
+          size
         },
         title,
         provider,
@@ -1018,7 +1018,7 @@ export class GeminiChatService extends GeminiWorkupService {
             outputMime: finalImg.mimeType,
             outputHeight: height,
             outputQuality: undefined,
-            outputSize: getIt.byteSize?.toString(),
+            outputSize: size.toString(10),
             outputWidth: width,
             partialImages: undefined,
             partialImagesActual: 0,
@@ -1026,7 +1026,7 @@ export class GeminiChatService extends GeminiWorkupService {
             requestedCount: imgGenFields?.n,
             revisedPrompt: undefined,
             seed: imgGenFields?.seed,
-            size: getIt.byteSize
+            size
           },
           title,
           provider,
@@ -1067,7 +1067,7 @@ export class GeminiChatService extends GeminiWorkupService {
           outputMime: finalImg.mimeType,
           outputHeight: height,
           outputQuality: undefined,
-          outputSize: getIt.byteSize?.toString(),
+          outputSize: size.toString(10),
           outputWidth: width,
           partialImages: undefined,
           partialImagesActual: 0,
@@ -1075,7 +1075,7 @@ export class GeminiChatService extends GeminiWorkupService {
           requestedCount: imgGenFields?.n,
           revisedPrompt: undefined,
           seed: imgGenFields?.seed,
-          size: getIt.byteSize
+          size
         },
         title,
         provider,

@@ -3,6 +3,7 @@ import type { DX } from "@/utils.ts";
 
 export type GeminiModelAspectRatioWorkup = DX<
   {
+    "gemini-nano-banana-3": NanoBanana2OutputAR;
     "gemini-nano-banana-2.1": NanoBanana2OutputAR;
     "gemini-3-pro-image-preview": BaseNanoBananaOutputAR;
     "gemini-2.5-flash-image": BaseNanoBananaOutputAR;
@@ -47,13 +48,11 @@ export type NanoBanana2OutputAR =
   | "1:8"
   | "8:1";
 
-export type ImagenOutputSize =
-  "1:1" | "9:16" | "16:9" | "3:4" | "4:3" | undefined;
-
 export type GeminiImageSize = GeminiModelAspectRatio;
 
 export type GeminiImageQuality = DX<
   {
+    "gemini-nano-banana-3": "1K" | "2K" | "4K" | "8K";
     "gemini-nano-banana-2.1": "1K" | "2K" | "4K";
     "gemini-3.1-flash-lite-image": "0.5K" | "1K";
     "gemini-3.1-flash-image-preview": "0.5K" | "1K" | "2K" | "4K";
@@ -259,6 +258,7 @@ export interface GoogleImagenGenerateImagesConfig {
 export type NanoBananaImageGenOpts<
   T extends GeminiModelIdUnion = GeminiModelIdUnion
 > = T extends
+  | "gemini-nano-banana-3"
   | "gemini-nano-banana-2.1"
   | "gemini-3.1-flash-lite-image"
   | "gemini-3-pro-image-preview"
@@ -271,7 +271,7 @@ export type NanoBananaImageGenOpts<
        * The model ID.
        */
       model: T;
-
+      task?: T extends "gemini-nano-banana-3" ? "upscale" | "svg_layering" : never;
       /**
        * The prompt, which can be simple text or a mix of
        * text and image parts (for image-to-image tasks).
@@ -307,6 +307,7 @@ export type NanoBananaImageGenOpts<
            * Number of images to generate for this request.
            * Max: 10
            */
+
           sampleCount?: number;
           aspectRatio?: GeminiImageSize[T];
           imageSize?: GeminiImageQuality[T];

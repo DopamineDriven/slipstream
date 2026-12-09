@@ -1,3 +1,4 @@
+import type { SerializeBigInt } from "@/utils.ts";
 import type {
   Account,
   Attachment,
@@ -44,7 +45,6 @@ import type {
   VideoRef,
   VideoTrim
 } from "@slipstream/db/node/generated/client";
-import type { SerializeBigInt } from "@/utils.ts";
 
 export interface UserSingleton<T extends boolean = false> extends User {
   conversations?: ConversationSingleton<T>[];

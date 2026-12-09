@@ -1052,7 +1052,8 @@ export class UserStoreVectorService extends UserStoreWorkupService {
     );
 
     const provenanceId = this.prisma.toVectorStoreFilename(attachment);
-    const filename = attachment.filename ?? "attachment.pdf";
+    const { name, size } = this.prisma.attBlockConvoHistory(attachment);
+    const filename = name ?? "attachment.pdf";
 
     const doc = await this.prisma.upsertUserStoreDoc({
       storeId: store.id,
@@ -1066,7 +1067,7 @@ export class UserStoreVectorService extends UserStoreWorkupService {
       filename,
       mimeType: mime || "application/pdf",
       ext: ext || "pdf",
-      size: this.attachmentSizeToBigInt(attachment.size),
+      size: this.attachmentSizeToBigInt(size),
       embeddingModel: "voyage-multimodal-3.5",
       embeddingDim: 1024,
       hasVisualMedia,
@@ -1472,8 +1473,7 @@ export class UserStoreVectorService extends UserStoreWorkupService {
     });
   }
 
-
- public async executeFileSearch(userId: string, input: FileSearchInput) {
+  public async executeFileSearch(userId: string, input: FileSearchInput) {
     const maxResults = Math.max(1, Math.min(input.max_results ?? 5, 10));
 
     if (input.search_terms) {

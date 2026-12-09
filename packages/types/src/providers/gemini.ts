@@ -12,6 +12,7 @@ export function geminiMixin<TBase extends Constructor>(Base: TBase) {
 
     public get imagePureGemini() {
       return [
+        "gemini-nano-banana-3",
         "gemini-nano-banana-2.1",
         "gemini-3.1-flash-lite-image",
         "gemini-3.1-flash-image-preview",
@@ -22,6 +23,7 @@ export function geminiMixin<TBase extends Constructor>(Base: TBase) {
 
     public filterForGeminiImgModels(s: string) {
       return (
+        s === "gemini-nano-banana-3" ||
         s === "gemini-nano-banana-2.1" ||
         s === "gemini-3.1-flash-lite-image" ||
         s === "gemini-3.1-flash-image-preview" ||
@@ -107,6 +109,28 @@ export function geminiMixin<TBase extends Constructor>(Base: TBase) {
       );
     }
 
+    public filterForGeminiGen3Models(id: string) {
+      return (
+        id === "gemini-3.8-flash" ||
+        id === "gemini-3.7-flash" ||
+        id === "gemini-3.6-flash" ||
+        id === "gemini-3.5-flash-lite" ||
+        id === "gemini-3.5-flash" ||
+        id === "gemini-3.1-pro-preview" ||
+        id === "gemini-3.1-pro-preview-customtools" ||
+        id === "gemini-3.1-flash-lite-preview" ||
+        id === "gemini-3-flash-preview"
+      );
+    }
+
+    public filterForGeminiGen2Models(id: string) {
+      return (
+        id === "gemini-2.5-pro" ||
+        id === "gemini-2.5-flash" ||
+        id === "gemini-2.5-flash-lite"
+      );
+    }
+
     public get chatGen3Gemini() {
       return [
         "gemini-3.8-flash",
@@ -156,6 +180,7 @@ export function geminiMixin<TBase extends Constructor>(Base: TBase) {
         "Gemini 3.1 Pro Preview Custom Tools",
       "gemini-3.1-flash-lite-preview": "Gemini 3.1 Flash Lite Preview",
       "gemini-3-flash-preview": "Gemini 3 Flash Preview",
+      "gemini-nano-banana-3": "Nano Banana 3",
       "gemini-nano-banana-2.1": "Nano Banana 2.1",
       "gemini-3.1-flash-lite-image": "Nano Banana 2 Lite",
       "gemini-3.1-flash-image-preview": "Nano Banana 2",
@@ -190,6 +215,7 @@ export function geminiMixin<TBase extends Constructor>(Base: TBase) {
         id === "gemini-3.1-pro-preview-customtools" ||
         id === "gemini-3.1-flash-lite-preview" ||
         id === "gemini-3-flash-preview" ||
+        id === "gemini-nano-banana-3" ||
         id === "gemini-nano-banana-2.1" ||
         id === "gemini-3.1-flash-lite-image" ||
         id === "gemini-3.1-flash-image-preview" ||
@@ -226,6 +252,7 @@ export class GeminiRoster extends AnthropicRoster {
 
   public get imagePureGemini() {
     return [
+      "gemini-nano-banana-3",
       "gemini-nano-banana-2.1",
       "gemini-3.1-flash-lite-image",
       "gemini-3.1-flash-image-preview",
@@ -318,6 +345,7 @@ export class GeminiRoster extends AnthropicRoster {
     "gemini-3.1-pro-preview-customtools": "Gemini 3.1 Pro Preview Custom Tools",
     "gemini-3.1-flash-lite-preview": "Gemini 3.1 Flash Lite Preview",
     "gemini-3-flash-preview": "Gemini 3 Flash Preview",
+    "gemini-nano-banana-3": "Nano Banana 3",
     "gemini-nano-banana-2.1": "Nano Banana 2.1",
     "gemini-3.1-flash-lite-image": "Nano Banana 2 Lite",
     "gemini-3.1-flash-image-preview": "Nano Banana 2",
@@ -352,6 +380,7 @@ export class GeminiRoster extends AnthropicRoster {
       id === "gemini-3.1-pro-preview-customtools" ||
       id === "gemini-3.1-flash-lite-preview" ||
       id === "gemini-3-flash-preview" ||
+      id === "gemini-nano-banana-3" ||
       id === "gemini-nano-banana-2.1" ||
       id === "gemini-3.1-flash-lite-image" ||
       id === "gemini-3.1-flash-image-preview" ||
@@ -378,6 +407,7 @@ export class GeminiRoster extends AnthropicRoster {
   }
   public filterForGeminiImgModels(s: string) {
     return (
+      s === "gemini-nano-banana-3" ||
       s === "gemini-nano-banana-2.1" ||
       s === "gemini-3.1-flash-lite-image" ||
       s === "gemini-3.1-flash-image-preview" ||

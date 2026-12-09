@@ -6,7 +6,6 @@ import type { $Enums } from "@slipstream/db/node/generated/client";
 import type {
   AttachmentProviderSingleton,
   AttachmentSingleton,
-  ProviderRosters
 } from "@slipstream/types";
 import type { VideoGenValidation } from "@slipstream/video-gen";
 
@@ -16,10 +15,9 @@ export class PrismaAttachmentProviderService extends PrismaAttachmentHydrationSe
     extractor: ExtractService,
     logger: LoggerService,
     videoGen: VideoGenValidation,
-    roster: ProviderRosters,
     isProd: boolean
   ) {
-    super(prisma, extractor, logger, videoGen, roster, isProd);
+    super(prisma, extractor, logger, videoGen, isProd);
     this.extractor = extractor;
   }
 

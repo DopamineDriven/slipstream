@@ -157,89 +157,69 @@ export function buildOptimisticAttachment(
 
   const now = new Date();
 
+  // the real id when the upload task carries it (finalize already pushed the
+  // row to the registry under that id, so the lightbox resolves it
+  // immediately); the placeholder only for a row the send gate never lets through
+  const id = lookup?.attachmentId ?? `draft-${Date.now()}-${Math.random()}`;
+  const cdnUrl = lookup?.cdnUrl ?? null;
+
   return {
-    // Required identifiers — the real id when the upload task carries it
-    // (finalize already pushed the row to the registry under that id, so the
-    // lightbox resolves it immediately); the placeholder only for a row the
-    // send gate never lets through
-    id: lookup?.attachmentId ?? `draft-${Date.now()}-${Math.random()}`,
+    id,
     ordinal: 0,
     conversationId,
     draftId: lookup?.draftId ?? null,
     batchId,
     userId,
     messageId: null,
-    s3ObjectId: null,
-    audio: null,
     seriesId: seriesId ?? "",
-    // Status fields
     origin: origin as "UPLOAD" | "GENERATED",
     status: "UPLOADING" as const, // Optimistic attachments are uploading
     uploadMethod: uploadMethod as "PRESIGNED" | "GENERATED",
-    uploadDuration: null,
-
-    // Asset information
     assetType,
-    filename,
-    ext,
-    mime,
-    size,
-
-    // URLs
-    cdnUrl: lookup?.cdnUrl ?? null,
-    publicUrl: lookup?.publicUrl ?? null,
-    sourceUrl: null,
-    thumbnailKey: null,
-
-    // Compatibility fields (mirror main fields for optimistic)
-    compatMime: mime,
-    compatExt: ext,
-    compatFilename: filename,
-    compatSize: size,
-    compatVersionId: null,
-    compatKey: key || null,
-    compatS3ObjectId: null,
     compatStatus: "PENDING" as const,
-    compatReadyAt: null,
-    compatCdnUrl: lookup?.cdnUrl ?? null,
-
-    // S3 metadata - derive what we can
-    bucket,
-    key,
-    versionId: null, // Can't derive from CDN URL
-    region: "us-east-1", // Always us-east-1 as you mentioned
-    cacheControl: null,
-    contentDisposition: null,
-    contentEncoding: null,
-    expiresAt: null,
-    etag: null,
-    checksumAlgo: "SHA256" as const, // Default
-    checksumSha256: null,
-    storageClass: null,
-    sseAlgorithm: null,
-    sseKmsKeyId: null,
-    s3LastModified: null,
-
-    // Timestamps
     createdAt: now,
     updatedAt: now,
-    deletedAt: null,
     allBlocksDeletedAt: null,
-
-    // Optional nested data
     generationGroupId, // Set for generated assets (seriesId is extracted but used in imageGenOutput)
     parentAttachmentId: null,
     rootAttachmentId: null,
-    image: null,
-    originalImage: null,
-    document: null,
-    originalDocument: null,
-    originalAudio: null,
-    video: null,
-    originalVideo: null,
     imageGenOutput: null,
     messageBlockId: null,
     audioGenOutput: null,
-    videoGenOutput: null
+    videoGenOutput: null,
+    // one ORIGINAL block once the CDN url is known; none before that
+    attBlocks: cdnUrl
+      ? [
+          {
+            id: `${id}-original`,
+            attachmentId: id,
+            kind: "ORIGINAL" as const,
+            bucket,
+            key,
+            versionId: null,
+            s3ObjectId: null,
+            region: "us-east-1",
+            cdnUrl,
+            filename,
+            width: preview.width ?? null,
+            height: preview.height ?? null,
+            ext,
+            mime,
+            size,
+            etag: null,
+            checksumAlgo: "SHA256" as const,
+            checksum: null,
+            cacheControl: null,
+            contentDisposition: null,
+            s3LastModified: null,
+            readyAt: null,
+            sourceUrl: null,
+            uploadDuration: null,
+            deletedAt: null,
+            createdAt: now,
+            updatedAt: now
+          }
+        ]
+      : []
   } satisfies AttachmentSingleton<true>;
 }

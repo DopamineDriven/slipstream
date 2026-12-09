@@ -1,4 +1,3 @@
-import type { $Enums } from "@slipstream/db/node/generated/client";
 import type {
   AssetUploadAbortReason,
   AssetUploadInstructionsMethod,
@@ -7,6 +6,7 @@ import type {
   WithExpiry
 } from "@/contract/workup.ts";
 import type { DX, UTR } from "@/utils.ts";
+import type { $Enums } from "@slipstream/db/node/generated/client";
 
 /**
  * Server notifies client that an asset was uploaded server-side
@@ -238,7 +238,10 @@ export type AssetUploadPrepare = {
    */
   mime: string;
   size: number;
-  origin: Exclude<$Enums.AssetOrigin, "REMOTE" | "GENERATED" | "IMPORTED" | "SCRAPED">;
+  origin: Exclude<
+    $Enums.AssetOrigin,
+    "REMOTE" | "GENERATED" | "IMPORTED" | "SCRAPED"
+  >;
   draftId?: string;
   batchId?: string;
 };

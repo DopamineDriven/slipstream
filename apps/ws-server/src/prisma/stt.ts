@@ -1,7 +1,6 @@
 import type { PrismaDbService } from "@slipstream/db/factory";
 import type { $Enums } from "@slipstream/db/node/generated/client";
 import type {
-  ProviderRosters,
   STTEventRecord,
   STTTypes,
   STTUserRehydrated
@@ -25,10 +24,9 @@ export class PrismaSTTService extends PrismaTTSService {
     extractor: ExtractService,
     logger: LoggerService,
     videoGen: VideoGenValidation,
-    roster: ProviderRosters,
     isProd: boolean
   ) {
-    super(prisma, extractor, logger, videoGen, roster, isProd);
+    super(prisma, extractor, logger, videoGen, isProd);
   }
   private recoveryExpiresAt() {
     return new Date(Date.now() + this.RECOVERY_WINDOW_MS);

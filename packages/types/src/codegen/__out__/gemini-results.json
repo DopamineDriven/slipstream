@@ -411,6 +411,24 @@
       "thinking": true
     },
     {
+      "name": "models/gemini-nano-banana-3",
+      "version": "3.0",
+      "displayName": "Nano Banana 3",
+      "description": "Gemini Nano Banana 3.",
+      "inputTokenLimit": 131072,
+      "outputTokenLimit": 65536,
+      "supportedGenerationMethods": [
+        "generateContent",
+        "countTokens",
+        "batchGenerateContent"
+      ],
+      "temperature": 1,
+      "topP": 0.95,
+      "topK": 64,
+      "maxTemperature": 1,
+      "thinking": true
+    },
+    {
       "name": "models/gemini-3.5-flash",
       "version": "3.5-flash-05-2026",
       "displayName": "Gemini 3.5 Flash",

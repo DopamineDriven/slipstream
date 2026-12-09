@@ -7,7 +7,6 @@ import type { PrismaDbService } from "@slipstream/db/factory";
 import type {
   AttachmentBlockSingleton,
   AttachmentSingleton,
-  ProviderRosters
 } from "@slipstream/types";
 import type { VideoGenValidation } from "@slipstream/video-gen";
 
@@ -17,10 +16,9 @@ export class PrismaAttachmentHydrationService extends PrismaUserMetaService {
     extractor: ExtractService,
     logger: LoggerService,
     videoGen: VideoGenValidation,
-    roster: ProviderRosters,
     isProd: boolean
   ) {
-    super(prisma, extractor, logger, videoGen, roster, isProd);
+    super(prisma, extractor, logger, videoGen, isProd);
     this.extractor = extractor;
   }
 

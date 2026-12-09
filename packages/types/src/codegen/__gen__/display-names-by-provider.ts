@@ -54,6 +54,7 @@ export const displayNameModelsByProvider = {
     "Gemini 3.1 Pro Preview Custom Tools",
     "Gemini 3.1 Flash Lite Preview",
     "Gemini 3 Flash Preview",
+    "Nano Banana 3",
     "Nano Banana 2.1",
     "Nano Banana 2 Lite",
     "Nano Banana 2",
@@ -104,6 +105,7 @@ export const displayNameModelsByProvider = {
   ],
   meta: [
     "Muse Wonder 1.0",
+    "Muse Ember 1.1",
     "Muse Ember 1.0",
     "Muse Spark 1.3",
     "Muse Spark 1.2",

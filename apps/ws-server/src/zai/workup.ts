@@ -1,7 +1,6 @@
 import type { LoggerService } from "@/logger/index.ts";
 import type { PrismaService } from "@/prisma/index.ts";
 import type { UserStoreVectorService } from "@/store/vector-store.ts";
-import type { ZaiChatCompletionsRes } from "@/zai/sse.ts";
 import type {
   ZaiFunctionTool,
   ZaiLocalToolFunctionTool,
@@ -34,7 +33,7 @@ export class ZaiWorkupService {
   }
 
   private handleModel(s: string | undefined){
-    if (!s || !this.prisma.roster.filterForZai(s)) return "glm-5.4" as const;
+    if (!s || !this.prisma.filterForZai(s)) return "glm-5.4" as const;
     else return s;
   }
 
@@ -48,7 +47,7 @@ export class ZaiWorkupService {
       max_completion_tokens?: number;
       tools?: readonly (ZaiFunctionTool | ZaiLocalToolFunctionTool)[];
     }
-  ): AsyncGenerator<ZaiChatCompletionsRes, void, unknown> {
+  ) {
     const key = apiKey ?? this.apiKey;
     const m = this.handleModel(model);
 
@@ -59,7 +58,7 @@ export class ZaiWorkupService {
         "Content-Type": "application/json"
       },
       body: JSON.stringify({
-        model: `zai/${m}`,
+        model: `zai/${m}` as const,
         messages,
         stream: true,
         tools: options?.tools,

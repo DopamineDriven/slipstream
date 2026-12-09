@@ -285,7 +285,6 @@ export type {
   GoogleImgSizeQualityOpts,
   GooglePersonGeneration,
   GoogleSafetyFilterLevel,
-  ImagenOutputSize,
   NanoBanana2OutputAR,
   NanoBananaImageGenOpts,
   NanoBananaOutputSize
@@ -356,7 +355,6 @@ export type {
   GPTSizesRecord,
   GPTSizesUnion,
   GptImageAndFacilitatorsImgGenWorkupRT,
-  GptImageOutputSize,
   ImgGenWorkupRT,
   ImgGenWorkupRTObj,
   ImgGenWorkupResRT,

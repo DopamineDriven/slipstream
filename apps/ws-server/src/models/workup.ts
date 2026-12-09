@@ -1,4 +1,3 @@
-import type { ExpandedDocSpecs, ExpandedImgSpecs } from "@d0paminedriven/fs";
 import { ByteCodec } from "@/byte-codec/index.ts";
 import type { VideoGenValidation } from "@slipstream/video-gen";
 import { ProviderValidation } from "@slipstream/img-gen";
@@ -570,16 +569,6 @@ export class ModelServiceWorkup extends ProviderValidation {
     }
     return agg;
   };
-
-  public extToContentType(metadata?: ExpandedImgSpecs | ExpandedDocSpecs) {
-    return metadata?.format && metadata.format !== "unknown"
-      ? metadata.type === "IMAGE"
-        ? this.extToMime[metadata.format][0]
-        : metadata.type === "DOCUMENT"
-          ? (metadata.mimeType ?? "application/octet-stream")
-          : "application/octet-stream"
-      : "application/octet-stream";
-  }
 
   public mimeToExt = {
     "application/dash+xml": ["mpd"],

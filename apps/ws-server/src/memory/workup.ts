@@ -184,14 +184,8 @@ export class ConversationMemoryWorkupService {
     att: MemoryRangeMessage["attachments"][number]
   ) {
     // toVectorStoreFilename throws on these — guard its preconditions, don't catch
-    if (!att.cdnUrl || !att.conversationId || !att.messageId) return null;
-    if (att.compatStatus !== "ACTIVE" && att.compatStatus !== "ALIASED") {
-      return null;
-    }
     return this.prisma.toVectorStoreFilename({
-      ...att,
-      compatSize: att.compatSize ? Number(att.compatSize) : null,
-      size: att.size == null ? null : Number(att.size)
+      ...att
     });
   }
 
@@ -228,15 +222,16 @@ export class ConversationMemoryWorkupService {
     const attachmentLines = Array.of<string>();
     const attachmentProvenanceIds = Array.of<string>();
     for (const att of msg.attachments) {
+      const { name } = this.prisma.attBlockConvoHistory(att);
       const provenance = this.attachmentProvenanceOrNull(att);
       if (provenance) {
         attachmentProvenanceIds.push(provenance);
         attachmentLines.push(
-          `[attachment: ${att.filename ?? provenance} → userStore:${provenance}]`
+          `[attachment: ${name ?? provenance} → userStore:${provenance}]`
         );
       } else {
         attachmentLines.push(
-          `[attachment: ${att.filename ?? att.assetType.toLowerCase()}]`
+          `[attachment: ${name ?? att.assetType.toLowerCase()}]`
         );
       }
     }

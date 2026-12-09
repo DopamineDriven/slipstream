@@ -1,5 +1,4 @@
-import type { Provider } from "@/models.ts";
-import type { modelIdToDisplayName } from "@/models.ts";
+import type { modelIdToDisplayName, Provider } from "@/models.ts";
 import { alibabaMixin } from "@/providers/alibaba.ts";
 import { anthropicMixin } from "@/providers/anthropic.ts";
 import { cohereMixin } from "@/providers/cohere.ts";
@@ -227,16 +226,16 @@ export class ProviderRosters extends openaiMixin(
       Record<ProviderRosters["listsByProvider"][P]["chat"][number], string>
     >;
   };
-  public filterForImgGenProviders(s: string){
-    return s==="gemini" || s==="openai" || s==="meta" || s==="grok";
+  public filterForImgGenProviders(s: string) {
+    return s === "gemini" || s === "openai" || s === "meta" || s === "grok";
   }
 
   public filterForVideoGenProviders(s: string) {
-    return s==="gemini" || s==="grok";
+    return s === "gemini" || s === "grok";
   }
 
   public filterForAudioGenProviders(s: string) {
-    return s==="gemini";
+    return s === "gemini";
   }
 
   public get<const P extends RosterProvider>(provider: P) {

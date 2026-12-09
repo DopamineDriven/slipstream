@@ -1,5 +1,5 @@
 import type { ProviderChatRequestEntity } from "@/types/index.ts";
-import { OpenAI } from "openai";
+import type { OpenAI } from "openai";
 import type { $Enums } from "@slipstream/db/node/generated/client";
 import type {
   AttachmentSingleton,

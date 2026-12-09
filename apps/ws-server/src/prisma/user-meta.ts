@@ -2,7 +2,6 @@ import type { PrismaDbService } from "@slipstream/db/factory";
 import type { $Enums, UserKey } from "@slipstream/db/node/generated/client";
 import type {
   ClientContextWorkupProps,
-  ProviderRosters,
   RecordCountsProps
 } from "@slipstream/types";
 import type { VideoGenValidation } from "@slipstream/video-gen";
@@ -22,10 +21,9 @@ export class PrismaUserMetaService extends PrismaDtoService {
     extractor: ExtractService,
     logger: LoggerService,
     videoGen: VideoGenValidation,
-    roster: ProviderRosters,
     isProd: boolean
   ) {
-    super(prisma, extractor, logger, videoGen, roster, isProd);
+    super(prisma, extractor, logger, videoGen, isProd);
     this.encryption = new EncryptionService(process.env.ENCRYPTION_KEY);
   }
 

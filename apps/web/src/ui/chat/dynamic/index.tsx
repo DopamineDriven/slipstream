@@ -85,7 +85,7 @@ export function ChatInterface({
     }
   }, [currentStreamingMessage, setHasLyrics]);
   useEffect(() => {
-    if (audioGenFields?.audio?.cdnUrl) {
+    if (audioGenFields?.audio?.attBlock?.cdnUrl) {
       setHasAudio(true);
     }
   }, [audioGenFields, setHasAudio]);

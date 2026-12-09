@@ -3,10 +3,9 @@ import type { LoggerService } from "@/logger/index.ts";
 import type { UpdateAttachmentCompatProps } from "@/types/index.ts";
 import { PrismaUserStoreService } from "@/prisma/user-store.ts";
 import type { PrismaDbService } from "@slipstream/db/factory";
-import type { $Enums, Attachment } from "@slipstream/db/node/generated/client";
+import type { $Enums } from "@slipstream/db/node/generated/client";
 import type {
-    AttachmentUpdateInput,
-    AttachmentUpdateManyWithoutUserNestedInput,
+  AttachmentUncheckedUpdateInput,
   AudioCreateWithoutAttBlockInput,
   DocumentCreateWithoutAttBlockInput,
   ImageCreateWithoutAttBlockInput,
@@ -18,11 +17,12 @@ import type {
   AudioSingleton,
   DocumentSingleton,
   ImageSingleton,
-  ProviderRosters,
   Rm,
   VideoSingleton
 } from "@slipstream/types";
 import type { VideoGenValidation } from "@slipstream/video-gen";
+
+export type RangedSpecsRead = Awaited<ReturnType<ExtractService["specs"]>>;
 
 export interface CreateAssetDraftProps {
   assetType: $Enums.AssetType;
@@ -46,14 +46,16 @@ export class PrismaAttachmentService extends PrismaUserStoreService {
     extractor: ExtractService,
     logger: LoggerService,
     videoGen: VideoGenValidation,
-    roster: ProviderRosters,
     isProd: boolean
   ) {
-    super(prisma, extractor, logger, videoGen, roster, isProd);
+    super(prisma, extractor, logger, videoGen, isProd);
   }
 
   public async handleSpecs(cdnUrl: string) {
-    const rt = await this.extractor.specs(cdnUrl);
+    return this.specsWorkup(await this.extractor.specs(cdnUrl), cdnUrl);
+  }
+
+  public specsWorkup(rt: RangedSpecsRead, cdnUrl: string) {
     if (!rt) return null;
     if (!rt?.ok) return null;
     if (rt.specs.facts.type === "image") {
@@ -70,7 +72,12 @@ export class PrismaAttachmentService extends PrismaUserStoreService {
           exifDateTimeOriginal: i.exifDateTimeOriginal
             ? new Date(i.exifDateTimeOriginal)
             : null,
-          format: rt.specs.ext,
+          format:
+            rt.specs.ext === "jpg"
+              ? "jpeg"
+              : rt.specs.ext === "heif"
+                ? "heic"
+                : rt.specs.ext,
           frames: i.frames,
           gpsLat: i.gpsLat,
           gpsLon: i.gpsLon,
@@ -177,6 +184,7 @@ export class PrismaAttachmentService extends PrismaUserStoreService {
       } as const;
     } else if (rt.specs.facts.type === "video") {
       const v = rt.specs.facts.video;
+      
       return {
         video: {
           type: "VIDEO",
@@ -228,15 +236,20 @@ export class PrismaAttachmentService extends PrismaUserStoreService {
   /**
    * Update an attachment record
    */
-  async updateAttachment({ attBlocks, ...att}: Rm<AttachmentSingleton<true>, "attBlocks"> & {attBlocks: Rm<AttachmentBlockSingleton<true>, "id" | "createdAt" | "updatedAt">[]}) {
-
-    const ords = this.attBlockHandler(att);
-    let a: AttachmentBlockSingleton<true>;
-    if (ords.length === 2) {
-      a = ords[1];
-    } else {
-      a = ords[0];
-    }
+  async updateAttachment(
+    {
+      attBlocks,
+      ...att
+    }: Rm<AttachmentSingleton<true>, "attBlocks"> & {
+      attBlocks: Rm<
+        AttachmentBlockSingleton<true>,
+        "id" | "createdAt" | "updatedAt"
+      >[];
+    },
+    rt: RangedSpecsRead
+  ) {
+    const [a] = attBlocks;
+    if (!a) throw new Error("updateAttachment needs the block it creates.");
 
     const {
       assetType,
@@ -253,56 +266,65 @@ export class PrismaAttachmentService extends PrismaUserStoreService {
       compatStatus,
       allBlocksDeletedAt
     } = att;
-const x = {      assetType,
-      userId,
-      batchId,
-      draftId,
-      generationGroupId,
-      conversationId,
-      seriesId,
-      status,
-      uploadMethod,
-      origin,
-      ordinal,
-      compatStatus,
-      allBlocksDeletedAt}
-    const spec = await this.handleSpecs(a.cdnUrl);
+    const spec = this.specsWorkup(rt, a.cdnUrl);
     let image: ImageCreateWithoutAttBlockInput | null;
     let document: DocumentCreateWithoutAttBlockInput | null;
     let video: VideoCreateWithoutAttBlockInput | null;
     let audio: AudioCreateWithoutAttBlockInput | null;
+    let type: $Enums.AssetType;
+    let width: number | null;
+    let height: number | null;
     if (spec?.image) {
       const { type: _t, ...rest } = spec.image;
+      const turned =
+        rest.orientation !== null &&
+        rest.orientation >= 5 &&
+        rest.orientation <= 8;
       image = rest;
       document = null;
       audio = null;
       video = null;
+      type = "IMAGE";
+      width = turned ? rest.height : rest.width;
+      height = turned ? rest.width : rest.height;
     } else if (spec?.audio) {
       const { type: _t, ...rest } = spec.audio;
       audio = rest;
       video = null;
       document = null;
       image = null;
+      type = "AUDIO";
+      width = a.width;
+      height = a.height;
     } else if (spec?.document) {
       const { type: _t, ...rest } = spec.document;
       document = rest;
       audio = null;
       video = null;
       image = null;
+      type = "DOCUMENT";
+      width = a.width;
+      height = a.height;
     } else if (spec?.video) {
       const { type: _t, ...rest } = spec.video;
       video = rest;
       document = null;
       image = null;
       audio = null;
+      type = "VIDEO";
+      width = a.width;
+      height = a.height;
     } else {
       video = null;
       document = null;
       image = null;
       audio = null;
+      type = assetType;
+      width = a.width;
+      height = a.height;
     }
 
-    return await this.prismaClient.attachment.update({
+    const row = await this.prismaClient.attachment.update({
       where: {
         id: att.id
       },
@@ -310,7 +332,7 @@ const x = {      assetType,
         ...this.attachmentInclude
       },
       data: {
-        assetType,
+        assetType: type,
         batchId,
         draftId,
         generationGroupId,
@@ -345,16 +367,44 @@ const x = {      assetType,
             sourceUrl: a.sourceUrl,
             size: a.size,
             uploadDuration: a.uploadDuration,
-            width: a.width,
-            height: a.height,
-            image: image ? { create: { ...image } } : undefined,
-            document: document ? { create: { ...document } } : undefined,
-            audio: audio ? { create: { ...audio } } : undefined,
-            video: video ? { create: { ...video } } : undefined
+            width,
+            height,
+            image: image
+              ? { create: { ...image, attachmentId: att.id } }
+              : undefined,
+            document: document
+              ? { create: { ...document, attachmentId: att.id } }
+              : undefined,
+            audio: audio
+              ? { create: { ...audio, attachmentId: att.id } }
+              : undefined,
+            video: video
+              ? { create: { ...video, attachmentId: att.id } }
+              : undefined
           }
         }
-      }
+      } satisfies AttachmentUncheckedUpdateInput
     });
+    const blocks = row.attBlocks.map(tt => {
+      return {
+        ...tt,
+        size: tt.size ? Number(tt.size) : null,
+        video: tt.video
+          ? { ...tt.video, poster: tt.video.poster ?? undefined }
+          : undefined,
+        audio: tt.audio
+          ? { ...tt.audio, poster: tt.audio.poster ?? undefined }
+          : undefined,
+        image: tt.image ?? undefined,
+        document: tt.document ?? undefined
+      };
+    }) satisfies AttachmentBlockSingleton<true>[];
+    return {
+      ...row,
+      attBlocks: blocks,
+      inlineImageGenOutput: row.inlineImageGenOutput ?? undefined,
+      messageBlock: row.messageBlock ?? undefined
+    } satisfies AttachmentSingleton<true>;
   }
 
   /**
@@ -630,22 +680,65 @@ const x = {      assetType,
     });
   }
 
-  public async updateImgAttachmentCompat(d: UpdateAttachmentCompatProps) {
-    const { image, attachmentId, ...rest } = d;
+  public async updateImgAttachmentCompat({
+    attachmentId,
+    compatCdnUrl,
+    compatKey,
+    compatReadyAt,
+    compatStatus,
+    compatSize,
+    compatFilename,
+    compatVersionId,
+    compatS3ObjectId,
+    compatMime,
+    compatExt,
+    cacheControl,
+    contentDisposition,
+    s3LastModified,
+    checksumAlgo,
+    checksumSha256
+  }: UpdateAttachmentCompatProps) {
+    const bucket = this.isProd
+      ? "ws-server-assets-prod"
+      : "ws-server-assets-dev";
+    const spec = await this.handleSpecs(compatCdnUrl);
+    if (!spec?.image)
+      throw new Error(
+        "compat image was just written, its specs should always read as an image."
+      );
+    const { type: _t, ...image } = spec.image;
+    const turned =
+      image.orientation !== null &&
+      image.orientation >= 5 &&
+      image.orientation <= 8;
     return await this.prismaClient.attachment.update({
       where: { id: attachmentId },
       data: {
-        ...rest,
-        image: image
-          ? {
-              upsert: {
-                create: { ...image },
-                where: { attachmentId },
-                update: { ...image }
-              }
-            }
-          : undefined
-      }
+        compatStatus,
+        attBlocks: {
+          create: {
+            kind: "COMPAT",
+            bucket,
+            key: compatKey,
+            cdnUrl: compatCdnUrl,
+            versionId: compatVersionId,
+            s3ObjectId: compatS3ObjectId,
+            filename: compatFilename,
+            ext: compatExt,
+            mime: compatMime,
+            size: compatSize,
+            checksum: checksumSha256,
+            checksumAlgo,
+            cacheControl,
+            contentDisposition,
+            s3LastModified: s3LastModified ? new Date(s3LastModified) : null,
+            readyAt: compatReadyAt,
+            width: turned ? image.height : image.width,
+            height: turned ? image.width : image.height,
+            image: { create: { ...image, attachmentId } }
+          }
+        }
+      } satisfies AttachmentUncheckedUpdateInput
     });
   }
 }

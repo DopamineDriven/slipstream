@@ -9,7 +9,6 @@ import type {
   AudioUncheckedCreateInput
 } from "@slipstream/db/node/generated/models";
 import type {
-  ProviderRosters,
   Rm,
   TTSJobSingleton,
   TTSTypes
@@ -77,10 +76,9 @@ export class PrismaTTSService extends PrismaProviderStoreService {
     extractor: ExtractService,
     logger: LoggerService,
     videoGen: VideoGenValidation,
-    roster: ProviderRosters,
     isProd: boolean
   ) {
-    super(prisma, extractor, logger, videoGen, roster, isProd);
+    super(prisma, extractor, logger, videoGen, isProd);
   }
 
   private ttsJobBigIntToNum(job: TTSJobSingleton<true | false>) {

@@ -1,4 +1,3 @@
-import type { $Enums } from "@slipstream/db/node/generated/client";
 import type {
   AttachmentBlockSingleton,
   AttachmentSingleton,
@@ -6,6 +5,7 @@ import type {
   InlineImageGenOutputSingleton
 } from "@/types.ts";
 import type { DX, Rm } from "@/utils.ts";
+import type { $Enums } from "@slipstream/db/node/generated/client";
 
 export type InlineImageGenAggProps = DX<
   Rm<

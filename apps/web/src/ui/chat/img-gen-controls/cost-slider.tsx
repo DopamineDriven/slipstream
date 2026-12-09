@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import * as Slider from "@radix-ui/react-slider";
 import { AnimateNumber } from "motion-plus/react";
 import { useMotionValue, useSpring, useVelocity } from "motion/react";
-import { AllModelsUnion, Provider } from "@slipstream/types";
+import type { AllModelsUnion, Provider } from "@slipstream/types";
 
 interface ImageGenCostSliderProps {
   value: number;
@@ -61,8 +61,7 @@ export function ImageGenCostSlider({
               transition={{ duration: 0.2, ease: "easeOut" }}
               locales="en-US"
               className="bg-background text-foreground block size-5 rounded px-2 py-1 text-sm font-medium focus:[box-shadow:0_0_0_2px_#9911ff] focus:outline-none"
-              // eslint-disable-next-line
-              style={{ originX: 0.5, originY: 1.5, rotate: rotate as any }}>
+              style={{ originX: 0.5, originY: 1.5, rotate }}>
               {value as any}
             </AnimateNumber>
           </div>

@@ -22,7 +22,6 @@ import type {
   AttachmentBlockSingleton,
   AttachmentSingleton,
   ConversationSingletonOneOff,
-  ProviderRosters,
   VideoGenJobSingleton
 } from "@slipstream/types";
 import type { VideoGenValidation } from "@slipstream/video-gen";
@@ -37,10 +36,9 @@ export class PrismaUtilsService extends ModelService {
     extractor: ExtractService,
     logger: LoggerService,
     videoGen: VideoGenValidation,
-    roster: ProviderRosters,
     public isProd: boolean
   ) {
-    super(videoGen, roster);
+    super(videoGen);
     this.logger = logger
       .getPinoInstance()
       .child({ node_version: process.version }, { msgPrefix: "[prisma] " });
@@ -917,14 +915,14 @@ export class PrismaUtilsService extends ModelService {
   }
 
   protected isImgGenCapable(provider: string) {
-    return this.roster.filterForImgGenProviders(provider);
+    return this.filterForImgGenProviders(provider);
   }
 
   protected isAudioGenCapable(provider: string) {
-    return this.roster.filterForAudioGenProviders(provider);
+    return this.filterForAudioGenProviders(provider);
   }
 
   protected isVideoGenCapable(provider: string) {
-    return this.roster.filterForVideoGenProviders(provider);
+    return this.filterForVideoGenProviders(provider);
   }
 }

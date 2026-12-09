@@ -31,6 +31,7 @@ import type {
  * Nothing on the wire can drive the UI during the wait, so we do.
  */
 export class MetaResponsesImageService extends MetaChatService {
+  // oxlint-disable-next-line
   private readonly nanoId: Promise<(typeof import("nanoid"))["nanoid"]>;
   private readonly IMG_HEADER_BYTES = 4096 * 48;
 
@@ -57,16 +58,6 @@ export class MetaResponsesImageService extends MetaChatService {
     this.nanoId = import("nanoid").then(t => t.nanoid);
   }
 
-  private metaGenMime(ext: string) {
-    return ext === "png"
-      ? "image/png"
-      : ext === "webp"
-        ? "image/webp"
-        : ext === "jpeg" || ext === "jpg"
-          ? "image/jpeg"
-          : "application/octet-stream";
-  }
-
   /**
    * bytes → S3 → the attachment-shaped payload the client and the persist
    * layer share. Meta's `ig_` item id is a 200-360 char signed token that
@@ -86,15 +77,17 @@ export class MetaResponsesImageService extends MetaChatService {
     jobId
   }: PersistMetaImageParams) {
     const buffer = Buffer.from(b64, "base64");
-    const specs = this.prisma.extractor.getImageSpecsWorkup(
-      buffer,
-      this.IMG_HEADER_BYTES
+    const spec = await this.prisma.extractor.specsRaw(
+    new Uint8Array(buffer)
     );
+    if (!spec.ok || spec.specs.facts.type !=="image") throw new Error("invalid buffer");
+    const specs =spec.specs
+    const img = spec.specs.facts.image;
     const nanoid = await this.nanoId;
     const seriesId = nanoid();
-    const filename = `${seriesId}-${index}.${specs.format}`;
-    const mime = specs.contentType ?? this.metaGenMime(specs.format);
-    const size = specs.byteSize ?? buffer.byteLength;
+    const filename = `${seriesId}-${index}.${specs.ext}`;
+    const mime = specs.mime;
+    const size = spec.size;
 
     const uploadStartedAt = performance.now();
     const rt = await this.s3.uploadGenerated(buffer, this.prisma.isProd, {
@@ -107,22 +100,22 @@ export class MetaResponsesImageService extends MetaChatService {
     });
     const uploadDuration = performance.now() - uploadStartedAt;
 
-    const imgMeta = this.prisma.handleAssetMetadata(specs).img;
+
     const now = new Date();
 
     return {
       cdnUrl: rt.cdnUrl,
       index,
       itemId: seriesId,
-      width: specs.width,
-      height: specs.height,
-      mime: rt.contentType ?? mime,
+      width: img.width,
+      height: img.height,
+      mime,
       bucket: rt.bucket,
       key: rt.key,
       versionId: rt.versionId,
       s3ObjectId: rt.s3ObjectId,
       filename,
-      ext: specs.format,
+      ext: specs.ext,
       etag: rt.etag ?? null,
       size,
       s3LastModified: rt.lastModified ? new Date(rt.lastModified) : null,
@@ -133,30 +126,29 @@ export class MetaResponsesImageService extends MetaChatService {
       storageClass: rt.storageClass ?? null,
       generationGroupId,
       image: {
-        ...imgMeta,
-        width: specs.width,
-        height: specs.height,
-        animated: specs.animated,
-        colorModel:
-          specs.colorModel === "grayscale-alpha"
-            ? "grayscale_alpha"
-            : specs.colorModel,
-        aspectRatio: specs.width / specs.height,
-        cameraMake: null,
-        cameraModel: null,
-        colorSpace: specs.colorSpace,
+        ...img,
+        cdnUrl: rt.cdnUrl,
+        width: img.width,
+        height: img.height,
+        isAnimated: img.animated,
+        colorModel:img.colorModel,
+
+        aspectRatio: img.width / img.height,
+        cameraMake: img.cameraMake,
+        cameraModel: img.cameraModel,
+        colorSpace: img.colorSpace,
         dominantColorHex: null,
-        exifDateTimeOriginal: specs.exifDateTimeOriginal
-          ? new Date(specs.exifDateTimeOriginal)
+        exifDateTimeOriginal: img.exifDateTimeOriginal
+          ? new Date(img.exifDateTimeOriginal)
           : null,
-        frames: specs.frames,
-        gpsLat: null,
-        gpsLon: null,
-        hasAlpha: specs.hasAlpha,
-        iccProfile: specs.iccProfile,
-        lensModel: null,
-        orientation: specs.orientation,
-        format: imgMeta?.format ?? "jpeg"
+        frames: img.frames,
+        gpsLat: img.gpsLat,
+        gpsLon: img.gpsLon,
+        hasAlpha: img.hasAlpha,
+        iccProfile: img.iccProfile,
+        lensModel: img.lensModel,
+        orientation: img.orientation,
+        format: specs.ext
       },
       document: null,
       uploadDuration,
@@ -170,7 +162,7 @@ export class MetaResponsesImageService extends MetaChatService {
       region: "us-east-1",
       batchId: null,
       compatCdnUrl: rt.cdnUrl,
-      compatExt: rt.extension ?? specs.format,
+      compatExt: specs.ext,
       compatKey: rt.key,
       compatMime: rt.contentType ?? mime,
       compatReadyAt: null,
@@ -195,9 +187,9 @@ export class MetaResponsesImageService extends MetaChatService {
         provider,
         facilitatingModel,
         generatingModel,
-        ext: specs.format,
-        height: specs.height,
-        width: specs.width,
+        ext: specs.ext,
+        height: img.height,
+        width: img.width,
         isPartial: false,
         jobId: jobId ?? "",
         jobIndex: index,

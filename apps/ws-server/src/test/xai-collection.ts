@@ -1,13 +1,13 @@
 import { tmpdir } from "os";
 import { join, resolve } from "path";
-import { ExtractService } from "@/extract/index.ts";
-import { PrismaService } from "@/prisma/index.ts";
+import type { ExtractService } from "@/extract/index.ts";
+import type { PrismaService } from "@/prisma/index.ts";
 import { Fs } from "@d0paminedriven/fs";
 import { Extract } from "@d0paminedriven/metadata";
 import * as dotenv from "dotenv";
 import { python } from "pythonia";
-import { $Enums } from "@slipstream/db/node/generated/client";
-import { AttachmentSingleton } from "@slipstream/types";
+import type { $Enums } from "@slipstream/db/node/generated/client";
+import type { AttachmentSingleton } from "@slipstream/types";
 
 const fs = new Fs(process.cwd());
 const meta = new Extract();
@@ -129,8 +129,18 @@ export class GrokFileCollectionService {
   }
 
   public async remoteToTmpWorkup(att: AttachmentSingleton<true>) {
-    const { absTmpPath, ext, tmpUniquename, tmpFilenamePrefix, remoteUrl } =
-      this.assetToTmpWorkup(att);
+    const { cdnUrl, ext, name } = this.prisma.attBlockConvoHistory(att);
+    const { absTmpPath, tmpUniquename, tmpFilenamePrefix, remoteUrl } =
+      this.assetToTmpWorkup({
+        cdnUrl,
+        compatCdnUrl: cdnUrl,
+        compatExt: ext,
+        ext,
+        filename: name,
+        compatStatus: att.compatStatus,
+        userId: att.userId,
+        id: att.id
+      });
 
     await this.fs.fetchRemoteWriteLocalLargeFiles(remoteUrl, absTmpPath, false);
     if (this.fs.existsTmp(tmpUniquename)) {

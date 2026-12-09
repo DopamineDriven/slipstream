@@ -1,11 +1,11 @@
-import type { $Enums } from "@slipstream/db/node/generated/client";
 import type {
   AudioSingleton,
-  ImageSingleton,
   DocumentSingleton,
+  ImageSingleton,
   VideoSingleton
 } from "@/types.ts";
 import type { RTC, UTR } from "@/utils.ts";
+import type { $Enums } from "@slipstream/db/node/generated/client";
 
 export type UploadMethod = $Enums.UploadMethod;
 
@@ -72,11 +72,7 @@ export type AssetReadyPayload = {
 export type AssetStatus = $Enums.AssetStatus;
 
 export type AssetUploadAbortReason =
-  | "SERVER"
-  | "USER"
-  | "NETWORK"
-  | "TIMEOUT"
-  | "UNKNOWN";
+  "SERVER" | "USER" | "NETWORK" | "TIMEOUT" | "UNKNOWN";
 
 export type UserRxnAction = "like" | "dislike";
 
@@ -106,10 +102,22 @@ export type UnknownSpecs = {
 };
 
 export type MetadataUnion =
-  | RTC<ImageSpecs, "createdAt" | "updatedAt" | "attachmentId" | "attBlockId" | "id">
-  | RTC<DocSpecs, "createdAt" | "updatedAt" | "attachmentId" | "attBlockId" | "id">
-  | RTC<VideoSpecs, "createdAt" | "updatedAt" | "attachmentId" | "attBlockId" | "id">
-  | RTC<AudioSpecs, "createdAt" | "updatedAt" | "attachmentId" | "attBlockId" | "id">;
+  | RTC<
+      ImageSpecs,
+      "createdAt" | "updatedAt" | "attachmentId" | "attBlockId" | "id"
+    >
+  | RTC<
+      DocSpecs,
+      "createdAt" | "updatedAt" | "attachmentId" | "attBlockId" | "id"
+    >
+  | RTC<
+      VideoSpecs,
+      "createdAt" | "updatedAt" | "attachmentId" | "attBlockId" | "id"
+    >
+  | RTC<
+      AudioSpecs,
+      "createdAt" | "updatedAt" | "attachmentId" | "attBlockId" | "id"
+    >;
 
 export type MetadataTypeUnion = MetadataUnion["type"];
 
@@ -154,10 +162,7 @@ export type UserMetadata = {
 };
 
 export type AIChatEventTypeUnion =
-  | "chunk"
-  | "error"
-  | "inline_data"
-  | "response";
+  "chunk" | "error" | "inline_data" | "response";
 
 export type S3ObjectId = `s3://${string}/${string}#${string}`;
 

@@ -17,7 +17,6 @@ import type {
   DocumentSingleton,
   EventTypeMap,
   ImageSingleton,
-  ImgMetadataEntity,
   LocalToolCapabilities,
   MessageSingleton,
   Provider,
@@ -636,32 +635,3 @@ export interface ProviderOpenaiRequestEntity extends ProviderChatRequestEntity {
   };
   currentMsgBoundAssets?: MessageBoundAssets;
 }
-
-export type ImageGenPostS3Arr = [
-  number, // ordinal
-  string, // cdnUrl
-  string, // itemId
-  number, // width
-  number, // height
-  string, // mime type
-  string, // s3 bucket
-  string, // s3 key
-  string, // s3 versionId
-  string, // s3ObjectId
-  string, // filename
-  string, // extension
-  string | undefined, // etag
-  number, // size
-  string | undefined, // s3 last modified
-  string | undefined, // content disposition
-  string | undefined, // cache control
-  $Enums.ChecksumAlgo, // s3 checksum={checksumSha256, checksumAlgo}
-  S3StorageClass, // s3 storage class
-  string, // seriesId
-  ImgMetadataEntity, // ImageMetadata via extractor package
-  number, // upload duration
-  string | undefined, // requestMessageId
-  string | undefined, // revised_prompt
-  S3FinalizePayload,
-  ImageFacts
-];

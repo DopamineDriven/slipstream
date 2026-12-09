@@ -4,7 +4,6 @@ import type { PrismaService } from "@/prisma/index.ts";
 import type { UserStoreVectorService } from "@/store/vector-store.ts";
 import type { ProviderChatRequestEntity } from "@/types/index.ts";
 import type { ImageGenPartialArr, xAIImgGenResponse } from "@/xai/types.ts";
-import type { ExpandedImgSpecs } from "@d0paminedriven/fs";
 import { GrokStreamWorkupService } from "@/xai/stream-workup.ts";
 import type { EnhancedRedisPubSub } from "@slipstream/redis-service";
 import type { S3Storage } from "@slipstream/storage-s3";
@@ -68,21 +67,16 @@ export class GrokImgGenService extends GrokStreamWorkupService {
       textBlocks.push(msg.content);
     }
     for (const att of msg.attachments) {
+      const { cdnUrl, mime, assetType, name } =
+        this.prisma.attBlockConvoHistory(att);
       try {
-        const url =
-          att.compatStatus === "ACTIVE" ? att.compatCdnUrl : att.cdnUrl;
-        const mime = att.compatStatus === "ACTIVE" ? att.compatMime : att.mime;
+        const url = cdnUrl;
 
-        if (url && mime) {
-          const [filename, ext] = this.prisma.filenameToHexExtTuple(
-            url,
-            att.compatStatus,
-            false
-          );
-          if (att.assetType === "IMAGE") {
+        if (mime) {
+          if (assetType === "IMAGE") {
             images.push({ url });
           } else {
-            textBlocks.push(`[${filename}.${ext}](${url})`);
+            textBlocks.push(`[${name}](${url})`);
           }
         }
       } catch (err) {
@@ -217,10 +211,10 @@ export class GrokImgGenService extends GrokStreamWorkupService {
   ) {
     if (!this.prisma.grokImagineImgGenModel(model))
       throw new Error("non-grok-imagine model found in handleImgGen");
-    let b:       XOR<
-        GrokImgGenUnionOpts<"grok-imagine-image-2.0">,
-    GrokImgGenUnionOpts<"grok-imagine-image">
-      >
+    let b: XOR<
+      GrokImgGenUnionOpts<"grok-imagine-image-2.0">,
+      GrokImgGenUnionOpts<"grok-imagine-image">
+    >;
 
     const { prompt, images } = this.handleMostRecentImagineMsg(
       messages,
@@ -318,12 +312,14 @@ export class GrokImgGenService extends GrokStreamWorkupService {
   ) {
     return props.map((t, o) => {
       const rt = t[25];
-      const expImg = t[26];
+      const specs = t[26];
       const p = rt.cdnUrl?.split(/\//gm);
       const filename = p?.at(-1);
       const pathFragments = filename?.split(/-/gm);
       const _timestamp = pathFragments?.[0];
       const seriesIndex = pathFragments?.[2]?.split(".")?.[0];
+      if (specs.facts.type !=="image") throw new Error("specs not equal to typeof image in mapPersistenceImgGenArr");
+      const expImg = specs.facts.image;
       return {
         index: t[0],
         cdnUrl: rt.cdnUrl,
@@ -342,17 +338,17 @@ export class GrokImgGenService extends GrokStreamWorkupService {
         checksumAlgo: rt?.checksum?.algo ?? "CRC32",
         checksumSha256: rt.checksum?.value ?? null,
         compatCdnUrl: rt.cdnUrl,
-        compatExt: rt.extension ?? t?.[11] ?? expImg.format,
+        compatExt: specs.ext,
         compatKey: rt.key,
         compatS3ObjectId: rt.s3ObjectId,
-        compatMime: t[5],
+        compatMime: t[5] ?? specs.mime,
         compatReadyAt: null,
         compatStatus: "ALIASED",
         compatVersionId: rt.versionId,
         contentDisposition: rt.contentDisposition ?? null,
         contentEncoding: null,
         createdAt: new Date(Date.now()),
-        ext: t[11] ?? rt.extension ?? expImg.format,
+        ext: specs.ext,
         deletedAt: null,
         document: null,
         expiresAt: rt.expires,
@@ -372,42 +368,41 @@ export class GrokImgGenService extends GrokStreamWorkupService {
         s3LastModified: rt.lastModified ? new Date(rt.lastModified) : null,
         generationGroupId: t[19],
         image: {
-          animated: expImg.animated,
+          cdnUrl: rt.cdnUrl,
+          isAnimated: expImg.animated,
           width: expImg.width,
           height: expImg.height,
           colorModel:
-            expImg.colorModel === "grayscale-alpha"
-              ? "grayscale_alpha"
-              : expImg.colorModel,
+            expImg.colorModel,
           aspectRatio: expImg.width / expImg.height,
-          cameraMake: null,
-          cameraModel: null,
+          cameraMake: expImg.cameraMake,
+          cameraModel: expImg.cameraModel,
           colorSpace: expImg.colorSpace,
           dominantColorHex: null,
           exifDateTimeOriginal: expImg.exifDateTimeOriginal
             ? new Date(expImg.exifDateTimeOriginal)
             : null,
-          format: expImg.format,
+          format: specs.ext,
           frames: expImg.frames,
-          gpsLat: null,
-          gpsLon: null,
+          gpsLat: expImg.gpsLat,
+          gpsLon: expImg.gpsLon,
           hasAlpha: expImg.hasAlpha,
           iccProfile: expImg.iccProfile,
-          lensModel: null,
+          lensModel: expImg.lensModel,
           orientation: expImg.orientation
         },
         imageGenOutput: {
           facilitatingModel,
           generatingModel,
           provider: "GROK",
-          ext: expImg.format,
+          ext: specs.ext,
           height: expImg.height,
           width: expImg.width,
           jobId: t[23] ?? "",
           isPartial: true,
           jobIndex: 0,
           kind: "FINAL",
-          mime: t[5],
+          mime: t[5] ?? specs.mime,
           revisedPrompt: null,
           seriesId: t[2],
           seriesIndex: seriesIndex ? Number.parseInt(seriesIndex, 10) : o++
@@ -452,7 +447,7 @@ export class GrokImgGenService extends GrokStreamWorkupService {
       tDelta = 0,
       totalDur = 0,
       grokAgg = "",
-          // oxlint-disable-next-line
+      // oxlint-disable-next-line
       grokChunks = Array.of<string>();
     let nextOrdinal = 0;
 
@@ -574,36 +569,35 @@ export class GrokImgGenService extends GrokStreamWorkupService {
       } else {
         let i = 0,
           a;
-    // oxlint-disable-next-line
         i < (n ?? 1);
-
         for (const d of res.data) {
           i++;
           const b64 = Buffer.from(d.b64_json, "base64");
 
-          const [getIt, seriesId] = await Promise.all([
-            this.prisma.extractor.extractRemote(
-              b64,
-              4096 * 48
-            ) as Promise<ExpandedImgSpecs>,
+          const [getSpecs, seriesId] = await Promise.all([
+            this.prisma.extractor.specsRaw(new Uint8Array(b64)),
             this.generateId("seriesId")
           ]);
+          if (!getSpecs.ok || getSpecs.specs.facts.type !=="image") continue;
+          const getIt = getSpecs.specs.facts.image;
+          const specs = getSpecs.specs;
+          const size = getSpecs.size;
           const itemId = seriesId.concat(`-${0}`);
           const filename = itemId
             .concat("-")
             .concat("0")
-            .concat(`.${getIt.format}`);
+            .concat(`.${specs.ext}`);
 
           tInitial = performance.now();
           const rtHelper = await this.s3.uploadGenerated(
             b64,
             this.prisma.isProd,
             {
-              contentType: getIt.contentType ?? "image/jpeg",
+              contentType: specs.mime,
               filename,
               origin: "GENERATED",
               userId,
-              size: getIt.byteSize,
+              size,
               conversationId
             }
           );
@@ -617,15 +611,15 @@ export class GrokImgGenService extends GrokStreamWorkupService {
             itemId,
             getIt.width,
             getIt.height,
-            getIt.contentType ?? rtHelper.contentType ?? "",
+            specs.mime,
             rtHelper.bucket,
             rtHelper.key,
             rtHelper.versionId,
             rtHelper.s3ObjectId,
             filename,
-            rtHelper.extension,
+            rtHelper.extension ?? specs.ext,
             rtHelper?.etag,
-            getIt?.byteSize ?? rtHelper?.size,
+            size,
             rtHelper?.lastModified,
             rtHelper?.contentDisposition,
             rtHelper?.cacheControl,
@@ -635,26 +629,24 @@ export class GrokImgGenService extends GrokStreamWorkupService {
             {
               animated: getIt.animated,
               aspectRatio: getIt.width / getIt.height,
-              cameraMake: null,
-              cameraModel: null,
+              cameraMake: getIt.cameraMake,
+              cameraModel: getIt.cameraModel,
               colorSpace: getIt.colorSpace,
               colorModel:
-                getIt.colorModel === "grayscale-alpha"
-                  ? "grayscale_alpha"
-                  : getIt.colorModel,
+                getIt.colorModel,
               dominantColorHex: null,
               exifDateTimeOriginal: getIt.exifDateTimeOriginal
                 ? new Date(getIt.exifDateTimeOriginal)
                 : null,
-              format: getIt.format !== "unknown" ? getIt.format : "jpeg",
+              format: specs.ext,
               frames: getIt.frames,
-              gpsLat: null,
-              gpsLon: null,
+              gpsLat: getIt.gpsLat,
+              gpsLon: getIt.gpsLon,
               hasAlpha: getIt.hasAlpha ?? false,
               height: getIt.height,
               width: getIt.width,
               iccProfile: getIt.iccProfile ?? null,
-              lensModel: null,
+              lensModel: getIt.lensModel,
               orientation: getIt.orientation,
               createdAt: undefined,
               updatedAt: undefined
@@ -664,7 +656,7 @@ export class GrokImgGenService extends GrokStreamWorkupService {
             jobId,
             d.revised_prompt,
             rtHelper,
-            getIt
+            specs
           ]);
           tInitial = 0;
           tDelta = 0;

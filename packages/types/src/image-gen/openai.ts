@@ -333,13 +333,7 @@ export type OpenAIImgNativeGPTImgAR = {
 };
 
 export type OpenAIAspectRatioRecord = DX<
-  Record<
-    Exclude<
-      OpenAIImgCapableModels,
-      "gpt-image-1" | "gpt-image-1-mini" | "gpt-image-1.5"
-    >,
-    GPTSizesUnion["sizes"] | "auto"
-  > &
+  Record<OpenAIImgCapableModels, GPTSizesUnion["sizes"] | "auto"> &
     Record<Exclude<OpenAIModelIdUnion, OpenAIImgCapableModels>, undefined>
 >;
 
@@ -348,8 +342,6 @@ export type OpenAINativeImgModelAspectRatioWorkup = OpenAIAspectRatioRecord;
 export type OpenAIModelAspectRatio = {
   [P in keyof OpenAIModelAspectRatioWorkup]?: OpenAIModelAspectRatioWorkup[P];
 };
-
-export type GptImageOutputSize = BaseOpenAISize | undefined;
 
 export type OpenAIImgCapableModels =
   OpenAIImgGenFacilitatingModels | OpenAIImgGenModels;
@@ -397,6 +389,7 @@ export interface SharedOpenAIImageOpts<T extends OpenAIImgCapableModels> {
    * max: 32000 chars
    */
   text: string;
+  conmplexity?: "low" | "medium" | "high";
   /**
    *
    * **gpt-image-1.5, gpt-image-1 & gpt-image-1-mini**
@@ -486,7 +479,9 @@ export type GPTImgOpts<
             ? OpenAIGifFrames
             : never
           : never;
-
+        complexity?: T extends "gpt-image-2"
+          ? never
+          : "low" | "medium" | "high";
         frame_duration_ms?: T extends Exclude<
           OpenAIImgCapableModels,
           "gpt-image-2.5-sunburst" | "gpt-image-2.5-flare" | "gpt-image-2"
@@ -551,8 +546,9 @@ export type GptImageAndFacilitatorsImgGenWorkupRT<
   isPureImgGenModel: boolean;
   msgBoundImgAssets: boolean;
   n: number;
+  complexity: "low" | "medium" | "high";
   moderation: "low" | "auto";
-  output_format: "jpeg" | "webp" | "png";
+  output_format: "jpeg" | "webp" | "png" | "gif" | "svg";
   output_compression: number | undefined;
   model: T extends OpenAIImgGenFacilitatingModels
     ? "gpt-image-2.6-sunburst"

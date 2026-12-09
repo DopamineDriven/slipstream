@@ -52,7 +52,7 @@ export class MiniMaxService extends MiniMaxMemoryService {
     userMsgId,
     userId,
     hasUserStoreDocs,
-    model,
+    model: m,
     systemPrompt,
     temperature,
     title,
@@ -60,7 +60,7 @@ export class MiniMaxService extends MiniMaxMemoryService {
     localTools
   }: ProviderChatRequestEntity) {
     const provider = "minimax" as const;
-
+    const model = this.handleMinimaxModel(m);
     // Local read-only tool bridge — capability advertised by the CLI on
     // this exact turn; absent means zero local definitions attached.
     // turnId mints once per ATTEMPT; the controller is the future

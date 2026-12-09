@@ -1,6 +1,3 @@
-import type { AttachmentSingleton } from "@slipstream/types";
-import * as $Enums from "@slipstream/db/enums-node";
-import { GoogleGenAI } from "@google/genai";
 import type {
   AssetCacheProps,
   DocCountProps,
@@ -16,9 +13,12 @@ import type {
   DocumentState,
   File,
   FileSearchStore,
+  GoogleGenAI,
   UploadToFileSearchStoreParameters
 } from "@google/genai";
 import { GeminiBaseService } from "@/gemini/base.ts";
+import type { $Enums } from "@slipstream/db/node/generated/client";
+import type { AttachmentSingleton } from "@slipstream/types";
 
 export class FileSearchStoreService extends GeminiBaseService {
   /**
@@ -490,7 +490,7 @@ export class FileSearchStoreService extends GeminiBaseService {
   private restoreCustomMeta(data: FssDocSurfacedMeta[]): FssDoc[];
   private restoreCustomMeta(data: FssDocSurfacedMeta[] | FssDocSurfacedMeta) {
     if (Array.isArray(data)) {
-      return data.map((t) => this.restoreOriginalFssDoc(t));
+      return data.map(t => this.restoreOriginalFssDoc(t));
     } else return this.restoreOriginalFssDoc(data);
   }
 
@@ -498,7 +498,7 @@ export class FileSearchStoreService extends GeminiBaseService {
   private surfaceCustomMeta(data: FssDoc): FssDocSurfacedMeta;
   private surfaceCustomMeta(data: FssDoc[] | FssDoc) {
     if (Array.isArray(data)) {
-      return data.map((t) => this.surfaceCustomMetaSingleton(t));
+      return data.map(t => this.surfaceCustomMetaSingleton(t));
     } else return this.surfaceCustomMetaSingleton(data);
   }
   private fssDocEpimerize(data: FssDocSurfacedMeta[]): FssDoc[];
@@ -509,7 +509,7 @@ export class FileSearchStoreService extends GeminiBaseService {
     data: (FssDoc | FssDocSurfacedMeta)[] | (FssDoc | FssDocSurfacedMeta)
   ) {
     if (Array.isArray(data)) {
-      return data.map((t) => {
+      return data.map(t => {
         if ("attachmentId" in t) {
           return this.restoreCustomMeta(t);
         } else return this.surfaceCustomMeta(t);
@@ -930,7 +930,7 @@ export class FileSearchStoreService extends GeminiBaseService {
         );
       }
 
-      await new Promise((resolve) => setTimeout(resolve, pollIntervalMs));
+      await new Promise(resolve => setTimeout(resolve, pollIntervalMs));
       operation = await genai.operations.get({
         operation
       });

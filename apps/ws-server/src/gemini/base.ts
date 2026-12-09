@@ -218,43 +218,22 @@ export class GeminiBaseService {
     return contents satisfies ContentListUnion;
   }
   protected isGemini4ChatModel(m: string) {
-    return m === "gemini-4-argon";
+    return this.prisma.filterForGeminiGen4Models(m)
   }
   protected isGemini3ChatModel(m: string) {
-    return (
-      m === "gemini-3.8-flash" ||
-      m === "gemini-3.7-flash" ||
-      m === "gemini-3.6-flash" ||
-      m === "gemini-3.5-flash" ||
-      m === "gemini-3.5-flash-lite" ||
-      m === "gemini-3.1-pro-preview" ||
-      m === "gemini-3.1-pro-preview-customtools" ||
-      m === "gemini-3.1-flash-lite-preview" ||
-      m === "gemini-3-flash-preview"
-    );
+    return this.prisma.filterForGeminiGen3Models(m)
   }
 
   protected isLyriaModel(m: string) {
-    return (
-      m === "lyria-3.5" ||
-      m === "lyria-3-pro-preview" ||
-      m === "lyria-3-clip-preview"
-    );
+    return this.prisma.filterForGeminiAudioGenModels(m)
   }
 
   protected isDeepResearch(m: string) {
-    return (
-      m === "deep-research-max-preview-04-2026" ||
-      m === "deep-research-preview-04-2026"
-    );
+    return this.prisma.filterForGeminiImgFacilitatingModels(m)
   }
 
   protected isGemini2dot5Model(m: string) {
-    return (
-      m === "gemini-2.5-pro" ||
-      m === "gemini-2.5-flash-lite" ||
-      m === "gemini-2.5-flash"
-    );
+    return this.prisma.filterForGeminiGen2Models(m)
   }
   protected isValidImgMime(s: string) {
     return (
@@ -299,9 +278,13 @@ export class GeminiBaseService {
   protected isNanoBanana2dot1(m: string) {
     return m === "gemini-nano-banana-2.1";
   }
+  protected isNanoBanana3(m: string) {
+    return m==="gemini-nano-banana-3"
+  }
 
   protected isNanoBananaFam(m: string) {
     return (
+      this.isNanoBanana3(m) ||
       this.isNanoBanana2dot1(m) ||
       this.isNanoBanana2(m) ||
       this.isNanoBananaPro(m) ||

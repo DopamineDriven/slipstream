@@ -1,7 +1,5 @@
 import type {
-  AttachmentSingleton,
-  DocumentMetadataSingleton
-} from "@slipstream/types";
+  AttachmentSingleton,DocumentSingleton} from "@slipstream/types";
 import * as dotenv from "dotenv";
 
 dotenv.config({ quiet: true });
@@ -74,7 +72,7 @@ const _x = () =>
     return data;
   });
 type AssetRT =
-  | ({ document: DocumentMetadataSingleton | null } & Omit<
+  | ({ document: DocumentSingleton<true> | null } & Omit<
       AttachmentSingleton,
       "image"
     >)

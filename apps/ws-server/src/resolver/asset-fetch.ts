@@ -9,7 +9,6 @@ import type { UserData } from "@/types/index.ts";
 import type { WSServer } from "@/ws-server/index.ts";
 import type { WebSocket } from "ws";
 import { ResolverAssetAttachOrPasteService } from "@/resolver/asset-attach-or-paste.ts";
-import type { ChecksumAlgo } from "@slipstream/db/enums-node";
 import type { S3Storage } from "@slipstream/storage-s3";
 import type { EventTypeMap } from "@slipstream/types";
 
@@ -169,23 +168,17 @@ export class ResolverAssetFetchService extends ResolverAssetAttachOrPasteService
       const attachment = await this.wsServer.prisma.createAttachment({
         conversationId,
         userId,
-        filename: sanitizedFilename,
-        region: this.region,
-        mime: contentType,
-        bucket: s3Result.bucket,
-        cdnUrl: s3Result.publicUrl,
-        s3ObjectId: s3Result.s3ObjectId,
-        versionId: s3Result.versionId,
-        sourceUrl,
-        checksumAlgo: s3Result.checksum?.algo as ChecksumAlgo | undefined,
-        checksumSha256: s3Result.checksum?.value,
-        key: s3Result.key,
-        size: BigInt(uploadedBytes), // Use actual uploaded size
+        seriesId: null,
+        ordinal: 0,
+        batchId: null,
+        allBlocksDeletedAt: null,
+        compatStatus: "PENDING",
+        generationGroupId: null,
+        draftId: null,
+        assetType: this.wsServer.prisma.handleAssetType(contentType),
         origin: "REMOTE",
-        status: "READY",
-        uploadMethod: "FETCHED",
-        ext: extension,
-        etag: s3Result.etag
+        status: "REQUESTED",
+        uploadMethod: "FETCHED"
       });
 
       // 11. Send final progress
@@ -210,7 +203,6 @@ export class ResolverAssetFetchService extends ResolverAssetAttachOrPasteService
         s3ObjectId: s3Result.s3ObjectId,
         bucket: s3Result.bucket,
         downloadUrl: s3Result.publicUrl,
-        downloadUrlExpiresAt: attachment.expiresAt?.valueOf(),
         key: s3Result.key,
         versionId: s3Result.versionId,
         error: undefined,
@@ -235,12 +227,10 @@ export class ResolverAssetFetchService extends ResolverAssetAttachOrPasteService
           versionId: s3Result.versionId,
           uploadUrl: s3Result.publicUrl,
           bucket: s3Result.bucket,
-          uploadUrlExpiresAt:
-            attachment.expiresAt?.valueOf() ?? Date.now() * 3600 * 1000,
+          uploadUrlExpiresAt: Date.now() * 3600 * 1000,
           key: s3Result.key,
           downloadUrl: s3Result.publicUrl,
-          downloadUrlExpiresAt:
-            attachment.expiresAt?.valueOf() ?? Date.now() * 3600 * 1000,
+          downloadUrlExpiresAt: Date.now() * 3600 * 1000,
           origin: "REMOTE",
           status: "READY"
         }

@@ -51,7 +51,12 @@ export class GrokStreamWorkupService extends GrokUserStoreService {
         if (block.type === "TEXT") {
           textBlocks.push(block.content);
         }
-        if (block.type === "IMAGE_GEN" && block.cdnUrl && block.width && block.height) {
+        if (
+          block.type === "IMAGE_GEN" &&
+          block.cdnUrl &&
+          block.width &&
+          block.height
+        ) {
           textBlocks.push(
             `![[${msg.provider}/${msg.model}]-${block.width}x${block.height}](${block.cdnUrl})\n\n${block.content}`
           );
@@ -114,25 +119,12 @@ export class GrokStreamWorkupService extends GrokUserStoreService {
 
             for (const attachment of msg.attachments) {
               if (attachment.messageBlock) continue;
-              const {
-                cdnUrl,
-                mime: ogMime,
-                compatStatus,
-                compatCdnUrl,
-                compatMime
-              } = attachment;
-              const url = compatStatus === "ACTIVE" ? compatCdnUrl : cdnUrl;
-              const mime = compatStatus === "ACTIVE" ? compatMime : ogMime;
-              if (url && mime) {
-                const [filename, ext] = this.prisma.filenameToHexExtTuple(
-                  url,
-                  attachment.compatStatus,
-                  false
-                );
+              const { cdnUrl, mime, ext, name, assetType } =
+                this.prisma.attBlockConvoHistory(attachment);
+              const url = cdnUrl;
 
-                const name = `${filename}.${ext}`;
-
-                if (attachment.assetType === "DOCUMENT") {
+              if (mime && ext) {
+                if (assetType === "DOCUMENT") {
                   try {
                     if (isFreshContext) {
                       try {
@@ -207,26 +199,11 @@ export class GrokStreamWorkupService extends GrokUserStoreService {
           if (msg.attachments && msg.attachments.length > 0) {
             for (const att of msg.attachments) {
               if (att.messageBlock) continue;
-              const {
-                cdnUrl,
-                mime: ogMime,
-                compatStatus,
-                assetType,
-                compatCdnUrl,
-                compatMime
-              } = att;
-              const url = compatStatus === "ACTIVE" ? compatCdnUrl : cdnUrl;
-              const mime = compatStatus === "ACTIVE" ? compatMime : ogMime;
+              const { cdnUrl, mime, ext, name, assetType } =
+                this.prisma.attBlockConvoHistory(att);
+              const url = cdnUrl;
 
-              if (url && mime) {
-                const [filename, ext] = this.prisma.filenameToHexExtTuple(
-                  url,
-                  att.compatStatus,
-                  false
-                );
-
-                const name = `${filename}.${ext}`;
-
+              if (ext && mime) {
                 if (assetType === "DOCUMENT") {
                   try {
                     const { docUri } = await this.ensureXaiAssetUploaded(
@@ -360,7 +337,7 @@ export class GrokStreamWorkupService extends GrokUserStoreService {
    */
   protected handleTooling({
     model,
-    collectionId = undefined,
+    collectionId,
     enableFileSearch = false,
     enableUserStoreSearch = true,
     fileSearchMaxResults = 10,
@@ -408,10 +385,10 @@ export class GrokStreamWorkupService extends GrokUserStoreService {
   }
 
   protected async getResponsesApiInputWorkup({
-    model = "grok-4.7",
+    model,
     userId,
     msgs,
-    keyFingerprint = "server",
+    keyFingerprint,
     systemPrompt,
     max_output_tokens,
     tool_choice,
@@ -419,7 +396,7 @@ export class GrokStreamWorkupService extends GrokUserStoreService {
     keyId,
     apiKey = this.xaiKey,
     managementKey = this.xaiManagementKey,
-    collectionId = undefined,
+    collectionId,
     hasUserStoreDocs,
     enableFileSearch = this.prisma.isGrokMultiAgentModel(model),
     enableUserStoreSearch,

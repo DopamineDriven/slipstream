@@ -10,7 +10,7 @@ import type {
   ImageGenProviders,
   Unenumerate
 } from "@slipstream/types";
-import { modelIdsByProviderImgGen } from "@slipstream/types";
+import type { modelIdsByProviderImgGen } from "@slipstream/types";
 import {
   Button,
   Label,

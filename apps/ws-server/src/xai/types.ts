@@ -2,7 +2,7 @@ import type {
   ProviderChatRequestEntity,
   S3FinalizePayload
 } from "@/types/index.ts";
-import type { ExpandedImgSpecs } from "@d0paminedriven/fs";
+import type { Specs } from "@d0paminedriven/mimedown";
 import type { $Enums } from "@slipstream/db/node/generated/client";
 import type {
   ImgMetadataEntity,
@@ -296,7 +296,7 @@ export type ImageGenPartialArr = [
   string | undefined, // jobId
   string | undefined, // revised_prompt
   S3FinalizePayload,
-  ExpandedImgSpecs
+  Specs
 ];
 
 export type ImgGenMessageParts =

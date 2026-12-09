@@ -1,38 +1,35 @@
 "use server";
 
 import type {
-  AttachmentProviderSingleton,
+  AttachmentBlockInclude,
+  AttachmentInclude
+} from "@slipstream/db/node/generated/models";
+import type {
+  AttachmentBlockSingleton,
+  AttachmentSingleton,
   MessageSingleton
 } from "@slipstream/types";
 import { refresh } from "next/cache";
 import { prismaClient } from "@/lib/prisma";
 import { rxnObject } from "@/lib/rxn-object";
 
-function handleBigintToNumber(message: MessageSingleton<false | true>) {
-  const { attachments, ...rest } = message;
-  const mapIt = attachments.map((t) => {
-    const { size, ...p } = t;
-    const mapProviderSingleton = p?.providerLinks?.map((v) => {
-      const { size, attachment: _att, ...s } = v;
+const attBlockInclude = {
+  image: true,
+  video: { include: { poster: true } },
+  document: true,
+  audio: { include: { poster: true } }
+} as const satisfies AttachmentBlockInclude;
 
-      return {
-        ...s,
-
-        size: size ? Number(size) : null
-      } satisfies AttachmentProviderSingleton<true>;
-    });
-    return {
-      ...p,
-      compatSize: p.compatSize ? Number(p.compatSize) : null,
-      size: size ? Number(size) : null,
-      providerLinks: mapProviderSingleton
-    };
-  });
-  return {
-    attachments: mapIt,
-    ...rest
-  } satisfies MessageSingleton<true> as MessageSingleton<true>;
-}
+const attachmentInclude = {
+  audioGenOutput: true,
+  imageRefs: true,
+  attBlocks: { include: { ...attBlockInclude } },
+  audioRefs: true,
+  imageGenOutput: true,
+  inlineImageGenOutput: true,
+  messageBlock: true,
+  videoGenOutput: { include: { poster: true } }
+} as const satisfies AttachmentInclude;
 
 function extractId(dataMsgId: string) {
   if (/^(?:msg-)+(?:\w+)$/gim.test(dataMsgId)) {
@@ -59,22 +56,33 @@ export async function rxnAction(
       imageGenJob: true,
       attachments: {
         orderBy: { createdAt: "asc" },
-        include: {
-          image: true,
-          originalAudio: true,
-          originalDocument: true,
-          originalImage: true,
-          originalVideo: true,
-          video: true,
-          videoGenOutput: true,
-          document: true,
-          imageGenOutput: true,
-          audioGenOutput: true,
-          audio: true
-        }
+        include: { ...attachmentInclude }
       }
     }
   });
   refresh();
-  return handleBigintToNumber(res);
+  const { attachments, ...rest } = res;
+  const att = attachments.map(v => {
+    const attBlocks = v.attBlocks.map(tt => {
+      return {
+        ...tt,
+        size: tt.size ? Number(tt.size) : null,
+        video: tt.video
+          ? { ...tt.video, poster: tt.video.poster ?? undefined }
+          : undefined,
+        audio: tt.audio
+          ? { ...tt.audio, poster: tt.audio.poster ?? undefined }
+          : undefined,
+        image: tt.image ?? undefined,
+        document: tt.document ?? undefined
+      };
+    }) satisfies AttachmentBlockSingleton<true>[];
+    return {
+      ...v,
+      attBlocks,
+      inlineImageGenOutput: v.inlineImageGenOutput ?? undefined,
+      messageBlock: v.messageBlock ?? undefined
+    } satisfies AttachmentSingleton<true>;
+  });
+  return { ...rest, attachments: att } satisfies MessageSingleton<true>;
 }

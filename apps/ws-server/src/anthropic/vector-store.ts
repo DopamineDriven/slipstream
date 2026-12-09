@@ -568,7 +568,7 @@ export class AnthropicVectorStoreWorkup extends AnthropicWorkup {
   }
 
   private handleModel(m: string | undefined) {
-    if (!m || !this.prisma.roster.filterForAnthropic(m))
+    if (!m || !this.prisma.filterForAnthropic(m))
       return "claude-opus-4-6" as const;
     else return m;
   }

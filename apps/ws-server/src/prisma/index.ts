@@ -1,5 +1,4 @@
 import type { PrismaDbService } from "@slipstream/db/factory";
-import type { ProviderRosters } from "@slipstream/types";
 import type { VideoGenValidation } from "@slipstream/video-gen";
 import type { ExtractService } from "@/extract/index.ts";
 import type { LoggerService } from "@/logger/index.ts";
@@ -101,9 +100,8 @@ export class PrismaService extends PrismaCliConfigService {
     extractor: ExtractService,
     logger: LoggerService,
     videoGen: VideoGenValidation,
-    roster: ProviderRosters,
     isProd: boolean
   ) {
-    super(prisma, extractor, logger, videoGen, roster, isProd);
+    super(prisma, extractor, logger, videoGen, isProd);
   }
 }

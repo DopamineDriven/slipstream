@@ -367,6 +367,8 @@ export type AIChatResponseAudioGenSubFields = DX<
     | "poster"
     | "attBlocks"
     | "draftId"
+    | "messageBlockId"
+    | "messageBlock"
     | "batchId"
     | "messageId"
     | "childAttachments"
@@ -386,11 +388,18 @@ export type AIChatResponseAudioGenSubFields = DX<
     > | null;
     audioGenOutput: Rm<
       AudioGenOutputSingleton<true>,
-      "id" | "attachmentId" | "createdAt" | "updatedAt" | "job" | "jobId"
+      "id" | "attachmentId" | "createdAt" | "updatedAt" | "job"
     > | null;
     audio: Rm<
-      AudioSingleton,
-      "attachmentId" | "createdAt" | "updatedAt" | "attBlockId" | "attBlock"
+      AudioSingleton<true>,
+      | "attachmentId"
+      | "id"
+      | "posterId"
+      | "poster"
+      | "createdAt"
+      | "updatedAt"
+      | "attBlockId"
+      | "attBlock"
     > | null;
   }
 >;

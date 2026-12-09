@@ -195,10 +195,10 @@ function imgGenAttachments(
   const arr = Array.of<AttachmentSingleton<true>>();
   const normalized = normalizeImgGenFields(fields ?? null);
   const partials = normalized?.partialImages?.filter(
-    (a): a is AttachmentSingleton<true> => typeof a !== "undefined"
+    (a): a is NonNullable<typeof a> => typeof a !== "undefined"
   );
   const finals = normalized?.images?.filter(
-    (a): a is AttachmentSingleton<true> => typeof a !== "undefined"
+    (a): a is NonNullable<typeof a> => typeof a !== "undefined"
   );
   if (partials && partials.length > 0) arr.push(...partials);
   if (finals && finals.length > 0) arr.push(...finals);

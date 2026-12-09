@@ -9,7 +9,6 @@ import type {
   VideoService,
   WaveformOptions as VideoWaveformOptions
 } from "@d0paminedriven/videodown";
-import type { $Enums } from "@slipstream/db/node/generated/client";
 import { WAVEFORM_PEAK_SCALE } from "@slipstream/types";
 import { RangedSpecs } from "@/range/index.ts";
 
@@ -244,40 +243,5 @@ export class ExtractService extends RangedSpecs {
             ) / 1000
         )
       : [];
-  }
-
-  public handleCompatStatus(assetType: $Enums.AssetType, ext: string | null) {
-    switch (assetType) {
-      case "DOCUMENT": {
-        if (ext === "pdf") {
-          return "ALIASED" as const satisfies $Enums.CompatStatus;
-        } else {
-          return "PENDING" as const satisfies $Enums.CompatStatus;
-        }
-      }
-      case "IMAGE": {
-        if (
-          ext === "jpg" ||
-          ext === "jpeg" ||
-          ext === "png" ||
-          ext === "webp"
-        ) {
-          return "ALIASED" as const satisfies $Enums.CompatStatus;
-        } else return "PENDING" as const satisfies $Enums.CompatStatus;
-      }
-      case "AUDIO": {
-        if (ext === "mp3" || ext === "wav") {
-          return "ALIASED" as const satisfies $Enums.CompatStatus;
-        } else return "PENDING" as const satisfies $Enums.CompatStatus;
-      }
-      case "VIDEO": {
-        if (ext === "mp4") {
-          return "ALIASED" as const satisfies $Enums.CompatStatus;
-        } else return "PENDING" as const satisfies $Enums.CompatStatus;
-      }
-      case "UNKNOWN": {
-        return "PENDING" as const satisfies $Enums.CompatStatus;
-      }
-    }
   }
 }

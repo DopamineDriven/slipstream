@@ -2,8 +2,9 @@ import { createReadStream } from "node:fs";
 import type { AnthropicFileRecord } from "@/anthropic/types.ts";
 import type { LoggerService } from "@/logger/index.ts";
 import type { PrismaService } from "@/prisma/index.ts";
+import type { Anthropic } from "@anthropic-ai/sdk";
 import { AnthropicBaseService } from "@/anthropic/base.ts";
-import { Anthropic, toFile } from "@anthropic-ai/sdk";
+import { toFile } from "@anthropic-ai/sdk";
 import type {
   AnthropicModelIdUnion,
   AttachmentSingleton
@@ -313,12 +314,9 @@ export class AnthropicWorkup extends AnthropicBaseService {
     apiKey?: string
   ) {
     const client = this.getClient(apiKey);
-    let url: string | null;
-    if (attachment.compatStatus === "ACTIVE") {
-      url = attachment.compatCdnUrl ?? attachment.cdnUrl;
-    } else {
-      url = attachment.cdnUrl ?? attachment.compatCdnUrl;
-    }
+
+    const { cdnUrl } = this.prisma.attBlockConvoHistory(attachment);
+    const url = cdnUrl;
     if (!url) throw new Error("No CDN URL available for upload");
     // Fetch the file
     const { absTmpPath, tmpUniquename, mime } =

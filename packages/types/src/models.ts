@@ -30,6 +30,7 @@ export type ImageGenModels =
   | "gemini-3.1-flash-image-preview"
   | "gemini-3.1-flash-lite-image"
   | "gemini-nano-banana-2.1"
+  | "gemini-nano-banana-3"
   | "muse-image-1.0";
 
 export type VideoGenModels =
@@ -89,6 +90,7 @@ export const providerModelImageGenApi = {
     "gpt-image-2"
   ],
   gemini: [
+    "gemini-nano-banana-3",
     "gemini-nano-banana-2.1",
     "gemini-3.1-flash-image-preview",
     "gemini-3.1-flash-lite-image",
@@ -175,6 +177,8 @@ export const providerModelImageGenFacilitatingApi = {
     "gpt-4o-mini"
   ],
   gemini: [
+    "gemini-nano-banana-3",
+    "gemini-nano-banana-2.1",
     "gemini-3.1-flash-image-preview",
     "gemini-3.1-flash-lite-image",
     "gemini-2.5-flash-image",

@@ -173,6 +173,7 @@ export function Lightbox({
       onClose();
       return;
     }
+    // oxlint-disable-next-line
     void getComputedStyle(dialog).opacity;
     Promise.allSettled(
       dialog.getAnimations({ subtree: true }).map(a => a.finished)
@@ -236,7 +237,7 @@ export function Lightbox({
           </Button>
         </div>
       </header>
-
+      {/* oxlint-disable-next-line*/}
       <div
         onClick={closeOnBackdrop}
         className="min-h-0 flex-1 overflow-auto overscroll-contain">

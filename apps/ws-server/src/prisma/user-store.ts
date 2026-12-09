@@ -9,7 +9,6 @@ import type { Voyage } from "@/voyage/types.ts";
 import { PrismaSTTService } from "@/prisma/stt.ts";
 import type { PrismaDbService } from "@slipstream/db/factory";
 import type { $Enums } from "@slipstream/db/node/generated/client";
-import type { ProviderRosters } from "@slipstream/types";
 import type { VideoGenValidation } from "@slipstream/video-gen";
 import {
   searchUserStoreChunksByStore,
@@ -25,10 +24,9 @@ export class PrismaUserStoreService extends PrismaSTTService {
     extractor: ExtractService,
     logger: LoggerService,
     videoGen: VideoGenValidation,
-    roster: ProviderRosters,
     isProd: boolean
   ) {
-    super(prisma, extractor, logger, videoGen, roster, isProd);
+    super(prisma, extractor, logger, videoGen, isProd);
   }
 
   public async hasUserStoreDocs(userId: string) {

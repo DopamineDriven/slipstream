@@ -15,6 +15,13 @@ export interface RangedSpecsOptions {
   peakCount?: number;
 }
 
+export interface RawSpecsOptions {
+  /** consulted by mimedown for text only */
+  fileName?: string;
+  /** how many peaks a sound's envelope is cut into */
+  peakCount?: number;
+}
+
 interface WholeSound {
   url: string;
   size: number | undefined;
@@ -308,6 +315,94 @@ export class RangedSpecs extends Fs {
       size,
       bytesRead: bytesRead + heard.fetched,
       rounds,
+      complete: whole.needs === null,
+      sound: undefined
+    } as const;
+  }
+
+  /**
+   * The same answer as `specs`, for a file already held whole: nothing is fetched, so there
+   * is no failed arm and `complete` only says whether mimedown wanted bytes the buffer does
+   * not have. A sound, and a film with a sound track, gets its envelope the same way, in
+   * `facts.audio.sound` / `facts.video.sound` and beside `specs`; a film with no sound track
+   * reads as `absent`.
+   */
+  public async specsRaw(bytes: Uint8Array, options?: RawSpecsOptions) {
+    const peakCount = options?.peakCount ?? 1024;
+    const mime = {
+      fileName: options?.fileName,
+      retryOnUnknown: true
+    } satisfies Options;
+
+    const size = bytes.byteLength;
+    const down = new MimeDown(bytes, mime);
+    const whole = await down.specsAsync();
+
+    if (whole.facts.type === "audio") {
+      const outcome = await down.waveformAsync({ peakCount });
+      const sound =
+        outcome.type === "made"
+          ? ({
+              ok: true,
+              envelope: Array.from(outcome.waveform.envelope),
+              durationMs: outcome.waveform.durationMs,
+              channelCount: outcome.waveform.channelCount
+            } as const)
+          : ({ ok: false, why: outcome.why } as const);
+      return {
+        ok: true,
+        specs: {
+          ...whole,
+          facts: {
+            type: "audio",
+            audio: { ...whole.facts.audio, sound }
+          }
+        },
+        size,
+        bytesRead: size,
+        rounds: 0,
+        complete: whole.needs === null,
+        sound
+      } as const;
+    }
+    if (whole.facts.type === "video") {
+      let sound;
+      if (whole.facts.video.hasAudio) {
+        const outcome = await down.waveformAsync({ peakCount });
+        sound =
+          outcome.type === "made"
+            ? ({
+                ok: true,
+                envelope: Array.from(outcome.waveform.envelope),
+                durationMs: outcome.waveform.durationMs,
+                channelCount: outcome.waveform.channelCount
+              } as const)
+            : ({ ok: false, why: outcome.why } as const);
+      } else {
+        sound = { ok: false, why: { type: "absent" } } as const;
+      }
+      return {
+        ok: true,
+        specs: {
+          ...whole,
+          facts: {
+            type: "video",
+            video: { ...whole.facts.video, sound }
+          }
+        },
+        size,
+        bytesRead: size,
+        rounds: 0,
+        complete: whole.needs === null,
+        sound
+      } as const;
+    }
+    return {
+      ok: true,
+      specs: { ...whole, facts: whole.facts },
+      size,
+      bytesRead: size,
+      rounds: 0,
       complete: whole.needs === null,
       sound: undefined
     } as const;

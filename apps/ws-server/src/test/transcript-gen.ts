@@ -1,15 +1,18 @@
 import type { UnwrapPromise } from "@d0paminedriven/fs";
+import { ModelService } from "@/models/index.ts";
 import { Fs } from "@d0paminedriven/fs";
 import * as dotenv from "dotenv";
 import type { $Enums } from "@slipstream/db/node/generated/client";
 import type {
   AllModelsUnion,
+  AttachmentBlockSingleton,
   AttachmentSingleton,
   ConversationSingleton,
   MessageBlockSingleton,
   MessageSingleton,
   TTSJobSingleton
 } from "@slipstream/types";
+import { VideoGenValidation } from "@slipstream/video-gen";
 
 dotenv.config({ quiet: true });
 
@@ -75,7 +78,7 @@ type RomanNumeralTupleRT = {
 };
 
 class ScriptGen extends Fs {
-  constructor() {
+  constructor(public mod: ModelService) {
     super(process.cwd());
   }
 
@@ -162,9 +165,9 @@ class ScriptGen extends Fs {
       row_to_json(doc.*) AS "document",
       row_to_json(igo.*) AS "imageGenOutput"
     FROM "Attachment" a
-    LEFT JOIN "ImageMetadata" img ON img."attachmentId" = a."id"
-    LEFT JOIN "AudioMetadata" audio ON audio."attachmentId" = a."id"
-    LEFT JOIN "DocumentMetadata" doc ON doc."attachmentId" = a."id"
+    LEFT JOIN "Image" img ON img."attachmentId" = a."id"
+    LEFT JOIN "Audio" audio ON audio."attachmentId" = a."id"
+    LEFT JOIN "Document" doc ON doc."attachmentId" = a."id"
     LEFT JOIN "ImageGenOutput"  igo ON igo."attachmentId" = a."id"
     WHERE a."messageId" = ANY($1::text[])
       AND (
@@ -198,17 +201,27 @@ class ScriptGen extends Fs {
           const rawAttachments = attachmentsByMessageId.get(msgRest.id) ?? [];
 
           const attachments = rawAttachments.map(
-            ({ image, audio, document, imageGenOutput, ...attRest }) => ({
-              ...attRest,
-              size: Number(attRest.size ?? 0),
-              // row_to_json of an all-NULL join row gives {"attachmentId":null,...}
-              // normalise to null when the PK field is null
+            ({ imageGenOutput, ...attRest }) => {
+              const blocks = this.mod.attBlockHandler({
+                imageGenOutput,
+                ...attRest
+              });
 
-              image: image?.attachmentId ? image : null,
-              audio: audio?.attachmentId ? audio : null,
-              document: document?.attachmentId ? document : null,
-              imageGenOutput: imageGenOutput?.id ? imageGenOutput : null
-            })
+              let _b: AttachmentBlockSingleton<true>;
+
+              if (blocks.length === 2) {
+                _b = blocks[1];
+              } else {
+                _b = blocks[0];
+              }
+              return {
+                ...attRest,
+                attBlocks: [...blocks],
+                // row_to_json of an all-NULL join row gives {"attachmentId":null,...}
+                // normalise to null when the PK field is null
+                imageGenOutput: imageGenOutput?.id ? imageGenOutput : null
+              };
+            }
           );
 
           return {
@@ -244,7 +257,21 @@ class ScriptGen extends Fs {
       if (!c?.messages) throw new Error("invalid messages");
       const cleanS = c?.messages.map(t => {
         const cleanAttachments = t.attachments.map(v => {
-          return { ...v, size: Number(v.size ?? 0) };
+          const { attBlocks } = v;
+          const ab = attBlocks.map(t => {
+            return {
+              ...t,
+              document: t.document ?? undefined,
+              image: t.image ?? undefined,
+              video: t.video
+                ? { ...t.video, poster: t.video.poster ?? undefined }
+                : undefined,
+              audio: t.audio
+                ? { ...t.audio, poster: t.audio.poster ?? undefined }
+                : undefined
+            };
+          });
+          return { ...v, attBlocks: ab } satisfies AttachmentSingleton<true>;
         });
         return { ...t, attachments: cleanAttachments };
       });
@@ -364,18 +391,20 @@ class ScriptGen extends Fs {
               attObj.ext = msg.ttsJob.codec;
               attObj.duration = msg.ttsJob.durationMs ?? 0;
             }
+            const { cdnUrl, name, ext, size } =
+              this.mod.attBlockConvoHistory(t);
             if (t.compatStatus === "ACTIVE") {
-              if (t.compatCdnUrl) {
-                attObj.cdnUrl = t.compatCdnUrl;
+              if (cdnUrl) {
+                attObj.cdnUrl = cdnUrl;
               }
-              if (t.filename) {
-                attObj.filename = t.filename;
+              if (name) {
+                attObj.filename = name;
               }
-              if (t.compatExt) {
-                attObj.ext = t.compatExt;
+              if (ext) {
+                attObj.ext = ext;
               }
-              if (t.size) {
-                attObj.size += Number(t.size);
+              if (size) {
+                attObj.size += Number(size);
               }
               if (attObj.msgType === "IMAGE_GEN") {
                 if (t.seriesId) {
@@ -389,21 +418,28 @@ class ScriptGen extends Fs {
               }
             }
             if (t.compatStatus === "ALIASED") {
-              if (t.cdnUrl) {
-                attObj.cdnUrl = t.cdnUrl;
+              if (cdnUrl) {
+                attObj.cdnUrl = cdnUrl;
               }
-              if (t.filename) {
-                if (t.assetType === "DOCUMENT" && t.audio?.duration) {
-                  attObj.filename = `duration: ${t.audio.duration / 1000 / 60} min`;
+              if (name) {
+                const s = this.mod.attBlockHandler(t);
+                let pp: AttachmentBlockSingleton<true>;
+                if (s.length === 2) {
+                  pp = s[1];
                 } else {
-                  attObj.filename = t.filename;
+                  pp = s[0];
+                }
+                if (t.assetType === "DOCUMENT" && t) {
+                  attObj.filename = `duration: ${pp.audio?.duration ? pp.audio?.duration / 1000 / 60 : 0} min`;
+                } else {
+                  attObj.filename = name;
                 }
               }
-              if (t.ext) {
-                attObj.ext = t.ext;
+              if (ext) {
+                attObj.ext = ext;
               }
-              if (t.size) {
-                attObj.size += Number(t.size);
+              if (size) {
+                attObj.size += Number(size);
               }
               if (attObj.msgType === "IMAGE_GEN") {
                 if (t.seriesId) {
@@ -801,7 +837,9 @@ if (
   /^[a-z0-9]{24}$/.test(process.argv[5])
 ) {
   const t0 = performance.now();
-  const scriptGen = new ScriptGen();
+  const scriptGen = new ScriptGen(
+    new ModelService(new VideoGenValidation())
+  );
   if (process.argv[7] && process.argv[7] === "true") {
     scriptGen
       .gen(process.argv[3], process.argv[5], process.argv[7])

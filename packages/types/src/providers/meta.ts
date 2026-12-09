@@ -8,7 +8,7 @@ export function metaMixin<TBase extends Constructor>(Base: TBase) {
     }
 
     public get chatEmberMeta() {
-      return ["muse-ember-1.0"] as const;
+      return ["muse-ember-1.1", "muse-ember-1.0"] as const;
     }
 
     public get chatSparkMeta() {
@@ -33,6 +33,7 @@ export function metaMixin<TBase extends Constructor>(Base: TBase) {
 
     public META_NAME_OVERRIDES = {
       "muse-wonder-1.0": "Muse Wonder 1.0",
+      "muse-ember-1.1": "Muse Ember 1.1",
       "muse-ember-1.0": "Muse Ember 1.0",
       "muse-spark-1.3": "Muse Spark 1.3",
       "muse-spark-1.2": "Muse Spark 1.2",
@@ -42,6 +43,7 @@ export function metaMixin<TBase extends Constructor>(Base: TBase) {
 
     public filterForMeta(id: string) {
       return (
+        id === "muse-ember-1.1" ||
         id === "muse-ember-1.0" ||
         id === "muse-wonder-1.0" ||
         id === "muse-spark-1.3" ||
@@ -67,7 +69,7 @@ export class MetaRoster extends AlibabaRoster {
   }
 
   public get chatEmberMeta() {
-    return ["muse-ember-1.0"] as const;
+    return ["muse-ember-1.1", "muse-ember-1.0"] as const;
   }
 
   public get chatSparkMeta() {
@@ -92,6 +94,7 @@ export class MetaRoster extends AlibabaRoster {
 
   public META_NAME_OVERRIDES = {
     "muse-wonder-1.0": "Muse Wonder 1.0",
+    "muse-ember-1.1": "Muse Ember 1.1",
     "muse-ember-1.0": "Muse Ember 1.0",
     "muse-spark-1.3": "Muse Spark 1.3",
     "muse-spark-1.2": "Muse Spark 1.2",
@@ -101,6 +104,7 @@ export class MetaRoster extends AlibabaRoster {
 
   public filterForMeta(id: string) {
     return (
+      id === "muse-ember-1.1" ||
       id === "muse-ember-1.0" ||
       id === "muse-wonder-1.0" ||
       id === "muse-spark-1.3" ||

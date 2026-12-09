@@ -893,11 +893,13 @@ The System prompt given to all models in the source material being summarized is
   private attachmentUrlMime(
     att: Awaited<ReturnType<PrismaService["findAttachmentsByIds"]>>[number]
   ) {
-    if (att.compatStatus === "ACTIVE" && att.compatCdnUrl && att.compatMime) {
-      return { url: att.compatCdnUrl, mime: att.compatMime } as const;
+    const compat = att.attBlocks.find(block => block.kind === "COMPAT");
+    if (att.compatStatus === "ACTIVE" && compat?.mime) {
+      return { url: compat.cdnUrl, mime: compat.mime } as const;
     }
-    if (att.cdnUrl && att.mime) {
-      return { url: att.cdnUrl, mime: att.mime } as const;
+    const original = att.attBlocks.find(block => block.kind === "ORIGINAL");
+    if (original?.mime) {
+      return { url: original.cdnUrl, mime: original.mime } as const;
     }
     return null;
   }

@@ -26,7 +26,9 @@ export type NanoBanana2LiteQuality =
 export type NanoBanana2Quality =
   GeminiImageQuality["gemini-3.1-flash-image-preview"];
 
-export type GoogleQuality = NanoBanana2Quality;
+  export type NanoBanana3Quality = GeminiImageQuality['gemini-nano-banana-3'];
+
+export type GoogleQuality = NanoBanana2Quality | NanoBanana3Quality;
 
 export interface GoogleImageSettings {
   aspectRatio: GoogleAspectRatio;
@@ -63,6 +65,7 @@ const NANO_BANANA_2_ASPECT_RATIOS = [
 ] satisfies NanoBanana2AR[];
 
 const MODEL_ASPECT_RATIOS = new Map<GeminiImgModelId, GoogleAspectRatio[]>([
+  ["gemini-nano-banana-3", NANO_BANANA_ASPECT_RATIOS],
   ["gemini-nano-banana-2.1", NANO_BANANA_2_ASPECT_RATIOS],
   ["gemini-3.1-flash-lite-image", NANO_BANANA_2_ASPECT_RATIOS],
   ["gemini-3.1-flash-image-preview", NANO_BANANA_2_ASPECT_RATIOS],
@@ -83,8 +86,15 @@ const NANO_BANANA_2_QUALITIES = [
   "2K",
   "4K"
 ] satisfies NanoBanana2Quality[];
+const NANO_BANANA_3_QUALITIES=[
+  "1K",
+  "2K",
+  "4K",
+  "8K"
+] satisfies NanoBanana3Quality[];
 
 const MODEL_QUALITIES = new Map<GeminiImgModelId, GoogleQuality[]>([
+  ["gemini-nano-banana-3", NANO_BANANA_3_QUALITIES],
   ["gemini-nano-banana-2.1", NANO_BANANA_QUALITIES],
   ["gemini-3.1-flash-lite-image", NANO_BANANA_2_LITE_QUALITIES],
   ["gemini-3.1-flash-image-preview", NANO_BANANA_2_QUALITIES],

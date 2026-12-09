@@ -1,176 +1,100 @@
 import type {
   AIChatResponseImgGenFieldsFinal,
   AIChatResponseImgGenSubFields,
-  AttachmentSingleton
+  AttachmentSingleton,
+  ImageGenOutputSingleton
 } from "@slipstream/types";
 
-function imgGenToAttachmentWorkup(
-  tt:
-    AIChatResponseImgGenSubFields[] | AIChatResponseImgGenSubFields | undefined
-):
-  | (AttachmentSingleton<true> | undefined)[]
-  | AttachmentSingleton<true>
-  | undefined {
-  if (Array.isArray(tt)) {
-    return tt?.map(t => {
-      if (!t.cdnUrl) return;
-      return {
-        ...t,
-        assetType: "IMAGE",
-        batchId: null,
+function imgGenToAttachment(t: AIChatResponseImgGenSubFields) {
+  if (!t.cdnUrl) return;
+  const id = `attachment-${t.itemId ?? t.seriesId}-${t.index}`;
+  const attBlockId = `${id}-original`;
+  const now = new Date();
+  let imageGenOutput: ImageGenOutputSingleton<true> | null;
+  if (t.imageGenOutput) {
+    const { job: _job, ...out } = t.imageGenOutput;
+    imageGenOutput = {
+      ...out,
+      attachmentId: id,
+      createdAt: now,
+      id: `image-gen-output-${t.itemId ?? t.seriesId}-${t.index}`,
+      jobId: t.jobId,
+      isPartial: true,
+      jobIndex: 0,
+      kind: t.kind,
+      seriesId: out.seriesId,
+      seriesIndex: out.seriesIndex,
+      updatedAt: now
+    };
+  } else {
+    imageGenOutput = null;
+  }
+  return {
+    id,
+    ordinal: t.index,
+    conversationId: null,
+    draftId: null,
+    batchId: null,
+    generationGroupId: t.generationGroupId,
+    seriesId: t.seriesId,
+    userId: t.userId,
+    messageId: t.requestMessageId ?? "",
+    origin: "GENERATED",
+    status: t.status,
+    uploadMethod: "GENERATED",
+    assetType: "IMAGE",
+    compatStatus: "ALIASED",
+    allBlocksDeletedAt: null,
+    createdAt: now,
+    updatedAt: now,
+    messageBlockId: null,
+    parentAttachmentId: null,
+    rootAttachmentId: null,
+    audioGenOutput: null,
+    videoGenOutput: null,
+    imageGenOutput,
+    attBlocks: [
+      {
+        id: attBlockId,
+        attachmentId: id,
+        kind: "ORIGINAL",
         bucket: t.bucket,
-        audioGenOutput: null,
-        cacheControl: t.cacheControl,
-        cdnUrl: t.cdnUrl,
-        checksumAlgo: t.checksumAlgo,
-        checksumSha256: t.checksumSha256,
-        compatCdnUrl: t.compatCdnUrl,
-        audio: null,
-        compatExt: t.compatExt,
-        id: `attachment-${t.itemId ?? t.seriesId}-${t.index}`,
-        compatKey: t.compatKey,
         key: t.key,
         versionId: t.versionId,
-        compatMime: t.compatMime,
-        compatReadyAt: t.compatReadyAt,
-        compatS3ObjectId: t.s3ObjectId,
-        s3LastModified: t.s3LastModified,
-        compatStatus: "ALIASED",
-        compatVersionId: t.versionId,
+        s3ObjectId: t.s3ObjectId,
+        region: t.region,
+        cdnUrl: t.cdnUrl,
+        filename: t.filename,
+        width: t.image?.width ?? t.width,
+        height: t.image?.height ?? t.height,
+        ext: t.ext,
+        mime: t.mime,
+        size: t.size,
+        etag: t.etag,
+        checksumAlgo: t.checksumAlgo,
+        checksum: t.checksumSha256,
+        cacheControl: t.cacheControl,
         contentDisposition: t.contentDisposition,
-        contentEncoding: t.contentEncoding,
-        messageBlockId: null,
-        conversationId: t.compatVersionId,
-        createdAt: new Date(),
-        updatedAt: new Date(),
+        s3LastModified: t.s3LastModified,
+        readyAt: now,
+        sourceUrl: t.sourceUrl,
+        uploadDuration: t.uploadDuration,
         deletedAt: null,
-        document: null,
-        image: t?.image
+        createdAt: now,
+        updatedAt: now,
+        image: t.image
           ? {
               ...t.image,
-              format: t.image?.format ?? ("png" as const),
-              createdAt: new Date(),
-              updatedAt: new Date(),
-              attachmentId: `attachment-${t.itemId ?? t.seriesId}-${t.index}`
+              id: `${id}-image`,
+              attBlockId,
+              attachmentId: id,
+              createdAt: now,
+              updatedAt: now
             }
-          : null,
-        draftId: null,
-        etag: t.etag,
-        expiresAt: t.expiresAt,
-        ext: t.ext,
-        filename: t.filename,
-        imageGenOutput: t.imageGenOutput
-          ? {
-              ...t.imageGenOutput,
-              attachmentId: `attachment-${t.itemId ?? t.seriesId}-${t.index}`,
-              createdAt: new Date(),
-              id: `image-gen-output-${t.itemId ?? t.seriesId}-${t.index}`,
-              jobId: t.jobId,
-              isPartial: true,
-              jobIndex: 0,
-              kind: t.kind,
-              seriesId: t.imageGenOutput.seriesId,
-              seriesIndex: t.imageGenOutput.seriesIndex,
-              updatedAt: new Date()
-            }
-          : null,
-        messageId: t.requestMessageId ?? "",
-        uploadMethod: "GENERATED",
-        generationGroupId: t.generationGroupId,
-        ordinal: t.index,
-        compatFilename: t.filename,
-        compatSize: t.size,
-        allBlocksDeletedAt: null,
-        parentAttachmentId: null,
-        rootAttachmentId: null,
-        originalImage: null,
-        originalDocument: null,
-        originalAudio: null,
-        video: null,
-        originalVideo: null,
-        videoGenOutput: null
-      } as AttachmentSingleton<true>;
-    });
-  } else {
-    const t = tt;
-    if (!t?.cdnUrl) return;
-    return {
-      ...t,
-      assetType: "IMAGE",
-      batchId: null,
-      bucket: t.bucket,
-      cacheControl: t.cacheControl,
-      cdnUrl: t.cdnUrl,
-      audio: null,
-      checksumAlgo: t.checksumAlgo,
-      checksumSha256: t.checksumSha256,
-      compatCdnUrl: t.compatCdnUrl,
-      compatExt: t.compatExt,
-      audioGenOutput: null,
-      id: `attachment-${t.itemId ?? t.seriesId}-${t.index}`,
-      compatKey: t.compatKey,
-      key: t.key,
-      versionId: t.versionId,
-      compatMime: t.compatMime,
-      compatReadyAt: t.compatReadyAt,
-      compatS3ObjectId: t.s3ObjectId,
-      messageBlockId: null,
-      s3LastModified: t.s3LastModified,
-      compatStatus: "ALIASED",
-      compatVersionId: t.versionId,
-      contentDisposition: t.contentDisposition,
-      contentEncoding: t.contentEncoding,
-      conversationId: t.compatVersionId,
-      createdAt: new Date(),
-      updatedAt: new Date(),
-      deletedAt: null,
-      document: null,
-      image: t?.image
-        ? {
-            ...t.image,
-            format: t.image?.format ?? ("png" as const),
-            createdAt: new Date(),
-            updatedAt: new Date(),
-            attachmentId: `attachment-${t.itemId ?? t.seriesId}-${t.index}`
-          }
-        : null,
-      draftId: null,
-      etag: t.etag,
-      expiresAt: t.expiresAt,
-      ext: t.ext,
-      filename: t.filename,
-      imageGenOutput: t.imageGenOutput
-        ? {
-            ...t.imageGenOutput,
-            attachmentId: `attachment-${t.itemId ?? t.seriesId}-${t.index}`,
-            createdAt: new Date(),
-            id: `image-gen-output-${t.itemId ?? t.seriesId}-${t.index}`,
-            jobId: t.jobId,
-            isPartial: true,
-            jobIndex: 0,
-            kind: t.kind,
-            seriesId: t.imageGenOutput.seriesId,
-            seriesIndex: t.imageGenOutput.seriesIndex,
-            updatedAt: new Date()
-          }
-        : null,
-      messageId: t.requestMessageId ?? "",
-      uploadMethod: "GENERATED",
-      generationGroupId: t.generationGroupId,
-      ordinal: t.index,
-      compatFilename: t.filename,
-      compatSize: t.size,
-      allBlocksDeletedAt: null,
-      parentAttachmentId: null,
-      rootAttachmentId: null,
-      originalImage: null,
-      originalDocument: null,
-      originalAudio: null,
-      video: null,
-      originalVideo: null,
-      videoGenOutput: null
-    } as AttachmentSingleton<true>;
-  }
+          : undefined
+      }
+    ]
+  } satisfies AttachmentSingleton<true>;
 }
 
 export function normalizeImgGenFields(
@@ -178,18 +102,10 @@ export function normalizeImgGenFields(
 ) {
   if (!r) return undefined;
   const { partialImages, activeImage, images, ...rest } = r;
-  const partialImgsNormalized = imgGenToAttachmentWorkup(partialImages) as (
-    AttachmentSingleton<true> | undefined
-  )[];
-  const imgsNormalized = imgGenToAttachmentWorkup(images) as (
-    AttachmentSingleton<true> | undefined
-  )[];
-  const activeImgNormalized = imgGenToAttachmentWorkup(activeImage) as
-    undefined | AttachmentSingleton<true>;
   return {
-    activeImage: activeImgNormalized,
-    partialImages: partialImgsNormalized,
-    images: imgsNormalized,
+    activeImage: activeImage ? imgGenToAttachment(activeImage) : undefined,
+    partialImages: partialImages?.map(t => imgGenToAttachment(t)),
+    images: images?.map(t => imgGenToAttachment(t)),
     ...rest
   };
 }

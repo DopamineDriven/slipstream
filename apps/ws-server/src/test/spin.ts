@@ -36,8 +36,7 @@ class ScriptTest extends Fs {
                 },
                 orderBy: { createdAt: "asc" },
                 include: {
-                  image: true,
-                  document: true,
+                  attBlocks: { include: { image: true, document: true } },
                   imageGenOutput: true
                 }
               }
@@ -62,7 +61,9 @@ class ScriptTest extends Fs {
           const cleanAtts = attachments.map(ttt => {
             return {
               ...ttt,
-              size: Number(ttt.size)
+              attBlocks: ttt.attBlocks.map(b => {
+                return { ...b, size: b.size ? Number(b.size) : null };
+              })
             };
           });
           return { attachments: cleanAtts, ...rest };

@@ -1,6 +1,5 @@
 import type { FromDraftIdRT } from "@/prisma/types.ts";
 import type { InferTopLevelMime } from "@/types/index.ts";
-import type { ExpandedDocSpecs, ExpandedImgSpecs } from "@d0paminedriven/fs";
 import { ModelToolDefsService } from "@/models/tool-defs.ts";
 import type { $Enums } from "@slipstream/db/node/generated/client";
 import type {
@@ -8,7 +7,6 @@ import type {
   AttachmentSingleton,
   GetModelUtilRT,
   Provider,
-  ProviderRosters,
   Repeater,
   Rm
 } from "@slipstream/types";
@@ -17,8 +15,7 @@ import { providerModelChatApi } from "@slipstream/types";
 
 export class ModelService extends ModelToolDefsService {
   constructor(
-    videoGen: VideoGenValidation,
-    public roster: ProviderRosters
+    videoGen: VideoGenValidation
   ) {
     super(videoGen);
   }
@@ -179,15 +176,14 @@ export class ModelService extends ModelToolDefsService {
         og.lastIndexOf(".") === -1 ? og : og.slice(0, og.lastIndexOf("."));
       name = `${stem}.${ext}`;
     } else {
+
       cdnUrl = blocks[0].cdnUrl;
+      const pathname = cdnUrl.slice(cdnUrl.lastIndexOf("/")+1);
+
       mime = blocks[0].mime;
       ext = blocks[0].ext ?? cdnUrl.slice(cdnUrl.lastIndexOf(".") + 1);
       size = blocks[0].size ?? 0;
-      name =
-        blocks[0].filename ??
-        this.filenameToHexExtTuple(cdnUrl, att.compatStatus, false)[0].concat(
-          ext
-        );
+      name =pathname.startsWith("att_") ? pathname : pathname.slice(14)
     }
 
     const { assetType } = att;
@@ -260,7 +256,7 @@ export class ModelService extends ModelToolDefsService {
   }
 
   public isOpenAIImgGenFacilitating(s: string) {
-    return this.roster.filterForOpenAIImgFacilitatingModel(s);
+    return this.filterForOpenAIImgFacilitatingModel(s);
   }
 
   public isOpenAINonReasoningModel(m: string) {
@@ -278,7 +274,7 @@ export class ModelService extends ModelToolDefsService {
   }
 
   public isOpenAIImgModel(m: string) {
-    return this.roster.filterForOpenAIImgModel(m);
+    return this.filterForOpenAIImgModel(m);
   }
 
   public isOpenAICodexModel(m: string) {
@@ -286,44 +282,34 @@ export class ModelService extends ModelToolDefsService {
   }
 
   public isOpenAIModel(m: string) {
-    return this.roster.filterForOpenAI(m);
+    return this.filterForOpenAI(m);
   }
 
   /**
    * 🍌 Nano Bananas Fam 🍌
    */
   public isGeminiImgModel(m: string) {
-    return this.roster.filterForGeminiImgModels(m)
+    return this.filterForGeminiImgModels(m)
   }
 
   public isGeminiVideoModel(m: string) {
-  return this.roster.filterForGeminiVideoGenModels(m)
-  }
-
-  public isGeminiDeepResearchModel(m: string) {
-    return (
-      m === "deep-research-max-preview-04-2026" ||
-      m === "deep-research-preview-04-2026"
-    );
+  return this.filterForGeminiVideoGenModels(m)
   }
 
   public isGeminiLyriaModel(m: string) {
-    return this.roster.filterForGeminiAudioGenModels(m);
+    return this.filterForGeminiAudioGenModels(m);
   }
 
-  public isGemini4Model(m: string) {
-    return this.roster.filterForGeminiGen4Models(m);
-  }
   public isGeminiModel(m: string) {
-    return this.roster.filterForGemini(m);
+    return this.filterForGemini(m);
   }
 
   public isGrokImgModel(m: string) {
-    return this.roster.filterForGrokImgModel(m)
+    return this.filterForGrokImgModel(m)
   }
 
   public isGrokVideoModel(m: string) {
-    return this.roster.filterForGrokVideoGenModel(m);
+    return this.filterForGrokVideoGenModel(m);
   }
 
   public isGrokMultiAgentModel(m: string) {
@@ -334,7 +320,7 @@ export class ModelService extends ModelToolDefsService {
   }
 
   public isGrokImgFacilitatingModel(m: string) {
-    return this.roster.filterForGrokImgGenFacilitatingModel(m);
+    return this.filterForGrokImgGenFacilitatingModel(m);
   }
 
   public isGrokImgCapableModel(m: string) {
@@ -352,7 +338,7 @@ export class ModelService extends ModelToolDefsService {
   }
 
   public isGrokModel(m: string) {
-    return this.roster.filterForGrok(m);
+    return this.filterForGrok(m);
   }
   public isAnthropicAdaptiveModel(mod: string) {
     return (
@@ -377,30 +363,25 @@ export class ModelService extends ModelToolDefsService {
     );
   }
   public isAnthropicModel(m: string) {
-    return this.roster.filterForAnthropic(m);
+    return this.filterForAnthropic(m);
   }
 
   public isMetaImgModel(m: string) {
-    return this.roster.filterForMetaImgGenModel(m);
+    return this.filterForMetaImgGenModel(m);
   }
 
   public isMetaModel(m: string) {
-    return this.roster.filterForMeta(m);
+    return this.filterForMeta(m);
   }
 
   public isV0Model(m: string) {
-    return this.roster.filterForVercel(m);
+    return this.filterForVercel(m);
   }
   public isMistralReasoningModel(m: string) {
-    return (
-      m === "mistral-large-4" ||
-      m === "mistral-small-latest" ||
-      m === "mistral-medium-3" ||
-      m === "mistral-medium-3.5"
-    );
+    return this.filterForMistral(m);
   }
   public isMistralModel(m: string) {
-    return this.roster.filterForMistral(m);
+    return this.filterForMistral(m);
   }
 
   public isCohereReasoningModel(m: string) {
@@ -410,31 +391,31 @@ export class ModelService extends ModelToolDefsService {
   }
 
   public isCohereModel(m: string) {
-    return this.roster.filterForCohere(m);
+    return this.filterForCohere(m);
   }
 
   public isKimiModel(m: string) {
-    return this.roster.filterForMoonshotAI(m);
+    return this.filterForMoonshotAI(m);
   }
 
   public isDeepSeekModel(m: string) {
-    return this.roster.filterForDeepseek(m);
+    return this.filterForDeepseek(m);
   }
 
   public isZaiModel(m: string) {
-    return this.roster.filterForZai(m);
+    return this.filterForZai(m);
   }
 
   public isQwenModel(m: string) {
-    return this.roster.filterForAlibaba(m);
+    return this.filterForAlibaba(m);
   }
 
   public isMinimaxModel(m: string) {
-    return this.roster.filterForMinimax(m);
+    return this.filterForMinimax(m);
   }
 
   public isSakanaModel(m: string) {
-    return this.roster.filterForSakana(m);
+    return this.filterForSakana(m);
   }
 
   public concatBytes(arrays: Uint8Array[]) {
@@ -671,160 +652,6 @@ export class ModelService extends ModelToolDefsService {
           : mimeType.startsWith("video/")
             ? ("VIDEO" as const)
             : ("UNKNOWN" as const);
-  }
-
-  public handleAssetMetadata(specs: ExpandedDocSpecs | ExpandedImgSpecs): {
-    type: "DOCUMENT" | "IMAGE";
-    doc:
-      | {
-          author: string | undefined;
-          encoding: string | undefined;
-          format: string;
-          isEncrypted: boolean | undefined;
-          isSearchable: boolean | undefined;
-          keywords: string[] | undefined;
-          language: string | undefined;
-          lineCount: number | undefined;
-          isLinearized: boolean | undefined;
-          pageCount: number | undefined;
-          pdfVersion: string | undefined;
-          subject: string | undefined;
-          textPreview: string | undefined;
-          title: undefined;
-          wordCount: number | undefined;
-        }
-      | undefined;
-    img:
-      | {
-          animated: boolean;
-          aspectRatio: number;
-          cameraMake: null;
-          cameraModel: null;
-          colorSpace:
-            | "unknown"
-            | "srgb"
-            | "display_p3"
-            | "adobe_rgb"
-            | "prophoto_rgb"
-            | "rec2020"
-            | "rec709"
-            | "cmyk"
-            | "lab"
-            | "xyz"
-            | "gray";
-          colorModel: $Enums.ColorModel | null;
-          dominantColorHex: null;
-          exifDateTimeOriginal: Date | null;
-          format:
-            | "apng"
-            | "png"
-            | "jpeg"
-            | "gif"
-            | "bmp"
-            | "webp"
-            | "avif"
-            | "heic"
-            | "svg"
-            | "ico"
-            | "tiff"
-            | undefined;
-          frames: number;
-          gpsLat: null;
-          gpsLon: null;
-          hasAlpha: boolean;
-          height: number;
-          width: number;
-          iccProfile: string | null;
-          lensModel: null;
-          orientation: number | null;
-        }
-      | undefined;
-  } {
-    return {
-      type: specs.type,
-      doc:
-        specs.type === "DOCUMENT"
-          ? {
-              author: specs.author ?? undefined,
-              encoding: specs.encoding ?? undefined,
-              format: specs.format ?? "application/pdf",
-              isEncrypted: specs.isEncrypted ?? undefined,
-              isSearchable: specs.isSearchable ?? undefined,
-              isLinearized: specs.isLinearized ?? undefined,
-              keywords: specs.keywords ?? undefined,
-              language: specs.language ?? undefined,
-              lineCount: specs.lineCount ?? undefined,
-              pageCount: specs.pageCount ?? undefined,
-              pdfVersion: specs.pdfVersion ?? undefined,
-              subject: specs.subject ?? undefined,
-              textPreview: specs.textPreview ?? undefined,
-              title: undefined,
-              wordCount: specs.wordCount ?? undefined
-            }
-          : undefined,
-      img:
-        specs.type === "IMAGE"
-          ? {
-              animated: specs.animated,
-              aspectRatio: specs.aspectRatio,
-              cameraMake: null,
-              cameraModel: null,
-              colorModel:
-                specs.colorModel === "grayscale-alpha"
-                  ? "grayscale_alpha"
-                  : specs.colorModel,
-              colorSpace: specs.colorSpace ?? null,
-              dominantColorHex: null,
-              exifDateTimeOriginal: specs.exifDateTimeOriginal
-                ? new Date(specs.exifDateTimeOriginal)
-                : null,
-              format: specs.format !== "unknown" ? specs.format : "jpeg",
-              frames: specs.animated === true ? specs.frames : 1,
-              gpsLat: null,
-              gpsLon: null,
-              hasAlpha: specs.hasAlpha ?? false,
-              height: specs.height,
-              width: specs.width,
-              iccProfile: specs.iccProfile,
-              lensModel: null,
-              orientation: specs.orientation
-            }
-          : undefined
-    };
-  }
-
-  public formatProvider(provider?: Provider) {
-    switch (provider) {
-      case "anthropic":
-        return "Anthropic";
-      case "gemini":
-        return "Gemini";
-      case "grok":
-        return "Grok";
-      case "meta":
-        return "Meta";
-      case "vercel":
-        return "Vercel";
-      case "mistral":
-        return "Mistral";
-      case "alibaba":
-        return "Alibaba";
-      case "cohere":
-        return "Cohere";
-      case "deepseek":
-        return "DeepSeek";
-      case "minimax":
-        return "MiniMax";
-      case "moonshotai":
-        return "Moonshotai";
-      case "sakana":
-        return "Sakana";
-      case "zai":
-        return "Zai";
-      case "openai":
-      default:
-        return "OpenAI";
-    }
   }
   public safeErrMsg(err: unknown) {
     if (err instanceof Error) {

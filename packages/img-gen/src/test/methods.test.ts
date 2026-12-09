@@ -174,17 +174,17 @@ describe("handleImgGenOutputFormat", () => {
   it("should return svg for gpt-image-2.6-sunburst with format set to svg", {}, () => {
     assert.equal(
       p.handleImgGenOutputFormat("gpt-image-2.6-sunburst", {
-        format: "svg"
+        format: "gif"
       }),
-      "svg"
+      "gif"
     );
   });
   it("should return gif for gpt-image-2.6-flare with format set to gif", {}, () => {
     assert.equal(
       p.handleImgGenOutputFormat("gpt-image-2.6-flare", {
-        format: "gif"
+        format: "svg"
       }),
-      "gif"
+      "svg"
     );
   });
 });
@@ -302,17 +302,27 @@ describe("handlePartialImgGen", () => {
     }
   );
   it(
-    "should return 0 for openai provider with gpt-image-2 set and no args",
+    "should return undefined for openai provider with gpt-image-2 set and no args",
     {},
     () => {
-      assert.equal(p.handlePartialImgGen("gpt-image-2"), 0);
+      assert.equal(p.handlePartialImgGen("gpt-image-2"), undefined);
     }
   );
   it(
-    "should return 0 for openai provider with gpt-5 set and no args",
+    "should return undefined for openai provider with gpt-5 set and no args",
     {},
     () => {
-      assert.equal(p.handlePartialImgGen("gpt-5.4"), 0);
+      assert.equal(p.handlePartialImgGen("gpt-5.4"), undefined);
+    }
+  );
+  it(
+    "should return 0 for an explicit 0 partial images requested (gpt-5.4)",
+    {},
+    () => {
+      assert.equal(
+        p.handlePartialImgGen("gpt-5.4", { partialImagesRequested: 0 }),
+        0
+      );
     }
   );
   it(

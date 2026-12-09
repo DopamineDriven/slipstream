@@ -24,7 +24,7 @@ import {
 import type { $Enums } from "@slipstream/db/node/generated/client";
 import type { EnhancedRedisPubSub } from "@slipstream/redis-service";
 import type { EventTypeMap } from "@slipstream/types";
-import { isLocalToolName } from "@slipstream/types";
+
 
 export class KimiService extends KimiMemoryService {
   constructor(
@@ -53,7 +53,7 @@ export class KimiService extends KimiMemoryService {
     userMsgId,
     userId,
     hasUserStoreDocs,
-    model,
+    model: m,
     systemPrompt,
     temperature,
     title,
@@ -61,7 +61,7 @@ export class KimiService extends KimiMemoryService {
     localTools
   }: ProviderChatRequestEntity) {
     const provider = "moonshotai" as const;
-
+    const model = this.handleKimiModel(m);
     // Local read-only tool bridge — capability advertised by the CLI on
     // this exact turn; absent means zero local definitions attached.
     // turnId mints once per ATTEMPT; the controller is the future
@@ -76,7 +76,7 @@ export class KimiService extends KimiMemoryService {
           }
         : undefined;
     const localToolNames = localToolTurn
-      ? [...localToolTurn.advertised].filter(isLocalToolName)
+      ? [...localToolTurn.advertised].filter(m => this.prisma.isLocalToolName(m))
       : [];
     if (localToolTurn) {
       this.logger.info(
@@ -430,7 +430,7 @@ export class KimiService extends KimiMemoryService {
         // const-local (not property) so the narrowing survives the async IIFE
         const toolName = toolCall.function.name;
         if (
-          isLocalToolName(toolName) &&
+          this.prisma.isLocalToolName(toolName) &&
           localToolTurn?.advertised.has(toolName)
         ) {
           let input: unknown = {};

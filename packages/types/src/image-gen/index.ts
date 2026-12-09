@@ -217,6 +217,9 @@ export type AIChatRequestImgGenFields = {
    * Default: true
    */
   enhancePrompt?: boolean;
+
+  complexity?: "low" | "medium" |"high";
+  task?: "svg_layering" | "upscale";
 };
 
 export type AIChatResponseImgGenFields = {
@@ -390,11 +393,21 @@ export type AIChatResponseImgGenSubFields = {
   deletedAt: Date | null;
   image: Rm<
     ImageSingleton,
-    "attachmentId" | "createdAt" | "updatedAt" | "id" | "attBlockId" | "attBlock"
+    | "attachmentId"
+    | "createdAt"
+    | "updatedAt"
+    | "id"
+    | "attBlockId"
+    | "attBlock"
   > | null;
   document: Rm<
     DocumentSingleton,
-    "attachmentId" | "createdAt" | "updatedAt" | "id" | "attBlock" | "attBlockId"
+    | "attachmentId"
+    | "createdAt"
+    | "updatedAt"
+    | "id"
+    | "attBlock"
+    | "attBlockId"
   > | null;
   imageGenOutput: Rm<
     ImageGenOutputSingleton,

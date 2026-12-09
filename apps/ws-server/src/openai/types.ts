@@ -1,5 +1,5 @@
 import type { S3FinalizePayload } from "@/types/index.ts";
-import type { ExpandedImgSpecs } from "@d0paminedriven/fs";
+import type { Specs} from "@d0paminedriven/mimedown";
 import type { OpenAI } from "openai";
 import type {
   ImgMetadataEntity,
@@ -63,7 +63,7 @@ export type ImageGenPartialArr = [
   string | undefined, // jobId
   string | undefined, // revised_prompt
   S3FinalizePayload,
-  ExpandedImgSpecs
+  Specs
 ];
 
 export type ImgGenResProps = {
@@ -115,3 +115,5 @@ export type OpenAIInputItemUnion =
   | OpenAI.Responses.ResponseInputText;
 
 export type OpenAIResponsesInputRecord = UTR<OpenAIInputItemUnion, "type">;
+
+

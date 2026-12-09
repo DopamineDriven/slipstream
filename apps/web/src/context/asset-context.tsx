@@ -291,8 +291,7 @@ export function AssetProvider({
             mime: a.mime,
             size: a.size,
             width: a.width,
-            height: a.height,
-            metadata: a.metadata ? { ...a.metadata } : undefined
+            height: a.height
           } satisfies EventTypeMap["asset_paste"]);
         } else {
           sendEvent("asset_attached", {
@@ -304,8 +303,7 @@ export function AssetProvider({
             mime: a.mime,
             size: a.size,
             width: a.width,
-            height: a.height,
-            metadata: a.metadata ? { ...a.metadata } : undefined
+            height: a.height
           } satisfies EventTypeMap["asset_attached"]);
         }
       });

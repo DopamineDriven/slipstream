@@ -32,7 +32,11 @@ export class KimiWorkupService {
         { msgPrefix: "[Kimi] " }
       );
   }
-
+  protected handleKimiModel(m: string | undefined) {
+    if (!m || !this.prisma.filterForMoonshotAI(m))
+      return "kimi-k3" as const;
+    else return m;
+  }
   protected async *stream(
     model = "kimi-k3" satisfies KimiModelIdUnion,
     messages: readonly KimiRequestMessage[],
@@ -44,6 +48,7 @@ export class KimiWorkupService {
       tools?: readonly (KimiFunctionTool | KimiLocalToolFunctionTool)[];
     }
   ): AsyncGenerator<KimiChatCompletionsRes, void, unknown> {
+    const m = this.handleKimiModel(model);
     const key = apiKey ?? this.apiKey;
 
     const response = await fetch(this.baseUrl, {
@@ -53,7 +58,7 @@ export class KimiWorkupService {
         "Content-Type": "application/json"
       },
       body: JSON.stringify({
-        model: `moonshotai/${model}`,
+        model: `moonshotai/${m}` as const,
         messages,
         stream: true,
         tools: options?.tools,

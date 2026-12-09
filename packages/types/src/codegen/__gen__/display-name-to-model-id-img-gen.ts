@@ -38,6 +38,7 @@ export const displayNameToModelIdImgGen = {
     "GPT-Image-2": "gpt-image-2"
   },
   gemini: {
+    "Nano Banana 3": "gemini-nano-banana-3",
     "Nano Banana 2.1": "gemini-nano-banana-2.1",
     "Nano Banana 2 Lite": "gemini-3.1-flash-lite-image",
     "Nano Banana 2": "gemini-3.1-flash-image-preview",
