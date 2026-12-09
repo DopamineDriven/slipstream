@@ -4,7 +4,6 @@ import type {
   CliConfigDTO,
   CliConfigSingleton,
   Provider,
-  ProviderRosters
 } from "@slipstream/types";
 import type { VideoGenValidation } from "@slipstream/video-gen";
 import { modelIdsByProvider } from "@slipstream/types";
@@ -36,10 +35,9 @@ export class PrismaCliConfigService extends PrismaConvoListService {
     extractor: ExtractService,
     logger: LoggerService,
     videoGen: VideoGenValidation,
-    roster: ProviderRosters,
     isProd: boolean
   ) {
-    super(prisma, extractor, logger, videoGen, roster, isProd);
+    super(prisma, extractor, logger, videoGen, isProd);
   }
 
   protected cliConfigRegistry = new Map<string, CliConfigSingleton>();

@@ -1,30 +1,44 @@
-import type { PrismaDbService } from "@slipstream/db/factory";
-import type {
-  $Enums,
-  Attachment,
-  AudioMetadata,
-  DocumentMetadata,
-  ImageMetadata,
-  VideoMetadata
-} from "@slipstream/db/node/generated/client";
-import type {
-  AttachmentSingleton,
-  CTR,
-  ProviderRosters,
-  Rm,
-  RTC,
-  XOR
-} from "@slipstream/types";
-import type { VideoGenValidation } from "@slipstream/video-gen";
 import type { ExtractService } from "@/extract/index.ts";
 import type { LoggerService } from "@/logger/index.ts";
-import type {
-  UpdateAttachment,
-  UpdateAttachmentCompatProps,
-  UpdateAttachmentMetadata
-} from "@/types/index.ts";
-import type { ExpandedDocSpecs } from "@d0paminedriven/fs";
+import type { UpdateAttachmentCompatProps } from "@/types/index.ts";
 import { PrismaUserStoreService } from "@/prisma/user-store.ts";
+import type { PrismaDbService } from "@slipstream/db/factory";
+import type { $Enums } from "@slipstream/db/node/generated/client";
+import type {
+  AttachmentUncheckedUpdateInput,
+  AudioCreateWithoutAttBlockInput,
+  DocumentCreateWithoutAttBlockInput,
+  ImageCreateWithoutAttBlockInput,
+  VideoCreateWithoutAttBlockInput
+} from "@slipstream/db/node/generated/models";
+import type {
+  AttachmentBlockSingleton,
+  AttachmentSingleton,
+  AudioSingleton,
+  DocumentSingleton,
+  ImageSingleton,
+  Rm,
+  VideoSingleton
+} from "@slipstream/types";
+import type { VideoGenValidation } from "@slipstream/video-gen";
+
+export type RangedSpecsRead = Awaited<ReturnType<ExtractService["specs"]>>;
+
+export interface CreateAssetDraftProps {
+  assetType: $Enums.AssetType;
+  batchId: string | null;
+  draftId: string | null;
+  generationGroupId: string | null;
+  conversationId: string | null;
+  userId: string;
+  seriesId: string | null;
+  status: $Enums.AssetStatus;
+  uploadMethod: $Enums.UploadMethod;
+  origin: $Enums.AssetOrigin;
+  ordinal: number;
+  compatStatus: $Enums.CompatStatus | null;
+  allBlocksDeletedAt: Date | null;
+}
 
 export class PrismaAttachmentService extends PrismaUserStoreService {
   constructor(
@@ -32,229 +46,374 @@ export class PrismaAttachmentService extends PrismaUserStoreService {
     extractor: ExtractService,
     logger: LoggerService,
     videoGen: VideoGenValidation,
-    roster: ProviderRosters,
     isProd: boolean
   ) {
-    super(prisma, extractor, logger, videoGen, roster, isProd);
+    super(prisma, extractor, logger, videoGen, isProd);
   }
 
-  async createAttachment({
-    conversationId,
-    ...data
-  }: Rm<
-    RTC<Attachment>,
-    "cdnUrl" | "checksumAlgo" | "userId" | "bucket" | "key"
-  > & {
-    key: string;
-    bucket: string;
-    userId: string;
-    cdnUrl?: string;
-    checksumAlgo?: $Enums.ChecksumAlgo;
-  } & XOR<
-      XOR<{ image?: ImageMetadata }, { document?: DocumentMetadata }>,
-      XOR<{ audio?: AudioMetadata }, { video?: VideoMetadata }>
-    >) {
-    const assetType = data.assetType ?? "UNKNOWN";
-    const extension = data.ext;
-    if (
-      assetType === "IMAGE" &&
-      data.ext &&
-      this.isImageExtDb(data.ext) &&
-      data.cdnUrl &&
-      data.image
-    ) {
-      const { image } = data;
-      const createImg = {
-        create: {
-          ...image,
-          format: data.ext,
-          aspectRatio: image.width / image?.height,
-          width: image.width,
-          height: image.height
-        }
+  public async handleSpecs(cdnUrl: string) {
+    return this.specsWorkup(await this.extractor.specs(cdnUrl), cdnUrl);
+  }
+
+  public specsWorkup(rt: RangedSpecsRead, cdnUrl: string) {
+    if (!rt) return null;
+    if (!rt?.ok) return null;
+    if (rt.specs.facts.type === "image") {
+      const i = rt.specs.facts.image;
+      return {
+        image: {
+          isAnimated: i.animated,
+          aspectRatio: i.aspectRatio,
+          cameraMake: i.cameraMake,
+          cameraModel: i.cameraModel,
+          colorModel: i.colorModel,
+          colorSpace: i.colorSpace,
+          dominantColorHex: null,
+          exifDateTimeOriginal: i.exifDateTimeOriginal
+            ? new Date(i.exifDateTimeOriginal)
+            : null,
+          format:
+            rt.specs.ext === "jpg"
+              ? "jpeg"
+              : rt.specs.ext === "heif"
+                ? "heic"
+                : rt.specs.ext,
+          frames: i.frames,
+          gpsLat: i.gpsLat,
+          gpsLon: i.gpsLon,
+          hasAlpha: i.hasAlpha,
+          height: i.height,
+          width: i.width,
+          iccProfile: i.iccProfile,
+          cdnUrl: cdnUrl,
+          lensModel: i.lensModel,
+          orientation: i.orientation,
+          type: "IMAGE"
+        } satisfies Rm<
+          ImageSingleton<true>,
+          | "attachmentId"
+          | "createdAt"
+          | "updatedAt"
+          | "id"
+          | "attBlockId"
+          | "attBlock"
+        > & { type: "IMAGE" }
       } as const;
-      return await this.prismaClient.attachment.create({
-        include: { originalImage: true },
-        data: {
-          ...data,
-          assetType,
-          ext: extension,
-          conversationId: this.convoId(conversationId),
-          originalImage: createImg,
-          image: data.compatStatus === "ALIASED" ? createImg : undefined
-        }
-      });
-    } else if (assetType === "DOCUMENT" && data.document) {
-      const { document, image: _image } = data;
-      const docCreate = {
-        create: {
-          ...document
-        }
+    } else if (rt.specs.facts.type === "document") {
+      const d = rt.specs.facts.document;
+
+      return {
+        document: {
+          annotCount: d.annotCount ?? 0,
+          author: d.author,
+          encoding: null,
+          format: rt.specs.ext,
+          imageCount: d.imageCount ?? 0,
+          isEncrypted:
+            d.detail.type === "pdf"
+              ? (d.detail.pdf.isEncrypted ?? false)
+              : false,
+          isLinearized:
+            d.detail.type === "pdf"
+              ? (d.detail.pdf.isLinearized ?? false)
+              : false,
+          isSearchable:
+            d.detail.type === "pdf"
+              ? (d.detail.pdf.isSearchable ?? false)
+              : false,
+          keywords: d.keywords,
+          language: d.language,
+          lineCount: null,
+          pageCount: d.pageCount,
+          pageHeight: d.pageHeight,
+          pageWidth: d.pageWidth,
+          pageSizeUniform: d.pageSizeUniform,
+          paperSize:
+            d.paperSize && this.filterForDocumentPaperSize(d.paperSize)
+              ? d.paperSize
+              : "UNKNOWN",
+          pdfVersion: d.detail.type === "pdf" ? d.detail.pdf.version : null,
+          subject: d.subject,
+          textPreview: d.textPreview,
+          title: d.title,
+          wordCount: d.wordCount,
+          cdnUrl,
+          type: "DOCUMENT"
+        } satisfies Rm<
+          DocumentSingleton<true>,
+          | "attachmentId"
+          | "createdAt"
+          | "updatedAt"
+          | "attBlock"
+          | "attBlockId"
+          | "id"
+        > & { type: "DOCUMENT" }
       } as const;
-      return await this.prismaClient.attachment.create({
-        data: {
-          ...data,
-          assetType,
-          conversationId: this.convoId(conversationId),
-          originalDocument: docCreate,
-          document: data.compatStatus === "ALIASED" ? docCreate : undefined
-        }
-      });
-    } else if (assetType === "AUDIO" && data.audio) {
-      const { audio, video: _video, document: _document, image: _image } = data;
-      const audioCreate = {
-        create: {
-          ...audio
-        }
+    } else if (rt.specs.facts.type === "audio") {
+      const a = rt.specs.facts.audio;
+      return {
+        audio: {
+          type: "AUDIO",
+          album: a.album,
+          artist: a.artist,
+          bitrate: a.bitrateKbps,
+          channels: a.channels,
+          codec: a.codec,
+          duration: a.durationMs ?? 0,
+          format: rt.specs.ext,
+          genre: a.genre,
+          sampleRate: a.sampleRate,
+          cdnUrl,
+          title: a.title,
+          year: a.year,
+          waveformPeaks: a.sound.ok
+            ? a.sound.envelope.map(
+                p => Math.round(Math.min(1, Math.max(0, p)) * 100_000) / 1000
+              )
+            : [0]
+        } satisfies Rm<
+          AudioSingleton<true>,
+          | "attachmentId"
+          | "createdAt"
+          | "updatedAt"
+          | "id"
+          | "poster"
+          | "posterId"
+          | "attBlockId"
+        > & { type: "AUDIO" }
       } as const;
-      return await this.prismaClient.attachment.create({
-        data: {
-          ...data,
-          assetType,
-          conversationId: this.convoId(conversationId),
-          originalAudio: audioCreate,
-          audio: data.compatStatus === "ALIASED" ? audioCreate : undefined
-        }
-      });
-    } else if (assetType === "VIDEO" && data.video) {
-      const { video, audio: _audio, document: _document, image: _image } = data;
-      const videoCreate = {
-        create: {
-          ...video
-        }
+    } else if (rt.specs.facts.type === "video") {
+      const v = rt.specs.facts.video;
+      
+      return {
+        video: {
+          type: "VIDEO",
+          aspectRatio: v.aspectRatio,
+          bitrate: v.bitrateKbps,
+          codec: v.codec,
+          duration: v.durationMs ?? 0,
+          format: rt.specs.ext,
+          frameRate: v.frameRate,
+          hasAudio: v.hasAudio,
+          height: v.height,
+          keyframeTimes: v.keyframeTimesMs,
+          orientation: null,
+          resolution: v.resolution,
+          rotation: v.rotation,
+          thumbnailCount: null,
+          cdnUrl,
+          waveformPeaks: v.sound.ok
+            ? v.sound.envelope.map(
+                p => Math.round(Math.min(1, Math.max(0, p)) * 100_000) / 1000
+              )
+            : [0],
+          width: v.width
+        } satisfies Rm<
+          VideoSingleton<true>,
+          | "attachmentId"
+          | "createdAt"
+          | "updatedAt"
+          | "id"
+          | "posterId"
+          | "poster"
+          | "attBlock"
+          | "attBlockId"
+        > & { type: "VIDEO" }
       } as const;
-      return await this.prismaClient.attachment.create({
-        data: {
-          ...data,
-          assetType,
-          conversationId: this.convoId(conversationId),
-          video: data.compatStatus === "ALIASED" ? videoCreate : undefined,
-          originalVideo: videoCreate
-        }
-      });
     } else {
-      return await this.prismaClient.attachment.create({
-        data: {
-          ...data,
-          originalAudio: undefined,
-          originalDocument: undefined,
-          originalImage: undefined,
-          originalVideo: undefined,
-          document: undefined,
-          image: undefined,
-          video: undefined,
-          audio: undefined,
-          conversationId: this.convoId(conversationId)
-        }
-      });
+      return { unknown: { type: "UNKNOWN" } } as const;
     }
+  }
+  async createAttachment(data: CreateAssetDraftProps) {
+    return await this.prismaClient.attachment.create({
+      data: {
+        ...data,
+        conversationId: this.convoId(data.conversationId)
+      }
+    });
   }
 
   /**
    * Update an attachment record
    */
-  async updateAttachment({
-    metadata,
-    ...att
-  }: {
-    data: UpdateAttachment;
-    metadata?: UpdateAttachmentMetadata;
-  }) {
-    const { data } = att;
+  async updateAttachment(
+    {
+      attBlocks,
+      ...att
+    }: Rm<AttachmentSingleton<true>, "attBlocks"> & {
+      attBlocks: Rm<
+        AttachmentBlockSingleton<true>,
+        "id" | "createdAt" | "updatedAt"
+      >[];
+    },
+    rt: RangedSpecsRead
+  ) {
+    const [a] = attBlocks;
+    if (!a) throw new Error("updateAttachment needs the block it creates.");
 
-    const { conversationId, ...rest } = data;
+    const {
+      assetType,
+      userId,
+      batchId,
+      draftId,
+      generationGroupId,
+      conversationId,
+      seriesId,
+      status,
+      uploadMethod,
+      origin,
+      ordinal,
+      compatStatus,
+      allBlocksDeletedAt
+    } = att;
+    const spec = this.specsWorkup(rt, a.cdnUrl);
+    let image: ImageCreateWithoutAttBlockInput | null;
+    let document: DocumentCreateWithoutAttBlockInput | null;
+    let video: VideoCreateWithoutAttBlockInput | null;
+    let audio: AudioCreateWithoutAttBlockInput | null;
+    let type: $Enums.AssetType;
+    let width: number | null;
+    let height: number | null;
+    if (spec?.image) {
+      const { type: _t, ...rest } = spec.image;
+      const turned =
+        rest.orientation !== null &&
+        rest.orientation >= 5 &&
+        rest.orientation <= 8;
+      image = rest;
+      document = null;
+      audio = null;
+      video = null;
+      type = "IMAGE";
+      width = turned ? rest.height : rest.width;
+      height = turned ? rest.width : rest.height;
+    } else if (spec?.audio) {
+      const { type: _t, ...rest } = spec.audio;
+      audio = rest;
+      video = null;
+      document = null;
+      image = null;
+      type = "AUDIO";
+      width = a.width;
+      height = a.height;
+    } else if (spec?.document) {
+      const { type: _t, ...rest } = spec.document;
+      document = rest;
+      audio = null;
+      video = null;
+      image = null;
+      type = "DOCUMENT";
+      width = a.width;
+      height = a.height;
+    } else if (spec?.video) {
+      const { type: _t, ...rest } = spec.video;
+      video = rest;
+      document = null;
+      image = null;
+      audio = null;
+      type = "VIDEO";
+      width = a.width;
+      height = a.height;
+    } else {
+      video = null;
+      document = null;
+      image = null;
+      audio = null;
+      type = assetType;
+      width = a.width;
+      height = a.height;
+    }
 
-    // nested metadata inputs are `...WithoutAttachment` shapes — the relation
-    // scoping supplies the FK, so `attachmentId` must be stripped before the
-    // upsert spreads (Prisma rejects it there as an unknown argument, even
-    // though the singleton types carry it)
-    const imgMeta =
-      metadata?.type === "IMAGE" && metadata.img
-        ? (({ attachmentId: _fk, ...m }) => m)(metadata.img)
-        : undefined;
-    const docMeta =
-      metadata?.type === "DOCUMENT" && metadata.doc
-        ? (({ attachmentId: _fk, ...m }) => m)(metadata.doc)
-        : undefined;
-    const audioMeta =
-      metadata?.type === "AUDIO" && metadata.audio
-        ? (({ attachmentId: _fk, ...m }) => m)(metadata.audio)
-        : undefined;
-    const videoMeta =
-      metadata?.type === "VIDEO" && metadata.video
-        ? (({ attachmentId: _fk, ...m }) => m)(metadata.video)
-        : undefined;
-
-    return await this.prismaClient.attachment.update({
+    const row = await this.prismaClient.attachment.update({
       where: {
-        id: rest.id
+        id: att.id
       },
       include: {
-        image: true,
-        document: true,
-        audio: true,
-        video: true,
-        videoGenOutput: true
+        ...this.attachmentInclude
       },
       data: {
-        ...rest,
-        image: imgMeta
-          ? {
-              upsert: {
-                where: { attachmentId: rest.id },
-                create: { ...imgMeta },
-                update: { ...imgMeta }
-              }
-            }
-          : undefined,
-        document: docMeta
-          ? {
-              upsert: {
-                where: { attachmentId: rest.id },
-                create: { ...docMeta },
-                update: { ...docMeta }
-              }
-            }
-          : undefined,
-        audio: audioMeta
-          ? {
-              upsert: {
-                where: { attachmentId: rest.id },
-                create: { ...audioMeta },
-                update: { ...audioMeta }
-              }
-            }
-          : undefined,
-        video: videoMeta
-          ? {
-              upsert: {
-                where: { attachmentId: rest.id },
-                create: { ...videoMeta },
-                update: { ...videoMeta }
-              }
-            }
-          : undefined,
-        conversationId: this.convoId(conversationId)
-      }
+        assetType: type,
+        batchId,
+        draftId,
+        generationGroupId,
+        userId,
+        seriesId,
+        status,
+        uploadMethod,
+        origin,
+        ordinal,
+        compatStatus,
+        allBlocksDeletedAt,
+        conversationId: this.convoId(conversationId),
+        attBlocks: {
+          create: {
+            bucket: a.bucket,
+            cdnUrl: a.cdnUrl,
+            key: a.key,
+            kind: a.kind,
+            cacheControl: a.cacheControl,
+            checksum: a.checksum,
+            checksumAlgo: a.checksumAlgo,
+            contentDisposition: a.contentDisposition,
+            etag: a.etag,
+            region: a.region,
+            mime: a.mime,
+            filename: a.filename,
+            ext: a.ext,
+            readyAt: a.readyAt,
+            s3ObjectId: a.s3ObjectId,
+            s3LastModified: a.s3LastModified,
+            versionId: a.versionId,
+            sourceUrl: a.sourceUrl,
+            size: a.size,
+            uploadDuration: a.uploadDuration,
+            width,
+            height,
+            image: image
+              ? { create: { ...image, attachmentId: att.id } }
+              : undefined,
+            document: document
+              ? { create: { ...document, attachmentId: att.id } }
+              : undefined,
+            audio: audio
+              ? { create: { ...audio, attachmentId: att.id } }
+              : undefined,
+            video: video
+              ? { create: { ...video, attachmentId: att.id } }
+              : undefined
+          }
+        }
+      } satisfies AttachmentUncheckedUpdateInput
     });
+    const blocks = row.attBlocks.map(tt => {
+      return {
+        ...tt,
+        size: tt.size ? Number(tt.size) : null,
+        video: tt.video
+          ? { ...tt.video, poster: tt.video.poster ?? undefined }
+          : undefined,
+        audio: tt.audio
+          ? { ...tt.audio, poster: tt.audio.poster ?? undefined }
+          : undefined,
+        image: tt.image ?? undefined,
+        document: tt.document ?? undefined
+      };
+    }) satisfies AttachmentBlockSingleton<true>[];
+    return {
+      ...row,
+      attBlocks: blocks,
+      inlineImageGenOutput: row.inlineImageGenOutput ?? undefined,
+      messageBlock: row.messageBlock ?? undefined
+    } satisfies AttachmentSingleton<true>;
   }
 
   /**
    * Get attachment by ID
    * [string,string,string] -> [bucket, key, versionId]
    */
-  async getAttachment(
-    props: XOR<[string, string, string], string>
-  ): Promise<Attachment | null> {
-    if (!Array.isArray(props)) {
-      return await this.prismaClient.attachment.findUnique({
-        where: { id: props }
-      });
-    }
-    return await this.prismaClient.attachment.findUnique({
-      where: {
-        s3ObjectId: `s3://${props[0]}/${props[1]}#${props[2] ?? "nov"}`
-      }
+  async getAttachment(props: string) {
+    return await this.prismaClient.attachment.findUniqueOrThrow({
+      where: { id: props }
     });
   }
 
@@ -281,41 +440,41 @@ export class PrismaAttachmentService extends PrismaUserStoreService {
   /**
    * Hard delete old soft-deleted attachments (cleanup job)
    */
-  async purgeDeletedAttachments(daysOld = 30): Promise<number> {
-    const cutoffDate = new Date();
-    cutoffDate.setDate(cutoffDate.getDate() - daysOld);
-    const result = await this.prismaClient.attachment.deleteMany({
-      where: {
-        deletedAt: {
-          gte: cutoffDate
-        }
-      }
-    });
+  // async purgeDeletedAttachments(daysOld = 30): Promise<number> {
+  //   const cutoffDate = new Date();
+  //   cutoffDate.setDate(cutoffDate.getDate() - daysOld);
+  //   const result = await this.prismaClient.attachment.deleteMany({
+  //     where: {
+  //       deletedAt: {
+  //         gte: cutoffDate
+  //       }
+  //     }
+  //   });
 
-    return result.count;
-  }
+  //   return result.count;
+  // }
 
-  /**
-   * every attachment a video request names, in one read, user-scoped — with
-   * the clip metadata the source-length gates read
-   */
-  public async attachmentsByIds(userId: string, ids: readonly string[]) {
-    const rows = await this.prismaClient.attachment.findMany({
-      where: { id: { in: [...ids] }, userId, ...this.attWhere },
-      include: this.attachmentInclude
-    });
-    return rows.map((t) => {
-      const { inlineImageGenOutput, compatSize, messageBlock, size, ...rest } =
-        t;
-      return {
-        ...rest,
-        compatSize: compatSize ? Number(compatSize) : null,
-        size: size ? Number(size) : null,
-        inlineImageGenOutput: inlineImageGenOutput ?? undefined,
-        messageBlock: messageBlock ?? undefined
-      } satisfies AttachmentSingleton<true>;
-    });
-  }
+  // /**
+  //  * every attachment a video request names, in one read, user-scoped — with
+  //  * the clip metadata the source-length gates read
+  //  */
+  // public async attachmentsByIds(userId: string, ids: readonly string[]) {
+  //   const rows = await this.prismaClient.attachment.findMany({
+  //     where: { id: { in: [...ids] }, userId, ...this.attWhere },
+  //     include: this.attachmentInclude
+  //   });
+  //   return rows.map(t => {
+  //     const { inlineImageGenOutput, compatSize, messageBlock, size, ...rest } =
+  //       t;
+  //     return {
+  //       ...rest,
+  //       compatSize: compatSize ? Number(compatSize) : null,
+  //       size: size ? Number(size) : null,
+  //       inlineImageGenOutput: inlineImageGenOutput ?? undefined,
+  //       messageBlock: messageBlock ?? undefined
+  //     } satisfies AttachmentSingleton<true>;
+  //   });
+  // }
 
   /**
    * Get user's total storage usage
@@ -368,69 +527,6 @@ export class PrismaAttachmentService extends PrismaUserStoreService {
       fileCount: attachments.length,
       byOrigin
     };
-  }
-
-  async createBatchedAttachments({
-    conversationId,
-    ...data
-  }: CTR<
-    Rm<RTC<Attachment>, "id">,
-    "bucket" | "key" | "userId" | "versionId" | "s3ObjectId"
-  >) {
-    return await this.prismaClient.attachment.createManyAndReturn({
-      data: { ...data, conversationId: conversationId ?? "new-chat" },
-      skipDuplicates: true,
-      select: {
-        id: true,
-        bucket: true,
-        key: true,
-        createdAt: true,
-        conversationId: true,
-        sourceUrl: true,
-        mime: true,
-        s3ObjectId: true,
-        versionId: true,
-        cdnUrl: true,
-        etag: true,
-        ext: true,
-        status: true,
-        size: true,
-        messageId: true,
-        userId: true
-      }
-    });
-  }
-
-  /**
-   * Copy attachment to another conversation
-   * attachmentId can be id | [bucket,key,conversationId] -> [string,string,string]
-   */
-  async copyAttachment(
-    attachmentId: XOR<string, [string, string, string]>,
-    targetConversationId: string,
-    userId: string
-  ) {
-    return await this.prismaClient.$transaction(async (tx) => {
-      const source = await this.getAttachment(attachmentId);
-      if (!source) {
-        throw new Error("Source attachment not found");
-      }
-
-      if (source.userId !== userId) {
-        throw new Error("Unauthorized to copy this attachment");
-      }
-      const {
-        s3ObjectId,
-        conversationId: _oldConvId,
-        messageId: _oldMsgId,
-        id: _oldId,
-        ...rest
-      } = source;
-
-      return await tx.attachment.create({
-        data: { s3ObjectId, conversationId: targetConversationId, ...rest }
-      });
-    });
   }
 
   /**
@@ -509,62 +605,74 @@ export class PrismaAttachmentService extends PrismaUserStoreService {
     compatKey,
     compatReadyAt,
     compatStatus,
-    compatExt,
-    compatMime,
     compatS3ObjectId,
     compatVersionId
   }: UpdateAttachmentCompatProps) {
-    const getMeta = (await this.extractor.extractRemote(
-      compatCdnUrl,
-      4096 * 96
-    )) as ExpandedDocSpecs;
+    const bucket = this.isProd
+      ? "ws-server-assets-prod"
+      : "ws-server-assets-dev";
+    const m = await this.extractor.specs(compatCdnUrl);
+    if (!m.ok || m.specs.facts.type !== "document")
+      throw new Error("pdf was just created, this should never error.");
+    const { ...rest } = m.specs.facts.document;
     return await this.prismaClient.attachment.update({
       where: { id: attachmentId },
       data: {
-        compatCdnUrl,
         compatStatus,
-        compatReadyAt,
-        compatKey,
-        compatExt,
-        compatMime,
-        compatVersionId,
-        compatS3ObjectId,
-        document: {
-          upsert: {
-            where: { attachmentId },
-            create: {
-              format: getMeta.format ?? "pdf",
-              pageCount: getMeta.pageCount,
-              isLinearized: getMeta.isLinearized,
-              pdfVersion: getMeta.pdfVersion,
-              isEncrypted: getMeta.isEncrypted ?? undefined,
-              isSearchable: getMeta.isSearchable ?? undefined,
-              encoding: getMeta.encoding,
-              author: getMeta.author,
-              keywords: getMeta.keywords ?? undefined,
-              textPreview: getMeta.textPreview,
-              language: getMeta.language,
-              lineCount: getMeta.lineCount,
-              subject: getMeta.subject,
-              wordCount: getMeta.wordCount,
-              createdAt: getMeta.createdDate ?? undefined
-            },
-            update: {
-              format: getMeta.format ?? "pdf",
-              pageCount: getMeta.pageCount,
-              isLinearized: getMeta.isLinearized,
-              pdfVersion: getMeta.pdfVersion,
-              isEncrypted: getMeta.isEncrypted ?? undefined,
-              isSearchable: getMeta.isSearchable ?? undefined,
-              encoding: getMeta.encoding,
-              author: getMeta.author,
-              keywords: getMeta.keywords ?? undefined,
-              textPreview: getMeta.textPreview,
-              language: getMeta.language,
-              lineCount: getMeta.lineCount,
-              subject: getMeta.subject,
-              wordCount: getMeta.wordCount,
-              createdAt: getMeta.createdDate ?? undefined
+        attBlocks: {
+          create: {
+            bucket,
+            s3ObjectId: compatS3ObjectId,
+            ext: m.specs.ext,
+            cdnUrl: compatCdnUrl,
+            key: compatKey,
+            size: m.size,
+            mime: m.specs.mime,
+            readyAt: compatReadyAt,
+            versionId: compatVersionId,
+            kind: "COMPAT",
+            cacheControl: null,
+            document: {
+              create: {
+                annotCount: rest.annotCount ?? undefined,
+                imageCount: rest.imageCount ?? undefined,
+                format: m.specs.ext,
+                cdnUrl: compatCdnUrl,
+                attachmentId,
+                isEncrypted:
+                  rest.detail.type === "pdf" && rest.detail.pdf.isEncrypted
+                    ? rest.detail.pdf.isEncrypted
+                    : false,
+                isLinearized:
+                  rest.detail.type === "pdf" && rest.detail.pdf.isLinearized
+                    ? rest.detail.pdf.isLinearized
+                    : false,
+                isSearchable:
+                  rest.detail.type === "pdf" && rest.detail.pdf.isSearchable
+                    ? rest.detail.pdf.isSearchable
+                    : false,
+                author: rest.author,
+                keywords: rest.keywords,
+                language: rest.language,
+                lineCount: null,
+                pdfVersion:
+                  rest.detail.type === "pdf" && rest.detail.pdf.version
+                    ? rest.detail.pdf.version
+                    : undefined,
+                pageCount: rest.pageCount ?? undefined,
+                pageHeight: rest.pageHeight ?? undefined,
+                pageWidth: rest.pageWidth ?? undefined,
+                pageSizeUniform: rest.pageSizeUniform ?? false,
+                subject: rest.subject ?? undefined,
+                paperSize:
+                  rest.paperSize &&
+                  this.filterForDocumentPaperSize(rest.paperSize)
+                    ? rest.paperSize
+                    : "UNKNOWN",
+                textPreview: rest.textPreview,
+                title: rest.title,
+                wordCount: rest.wordCount
+              }
             }
           }
         }
@@ -572,22 +680,65 @@ export class PrismaAttachmentService extends PrismaUserStoreService {
     });
   }
 
-  public async updateImgAttachmentCompat(d: UpdateAttachmentCompatProps) {
-    const { image, attachmentId, ...rest } = d;
+  public async updateImgAttachmentCompat({
+    attachmentId,
+    compatCdnUrl,
+    compatKey,
+    compatReadyAt,
+    compatStatus,
+    compatSize,
+    compatFilename,
+    compatVersionId,
+    compatS3ObjectId,
+    compatMime,
+    compatExt,
+    cacheControl,
+    contentDisposition,
+    s3LastModified,
+    checksumAlgo,
+    checksumSha256
+  }: UpdateAttachmentCompatProps) {
+    const bucket = this.isProd
+      ? "ws-server-assets-prod"
+      : "ws-server-assets-dev";
+    const spec = await this.handleSpecs(compatCdnUrl);
+    if (!spec?.image)
+      throw new Error(
+        "compat image was just written, its specs should always read as an image."
+      );
+    const { type: _t, ...image } = spec.image;
+    const turned =
+      image.orientation !== null &&
+      image.orientation >= 5 &&
+      image.orientation <= 8;
     return await this.prismaClient.attachment.update({
       where: { id: attachmentId },
       data: {
-        ...rest,
-        image: image
-          ? {
-              upsert: {
-                create: { ...image },
-                where: { attachmentId },
-                update: { ...image }
-              }
-            }
-          : undefined
-      }
+        compatStatus,
+        attBlocks: {
+          create: {
+            kind: "COMPAT",
+            bucket,
+            key: compatKey,
+            cdnUrl: compatCdnUrl,
+            versionId: compatVersionId,
+            s3ObjectId: compatS3ObjectId,
+            filename: compatFilename,
+            ext: compatExt,
+            mime: compatMime,
+            size: compatSize,
+            checksum: checksumSha256,
+            checksumAlgo,
+            cacheControl,
+            contentDisposition,
+            s3LastModified: s3LastModified ? new Date(s3LastModified) : null,
+            readyAt: compatReadyAt,
+            width: turned ? image.height : image.width,
+            height: turned ? image.width : image.height,
+            image: { create: { ...image, attachmentId } }
+          }
+        }
+      } satisfies AttachmentUncheckedUpdateInput
     });
   }
 }

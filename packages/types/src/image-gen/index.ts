@@ -8,9 +8,9 @@ import type {
 } from "@/image-gen/openai.ts";
 import type { GetModelUtilRT } from "@/models.ts";
 import type {
-  DocumentMetadataSingleton,
+  DocumentSingleton,
   ImageGenOutputSingleton,
-  ImageMetadataSingleton
+  ImageSingleton
 } from "@/types.ts";
 import type { Rm } from "@/utils.ts";
 import type { $Enums } from "@slipstream/db/node/generated/client";
@@ -217,6 +217,9 @@ export type AIChatRequestImgGenFields = {
    * Default: true
    */
   enhancePrompt?: boolean;
+
+  complexity?: "low" | "medium" |"high";
+  task?: "svg_layering" | "upscale";
 };
 
 export type AIChatResponseImgGenFields = {
@@ -303,7 +306,7 @@ export type ImgMetadataEntity = {
   dominantColorHex: string | null;
   exifDateTimeOriginal: Date | null;
   colorModel: $Enums.ColorModel;
-  format: $Enums.ImageFormat;
+  format: string;
   frames: number;
   gpsLat: number | null;
   gpsLon: number | null;
@@ -389,12 +392,22 @@ export type AIChatResponseImgGenSubFields = {
   s3LastModified: Date | null;
   deletedAt: Date | null;
   image: Rm<
-    ImageMetadataSingleton,
-    "attachmentId" | "createdAt" | "updatedAt"
+    ImageSingleton,
+    | "attachmentId"
+    | "createdAt"
+    | "updatedAt"
+    | "id"
+    | "attBlockId"
+    | "attBlock"
   > | null;
   document: Rm<
-    DocumentMetadataSingleton,
-    "attachmentId" | "createdAt" | "updatedAt"
+    DocumentSingleton,
+    | "attachmentId"
+    | "createdAt"
+    | "updatedAt"
+    | "id"
+    | "attBlock"
+    | "attBlockId"
   > | null;
   imageGenOutput: Rm<
     ImageGenOutputSingleton,

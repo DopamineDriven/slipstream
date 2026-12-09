@@ -54,6 +54,7 @@ export const modelIdToDisplayName = {
     "gemini-3.1-pro-preview-customtools": "Gemini 3.1 Pro Preview Custom Tools",
     "gemini-3.1-flash-lite-preview": "Gemini 3.1 Flash Lite Preview",
     "gemini-3-flash-preview": "Gemini 3 Flash Preview",
+    "gemini-nano-banana-3": "Nano Banana 3",
     "gemini-nano-banana-2.1": "Nano Banana 2.1",
     "gemini-3.1-flash-lite-image": "Nano Banana 2 Lite",
     "gemini-3.1-flash-image-preview": "Nano Banana 2",
@@ -105,6 +106,7 @@ export const modelIdToDisplayName = {
   },
   meta: {
     "muse-wonder-1.0": "Muse Wonder 1.0",
+    "muse-ember-1.1": "Muse Ember 1.1",
     "muse-ember-1.0": "Muse Ember 1.0",
     "muse-spark-1.3": "Muse Spark 1.3",
     "muse-spark-1.2": "Muse Spark 1.2",

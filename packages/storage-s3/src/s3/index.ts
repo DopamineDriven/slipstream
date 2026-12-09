@@ -80,7 +80,7 @@ export class S3Storage extends S3Utils {
       requestHandler: this.requestHandler
     });
   }
-  private selectBucket(origin: PresignMeta["origin"]) {
+  public selectBucket(origin: PresignMeta["origin"]) {
     const bucketKey = this.BUCKET_MAP[origin];
     return this.cfg.buckets[bucketKey];
   }

@@ -6,12 +6,14 @@ import type { MemoryAssemblyView } from "@/memory/types.ts";
 import type { MistralMessageReq } from "@/mistral/types.ts";
 import type { ContentChunk } from "@mistralai/mistralai/models/components";
 import { MistralStreamContentService } from "@/mistral/stream-content.ts";
+import { ModelService } from "@/models/index.ts";
 import type { $Enums } from "@slipstream/db/node/generated/client";
 import type {
   ConversationSingleton,
   MessageSingleton,
   UTR
 } from "@slipstream/types";
+import { VideoGenValidation } from "@slipstream/video-gen";
 
 interface CapturedLikeMessageBlock {
   content: string;
@@ -66,11 +68,7 @@ export function formatMistralAssistantHistoryText(
 }
 
 interface MistralHistoryFormatterDeps {
-  readonly filenameToHexExtTuple: (
-    url: string,
-    compatStatus: $Enums.CompatStatus | null,
-    encoded?: boolean
-  ) => readonly [filename: string, ext: string];
+  readonly attBlockConvoHistory: ModelService["attBlockConvoHistory"];
   readonly logInfo: (message: string) => void;
   readonly safeErrMsg: (error: unknown) => string;
 }
@@ -125,10 +123,8 @@ export function formatMistralHistory(
         if (previouslySeenAttachmentIds.has(attachment.id)) continue;
         if (selectedAttachmentIds.has(attachment.id)) continue;
 
-        const activeCompat = attachment.compatStatus === "ACTIVE";
-        const url = activeCompat ? attachment.compatCdnUrl : attachment.cdnUrl;
-        const mime = activeCompat ? attachment.compatMime : attachment.mime;
-        if (!url || !mime) continue;
+        const { mime } = deps.attBlockConvoHistory(attachment);
+        if (!mime) continue;
 
         if (attachment.assetType === "DOCUMENT" && !documentSelected) {
           inlineAttachmentKeys.add(`${msg.id}:${attachment.id}`);
@@ -162,21 +158,11 @@ export function formatMistralHistory(
         if (msg.attachments && msg.attachments.length > 0) {
           for (const att of msg.attachments) {
             const {
-              cdnUrl,
-              mime: ogMime,
-              compatStatus,
-              compatCdnUrl,
-              compatMime
-            } = att;
-            const url = compatStatus === "ACTIVE" ? compatCdnUrl : cdnUrl;
-            const mime = compatStatus === "ACTIVE" ? compatMime : ogMime;
-            if (url && mime) {
-              const [filename, ext] = deps.filenameToHexExtTuple(
-                url,
-                att.compatStatus,
-                false
-              );
-              const name = `${filename}.${ext}`;
+              cdnUrl: url,
+              mime,
+              name
+            } = deps.attBlockConvoHistory(att);
+            if (mime) {
               if (att.assetType === "DOCUMENT") {
                 try {
                   if (
@@ -186,7 +172,7 @@ export function formatMistralHistory(
                     try {
                       content.push({
                         documentUrl: url,
-                        documentName: filename,
+                        documentName: name,
                         type: "document_url"
                       } satisfies MistralContentChunk["document_url"]);
                     } catch {
@@ -242,25 +228,13 @@ export function formatMistralHistory(
         if (msg.attachments && msg.attachments.length > 0) {
           for (const att of msg.attachments) {
             const {
-              cdnUrl,
-              mime: ogMime,
-              compatStatus,
+              cdnUrl: url,
               assetType,
-              compatCdnUrl,
-              compatMime
-            } = att;
-            const url = compatStatus === "ACTIVE" ? compatCdnUrl : cdnUrl;
-            const mime = compatStatus === "ACTIVE" ? compatMime : ogMime;
+              mime,
+              name
+            } = deps.attBlockConvoHistory(att);
 
-            if (url && mime) {
-              const [filename, ext] = deps.filenameToHexExtTuple(
-                url,
-                att.compatStatus,
-                false
-              );
-
-              const name = `${filename}.${ext}`;
-
+            if (mime) {
               if (assetType === "IMAGE") {
                 textParts.push(`${modelIdentifier}\n![${name}](${url})`);
               } else {
@@ -383,20 +357,11 @@ function loadFixtureConversation(filename: string) {
   return JSON.parse<ConversationSingleton<true>>(readFileSync(path, "utf8"));
 }
 
-const fixtureHistoryFormatterDeps = {
-  filenameToHexExtTuple(url, compatStatus, encoded = true) {
-    const urlObj = new URL(url);
-    const path = urlObj.pathname;
-    const pathname = path.slice(path.lastIndexOf("/") + 1);
-    const filename = compatStatus === "ACTIVE" ? pathname : pathname.slice(14);
-    const dbFile = filename || "file.pdf";
-    const withoutExt = dbFile.slice(0, dbFile.lastIndexOf("."));
-    const ext = dbFile.slice(dbFile.lastIndexOf(".") + 1);
-    const name = encoded
-      ? Buffer.from(withoutExt, "utf-8").toString("hex")
-      : withoutExt;
+const models = new ModelService(new VideoGenValidation());
 
-    return [name, ext] as const;
+const fixtureHistoryFormatterDeps = {
+  attBlockConvoHistory(att) {
+    return models.attBlockConvoHistory(att);
   },
   logInfo() {},
   safeErrMsg(error) {
@@ -619,6 +584,14 @@ describe("Mistral history formatter and thinking block lifecycle", () => {
     if (!convo) {
       t.skip(
         "large fixture is gitignored; regenerate with transcript-gen when needed"
+      );
+      return;
+    }
+    if (
+      convo.messages.some(m => m.attachments.some(a => !a.attBlocks?.length))
+    ) {
+      t.skip(
+        "fixture predates attachment blocks; regenerate with transcript-gen"
       );
       return;
     }

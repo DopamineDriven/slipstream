@@ -377,21 +377,12 @@ export class AnthropicVectorStoreWorkup extends AnthropicWorkup {
         if (msg.attachments && msg.attachments.length > 0) {
           for (const attachment of msg.attachments) {
             if (attachment.messageBlock) continue;
-            const url =
-              attachment.compatStatus === "ACTIVE"
-                ? attachment.compatCdnUrl
-                : attachment.cdnUrl;
-            const mime =
-              attachment.compatStatus === "ACTIVE"
-                ? attachment.compatMime
-                : attachment.mime;
-
-            if (!url || !mime) continue;
-
-            const filename = attachment.filename ?? "attachment";
+            const { cdnUrl, assetType, name, size } =
+              this.prisma.attBlockConvoHistory(attachment);
+            const url = cdnUrl;
 
             if (isFreshContext) {
-              if (attachment.assetType === "DOCUMENT") {
+              if (assetType === "DOCUMENT") {
                 try {
                   const fileId = await this.ensureAnthropicAssetUploaded(
                     attachment,
@@ -412,8 +403,8 @@ export class AnthropicVectorStoreWorkup extends AnthropicWorkup {
                     citations: { enabled: true }
                   } satisfies Anthropic.Beta.BetaRequestDocumentBlock);
                 }
-              } else if (attachment.assetType === "IMAGE") {
-                const sizeInMB = (attachment.size ?? 0) / 1024 / 1024;
+              } else if (assetType === "IMAGE") {
+                const sizeInMB = (size ?? 0) / 1024 / 1024;
 
                 if (sizeInMB >= 1) {
                   try {
@@ -444,9 +435,9 @@ export class AnthropicVectorStoreWorkup extends AnthropicWorkup {
             } else {
               // Stale context
               if (attachment.assetType === "IMAGE") {
-                textParts.push(`[seen] ![${filename}](${url})`);
+                textParts.push(`[seen] ![${name}](${url})`);
               } else {
-                textParts.push(`[seen] [${filename}](${url})`);
+                textParts.push(`[seen] [${name}](${url})`);
               }
             }
           }
@@ -508,26 +499,21 @@ export class AnthropicVectorStoreWorkup extends AnthropicWorkup {
         if (msg.attachments && msg.attachments.length > 0) {
           for (const attachment of msg.attachments) {
             if (attachment.messageBlock) continue;
-            const url =
-              attachment.compatStatus === "ACTIVE"
-                ? attachment.compatCdnUrl
-                : attachment.cdnUrl;
+            const { cdnUrl, assetType, name } =
+              this.prisma.attBlockConvoHistory(attachment);
+            const url = cdnUrl;
 
-            if (!url) continue;
-
-            const filename = attachment.filename ?? "attachment";
-
-            if (attachment.assetType === "IMAGE") {
+            if (assetType === "IMAGE") {
               if (isFreshContext) {
-                textParts.push(`![${filename}](${url})`);
+                textParts.push(`![${name}](${url})`);
               } else {
-                textParts.push(`[seen] ![${filename}](${url})`);
+                textParts.push(`[seen] ![${name}](${url})`);
               }
             } else {
               if (isFreshContext) {
-                textParts.push(`[${filename}][${url}]`);
+                textParts.push(`[${name}][${url}]`);
               } else {
-                textParts.push(`[seen] [${filename}](${url})`);
+                textParts.push(`[seen] [${name}](${url})`);
               }
             }
           }
@@ -582,7 +568,8 @@ export class AnthropicVectorStoreWorkup extends AnthropicWorkup {
   }
 
   private handleModel(m: string | undefined) {
-    if (!m || !this.prisma.roster.filterForAnthropic(m)) return "claude-opus-4-6" as const;
+    if (!m || !this.prisma.filterForAnthropic(m))
+      return "claude-opus-4-6" as const;
     else return m;
   }
 
@@ -597,7 +584,7 @@ export class AnthropicVectorStoreWorkup extends AnthropicWorkup {
     systemPrompt,
     user_location
   }: MessageInputParams) {
-    const model = this.handleModel(m)
+    const model = this.handleModel(m);
 
     const keyFingerprint = keyId ?? "server";
 

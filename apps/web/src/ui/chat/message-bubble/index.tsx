@@ -14,6 +14,7 @@ import {
   toAssetView
 } from "@/lib/asset-view";
 import { getInitials } from "@/lib/helpers";
+import { attBlockHelper } from "@/lib/att-blocks";
 import { normalizeImgGenFields } from "@/lib/img-gen-to-attachment";
 import { processStreamingMarkdown } from "@/lib/markdown-streaming";
 import { providerMetadata } from "@/lib/models";
@@ -183,13 +184,14 @@ function MessageBubbleImpl({
       return undefined;
     }
     const live = liveAudioGenFields?.audio;
-    if (live?.cdnUrl) {
+    const liveUrl = live?.attBlock?.cdnUrl;
+    if (live && liveUrl) {
       const out = live.audioGenOutput;
       const content = out?.content ?? undefined;
       return {
         track: {
-          id: live.cdnUrl,
-          src: live.cdnUrl,
+          id: liveUrl,
+          src: liveUrl,
           title: audioTitle(
             modelDisplayName(out?.generatingModel, out?.provider),
             content
@@ -271,15 +273,18 @@ function MessageBubbleImpl({
 
         // Build URL array, avoiding duplicates
         for (const img of allImages) {
-          if (img.image?.width) {
-            width = img.image?.width;
+          const shown = attBlockHelper.attBlockOriginal(img);
+          const shownWidth = shown?.width ?? shown?.image?.width;
+          const shownHeight = shown?.height ?? shown?.image?.height;
+          if (shownWidth) {
+            width = shownWidth;
           }
 
-          if (img?.image?.height) {
-            height = img.image.height;
+          if (shownHeight) {
+            height = shownHeight;
           }
-          if (img.cdnUrl && !imageUrls.includes(img.cdnUrl)) {
-            imageUrls.push(img.cdnUrl);
+          if (shown?.cdnUrl && !imageUrls.includes(shown.cdnUrl)) {
+            imageUrls.push(shown.cdnUrl);
             // Update prompt from the latest image
             prompt = img.imageGenOutput?.revisedPrompt ?? prompt;
             // If we have a final image, we're no longer generating
@@ -314,14 +319,17 @@ function MessageBubbleImpl({
         });
 
       for (const att of imageGenAttachments) {
-        if (att.image?.width) {
-          width = att.image.width;
+        const shown = attBlockHelper.attBlockOriginal(att);
+        const shownWidth = shown?.width ?? shown?.image?.width;
+        const shownHeight = shown?.height ?? shown?.image?.height;
+        if (shownWidth) {
+          width = shownWidth;
         }
-        if (att.image?.height) {
-          height = att.image.height;
+        if (shownHeight) {
+          height = shownHeight;
         }
-        if (att.cdnUrl && !imageUrls.includes(att.cdnUrl)) {
-          imageUrls.push(att.cdnUrl);
+        if (shown?.cdnUrl && !imageUrls.includes(shown.cdnUrl)) {
+          imageUrls.push(shown.cdnUrl);
           prompt = att.imageGenOutput?.revisedPrompt ?? prompt;
           if (att?.imageGenOutput?.kind) {
             kind = att.imageGenOutput.kind;
@@ -366,7 +374,7 @@ function MessageBubbleImpl({
 
       if (cachedFinalUrl) {
         const messageHasThisImage = message.attachments?.some(
-          att => att.cdnUrl === cachedFinalUrl
+          att => attBlockHelper.attBlockOriginal(att)?.cdnUrl === cachedFinalUrl
         );
         if (messageHasThisImage) {
           // The cache is still valid for this message
@@ -394,7 +402,8 @@ function MessageBubbleImpl({
             imageDataCacheRef.current.images.length - 1
           ];
         const stillRelevant = message.attachments?.some(
-          att => lastUrl && att.cdnUrl === lastUrl
+          att =>
+            lastUrl && attBlockHelper.attBlockOriginal(att)?.cdnUrl === lastUrl
         );
         if (!stillRelevant) {
           imageDataCacheRef.current = null;
@@ -604,8 +613,13 @@ function MessageBubbleImpl({
         // the attachment row for the frame this block shows: the frame's
         // DB-ready template while streaming, the persisted row after commit.
         // The url is the join in both paths.
+        // a streaming frame carries its one block as `attBlock`; a persisted
+        // row carries `attBlocks`
         const row = (inlineImgGenData ?? message.attachments).find(
-          a => a.cdnUrl === block.cdnUrl
+          a =>
+            ("attBlock" in a
+              ? a.attBlock?.cdnUrl
+              : attBlockHelper.attBlockOriginal(a)?.cdnUrl) === block.cdnUrl
         );
         const kind = row?.inlineImageGenOutput?.kind ?? "FINAL";
         const attachmentId = row && "id" in row ? row.id : undefined;
@@ -788,7 +802,7 @@ function MessageBubbleImpl({
               message.messageType === "IMAGE_GEN" ? (
               <ImageGenerationCanvasTest
                 images={message.attachments
-                  .map(t => t.cdnUrl)
+                  .map(t => attBlockHelper.attBlockOriginal(t)?.cdnUrl)
                   .filter(v => v != null)}
                 isGenerating={false}
                 attachmentId={
@@ -808,12 +822,12 @@ function MessageBubbleImpl({
                 }
                 currentImageIndex={message.attachments.length - 1}
                 height={
-                  message.attachments[message.attachments.length - 1]?.image
-                    ?.height ?? 1024
+                  message.attachments[message.attachments.length - 1]
+                    ?.attBlocks?.[0]?.height ?? 1024
                 }
                 width={
-                  message.attachments[message.attachments.length - 1]?.image
-                    ?.width ?? 1024
+                  message.attachments[message.attachments.length - 1]
+                    ?.attBlocks?.[0]?.width ?? 1024
                 }
               />
             ) : null)}

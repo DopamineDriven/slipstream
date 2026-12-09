@@ -1,9 +1,9 @@
-import { ReadableStreamReadResult } from "node:stream/web";
 import type { PrismaService } from "@/prisma/index.ts";
-import type { ExpandedImgSpecs } from "@d0paminedriven/fs";
-import sharp from "sharp";
+import type { ImageFacts, Mime, Specs } from "@d0paminedriven/mimedown";
+import type { ReadableStreamReadResult } from "node:stream/web";
 import type { $Enums } from "@slipstream/db/node/generated/client";
 import type { S3Storage } from "@slipstream/storage-s3";
+import type { SharpConstructor } from "sharp";
 
 type PhotoHeuristic = {
   minPhotoMP?: number; // below this, discount as “likely UI/icon”
@@ -13,7 +13,7 @@ type PhotoHeuristic = {
 };
 
 export class ImageCompatService {
-  sharp: Promise<typeof sharp>;
+  sharp: Promise<SharpConstructor>;
   constructor(
     private s3: S3Storage,
     private prisma: PrismaService
@@ -40,19 +40,14 @@ export class ImageCompatService {
     return Buffer.concat(chunks);
   }
 
-  /**
-   * default max dimension -> 1920px (HD)
-   */
-  private calcDims(width: number, height: number, maxDimension = 1920) {
-    const scaleFactor = Math.min(1, maxDimension / Math.max(width, height));
-    return [
-      (width * scaleFactor),
-      (height * scaleFactor)
-    ] as const;
+  /** the longest edge a compat image may have; also the edge that triggers one */
+  private get maxEdge() {
+    return 3000 as const;
   }
 
   private isPhotographic(
-    s: ExpandedImgSpecs,
+    s: ImageFacts,
+    spec: Specs,
     opts: PhotoHeuristic = {
       alphaPenalty: 1.5,
       minPhotoMP: 0.7,
@@ -71,7 +66,7 @@ export class ImageCompatService {
     let score = 0;
 
     // strong priors
-    switch (s.format) {
+    switch (this.mimeToExt(spec.mime)) {
       case "heic":
       case "avif":
       case "jpeg":
@@ -111,14 +106,14 @@ export class ImageCompatService {
 
     // EXIF capture time = camera-ish -- ?? photoshop, etc?
     if (s.exifDateTimeOriginal) score += 2;
-
+    const ar = s.width / s.height;
     // Resolution / aspect cues
     if (mp >= minPhotoMP) score += 2;
     else score -= 1;
     const minSide = Math.min(s.width, s.height);
     if (minSide <= tinyIconPx) score -= 2;
     // phone camera -> tall or wide ~ 4:3–20:9, not decisive but gentle nudge
-    if (s.aspectRatio > 1.2 && s.aspectRatio < 2.6) score += 0.5;
+    if (ar > 1.2 && ar < 2.6) score += 0.5;
 
     // Alpha -> uncommon for photos
     if (s.hasAlpha) score -= alphaPenalty;
@@ -128,11 +123,38 @@ export class ImageCompatService {
 
     return score >= threshold;
   }
-
-  private pickCompatExt(specs: ExpandedImgSpecs) {
-    switch (specs.format) {
+  private mimeToExt(specs: Mime) {
+    return specs === "image/avif"
+      ? "avif"
+      : specs === "image/apng"
+        ? "apng"
+        : specs === "image/bmp"
+          ? "bmp"
+          : specs === "image/gif"
+            ? "gif"
+            : specs === "image/heic"
+              ? "heic"
+              : specs === "image/heif"
+                ? "heif"
+                : specs === "image/jpeg"
+                  ? "jpeg"
+                  : specs === "image/png"
+                    ? "png"
+                    : specs === "image/svg+xml"
+                      ? "svg"
+                      : specs === "image/webp"
+                        ? "webp"
+                        : specs === "image/tiff"
+                          ? "tiff"
+                          : specs === "image/x-icon"
+                            ? "ico"
+                            : "unknown";
+  }
+  private pickCompatExt(specs: Specs) {
+    switch (this.mimeToExt(specs.mime)) {
       case "avif":
       case "webp":
+      case "heif":
       case "heic": {
         return "webp" as const;
       }
@@ -150,11 +172,11 @@ export class ImageCompatService {
       case "tiff":
       case "unknown":
       default: {
-        const photo = this.isPhotographic(specs);
-        if (specs.hasAlpha) {
+        if (specs.facts.type === "image") {
+          const photo = this.isPhotographic(specs.facts.image, specs);
           return photo ? ("webp" as const) : ("png" as const);
         }
-        return photo ? ("webp" as const) : ("png" as const);
+        return "png" as const;
       }
     }
   }
@@ -172,18 +194,22 @@ export class ImageCompatService {
     jpegPhoto: { quality: 82, mozjpeg: true, progressive: true } // legacy fallback if you ever need it
   } as const;
 
-  private async sharpWorkup(buf: Buffer<ArrayBuffer>, specs: ExpandedImgSpecs) {
+  private async sharpWorkup(buf: Buffer<ArrayBuffer>, specs: Specs) {
+    if (specs.facts.type !== "image")
+      throw new Error("sharpWorkup should always have type of image");
     const sharpInstance = await this.sharp;
     if (!(
-      specs.format === "png" ||
-      specs.format === "jpeg" ||
-      specs.format === "webp"
+      specs.ext === "png" ||
+      specs.ext === "jpeg" ||
+      specs.ext === "webp"
     )) {
       const target = this.pickCompatExt(specs);
 
-      if (specs.width >= 2000 || specs.height >= 2000) {
-        const [w, h] = this.calcDims(specs.width, specs.height);
-        const isPhotographic = this.isPhotographic(specs);
+      if (
+        specs.facts.image.width >= this.maxEdge ||
+        specs.facts.image.height >= this.maxEdge
+      ) {
+        const isPhotographic = this.isPhotographic(specs.facts.image, specs);
 
         const img = sharpInstance(buf, {
           limitInputPixels: false,
@@ -192,9 +218,9 @@ export class ImageCompatService {
           .rotate()
           .resize({
             fit: "inside",
-            withoutEnlargement: false,
-            width: w,
-            height: h
+            withoutEnlargement: true,
+            width: this.maxEdge,
+            height: this.maxEdge
           })
           .toColorspace("srgb");
         switch (target) {
@@ -218,7 +244,7 @@ export class ImageCompatService {
           }
         }
       } else {
-        const isPhotographic = this.isPhotographic(specs);
+        const isPhotographic = this.isPhotographic(specs.facts.image, specs);
         const img = sharpInstance(buf, {
           limitInputPixels: false,
           sequentialRead: true
@@ -247,8 +273,10 @@ export class ImageCompatService {
         }
       }
     } else {
-      if (specs.width >= 2000 || specs.height >= 2000) {
-        const [w, h] = this.calcDims(specs.width, specs.height);
+      if (
+        specs.facts.image.width >= this.maxEdge ||
+        specs.facts.image.height >= this.maxEdge
+      ) {
         const img = sharpInstance(buf, {
           limitInputPixels: false,
           sequentialRead: true
@@ -256,9 +284,9 @@ export class ImageCompatService {
           .rotate()
           .resize({
             fit: "inside",
-            withoutEnlargement: false,
-            width: w,
-            height: h
+            withoutEnlargement: true,
+            width: this.maxEdge,
+            height: this.maxEdge
           })
           .toColorspace("srgb");
 
@@ -281,7 +309,7 @@ export class ImageCompatService {
     cdnUrl: string;
     conversationId?: string;
     origin: $Enums.AssetOrigin;
-    specs: ExpandedImgSpecs;
+    specs: Specs;
     userId: string;
     filename: string;
   }) {
@@ -306,55 +334,51 @@ export class ImageCompatService {
       }
     );
 
-    const spec = (await this.prisma.extractor.extractRemote(
-      toS3.cdnUrl,
-      4096 * 96
-    )) as ExpandedImgSpecs;
+    const s = await this.prisma.extractor.specs(toS3.cdnUrl);
 
-    await this.prisma.updateImgAttachmentCompat({
-      attachmentId: id,
-      compatCdnUrl: toS3.cdnUrl,
-      compatKey: toS3.key,
-      compatReadyAt: toS3.lastModified
-        ? new Date(toS3.lastModified)
-        : new Date(Date.now()),
-      compatStatus: "ACTIVE",
-      compatFilename: toS3.cdnUrl.slice(toS3.cdnUrl.lastIndexOf("/") + 1),
-      compatSize: toS3.size ? BigInt(toS3.size) : null,
-      cacheControl: toS3.cacheControl,
-      checksumAlgo: toS3.checksum?.algo,
-      checksumSha256: toS3.checksum?.value,
-      compatExt: target,
-      compatMime: `image/${target}`,
-      compatS3ObjectId: toS3.s3ObjectId,
-      compatVersionId: toS3.versionId,
-      contentDisposition: toS3.contentDisposition,
-      s3LastModified: toS3.lastModified,
-      image: {
-        animated: spec.animated,
-        aspectRatio: spec.width / spec.height,
-        cameraMake: null,
-        cameraModel: null,
-        colorModel:
-          spec.colorModel === "grayscale-alpha"
-            ? ("grayscale_alpha" as const)
-            : spec.colorModel,
-        colorSpace: spec.colorSpace,
-        dominantColorHex: null,
-        exifDateTimeOriginal: spec.exifDateTimeOriginal
-          ? new Date(spec.exifDateTimeOriginal)
-          : null,
-        format: spec.format,
-        frames: spec.frames,
-        gpsLat: null,
-        gpsLon: null,
-        hasAlpha: spec.hasAlpha,
-        height: spec.height,
-        iccProfile: spec.iccProfile,
-        lensModel: null,
-        orientation: spec.orientation,
-        width: spec.width
-      } as const
-    });
+    if (s.ok && s.specs.facts.type === "image") {
+      await this.prisma.updateImgAttachmentCompat({
+        attachmentId: id,
+        compatCdnUrl: toS3.cdnUrl,
+        compatKey: toS3.key,
+        compatReadyAt: toS3.lastModified
+          ? new Date(toS3.lastModified)
+          : new Date(Date.now()),
+        compatStatus: "ACTIVE",
+        compatFilename: toS3.cdnUrl.slice(toS3.cdnUrl.lastIndexOf("/") + 1),
+        compatSize: toS3.size ? BigInt(toS3.size) : null,
+        cacheControl: toS3.cacheControl,
+        checksumAlgo: toS3.checksum?.algo,
+        checksumSha256: toS3.checksum?.value,
+        compatExt: target,
+        compatMime: `image/${target}`,
+        compatS3ObjectId: toS3.s3ObjectId,
+        compatVersionId: toS3.versionId,
+        contentDisposition: toS3.contentDisposition,
+        s3LastModified: toS3.lastModified,
+        image: {
+          animated: s.specs.facts.image.animated,
+          aspectRatio: s.specs.facts.image.width / s.specs.facts.image.height,
+          cameraMake: s.specs.facts.image.cameraMake,
+          cameraModel: s.specs.facts.image.cameraModel,
+          colorModel: s.specs.facts.image.colorModel,
+          colorSpace: s.specs.facts.image.colorSpace,
+          dominantColorHex: null,
+          exifDateTimeOriginal: s.specs.facts.image.exifDateTimeOriginal
+            ? new Date(s.specs.facts.image.exifDateTimeOriginal)
+            : null,
+          format: s.specs.ext,
+          frames: s.specs.facts.image.frames,
+          gpsLat: s.specs.facts.image.gpsLat,
+          gpsLon: s.specs.facts.image.gpsLon,
+          hasAlpha: s.specs.facts.image.hasAlpha,
+          height: s.specs.facts.image.height,
+          iccProfile: s.specs.facts.image.iccProfile ?? null,
+          lensModel: s.specs.facts.image.lensModel,
+          orientation: s.specs.facts.image.orientation,
+          width: s.specs.facts.image.width
+        } as const
+      });
+    }
   }
 }

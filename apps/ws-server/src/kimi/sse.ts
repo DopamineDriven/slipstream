@@ -166,7 +166,7 @@ export class StreamParser<T> implements AsyncIterable<T> {
 
 export function createKimiSSEParser(
   response: Response
-): StreamParser<SSEEvent<KimiChatCompletionsRes>> {
+) {
   if (!response.body) {
     throw new Error("Response body is not available for SSE parsing.");
   }

@@ -142,6 +142,7 @@ export function useGrokImageSettings(modelId: string) {
         const quality =
           qualityOptions.find(option => option === q) ??
           defaultSettings.quality;
+          // oxlint-disable-next-line
         setSettings({
           aspectRatio,
           quality

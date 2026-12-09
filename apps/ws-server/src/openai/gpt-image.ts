@@ -11,7 +11,6 @@ import type {
   ProviderOpenaiRequestEntity,
   S3FinalizePayload
 } from "@/types/index.ts";
-import type { ExpandedImgSpecs } from "@d0paminedriven/fs";
 import type { OpenAI } from "openai";
 import type { Stream } from "openai/core/streaming.mjs";
 import { OpenAIMemoryService } from "@/openai/memory.ts";
@@ -52,18 +51,18 @@ export class OpenAIGPTImageService extends OpenAIMemoryService {
     const rsArr = Array.of<Response>();
     for (const x of findUser.attachments) {
       if (x.assetType !== "IMAGE") continue;
-      let url: string | null;
-      if (x.compatStatus === "ACTIVE") {
-        url = x.compatCdnUrl ?? x.cdnUrl;
-      } else {
-        url = x.cdnUrl ?? x.compatCdnUrl;
-      }
-      if (!url) continue;
+      const { cdnUrl } = this.prisma.attBlockConvoHistory(x);
 
-      const fetcher = await fetch(url);
+      const fetcher = await fetch(cdnUrl);
       rsArr.push(fetcher);
     }
     return { images: rsArr, text: this.messageText(findUser) };
+  }
+
+  private handleGptImageModel(s: string | undefined) {
+    if (!s || !this.prisma.filterForOpenAIImgModel(s))
+      return "gpt-image-2.6-sunburst" as const;
+    else return s;
   }
 
   protected async handleOpenaiNativeImageRequestGptImage1({
@@ -89,22 +88,22 @@ export class OpenAIGPTImageService extends OpenAIMemoryService {
     imgGenEnabled,
     imgGenFields
   }: ProviderOpenaiRequestEntity) {
-    const m =
-      model && this.prisma.isOpenAIImgModel(model) ? model : "gpt-image-2";
+    const m = this.handleGptImageModel(model);
     const provider = "openai" as const;
 
     const partialImgArr = Array.of<ImageGenPartialArr>();
-
+    /* oxlint-disable prefer-const */
     let tInitial = 0,
       tDelta = 0,
       openaiAgg = "",
       partialImgsRequested = false,
-      outputFormat: "png" | "jpeg" | "webp" = "png",
+      outputFormat: "png" | "jpeg" | "webp" | "gif" | "svg" = "png",
       uploadtInitial = 0,
       uploadtDelta = 0,
       usage = 0,
       partialArr = Array.of<OpenAIImgApiStreamPartial>();
     let nextOrdinal = 0;
+    const _x = outputFormat;
 
     const roundTrack = Array.of<{
       type: "TEXT";
@@ -135,7 +134,7 @@ export class OpenAIGPTImageService extends OpenAIMemoryService {
     for (const f of formatted) {
       if (f.role === "user") {
         for (const c of f.content) {
-          if (typeof c==="object") {
+          if (typeof c === "object") {
             if (c.type === "input_image") {
               imgOnly.push(c);
             }
@@ -176,14 +175,15 @@ export class OpenAIGPTImageService extends OpenAIMemoryService {
     if (resImg.n === 1) {
       const r =
         resImg satisfies GptImageAndFacilitatorsImgGenWorkupRT<OpenAIPureImageGenModels>;
-      partialImgsRequested = typeof r.partialImagesRequested !== "undefined";
+      partialImgsRequested = (r.partialImagesRequested ?? 3) > 0;
       outputFormat = r.output_format;
       uploadtInitial = performance.now();
 
       const _safeN = this.prisma.handleImgGenCount(m, { n: r.n });
-      const partial_images = this.prisma.handlePartialImgGen(m, {
-        partialImagesRequested: r.partialImagesRequested
-      });
+      const partial_images =
+        this.prisma.handlePartialImgGen(m, {
+          partialImagesRequested: r.partialImagesRequested
+        }) ?? 3;
 
       const handleEditsOrGen = await this.handleEdits(
         imgCounts,
@@ -206,17 +206,14 @@ export class OpenAIGPTImageService extends OpenAIMemoryService {
             prompt: handleEditsOrGen.text,
             background: r.output_background,
             output_compression: r.output_compression,
-            user: userId,
+            safety_identifier: userId,
+            complexity: m !== "gpt-image-2" ? "high" : undefined,
             output_format: r.output_format,
             model: m,
             // n=1 for streaming, no higher; n = 10 max for non-streaming, coming soon
             n: 1,
             partial_images,
-            quality:
-              r.output_quality ??
-              (m === "gpt-image-2.5-flare" || m === "gpt-image-2.5-sunburst"
-                ? "max"
-                : "high"),
+            quality: r.output_quality ?? (m !== "gpt-image-2" ? "max" : "high"),
             size: (r.output_size ?? "auto") as "auto",
             stream: true
           } satisfies OpenAI.Images.ImageEditParamsStreaming,
@@ -254,7 +251,7 @@ export class OpenAIGPTImageService extends OpenAIMemoryService {
       for await (const stream of dualStream) {
         let text: string | undefined = undefined,
           done = false,
-          rtHelper: S3FinalizePayload | undefined;
+          rt: S3FinalizePayload | undefined;
 
         streamPartial = null;
 
@@ -282,84 +279,79 @@ export class OpenAIGPTImageService extends OpenAIMemoryService {
         if (streamPartial) {
           partialArr.push(streamPartial);
           const b64 = Buffer.from(streamPartial.b64_json, "base64");
-          const imgSpecs = (await this.prisma.extractor.extractRemote(
-            b64,
-            4096 * 32
-          )) as ExpandedImgSpecs;
-          const format = streamPartial.output_format;
+          const getSpecs = await this.prisma.extractor.specsRaw(
+            new Uint8Array(b64)
+          );
+          if (!getSpecs.ok || getSpecs.specs.facts.type !== "image") continue;
+          const specs = getSpecs.specs;
+          const size = getSpecs.size;
+          const img = getSpecs.specs.facts.image;
+          const format = specs.ext;
           const filename = itemId
             .concat("-")
             .concat(streamPartial.partial_image_index.toString(10))
             .concat(`.${format}`);
 
           tInitial = performance.now();
-          rtHelper = await this.s3.uploadGenerated(b64, this.prisma.isProd, {
-            contentType:
-              imgSpecs.contentType ??
-              this.getGenMime(streamPartial.output_format),
+          rt = await this.s3.uploadGenerated(b64, this.prisma.isProd, {
+            contentType: specs.mime,
             filename,
             origin: "GENERATED",
             userId,
-            size: imgSpecs.byteSize,
+            size,
             conversationId
           });
           tDelta = performance.now() - tInitial;
 
           partialImgArr.push([
             streamPartial.partial_image_index,
-            rtHelper.cdnUrl ?? "",
+            rt.cdnUrl,
             itemId,
-            imgSpecs.width,
-            imgSpecs.height,
-            imgSpecs.contentType ??
-              this.getGenMime(streamPartial.output_format),
-            rtHelper.bucket,
-            rtHelper.key,
-            rtHelper.versionId,
-            rtHelper.s3ObjectId,
+            img.width,
+            img.height,
+            specs.mime,
+            rt.bucket,
+            rt.key,
+            rt.versionId,
+            rt.s3ObjectId,
             filename,
-            rtHelper.extension ?? streamPartial.output_format,
-            rtHelper.etag,
-            imgSpecs?.byteSize ?? rtHelper.size,
-            rtHelper.lastModified,
-            rtHelper.contentDisposition,
-            rtHelper.cacheControl,
-            rtHelper.checksum,
-            rtHelper.storageClass,
+            rt.extension ?? specs.ext,
+            rt.etag,
+            size,
+            rt.lastModified,
+            rt.contentDisposition,
+            rt.cacheControl,
+            rt.checksum,
+            rt.storageClass,
             itemId,
             {
-              animated: imgSpecs.animated,
-              aspectRatio: imgSpecs.width / imgSpecs.height,
-              cameraMake: null,
-              cameraModel: null,
-              colorModel:
-                imgSpecs.colorModel === "grayscale-alpha"
-                  ? "grayscale_alpha"
-                  : imgSpecs.colorModel,
-              colorSpace: imgSpecs.colorSpace,
+              animated: img.animated,
+              aspectRatio: img.width / img.height,
+              cameraMake: img.cameraMake,
+              cameraModel: img.cameraModel,
+              colorModel: img.colorModel,
+              colorSpace: img.colorSpace,
               dominantColorHex: null,
-              exifDateTimeOriginal: imgSpecs.exifDateTimeOriginal
-                ? new Date(imgSpecs.exifDateTimeOriginal)
+              exifDateTimeOriginal: img.exifDateTimeOriginal
+                ? new Date(img.exifDateTimeOriginal)
                 : null,
-              format: imgSpecs.format !== "unknown" ? imgSpecs.format : "jpeg",
-              frames: imgSpecs.frames,
-              gpsLat: null,
-              gpsLon: null,
-              hasAlpha: imgSpecs.hasAlpha ?? false,
-              height: imgSpecs.height,
-              width: imgSpecs.width,
-              iccProfile: imgSpecs.iccProfile ?? null,
-              lensModel: null,
-              orientation: imgSpecs.orientation,
-              createdAt: undefined,
-              updatedAt: undefined
+              format: img.detail.type,
+              frames: img.frames,
+              gpsLat: img.gpsLat,
+              gpsLon: img.gpsLon,
+              hasAlpha: img.hasAlpha ?? false,
+              height: img.height,
+              width: img.width,
+              iccProfile: img.iccProfile ?? null,
+              lensModel: img.lensModel,
+              orientation: img.orientation
             },
             tDelta,
             requestMessageId,
             jobId,
             undefined,
-            rtHelper,
-            imgSpecs
+            rt,
+            specs
           ]);
 
           ws.send(
@@ -373,10 +365,10 @@ export class OpenAIGPTImageService extends OpenAIMemoryService {
               provider,
               imgGenEnabled: true,
               imgGenFields: {
-                outputWidth: imgSpecs.width,
-                outputHeight: imgSpecs.height,
+                outputWidth: img.width,
+                outputHeight: img.height,
                 duration: performance.now() - uploadtInitial,
-                outputAspectRatio: imgSpecs.width / imgSpecs.height,
+                outputAspectRatio: img.width / img.height,
                 outputBackground: streamPartial.background,
                 outputFormat: streamPartial.output_format,
                 outputMime: this.getGenMime(streamPartial.output_format),
@@ -385,19 +377,22 @@ export class OpenAIGPTImageService extends OpenAIMemoryService {
                 requestedCount: imgGenFields?.n,
                 outputCompression: imgGenFields?.output_compression,
                 outputSize: streamPartial.size,
-                size: imgSpecs.byteSize,
+                size,
                 partialImagesActual: partialImgArr.length,
                 revisedPrompt: undefined,
                 seed: undefined,
                 partialImages: this.mapPersistenceImgGenArr(
                   userId,
                   partialImgArr,
-                  m, m
+                  m,
+                  m
                 ),
                 images: undefined,
                 activeImage: this.mapPersistenceImgGenArr(
                   userId,
-                  partialImgArr,m, m
+                  partialImgArr,
+                  m,
+                  m
                 ).find(t => t.index === partialImgArr.length - 1)
               },
               systemPrompt,
@@ -420,10 +415,10 @@ export class OpenAIGPTImageService extends OpenAIMemoryService {
             systemPrompt,
             userMsgId,
             imgGenFields: {
-              outputWidth: imgSpecs.width,
-              outputHeight: imgSpecs.height,
+              outputWidth: img.width,
+              outputHeight: img.height,
               duration: performance.now() - uploadtInitial,
-              outputAspectRatio: imgSpecs.width / imgSpecs.height,
+              outputAspectRatio: img.width / img.height,
               outputBackground: streamPartial.background,
               outputFormat: streamPartial.output_format,
               outputMime: this.getGenMime(streamPartial.output_format),
@@ -432,18 +427,22 @@ export class OpenAIGPTImageService extends OpenAIMemoryService {
               requestedCount: imgGenFields?.n,
               outputCompression: imgGenFields?.output_compression,
               outputSize: streamPartial.size,
-              size: imgSpecs.byteSize,
+              size,
               partialImagesActual: partialImgArr.length,
               revisedPrompt: undefined,
               seed: undefined,
               partialImages: this.mapPersistenceImgGenArr(
                 userId,
-                partialImgArr,m, m
+                partialImgArr,
+                m,
+                m
               ),
               images: undefined,
               activeImage: this.mapPersistenceImgGenArr(
                 userId,
-                partialImgArr, m, m
+                partialImgArr,
+                m,
+                m
               ).find(t => t.index === partialImgArr.length - 1)
             },
             temperature,
@@ -457,7 +456,7 @@ export class OpenAIGPTImageService extends OpenAIMemoryService {
 
           tInitial = 0;
           tDelta = 0;
-          rtHelper = undefined;
+          rt = undefined;
         }
 
         if (text) {
@@ -487,11 +486,15 @@ export class OpenAIGPTImageService extends OpenAIMemoryService {
                 partialImagesActual: partialImgArr.length,
                 partialImages: this.mapPersistenceImgGenArr(
                   userId,
-                  partialImgArr, m, m
+                  partialImgArr,
+                  m,
+                  m
                 ),
                 activeImage: this.mapPersistenceImgGenArr(
                   userId,
-                  partialImgArr, m, m
+                  partialImgArr,
+                  m,
+                  m
                 ).find(t => t.index === partialImgArr.length - 1)
               },
               temperature,
@@ -520,11 +523,15 @@ export class OpenAIGPTImageService extends OpenAIMemoryService {
               partialImagesActual: partialImgArr.length,
               partialImages: this.mapPersistenceImgGenArr(
                 userId,
-                partialImgArr, m, m
+                partialImgArr,
+                m,
+                m
               ),
               activeImage: this.mapPersistenceImgGenArr(
                 userId,
-                partialImgArr, m, m
+                partialImgArr,
+                m,
+                m
               ).find(t => t.index === partialImgArr.length - 1)
             },
             provider,
@@ -555,50 +562,46 @@ export class OpenAIGPTImageService extends OpenAIMemoryService {
         if (done === true && finalImgObj) {
           const b64 = Buffer.from(finalImgObj.b64_json, "base64");
 
+          const getSpecs = await this.prisma.extractor.specsRaw(
+            new Uint8Array(b64)
+          );
+          if (!getSpecs.ok || getSpecs.specs.facts.type !== "image") continue;
+          const specs = getSpecs.specs;
+          const img = getSpecs.specs.facts.image;
           const filename = itemId
             .concat("-")
             .concat(partialImgArr.length.toString(10))
-            .concat(`.${finalImgObj.output_format}`);
-
-          const getIt = (await this.prisma.extractor.extractRemote(
-            b64,
-            4096 * 32
-          )) as ExpandedImgSpecs;
+            .concat(`.${specs.ext}`);
 
           tInitial = performance.now();
           const rt = await this.s3.uploadGenerated(b64, this.prisma.isProd, {
-            contentType: this.getGenMime(finalImgObj.output_format),
+            contentType: specs.mime,
             filename,
             origin: "GENERATED",
             userId,
             conversationId,
-            size: getIt?.byteSize
+            size: getSpecs.size
           });
 
           tDelta = performance.now() - tInitial;
 
           const duration = performance.now() - uploadtInitial;
 
-          const imgMeta = this.prisma.handleAssetMetadata(getIt).img;
-
           const imgFinal = {
             cdnUrl: rt.cdnUrl,
             index: partialImgArr.length,
             itemId,
-            width: getIt.width,
-            height: getIt.height,
-            mime:
-              getIt.contentType ??
-              rt.contentType ??
-              this.getGenMime(outputFormat),
+            width: img.width,
+            height: img.height,
+            mime: specs.mime,
             bucket: rt.bucket,
             key: rt.key,
             versionId: rt.versionId,
             s3ObjectId: rt.s3ObjectId,
             filename,
-            ext: getIt.format ?? finalImgObj.output_format,
+            ext: specs.ext,
             etag: rt.etag ?? null,
-            size: getIt.byteSize ?? rt.size ?? null,
+            size: getSpecs.size,
             s3LastModified: rt?.lastModified ? new Date(rt.lastModified) : null,
             contentDisposition: rt.contentDisposition ?? null,
             cacheControl: rt.cacheControl ?? null,
@@ -607,30 +610,27 @@ export class OpenAIGPTImageService extends OpenAIMemoryService {
             storageClass: rt.storageClass ?? null,
             generationGroupId,
             image: {
-              ...imgMeta,
-              width: getIt.width,
-              height: getIt.height,
-              animated: getIt.animated,
-              aspectRatio: getIt.width / getIt.height,
-              cameraMake: null,
-              cameraModel: null,
-              colorModel:
-                getIt.colorModel === "grayscale-alpha"
-                  ? "grayscale_alpha"
-                  : getIt.colorModel,
-              colorSpace: getIt.colorSpace,
+              cdnUrl: rt.cdnUrl,
+              width: img.width,
+              height: img.height,
+              isAnimated: img.animated,
+              colorModel: img.colorModel,
+              aspectRatio: img.width / img.height,
+              cameraMake: img.cameraMake,
+              cameraModel: img.cameraModel,
+              colorSpace: img.colorSpace,
               dominantColorHex: null,
-              exifDateTimeOriginal: getIt.exifDateTimeOriginal
-                ? new Date(getIt.exifDateTimeOriginal)
+              exifDateTimeOriginal: img.exifDateTimeOriginal
+                ? new Date(img.exifDateTimeOriginal)
                 : null,
-              frames: getIt.frames,
-              gpsLat: null,
-              gpsLon: null,
-              hasAlpha: getIt.hasAlpha,
-              iccProfile: getIt.iccProfile,
-              lensModel: null,
-              orientation: getIt.orientation,
-              format: imgMeta?.format ?? "jpeg"
+              frames: img.frames,
+              gpsLat: img.gpsLat,
+              gpsLon: img.gpsLon,
+              hasAlpha: img.hasAlpha,
+              iccProfile: img.iccProfile,
+              lensModel: img.lensModel,
+              orientation: img.orientation,
+              format: specs.ext
             },
             document: null,
             uploadDuration: uploadtDelta,
@@ -648,9 +648,9 @@ export class OpenAIGPTImageService extends OpenAIMemoryService {
             region: "us-east-1",
             batchId: null,
             compatCdnUrl: rt.cdnUrl,
-            compatExt: rt.extension ?? getIt.format,
+            compatExt: rt.extension ?? img.detail.type,
             compatKey: rt.key,
-            compatMime: rt.contentType ?? this.getGenMime(getIt.format),
+            compatMime: specs.mime,
             compatReadyAt: null,
             compatStatus: "ALIASED",
             compatS3ObjectId: rt.s3ObjectId,
@@ -670,14 +670,17 @@ export class OpenAIGPTImageService extends OpenAIMemoryService {
             draftId: null,
             expiresAt: rt.expires,
             imageGenOutput: {
-              ext: getIt.format ?? finalImgObj.output_format,
-              height: getIt.height,
-              width: getIt.width,facilitatingModel: m,generatingModel: m,provider: "OPENAI",
+              ext: img.detail.type,
+              height: img.height,
+              width: img.width,
+              facilitatingModel: m,
+              generatingModel: m,
+              provider: "OPENAI",
               isPartial: false,
               jobId: jobId ?? "",
               jobIndex: 0,
               kind: "FINAL",
-              mime: rt.contentType ?? this.getGenMime(getIt.format),
+              mime: specs.mime,
               revisedPrompt:
                 "revised_prompt" in finalImgObj &&
                 typeof finalImgObj.revised_prompt === "string"
@@ -690,7 +693,9 @@ export class OpenAIGPTImageService extends OpenAIMemoryService {
 
           const remapPartials = this.mapPersistenceImgGenArr(
             userId,
-            partialImgArr,m, m
+            partialImgArr,
+            m,
+            m
           ).map(v => {
             const {
               generationGroupId: _placeholder,
@@ -709,8 +714,8 @@ export class OpenAIGPTImageService extends OpenAIMemoryService {
             };
           });
 
-          const height = getIt?.height ?? 1024,
-            width = getIt?.width ?? 1024,
+          const height = img.height,
+            width = img.width,
             outputAspectRatio = width / height;
 
           const d = await this.prisma.handleAiChatResponse({
@@ -750,11 +755,10 @@ export class OpenAIGPTImageService extends OpenAIMemoryService {
                 : 0,
               requestedCount: imgGenFields?.n ?? 1,
               outputSize: finalImgObj.size,
-              outputMime:
-                getIt.contentType ?? this.getGenMime(finalImgObj.output_format),
+              outputMime: specs.mime,
               outputWidth: width,
               outputHeight: height,
-              size: getIt.byteSize ?? 0,
+              size: getSpecs.size,
               partialImagesActual: partialImgArr.length,
               partialImages: remapPartials,
               images: [{ ...imgFinal }],
@@ -799,12 +803,10 @@ export class OpenAIGPTImageService extends OpenAIMemoryService {
                   : 0,
                 requestedCount: imgGenFields?.n ?? 1,
                 outputSize: finalImgObj.size,
-                outputMime:
-                  getIt.contentType ??
-                  this.getGenMime(finalImgObj.output_format),
+                outputMime: specs.mime,
                 outputWidth: width,
                 outputHeight: height,
-                size: getIt.byteSize ?? 0,
+                size: getSpecs.size,
                 partialImagesActual: partialImgArr.length,
                 partialImages: remapPartials,
                 images: [imgFinal],
@@ -850,11 +852,10 @@ export class OpenAIGPTImageService extends OpenAIMemoryService {
                 : 0,
               requestedCount: imgGenFields?.n ?? 1,
               outputSize: finalImgObj.size,
-              outputMime:
-                getIt.contentType ?? this.getGenMime(finalImgObj.output_format),
+              outputMime: specs.mime,
               outputWidth: width,
               outputHeight: height,
-              size: getIt.byteSize ?? 0,
+              size: getSpecs.size,
               partialImagesActual: partialImgArr.length,
               partialImages: remapPartials,
               images: [imgFinal],

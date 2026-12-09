@@ -1,24 +1,24 @@
+import type { ExtractService } from "@/extract/index.ts";
+import type { LoggerService } from "@/logger/index.ts";
+import type { InlineImageGenAggWorkupRT } from "@/prisma/types.ts";
+import { PrismaChatRequestService } from "@/prisma/chat-request.ts";
+import { createId } from "@paralleldrive/cuid2";
 import type { PrismaDbService } from "@slipstream/db/factory";
 import type {
   AttachmentUncheckedCreateWithoutMessageInput,
   AudioGenOutputCreateNestedOneWithoutAttachmentInput,
-  AudioMetadataCreateNestedOneWithoutAttachmentInput,
   ImageGenOutputCreateNestedOneWithoutAttachmentInput
 } from "@slipstream/db/node/generated/models";
 import type {
   AIChatResponse,
   AIChatResponseDb,
+  AttachmentBlockSingleton,
   AttachmentSingleton,
   CTR,
-  ProviderRosters,
   Rm,
   VideoGenJobSingleton
 } from "@slipstream/types";
 import type { VideoGenValidation } from "@slipstream/video-gen";
-import type { ExtractService } from "@/extract/index.ts";
-import type { LoggerService } from "@/logger/index.ts";
-import type { InlineImageGenAggWorkupRT } from "@/prisma/types.ts";
-import { PrismaChatRequestService } from "@/prisma/chat-request.ts";
 
 export class PrismaChatResponseService extends PrismaChatRequestService {
   constructor(
@@ -26,10 +26,9 @@ export class PrismaChatResponseService extends PrismaChatRequestService {
     extractor: ExtractService,
     logger: LoggerService,
     videoGen: VideoGenValidation,
-    roster: ProviderRosters,
     isProd: boolean
   ) {
-    super(prisma, extractor, logger, videoGen, roster, isProd);
+    super(prisma, extractor, logger, videoGen, isProd);
   }
 
   protected inlineImageGenAggWorkup({
@@ -43,41 +42,34 @@ export class PrismaChatResponseService extends PrismaChatRequestService {
     const links = Array.of<{ cdnUrl: string; ordinal: number }>();
     if (!inlineImageGenAgg || !messageBlocks) return;
     for (const inlineGen of inlineImageGenAgg) {
-      const { image, inlineImageGenOutput, size, compatSize, ...rest } =
-        inlineGen;
-
+      const { image, inlineImageGenOutput, attBlock, ...rest } = inlineGen;
+      if (!attBlock) continue;
+      const id = createId();
       createArr.push({
-        ...rest,
-
-        compatSize: compatSize ? BigInt(compatSize) : null,
-        size: size ? BigInt(size) : null,
+        id,
+        batchId: null,
+        draftId: null,
+        createdAt: new Date(Date.now()),
+        messageBlockId: null,
+        assetType: "IMAGE",
+        compatStatus: rest.compatStatus,
+        conversationId: rest.conversationId,
+        generationGroupId: rest.generationGroupId,
+        seriesId: rest.seriesId ?? null,
+        allBlocksDeletedAt: null,
+        ordinal: rest.ordinal,
+        origin: rest.origin,
+        status: rest.status,
+        userId: rest.userId,
+        uploadMethod: rest.uploadMethod,
         attBlocks: {
           create: {
-            bucket: rest.bucket,
-            cdnUrl: image.cdnUrl,
-            contentDisposition: rest.contentDisposition,
-            etag: rest.etag,
-            image: { create: { ...image } },
-            s3LastModified: rest.s3LastModified,
-            region: rest.region,
-            uploadDuration: rest.uploadDuration,
-            s3ObjectId: rest.s3ObjectId,
-            ext: rest.ext,
-            filename: rest.filename,
-            mime: rest.mime,
-            readyAt: rest.s3LastModified,
-            sourceUrl: "buffer",
-            size: size ? BigInt(size) : null,
-            versionId: rest.versionId,
-            key: rest.key,
-            kind: "ORIGINAL",
-            cacheControl: rest.cacheControl,
-            checksumAlgo: rest.checksumAlgo,
-            checksum: rest.checksumSha256
+            ...attBlock,
+            image: { create: { ...image, attachmentId: id } }
           }
         },
         inlineImageGenOutput: { create: inlineImageGenOutput }
-      } as const);
+      } satisfies AttachmentUncheckedCreateWithoutMessageInput);
 
       for (const block of messageBlocks) {
         if (block.type !== "IMAGE_GEN" || !block.inlineImageData) continue;
@@ -135,7 +127,7 @@ export class PrismaChatResponseService extends PrismaChatRequestService {
       typeof data.thinkingDuration === "number"
         ? Math.round(data.thinkingDuration)
         : undefined;
-    const persistedMessageBlocks = data.messageBlocks?.map((block) => ({
+    const persistedMessageBlocks = data.messageBlocks?.map(block => ({
       content: block.content,
       conversationId: data.conversationId,
       durationMs: Math.round(block.durationMs),
@@ -147,56 +139,68 @@ export class PrismaChatResponseService extends PrismaChatRequestService {
       height: block.inlineImageData?.height
     }));
 
-    const mapImgs = data.imgGenFields?.images
-      ?.concat(data.imgGenFields?.partialImages ?? [])
-      ?.map((t) => {
-        const p = t.cdnUrl?.split(/\//gm);
-        const filename = p?.at(-1);
+    const imgs = data.imgGenFields?.images?.concat(
+      data.imgGenFields?.partialImages ?? []
+    );
+    let mapImgs: AttachmentUncheckedCreateWithoutMessageInput[] | undefined;
+    if (imgs) {
+      mapImgs = Array.of<AttachmentUncheckedCreateWithoutMessageInput>();
+      for (const t of imgs) {
+        if (!t.cdnUrl) continue;
+        const p = t.cdnUrl.split(/\//gm);
+        const filename = p.at(-1);
         const pathFragments = filename?.split(/-/gm);
         const seriesId = t.itemId ?? t.seriesId ?? pathFragments?.[1] ?? "";
-        const da = {
-          bucket: t.bucket,
-          key: t.key,
-          versionId: t.versionId,
-          s3ObjectId: t.s3ObjectId,
-          cdnUrl: t.cdnUrl,
-          // every builder (meta, openai, gemini, grok) carries these off the
-          // upload result; the enumeration here was dropping them for the
-          // whole job lane
-          publicUrl: t.publicUrl,
-          sourceUrl: t.sourceUrl,
+        // the generated stem is `:seriesId-:ordinal`; partials and the final
+        // share a seriesId, so the ordinal is what keeps (seriesId, ordinal) unique
+        const suffix = /-([0-9]{1,3})[.][^./]+$/.exec(t.cdnUrl)?.[1];
+        const ordinal = suffix
+          ? Number.parseInt(suffix, 10)
+          : (t.seriesIndex ?? t.index);
+        const id = createId();
+        mapImgs.push({
+          id,
           userId,
-          expiresAt: t.expiresAt,
+          conversationId: data.conversationId,
           assetType: "IMAGE",
-          storageClass: t.storageClass ?? undefined,
           origin: "GENERATED",
-          compatMime: t.mime,
-          etag: t.etag,
-          compatCdnUrl: t.cdnUrl,
           compatStatus: "ALIASED",
-          uploadDuration: t.uploadDuration,
-          compatS3ObjectId: t.s3ObjectId,
-          compatVersionId: t.versionId,
-          compatKey: t.key,
-          compatExt: t.ext,
-          contentDisposition: t.contentDisposition,
-          cacheControl: t.cacheControl,
-          ext: t.ext,
-          mime: t.mime,
           seriesId: t.itemId,
-          region: "us-east-1",
+          ordinal,
           status: "READY",
           uploadMethod: "GENERATED",
           generationGroupId: t.generationGroupId,
-          size: t.size ? BigInt(t.size) : undefined,
-          s3LastModified: t.s3LastModified
-            ? new Date(t.s3LastModified)
-            : new Date(Date.now()),
-          filename: t.filename,
-          compatReadyAt: new Date(Date.now()),
-          checksumAlgo: t?.checksumAlgo,
-          checksumSha256: t.checksumSha256,
-          image: t.image ? { create: t.image } : undefined,
+          attBlocks: {
+            create: {
+              kind: "ORIGINAL",
+              bucket: t.bucket,
+              key: t.key,
+              versionId: t.versionId,
+              s3ObjectId: t.s3ObjectId,
+              region: "us-east-1",
+              cdnUrl: t.cdnUrl,
+              filename: t.filename,
+              ext: t.ext,
+              mime: t.mime,
+              size: t.size,
+              width: t.image?.width ?? t.width,
+              height: t.image?.height ?? t.height,
+              etag: t.etag,
+              checksumAlgo: t.checksumAlgo,
+              checksum: t.checksumSha256,
+              cacheControl: t.cacheControl,
+              contentDisposition: t.contentDisposition,
+              s3LastModified: t.s3LastModified
+                ? new Date(t.s3LastModified)
+                : new Date(Date.now()),
+              readyAt: new Date(Date.now()),
+              sourceUrl: t.sourceUrl,
+              uploadDuration: t.uploadDuration,
+              image: t.image
+                ? { create: { ...t.image, attachmentId: id } }
+                : undefined
+            }
+          },
           imageGenOutput: t.jobId
             ? ({
                 create: {
@@ -236,80 +240,59 @@ export class PrismaChatResponseService extends PrismaChatRequestService {
                   }
                 } satisfies ImageGenOutputCreateNestedOneWithoutAttachmentInput)
               : undefined
-        } as const satisfies AttachmentUncheckedCreateWithoutMessageInput;
-        return {
-          ...da,
-          user: { connect: { id: userId } }
-        };
-      });
+        } satisfies AttachmentUncheckedCreateWithoutMessageInput);
+      }
+    } else {
+      mapImgs = undefined;
+    }
 
     // lyria audio — n=1, no partials: one envelope, one nested create; the
     // audio + audioGenOutput relations ride the same transaction the message
     // is born in (imgGen parity, singular)
     const a = data.audioGenFields?.audio;
-    const mapAudio = a
-      ? ({
-          bucket: a.bucket,
-          key: a.key,
-          versionId: a.versionId,
-          s3ObjectId: a.s3ObjectId,
-          cdnUrl: a.cdnUrl,
-          publicUrl: a.publicUrl,
-          sourceUrl: a.sourceUrl,
-          expiresAt: a.expiresAt,
-          assetType: "AUDIO",
-          storageClass: a.storageClass ?? undefined,
-          origin: "GENERATED",
-          etag: a.etag,
-          compatMime: a.compatMime ?? a.mime,
-          compatCdnUrl: a.compatCdnUrl ?? a.cdnUrl,
-          compatStatus: "ALIASED",
-          uploadDuration: a.uploadDuration,
-          compatS3ObjectId: a.compatS3ObjectId ?? a.s3ObjectId,
-          compatVersionId: a.compatVersionId ?? a.versionId,
-          compatKey: a.compatKey ?? a.key,
-          compatExt: a.compatExt ?? a.ext,
-          contentDisposition: a.contentDisposition,
-          cacheControl: a.cacheControl,
-          ext: a.ext,
-          mime: a.mime,
-          seriesId: a.seriesId,
-          region: a.region,
-          status: "READY",
-          uploadMethod: "GENERATED",
-          generationGroupId: a.generationGroupId,
-          size: a.size ? BigInt(a.size) : undefined,
-          s3LastModified: a.s3LastModified
-            ? new Date(a.s3LastModified)
-            : new Date(Date.now()),
-          filename: a.filename,
-          compatReadyAt: new Date(Date.now()),
-          checksumAlgo: a.checksumAlgo,
-          checksumSha256: a.checksumSha256,
-          audio: a.audio
-            ? ({
-                create: a.audio
-              } satisfies AudioMetadataCreateNestedOneWithoutAttachmentInput)
-            : undefined,
-          audioGenOutput: a.audioGenOutput
-            ? ({
-                create: {
-                  provider: a.audioGenOutput.provider,
-                  kind: a.audioGenOutput.kind,
-                  content: a.audioGenOutput.content,
-                  facilitatingModel: a.audioGenOutput.facilitatingModel,
-                  generatingModel: a.audioGenOutput.generatingModel,
-                  mime: a.audioGenOutput.mime,
-                  ext: a.audioGenOutput.ext,
-                  jobId: a.audioGenOutput.jobId
-                }
-              } satisfies AudioGenOutputCreateNestedOneWithoutAttachmentInput)
-            : undefined,
-          user: { connect: { id: userId } }
-        } as const)
-      : undefined;
+    let mapAudio: AttachmentUncheckedCreateWithoutMessageInput | undefined;
+    if (a?.attBlock) {
+      const id = createId();
+      mapAudio = {
+        id,
+        userId,
+        conversationId: a.conversationId ?? data.conversationId,
+        assetType: "AUDIO",
+        origin: "GENERATED",
+        compatStatus: "ALIASED",
+        seriesId: a.seriesId,
+        ordinal: a.ordinal,
+        status: "READY",
+        uploadMethod: "GENERATED",
+        generationGroupId: a.generationGroupId,
+        attBlocks: {
+          create: {
+            ...a.attBlock,
+            audio: a.audio
+              ? { create: { ...a.audio, attachmentId: id } }
+              : undefined
+          }
+        },
+        audioGenOutput: a.audioGenOutput
+          ? ({
+              create: {
+                provider: a.audioGenOutput.provider,
+                kind: a.audioGenOutput.kind,
+                content: a.audioGenOutput.content,
+                facilitatingModel: a.audioGenOutput.facilitatingModel,
+                generatingModel: a.audioGenOutput.generatingModel,
+                mime: a.audioGenOutput.mime,
+                ext: a.audioGenOutput.ext,
+                jobId: a.audioGenOutput.jobId
+              }
+            } satisfies AudioGenOutputCreateNestedOneWithoutAttachmentInput)
+          : undefined
+      } satisfies AttachmentUncheckedCreateWithoutMessageInput;
+    } else {
+      mapAudio = undefined;
+    }
     const ordinal = await this.convoCount(data.conversationId);
-    const transaction = await this.prismaClient.$transaction(async (t) => {
+    const transaction = await this.prismaClient.$transaction(async t => {
       const persist = await t.conversation.update({
         include: {
           messages: {
@@ -321,22 +304,7 @@ export class PrismaChatResponseService extends PrismaChatRequestService {
               audioGenJob: true,
               messageBlocks: true,
               imageGenJob: true,
-              attachments: {
-                include: {
-                  video: true,
-                  videoGenOutput: { include: { poster: true } },
-                  imageGenOutput: true,
-                  originalAudio: true,
-                  originalDocument: true,
-                  originalImage: true,
-                  originalVideo: true,
-                  audioGenOutput: true,
-                  inlineImageGenOutput: true,
-                  image: true,
-                  document: true,
-                  audio: true
-                }
-              }
+              attachments: { include: { ...this.attachmentInclude } }
             }
           },
           conversationSettings: true
@@ -382,7 +350,7 @@ export class PrismaChatResponseService extends PrismaChatRequestService {
         }
       });
       const { messages, ...c } = persist;
-      const s = messages.map((p) => {
+      const s = messages.map(p => {
         const { attachments, videoGenJob, ttsJob, ...rest } = p;
         let vidGenJob: null | VideoGenJobSingleton<true>;
 
@@ -395,13 +363,27 @@ export class PrismaChatResponseService extends PrismaChatRequestService {
         } else {
           vidGenJob = null;
         }
-        const att = attachments.map((v) => {
+        const att = attachments.map(v => {
+          const attBlocks = v.attBlocks.map(tt => {
+            return {
+              ...tt,
+              size: tt.size ? Number(tt.size) : null,
+              video: tt.video
+                ? { ...tt.video, poster: tt.video.poster ?? undefined }
+                : undefined,
+              audio: tt.audio
+                ? { ...tt.audio, poster: tt.audio.poster ?? undefined }
+                : undefined,
+              image: tt.image ?? undefined,
+              document: tt.document ?? undefined
+            };
+          }) satisfies AttachmentBlockSingleton<true>[];
           return {
             ...v,
-            compatSize: v.compatSize ? Number(v.compatSize) : null,
-            size: v.size ? Number(v.size) : null,
-            inlineImageGenOutput: v.inlineImageGenOutput ?? undefined
-          };
+            attBlocks,
+            inlineImageGenOutput: v.inlineImageGenOutput ?? undefined,
+            messageBlock: v.messageBlock ?? undefined
+          } satisfies AttachmentSingleton<true>;
         });
 
         const tts = ttsJob
@@ -428,7 +410,7 @@ export class PrismaChatResponseService extends PrismaChatRequestService {
         typeof data.audioGenFields !== "undefined"
       ) {
         const audioGenAttachmentId = msg?.attachments.find(
-          (t) => t.audioGenOutput != null
+          t => t.audioGenOutput != null
         )?.id;
         if (jobId) {
           await t.audioGenJob.update({
@@ -444,18 +426,10 @@ export class PrismaChatResponseService extends PrismaChatRequestService {
           });
         }
         const { messages, ...e } = persist;
-        const msgs = messages.map((t) => {
-          const attachments = t.attachments.map((v) => {
-            return {
-              ...v,
-              size: v.size ? Number(v.size) : null,
-              compatSize: v.compatSize ? Number(v.compatSize) : null,
-              inlineImageGenOutput: v.inlineImageGenOutput ?? undefined
-            } satisfies AttachmentSingleton<true>;
-          });
+        const msgs = messages.map((t, i) => {
           return {
             ...t,
-            attachments,
+            attachments: s[i]?.attachments ?? [],
             videoGenJob: {
               ...t.videoGenJob,
               costUsdTicks: t.videoGenJob?.costUsdTicks
@@ -485,7 +459,7 @@ export class PrismaChatResponseService extends PrismaChatRequestService {
         typeof data.imgGenFields !== "undefined"
       ) {
         const imgGenAttachmentId = msg?.attachments.find(
-          (t) => t.imageGenOutput?.kind === "FINAL"
+          t => t.imageGenOutput?.kind === "FINAL"
         )?.id;
         if (!jobId || !data.imgGenFields?.images)
           throw new Error("no jobid to associate image gen with");
@@ -498,9 +472,9 @@ export class PrismaChatResponseService extends PrismaChatRequestService {
 
         const outputs = {
           connect: msg.attachments
-            .map((t) => t.imageGenOutput?.id)
-            .filter((t) => typeof t !== "undefined")
-            .map((v) => ({ id: v }))
+            .map(t => t.imageGenOutput?.id)
+            .filter(t => typeof t !== "undefined")
+            .map(v => ({ id: v }))
         } as const;
         await t.imageGenJob.update({
           where: { id: jobId },
@@ -518,7 +492,7 @@ export class PrismaChatResponseService extends PrismaChatRequestService {
             outputFormat: data.imgGenFields.outputFormat,
             requestMessageId,
             progress: 100,
-            nCompleted: s.filter((v) => v.kind === "FINAL")?.length ?? 1,
+            nCompleted: s.filter(v => v.kind === "FINAL")?.length ?? 1,
             model: data.model,
             outputQuality: data.imgGenFields.outputQuality,
             revisedPrompt: data.imgGenFields.revisedPrompt,
@@ -527,7 +501,7 @@ export class PrismaChatResponseService extends PrismaChatRequestService {
         });
 
         const { messages, ...e } = persist;
-        const msgs = messages.map((t) => {
+        const msgs = messages.map(t => {
           return {
             ...t,
             videoGenJob: {
@@ -554,7 +528,7 @@ export class PrismaChatResponseService extends PrismaChatRequestService {
         };
       } else {
         const { messages, ...e } = persist;
-        const msgs = messages.map((t) => {
+        const msgs = messages.map(t => {
           return {
             ...t,
             videoGenJob: {
@@ -585,17 +559,20 @@ export class PrismaChatResponseService extends PrismaChatRequestService {
     if (inline && inline.links.length > 0) {
       const inlineImgAttachmentIds = Array.of<string>();
       const msg = transaction.convo.messages.find(
-        (c) => c.id === transaction.aiMsgId
+        c => c.id === transaction.aiMsgId
       );
 
       for (const link of inline.links) {
         if (!msg) continue;
         const msgBlock = msg.messageBlocks.find(
-          (v) => v.ordinal === link.ordinal
+          v => v.ordinal === link.ordinal
         );
         if (!msgBlock) continue;
         await this.prismaClient.attachment.updateMany({
-          where: { messageId: transaction.aiMsgId, cdnUrl: link.cdnUrl },
+          where: {
+            messageId: transaction.aiMsgId,
+            attBlocks: { some: { cdnUrl: link.cdnUrl } }
+          },
           data: { messageBlockId: msgBlock.id }
         });
       }
@@ -609,22 +586,7 @@ export class PrismaChatResponseService extends PrismaChatRequestService {
               messageBlocks: true,
               videoGenJob: true,
               imageGenJob: true,
-              attachments: {
-                include: {
-                  video: true,
-                  videoGenOutput: { include: { poster: true } },
-                  imageGenOutput: true,
-                  originalAudio: true,
-                  originalVideo: true,
-                  originalDocument: true,
-                  originalImage: true,
-                  audioGenOutput: true,
-                  inlineImageGenOutput: true,
-                  image: true,
-                  document: true,
-                  audio: true
-                }
-              }
+              attachments: { include: { ...this.attachmentInclude } }
             }
           },
           conversationSettings: true
@@ -632,7 +594,7 @@ export class PrismaChatResponseService extends PrismaChatRequestService {
         where: { id: data.conversationId }
       });
       const { messages, ...c } = fresh;
-      const s = messages.map((p) => {
+      const s = messages.map(p => {
         const { attachments, ttsJob, videoGenJob, ...rest } = p;
         let vidGenJob: null | VideoGenJobSingleton<true>;
 
@@ -645,13 +607,27 @@ export class PrismaChatResponseService extends PrismaChatRequestService {
         } else {
           vidGenJob = null;
         }
-        const att = attachments.map((v) => {
+        const att = attachments.map(v => {
+          const attBlocks = v.attBlocks.map(tt => {
+            return {
+              ...tt,
+              size: tt.size ? Number(tt.size) : null,
+              video: tt.video
+                ? { ...tt.video, poster: tt.video.poster ?? undefined }
+                : undefined,
+              audio: tt.audio
+                ? { ...tt.audio, poster: tt.audio.poster ?? undefined }
+                : undefined,
+              image: tt.image ?? undefined,
+              document: tt.document ?? undefined
+            };
+          }) satisfies AttachmentBlockSingleton<true>[];
           return {
             ...v,
-            compatSize: v.compatSize ? Number(v.compatSize) : null,
-            size: v.size ? Number(v.size) : null,
-            inlineImageGenOutput: v.inlineImageGenOutput ?? undefined
-          };
+            attBlocks,
+            inlineImageGenOutput: v.inlineImageGenOutput ?? undefined,
+            messageBlock: v.messageBlock ?? undefined
+          } satisfies AttachmentSingleton<true>;
         });
 
         const tts = ttsJob
@@ -669,7 +645,7 @@ export class PrismaChatResponseService extends PrismaChatRequestService {
       });
 
       const convo = { ...c, messages: s } satisfies AIChatResponse["convo"];
-      const updatedMsg = s.find((t) => t.id === transaction.aiMsgId);
+      const updatedMsg = s.find(t => t.id === transaction.aiMsgId);
       for (const m of updatedMsg?.attachments ?? []) {
         if (m.inlineImageGenOutput) inlineImgAttachmentIds.push(m.id);
       }
@@ -693,7 +669,7 @@ export class PrismaChatResponseService extends PrismaChatRequestService {
       };
     }
     const aiMsg = transaction.convo.messages.find(
-      (c) => c.id === transaction.aiMsgId
+      c => c.id === transaction.aiMsgId
     );
     for (const att of aiMsg?.attachments ?? []) {
       this.setRegistryAttachment(userId, att);

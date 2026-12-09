@@ -89,106 +89,6 @@ export const UploadMethod = {
 export type UploadMethod = (typeof UploadMethod)[keyof typeof UploadMethod]
 
 
-export const PaperSize = {
-  A0: 'A0',
-  A1: 'A1',
-  A2: 'A2',
-  A3: 'A3',
-  A4: 'A4',
-  A5: 'A5',
-  A6: 'A6',
-  A7: 'A7',
-  A8: 'A8',
-  A9: 'A9',
-  A10: 'A10',
-  B0: 'B0',
-  B1: 'B1',
-  B2: 'B2',
-  B3: 'B3',
-  B4: 'B4',
-  B5: 'B5',
-  B6: 'B6',
-  B7: 'B7',
-  B8: 'B8',
-  B9: 'B9',
-  B10: 'B10',
-  LETTER: 'LETTER',
-  LEGAL: 'LEGAL',
-  TABLOID: 'TABLOID',
-  EXECUTIVE: 'EXECUTIVE',
-  STATEMENT: 'STATEMENT',
-  UNKNOWN: 'UNKNOWN'
-} as const
-
-export type PaperSize = (typeof PaperSize)[keyof typeof PaperSize]
-
-
-export const ImageFormat = {
-  jpeg: 'jpeg',
-  png: 'png',
-  gif: 'gif',
-  webp: 'webp',
-  avif: 'avif',
-  heic: 'heic',
-  apng: 'apng',
-  bmp: 'bmp',
-  tiff: 'tiff',
-  ico: 'ico',
-  jxl: 'jxl',
-  jp2: 'jp2',
-  jpx: 'jpx',
-  jxr: 'jxr',
-  jls: 'jls',
-  svg: 'svg',
-  raw: 'raw',
-  dng: 'dng',
-  cr2: 'cr2',
-  nef: 'nef',
-  arw: 'arw',
-  hdr: 'hdr',
-  pic: 'pic',
-  rgbe: 'rgbe',
-  xyze: 'xyze',
-  unknown: 'unknown'
-} as const
-
-export type ImageFormat = (typeof ImageFormat)[keyof typeof ImageFormat]
-
-
-export const ColorModel = {
-  rgb: 'rgb',
-  rgba: 'rgba',
-  grayscale: 'grayscale',
-  grayscale_alpha: 'grayscale_alpha',
-  indexed: 'indexed',
-  cmyk: 'cmyk',
-  ycbcr: 'ycbcr',
-  ycck: 'ycck',
-  vector: 'vector',
-  lab: 'lab',
-  unknown: 'unknown'
-} as const
-
-export type ColorModel = (typeof ColorModel)[keyof typeof ColorModel]
-
-
-export const ColorSpace = {
-  srgb: 'srgb',
-  display_p3: 'display_p3',
-  adobe_rgb: 'adobe_rgb',
-  prophoto_rgb: 'prophoto_rgb',
-  rec2020: 'rec2020',
-  rec709: 'rec709',
-  cmyk: 'cmyk',
-  lab: 'lab',
-  xyz: 'xyz',
-  gray: 'gray',
-  unknown: 'unknown'
-} as const
-
-export type ColorSpace = (typeof ColorSpace)[keyof typeof ColorSpace]
-
-
 export const AudioRefDesignation = {
   SOURCE: 'SOURCE',
   REFERENCE: 'REFERENCE'
@@ -359,6 +259,40 @@ export const ImageRefDesignation = {
 } as const
 
 export type ImageRefDesignation = (typeof ImageRefDesignation)[keyof typeof ImageRefDesignation]
+
+
+export const ColorModel = {
+  rgb: 'rgb',
+  rgba: 'rgba',
+  grayscale: 'grayscale',
+  grayscale_alpha: 'grayscale_alpha',
+  indexed: 'indexed',
+  cmyk: 'cmyk',
+  ycbcr: 'ycbcr',
+  ycck: 'ycck',
+  vector: 'vector',
+  lab: 'lab',
+  unknown: 'unknown'
+} as const
+
+export type ColorModel = (typeof ColorModel)[keyof typeof ColorModel]
+
+
+export const ColorSpace = {
+  srgb: 'srgb',
+  display_p3: 'display_p3',
+  adobe_rgb: 'adobe_rgb',
+  prophoto_rgb: 'prophoto_rgb',
+  rec2020: 'rec2020',
+  rec709: 'rec709',
+  cmyk: 'cmyk',
+  lab: 'lab',
+  xyz: 'xyz',
+  gray: 'gray',
+  unknown: 'unknown'
+} as const
+
+export type ColorSpace = (typeof ColorSpace)[keyof typeof ColorSpace]
 
 
 export const ImageGenOutputKind = {

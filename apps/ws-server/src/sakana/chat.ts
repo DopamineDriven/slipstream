@@ -14,8 +14,7 @@ import { SakanaWorkupService } from "@/sakana/workup.ts";
 import type { $Enums } from "@slipstream/db/node/generated/client";
 import type { EnhancedRedisPubSub } from "@slipstream/redis-service";
 import type { S3Storage } from "@slipstream/storage-s3";
-import type { EventTypeMap, SakanaModelIdUnion } from "@slipstream/types";
-import { isLocalToolName } from "@slipstream/types";
+import type { EventTypeMap } from "@slipstream/types";
 
 export class SakanaChatService extends SakanaWorkupService {
   constructor(
@@ -34,7 +33,10 @@ export class SakanaChatService extends SakanaWorkupService {
   }
 
   protected encryptedTag = "*encrypted thinking...*" as const;
-
+  private handleModel(s: string | undefined){
+    if (!s || !this.prisma.filterForSakana(s)) return "fugu" as const;
+    else return s;
+  }
   protected async handleSakanaAiChatRequest({
     chunks,
     conversationId,
@@ -48,7 +50,7 @@ export class SakanaChatService extends SakanaWorkupService {
     apiKey,
     jobId,
     requestMessageId,
-    model = "fugu" satisfies SakanaModelIdUnion,
+    model: m,
     systemPrompt,
     temperature,
     title,
@@ -56,6 +58,7 @@ export class SakanaChatService extends SakanaWorkupService {
     user_location,
     localTools
   }: SakanaProviderChatRequestEntity) {
+    const model = this.handleModel(m);
     const provider = "sakana" as const;
 
     // Local read-only tool bridge — capability advertised by the CLI on
@@ -72,7 +75,7 @@ export class SakanaChatService extends SakanaWorkupService {
           }
         : undefined;
     const localToolNames = localToolTurn
-      ? [...localToolTurn.advertised].filter(isLocalToolName)
+      ? [...localToolTurn.advertised].filter(r => this.prisma.isLocalToolName(r))
       : [];
     if (localToolTurn) {
       this.logger.info(
@@ -541,7 +544,7 @@ export class SakanaChatService extends SakanaWorkupService {
         // const-local (not property) so the narrowing survives the async IIFE
         const toolName = call.name;
         if (
-          isLocalToolName(toolName) &&
+          this.prisma.isLocalToolName(toolName) &&
           localToolTurn?.advertised.has(toolName)
         ) {
           let input: unknown = {};

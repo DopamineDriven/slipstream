@@ -12,7 +12,7 @@ import {
 } from "@slipstream/ui";
 
 export function AuthUI({
-  target = "sign_in"
+  target
 }: {
   target: "sign_in" | "sign_up";
 }) {

@@ -20,9 +20,9 @@ import type {
   StructuredPageText
 } from "@d0paminedriven/pdfdown";
 import type { Logger as PinoLogger } from "pino";
-import { LoggerService } from "@/logger/index.ts";
-import { PrismaService } from "@/prisma/index.ts";
-import { VoyageEmbeddingService } from "@/voyage/index.ts";
+import type { LoggerService } from "@/logger/index.ts";
+import type { PrismaService } from "@/prisma/index.ts";
+import type { VoyageEmbeddingService } from "@/voyage/index.ts";
 import type { $Enums } from "@slipstream/db/node/generated/client";
 import type { AttachmentSingleton } from "@slipstream/types";
 
@@ -480,20 +480,20 @@ export class UserStoreWorkupService {
     const attachments =
       await this.prisma.findDocumentAttachmentsForCdnCache(userId);
     for (const att of attachments) {
-      if (!att.compatCdnUrl || !att.compatStatus) continue;
       // Only cache non-compat (ALIASED) URLs — compat has attachmentId in URL path already
-      if (att.compatStatus !== "ACTIVE") {
-        const parsed = this.prisma.urlParseNonCompat(att.compatCdnUrl);
-        this.cdnEpochCache.set(parsed.timestamp, {
-          fullUrl: att.compatCdnUrl,
-          filename: att.filename ?? parsed.filename,
-          attachmentId: att.id,
-          userId: parsed.userId,
-          ext: att.ext ?? parsed.ext,
-          mime: att.mime ?? "",
-          userStoreDocId: att.userStoreDoc?.id ?? null
-        });
-      }
+      if (att.compatStatus !== "ALIASED") continue;
+      const original = att.attBlocks.find(block => block.kind === "ORIGINAL");
+      if (!original) continue;
+      const parsed = this.prisma.urlParseNonCompat(original.cdnUrl);
+      this.cdnEpochCache.set(parsed.timestamp, {
+        fullUrl: original.cdnUrl,
+        filename: original.filename ?? parsed.filename,
+        attachmentId: att.id,
+        userId: parsed.userId,
+        ext: original.ext ?? parsed.ext,
+        mime: original.mime ?? "",
+        userStoreDocId: att.userStoreDoc?.id ?? null
+      });
     }
   }
 
@@ -567,8 +567,8 @@ export class UserStoreWorkupService {
       const att = await this.prisma.findAttachmentByCdnUrl(uri);
       if (att) {
         return {
-          linkedDocId: att.userStoreDoc?.id ?? null,
-          attachmentId: att.id
+          linkedDocId: att.attachment.userStoreDoc?.id ?? null,
+          attachmentId: att.attachmentId
         };
       }
       return { linkedDocId: null, attachmentId: null };

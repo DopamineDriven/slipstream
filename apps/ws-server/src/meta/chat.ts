@@ -13,8 +13,7 @@ import { MetaWorkupService } from "@/meta/workup.ts";
 import type { $Enums } from "@slipstream/db/node/generated/client";
 import type { EnhancedRedisPubSub } from "@slipstream/redis-service";
 import type { S3Storage } from "@slipstream/storage-s3";
-import type { EventTypeMap, MetaModelIdUnion } from "@slipstream/types";
-import { isLocalToolName } from "@slipstream/types";
+import type { EventTypeMap } from "@slipstream/types";
 
 export class MetaChatService extends MetaWorkupService {
   constructor(
@@ -33,7 +32,11 @@ export class MetaChatService extends MetaWorkupService {
   }
 
   protected encryptedTag = "*encrypted thinking...*" as const;
-
+  private handleModel(m: string | undefined) {
+    if (!m || !this.prisma.filterForMeta(m))
+      return "muse-wonder-1.0" as const;
+    else return m;
+  }
   protected async handleMetaResponsesApiRequest({
     chunks,
     conversationId,
@@ -47,7 +50,7 @@ export class MetaChatService extends MetaWorkupService {
     apiKey,
     jobId,
     requestMessageId,
-    model = "muse-wonder-1.0" satisfies MetaModelIdUnion,
+    model: m,
     systemPrompt,
     temperature,
     title,
@@ -56,7 +59,7 @@ export class MetaChatService extends MetaWorkupService {
     localTools
   }: MetaProviderChatRequestEntity) {
     const provider = "meta" as const;
-
+    const model = this.handleModel(m);
     // Local read-only tool bridge — capability advertised by the CLI on
     // this exact turn; absent means zero local definitions attached.
     // turnId mints once per ATTEMPT; the controller is the future
@@ -71,7 +74,9 @@ export class MetaChatService extends MetaWorkupService {
           }
         : undefined;
     const localToolNames = localToolTurn
-      ? [...localToolTurn.advertised].filter(isLocalToolName)
+      ? [...localToolTurn.advertised].filter(t =>
+          this.prisma.isLocalToolName(t)
+        )
       : [];
     if (localToolTurn) {
       this.logger.info(
@@ -540,7 +545,7 @@ export class MetaChatService extends MetaWorkupService {
         // const-local (not property) so the narrowing survives the async IIFE
         const toolName = call.name;
         if (
-          isLocalToolName(toolName) &&
+          this.prisma.isLocalToolName(toolName) &&
           localToolTurn?.advertised.has(toolName)
         ) {
           let input: unknown = {};

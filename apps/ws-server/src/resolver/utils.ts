@@ -71,5 +71,6 @@ export class ResolverUtilsService {
       broadcasts: "system:broadcasts",
       metrics: "system:metrics"
     }
+    // oxlint-disable-next-line
   } as const satisfies typeof import("@slipstream/redis-service").RedisChannels;
 }

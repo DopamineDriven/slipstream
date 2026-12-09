@@ -21,7 +21,6 @@ import { VideoService } from "@d0paminedriven/videodown";
 import * as dotenv from "dotenv";
 import { Client } from "pg";
 import { PrismaDbService } from "@slipstream/db/factory";
-import { ProviderRosters } from "@slipstream/types";
 import { VideoGenValidation } from "@slipstream/video-gen";
 
 dotenv.config({ quiet: true });
@@ -44,8 +43,7 @@ const db = new PrismaDbService({
 });
 
 const videoGen = new VideoGenValidation();
-const roster = new ProviderRosters();
-const prisma = new PrismaService(db, extract, logger, videoGen, roster, false);
+const prisma = new PrismaService(db, extract, logger, videoGen, false);
 const voyage = new VoyageEmbeddingService(process.env.VOYAGE_API_KEY ?? "");
 const sharp = new SharpService();
 const vectorStore = new UserStoreVectorService(

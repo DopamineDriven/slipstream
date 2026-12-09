@@ -9,21 +9,22 @@ import type {
 import type { AiChatRequestType, BigIntToCompatProps } from "@/types/index.ts";
 import type { Logger as PinoLogger } from "pino";
 import { ModelService } from "@/models/index.ts";
+import type { PrismaClient, PrismaDbService } from "@slipstream/db/factory";
 import type { $Enums } from "@slipstream/db/node/generated/client";
 import type {
+  AttachmentBlockInclude,
   AttachmentInclude,
   AttachmentWhereInput,
   ConversationInclude,
   MessageInclude
 } from "@slipstream/db/node/generated/models";
 import type {
+  AttachmentBlockSingleton,
   AttachmentSingleton,
   ConversationSingletonOneOff,
-  ProviderRosters,
   VideoGenJobSingleton
 } from "@slipstream/types";
 import type { VideoGenValidation } from "@slipstream/video-gen";
-import { PrismaClient, PrismaDbService } from "@slipstream/db/factory";
 
 export class PrismaUtilsService extends ModelService {
   protected readonly prismaClient: PrismaClient;
@@ -35,10 +36,9 @@ export class PrismaUtilsService extends ModelService {
     extractor: ExtractService,
     logger: LoggerService,
     videoGen: VideoGenValidation,
-    roster: ProviderRosters,
     public isProd: boolean
   ) {
-    super(videoGen, roster);
+    super(videoGen);
     this.logger = logger
       .getPinoInstance()
       .child({ node_version: process.version }, { msgPrefix: "[prisma] " });
@@ -128,8 +128,21 @@ export class PrismaUtilsService extends ModelService {
       const att = attachments.map(v => {
         return {
           ...v,
-          compatSize: v.compatSize ? Number(v.compatSize) : null,
-          size: v.size ? Number(v.size) : null,
+          attBlocks: v.attBlocks.map(t => {
+            const { document, image, audio, video, ...rest } = t;
+            return {
+              ...rest,
+              size: rest.size ? Number(rest.size) : null,
+              document: document ?? undefined,
+              image: image ?? undefined,
+              audio: audio
+                ? { ...audio, poster: audio?.poster ?? undefined }
+                : undefined,
+              video: video
+                ? { ...video, poster: video?.poster ?? undefined }
+                : undefined
+            };
+          }),
           messageBlock: v.messageBlock ?? undefined,
           inlineImageGenOutput: v.inlineImageGenOutput ?? undefined
         };
@@ -182,45 +195,19 @@ export class PrismaUtilsService extends ModelService {
     provider?: $Enums.Provider
   ) {
     if (provider) {
-      return `no compat status provided in attachment record ${att.id} for provider ${provider.toLowerCase()} having cdnUrl ${att.cdnUrl}`;
+      return `no compat status provided in attachment record ${att.id} for provider ${provider.toLowerCase()}`;
     } else {
-      return `no compat status provided in attachment record ${att.id} for user ${att.userId} having cdnUrl ${att.cdnUrl}`;
+      return `no compat status provided in attachment record ${att.id} for user ${att.userId}`;
     }
   }
   private urlExtWorkup(
     attachment: AttachmentSingleton<true>,
     provider: $Enums.Provider = "ANTHROPIC"
   ) {
-    const urlExtRecord = { url: "", ext: "", mime: "" };
-
-    try {
-      if (!attachment.compatStatus)
-        throw new Error(this.urlLogWorkup(attachment, provider));
-      if (
-        attachment.compatStatus === "ACTIVE" &&
-        attachment.compatExt &&
-        attachment.compatCdnUrl &&
-        attachment.compatMime
-      ) {
-        urlExtRecord.ext = attachment.compatExt;
-        urlExtRecord.mime = attachment.compatMime;
-        urlExtRecord.url = attachment.compatCdnUrl;
-      }
-      if (
-        attachment.compatStatus === "ALIASED" &&
-        attachment.ext &&
-        attachment.mime &&
-        attachment.cdnUrl
-      ) {
-        urlExtRecord.ext = attachment.ext;
-        urlExtRecord.mime = attachment.mime;
-        urlExtRecord.url = attachment.cdnUrl;
-      }
-    } catch (err) {
-      throw new Error("error in urlExtWorkup".concat(this.safeErrMsg(err)));
-    } finally {
-      return urlExtRecord;
-    }
+    if (!attachment.compatStatus)
+      throw new Error(this.urlLogWorkup(attachment, provider));
+    const { ext, mime, cdnUrl } = this.attBlockConvoHistory(attachment);
+    return { url: cdnUrl, ext, mime: mime ?? "" };
   }
 
   private async userStoreToTmpWorkup({
@@ -441,77 +428,13 @@ export class PrismaUtilsService extends ModelService {
   }
 
   public urlExtWorkupEmbeddings(attachment: AttachmentSingleton<true>) {
-    const urlExtRecord = { url: "", ext: "", mime: "", embeddedFilename: "" };
-    try {
-      if (!attachment.compatStatus)
-        throw new Error(
-          `no compat status provided in attachment record ${attachment.id}`
-        );
-      if (
-        attachment.compatStatus === "ACTIVE" &&
-        attachment.compatExt &&
-        attachment.compatCdnUrl &&
-        attachment.compatMime
-      ) {
-        urlExtRecord.ext = attachment.compatExt;
-        urlExtRecord.mime = attachment.compatMime;
-        urlExtRecord.url = attachment.compatCdnUrl;
-        urlExtRecord.embeddedFilename = this.toVectorStoreFilename(attachment);
-      }
-      if (
-        attachment.compatStatus === "ALIASED" &&
-        attachment.ext &&
-        attachment.mime &&
-        attachment.cdnUrl
-      ) {
-        urlExtRecord.ext = attachment.ext;
-        urlExtRecord.mime = attachment.mime;
-        urlExtRecord.url = attachment.cdnUrl;
-        urlExtRecord.embeddedFilename = this.toVectorStoreFilename(attachment);
-      }
-    } catch (err) {
-      throw new Error("error in urlExtWorkup ".concat(this.safeErrMsg(err)));
-    } finally {
-      return urlExtRecord;
-    }
-  }
-  /**
-   * all cdnUrls have a final path prefixed with a timestamp (ms), eg:
-   *
-   * `https://assets.aicoalesce.com/upload/nrr6h4r4480f6kviycyo1zhf/1758334065329-IMG_6695.png`
-   *
-   *  -> `pathname.slice(14)` simply excises the predictably prefixed `1758334065329-` from the filename
-   *
-   * that said, converted (comapt) attachments lack the timestamp and have the following shape instead:
-   *
-   * `https://assets.aicoalesce.com/upload/converted/att_wtywhioyfurelljpivpbgdk3.pdf`
-   *
-   * so we don't slice when `compatStatus === "ACTIVE"`, we just take the top-level pathname as is
-   */
-  public filenameToHexExtTuple(
-    url: string,
-    compatStatus: $Enums.CompatStatus | null,
-    encoded = true
-  ) {
-    const urlObj = new URL(url);
-
-    const path = urlObj.pathname;
-
-    const pathname = path.slice(path.lastIndexOf("/") + 1);
-
-    const filename = compatStatus === "ACTIVE" ? pathname : pathname.slice(14);
-
-    const dbFile = filename ?? `file.pdf`;
-
-    const [withoutExt, ext] = [
-      dbFile.slice(0, dbFile.lastIndexOf(".")),
-      dbFile.slice(dbFile.lastIndexOf(".") + 1)
-    ];
-
-    const name = encoded
-      ? Buffer.from(withoutExt, "utf-8").toString("hex")
-      : withoutExt;
-    return [name, ext] as const;
+    const { cdnUrl, ext, mime } = this.attBlockConvoHistory(attachment);
+    return {
+      url: cdnUrl,
+      ext,
+      mime: mime ?? "",
+      embeddedFilename: this.toVectorStoreFilename(attachment)
+    };
   }
 
   public urlParseCompat(url: string) {
@@ -567,14 +490,7 @@ export class PrismaUtilsService extends ModelService {
   }
 
   public toVectorStoreFilename(att: AttachmentSingleton<true>) {
-    if (!att.cdnUrl)
-      throw new Error("attachment should not exist if cdnUrl is null.");
-    let url: string;
-    if (att.compatStatus === "ACTIVE" && att.compatCdnUrl) {
-      url = att.compatCdnUrl;
-    } else {
-      url = att.cdnUrl;
-    }
+    const { cdnUrl: url } = this.attBlockConvoHistory(att);
     const [filename, ext] = this.filenameToHexExtTuple(url, att.compatStatus);
     if (att.conversationId && att.messageId) {
       return `${att.conversationId}-${att.messageId}-${att.id}-${filename}.${ext}`;
@@ -666,22 +582,24 @@ export class PrismaUtilsService extends ModelService {
     };
   }
 
-  public get attachmentInclude() {
+  public get attBlockInclude() {
     return {
       image: true,
-      audioGenOutput: true,
+      video: { include: { poster: true } },
       document: true,
+      audio: { include: { poster: true } }
+    } as const satisfies AttachmentBlockInclude;
+  }
+
+  public get attachmentInclude() {
+    return {
+      audioGenOutput: true,
       imageRefs: true,
+      attBlocks: { include: { ...this.attBlockInclude } },
       audioRefs: true,
-      originalAudio: true,
-      originalDocument: true,
-      originalImage: true,
-      originalVideo: true,
-      audio: true,
       imageGenOutput: true,
       inlineImageGenOutput: true,
       messageBlock: true,
-      video: true,
       videoGenOutput: { include: { poster: true } }
     } as const satisfies AttachmentInclude;
   }
@@ -763,8 +681,8 @@ export class PrismaUtilsService extends ModelService {
     } as const satisfies MessageInclude;
   }
 
-  public get convoIncludeVideoGen(){
-     return {
+  public get convoIncludeVideoGen() {
+    return {
       conversationSettings: true,
       messages: {
         orderBy: { ordinal: "asc" },
@@ -775,8 +693,8 @@ export class PrismaUtilsService extends ModelService {
     } as const satisfies ConversationInclude;
   }
 
-  public get convoIncludeAudioGen(){
-     return {
+  public get convoIncludeAudioGen() {
+    return {
       conversationSettings: true,
       messages: {
         orderBy: { ordinal: "asc" },
@@ -787,8 +705,8 @@ export class PrismaUtilsService extends ModelService {
     } as const satisfies ConversationInclude;
   }
 
-  public get convoIncludeImageGen(){
-     return {
+  public get convoIncludeImageGen() {
+    return {
       conversationSettings: true,
       messages: {
         orderBy: { ordinal: "asc" },
@@ -871,23 +789,38 @@ export class PrismaUtilsService extends ModelService {
       });
       const connectById = attachments.map(({ id }) => ({ id }));
       const extended = attachments.map(t => {
+        const attBlocks = t.attBlocks.map(tt => {
+          return {
+            ...tt,
+            size: tt.size ? Number(tt.size) : null,
+            video: tt.video
+              ? { ...tt.video, poster: tt.video.poster ?? undefined }
+              : undefined,
+            audio: tt.audio
+              ? { ...tt.audio, poster: tt.audio.poster ?? undefined }
+              : undefined,
+            image: tt.image ?? undefined,
+            document: tt.document ?? undefined
+          };
+        }) satisfies AttachmentBlockSingleton<true>[];
+        const feed = {
+          ...t,
+          attBlocks,
+          inlineImageGenOutput: t.inlineImageGenOutput ?? undefined,
+          messageBlock: t.messageBlock ?? undefined
+        } satisfies AttachmentSingleton<true>;
         const {
-          compatStatus,
-          cdnUrl,
+          cdnUrl: url,
           ext,
           mime,
-          assetType,
-          compatCdnUrl,
-          compatMime,
-          compatExt
-        } = t;
+          assetType
+        } = this.attBlockConvoHistory(feed);
         return {
           type: assetType === "UNKNOWN" ? ("DOCUMENT" as const) : assetType,
-          compatStatus: compatStatus ?? "ALIASED",
-          url:
-            compatStatus === "ACTIVE" ? (compatCdnUrl ?? "") : (cdnUrl ?? ""),
-          mime: compatStatus === "ACTIVE" ? (compatMime ?? "") : (mime ?? ""),
-          ext: compatStatus === "ACTIVE" ? (compatExt ?? "") : (ext ?? "")
+          compatStatus: feed.compatStatus ?? "ALIASED",
+          url,
+          ext,
+          mime: mime ?? ""
         };
       });
 
@@ -914,22 +847,38 @@ export class PrismaUtilsService extends ModelService {
       include: { ...this.attachmentInclude }
     });
     const extended = attachments.map(t => {
+      const attBlocks = t.attBlocks.map(tt => {
+        return {
+          ...tt,
+          size: tt.size ? Number(tt.size) : null,
+          video: tt.video
+            ? { ...tt.video, poster: tt.video.poster ?? undefined }
+            : undefined,
+          audio: tt.audio
+            ? { ...tt.audio, poster: tt.audio.poster ?? undefined }
+            : undefined,
+          image: tt.image ?? undefined,
+          document: tt.document ?? undefined
+        };
+      }) satisfies AttachmentBlockSingleton<true>[];
+      const feed = {
+        ...t,
+        attBlocks,
+        inlineImageGenOutput: t.inlineImageGenOutput ?? undefined,
+        messageBlock: t.messageBlock ?? undefined
+      } satisfies AttachmentSingleton<true>;
       const {
-        compatStatus,
-        cdnUrl,
+        cdnUrl: url,
         ext,
         mime,
-        assetType,
-        compatCdnUrl,
-        compatMime,
-        compatExt
-      } = t;
+        assetType
+      } = this.attBlockConvoHistory(feed);
       return {
         type: assetType === "UNKNOWN" ? ("DOCUMENT" as const) : assetType,
-        compatStatus: compatStatus ?? "ALIASED",
-        url: compatStatus === "ACTIVE" ? (compatCdnUrl ?? "") : (cdnUrl ?? ""),
-        mime: compatStatus === "ACTIVE" ? (compatMime ?? "") : (mime ?? ""),
-        ext: compatStatus === "ACTIVE" ? (compatExt ?? "") : (ext ?? "")
+        compatStatus: feed.compatStatus ?? "ALIASED",
+        url,
+        ext,
+        mime: mime ?? ""
       };
     });
 
@@ -965,20 +914,15 @@ export class PrismaUtilsService extends ModelService {
     return id === "new-chat";
   }
 
-  protected isImgGenCapable(provider: Lowercase<$Enums.Provider>) {
-    return (
-      provider === "gemini" ||
-      provider === "grok" ||
-      provider === "openai" ||
-      provider === "meta"
-    );
+  protected isImgGenCapable(provider: string) {
+    return this.filterForImgGenProviders(provider);
   }
 
-  protected isAudioGenCapable(provider: Lowercase<$Enums.Provider>) {
-    return provider === "gemini";
+  protected isAudioGenCapable(provider: string) {
+    return this.filterForAudioGenProviders(provider);
   }
 
-  protected isVideoGenCapable(provider: Lowercase<$Enums.Provider>) {
-    return provider === "gemini" || provider === "grok";
+  protected isVideoGenCapable(provider: string) {
+    return this.filterForVideoGenProviders(provider);
   }
 }

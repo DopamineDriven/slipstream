@@ -66,6 +66,22 @@ export function grokMixin<TBase extends Constructor>(Base: TBase) {
       "grok-imagine-video": "Grok Imagine Video"
     } as const;
 
+    public filterForGrokVideoGenModel(id: string) {
+      return (
+        id === "grok-imagine-video-1.5" ||
+        id === "grok-imagine-video-1.5-lite" ||
+        id === "grok-imagine-video"
+      );
+    }
+
+    public filterForGrokImgModel(id: string) {
+      return id === "grok-imagine-image-2.0" || id === "grok-imagine-image";
+    }
+
+    public filterForGrokImgGenFacilitatingModel(id: string) {
+      return id === "grok-4.7" || id === "grok-4.6";
+    }
+
     public filterForGrok(id: string) {
       return (
         id === "grok-4.7" ||
@@ -178,5 +194,20 @@ export class GrokRoster extends GeminiRoster {
     if (this.filterForGrok(id)) {
       return this.GROK_NAME_OVERRIDES[id];
     } else throw new Error("error in toGrokDisplayName");
+  }
+  public filterForGrokVideoGenModel(id: string) {
+    return (
+      id === "grok-imagine-video-1.5" ||
+      id === "grok-imagine-video-1.5-lite" ||
+      id === "grok-imagine-video"
+    );
+  }
+
+  public filterForGrokImgModel(id: string) {
+    return id === "grok-imagine-image-2.0" || id === "grok-imagine-image";
+  }
+
+  public filterForGrokImgGenFacilitatingModel(id: string) {
+    return id === "grok-4.7" || id === "grok-4.6";
   }
 }

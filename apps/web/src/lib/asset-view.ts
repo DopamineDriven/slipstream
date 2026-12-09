@@ -1,3 +1,4 @@
+import { attBlockHelper } from "@/lib/att-blocks";
 import type { PlaybackTrack } from "@/playback/store";
 import { cdnUrlHandler, fromPrismaFormat } from "@/lib/helpers";
 import { imgCtx } from "@/lib/img-ctx";
@@ -201,17 +202,22 @@ export function imageCompatibility(
  * memoised by the consumer on that row's reference.
  */
 export function toAssetView(row: AttachmentSingleton<true>): AssetView | null {
-  if (row.deletedAt !== null) return null;
+  if (row.allBlocksDeletedAt !== null) return null;
   if (row.assetType === "VIDEO") return null;
+  // a row with no block has no CDN object yet
+  if (!row.attBlocks || row.attBlocks.length === 0) return null;
 
-  const originalSrc = row.cdnUrl;
-  const compatSrc = row.compatStatus === "ACTIVE" ? row.compatCdnUrl : null;
-  const anySrc = originalSrc ?? compatSrc;
-  if (!anySrc) return null;
+  const blocks = attBlockHelper.attBlockHandler(row);
+  const originalBlock = blocks[0];
+  const compatBlock = blocks.length === 2 ? blocks[1] : undefined;
+  if (originalBlock.deletedAt !== null) return null;
+
+  const originalSrc = originalBlock.cdnUrl;
+  const compatSrc = compatBlock?.cdnUrl;
 
   // the url's anatomy is the authority on what kind of object this is:
   // sender, user-vs-generated type, series id + ordinal, the user's filename
-  const parsed = cdnUrlHandler(anySrc);
+  const parsed = cdnUrlHandler(originalSrc);
   const inline = row.inlineImageGenOutput;
   const gen = row.imageGenOutput;
   const audioGen = row.audioGenOutput;
@@ -268,34 +274,36 @@ export function toAssetView(row: AttachmentSingleton<true>): AssetView | null {
 
   // the original's format: the stored ext, then the CDN key's extension
   const originalFormat = (
-    row.ext ??
-    (originalSrc ? extOf(originalSrc) : undefined) ??
-    (row.assetType === "IMAGE" ? row.image?.format : undefined) ??
-    (row.assetType === "AUDIO" ? row.audio?.format : undefined) ??
-    (row.assetType === "DOCUMENT" ? row.document?.format : undefined) ??
+    originalBlock.ext ??
+    extOf(originalSrc) ??
+    (row.assetType === "IMAGE" ? originalBlock.image?.format : undefined) ??
+    (row.assetType === "AUDIO" ? originalBlock.audio?.format : undefined) ??
+    (row.assetType === "DOCUMENT"
+      ? originalBlock.document?.format
+      : undefined) ??
     "bin"
   ).toLowerCase();
   const parsedFilename = "filename" in parsed ? parsed.filename : undefined;
-  const stem = stemOf(row.filename ?? parsedFilename ?? row.id);
+  const stem = stemOf(originalBlock.filename ?? parsedFilename ?? row.id);
   const original = {
-    src: anySrc,
+    src: originalSrc,
     format: originalFormat,
-    mime: nonNull(row.mime),
+    mime: nonNull(originalBlock.mime),
     downloadName:
       sender === "AI" && series
         ? `${series.id}${series.ordinal === undefined ? "" : `-${series.ordinal}`}.${originalFormat}`
         : withExt(stem, originalFormat)
   } satisfies FileRef;
   const compatFormat = (
-    row.compatExt ??
+    compatBlock?.ext ??
     (compatSrc ? extOf(compatSrc) : undefined) ??
     (row.assetType === "DOCUMENT" ? "pdf" : originalFormat)
   ).toLowerCase();
-  const compatCopy = compatSrc
+  const compatCopy = compatBlock
     ? ({
-        src: compatSrc,
+        src: compatBlock.cdnUrl,
         format: compatFormat,
-        mime: nonNull(row.compatMime),
+        mime: nonNull(compatBlock.mime),
         downloadName: withExt(stem, compatFormat)
       } satisfies FileRef)
     : undefined;
@@ -315,7 +323,7 @@ export function toAssetView(row: AttachmentSingleton<true>): AssetView | null {
     src: shown.src,
     format: shown.format,
     mime: shown.mime,
-    byteSize: nonNull(row.size),
+    byteSize: nonNull(originalBlock.size),
     downloadName: original.downloadName,
     original,
     compatCopy,
@@ -323,16 +331,25 @@ export function toAssetView(row: AttachmentSingleton<true>): AssetView | null {
   } satisfies Rm<AssetBase, "title">;
 
   if (row.assetType === "IMAGE") {
-    const width = row.image?.width ?? inline?.width ?? nonNull(gen?.width);
-    const height = row.image?.height ?? inline?.height ?? nonNull(gen?.height);
+    const meta = originalBlock.image;
+    // the block carries the display size (turned when the EXIF orientation says so)
+    const width =
+      originalBlock.width ??
+      meta?.width ??
+      inline?.width ??
+      nonNull(gen?.width);
+    const height =
+      originalBlock.height ??
+      meta?.height ??
+      inline?.height ??
+      nonNull(gen?.height);
     const caption = nonNull(inline?.revisedPrompt ?? gen?.revisedPrompt);
     const title =
       sender === "AI"
         ? "Generated image"
-        : (row.filename ??
+        : (originalBlock.filename ??
           parsedFilename ??
           (row.origin === "PASTED" ? "Pasted image" : "Uploaded image"));
-    const meta = row.image;
     const camera = meta
       ? joinPresent(
           [
@@ -355,7 +372,7 @@ export function toAssetView(row: AttachmentSingleton<true>): AssetView | null {
       alt: caption ?? title,
       caption,
       hasAlpha: meta?.hasAlpha ?? null,
-      animated: meta?.animated ?? false,
+      animated: meta?.isAnimated ?? false,
       frames: meta?.frames ?? 1,
       dominantColor: nonNull(meta?.dominantColorHex),
       colorSpace: nonNull(meta?.colorSpace),
@@ -366,7 +383,7 @@ export function toAssetView(row: AttachmentSingleton<true>): AssetView | null {
   }
 
   if (row.assetType === "AUDIO") {
-    const meta = row.audio;
+    const meta = originalBlock.audio;
     const credit = meta
       ? joinPresent([meta.artist, meta.album], " — ")
       : undefined;
@@ -374,7 +391,10 @@ export function toAssetView(row: AttachmentSingleton<true>): AssetView | null {
     const title =
       sender === "AI"
         ? audioTitle(generatedBy, content)
-        : (meta?.title ?? row.filename ?? parsedFilename ?? "Uploaded audio");
+        : (meta?.title ??
+          originalBlock.filename ??
+          parsedFilename ??
+          "Uploaded audio");
     return {
       ...base,
       kind: "AUDIO",
@@ -391,12 +411,16 @@ export function toAssetView(row: AttachmentSingleton<true>): AssetView | null {
     } satisfies AudioAsset;
   }
 
-  const doc = row.document;
+  // the facts of the file the viewer previews: the PDF copy for an Office
+  // document, otherwise the original
+  const doc =
+    (previewCompat ? compatBlock?.document : undefined) ??
+    originalBlock.document;
   return {
     ...base,
     kind: "DOCUMENT",
     title:
-      row.filename ??
+      originalBlock.filename ??
       parsedFilename ??
       doc?.title ??
       (compat === "ACTIVE" ? "Converted document" : "Document"),

@@ -73,7 +73,11 @@ export class OpenAIResponsesChatService extends OpenAIResponsesImgGenService {
       return "high";
     } else return "medium";
   }
-
+  private handleResponsesChatModel(s: string | undefined){
+    if (!s || !this.prisma.filterForOpenAI(s)) return "gpt-6.2-sol" as const;
+    if (this.prisma.filterForOpenAIImgModel(s)) return "gpt-6.2-sol" as const;
+    else return s;
+  }
   protected async handleOpenaiChatRequest({
     chunks,
     conversationId,
@@ -96,12 +100,7 @@ export class OpenAIResponsesChatService extends OpenAIResponsesImgGenService {
     user_location,
     localTools
   }: ProviderOpenaiRequestEntity) {
-    const m =
-      model &&
-      this.prisma.isOpenAIModel(model) &&
-      !this.prisma.isOpenAIImgModel(model)
-        ? model
-        : "gpt-6-sol";
+    const m =this.handleResponsesChatModel(model);
 
     const provider = "openai" as const;
 

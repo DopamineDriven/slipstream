@@ -54,6 +54,7 @@ export const modelIdsByProvider = {
     "gemini-3.1-pro-preview-customtools",
     "gemini-3.1-flash-lite-preview",
     "gemini-3-flash-preview",
+    "gemini-nano-banana-3",
     "gemini-nano-banana-2.1",
     "gemini-3.1-flash-lite-image",
     "gemini-3.1-flash-image-preview",
@@ -104,6 +105,7 @@ export const modelIdsByProvider = {
   ],
   meta: [
     "muse-wonder-1.0",
+    "muse-ember-1.1",
     "muse-ember-1.0",
     "muse-spark-1.3",
     "muse-spark-1.2",

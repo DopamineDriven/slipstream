@@ -8,7 +8,7 @@ export default {
     serverActions: { bodySizeLimit: `50mb` },
     authInterrupts: true,
     globalNotFound: true,
-    
+
   },
   async headers() {
     return [
@@ -31,7 +31,7 @@ export default {
         ]
       }
     ];
-  },
+  },deprecated: { looseRouteMatching: true },
   typescript: { ignoreBuildErrors: false, tsconfigPath: "./tsconfig.json" },
   images: {
     localPatterns: [

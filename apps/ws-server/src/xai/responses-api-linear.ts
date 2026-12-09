@@ -10,7 +10,6 @@ import type {
   ResponsesComprehensive
 } from "@/xai/responses-types.ts";
 import type { GrokProviderChatRequestEntity } from "@/xai/types.ts";
-import type { ExpandedImgSpecs } from "@d0paminedriven/fs";
 import { GrokImgGenService } from "@/xai/img-gen.ts";
 import type { $Enums } from "@slipstream/db/node/generated/client";
 import type { EnhancedRedisPubSub } from "@slipstream/redis-service";
@@ -58,7 +57,8 @@ export class GrokResponsesApiLinearService extends GrokImgGenService {
     apiKey = this.xaiKey,
     ws,
     userId,
-    isNewChat,audioCounts,
+    isNewChat,
+    audioCounts,
     videoCounts,
     max_tokens,
     audioGenEnabled,
@@ -203,7 +203,9 @@ export class GrokResponsesApiLinearService extends GrokImgGenService {
           hasUserStoreDocs,
           systemPrompt,
           isNewChat,
-          keyId: keyId ?? "",audioCounts,videoCounts,
+          keyId: keyId ?? "",
+          audioCounts,
+          videoCounts,
           apiKey,
           conversationId,
           via,
@@ -360,13 +362,16 @@ export class GrokResponsesApiLinearService extends GrokImgGenService {
             const b64 = inlineImgAggArr[1];
             const b64Buff = Buffer.from(b64, "base64");
 
-            const specs = (await this.prisma.extractor.extractRemote(
-              b64Buff,
-              4096 * 48
-            )) as ExpandedImgSpecs;
-            const format = specs.format;
+            const specRaw = await this.prisma.extractor.specsRaw(
+              new Uint8Array(b64Buff)
+            )
+            if (!specRaw.ok || specRaw.specs.facts.type !=="image") continue;
+            const img = specRaw.specs.facts.image;
+            const specs =specRaw.specs;
+            const size = specRaw.size;
+            const format = img.detail.type;
             const filename = `${sId}-${sOrdinal}.${format}`;
-            const mime = specs.contentType ?? this.prisma.getGenMime(format);
+            const mime = specs.mime;
 
             const uploadImgInitial = performance.now();
 
@@ -374,24 +379,29 @@ export class GrokResponsesApiLinearService extends GrokImgGenService {
               b64Buff,
               this.prisma.isProd,
               {
-                contentType:
-                  specs.contentType ?? this.prisma.getGenMime(format),
+                contentType: mime,
                 filename,
                 origin: "GENERATED",
                 userId,
-                size: specs.byteSize ?? b64Buff.byteLength,
+                size,
                 conversationId
               }
             );
+            const s = await this.prisma.extractor.specs(s3RTHelper.cdnUrl);
+            if (!s.ok)
+              throw new Error(
+                "specs should always be returned for the new cloudfront asset url"
+              );
+
             const cdnUrl = s3RTHelper.cdnUrl;
             const uploadDuration = performance.now() - uploadImgInitial;
 
             const s3LastModified = s3RTHelper.lastModified
               ? new Date(s3RTHelper.lastModified)
               : new Date(Date.now());
-
+            if (s.specs.facts.type !== "image") throw new Error();
             const inlineImgObj = this.prisma.inlineImagePostUploadObj({
-              specs,
+              specs: img,
               s3RTHelper,
               userId,
               filename,
@@ -443,8 +453,8 @@ export class GrokResponsesApiLinearService extends GrokImgGenService {
               ordinal: trackedBlocks.length,
               type: "IMAGE_GEN",
               inlineImageData: {
-                width: specs.width,
-                height: specs.height,
+                width: img.width,
+                height: img.height,
                 cdnUrl,
                 kind
               }

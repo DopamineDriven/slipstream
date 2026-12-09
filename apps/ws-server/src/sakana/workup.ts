@@ -83,73 +83,54 @@ export class SakanaWorkupService extends SakanaStoreService {
       msgs.reduce((max, m) => (m.ordinal >= max ? m.ordinal + 1 : max), 0)
     );
     const input = Array.of<OpenAI.Responses.ResponseInputItem>();
-
-    // fresh assets: user attachments that arrived after the last Sakana turn
-    // and were never seen up to it, newest first, at most one pdf as
-    // input_file and three images as input_image. Everything else rides as
-    // a markdown link inside the text. Keyed per occurrence (`msgId:attId`)
-    // so the same attachment on an older message stays a link.
-    const lastSakanaIndex = msgs.findLastIndex(
+    const lastIndex = msgs.findLastIndex(
       m => m.provider === "SAKANA" && m.senderType === "AI"
     );
-    const previouslySeenAttachmentIds = new Set<string>();
-    for (const [msgIndex, msg] of msgs.entries()) {
-      if (msgIndex > lastSakanaIndex) break;
-      for (const att of msg.attachments) {
-        previouslySeenAttachmentIds.add(att.id);
-      }
-    }
 
-    const inlineKeys = new Set<string>();
-    const selectedAttachmentIds = new Set<string>();
-    let documentCount = 0,
+    // fresh context is every message after the last Sakana turn. Of the user
+    // attachments in it, newest first, at most one pdf is bound as input_file
+    // and three images as input_image; everything else rides as a markdown
+    // link inside the text
+    const bound = new Map<string, "pdf" | "image">();
+    let pdfCount = 0,
       imageCount = 0;
 
     for (
       let msgIndex = msgs.length - 1;
-      msgIndex > lastSakanaIndex;
+      msgIndex > lastIndex && (pdfCount < 1 || imageCount < 3);
       msgIndex--
     ) {
       const msg = msgs[msgIndex];
       if (msg?.senderType !== "USER") continue;
 
-      for (let attIndex = msg.attachments.length - 1; attIndex >= 0; attIndex--) {
+      for (
+        let attIndex = msg.attachments.length - 1;
+        attIndex >= 0;
+        attIndex--
+      ) {
         const att = msg.attachments[attIndex];
-        if (!att) continue;
-        if (previouslySeenAttachmentIds.has(att.id)) continue;
-        if (selectedAttachmentIds.has(att.id)) continue;
+        if (!att || att.messageBlock) continue;
 
-        const url =
-          att.compatStatus === "ACTIVE" && att.compatCdnUrl
-            ? att.compatCdnUrl
-            : (att.cdnUrl ?? att.sourceUrl);
-        const mime =
-          att.compatStatus === "ACTIVE" && att.compatMime
-            ? att.compatMime
-            : (att.mime ?? att.compatMime);
-        if (!url || !mime) continue;
+        const { assetType, mime } = this.prisma.attBlockConvoHistory(att);
 
-        const isPdf =
-          att.assetType === "DOCUMENT" && mime === "application/pdf";
-        const isImage =
-          att.assetType === "IMAGE" &&
+        if (
+          assetType === "DOCUMENT" &&
+          mime === "application/pdf" &&
+          pdfCount < 1
+        ) {
+          bound.set(att.id, "pdf");
+          pdfCount += 1;
+        } else if (
+          assetType === "IMAGE" &&
           (mime === "image/jpeg" ||
             mime === "image/png" ||
-            mime === "image/webp");
-
-        if (isPdf && documentCount < 1) {
-          inlineKeys.add(`${msg.id}:${att.id}`);
-          selectedAttachmentIds.add(att.id);
-          documentCount += 1;
-        } else if (isImage && imageCount < 3) {
-          inlineKeys.add(`${msg.id}:${att.id}`);
-          selectedAttachmentIds.add(att.id);
+            mime === "image/webp") &&
+          imageCount < 3
+        ) {
+          bound.set(att.id, "image");
           imageCount += 1;
         }
-
-        if (documentCount === 1 && imageCount === 3) break;
       }
-      if (documentCount === 1 && imageCount === 3) break;
     }
 
     for (const msg of msgs) {
@@ -170,49 +151,36 @@ export class SakanaWorkupService extends SakanaStoreService {
 
         for (const att of msg.attachments) {
           if (att.messageBlock) continue;
-          const url =
-            att.compatStatus === "ACTIVE" && att.compatCdnUrl
-              ? att.compatCdnUrl
-              : (att.cdnUrl ?? att.sourceUrl);
-          const mime =
-            att.compatStatus === "ACTIVE" && att.compatMime
-              ? att.compatMime
-              : (att.mime ?? att.compatMime);
-          if (!url || !mime) continue;
 
-          const filename = att.filename ?? "attachment";
-          const label = filename.replaceAll("[", "\\[").replaceAll("]", "\\]");
+          const { cdnUrl, assetType, mime, name } =
+            this.prisma.attBlockConvoHistory(att);
+          const url = cdnUrl;
 
-          if (inlineKeys.has(`${msg.id}:${att.id}`)) {
-            if (att.assetType === "DOCUMENT" && mime === "application/pdf") {
+          if (mime) {
+            const kind = bound.get(att.id);
+
+            if (kind === "pdf") {
               content.push({
                 type: "input_file",
                 file_url: url,
-                filename,
+                filename: name,
                 detail: "high"
               } satisfies OpenAI.Responses.ResponseInputFile);
-              continue;
-            }
-            if (
-              att.assetType === "IMAGE" &&
-              (mime === "image/jpeg" ||
-                mime === "image/png" ||
-                mime === "image/webp")
-            ) {
+            } else if (kind === "image") {
               content.push({
                 type: "input_image",
                 image_url: url,
                 detail: "high"
               } satisfies OpenAI.Responses.ResponseInputImage);
-              continue;
+            } else {
+              const label = name.replaceAll("[", "\\[").replaceAll("]", "\\]");
+              textParts.push(
+                assetType === "IMAGE"
+                  ? `![${label}](${url})`
+                  : `[${label}](${url})`
+              );
             }
           }
-
-          textParts.push(
-            att.assetType === "IMAGE"
-              ? `![${label}](${url})`
-              : `[${label}](${url})`
-          );
         }
 
         const text = this.messageText(msg);
@@ -238,23 +206,18 @@ export class SakanaWorkupService extends SakanaStoreService {
         for (const att of msg.attachments) {
           // owned by an IMAGE_GEN block — messageText places it at its ordinal
           if (att.messageBlock) continue;
-          const url =
-            att.compatStatus === "ACTIVE" && att.compatCdnUrl
-              ? att.compatCdnUrl
-              : (att.cdnUrl ?? att.sourceUrl);
-          const mime =
-            att.compatStatus === "ACTIVE" && att.compatMime
-              ? att.compatMime
-              : (att.mime ?? att.compatMime);
-          if (!url || !mime) continue;
 
-          const filename = att.filename ?? "attachment";
-          const label = filename.replaceAll("[", "\\[").replaceAll("]", "\\]");
-          textParts.push(
-            att.assetType === "IMAGE"
-              ? `![${label}](${url})`
-              : `[${label}](${url})`
-          );
+          const { cdnUrl, assetType, mime, name } =
+            this.prisma.attBlockConvoHistory(att);
+
+          if (mime) {
+            const label = name.replaceAll("[", "\\[").replaceAll("]", "\\]");
+            textParts.push(
+              assetType === "IMAGE"
+                ? `![${label}](${cdnUrl})`
+                : `[${label}](${cdnUrl})`
+            );
+          }
         }
 
         input.push({

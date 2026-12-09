@@ -1,23 +1,14 @@
-import type {
-  ProviderChatRequestEntity,
-  S3FinalizePayload,
-  UserData
-} from "@/types/index.ts";
-import type { ExpandedImgSpecs } from "@d0paminedriven/fs";
+import type { ProviderChatRequestEntity, UserData } from "@/types/index.ts";
 import type { File as GeminiFile, Interactions } from "@google/genai";
-import type { CompatStatus } from "@slipstream/db/enums-node";
 import type { $Enums } from "@slipstream/db/node/generated/client";
 import type {
   AIChatRequestImgGenFields,
   AIChatRequestVideoGenFields,
   DX,
   Equal,
-  ImgMetadataEntity,
   LocalToolName,
   MessageSingleton,
   Rm,
-  S3Checksum,
-  S3StorageClass,
   UTR
 } from "@slipstream/types";
 
@@ -200,36 +191,6 @@ export type GenerateContentResponseProps = {
   localToolNames?: readonly LocalToolName[];
 };
 
-export type ImageGenArr = [
-  number, // tracks image output index
-  string, // cdnUrl (cloudfront url returned post-s3 upload)
-  string, // itemId (image output id)
-  number, // width
-  number, // height
-  number, // aspect ratio
-  GoogleImgGenMimeType | (string & {}), // mime type (defined by google sdk)
-  string, // s3 bucket
-  string, // s3 key
-  string, // s3 versionId
-  string, // s3ObjectId
-  string | undefined, // filename
-  string | undefined, // extension
-  string | undefined, // etag
-  number | undefined, // size
-  string | undefined, // s3 last modified
-  string | undefined, // content disposition
-  string | undefined, // cache control
-  S3Checksum, // s3 checksum={checksumSha256, checksumAlgo}
-  S3StorageClass, // s3 storage class
-  string, // generationGroupId (unique interactionId)
-  ImgMetadataEntity | undefined, // ImageMetadata via extractor package
-  number | undefined, // upload duration
-  string | undefined, // requestMessageId
-  string | undefined, // jobId
-  string | undefined, // revised_prompt
-  S3FinalizePayload,
-  ExpandedImgSpecs
-];
 export type MimeToExt<T> = T extends `image/${infer U}` ? U : T;
 
 export type GoogleImgGenMimeType =
@@ -242,49 +203,6 @@ export type GoogleImgGenMimeType =
   | "image/bmp"
   | "image/tiff";
 export type GoogleImgGenExt = MimeToExt<GoogleImgGenMimeType>;
-
-export type ImageGenObj = {
-  index: number;
-  /**
-   * image output id
-   */
-  itemId: string;
-  cdnUrl: string;
-  width: number;
-  height: number;
-  aspectRatio: number;
-  mimeType: GoogleImgGenMimeType;
-  ext: GoogleImgGenExt;
-  s3Bucket: string;
-  s3Key: string;
-  s3VersionId: string;
-  s3ObjectId: string;
-  compatStatus: CompatStatus;
-  compatCdnUrl: string;
-  compatMime: GoogleImgGenMimeType;
-  compatExt: GoogleImgGenExt;
-  compatWidth?: number;
-  compatHeight?: number;
-  compatAspectRatio?: number;
-  size?: number;
-  filename?: string;
-  etag?: string;
-  s3LastModified?: string;
-  contentDisposition?: string;
-  cacheControl?: string;
-  s3Checksum: S3Checksum;
-  s3StorageClass: S3StorageClass;
-  imgMetadata?: ImgMetadataEntity;
-  /**
-   * interactionId
-   */
-  generationGroupId: string;
-  uploadDuration?: number;
-  requestMessageId?: string;
-  jobId?: string;
-  s3FinalizePayload: S3FinalizePayload;
-  expandedImgSpecs: ExpandedImgSpecs;
-};
 
 export interface InteractionConfigProps {
   max_tokens?: number;

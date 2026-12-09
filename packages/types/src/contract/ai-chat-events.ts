@@ -2,6 +2,7 @@ import type { AIChatResponseAudioGenFields } from "@/contract/audio.ts";
 import type { InlineImageGenAggProps } from "@/contract/inline-image-gen.ts";
 import type { LocalToolCapabilities } from "@/contract/local-tool-events.ts";
 import type { ChatChunkAndResMsgBlock } from "@/contract/message-blocks.ts";
+import type { AIChatResponsePosterSubFields } from "@/contract/poster.ts";
 import type {
   AIChatRequestVideoGenFields,
   AIChatResponseVideoGenFields
@@ -14,7 +15,7 @@ import type {
 import type { AllModelsUnion } from "@/models.ts";
 import type { ConversationSingleton } from "@/types.ts";
 import type { CTR, DX, Rm, UTR } from "@/utils.ts";
-import { $Enums } from "@slipstream/db/node/generated/client";
+import type { $Enums } from "@slipstream/db/node/generated/client";
 
 export interface AIChatResEntity<T extends `ai_chat_${AIChatEventTypeUnion}`> {
   type: T;
@@ -102,6 +103,7 @@ export type AIChatResponseDb = DX<
     imgGenFields?: AIChatResponseImgGenFieldsFinal;
     audioGenFields?: AIChatResponseAudioGenFields;
     videoGenFields?: AIChatResponseVideoGenFields;
+    posterFields?: AIChatResponsePosterSubFields;
     inlineImageGenAgg?: InlineImageGenAggProps[];
   }
 >;

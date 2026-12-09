@@ -8,6 +8,7 @@ import type {
   FunctionDeclaration,
   GenerateContentConfig,
   GenerateContentParameters,
+  Interactions,
   ImageConfig,
   Part,
   Schema,
@@ -19,6 +20,8 @@ import type {
   AIChatRequestImgGenFields,
   CanonicalSchemaProperty,
   GeminiModelIdUnion,
+  GeminiPureImageGenModels,
+  GoogleGenAIImageGenOpts,
   LocalToolName,
   MessageSingleton,
   NanoBanana2OutputAR
@@ -73,24 +76,10 @@ export class GeminiWorkupService extends GeminiEnsureService {
         if (msg.attachments.length > 0) {
           for (const attachment of msg.attachments) {
             try {
-              if (
-                attachment?.compatCdnUrl &&
-                attachment?.cdnUrl &&
-                attachment?.mime &&
-                attachment?.compatMime &&
-                attachment?.compatStatus
-              ) {
-                const url =
-                  attachment.compatStatus === "ACTIVE"
-                    ? attachment.compatCdnUrl
-                    : attachment.cdnUrl;
-
-                const [filename, ext] = this.prisma.filenameToHexExtTuple(
-                  url,
-                  attachment.compatStatus,
-                  false
-                );
-                const name = `${filename}.${ext}`;
+              const { cdnUrl, mime, name } =
+                this.prisma.attBlockConvoHistory(attachment);
+              if (mime) {
+                const url = cdnUrl;
                 const { fileUri, mimeType } = await this.ensureAssetUploaded(
                   attachment,
                   keyFingerprint,
@@ -188,11 +177,9 @@ export class GeminiWorkupService extends GeminiEnsureService {
           for (const attachment of msg.attachments) {
             try {
               // AI-generated assets should have these fields populated
-              if (
-                attachment?.cdnUrl &&
-                attachment?.mime &&
-                attachment.origin === "GENERATED"
-              ) {
+              const { cdnUrl, mime } =
+                this.prisma.attBlockConvoHistory(attachment);
+              if (mime && attachment.origin === "GENERATED") {
                 if (attachment.assetType === "IMAGE") {
                   const { fileUri, mimeType } = await this.ensureAssetUploaded(
                     attachment,
@@ -205,9 +192,7 @@ export class GeminiWorkupService extends GeminiEnsureService {
                       fileData: { fileUri, mimeType }
                     });
                   } else {
-                    textParts.push(
-                      `![${modelIdentifier}, ${attachment.mime}](${attachment.cdnUrl})`
-                    );
+                    textParts.push(`![${modelIdentifier}, ${mime}](${cdnUrl})`);
                   }
                 } else if (attachment.assetType === "DOCUMENT") {
                   const { fileUri, mimeType } = await this.ensureAssetUploaded(
@@ -221,14 +206,10 @@ export class GeminiWorkupService extends GeminiEnsureService {
                       fileData: { fileUri, mimeType }
                     });
                   } else {
-                    textParts.push(
-                      `[${modelIdentifier}, ${attachment.mime}](${attachment.cdnUrl})`
-                    );
+                    textParts.push(`[${modelIdentifier}, ${mime}](${cdnUrl})`);
                   }
                 } else {
-                  textParts.push(
-                    `[${modelIdentifier}, ${attachment.mime}](${attachment.cdnUrl})`
-                  );
+                  textParts.push(`[${modelIdentifier}, ${mime}](${cdnUrl})`);
                 }
               }
             } catch (err) {
@@ -353,7 +334,6 @@ export class GeminiWorkupService extends GeminiEnsureService {
     return LOCAL_TOOL_DEFINITIONS.filter(d => advertised.has(d.name)).map(d => {
       const properties: Record<string, Schema> = {};
       for (const [key, prop] of Object.entries(d.inputSchema.properties)) {
-        // eslint-disable-next-line
         properties[key] = this.localToolSchemaProperty(prop);
       }
       return {
@@ -503,10 +483,16 @@ export class GeminiWorkupService extends GeminiEnsureService {
     model: string,
     { output_quality: q }: AIChatRequestImgGenFields | undefined = {}
   ) {
-    let qual: "0.5K" | "1K" | "2K" | "4K" | undefined = undefined;
+    let qual: "0.5K" | "1K" | "2K" | "4K" | "8K" | undefined = undefined;
     if (!this.isNanoBananaFam(model))
       throw new Error("non-nano banana model passed into handleImgGenQuality");
-    if (this.isNanoBanana2dot1(model) || this.isNanoBananaPro(model)) {
+    if (this.isNanoBanana3(model)) {
+      if (q && this.prisma.isValidNanoBanana3OutputQuality(q)) {
+        qual = q;
+      } else {
+        qual = "2K";
+      }
+    } else if (this.isNanoBanana2dot1(model) || this.isNanoBananaPro(model)) {
       if (q && this.prisma.isValidNanoBananaProAndTwoOutputQuality(q)) {
         qual = q;
       } else {
@@ -538,6 +524,7 @@ export class GeminiWorkupService extends GeminiEnsureService {
     if (!this.isNanoBananaFam(model))
       throw new Error("non-nano banana model passed into handleImgGenAR");
     if (
+      model === "gemini-nano-banana-3" ||
       model === "gemini-nano-banana-2.1" ||
       model === "gemini-3.1-flash-image-preview" ||
       model === "gemini-3.1-flash-lite-image"
@@ -573,8 +560,44 @@ export class GeminiWorkupService extends GeminiEnsureService {
       imageSize
     } as const satisfies ImageConfig;
   }
+  protected interactionsThinkingConfig(m: string) {
+    if (
+      this.isGemini4ChatModel(m) ||
+      this.isGemini3ChatModel(m) ||
+      this.isDeepResearch(m) ||
+      this.isNanoBanana3(m) ||
+      this.isNanoBanana2dot1(m) ||
+      this.isNanoBanana2(m) ||
+      this.isNanoBanana2Lite(m) ||
+      this.isGemini2dot5Model(m) ||
+      this.isNanoBananaPro(m)
+    ) {
+      return "high" as const;
+    } else return;
+  }
+  protected handleImgGenerationConfig(
+    m: GeminiPureImageGenModels,
+    max_tokens?: number,
+    task?: GoogleGenAIImageGenOpts["task"]
+  ) {
+    if (m !== "gemini-nano-banana-3" || !task)
+      return {
+        tool_choice: "auto",
+        max_output_tokens: max_tokens,
+        thinking_summaries: "auto",
+        thinking_level: this.interactionsThinkingConfig(m)
+      } satisfies Interactions.GenerationConfig;
+    else
+      return {
+        tool_choice: "auto",
+        max_output_tokens: max_tokens,
+        thinking_summaries: "auto",
+        thinking_level: this.interactionsThinkingConfig(m),
+        image_config: { task }
+      } satisfies Interactions.GenerationConfig;
+  }
 
-  protected handleImgSize(imageSize?: "0.5K" | "1K" | "2K" | "4K") {
+  protected handleImgSize(imageSize?: "0.5K" | "1K" | "2K" | "4K" | "8K") {
     return imageSize ? (imageSize === "0.5K" ? "512" : imageSize) : "1K";
   }
   /**
@@ -661,7 +684,7 @@ export class GeminiWorkupService extends GeminiEnsureService {
   }
 
   protected async contentGen({
-    model = "gemini-3.1-pro-preview",
+    model,
     imgGenFields,
     ...rest
   }: GenerateContentResponseProps) {

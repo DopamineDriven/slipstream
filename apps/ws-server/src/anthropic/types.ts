@@ -1,6 +1,6 @@
 import type { ProviderChatRequestEntity } from "@/types/index.ts";
-import Anthropic from "@anthropic-ai/sdk";
-import { Stream } from "@anthropic-ai/sdk/core/streaming.mjs";
+import type Anthropic from "@anthropic-ai/sdk";
+import type { Stream } from "@anthropic-ai/sdk/core/streaming.mjs";
 import type { searchUserStoreChunksByStore } from "@slipstream/db/sql-node";
 import type {
   AnthropicModelIdUnion,

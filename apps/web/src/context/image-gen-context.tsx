@@ -147,6 +147,7 @@ export function ImageGenProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (!supported) {
+      // oxlint-disable-next-line
       setEnabled(false);
     }
   }, [supported]);
@@ -394,6 +395,10 @@ export function ImageGenProvider({ children }: { children: ReactNode }) {
     if (settings?.quality) {
       if (mod === "muse-image-1.0") {
         output_quality = undefined;
+      } else if (mod === "gemini-nano-banana-3") {
+        if (imgCtx.isValidNanoBanana3OutputQuality(settings?.quality)) {
+          output_quality = settings.quality;
+        }
       } else if (mod === "gemini-2.5-flash-image") {
         output_quality = "1K";
       } else if (mod === "gemini-3.1-flash-lite-image") {
@@ -408,7 +413,10 @@ export function ImageGenProvider({ children }: { children: ReactNode }) {
         if (imgCtx.isValidNanoBananaTwoOutputQuality(settings.quality)) {
           output_quality = settings.quality;
         } else output_quality = "2K";
-      } else if  (mod ==="gemini-nano-banana-2.1" || mod === "gemini-3-pro-image-preview") {
+      } else if (
+        mod === "gemini-nano-banana-2.1" ||
+        mod === "gemini-3-pro-image-preview"
+      ) {
         if (imgCtx.isValidNanoBananaProAndTwoOutputQuality(settings.quality)) {
           output_quality = settings.quality;
         } else output_quality = "2K";
@@ -416,15 +424,11 @@ export function ImageGenProvider({ children }: { children: ReactNode }) {
         if (imgCtx.isValidGrokResolution(settings.quality)) {
           output_quality = settings.quality;
         } else output_quality = "1k";
-      } else if (
-        mod === "grok-imagine-image-2.0"
-      ) {
+      } else if (mod === "grok-imagine-image-2.0") {
         if (imgCtx.isValidGrok2Resolution(settings.quality)) {
           output_quality = settings.quality;
         } else output_quality = "1.5k";
-      } else if (
-        mod === "gpt-image-2"
-      ) {
+      } else if (mod === "gpt-image-2") {
         if (imgCtx.isValidOpenAIQuality(settings.quality)) {
           output_quality = settings.quality;
         } else output_quality = "high";
@@ -459,7 +463,8 @@ export function ImageGenProvider({ children }: { children: ReactNode }) {
       output_size,
       output_partial_images,
       output_background,
-      output_format
+      output_format,
+      complexity: "high"
     } satisfies AIChatRequestImgGenFields;
   }, [currentModelId, extraFields.output_partial_images, settings]);
 

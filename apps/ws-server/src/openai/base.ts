@@ -20,7 +20,7 @@ export class OpenAIBaseService {
   protected readonly vsCache = new Map<string, string>();
   protected readonly inflightVS = new Map<string, Promise<string>>();
   protected nanoId: Promise<<Type extends string>(size?: number) => Type>;
-  protected generatingModel = "gpt-image-2.5-suburst" as const;
+  protected generatingModel = "gpt-image-2.6-sunburst" as const;
   protected assetCache = new Map<
     string,
     { fileId: string; dbRecordId: string; lastCheckedAt: Date | null }
@@ -72,8 +72,7 @@ export class OpenAIBaseService {
       const base64 = fileBuffer.toString("base64");
       const contentType =
         mime ??
-        attachment.compatMime ??
-        attachment.mime ??
+        this.prisma.attBlockConvoHistory(attachment).mime ??
         "application/octet-stream";
       return `data:${contentType};base64,${base64}`;
     } finally {
@@ -175,9 +174,12 @@ export class OpenAIBaseService {
     facilitatingModel: string,
     generatingModel: string = this.generatingModel
   ) {
+
     return props.map((t, o) => {
+      const spec = t[26];
+      if (spec.facts.type!=="image") throw new Error("mapPersistenceImgGenArr Error");
+      const img = spec.facts.image;
       const rt = t[25];
-      const expImg = t[26];
       const p = rt.cdnUrl?.split(/\//gm);
       const filename = p?.at(-1);
       const pathFragments = filename?.split(/-/gm);
@@ -201,19 +203,19 @@ export class OpenAIBaseService {
         checksumAlgo: rt?.checksum?.algo ?? "CRC32",
         checksumSha256: rt.checksum?.value ?? null,
         compatCdnUrl: rt.cdnUrl,
-        compatExt: rt.extension ?? t?.[11] ?? expImg.format,
+        compatExt: rt.extension ?? t?.[11] ?? spec.ext,
         compatKey: rt.key,
         compatS3ObjectId: rt.s3ObjectId,
         compatMime:
           rt.contentType ??
-          this.prisma.getGenMime(rt.extension ?? t[11] ?? expImg.format),
+          this.prisma.getGenMime(rt.extension ?? t[11] ?? spec.mime),
         compatReadyAt: null,
         compatStatus: "ALIASED",
         compatVersionId: rt.versionId,
         contentDisposition: rt.contentDisposition ?? null,
         contentEncoding: null,
         createdAt: new Date(Date.now()),
-        ext: t[11] ?? rt.extension ?? expImg.format,
+        ext: t[11] ?? rt.extension ?? spec.ext,
         deletedAt: null,
         document: null,
         expiresAt: rt.expires,
@@ -233,42 +235,40 @@ export class OpenAIBaseService {
         s3LastModified: rt.lastModified ? new Date(rt.lastModified) : null,
         generationGroupId: t[19],
         image: {
-          animated: expImg.animated,
-          width: expImg.width,
-          height: expImg.height,
-          aspectRatio: expImg.width / expImg.height,
-          cameraMake: null,
-          cameraModel: null,
-          colorSpace: expImg.colorSpace,
-          colorModel:
-            expImg.colorModel === "grayscale-alpha"
-              ? "grayscale_alpha"
-              : expImg.colorModel,
+          cdnUrl: rt.cdnUrl,
+          isAnimated: img.animated,
+          width: img.width,
+          height: img.height,
+          aspectRatio: img.width / img.height,
+          cameraMake: img.cameraMake,
+          cameraModel: img.cameraModel,
+          colorSpace: img.colorSpace,
+          colorModel:img.colorModel,
           dominantColorHex: null,
-          exifDateTimeOriginal: expImg.exifDateTimeOriginal
-            ? new Date(expImg.exifDateTimeOriginal)
+          exifDateTimeOriginal: img.exifDateTimeOriginal
+            ? new Date(img.exifDateTimeOriginal)
             : null,
-          format: expImg.format,
-          frames: expImg.frames,
-          gpsLat: null,
-          gpsLon: null,
-          hasAlpha: expImg.hasAlpha,
-          iccProfile: expImg.iccProfile,
-          lensModel: null,
-          orientation: expImg.orientation
+          format: spec.ext,
+          frames: img.frames,
+          gpsLat: img.gpsLat,
+          gpsLon: img.gpsLon,
+          hasAlpha: img.hasAlpha,
+          iccProfile: img.iccProfile,
+          lensModel: img.lensModel,
+          orientation: img.orientation
         },
         imageGenOutput: {
           generatingModel,
           provider: "OPENAI",
           facilitatingModel,
-          ext: expImg.format,
-          height: expImg.height,
-          width: expImg.width,
+          ext: spec.ext,
+          height: img.height,
+          width: img.width,
           jobId: t[23] ?? "",
           isPartial: true,
           jobIndex: 0,
           kind: "PARTIAL",
-          mime: expImg.contentType ?? this.prisma.getGenMime(expImg.format),
+          mime: spec.mime,
           revisedPrompt: null,
           seriesId: t[2],
           seriesIndex: seriesIndex ? Number.parseInt(seriesIndex, 10) : o++

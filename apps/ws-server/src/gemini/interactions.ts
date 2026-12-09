@@ -12,7 +12,6 @@ import type { PrismaService } from "@/prisma/index.ts";
 import type { UserStoreVectorService } from "@/store/vector-store.ts";
 import type { Interactions } from "@google/genai";
 import { GeminiWorkupService } from "@/gemini/workup.ts";
-import { FileState } from "@google/genai";
 import type {
   GeminiImgGenModels,
   MessageSingleton,
@@ -71,87 +70,68 @@ export class GeminiInteractionsService extends GeminiWorkupService {
           for (const attachment of msg.attachments) {
             if (attachment.messageBlock) continue;
             try {
-              if (
-                attachment?.compatCdnUrl &&
-                attachment?.cdnUrl &&
-                attachment?.mime &&
-                attachment?.compatMime &&
-                attachment?.compatStatus
-              ) {
-                const url =
-                  attachment.compatStatus === "ACTIVE"
-                    ? attachment.compatCdnUrl
-                    : attachment.cdnUrl;
+              const { cdnUrl, assetType, name, channels, sampleRate } =
+                this.prisma.attBlockGeminiHistory(attachment);
+              const url = cdnUrl;
 
-                const [filename, ext] = this.prisma.filenameToHexExtTuple(
-                  url,
-                  attachment.compatStatus,
-                  false
-                );
-                const name = `${filename}.${ext}`;
-                const { fileUri, mimeType } = await this.ensureAssetUploaded(
-                  attachment,
-                  keyFingerprint,
-                  keyId ?? undefined,
-                  apiKey
-                );
+              const { fileUri, mimeType } = await this.ensureAssetUploaded(
+                attachment,
+                keyFingerprint,
+                keyId ?? undefined,
+                apiKey
+              );
 
-                if (attachment.assetType === "DOCUMENT") {
-                  // DocumentContent carries no resolution field, so the
-                  // gemini-3 mediaResolution branching from the
-                  // generateContent twin collapses to one push here
-                  if (isFreshContext) {
-                    contentArr.push({
-                      type: "document",
-                      uri: fileUri,
-                      mime_type: mimeType
-                    } as const);
-                  } else {
-                    textParts.push(`[${name}](${fileUri})`);
-                  }
-                } else if (attachment.assetType === "IMAGE") {
-                  if (isFreshContext) {
-                    contentArr.push({
-                      type: "image",
-                      uri: fileUri,
-                      mime_type: mimeType,
-                      resolution: "ultra_high"
-                    } as const);
-                  } else {
-                    textParts.push(`![${name}](${fileUri})`);
-                  }
-                } else if (attachment.assetType === "AUDIO") {
-                  if (isFreshContext) {
-                    contentArr.push({
-                      type: "audio",
-                      channels: attachment.audio?.channels ?? undefined,
-                      mime_type: mimeType,
-                      uri: fileUri,
-                      sample_rate: attachment.audio?.sampleRate ?? undefined
-                    } as const);
-                  } else {
-                    textParts.push(
-                      `[${attachment.filename}](${attachment.cdnUrl})`
-                    );
-                  }
-                } else if (attachment.assetType === "VIDEO") {
-                  if (isFreshContext) {
-                    contentArr.push({
-                      type: "video",
-                      resolution: "ultra_high",
-                      processing: "static",
-                      mime_type: mimeType,
-                      name: attachment.filename ?? undefined,
-                      uri: fileUri
-                    } as const);
-                  } else {
-                    textParts.push(
-                      `[${attachment.filename}](${attachment.cdnUrl})`
-                    );
-                  }
+              if (assetType === "DOCUMENT") {
+                // DocumentContent carries no resolution field, so the
+                // gemini-3 mediaResolution branching from the
+                // generateContent twin collapses to one push here
+                if (isFreshContext) {
+                  contentArr.push({
+                    type: "document",
+                    uri: fileUri,
+                    mime_type: mimeType
+                  } as const);
+                } else {
+                  textParts.push(`[${name}](${fileUri})`);
+                }
+              } else if (assetType === "IMAGE") {
+                if (isFreshContext) {
+                  contentArr.push({
+                    type: "image",
+                    uri: fileUri,
+                    mime_type: mimeType,
+                    resolution: "ultra_high"
+                  } as const);
+                } else {
+                  textParts.push(`![${name}](${fileUri})`);
+                }
+              } else if (assetType === "AUDIO") {
+                if (isFreshContext) {
+                  contentArr.push({
+                    type: "audio",
+                    channels,
+                    mime_type: mimeType,
+                    uri: fileUri,
+                    sample_rate: sampleRate
+                  } as const);
                 } else {
                   textParts.push(`[${name}](${url})`);
                 }
+              } else if (assetType === "VIDEO") {
+                if (isFreshContext) {
+                  contentArr.push({
+                    type: "video",
+                    resolution: "ultra_high",
+                    processing: "static",
+                    mime_type: mimeType,
+                    name,
+                    uri: fileUri
+                  } as const);
+                } else {
+                  textParts.push(`[${name}](${url})`);
+                }
+              } else {
+                textParts.push(`[${name}](${url})`);
               }
             } catch (err) {
               this.logger.warn(
@@ -205,11 +185,9 @@ export class GeminiInteractionsService extends GeminiWorkupService {
             if (attachment.messageBlock) continue;
             try {
               // AI-generated assets should have these fields populated
-              if (
-                attachment?.cdnUrl &&
-                attachment?.mime &&
-                attachment.origin === "GENERATED"
-              ) {
+              const { cdnUrl, mime, channels, sampleRate } =
+                this.prisma.attBlockGeminiHistory(attachment);
+              if (mime && attachment.origin === "GENERATED") {
                 if (attachment.assetType === "IMAGE") {
                   const { fileUri, mimeType } = await this.ensureAssetUploaded(
                     attachment,
@@ -225,9 +203,7 @@ export class GeminiInteractionsService extends GeminiWorkupService {
                       mime_type: mimeType
                     } as const);
                   } else {
-                    textParts.push(
-                      `![${modelIdentifier}, ${attachment.mime}](${attachment.cdnUrl})`
-                    );
+                    textParts.push(`![${modelIdentifier}, ${mime}](${cdnUrl})`);
                   }
                 } else if (attachment.assetType === "DOCUMENT") {
                   const { fileUri, mimeType } = await this.ensureAssetUploaded(
@@ -243,9 +219,7 @@ export class GeminiInteractionsService extends GeminiWorkupService {
                       mime_type: mimeType
                     } as const);
                   } else {
-                    textParts.push(
-                      `[${modelIdentifier}, ${attachment.mime}](${attachment.cdnUrl})`
-                    );
+                    textParts.push(`[${modelIdentifier}, ${mime}](${cdnUrl})`);
                   }
                 } else if (attachment.assetType === "AUDIO") {
                   const { fileUri, mimeType } = await this.ensureAssetUploaded(
@@ -257,15 +231,13 @@ export class GeminiInteractionsService extends GeminiWorkupService {
                   if (isFreshContext) {
                     contentArr.push({
                       type: "audio",
-                      channels: attachment.audio?.channels ?? undefined,
+                      channels,
                       mime_type: mimeType,
                       uri: fileUri,
-                      sample_rate: attachment.audio?.sampleRate ?? undefined
+                      sample_rate: sampleRate
                     });
                   } else {
-                    textParts.push(
-                      `[${modelIdentifier}, ${attachment.mime}](${attachment.cdnUrl})`
-                    );
+                    textParts.push(`[${modelIdentifier}, ${mime}](${cdnUrl})`);
                   }
                 } else if (attachment.assetType === "VIDEO") {
                   const { fileUri, mimeType } = await this.ensureAssetUploaded(
@@ -282,14 +254,10 @@ export class GeminiInteractionsService extends GeminiWorkupService {
                       uri: fileUri
                     });
                   } else {
-                    textParts.push(
-                      `[${modelIdentifier}, ${attachment.mime}](${attachment.cdnUrl})`
-                    );
+                    textParts.push(`[${modelIdentifier}, ${mime}](${cdnUrl})`);
                   }
                 } else {
-                  textParts.push(
-                    `[${modelIdentifier}, ${attachment.mime}](${attachment.cdnUrl})`
-                  );
+                  textParts.push(`[${modelIdentifier}, ${mime}](${cdnUrl})`);
                 }
               }
             } catch (err) {
@@ -368,7 +336,11 @@ export class GeminiInteractionsService extends GeminiWorkupService {
         ...localTools
       ] satisfies Interactions.Tool[];
     }
-    if (this.isNanoBanana2(m) || this.isNanoBanana2dot1(m)) {
+    if (
+      this.isNanoBanana2(m) ||
+      this.isNanoBanana2dot1(m) ||
+      this.isNanoBanana3(m)
+    ) {
       return [
         { type: "google_search", search_types: ["image_search", "web_search"] }
       ] satisfies Interactions.Tool[];
@@ -377,23 +349,9 @@ export class GeminiInteractionsService extends GeminiWorkupService {
     }
   }
 
-  private interactionsThinkingConfig(m: string) {
-    if (
-      this.isGemini4ChatModel(m) ||
-      this.isGemini3ChatModel(m) ||
-      this.isDeepResearch(m) ||
-      this.isNanoBanana2dot1(m) ||
-      this.isNanoBanana2(m) ||
-      this.isNanoBanana2Lite(m) ||
-      this.isGemini2dot5Model(m) ||
-      this.isNanoBananaPro(m)
-    ) {
-      return "high" as const;
-    } else return;
-  }
-
   protected get nanoBananaFamTokenMax() {
     return {
+      "gemini-nano-banana-3": 131072,
       "gemini-nano-banana-2.1": 131072,
       "gemini-3.1-flash-image-preview": 131072,
       "gemini-3.1-flash-image": 131072,
@@ -414,6 +372,7 @@ export class GeminiInteractionsService extends GeminiWorkupService {
 
   protected get omniFamTokenMax() {
     return {
+      "gemini-omni-1.2-flash": 1048576,
       "gemini-omni-1.1-flash": 1048576,
       "gemini-omni-flash-preview": 1048576
     } as const;
@@ -465,7 +424,11 @@ export class GeminiInteractionsService extends GeminiWorkupService {
       return "gemini-3.1-flash-image" as const;
     } else return s;
   }
-
+  protected handleOmniModel(m: string | undefined) {
+    if (!m || !this.prisma.filterForGeminiVideoGenModels(m))
+      return "gemini-omni-1.2-flash" as const;
+    else return m;
+  }
   /**
    * 📹 📹 📹 📹 📹
    */
@@ -474,7 +437,7 @@ export class GeminiInteractionsService extends GeminiWorkupService {
     msgs,
     apiKey = this.apiKey,
     keyId,
-    model,
+    model: m,
     videoCounts: _videoCounts,
     previous_interaction_id,
     imageCounts: _imgCounts,
@@ -482,17 +445,14 @@ export class GeminiInteractionsService extends GeminiWorkupService {
     systemPrompt,
     videoGenFields: v
   }: InteractionConfigVideoGenProps) {
-    if (!model || !this.prisma.isGeminiVideoModel(model)) {
-      throw new Error(
-        `incorrect or absent model passed to interactionOmni ${model}`
-      );
-    }
+    const model = this.handleOmniModel(m);
     let aspect_ratio: VideoGen.Google.Params.AspectRatio;
     let resolution: VideoGen.Google.Params.Resolution;
     let duration: VideoGen.Google.Params.Duration;
     const { counts, intent, setIntent, provider, isConsistent } =
       this.prisma.videoGen.videoGenJobHelper("gemini", model, v);
 
+    const _c = counts;
     const ar = this.prisma.videoGen.epimerizeAR(
       this.prisma.videoGen.aspectRatioValidation(provider, model, v)
     );
@@ -598,8 +558,13 @@ export class GeminiInteractionsService extends GeminiWorkupService {
     } satisfies Interactions.CreateModelInteractionParamsStreaming;
   }
 
+  protected handleNanoBananasModel(m: string | undefined) {
+    if (!m || !this.prisma.filterForGeminiImgModels(m))
+      return "gemini-nano-banana-3" as const;
+    else return m;
+  }
   /**
-   * 🍌 🍌 🍌 🍌 🍌
+   * 🍌 🍌 🍌 🍌 🍌 🍌
    */
   private async interactionNanoBananas({
     msgs,
@@ -607,19 +572,12 @@ export class GeminiInteractionsService extends GeminiWorkupService {
     via,
     keyId,
     latlng,
-    model,
+    model: m,
     imgGenFields,
     max_tokens,
     systemPrompt
   }: InteractionConfigProps) {
-    if (!model) {
-      throw new Error(`no model passed to interactionNanoBananas ${model}`);
-    }
-    if (!this.isNanoBananaFam(model)) {
-      throw new Error(
-        `non-nano banana fam model passed to interactionNanoBananas ${model}`
-      );
-    }
+    const model = this.handleNanoBananasModel(m);
     const keyFingerprint = keyId ?? "server";
 
     const maxInputTokens = this.nanoBananaFamTokenMax[model];
@@ -677,13 +635,17 @@ export class GeminiInteractionsService extends GeminiWorkupService {
         { type: "text", mime_type: "text/plain" }
       ],
       stream: true,
-      generation_config: {
-        tool_choice: "auto",
-        max_output_tokens: max_tokens,
-        thinking_summaries: "auto",
-        thinking_level: this.interactionsThinkingConfig(model)
-      }
+      generation_config: this.handleImgGenerationConfig(
+        model,
+        max_tokens,
+        imgGenFields?.task
+      )
     } satisfies Interactions.CreateModelInteractionParamsStreaming;
+  }
+  protected handleLyriaModel(m: string | undefined) {
+    if (!m || !this.prisma.filterForGeminiAudioGenModels(m))
+      return "lyria-3-pro-preview" as const;
+    else return m;
   }
 
   /**
@@ -693,18 +655,12 @@ export class GeminiInteractionsService extends GeminiWorkupService {
     msgs,
     apiKey = this.apiKey,
     keyId,
-    model,
+    model: m,
     max_tokens,
     systemPrompt
   }: InteractionConfigProps) {
-    if (!model) {
-      throw new Error(`no model passed to interactionLyria ${model}`);
-    }
-    if (!this.isLyriaModel(model)) {
-      throw new Error(
-        `non-lyria fam model passed to interactionLyria ${model}`
-      );
-    }
+    const model = this.handleLyriaModel(m);
+
     const keyFingerprint = keyId ?? "server";
 
     const maxInputTokens = this.lyriaFamTokenMax[model];

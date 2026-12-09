@@ -35,13 +35,6 @@ export interface OpenAIImageSettingsUpdates {
   background?: string;
 }
 
-export const OPENAI_ASPECT_RATIOS = [
-  { value: "auto", label: "Auto" },
-  { value: "1024x1024", label: "1:1", pixelSize: "1024×1024" },
-  { value: "1024x1536", label: "2:3", pixelSize: "1024×1536" },
-  { value: "1536x1024", label: "3:2", pixelSize: "1536×1024" }
-] satisfies OpenAIAspectRatioOption[];
-
 export const OPENAI_GPT_IMAGE_2_ASPECT_RATIOS = [
   { value: "auto", label: "Auto" },
 
@@ -193,7 +186,7 @@ export const OPENAI_BACKGROUNDS = [
 const OPENAI_DEFAULT_SETTINGS = (modelId: string) =>
   ({
     aspectRatio: "auto",
-    quality: imgCtx.gptImg2dot5Model(modelId) ? "xhigh" : "high",
+    quality: imgCtx.gptImg2dot5Model(modelId) || imgCtx.gptImg2dot6Model(modelId) ? "xhigh" : "high",
     outputFormat: "png",
     background: "auto"
   }) satisfies OpenAIImageSettings;
@@ -208,7 +201,7 @@ function getOpenAIAspectRatioOptions(modelId: string) {
     return Array.of<OpenAIAspectRatioOption>();
   }
   if (imgCtx.openAIImgGenCapable(modelId)) {
-    return OPENAI_ASPECT_RATIOS;
+    return OPENAI_GPT_IMAGE_2_ASPECT_RATIOS;
   }
   return OPENAI_GPT_IMAGE_2_ASPECT_RATIOS;
 }
@@ -275,6 +268,7 @@ export function useOpenAIImageSettings(modelId: string) {
             : OPENAI_DEFAULT_SETTINGS(modelId).background;
         const background =
           outputFormat === "jpeg" ? undefined : backgroundCandidate;
+        // oxlint-disable-next-line
         setSettings({
           aspectRatio,
           quality,

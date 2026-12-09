@@ -190,19 +190,61 @@ export class AttachmentBlockBackfill extends BaseService {
   /**
    * One row per attachment: the ordinal it should carry.
    * draftId present -> its fourth segment; a generated image -> the number before its extension; anything else -> 0.
+   *
+   * `(batchId, ordinal)` has to be unique. The first week of drafts (2025-08-29 to 2025-09-05) gave
+   * every file of a batch the same number, so a batch in which a derived ordinal repeats is numbered
+   * 0..n-1 instead, by derived ordinal and then by creation time. Every other batch keeps what was derived.
    */
   private get ordinalPlanSql() {
     // prettier-ignore
-    return `SELECT a."id" AS "attachmentId",
-                   CASE
-                     WHEN a."draftId" ~ '~[0-9]{1,6}$'
-                       THEN substring(a."draftId" from '~([0-9]{1,6})$')::int
-                     WHEN a."assetType" = 'IMAGE'::"AssetType"
-                      AND a."cdnUrl" ~ '/generated/[^/]+/[^/]+-[0-9]{1,3}[.][^./]+$'
-                       THEN substring(a."cdnUrl" from '-([0-9]{1,3})[.][^./]+$')::int
-                     ELSE 0
-                   END AS "ordinal"
-            FROM "Attachment" a` as const;
+    return `SELECT f."attachmentId", f."batchId", f."seriesId",
+                   CASE WHEN f."repeats" THEN f."position" ELSE f."derived" END AS "ordinal"
+            FROM (
+              SELECT c.*,
+                     bool_or(c."batchId" IS NOT NULL AND c."same" > 1) OVER (PARTITION BY c."batchId") AS "repeats",
+                     (row_number() OVER (PARTITION BY c."batchId" ORDER BY c."derived", c."createdAt", c."attachmentId") - 1)::int AS "position"
+              FROM (
+                SELECT d.*, count(*) OVER (PARTITION BY d."batchId", d."derived") AS "same"
+                FROM (
+                  SELECT a."id" AS "attachmentId", a."batchId", a."seriesId", a."createdAt",
+                         CASE
+                           WHEN a."draftId" ~ '~[0-9]{1,6}$'
+                             THEN substring(a."draftId" from '~([0-9]{1,6})$')::int
+                           WHEN a."assetType" = 'IMAGE'::"AssetType"
+                            AND a."cdnUrl" ~ '/generated/[^/]+/[^/]+-[0-9]{1,3}[.][^./]+$'
+                             THEN substring(a."cdnUrl" from '-([0-9]{1,3})[.][^./]+$')::int
+                           ELSE 0
+                         END AS "derived"
+                  FROM "Attachment" a
+                ) d
+              ) c
+            ) f` as const;
+  }
+
+  /** how many `(key, ordinal)` pairs the plan would leave shared by more than one attachment; 0 means the unique key can be created */
+  private repeatsUnderPlanSql(key: "batchId" | "seriesId") {
+    // prettier-ignore
+    return `SELECT count(*)::int AS n
+            FROM (
+              SELECT p."${key}", p."ordinal"
+              FROM (${this.ordinalPlanSql}) p
+              WHERE p."${key}" IS NOT NULL
+              GROUP BY 1, 2
+              HAVING count(*) > 1
+            ) r` as const;
+  }
+
+  /** the same count over what the table holds now */
+  private repeatsInTableSql(key: "batchId" | "seriesId") {
+    // prettier-ignore
+    return `SELECT count(*)::int AS n
+            FROM (
+              SELECT a."${key}", a."ordinal"
+              FROM "Attachment" a
+              WHERE a."${key}" IS NOT NULL
+              GROUP BY 1, 2
+              HAVING count(*) > 1
+            ) r` as const;
   }
 
   /**
@@ -635,6 +677,11 @@ export class AttachmentBlockBackfill extends BaseService {
          WHERE a."ordinal" IS DISTINCT FROM p."ordinal"`
       );
       console.log(`${ordinals.rows[0]?.n ?? 0}\tattachments whose ordinal would change`);
+      for (const key of ["batchId", "seriesId"] as const) {
+        const now = await client.query<{ n: number }>(this.repeatsInTableSql(key));
+        const planned = await client.query<{ n: number }>(this.repeatsUnderPlanSql(key));
+        console.log(`${now.rows[0]?.n ?? 0}\t(${key}, ordinal) pairs shared by more than one attachment now; ${planned.rows[0]?.n ?? 0} under the plan`);
+      }
 
       // prettier-ignore
       const existing = await client.query<{ blocks: number; images: number; documents: number; audios: number; videos: number }>(
@@ -927,6 +974,10 @@ export class AttachmentBlockBackfill extends BaseService {
        WHERE a."ordinal" IS DISTINCT FROM p."ordinal"`
     );
     console.log(`${ordinals.rows[0]?.n ?? 0}\tattachments whose ordinal differs from the plan`);
+    for (const key of ["batchId", "seriesId"] as const) {
+      const repeats = await client.query<{ n: number }>(this.repeatsInTableSql(key));
+      console.log(`${repeats.rows[0]?.n ?? 0}\t(${key}, ordinal) pairs shared by more than one attachment`);
+    }
 
     // prettier-ignore
     const bare = await client.query<{ kind: string; assetType: string; n: number }>(

@@ -1,6 +1,6 @@
-import type { AttachmentExcludeUnion } from "@/contract/index.ts";
 import type { AIChatResponsePosterSubFields } from "@/contract/poster.ts";
 import type {
+  AttachmentBlockSingleton,
   AttachmentSingleton,
   AudioRefSingleton,
   DocumentRefSingleton,
@@ -205,7 +205,34 @@ export type AIChatRequestVideoGenFields = {
 };
 
 export type AIChatResponseVideoGenSubFields = DX<
-  Rm<AttachmentSingleton<true>, AttachmentExcludeUnion> & {
+  Rm<
+    AttachmentSingleton<true>,
+    | "attBlocks"
+    | "id"
+    | "videoGenOutput"
+    | "audioGenOutput"
+    | "batchId"
+    | "draftId"
+    | "messageBlockId"
+    | "imageGenOutput"
+    | "messageBlock"
+    | "messageId"
+    | "createdAt"
+    | "updatedAt"
+    | "poster"
+  > & {
+    attBlock: Rm<
+      AttachmentBlockSingleton<true>,
+      | "id"
+      | "attachment"
+      | "createdAt"
+      | "updatedAt"
+      | "attachmentId"
+      | "image"
+      | "video"
+      | "audio"
+      | "document"
+    > | null;
     videoGenOutput: Rm<
       VideoGenOutputSingleton<true>,
       | "id"
@@ -219,7 +246,14 @@ export type AIChatResponseVideoGenSubFields = DX<
     > | null;
     video: Rm<
       VideoSingleton<true>,
-      "attachmentId" | "id" | "attBlockId" |"posterId" | "createdAt" | "updatedAt"
+      | "attachmentId"
+      | "id"
+      | "attBlock"
+      | "attBlockId"
+      | "posterId"
+      | "createdAt"
+      | "updatedAt"
+      | "poster"
     > | null;
   }
 >;

@@ -4,9 +4,10 @@ import type { GetConversationHydrationPagesParams } from "@/prisma/types.ts";
 import { PrismaChatResponseService } from "@/prisma/chat-response.ts";
 import type { PrismaDbService } from "@slipstream/db/factory";
 import type {
+    AttachmentBlockSingleton,
+  AttachmentSingleton,
   ConversationSingleton,
   HydrateConversationPage,
-  ProviderRosters,
   VideoGenJobSingleton
 } from "@slipstream/types";
 import type { VideoGenValidation } from "@slipstream/video-gen";
@@ -17,10 +18,9 @@ export class PrismaConvoHydrationService extends PrismaChatResponseService {
     extractor: ExtractService,
     logger: LoggerService,
     videoGen: VideoGenValidation,
-    roster: ProviderRosters,
     isProd: boolean
   ) {
-    super(prisma, extractor, logger, videoGen, roster, isProd);
+    super(prisma, extractor, logger, videoGen, isProd);
   }
   protected CONVERSATION_PAGE_SIZE = 12;
   protected MAX_CONVERSATION_HYDRATE_PAGES = 4;
@@ -71,18 +71,11 @@ export class PrismaConvoHydrationService extends PrismaChatResponseService {
               attachments: {
                 orderBy: { createdAt: "asc" },
                 include: {
-                  video: true,
+                  attBlocks: {include: {video: {include: {poster: true}},audio: {include: {poster: true}},document: true, image: true}},
                   videoGenOutput: true,
-                  originalAudio: true,
-                  originalDocument: true,
-                  originalImage: true,
-                  originalVideo: true,
                   imageGenOutput: true,
                   audioGenOutput: true,
-                  image: true,
-                  inlineImageGenOutput: true,
-                  document: true,
-                  audio: true
+                  inlineImageGenOutput: true
                 }
               }
             }
@@ -109,12 +102,19 @@ export class PrismaConvoHydrationService extends PrismaChatResponseService {
           vidGenJob = null;
         }
         const att = attachments.map(v => {
-          return {
-            ...v,
-            compatSize: v.compatSize ? Number(v.compatSize) : null,
-            size: v.size ? Number(v.size) : null,
-            inlineImageGenOutput: v.inlineImageGenOutput ?? undefined
-          };
+          const {attBlocks,...restAtt} = v;
+          const attBlock = attBlocks.map((v) =>{
+            return {
+              ...v,
+              size: v.size ==null  ? null : Number(v.size),
+              audio: v.audio ? {...v.audio, poster: v.audio.poster ?? undefined} : undefined,
+              video: v.video ? {...v.video, poster: v.video.poster ?? undefined} : undefined,
+              image: v.image ?? undefined,
+              document: v.document ?? undefined
+            } satisfies AttachmentBlockSingleton<true>
+          }) satisfies AttachmentBlockSingleton<true>[]
+          const x = {...restAtt, inlineImageGenOutput: restAtt.inlineImageGenOutput ?? undefined, attBlocks: attBlock} satisfies AttachmentSingleton<true>;
+          return x
         });
 
         const tts = ttsJob

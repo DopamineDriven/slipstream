@@ -138,6 +138,7 @@ export function MobileModelSelectorDrawer() {
                       <div className="space-y-3 pb-6">
                         {provider === "anthropic" ? (
                           getDisplayNamesForProvider(provider).map(model => {
+
                             const isSelected =
                               activeSelectedProvider === provider &&
                               activeSelectedDisplayName === model;

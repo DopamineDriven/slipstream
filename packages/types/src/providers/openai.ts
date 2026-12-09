@@ -12,15 +12,15 @@ export function openaiMixin<TBase extends Constructor>(Base: TBase) {
         "gpt-image-2"
       ] as const;
     }
-  public filterForOpenAIImgModel(m: string) {
-    return (
-      m === "gpt-image-2.6-sunburst" ||
-      m === "gpt-image-2.6-flare" ||
-      m === "gpt-image-2.5-sunburst" ||
-      m === "gpt-image-2.5-flare" ||
-      m === "gpt-image-2"
-    );
-  }
+    public filterForOpenAIImgModel(m: string) {
+      return (
+        m === "gpt-image-2.6-sunburst" ||
+        m === "gpt-image-2.6-flare" ||
+        m === "gpt-image-2.5-sunburst" ||
+        m === "gpt-image-2.5-flare" ||
+        m === "gpt-image-2"
+      );
+    }
     public get imageFacilitatingOpenAI() {
       return [
         "gpt-6.2-sol-healthcare",
@@ -55,6 +55,48 @@ export function openaiMixin<TBase extends Constructor>(Base: TBase) {
         "gpt-4o",
         "gpt-4o-mini"
       ] as const;
+    }
+    public filterForOpenAIImgFacilitatingModel(m: string) {
+      return (
+        m === "gpt-6.2-sol-healthcare" ||
+        m === "gpt-6.2-sol" ||
+        m === "gpt-6.2-astra-healthcare" ||
+        m === "gpt-6.2-astra" ||
+        m === "gpt-6.1-terra" ||
+        m === "gpt-6.1-sol-healthcare" ||
+        m === "gpt-6.1-sol" ||
+        m === "gpt-6-sol" ||
+        m === "gpt-6-luna" ||
+        m === "gpt-6-astra-healthcare" ||
+        m === "gpt-6-astra" ||
+        m === "gpt-5.6-sol" ||
+        m === "gpt-5.6-terra" ||
+        m === "gpt-5.6-luna" ||
+        m === "gpt-5.5" ||
+        m === "gpt-5.5-pro" ||
+        m === "gpt-5.4" ||
+        m === "gpt-5.4-mini" ||
+        m === "gpt-5.4-nano" ||
+        m === "gpt-5.4-pro" ||
+        m === "gpt-5.2" ||
+        m === "gpt-5.2-pro" ||
+        m === "gpt-5.1" ||
+        m === "gpt-5-pro" ||
+        m === "gpt-5" ||
+        m === "gpt-5-mini" ||
+        m === "gpt-5-nano" ||
+        m === "gpt-4.1" ||
+        m === "gpt-4.1-mini" ||
+        m === "gpt-4o" ||
+        m === "gpt-4o-mini"
+      );
+    }
+
+    public filterForOpenAIImgGenCapableModels(s: string) {
+      return (
+        this.filterForOpenAIImgFacilitatingModel(s) ||
+        this.filterForOpenAIImgFacilitatingModel(s)
+      );
     }
 
     public get imageOpenAI() {
@@ -334,5 +376,46 @@ export class OpenAIRoster extends MetaRoster {
     if (this.filterForOpenAI(id)) {
       return this.OPENAI_NAME_OVERRIDES[id];
     } else throw new Error("error in toOpenAIDisplayName");
+  }
+  public filterForOpenAIImgFacilitatingModel(m: string) {
+    return (
+      m === "gpt-6.2-sol-healthcare" ||
+      m === "gpt-6.2-sol" ||
+      m === "gpt-6.2-astra-healthcare" ||
+      m === "gpt-6.2-astra" ||
+      m === "gpt-6.1-terra" ||
+      m === "gpt-6.1-sol-healthcare" ||
+      m === "gpt-6.1-sol" ||
+      m === "gpt-6-sol" ||
+      m === "gpt-6-luna" ||
+      m === "gpt-6-astra-healthcare" ||
+      m === "gpt-6-astra" ||
+      m === "gpt-5.6-sol" ||
+      m === "gpt-5.6-terra" ||
+      m === "gpt-5.6-luna" ||
+      m === "gpt-5.5" ||
+      m === "gpt-5.5-pro" ||
+      m === "gpt-5.4" ||
+      m === "gpt-5.4-mini" ||
+      m === "gpt-5.4-nano" ||
+      m === "gpt-5.4-pro" ||
+      m === "gpt-5.2" ||
+      m === "gpt-5.2-pro" ||
+      m === "gpt-5.1" ||
+      m === "gpt-5-pro" ||
+      m === "gpt-5" ||
+      m === "gpt-5-mini" ||
+      m === "gpt-5-nano" ||
+      m === "gpt-4.1" ||
+      m === "gpt-4.1-mini" ||
+      m === "gpt-4o" ||
+      m === "gpt-4o-mini"
+    );
+  }
+  public filterForOpenAIImgGenCapableModels(s: string) {
+    return (
+      this.filterForOpenAIImgFacilitatingModel(s) ||
+      this.filterForOpenAIImgFacilitatingModel(s)
+    );
   }
 }

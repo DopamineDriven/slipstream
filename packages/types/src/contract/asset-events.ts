@@ -1,6 +1,4 @@
 import type {
-  AssetOrigin,
-  AssetStatus,
   AssetUploadAbortReason,
   AssetUploadInstructionsMethod,
   MetadataUnion,
@@ -8,7 +6,7 @@ import type {
   WithExpiry
 } from "@/contract/workup.ts";
 import type { DX, UTR } from "@/utils.ts";
-import { $Enums } from "@slipstream/db/node/generated/client";
+import type { $Enums } from "@slipstream/db/node/generated/client";
 
 /**
  * Server notifies client that an asset was uploaded server-side
@@ -187,7 +185,7 @@ export type AssetUploadAborted = {
   draftId?: string;
   batchId?: string;
   attachmentId: string;
-  status: Extract<AssetStatus, "FAILED">;
+  status: Extract<$Enums.AssetStatus, "FAILED">;
   error?: string; // eg, "aborted_by_user"
 };
 
@@ -202,7 +200,7 @@ export type AssetUploadRequest = {
   filename: string;
   contentType: string;
   base64: string;
-  origin?: AssetOrigin;
+  origin?: $Enums.AssetOrigin;
 };
 
 /**
@@ -240,7 +238,10 @@ export type AssetUploadPrepare = {
    */
   mime: string;
   size: number;
-  origin: Exclude<AssetOrigin, "REMOTE" | "GENERATED" | "IMPORTED" | "SCRAPED">;
+  origin: Exclude<
+    $Enums.AssetOrigin,
+    "REMOTE" | "GENERATED" | "IMPORTED" | "SCRAPED"
+  >;
   draftId?: string;
   batchId?: string;
 };

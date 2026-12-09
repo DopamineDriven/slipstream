@@ -1,7 +1,6 @@
 import type { PrismaDbService } from "@slipstream/db/factory";
 import type { $Enums } from "@slipstream/db/node/generated/client";
 import type {
-  ProviderRosters,
   ProviderStoreDocumentSingleton,
   ProviderStoreSingleton
 } from "@slipstream/types";
@@ -28,10 +27,9 @@ export class PrismaProviderStoreService extends PrismaAttachmentProviderService 
     extractor: ExtractService,
     logger: LoggerService,
     videoGen: VideoGenValidation,
-    roster: ProviderRosters,
     isProd: boolean
   ) {
-    super(prisma, extractor, logger, videoGen, roster, isProd);
+    super(prisma, extractor, logger, videoGen, isProd);
   }
   private convertProviderStoreDocBigInt(
     obj: ProviderStoreDocumentSingleton<true | false>
@@ -572,7 +570,6 @@ export class PrismaProviderStoreService extends PrismaAttachmentProviderService 
         where: { AND: [{ providerStoreDocs: { some: { provider } }, userId }] },
         select: {
           id: true,
-          compatCdnUrl: true,
           providerStoreDocs: {
             where: { provider },
             select: {

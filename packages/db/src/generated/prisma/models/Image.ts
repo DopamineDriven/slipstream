@@ -842,6 +842,14 @@ export type ImageUncheckedUpdateOneWithoutAttBlockNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ImageUpdateToOneWithWhereWithoutAttBlockInput, Prisma.ImageUpdateWithoutAttBlockInput>, Prisma.ImageUncheckedUpdateWithoutAttBlockInput>
 }
 
+export type NullableEnumColorSpaceFieldUpdateOperationsInput = {
+  set?: $Enums.ColorSpace | null
+}
+
+export type NullableEnumColorModelFieldUpdateOperationsInput = {
+  set?: $Enums.ColorModel | null
+}
+
 export type ImageCreateWithoutAttBlockInput = {
   id?: string
   attachmentId?: string | null

@@ -1,16 +1,19 @@
+import type { ExtractService } from "@/extract/index.ts";
+import type { LoggerService } from "@/logger/index.ts";
+import { PrismaProviderStoreService } from "@/prisma/provider-store.ts";
 import type { PrismaDbService } from "@slipstream/db/factory";
 import type { $Enums } from "@slipstream/db/node/generated/client";
 import type {
-  AudioMetadataSingleton,
-  ProviderRosters,
+  AttachmentBlockUncheckedCreateInput,
+  AttachmentUncheckedCreateInput,
+  AudioUncheckedCreateInput
+} from "@slipstream/db/node/generated/models";
+import type {
   Rm,
   TTSJobSingleton,
   TTSTypes
 } from "@slipstream/types";
 import type { VideoGenValidation } from "@slipstream/video-gen";
-import type { ExtractService } from "@/extract/index.ts";
-import type { LoggerService } from "@/logger/index.ts";
-import { PrismaProviderStoreService } from "@/prisma/provider-store.ts";
 
 export type CreateTTSJobParams = {
   conversationId: string;
@@ -34,23 +37,54 @@ export type UpdateTTSJobFields = {
   attachmentId?: string;
 };
 
+export type CreateTTSAttachmentParams = {
+  userId: string;
+  conversationId: string;
+  messageId: string;
+  attBlock: Rm<
+    AttachmentBlockUncheckedCreateInput,
+    | "id"
+    | "attachmentId"
+    | "kind"
+    | "width"
+    | "height"
+    | "deletedAt"
+    | "createdAt"
+    | "updatedAt"
+    | "image"
+    | "video"
+    | "audio"
+    | "document"
+  >;
+  audio: Rm<
+    AudioUncheckedCreateInput,
+    | "id"
+    | "attBlockId"
+    | "attachmentId"
+    | "posterId"
+    | "cdnUrl"
+    | "album"
+    | "title"
+    | "createdAt"
+    | "updatedAt"
+  >;
+};
+
 export class PrismaTTSService extends PrismaProviderStoreService {
   constructor(
     prisma: PrismaDbService,
     extractor: ExtractService,
     logger: LoggerService,
     videoGen: VideoGenValidation,
-    roster: ProviderRosters,
     isProd: boolean
   ) {
-    super(prisma, extractor, logger, videoGen, roster, isProd);
+    super(prisma, extractor, logger, videoGen, isProd);
   }
 
   private ttsJobBigIntToNum(job: TTSJobSingleton<true | false>) {
-    const { sizeBytes, ...rest } = job;
     return {
-      ...rest,
-      sizeBytes: sizeBytes ? Number(sizeBytes) : 0
+      ...job,
+      sizeBytes: job.sizeBytes ? Number(job.sizeBytes) : 0
     } satisfies TTSJobSingleton<true>;
   }
 
@@ -109,10 +143,67 @@ export class PrismaTTSService extends PrismaProviderStoreService {
     return getCount > 0;
   }
 
-  public async updateAudioPostAttCreate(audio: AudioMetadataSingleton) {
-    return await this.prismaClient.attachment.update({
-      where: { id: audio.attachmentId },
-      data: { audio: { create: { ...audio } } }
+  /**
+   * the rows a finished TTS upload creates, in one write: the attachment, its
+   * ORIGINAL block and that block's Audio row. The audio takes the next free
+   * ordinal on its message, so a read-aloud never shares one with the
+   * message's own output. Its album is the conversation's title and its
+   * title is the message's ordinal in that conversation
+   */
+  public async createTTSAttachment({
+    userId,
+    conversationId,
+    messageId,
+    attBlock,
+    audio
+  }: CreateTTSAttachmentParams) {
+    const message = await this.prismaClient.message.findUniqueOrThrow({
+      where: { id: messageId },
+      select: {
+        ordinal: true,
+        conversation: { select: { title: true } },
+        // the highest ordinal already on the message; a count would be wrong
+        // wherever the ordinals have a gap
+        attachments: {
+          select: { ordinal: true },
+          orderBy: { ordinal: "desc" },
+          take: 1
+        }
+      }
+    });
+    const highest = message.attachments[0];
+    const ordinal = highest ? highest.ordinal + 1 : 0;
+
+    return await this.prismaClient.attachment.create({
+      data: {
+        userId,
+        conversationId,
+        messageId,
+        ordinal,
+        origin: "GENERATED",
+        status: "READY",
+        assetType: "AUDIO",
+        uploadMethod: "GENERATED",
+        compatStatus: "ALIASED",
+        attBlocks: {
+          create: {
+            ...attBlock,
+            cdnUrl: attBlock.cdnUrl,
+            kind: "ORIGINAL",
+            audio: {
+              create: {
+                ...audio,
+                cdnUrl: attBlock.cdnUrl,
+                // read like a record: the conversation is the album, the
+                // message's ordinal in it is the track
+                album: message.conversation.title ?? conversationId,
+                title: message.ordinal.toString(10)
+              }
+            }
+          }
+        }
+      } satisfies AttachmentUncheckedCreateInput,
+      select: { id: true }
     });
   }
 
@@ -149,7 +240,7 @@ export class PrismaTTSService extends PrismaProviderStoreService {
     props: Rm<TTSJobSingleton<true | false>, "userId">[],
     userId: string
   ) {
-    return props.map((t) => {
+    return props.map(t => {
       return {
         ...t,
         userId,

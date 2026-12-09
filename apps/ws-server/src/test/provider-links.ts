@@ -25,7 +25,7 @@ const data = async (provider: $Enums.Provider, userId: string) => {
       }
     });
     const mapper = data.map(v => {
-      const { providerLinks, size, ...rest } = v;
+      const { providerLinks, ...rest } = v;
       const mapProviderLinks = providerLinks.map(vv => {
         const { size, ...resttt } = vv;
         return {
@@ -36,8 +36,7 @@ const data = async (provider: $Enums.Provider, userId: string) => {
 
       return {
         ...rest,
-        providerLinks: mapProviderLinks,
-        size: size ? Number(size) : null
+        providerLinks: mapProviderLinks
       };
     });
     return mapper;

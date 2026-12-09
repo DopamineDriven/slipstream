@@ -1,7 +1,7 @@
 model Audio {
   id           String  @id @default(cuid(2))
   attBlockId   String  @unique
-  posterId String? @unique
+  posterId     String? @unique
   attachmentId String?
   format       String
   duration     Float // milliseconds
@@ -9,21 +9,22 @@ model Audio {
   sampleRate   Int? // Hz (44100, 48000, etc.)
   channels     Int? // 1=mono, 2=stereo, 6=5.1, etc.
   codec        String? // mp3, aac, opus, flac, etc.
-  cdnUrl         String
+  cdnUrl       String
   // Optional metadata
-  title  String?
-  artist String?
-  album  String?
-  year   Int?    @db.SmallInt
-  genre  String?
+  title        String?
+  artist       String?
+  album        String?
+  year         Int?    @db.SmallInt
+  genre        String?
 
   // Waveform data for visualization (stored as array of peaks)
   waveformPeaks Float[]
 
-  createdAt  DateTime        @default(now())
-  updatedAt  DateTime        @updatedAt
-  attBlock   AttachmentBlock @relation(fields: [attBlockId], references: [id], onDelete: Cascade)
-  poster Poster? @relation("AudioToPoster",fields: [posterId], references: [id], onDelete: SetNull)
+  createdAt DateTime        @default(now())
+  updatedAt DateTime        @updatedAt
+  attBlock  AttachmentBlock @relation(fields: [attBlockId], references: [id], onDelete: Cascade)
+  poster    Poster?         @relation("AudioToPoster", fields: [posterId], references: [id], onDelete: SetNull)
+
   @@index([duration])
   @@index([artist, album])
   @@index([format])

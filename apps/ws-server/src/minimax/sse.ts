@@ -59,7 +59,7 @@ export interface MiniMaxChatCompletionsRes extends MiniMaxBaseEntity {
  */
 function MiniMaxSSETransformer(
   chunk: string
-): SSEEvent<MiniMaxChatCompletionsRes> | null {
+) {
   let eventType: string | undefined = undefined;
   const dataLines = Array.of<string>();
 
@@ -92,7 +92,7 @@ function MiniMaxSSETransformer(
 
     try {
       const parsedData = JSON.parse<MiniMaxChatCompletionsRes>(rawData);
-      return { event: eventType, data: parsedData };
+      return { event: eventType, data: parsedData } satisfies SSEEvent<MiniMaxChatCompletionsRes>;
     } catch (error) {
       console.error("Failed to parse MiniMax SSE data:", error);
       return null;
@@ -166,7 +166,7 @@ export class StreamParser<T> implements AsyncIterable<T> {
 
 export function createMiniMaxSSEParser(
   response: Response
-): StreamParser<SSEEvent<MiniMaxChatCompletionsRes>> {
+){
   if (!response.body) {
     throw new Error("Response body is not available for SSE parsing.");
   }

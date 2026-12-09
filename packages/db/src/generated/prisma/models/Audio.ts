@@ -608,6 +608,14 @@ export type AudioNullableScalarRelationFilter = {
   isNot?: Prisma.AudioWhereInput | null
 }
 
+export type FloatNullableListFilter<$PrismaModel = never> = {
+  equals?: number[] | Prisma.ListFloatFieldRefInput<$PrismaModel> | null
+  has?: number | Prisma.FloatFieldRefInput<$PrismaModel> | null
+  hasEvery?: number[] | Prisma.ListFloatFieldRefInput<$PrismaModel>
+  hasSome?: number[] | Prisma.ListFloatFieldRefInput<$PrismaModel>
+  isEmpty?: boolean
+}
+
 export type AudioCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   attBlockId?: Prisma.SortOrder
@@ -724,6 +732,14 @@ export type AudioUncheckedUpdateOneWithoutAttBlockNestedInput = {
 
 export type AudioCreatewaveformPeaksInput = {
   set: number[]
+}
+
+export type FloatFieldUpdateOperationsInput = {
+  set?: number
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
 }
 
 export type AudioUpdatewaveformPeaksInput = {

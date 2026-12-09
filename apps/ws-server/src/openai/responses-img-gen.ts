@@ -1,10 +1,13 @@
 import type { LoggerService } from "@/logger/index.ts";
 import type { ConversationMemoryVectorService } from "@/memory/vector-store.ts";
-import type { ImageGenPartialArr, ImgGenResProps } from "@/openai/types.ts";
+import type { ImageGenPartialArr } from "@/openai/types.ts";
 import type { PrismaService } from "@/prisma/index.ts";
 import type { UserStoreVectorService } from "@/store/vector-store.ts";
-import type { ProviderOpenaiRequestEntity } from "@/types/index.ts";
-import type { ExpandedImgSpecs } from "@d0paminedriven/fs";
+import type {
+  ProviderOpenaiRequestEntity,
+  S3FinalizePayload
+} from "@/types/index.ts";
+import type { ImageFacts, Mime, Specs } from "@d0paminedriven/mimedown";
 import type { OpenAI } from "openai";
 import { OpenAIGPTImageService } from "@/openai/gpt-image.ts";
 import type { $Enums } from "@slipstream/db/node/generated/client";
@@ -119,6 +122,11 @@ export class OpenAIResponsesImgGenService extends OpenAIGPTImageService {
       } as const satisfies OpenAI.Responses.ResponseInputItem.FunctionCallOutput;
     }
   }
+      private handleGptImageFacilitatingModel(s: string | undefined){
+    if (!s || !this.prisma.filterForOpenAIImgFacilitatingModel(s)) return "gpt-6.2-sol" as const;
+    else return s;
+  }
+
   protected async handleOpenaiResponsesImgGen({
     chunks,
     conversationId,
@@ -144,10 +152,7 @@ export class OpenAIResponsesImgGenService extends OpenAIGPTImageService {
     imgGenFields,
     user_location
   }: ProviderOpenaiRequestEntity) {
-    const mod =
-      model && this.prisma.isOpenAIImgGenFacilitating(model)
-        ? model
-        : "gpt-6-sol";
+    const mod =this.handleGptImageFacilitatingModel(model);
 
     const provider = "openai" as const;
 
@@ -161,10 +166,20 @@ export class OpenAIResponsesImgGenService extends OpenAIGPTImageService {
       openaiResId: string | undefined = undefined,
       openaiAgg = "",
       partialImgsRequested = false,
-      outputFormat: "png" | "jpeg" | "webp" = "png",
+      outputFormat: "png" | "jpeg" | "webp" |"svg" | "gif"= "png",
       partialImgAgg:
-        [number, string, string, number, number, string] | undefined =
-        undefined,
+        | [
+            number,
+            string,
+            string,
+            number,
+            number,
+            string,
+            Mime,
+            ImageFacts,
+            Specs
+          ]
+        | undefined = undefined,
       uploadtInitial = 0,
       uploadtDelta = 0,
       usage = 0;
@@ -307,7 +322,7 @@ export class OpenAIResponsesImgGenService extends OpenAIGPTImageService {
 
     const r = resImg as GptImageAndFacilitatorsImgGenWorkupRT;
 
-    partialImgsRequested = typeof r.partialImagesRequested !== "undefined";
+    partialImgsRequested = (r.partialImagesRequested ?? 3) > 0;
     outputFormat = r.output_format;
     const tools = this.handleTooling(
       mod,
@@ -317,6 +332,7 @@ export class OpenAIResponsesImgGenService extends OpenAIGPTImageService {
       true,
       {
         action: "auto",
+        complexity: "high",
         type: "image_generation",
         background: r.output_background,
         model: this.generatingModel,
@@ -354,7 +370,6 @@ export class OpenAIResponsesImgGenService extends OpenAIGPTImageService {
             "web_search_call.action.sources",
             "reasoning.encrypted_content"
           ],
-          truncation: "auto",
           tool_choice: "required",
           tools
         },
@@ -367,7 +382,7 @@ export class OpenAIResponsesImgGenService extends OpenAIGPTImageService {
           thinkingText: string | undefined = undefined,
           partialIndex: number | undefined,
           done = false;
-        let rtHelper;
+        let rt: S3FinalizePayload | undefined = undefined;
 
         if (s.type === "response.created" && tInitial === 0) {
           if (imgGenEnabled) text = "Image generation in progress...";
@@ -396,17 +411,22 @@ export class OpenAIResponsesImgGenService extends OpenAIGPTImageService {
         ) {
           if (!partialIndex || partialIndex !== s.partial_image_index) {
             partialIndex = s.partial_image_index;
-            const { width, height, format } =
-              this.prisma.extractor.img.getImageSpecsWorkup(
-                Buffer.from(s.partial_image_b64, "base64")
-              );
+
+            const raw = await this.prisma.extractor.specsRaw(
+              new Uint8Array(Buffer.from(s.partial_image_b64, "base64"))
+            );
+            if (!raw) continue;
+            if (raw.specs.facts.type !== "image") continue;
             partialImgAgg = [
               s.partial_image_index,
               s.partial_image_b64,
               s.item_id,
-              width,
-              height,
-              format as ExpandedImgSpecs["format"]
+              raw.specs.facts.image.width,
+              raw.specs.facts.image.height,
+              raw.specs.ext,
+              raw.specs.mime,
+              raw.specs.facts.image,
+              raw.specs
             ];
           }
         }
@@ -447,7 +467,8 @@ export class OpenAIResponsesImgGenService extends OpenAIGPTImageService {
             if (r.type === "image_generation_call" && r.result) {
               if (r.result !== null) {
                 finalImgObj = r;
-                const rrr = r as ImgGenResProps;
+                const rrr =
+                  r satisfies OpenAI.Responses.ResponseOutputItem.ImageGenerationCall;
                 done = true;
                 console.log(
                   `yes this item contains more fields than is reported in docs ` +
@@ -462,100 +483,91 @@ export class OpenAIResponsesImgGenService extends OpenAIGPTImageService {
         }
         if (imgGenEnabled) {
           if (partialImgAgg) {
-            const itemId = partialImgAgg[2];
+            const p = partialImgAgg;
 
-            const partialIndex = partialImgAgg[0];
-
-            const ext = partialImgAgg[5] as ExpandedImgSpecs["format"] | "jpg";
-
-            const mimeType = this.prisma.handleImgExtension(ext);
+            const [
+              partialIndex,
+              b64,
+              itemId,
+              width,
+              height,
+              ext,
+              mime,
+              img,
+              specs
+            ] = [p[0], p[1], p[2], p[3], p[4], p[5], p[6], p[7], p[8]];
+            if (specs.facts.type !== "image") continue;
+            const mimeType = mime;
 
             const filename = itemId
               .concat("-")
               .concat(partialIndex.toString(10))
               .concat(`.${ext}`);
 
-            const b64 = partialImgAgg[1];
-
-            const getIt = (await this.prisma.extractor.extractRemote(
-              Buffer.from(b64, "base64"),
-              4096 * 48
-            )) as ExpandedImgSpecs;
+            const b64Buff = Buffer.from(b64, "base64");
 
             uploadtInitial = performance.now();
 
-            rtHelper = await this.s3.uploadGenerated(
-              Buffer.from(b64, "base64"),
-              this.prisma.isProd,
-              {
-                contentType: mimeType ?? this.getGenMime(outputFormat),
-                filename,
-                origin: "GENERATED",
-                userId,
-                size: getIt.byteSize,
-                conversationId
-              }
-            );
+            rt = await this.s3.uploadGenerated(b64Buff, this.prisma.isProd, {
+              contentType: mimeType,
+              filename,
+              origin: "GENERATED",
+              userId,
+              size: b64Buff.byteLength,
+              conversationId
+            });
 
             uploadtDelta = performance.now() - uploadtInitial;
 
             partialImgArr.push([
               partialIndex,
-              rtHelper.cdnUrl ?? "",
-              itemId,
-              getIt.width,
-              getIt.height,
-              getIt.contentType ??
-                rtHelper.contentType ??
-                mimeType ??
-                this.getGenMime(outputFormat),
-              rtHelper.bucket,
-              rtHelper.key,
-              rtHelper.versionId,
-              rtHelper.s3ObjectId,
+              rt.cdnUrl,
+              itemId, // itemId
+              width,
+              height,
+              specs.mime,
+              rt.bucket,
+              rt.key,
+              rt.versionId,
+              rt.s3ObjectId,
               filename,
-              rtHelper.extension,
-              rtHelper?.etag,
-              getIt?.byteSize ?? rtHelper?.size,
-              rtHelper?.lastModified,
-              rtHelper?.contentDisposition,
-              rtHelper?.cacheControl,
-              rtHelper?.checksum,
-              rtHelper?.storageClass,
-              itemId,
+              rt.extension,
+              rt?.etag,
+              b64Buff.byteLength,
+              rt?.lastModified,
+              rt?.contentDisposition,
+              rt?.cacheControl,
+              rt?.checksum,
+              rt?.storageClass,
+              itemId, // generation group id
               {
-                animated: getIt.animated,
-                aspectRatio: getIt.width / getIt.height,
-                cameraMake: null,
-                cameraModel: null,
-                colorSpace: getIt.colorSpace,
-                colorModel:
-                  getIt.colorModel === "grayscale-alpha"
-                    ? "grayscale_alpha"
-                    : getIt.colorModel,
+                animated: img.animated,
+                aspectRatio: width / height,
+                cameraMake: img.cameraMake,
+                cameraModel: img.cameraModel,
+                colorSpace: img.colorSpace,
+                colorModel: img.colorModel,
                 dominantColorHex: null,
-                exifDateTimeOriginal: getIt.exifDateTimeOriginal
-                  ? new Date(getIt.exifDateTimeOriginal)
+                exifDateTimeOriginal: img.exifDateTimeOriginal
+                  ? new Date(img.exifDateTimeOriginal)
                   : null,
-                format: getIt.format !== "unknown" ? getIt.format : "jpeg",
-                frames: getIt.frames,
-                gpsLat: null,
-                gpsLon: null,
-                hasAlpha: getIt.hasAlpha ?? false,
-                height: getIt.height,
-                width: getIt.width,
-                iccProfile: getIt.iccProfile ?? null,
-                lensModel: null,
-                orientation: getIt.orientation,
-                createdAt: undefined,
-                updatedAt: undefined
+                format: specs.ext,
+                frames: img.frames,
+                gpsLat: img.gpsLat,
+                gpsLon: img.gpsLon,
+                hasAlpha: img.hasAlpha ?? false,
+                height: img.height,
+                width: img.width,
+                iccProfile: img.iccProfile ?? null,
+                lensModel: img.lensModel,
+                orientation: img.orientation
               },
               uploadtDelta,
               requestMessageId,
-              jobId,
-              undefined,
-              rtHelper,
-              getIt
+              jobId, // jobId
+              undefined, // revised_prompt (only available for final output)
+              rt, // payload
+              specs
             ]);
             console.log(partialImgArr);
             uploadtInitial = 0;
@@ -816,24 +828,25 @@ export class OpenAIResponsesImgGenService extends OpenAIGPTImageService {
           const duration = performance.now() - tInitial;
 
           const b64 = Buffer.from(finalImgObj.result, "base64");
-          const getIt = (await this.prisma.extractor.extractRemote(
-            b64,
-            4096 * 48
-          )) as ExpandedImgSpecs;
-          const format = getIt.format;
 
+          const getSpecs = await this.prisma.extractor.specsRaw(
+            new Uint8Array(b64)
+          );
+          if (!getSpecs.ok || getSpecs.specs.facts.type !== "image") continue;
+          const specs = getSpecs.specs;
+          const img = getSpecs.specs.facts.image;
           const filename = finalImgObj.id
             .concat("-")
             .concat(partialImgArr.length.toString(10))
-            .concat(`.${format}`);
+            .concat(`.png`);
 
           uploadtInitial = performance.now();
 
           const rt = await this.s3.uploadGenerated(b64, this.prisma.isProd, {
-            contentType: this.getGenMime(outputFormat),
+            contentType: specs.mime,
             filename: filename,
             userId,
-            size: getIt.byteSize,
+            size: b64.byteLength,
             conversationId,
             origin: "GENERATED"
           });
@@ -842,26 +855,21 @@ export class OpenAIResponsesImgGenService extends OpenAIGPTImageService {
 
           const generationGroupId = openaiResId;
 
-          const imgMeta = this.prisma.handleAssetMetadata(getIt).img;
-
           const imgFinal = {
             cdnUrl: rt.cdnUrl,
             index: partialImgArr.length,
             itemId: finalImgObj.id,
-            width: getIt.width,
-            height: getIt.height,
-            mime:
-              getIt.contentType ??
-              rt.contentType ??
-              this.getGenMime(outputFormat),
+            width: img.width,
+            height: img.height,
+            mime: specs.mime,
             bucket: rt.bucket,
             key: rt.key,
             versionId: rt.versionId,
             s3ObjectId: rt.s3ObjectId,
             filename,
-            ext: getIt.format,
+            ext: specs.ext,
             etag: rt.etag ?? null,
-            size: getIt.byteSize ?? rt.size ?? null,
+            size: getSpecs.size,
             s3LastModified: rt?.lastModified ? new Date(rt.lastModified) : null,
             contentDisposition: rt.contentDisposition ?? null,
             cacheControl: rt.cacheControl ?? null,
@@ -870,30 +878,27 @@ export class OpenAIResponsesImgGenService extends OpenAIGPTImageService {
             storageClass: rt.storageClass ?? null,
             generationGroupId,
             image: {
-              ...imgMeta,
-              width: getIt.width,
-              height: getIt.height,
-              animated: getIt.animated,
-              colorModel:
-                getIt.colorModel === "grayscale-alpha"
-                  ? "grayscale_alpha"
-                  : getIt.colorModel,
-              aspectRatio: getIt.width / getIt.height,
-              cameraMake: null,
-              cameraModel: null,
-              colorSpace: getIt.colorSpace,
+              cdnUrl: rt.cdnUrl,
+              width: img.width,
+              height: img.height,
+              isAnimated: img.animated,
+              colorModel: img.colorModel,
+              aspectRatio: img.width / img.height,
+              cameraMake: img.cameraMake,
+              cameraModel: img.cameraModel,
+              colorSpace: img.colorSpace,
               dominantColorHex: null,
-              exifDateTimeOriginal: getIt.exifDateTimeOriginal
-                ? new Date(getIt.exifDateTimeOriginal)
+              exifDateTimeOriginal: img.exifDateTimeOriginal
+                ? new Date(img.exifDateTimeOriginal)
                 : null,
-              frames: getIt.frames,
-              gpsLat: null,
-              gpsLon: null,
-              hasAlpha: getIt.hasAlpha,
-              iccProfile: getIt.iccProfile,
-              lensModel: null,
-              orientation: getIt.orientation,
-              format: imgMeta?.format ?? "jpeg"
+              frames: img.frames,
+              gpsLat: img.gpsLat,
+              gpsLon: img.gpsLon,
+              hasAlpha: img.hasAlpha,
+              iccProfile: img.iccProfile,
+              lensModel: img.lensModel,
+              orientation: img.orientation,
+              format: specs.ext ?? "jpeg"
             },
             document: null,
             uploadDuration: uploadtDelta,
@@ -903,17 +908,15 @@ export class OpenAIResponsesImgGenService extends OpenAIGPTImageService {
             seriesId: finalImgObj.id,
             seriesIndex: partialImgArr.length,
             kind: "FINAL",
-            revisedPrompt:
-              "revised_prompt" in finalImgObj &&
-              typeof finalImgObj.revised_prompt === "string"
-                ? finalImgObj.revised_prompt
-                : undefined,
+            revisedPrompt: finalImgObj.revised_prompt
+              ? finalImgObj.revised_prompt
+              : undefined,
             region: "us-east-1",
             batchId: null,
             compatCdnUrl: rt.cdnUrl,
-            compatExt: rt.extension ?? getIt.format,
+            compatExt: rt.extension ?? img.detail.type,
             compatKey: rt.key,
-            compatMime: rt.contentType ?? this.getGenMime(getIt.format),
+            compatMime: specs.mime,
             compatReadyAt: null,
             compatStatus: "ALIASED",
             compatS3ObjectId: rt.s3ObjectId,
@@ -936,19 +939,17 @@ export class OpenAIResponsesImgGenService extends OpenAIGPTImageService {
               facilitatingModel: mod,
               generatingModel: this.generatingModel,
               provider: "OPENAI",
-              ext: getIt.format,
-              height: getIt.height,
-              width: getIt.width,
+              ext: img.detail.type,
+              height: img.height,
+              width: img.width,
               isPartial: false,
               jobId: jobId ?? "",
               jobIndex: 0,
               kind: "FINAL",
-              mime: rt.contentType ?? this.getGenMime(getIt.format),
-              revisedPrompt:
-                "revised_prompt" in finalImgObj &&
-                typeof finalImgObj.revised_prompt === "string"
-                  ? finalImgObj.revised_prompt
-                  : null,
+              mime: specs.mime,
+              revisedPrompt: finalImgObj.revised_prompt
+                ? finalImgObj.revised_prompt
+                : null,
               seriesId: finalImgObj.id,
               seriesIndex: partialImgArr.length
             }
@@ -966,18 +967,16 @@ export class OpenAIResponsesImgGenService extends OpenAIGPTImageService {
             } = v;
             return {
               ...rest,
-              revisedPrompt:
-                finalImgObj &&
-                "revised_prompt" in finalImgObj &&
-                typeof finalImgObj.revised_prompt === "string"
-                  ? finalImgObj.revised_prompt
-                  : undefined,
+
+              revisedPrompt: finalImgObj?.revised_prompt
+                ? finalImgObj.revised_prompt
+                : undefined,
               generationGroupId
             };
           });
 
-          const height = getIt?.height ?? 0,
-            width = getIt?.width ?? 0;
+          const height = img.height,
+            width = img.width;
 
           for (const block of trackedBlocks) {
             roundTrack.push({
@@ -1000,7 +999,7 @@ export class OpenAIResponsesImgGenService extends OpenAIGPTImageService {
             topP,
             uploadDuration: imgFinal.uploadDuration,
             provider,
-            mime: `image/${getIt.format}`,
+            mime: specs.mime,
             userId,
             systemPrompt,
             usage,
@@ -1010,38 +1009,30 @@ export class OpenAIResponsesImgGenService extends OpenAIGPTImageService {
             imgGenEnabled: true,
             imgGenFields: {
               duration,
-              revisedPrompt:
-                "revised_prompt" in finalImgObj &&
-                typeof finalImgObj.revised_prompt === "string"
-                  ? finalImgObj.revised_prompt
-                  : undefined,
-              outputQuality:
-                "quality" in finalImgObj &&
-                typeof finalImgObj.quality === "string"
-                  ? finalImgObj.quality
-                  : undefined,
+              revisedPrompt: finalImgObj.revised_prompt
+                ? finalImgObj.revised_prompt
+                : undefined,
+              outputQuality: finalImgObj.quality
+                ? finalImgObj.quality
+                : undefined,
               actualCount: partialImgArr.length,
               outputAspectRatio: width / height,
-              outputFormat:
-                "output_format" in finalImgObj &&
-                typeof finalImgObj.output_format === "string"
-                  ? finalImgObj.output_format
-                  : outputFormat,
-              outputBackground:
-                "background" in finalImgObj &&
-                typeof finalImgObj.background === "string"
-                  ? finalImgObj.background
-                  : undefined,
+              outputFormat: finalImgObj.output_format
+                ? finalImgObj.output_format
+                : outputFormat,
+              outputBackground: finalImgObj.background
+                ? finalImgObj.background
+                : undefined,
               outputCompression: imgGenFields?.output_compression ?? undefined,
               seed: imgGenFields?.seed ?? undefined,
               partialImagesRequested:
                 imgGenFields?.output_partial_images ?? undefined,
               requestedCount: imgGenFields?.n ?? 1,
-              outputSize: getIt.byteSize?.toString(10) ?? "0",
-              outputMime: getIt.contentType ?? this.getGenMime(outputFormat),
+              outputSize: getSpecs.size.toString(10) ?? "0",
+              outputMime: specs.mime,
               outputWidth: width,
               outputHeight: height,
-              size: getIt.byteSize ?? 0,
+              size: getSpecs.size,
               partialImagesActual: partialImgArr.length,
               activeImage: imgFinal,
               partialImages: remapPartials,
@@ -1073,36 +1064,28 @@ export class OpenAIResponsesImgGenService extends OpenAIGPTImageService {
                 duration,
                 actualCount: partialImgArr.length,
                 outputAspectRatio: width / height,
-                outputSize: getIt.byteSize?.toString(10) ?? "0",
-                outputMime: this.getGenMime(outputFormat),
-                revisedPrompt:
-                  "revised_prompt" in finalImgObj &&
-                  typeof finalImgObj.revised_prompt === "string"
-                    ? finalImgObj.revised_prompt
-                    : undefined,
-                outputFormat:
-                  "output_format" in finalImgObj &&
-                  typeof finalImgObj.output_format === "string"
-                    ? finalImgObj.output_format
-                    : outputFormat,
+                outputSize: getSpecs.size.toString(10),
+                outputMime: specs.mime,
+                revisedPrompt: finalImgObj.revised_prompt
+                  ? finalImgObj.revised_prompt
+                  : undefined,
+                outputFormat: finalImgObj.output_format
+                  ? finalImgObj.output_format
+                  : outputFormat,
                 requestedCount: imgGenFields?.n,
 
                 partialImagesRequested: partialImgArr.length,
-                outputBackground:
-                  "background" in finalImgObj &&
-                  typeof finalImgObj.background === "string"
-                    ? finalImgObj.background
-                    : undefined,
+                outputBackground: finalImgObj.background
+                  ? finalImgObj.background
+                  : undefined,
                 outputCompression: imgGenFields?.output_compression,
                 seed: imgGenFields?.seed,
                 outputWidth: width,
-                outputQuality:
-                  "quality" in finalImgObj &&
-                  typeof finalImgObj.quality === "string"
-                    ? finalImgObj.quality
-                    : undefined,
+                outputQuality: finalImgObj?.quality
+                  ? finalImgObj.quality
+                  : undefined,
                 outputHeight: height,
-                size: getIt.byteSize ?? 0,
+                size: getSpecs.size,
                 partialImagesActual: partialImgArr.length,
                 partialImages: remapPartials,
                 activeImage: imgFinal,
@@ -1134,36 +1117,28 @@ export class OpenAIResponsesImgGenService extends OpenAIGPTImageService {
               duration,
               actualCount: partialImgArr.length,
               outputAspectRatio: width / height,
-              outputSize: getIt.byteSize?.toString(10) ?? "0",
-              outputMime: this.getGenMime(outputFormat),
-              revisedPrompt:
-                "revised_prompt" in finalImgObj &&
-                typeof finalImgObj.revised_prompt === "string"
-                  ? finalImgObj.revised_prompt
-                  : undefined,
-              outputFormat:
-                "output_format" in finalImgObj &&
-                typeof finalImgObj.output_format === "string"
-                  ? finalImgObj.output_format
-                  : outputFormat,
+              outputSize: getSpecs.size.toString(10),
+              outputMime: specs.mime,
+              revisedPrompt: finalImgObj.revised_prompt
+                ? finalImgObj.revised_prompt
+                : undefined,
+              outputFormat: finalImgObj.output_format
+                ? finalImgObj.output_format
+                : outputFormat,
               requestedCount: imgGenFields?.n,
 
               partialImagesRequested: partialImgArr.length,
-              outputBackground:
-                "background" in finalImgObj &&
-                typeof finalImgObj.background === "string"
-                  ? finalImgObj.background
-                  : undefined,
+              outputBackground: finalImgObj.background
+                ? finalImgObj.background
+                : undefined,
               outputCompression: imgGenFields?.output_compression,
               seed: imgGenFields?.seed,
               outputWidth: width,
-              outputQuality:
-                "quality" in finalImgObj &&
-                typeof finalImgObj.quality === "string"
-                  ? finalImgObj.quality
-                  : undefined,
+              outputQuality: finalImgObj?.quality
+                ? finalImgObj.quality
+                : undefined,
               outputHeight: height,
-              size: getIt.byteSize ?? 0,
+              size: getSpecs.size,
               partialImagesActual: partialImgArr.length,
               partialImages: remapPartials,
               activeImage: imgFinal,

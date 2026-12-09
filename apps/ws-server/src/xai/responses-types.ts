@@ -1,10 +1,8 @@
-import type { S3FinalizePayload } from "@/types/index.ts";
 import type { xAIResponses } from "@/xai/event-types.ts";
 import type {
   GrokProviderChatRequestEntity,
   GrokReasoningModel
 } from "@/xai/types.ts";
-import type { ExpandedImgSpecs } from "@d0paminedriven/fs";
 import type { $Enums } from "@slipstream/db/node/generated/client";
 import type {
   CanonicalToolDefinition,
@@ -621,23 +619,3 @@ export type FunctionCallOutput<T = string | object> = {
   output: T;
 };
 
-export type InlinePostImageUploadProps = {
-  specs: ExpandedImgSpecs;
-  s3RTHelper: S3FinalizePayload;
-  userId: string;
-  filename: string;
-  format: string;
-  mime: string;
-  cdnUrl: string;
-  generatingModel: string;
-  facilitatingModel: string;
-  provider: $Enums.Provider;
-  conversationId: string;
-  seriesOrdinal: number;
-  seriesId: string;
-  revisedPrompt: string;
-  kind: $Enums.ImageGenOutputKind;
-  uploadDuration: number;
-  s3LastModified: Date;
-  size: number;
-};

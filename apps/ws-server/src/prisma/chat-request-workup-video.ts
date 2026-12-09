@@ -1,7 +1,6 @@
 import type { PrismaDbService } from "@slipstream/db/factory";
-import type { ProviderRosters } from "@slipstream/types";
 import type { VideoGenValidation } from "@slipstream/video-gen";
-import {
+import type {
   MessageBlockCreateNestedManyWithoutMessageInput,
   MessageUpdateManyWithoutConversationNestedInput
 } from "@slipstream/db/node/generated/models";
@@ -21,10 +20,9 @@ export class PrismaChatRequestWorkupVideoService extends PrismaAttachmentService
     extractor: ExtractService,
     logger: LoggerService,
     videoGen: VideoGenValidation,
-    roster: ProviderRosters,
     isProd: boolean
   ) {
-    super(prisma, extractor, logger, videoGen, roster, isProd);
+    super(prisma, extractor, logger, videoGen, isProd);
   }
 
   protected async createWithAttachmentsWithVideoGen({

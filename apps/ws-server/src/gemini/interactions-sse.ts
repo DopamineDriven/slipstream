@@ -5,7 +5,6 @@ import type { ConversationMemoryVectorService } from "@/memory/vector-store.ts";
 import type { PrismaService } from "@/prisma/index.ts";
 import type { FileSearchToolInput } from "@/store/types.ts";
 import type { UserStoreVectorService } from "@/store/vector-store.ts";
-import type { ExpandedImgSpecs } from "@d0paminedriven/fs";
 import type { Interactions } from "@google/genai";
 import { GeminiInteractionsService } from "@/gemini/interactions.ts";
 import type { $Enums } from "@slipstream/db/node/generated/client";
@@ -1033,69 +1032,44 @@ export class GeminiInteractionsSseService extends GeminiInteractionsService {
 
       const audioFinal = {
         seriesId,
-        assetType: "AUDIO",allBlocksDeletedAt: null,ordinal: 0,
-        compatFilename: filename,
-        compatSize: audioBuffer.byteLength,
-        conversationId,
-        originalAudio: {
-          // AudioMetadata.format is the extension, not the mime
-          format: specs.format,
-          // AudioMetadata.duration is milliseconds; decoded frames win over
-          // the header walk when the stream decoded
-          duration:
-            (waveform ? Math.round(waveform.durationSec * 1000) : null) ??
-            specs.durationMs ??
-            0,
-          bitrate: specs.bitrateKbps,
-          sampleRate: specs.sampleRate ?? waveform?.sampleRate ?? 0,
-          channels: specs.channels ?? waveform?.channelCount ?? 1,
-          codec: specs.codec,
-          title: specs.title,
-          artist: specs.artist,
-          album: specs.album,
-          year: specs.year,
-          genre: specs.genre,
-          waveformPeaks: this.prisma.extractor.waveformPeaksColumn(waveform)
+        assetType: "AUDIO",
+        ordinal: 0,
+        attBlock: {
+          bucket: rt.bucket,
+          cacheControl: rt.cacheControl ?? null,
+          cdnUrl: rt.cdnUrl,
+          checksum: rt.checksum?.value ?? null,
+          checksumAlgo: rt.checksum?.algo ?? "CRC32",
+          contentDisposition: rt.contentDisposition ?? null,
+          deletedAt: null,
+          etag: rt.etag ?? null,
+          ext,
+          filename: filename,
+          height: null,
+          width: null,
+          key: rt.key,
+          kind: "ORIGINAL",
+          mime,
+          readyAt: new Date(Date.now()),
+          region: "us-east-1",
+          s3LastModified: rt.lastModified ? new Date(rt.lastModified) : null,
+          s3ObjectId: rt.s3ObjectId,
+          size: rt.size ?? audioBuffer.byteLength,
+          sourceUrl: "buffer",
+          uploadDuration: duration,
+          versionId: rt.versionId
         },
+
+        parentAttachmentId: null,
+        rootAttachmentId: null,
+        videoGenOutput: null,
+        conversationId,
         uploadMethod: "GENERATED",
-        draftId: null,
-        batchId: null,
-        s3ObjectId: rt.s3ObjectId,
         userId,
         origin: "GENERATED",
         status: "READY",
-        size: audioBuffer.byteLength,
-        compatKey: rt.key,
         compatStatus: "ALIASED",
-        compatCdnUrl: rt.cdnUrl,
-        compatReadyAt: new Date(Date.now()),
-        compatVersionId: rt.versionId,
-        compatS3ObjectId: rt.s3ObjectId,
-        compatMime: mime,
-        compatExt: ext,
-        uploadDuration: uploadtDelta,
-        cdnUrl: rt.cdnUrl,
-        publicUrl: rt.publicUrl,
-        sourceUrl: "buffer",
-        thumbnailKey: null,
-        bucket: rt.bucket,
-        key: rt.key,
-        versionId: rt.versionId,
-        region: "us-east-1",
-        cacheControl: rt.cacheControl ?? null,
-        contentDisposition: rt.contentDisposition ?? null,
-        contentEncoding: null,
-        expiresAt: rt.expires,
-        filename,
-        ext,
-        mime,
-        etag: rt.etag ?? null,
-        checksumAlgo: rt.checksum?.algo ?? "CRC32",
-        checksumSha256: rt.checksum?.value ?? null,
-        storageClass: rt.storageClass ?? null,
-        sseAlgorithm: null,
-        sseKmsKeyId: null,
-        s3LastModified: rt?.lastModified ? new Date(rt.lastModified) : null,
+
         audio: {
           // AudioMetadata.format is the extension, not the mime
           format: specs.format,
@@ -1110,6 +1084,7 @@ export class GeminiInteractionsSseService extends GeminiInteractionsService {
           channels: specs.channels ?? waveform?.channelCount ?? 1,
           codec: specs.codec,
           title: specs.title,
+          cdnUrl: rt.cdnUrl,
           artist: specs.artist,
           album: specs.album,
           year: specs.year,
@@ -1118,7 +1093,7 @@ export class GeminiInteractionsSseService extends GeminiInteractionsService {
         },
         audioGenOutput: jobId
           ? {
-              jobId,
+              jobId: jobId,
               mime,
               ext,
               kind: "FINAL",
@@ -1274,11 +1249,17 @@ export class GeminiInteractionsSseService extends GeminiInteractionsService {
       const duration = performance.now() - tInitial;
 
       const b64 = Buffer.from(finalImg.data, "base64");
-      const getIt = (await this.prisma.extractor.extractRemote(
-        b64,
-        4096 * 48
-      )) as ExpandedImgSpecs;
-      const format = getIt.format;
+      const getSpecs = (await this.prisma.extractor.specsRaw(
+      new Uint8Array(b64)
+      ));
+
+      if (!getSpecs.ok || getSpecs.specs.facts.type !=="image") throw new Error("error with image buffer in handleGeminiInteractionsRequest");
+      const getIt = getSpecs.specs.facts.image;
+      const specs = getSpecs.specs;
+      const size = getSpecs.size;
+      const mime = specs.mime;
+      const ext = specs.ext;
+      const format = ext;
       const filename = seriesId
         .concat("-")
         .concat((geminiDataArr?.length - 1).toString())
@@ -1287,10 +1268,10 @@ export class GeminiInteractionsSseService extends GeminiInteractionsService {
       uploadtInitial = performance.now();
 
       const rt = await this.s3.uploadGenerated(b64, this.prisma.isProd, {
-        contentType: finalImg.mimeType,
+        contentType: mime,
         filename: filename,
         userId,
-        size: getIt.byteSize,
+        size,
         conversationId,
         origin: "GENERATED"
       });
@@ -1299,7 +1280,7 @@ export class GeminiInteractionsSseService extends GeminiInteractionsService {
 
       const generationGroupId = seriesId;
 
-      const imgMeta = this.prisma.handleAssetMetadata(getIt).img;
+
       const height = getIt?.height ?? 0,
         width = getIt?.width ?? 0;
       const imgFinal = {
@@ -1314,9 +1295,9 @@ export class GeminiInteractionsSseService extends GeminiInteractionsService {
         versionId: rt.versionId,
         s3ObjectId: rt.s3ObjectId,
         filename,
-        ext: getIt.format,
+        ext,
         etag: rt.etag ?? null,
-        size: getIt.byteSize ?? rt.size ?? null,
+        size,
         s3LastModified: rt?.lastModified ? new Date(rt.lastModified) : null,
         contentDisposition: rt.contentDisposition ?? null,
         cacheControl: rt.cacheControl ?? null,
@@ -1325,30 +1306,29 @@ export class GeminiInteractionsSseService extends GeminiInteractionsService {
         storageClass: rt.storageClass ?? null,
         generationGroupId,
         image: {
-          ...imgMeta,
+          ...getIt,
+          cdnUrl: rt.cdnUrl,
           width: getIt.width,
           height: getIt.height,
-          animated: getIt.animated,
+          isAnimated: getIt.animated,
           colorModel:
-            getIt.colorModel === "grayscale-alpha"
-              ? "grayscale_alpha"
-              : getIt.colorModel,
+            getIt.colorModel,
           aspectRatio: getIt.width / getIt.height,
-          cameraMake: null,
-          cameraModel: null,
+          cameraMake: getIt.cameraMake,
+          cameraModel: getIt.cameraModel,
           colorSpace: getIt.colorSpace,
           dominantColorHex: null,
           exifDateTimeOriginal: getIt.exifDateTimeOriginal
             ? new Date(getIt.exifDateTimeOriginal)
             : null,
           frames: getIt.frames,
-          gpsLat: null,
-          gpsLon: null,
+          gpsLat: getIt.gpsLat,
+          gpsLon: getIt.gpsLon,
           hasAlpha: getIt.hasAlpha,
           iccProfile: getIt.iccProfile,
-          lensModel: null,
+          lensModel: getIt.lensModel,
           orientation: getIt.orientation,
-          format: imgMeta?.format ?? "jpeg"
+          format: ext
         },
         document: null,
         uploadDuration: uploadtDelta,
@@ -1362,7 +1342,7 @@ export class GeminiInteractionsSseService extends GeminiInteractionsService {
         region: "us-east-1",
         batchId: null,
         compatCdnUrl: rt.cdnUrl,
-        compatExt: rt.extension ?? getIt.format,
+        compatExt: ext,
         compatKey: rt.key,
         compatMime: finalImg.mimeType,
         compatReadyAt: null,
@@ -1387,14 +1367,14 @@ export class GeminiInteractionsSseService extends GeminiInteractionsService {
           facilitatingModel: model,
           generatingModel: model,
           provider: "GEMINI",
-          ext: getIt.format,
+          ext,
           height: getIt.height,
           width: getIt.width,
           isPartial: false,
           jobId: jobId ?? "",
           jobIndex: 0,
           kind: "FINAL",
-          mime: finalImg.mimeType,
+          mime: finalImg.mimeType ?? mime,
           revisedPrompt: null,
           seriesId: seriesId.concat(`-${geminiDataArr.length - 1}`),
           seriesIndex: geminiDataArr.length - 1
@@ -1405,7 +1385,7 @@ export class GeminiInteractionsSseService extends GeminiInteractionsService {
         chunk: geminiAgg,
         conversationId,
         done: true,
-        mime: finalImg.mimeType,
+        mime: finalImg.mimeType ?? mime,
         jobId,
         uploadDuration: duration,
         usage,
@@ -1422,7 +1402,7 @@ export class GeminiInteractionsSseService extends GeminiInteractionsService {
           outputMime: finalImg.mimeType,
           outputHeight: height,
           outputQuality: undefined,
-          outputSize: getIt.byteSize?.toString(),
+          outputSize: size.toString(10),
           outputWidth: width,
           partialImages: undefined,
           partialImagesActual: 0,
@@ -1430,7 +1410,7 @@ export class GeminiInteractionsSseService extends GeminiInteractionsService {
           requestedCount: imgGenFields?.n,
           revisedPrompt: undefined,
           seed: imgGenFields?.seed,
-          size: getIt.byteSize
+          size
         },
         title,
         provider,
@@ -1468,10 +1448,10 @@ export class GeminiInteractionsSseService extends GeminiInteractionsService {
             outputBackground: undefined,
             outputCompression: undefined,
             outputFormat: "png",
-            outputMime: finalImg.mimeType,
+            outputMime: finalImg.mimeType ?? mime,
             outputHeight: height,
             outputQuality: undefined,
-            outputSize: getIt.byteSize?.toString(),
+            outputSize: size.toString(10),
             outputWidth: width,
             partialImages: undefined,
             partialImagesActual: 0,
@@ -1479,7 +1459,7 @@ export class GeminiInteractionsSseService extends GeminiInteractionsService {
             requestedCount: imgGenFields?.n,
             revisedPrompt: undefined,
             seed: imgGenFields?.seed,
-            size: getIt.byteSize
+            size
           },
           title,
           provider,
@@ -1520,7 +1500,7 @@ export class GeminiInteractionsSseService extends GeminiInteractionsService {
           outputMime: finalImg.mimeType,
           outputHeight: height,
           outputQuality: undefined,
-          outputSize: getIt.byteSize?.toString(),
+          outputSize: size.toString(10),
           outputWidth: width,
           partialImages: undefined,
           partialImagesActual: 0,
@@ -1528,7 +1508,7 @@ export class GeminiInteractionsSseService extends GeminiInteractionsService {
           requestedCount: imgGenFields?.n,
           revisedPrompt: undefined,
           seed: imgGenFields?.seed,
-          size: getIt.byteSize
+          size
         },
         title,
         provider,

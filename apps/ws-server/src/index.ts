@@ -88,19 +88,9 @@ async function exe() {
 
     const { VideoGenValidation } = await import("@slipstream/video-gen");
 
-    const { ProviderRosters } = await import("@slipstream/types");
-
     const videoGen = new VideoGenValidation();
-    const roster = new ProviderRosters();
 
-    const prisma = new PrismaService(
-      db,
-      extract,
-      logger,
-      videoGen,
-      roster,
-      isProd
-    );
+    const prisma = new PrismaService(db, extract, logger, videoGen, isProd);
 
     const port = cfg.PORT ? Number.parseInt(cfg.PORT) : 4000;
 
@@ -568,7 +558,7 @@ async function exe() {
     else throw new Error(`something went wrong...`);
   }
 }
-// oxlint-disable-next-line
+
 exe();
 
 declare module "ws" {

@@ -14,7 +14,6 @@ import type {
   GrokImgGenModels,
   GrokQualityAnd2Resolution,
   GrokResolutionBase,
-  ImagenOutputSize,
   MetaImgGenModels,
   MetaImgSize,
   NanoBanana2OutputAR,
@@ -24,6 +23,7 @@ import type {
   OpenAIImgGenModels,
   Provider
 } from "@slipstream/types";
+import { ProviderRosters } from "@slipstream/types";
 
 export type AllPureImgGenModelsUnion =
   | OpenAIImgGenModels
@@ -48,6 +48,7 @@ export type OutputQualityRT =
   | OpenAIGptImage2Point5Quality
   | GrokQualityAnd2Resolution
   | GeminiImageQuality["gemini-3.1-flash-image-preview"]
+  | GeminiImageQuality["gemini-nano-banana-3"]
   | undefined;
 
 export type OutputSizeRT =
@@ -63,12 +64,14 @@ export type ModelToAspectRatioOpts<T extends AllModelsUnion> =
         : T extends "grok-imagine-image-2.0" | GrokImgGenFacilitatingModels
           ? GrokImagine2ARUnion
           : T extends
+                | "gemini-nano-banana-3"
                 | "gemini-3.1-flash-image-preview"
                 | "gemini-3.1-flash-lite-image"
                 | "gemini-nano-banana-2.1"
             ? NanoBanana2OutputAR
             : T extends Exclude<
                   GeminiImgGenModels,
+                  | "gemini-nano-banana-3"
                   | "gemini-nano-banana-2.1"
                   | "gemini-3.1-flash-image-preview"
                   | "gemini-3.1-flash-lite-image"
@@ -95,13 +98,15 @@ export type ModelToQuality<T extends AllModelsUnion> =
                 ? GeminiImageQuality[T]
                 : T extends "gemini-3.1-flash-lite-image"
                   ? GeminiImageQuality[T]
-                  : T extends
-                        | "gemini-nano-banana-2.1"
-                        | "gemini-3-pro-image-preview"
-                        | "deep-research-max-preview-04-2026"
-                        | "deep-research-preview-04-2026"
-                    ? GeminiImageQuality[T]
-                    : undefined;
+                  : T extends "gemini-nano-banana-3"
+                    ? GoogleImgSizeQualityOpts["quality"][T]
+                    : T extends
+                          | "gemini-nano-banana-2.1"
+                          | "gemini-3-pro-image-preview"
+                          | "deep-research-max-preview-04-2026"
+                          | "deep-research-preview-04-2026"
+                      ? GeminiImageQuality[T]
+                      : undefined;
 export type GPTImage2dot6 = "gpt-image-2.6-sunburst" | "gpt-image-2.6-flare";
 export type ModelToOutputFormatOpts<Q extends AllModelsUnion> =
   Q extends GPTImage2dot6
@@ -125,7 +130,7 @@ export type ModelToOutputFormatOptsProps<Q extends AllModelsUnion> = {
 export type ModelToQualityOptsProps<T extends AllModelsUnion> = {
   output_quality: ModelToQuality<T>;
 };
-export class ProviderValidation {
+export class ProviderValidation extends ProviderRosters {
   public grokImgGenCapable(m: string) {
     return (
       this.grokImagineImgGenModel(m) || this.grokFacilitatingImgGenModel(m)
@@ -133,15 +138,15 @@ export class ProviderValidation {
   }
 
   public grokImagineImgGenModel(m: string) {
-    return m === "grok-imagine-image" || m === "grok-imagine-image-2.0";
+    return this.filterForGrokImgModel(m);
   }
 
   public grokFacilitatingImgGenModel(model: string) {
-    return model === "grok-4.7" || model === "grok-4.6";
+    return this.filterForGrokImgGenFacilitatingModel(model);
   }
 
   public metaImgGenCapable(m: string) {
-    return m === "muse-image-1.0";
+    return this.filterForMetaImgGenModel(m)
   }
 
   public gptImg2Model(m: string) {
@@ -163,21 +168,7 @@ export class ProviderValidation {
     );
   }
   public isPureImageGenModel(m: string) {
-    return (
-      m === "muse-image-1.0" ||
-      m === "grok-imagine-image-2.0" ||
-      m === "grok-imagine-image" ||
-      m === "gpt-image-2.5-sunburst" ||
-      m === "gpt-image-2.5-flare" ||
-      m === "gpt-image-2" ||
-      m === "gpt-image-2.6-flare" ||
-      m === "gpt-image-2.6-sunburst" ||
-      m === "gemini-nano-banana-2.1" ||
-      m === "gemini-2.5-flash-image" ||
-      m === "gemini-3-pro-image-preview" ||
-      m === "gemini-3.1-flash-image-preview" ||
-      m === "gemini-3.1-flash-lite-image"
-    );
+      return this.filterForGeminiImgModels(m) || this.filterForOpenAIImgModel(m) || this.filterForMetaImgGenModel(m) || this.filterForGrokImgModel(m)
   }
 
   public isPureImageGenModelHistoric(m: string) {
@@ -212,6 +203,7 @@ export class ProviderValidation {
       "gpt-image-2": "GPT-Image-2",
       "dall-e-3": "DALL·E 3",
       "dall-e-2": "DALL·E 2",
+      "gemini-nano-banana-3": "Nano Banana 3",
       "gemini-nano-banana-2.1": "Nano Banana 2.1",
       "gemini-3.1-flash-image-preview": "Nano Banana 2",
       "gemini-3.1-flash-lite-image": "Nano Banana 2 Lite",
@@ -221,43 +213,11 @@ export class ProviderValidation {
   }
 
   public openAIFacilitatingImgGenModel(s: string) {
-    return (
-      s === "gpt-6.2-astra" ||
-      s === "gpt-6.2-astra-healthcare" ||
-      s === "gpt-6.2-sol" ||
-      s === "gpt-6.2-sol-healthcare" ||
-      s === "gpt-6.1-sol" ||
-      s === "gpt-6.1-sol-healthcare" ||
-      s === "gpt-6.1-terra" ||
-      s === "gpt-6-astra" ||
-      s === "gpt-6-astra-healthcare" ||
-      s === "gpt-6-sol" ||
-      s === "gpt-6-luna" ||
-      s === "gpt-5.6-sol" ||
-      s === "gpt-5.6-terra" ||
-      s === "gpt-5.6-luna" ||
-      s === "gpt-5.5" ||
-      s === "gpt-5.5-pro" ||
-      s === "gpt-5.4" ||
-      s === "gpt-5.4-pro" ||
-      s === "gpt-5.4-mini" ||
-      s === "gpt-5.4-nano" ||
-      s === "gpt-5.2" ||
-      s === "gpt-5.2-pro" ||
-      s === "gpt-5.1" ||
-      s === "gpt-5" ||
-      s === "gpt-5-pro" ||
-      s === "gpt-5-mini" ||
-      s === "gpt-5-nano" ||
-      s === "gpt-4.1" ||
-      s === "gpt-4.1-mini" ||
-      s === "gpt-4o" ||
-      s === "gpt-4o-mini"
-    );
+    return this.filterForOpenAIImgFacilitatingModel(s);
   }
   public openAIImgGenCapable(model: string) {
     return (
-      this.openAIFacilitatingImgGenModel(model) || this.openAIGptImgModel(model)
+      this.filterForOpenAIImgFacilitatingModel(model) || this.filterForOpenAIImgModel(model)
     );
   }
   public geminiNanoBananaTwoLite(m: string) {
@@ -279,6 +239,7 @@ export class ProviderValidation {
 
   public geminiNanoBananasModel(m: string) {
     return (
+      m === "gemini-nano-banana-3" ||
       this.geminiNanoBananaTwoLite(m) ||
       this.geminiDeepResearchModel(m) ||
       this.geminiNanoBananaTwo(m) ||
@@ -315,15 +276,10 @@ export class ProviderValidation {
   public isPureImgGenModel<const V extends AllModelsUnion = AllModelsUnion>(
     model = "gpt-6.1-sol" as V
   ) {
-    if (!this.imgGenCapableModel(model)) {
+    if (!this.isPureImageGenModel(model)) {
       return false;
     } else {
-      if (
-        model === "deep-research-max-preview-04-2026" ||
-        model === "deep-research-preview-04-2026"
-      )
-        return false;
-      else return true;
+        return true;
     }
   }
 
@@ -385,7 +341,9 @@ export class ProviderValidation {
     return format === "image/png" || format === "image/jpeg";
   }
   public isValidOpenAIOutputFormat(f: string) {
-    return f === "png" || f === "jpeg" || f === "webp" || f==="gif" || f==="svg";
+    return (
+      f === "png" || f === "jpeg" || f === "webp" || f === "gif" || f === "svg"
+    );
   }
   public isValidOpenAIBg(b: string) {
     return b === "auto" || b === "transparent" || b === "opaque";
@@ -546,7 +504,7 @@ export class ProviderValidation {
   }
 
   public geminiAspectRatio(
-    m: "gemini-3.1-flash-image-preview" | "gemini-nano-banana-2.1",
+    m: "gemini-3.1-flash-image-preview" | "gemini-nano-banana-2.1" | "gemini-nano-banana-3",
     data?: { output_size: NanoBanana2OutputAR }
   ): NanoBanana2OutputAR | undefined;
 
@@ -562,14 +520,13 @@ export class ProviderValidation {
   public geminiAspectRatio(
     m: GeminiImgGenModels,
     data?: {
-      output_size:
-        BaseNanoBananaOutputAR | NanoBanana2OutputAR | ImagenOutputSize;
+      output_size: BaseNanoBananaOutputAR | NanoBanana2OutputAR;
     }
   ) {
     if (!data?.output_size) return;
     if (this.geminiNanoBananasModel(m)) {
       if (
-        (m === "gemini-nano-banana-2.1" ||
+        (m==="gemini-nano-banana-3" || m === "gemini-nano-banana-2.1" ||
           m === "gemini-3.1-flash-image-preview" ||
           m === "gemini-3.1-flash-lite-image") &&
         this.isValidNanoBananaGenTwoAR(data.output_size)
@@ -596,6 +553,10 @@ export class ProviderValidation {
 
   public isValidNanoBananaProAndTwoOutputQuality(q: string) {
     return this.isValidImagenOutputQuality(q) || q === "4K";
+  }
+
+  public isValidNanoBanana3OutputQuality(q: string){
+    return this.isValidNanoBananaProAndTwoOutputQuality(q) || q==="8K"
   }
 
   public isValidNanoBananaTwoOutputQuality(q: string) {
@@ -647,6 +608,7 @@ export class ProviderValidation {
       AllModelsUnion,
       Exclude<
         AllModelsUnion,
+        | "gemini-nano-banana-3"
         | "gemini-nano-banana-2.1"
         | "gemini-3-pro-image-preview"
         | "deep-research-preview-04-2026"
@@ -655,6 +617,13 @@ export class ProviderValidation {
     >,
     data?: { output_quality: "1K" | "2K" | "4K" }
   ): "1K" | "2K" | "4K";
+    public handleImgGenOutputQuality(
+    model: Exclude<
+      AllModelsUnion,
+      Exclude<AllModelsUnion, "gemini-nano-banana-3">
+    >,
+    data?: { output_quality: "1K" | "2K" | "4K"| "8K" }
+  ): "1K" | "2K" | "4K" | "8K";
   public handleImgGenOutputQuality(
     model: Exclude<
       AllModelsUnion,
@@ -681,7 +650,7 @@ export class ProviderValidation {
       AllModelsUnion,
       Exclude<
         AllModelsUnion,
-        "gpt-image-1" | "gpt-image-1-mini" | "gpt-image-1.5" | "gpt-image-2"
+        "gpt-image-2"
       >
     >,
     data?: { output_quality: "high" | "medium" | "low" | "auto" }
@@ -693,7 +662,7 @@ export class ProviderValidation {
         AllModelsUnion,
         Exclude<
           OpenAIImgCapableModels,
-          "gpt-image-1" | "gpt-image-1-mini" | "gpt-image-1.5" | "gpt-image-2"
+          "gpt-image-2"
         >
       >
     >,
@@ -714,7 +683,10 @@ export class ProviderValidation {
     const q = data?.output_quality;
     const m = model;
     if (this.geminiNanoBananasModel(m) && m !== "gemini-2.5-flash-image") {
-      if (
+      if (m==="gemini-nano-banana-3" && q && this.isValidNanoBanana3OutputQuality(q)) {
+        return q;
+      }
+      else if (
         m === "gemini-nano-banana-2.1" &&
         q &&
         this.isValidNanoBananaProAndTwoOutputQuality(q)
@@ -766,7 +738,7 @@ export class ProviderValidation {
   public fallbackImgGenModelByProvider(provider: Provider) {
     switch (provider) {
       case "gemini": {
-        return "gemini-nano-banana-2.1" satisfies AllModelsUnion;
+        return "gemini-nano-banana-3" satisfies AllModelsUnion;
       }
       case "grok": {
         return "grok-imagine-image-2.0" satisfies AllModelsUnion;
@@ -907,20 +879,17 @@ export class ProviderValidation {
     data?: { partialImagesRequested?: number }
   ) {
     if (this.openAIImgGenCapable(model)) {
-      if (data?.partialImagesRequested) {
-        if (
-          data.partialImagesRequested >= 0 &&
-          data.partialImagesRequested <= 3
-        ) {
-          return data.partialImagesRequested;
-        }
-        if (data.partialImagesRequested > 3) {
-          return 3;
-        }
-        if (data.partialImagesRequested <= 0) {
-          return 0;
-        }
-      } else return 0;
+      const requested = data?.partialImagesRequested;
+      if (typeof requested !== "number" || Number.isNaN(requested)) {
+        return undefined;
+      }
+      if (requested > 3) {
+        return 3;
+      }
+      if (requested <= 0) {
+        return 0;
+      }
+      return requested;
     }
   }
 
@@ -951,7 +920,8 @@ export class ProviderValidation {
         } else return "auto" as const;
       }
     } else if (this.geminiImgGenCapable(m)) {
-      if (
+
+      if (m==="gemini-nano-banana-3" ||
         m === "gemini-nano-banana-2.1" ||
         m === "gemini-3.1-flash-image-preview" ||
         m === "gemini-3.1-flash-lite-image"

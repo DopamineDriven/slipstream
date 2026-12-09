@@ -1,8 +1,9 @@
 import type { PrismaDbService } from "@slipstream/db/factory";
 import type { $Enums } from "@slipstream/db/node/generated/client";
 import type {
+  AttachmentBlockSingleton,
+  AttachmentSingleton,
   ConversationMemoryStoreSingleton,
-  ProviderRosters,
   Rm
 } from "@slipstream/types";
 import type { VideoGenValidation } from "@slipstream/video-gen";
@@ -52,10 +53,9 @@ export class PrismaConversationMemoryService extends PrismaConvoHydrationService
     extractor: ExtractService,
     logger: LoggerService,
     videoGen: VideoGenValidation,
-    roster: ProviderRosters,
     isProd: boolean
   ) {
-    super(prisma, extractor, logger, videoGen, roster, isProd);
+    super(prisma, extractor, logger, videoGen, isProd);
   }
 
   // ── BigInt Normalization ─────────────────────────────────────────────
@@ -438,13 +438,9 @@ export class PrismaConversationMemoryService extends PrismaConvoHydrationService
       where: { id: { in: attachmentIds } },
       select: {
         id: true,
-        cdnUrl: true,
-        compatCdnUrl: true,
-        mime: true,
-        compatMime: true,
         compatStatus: true,
         assetType: true,
-        filename: true
+        attBlocks: { select: { kind: true, cdnUrl: true, mime: true } }
       }
     });
   }
@@ -548,7 +544,7 @@ export class PrismaConversationMemoryService extends PrismaConvoHydrationService
     ordinalStart: number,
     ordinalEndExclusive: number
   ) {
-    return await this.prismaClient.message.findMany({
+    const messages = await this.prismaClient.message.findMany({
       where: {
         conversationId,
         ordinal: { gte: ordinalStart, lt: ordinalEndExclusive }
@@ -556,21 +552,33 @@ export class PrismaConversationMemoryService extends PrismaConvoHydrationService
       orderBy: { ordinal: "asc" },
       include: {
         messageBlocks: { orderBy: { ordinal: "asc" } },
-        attachments: {
-          include: {
-            image: true,
-            document: true,video: true,
-            videoGenOutput: true,
-            originalDocument: true,
-            originalAudio: true,
-            originalImage: true,
-            originalVideo:true,
-            audio: true,
-            imageGenOutput: true,
-            audioGenOutput: true
-          }
-        }
+        attachments: { include: { ...this.attachmentInclude } }
       }
+    });
+    return messages.map(m => {
+      const attachments = m.attachments.map(v => {
+        const attBlocks = v.attBlocks.map(tt => {
+          return {
+            ...tt,
+            size: tt.size ? Number(tt.size) : null,
+            video: tt.video
+              ? { ...tt.video, poster: tt.video.poster ?? undefined }
+              : undefined,
+            audio: tt.audio
+              ? { ...tt.audio, poster: tt.audio.poster ?? undefined }
+              : undefined,
+            image: tt.image ?? undefined,
+            document: tt.document ?? undefined
+          };
+        }) satisfies AttachmentBlockSingleton<true>[];
+        return {
+          ...v,
+          attBlocks,
+          inlineImageGenOutput: v.inlineImageGenOutput ?? undefined,
+          messageBlock: v.messageBlock ?? undefined
+        } satisfies AttachmentSingleton<true>;
+      });
+      return { ...m, attachments };
     });
   }
 

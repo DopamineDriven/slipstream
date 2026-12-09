@@ -84,25 +84,10 @@ export class AlibabaMemoryService extends AlibabaWorkupService {
           if (msg.attachments && msg.attachments.length > 0) {
             for (const att of msg.attachments) {
               if (att.messageBlock) continue;
-              const {
-                cdnUrl,
-                mime: ogMime,
-                compatStatus,
-                compatCdnUrl,
-                compatMime,
-                assetType
-              } = att;
-              const url = compatStatus === "ACTIVE" ? compatCdnUrl : cdnUrl;
-              const mime = compatStatus === "ACTIVE" ? compatMime : ogMime;
-
-              if (url && mime) {
-                const [filename, ext] = this.prisma.filenameToHexExtTuple(
-                  url,
-                  compatStatus,
-                  false
-                );
-                const name = `${filename}.${ext}`;
-
+              const { cdnUrl, assetType, mime, name } =
+                this.prisma.attBlockConvoHistory(att);
+              const url = cdnUrl;
+              if (mime) {
                 if (assetType === "IMAGE") {
                   if (isFreshContext && isCurrentUserMsg) {
                     content.push({
@@ -156,25 +141,10 @@ export class AlibabaMemoryService extends AlibabaWorkupService {
           if (msg.attachments && msg.attachments.length > 0) {
             for (const att of msg.attachments) {
               if (att.messageBlock) continue;
-              const {
-                cdnUrl,
-                mime: ogMime,
-                compatStatus,
-                assetType,
-                compatCdnUrl,
-                compatMime
-              } = att;
-              const url = compatStatus === "ACTIVE" ? compatCdnUrl : cdnUrl;
-              const mime = compatStatus === "ACTIVE" ? compatMime : ogMime;
-
-              if (url && mime) {
-                const [filename, ext] = this.prisma.filenameToHexExtTuple(
-                  url,
-                  att.compatStatus,
-                  false
-                );
-                const name = `${filename}.${ext}`;
-
+              const { cdnUrl, assetType, mime, name } =
+                this.prisma.attBlockConvoHistory(att);
+              const url = cdnUrl;
+              if (mime) {
                 if (assetType === "IMAGE") {
                   textParts.push(`${modelIdentifier}\n![${name}](${url})`);
                 } else {

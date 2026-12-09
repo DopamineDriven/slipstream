@@ -1,5 +1,4 @@
 import { PrismaDbService } from "@slipstream/db/factory";
-import { ProviderRosters } from "@slipstream/types";
 import { VideoGenValidation } from "@slipstream/video-gen";
 import { AudioService } from "@d0paminedriven/audiodown";
 import { VideoService } from "@d0paminedriven/videodown";
@@ -90,15 +89,7 @@ async function dryRun(
     idleTimeoutMs: 30000
   });
   const videoGen = new VideoGenValidation();
-  const roster = new ProviderRosters();
-  const prisma = new PrismaService(
-    db,
-    extract,
-    logger,
-    videoGen,
-    roster,
-    isProd
-  );
+  const prisma = new PrismaService(db, extract, logger, videoGen, isProd);
   const voyage = new VoyageEmbeddingService(voyageApiKey);
   const workup = new ConversationMemoryWorkupService(logger, voyage, prisma);
 

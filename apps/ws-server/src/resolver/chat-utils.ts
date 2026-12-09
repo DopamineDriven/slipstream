@@ -124,23 +124,11 @@ export class ResolverChatUtilsService extends ResolverAssetCompleteService {
     if (msgs?.attachments) {
       for (const t of msgs.attachments) {
         if (typeof t !== "undefined") {
-          const {
-            mime,
-            compatMime,
-            compatCdnUrl,
-            compatStatus,
-            cdnUrl,
-            assetType
-          } = t;
-          if (compatStatus != null && cdnUrl != null && mime != null) {
-            const file_url =
-              compatStatus === "ACTIVE" && compatCdnUrl != null
-                ? compatCdnUrl
-                : cdnUrl;
-            const mimeType =
-              compatStatus === "ACTIVE" && compatMime != null
-                ? compatMime
-                : mime;
+          const { mime, assetType, cdnUrl } =
+            this.wsServer.prisma.attBlockConvoHistory(t);
+          if (mime != null) {
+            const file_url = cdnUrl;
+            const mimeType = mime;
             if (mimeType === "application/pdf" && assetType === "DOCUMENT") {
               content.push({ type: "input_file", file_url });
             }
@@ -283,7 +271,7 @@ export class ResolverChatUtilsService extends ResolverAssetCompleteService {
           systemPrompt,
           temperature,
           topP,
-          title: this.wsServer.prisma.formatProvider(provider),
+          title: `${provider}`.slice(0,1).toUpperCase().concat(`${provider}`.slice(1)),
           userId,
           userMsgId,
           done: true,

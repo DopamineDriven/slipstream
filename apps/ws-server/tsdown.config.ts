@@ -159,7 +159,6 @@ export default defineConfig(
         "src/xai/index.ts",
         "src/xai/response-sse.ts",
         "src/xai/responses-api-linear.ts",
-        "src/xai/responses-api.ts",
         "src/xai/responses-types.ts",
         "src/xai/stream-workup.ts",
         "src/xai/sync.ts",
