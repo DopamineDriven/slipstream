@@ -126,7 +126,6 @@ export class MetaResponsesImageService extends MetaChatService {
       storageClass: rt.storageClass ?? null,
       generationGroupId,
       image: {
-        ...img,
         cdnUrl: rt.cdnUrl,
         width: img.width,
         height: img.height,

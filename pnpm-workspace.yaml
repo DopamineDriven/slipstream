@@ -61,7 +61,7 @@ catalogs:
     "@d0paminedriven/docdown-wasm": ^0.3.0
     "@d0paminedriven/docxdown": ^0.4.0
     "@d0paminedriven/docxdown-wasm": ^0.4.0
-    "@d0paminedriven/fs": ^12.12.0
+    "@d0paminedriven/fs": ^12.15.0
     "@d0paminedriven/icons": ^1.0.0
     "@d0paminedriven/iso-3166-1": ^1.4.0
     "@d0paminedriven/jpegdown-ocr": ^0.3.0

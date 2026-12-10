@@ -873,7 +873,6 @@ export class GeminiChatService extends GeminiWorkupService {
         storageClass: rt.storageClass ?? null,
         generationGroupId,
         image: {
-          ...getIt,
           cdnUrl: rt.cdnUrl,
           width: getIt.width,
           height: getIt.height,
