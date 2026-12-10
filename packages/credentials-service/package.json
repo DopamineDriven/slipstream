@@ -60,8 +60,7 @@
   "dependencies": {
     "@aws-sdk/client-secrets-manager": "catalog:aws",
     "@aws-sdk/credential-providers": "catalog:aws",
-    "dotenv": "catalog:dotenv",
-    "dotenv-expand": "catalog:dotenv"
+    "dotenv": "catalog:dotenv"
   },
   "devDependencies": {
     "@d0paminedriven/fs": "catalog:dd",

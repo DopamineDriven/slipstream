@@ -1288,7 +1288,7 @@ export class GeminiInteractionsSseService extends GeminiInteractionsService {
         index: geminiDataArr.length - 1,
         itemId: seriesId.concat(`-${geminiDataArr.length - 1}`),
         width: getIt.width,
-        height: getIt.height,
+        height: getIt.height, 
         mime: finalImg.mimeType,
         bucket: rt.bucket,
         key: rt.key,
@@ -1306,7 +1306,6 @@ export class GeminiInteractionsSseService extends GeminiInteractionsService {
         storageClass: rt.storageClass ?? null,
         generationGroupId,
         image: {
-          ...getIt,
           cdnUrl: rt.cdnUrl,
           width: getIt.width,
           height: getIt.height,

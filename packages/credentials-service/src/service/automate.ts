@@ -1,7 +1,6 @@
 import { Credentials } from "@/creds/index.ts";
 import { Fs } from "@d0paminedriven/fs";
 import * as dotenv from "dotenv";
-import expand from "dotenv-expand";
 
 dotenv.config({ quiet: true });
 class Automate {
@@ -20,12 +19,9 @@ class Automate {
   private readTypesFile() {
     return this.fs.fileToBuffer("src/types/index.ts").toString("utf-8");
   }
-  private myEnv() {
-    return dotenv.config({ processEnv: {}, quiet: true });
-  }
 
   private parseDotEnv() {
-    return expand.expand(this.myEnv());
+    return this.fs.readDotEnv(".env", true)
   }
 
   private async getCreds() {
@@ -49,7 +45,7 @@ class Automate {
     const toArr = this.additions.split(/,/g);
 
     try {
-      const parsed = this.parseDotEnv().parsed;
+      const parsed = this.parseDotEnv();
       if (!parsed) throw new Error("no parsed on parse env");
       toArr.forEach(function (p) {
         if (p in parsed) {
