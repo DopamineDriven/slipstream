@@ -88,6 +88,18 @@ export class PrismaAttachmentHydrationService extends PrismaUserMetaService {
     if (unbound?.size === 0) user?.delete(this.NEW_CHAT);
   }
 
+  /** drop one row; returns the key it sat under, or undefined when it was not held */
+  public deleteRegistryAttachment(userId: string, attachmentId: string) {
+    const user = this.attachmentRegistry.get(userId);
+    if (!user) return;
+    for (const [key, bucket] of user) {
+      if (!bucket.delete(attachmentId)) continue;
+      if (bucket.size === 0) user.delete(key);
+      return key;
+    }
+    return;
+  }
+
   public registryAttachmentById(userId: string, attachmentId: string) {
     const user = this.attachmentRegistry.get(userId);
     if (!user) return;

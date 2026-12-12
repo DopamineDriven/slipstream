@@ -67,6 +67,15 @@ export class AttachmentRegistryStore {
     this.notify();
   }
 
+  /** a removal ack whose row was deleted; false when the row was not held */
+  public remove(attachmentId: string) {
+    const bucketKey = this.bucketOf.get(attachmentId);
+    if (!bucketKey) return false;
+    this.dropFrom(bucketKey, attachmentId);
+    this.notify();
+    return true;
+  }
+
   public reset() {
     this.buckets.clear();
     this.snapshots.clear();

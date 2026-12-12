@@ -2,6 +2,8 @@ import { resolve } from "node:path";
 import { Fs } from "@d0paminedriven/fs";
 import type { UTR } from "@slipstream/types";
 
+/* oxlint-disable prefer-const */
+
 function dv(u8: Uint8Array) {
   return new DataView(u8.buffer, u8.byteOffset, u8.byteLength);
 }
@@ -993,7 +995,7 @@ export function parseAudio(u8: Uint8Array) {
 
 const fs = new Fs(process.cwd());
 async function audioMeta(path: string) {
-  return parseAudio(new Uint8Array(await fs.fileToBufferAsync(resolve(path))));
+  return parseAudio(new Uint8Array(await fs.fileToBufferAsync(resolve(path)) as Buffer));
 }
 const absPath =
   "/home/dopaminedriven/cloneathon/t3-chat-clone/apps/ws-server/src/test/google/interactions/lyria/lyria-3-pop-punk.mp3";

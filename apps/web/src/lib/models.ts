@@ -38,6 +38,7 @@ import {
   getModelIdByDisplayName,
   providerModelChatApi
 } from "@slipstream/types";
+import { imgCtx } from "@/lib/img-ctx";
 import {
   ClaudeIcon,
   CohereIconCurrentColor as CohereIcon,
@@ -356,6 +357,28 @@ export function getModelDisplayName(
   toProvider: Provider,
   modelId: string | null
 ) {
+  // a retired model keeps its own name. The historic maps hold every current
+  // name too, so they are read first; an id in none of them falls through to
+  // the roster below, which answers with the provider's default
+  if (modelId) {
+    if (toProvider === "openai" && imgCtx.filterForOpenAIHistoric(modelId)) {
+      return imgCtx.OPENAI_NAME_OVERRIDES_HISTORIC[modelId];
+    } else if (
+      toProvider === "anthropic" &&
+      imgCtx.filterForAnthropicHistoric(modelId)
+    ) {
+      return imgCtx.ANTHROPIC_NAME_OVERRIDES_HISTORIC[modelId];
+    } else if (
+      toProvider === "gemini" &&
+      imgCtx.filterForGeminiHistoric(modelId)
+    ) {
+      return imgCtx.GEMINI_NAME_OVERRIDES_HISTORIC[modelId];
+    } else if (toProvider === "grok" && imgCtx.filterForGrokHistoric(modelId)) {
+      return imgCtx.GROK_NAME_OVERRIDES_HISTORIC[modelId];
+    } else if (toProvider === "meta" && imgCtx.filterForMetaHistoric(modelId)) {
+      return imgCtx.META_NAME_OVERRIDES_HISTORIC[modelId];
+    }
+  }
   const model = (modelId ??
     defaultModelIdByProvider[toProvider]) as AllModelsUnion;
 

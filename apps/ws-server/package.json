@@ -146,6 +146,7 @@
     "@aws-sdk/types": "catalog:aws",
     "@d0paminedriven/audiodown": "catalog:dd",
     "@d0paminedriven/docdown": "catalog:dd",
+    "@d0paminedriven/docx2pdf": "catalog:dd",
     "@d0paminedriven/docxdown": "catalog:dd",
     "@d0paminedriven/fs": "catalog:dd",
     "@d0paminedriven/jpegdown-ocr": "catalog:dd",

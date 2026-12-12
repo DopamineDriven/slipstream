@@ -14,6 +14,7 @@ import type { $Enums } from "@slipstream/db/node/generated/client";
 import type {
   AttachmentBlockInclude,
   AttachmentInclude,
+  AttachmentSelect,
   AttachmentWhereInput,
   ConversationInclude,
   MessageInclude
@@ -652,6 +653,32 @@ export class PrismaUtilsService extends ModelService {
       }
     } as const satisfies MessageInclude;
   }
+
+    public get attachmentSelectForRemoval() {
+    return {
+      id: true,
+      userId: true,
+      messageId: true,
+      conversationId: true,
+      batchId: true,
+      draftId: true,
+      ordinal: true,
+      status: true,
+      compatStatus: true,
+      origin: true,
+      attBlocks: {
+        select: {
+          id: true,
+          kind: true,
+          bucket: true,
+          key: true,
+          versionId: true,
+          cdnUrl: true
+        }
+      }
+    } as const satisfies AttachmentSelect;
+  }
+
 
   public get messageIncludeImgGen() {
     return {

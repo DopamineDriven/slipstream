@@ -9,6 +9,9 @@
       "max_input_tokens": 1000000,
       "max_tokens": 128000,
       "capabilities": {
+        "async_tools": {
+          "supported": true
+        },
         "batch": {
           "supported": true
         },
@@ -97,6 +100,9 @@
       "max_input_tokens": 1000000,
       "max_tokens": 128000,
       "capabilities": {
+        "async_tools": {
+          "supported": true
+        },
         "batch": {
           "supported": true
         },
@@ -185,6 +191,9 @@
       "max_input_tokens": 1000000,
       "max_tokens": 128000,
       "capabilities": {
+        "async_tools": {
+          "supported": true
+        },
         "batch": {
           "supported": true
         },
@@ -273,6 +282,9 @@
       "max_input_tokens": 1000000,
       "max_tokens": 128000,
       "capabilities": {
+        "async_tools": {
+          "supported": true
+        },
         "batch": {
           "supported": true
         },
@@ -361,6 +373,9 @@
       "max_input_tokens": 1000000,
       "max_tokens": 128000,
       "capabilities": {
+        "async_tools": {
+          "supported": true
+        },
         "batch": {
           "supported": true
         },
@@ -449,6 +464,9 @@
       "max_input_tokens": 1000000,
       "max_tokens": 128000,
       "capabilities": {
+        "async_tools": {
+          "supported": true
+        },
         "batch": {
           "supported": true
         },
@@ -537,6 +555,9 @@
       "max_input_tokens": 1000000,
       "max_tokens": 128000,
       "capabilities": {
+        "async_tools": {
+          "supported": true
+        },
         "batch": {
           "supported": true
         },
@@ -625,6 +646,9 @@
       "max_input_tokens": 1000000,
       "max_tokens": 128000,
       "capabilities": {
+        "async_tools": {
+          "supported": true
+        },
         "batch": {
           "supported": true
         },
@@ -713,6 +737,9 @@
       "max_input_tokens": 1000000,
       "max_tokens": 128000,
       "capabilities": {
+        "async_tools": {
+          "supported": true
+        },
         "batch": {
           "supported": true
         },
@@ -801,6 +828,9 @@
       "max_input_tokens": 1000000,
       "max_tokens": 128000,
       "capabilities": {
+        "async_tools": {
+          "supported": false
+        },
         "batch": {
           "supported": true
         },
@@ -889,6 +919,9 @@
       "max_input_tokens": 1000000,
       "max_tokens": 128000,
       "capabilities": {
+        "async_tools": {
+          "supported": false
+        },
         "batch": {
           "supported": true
         },
@@ -977,6 +1010,9 @@
       "max_input_tokens": 1000000,
       "max_tokens": 128000,
       "capabilities": {
+        "async_tools": {
+          "supported": false
+        },
         "batch": {
           "supported": true
         },
@@ -1065,6 +1101,9 @@
       "max_input_tokens": 200000,
       "max_tokens": 64000,
       "capabilities": {
+        "async_tools": {
+          "supported": false
+        },
         "batch": {
           "supported": true
         },
@@ -1153,6 +1192,9 @@
       "max_input_tokens": 200000,
       "max_tokens": 64000,
       "capabilities": {
+        "async_tools": {
+          "supported": false
+        },
         "batch": {
           "supported": true
         },

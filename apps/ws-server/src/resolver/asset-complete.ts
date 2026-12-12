@@ -6,11 +6,18 @@ import type { TTSService } from "@/tts/index.ts";
 import type { UserData } from "@/types/index.ts";
 import type { WSServer } from "@/ws-server/index.ts";
 import type { WebSocket } from "ws";
-import { ResolverAssetFetchService } from "@/resolver/asset-fetch.ts";
+import { ResolverAssetAttachOrPasteService } from "@/resolver/asset-attach-or-paste.ts";
 import type { S3Storage } from "@slipstream/storage-s3";
 import type { EventTypeMap } from "@slipstream/types";
 
-export class ResolverAssetCompleteService extends ResolverAssetFetchService {
+export class ResolverAssetCompleteService extends ResolverAssetAttachOrPasteService {
+  /**
+   * attachmentId → the socket that uploaded a document now being converted by
+   * Adobe. Set when the submit succeeds, read and cleared when the webhook
+   * settles it, cleared when the attachment is removed
+   */
+  protected documentCompatSocketRegistry = new Map<string, WebSocket>();
+
   constructor(
     wsServer: WSServer,
     providers: ProviderService,
@@ -112,6 +119,111 @@ export class ResolverAssetCompleteService extends ResolverAssetFetchService {
     }
   }
 
+  /**
+   * a conversion ended, one way or the other. The row's new state goes into
+   * the registry and out on the uploader's socket, followed by the frame that
+   * names the outcome. One call per conversion; nothing retries, and nothing
+   * is thrown
+   */
+  public async settleCompat(
+    userId: string,
+    attachmentId: string,
+    outcome: "ACTIVE" | "FAILED",
+    error?: string,
+    ws?: WebSocket
+  ) {
+    // the handler's socket when one is passed; for the document webhook, the
+    // socket that uploaded the document, remembered at submit
+    const socket = ws ?? this.documentCompatSocketRegistry.get(attachmentId);
+    this.documentCompatSocketRegistry.delete(attachmentId);
+    try {
+      if (outcome === "FAILED") {
+        const marked = await this.wsServer.prisma.markCompatFailed(attachmentId);
+        // count 0: the row is gone (removed mid-conversion) or already settled
+        if (marked === 0) return;
+      }
+
+      const fresh = await this.wsServer.prisma.attachmentById(
+        userId,
+        attachmentId
+      );
+      if (!fresh) return;
+
+      const registryKey = this.wsServer.prisma.setRegistryAttachment(
+        userId,
+        fresh
+      );
+      const hydrated = {
+        type: "hydrate_attachment_by_id_ack",
+        conversationId: registryKey,
+        attachment: fresh
+      } satisfies EventTypeMap["hydrate_attachment_by_id_ack"];
+      socket?.send(JSON.stringify(hydrated));
+
+      const { batchId, draftId, ordinal } = fresh;
+      if (!batchId || !draftId) return;
+      // also published, as asset_ready is, so the frame is there for a client
+      // that was not on this socket when it went out
+      const redisChannel = this.resolveChannel(
+        fresh.conversationId ?? "new-chat",
+        userId
+      );
+
+      if (outcome === "FAILED") {
+        const compatError = {
+          type: "asset_compat_error",
+          attachmentId,
+          ordinal,
+          batchId,
+          draftId,
+          compatStatus: "FAILED",
+          error: error ?? "conversion failed"
+        } satisfies EventTypeMap["asset_compat_error"];
+        socket?.send(JSON.stringify(compatError));
+        void this.wsServer.redis.publishTypedEvent(
+          redisChannel,
+          "asset_compat_error",
+          compatError
+        );
+        return;
+      }
+
+      const blocks = this.wsServer.prisma.attBlockHandler(fresh);
+      if (blocks.length !== 2) {
+        this.logger.warn(
+          { userId, attachmentId },
+          "[Asset Compat] settled ACTIVE without a COMPAT block; no frame sent"
+        );
+        return;
+      }
+      const [original, compat] = blocks;
+      const compatReady = {
+        type: "asset_compat_ready",
+        attachmentId,
+        ordinal,
+        batchId,
+        draftId,
+        originalUrl: original.cdnUrl,
+        originalMime: original.mime ?? "",
+        compatUrl: compat.cdnUrl,
+        compatMime: compat.mime ?? "",
+        compatStatus: "ACTIVE"
+      } satisfies EventTypeMap["asset_compat_ready"];
+      socket?.send(JSON.stringify(compatReady));
+      void this.wsServer.redis.publishTypedEvent(
+        redisChannel,
+        "asset_compat_ready",
+        compatReady
+      );
+    } catch (settleError) {
+      // a conversion's bookkeeping must never surface as a failed upload
+      this.logger.error(
+        { userId, attachmentId, outcome, err: settleError },
+        "[Asset Compat] could not record how the conversion ended"
+      );
+    }
+  }
+
   protected async handleAssetUploadComplete(
     event: EventTypeMap["asset_upload_complete"],
     ws: WebSocket,
@@ -136,6 +248,52 @@ export class ResolverAssetCompleteService extends ResolverAssetFetchService {
     } = event;
     const redisChannel = this.resolveChannel(conversationId, userId);
     try {
+      const getAtt =
+        await this.wsServer.prisma.findUniqueAttachment(attachmentId);
+
+      if (!getAtt) {
+        // the attachment was removed while its upload was finishing. The
+        // event's bucket and key are the client's word, so the object is only
+        // deleted when it sits in the upload bucket under this user's prefix
+        // and its own signed metadata names this user (and this draft)
+        const ownKey =
+          bucket === this.s3Service.selectBucket("UPLOAD") &&
+          (key.startsWith(`upload/${userId}/`) ||
+            key.startsWith(`pasted/${userId}/`));
+        const stored = ownKey
+          ? await this.s3Service.objectMetadata(bucket, key)
+          : undefined;
+        if (
+          stored?.exists &&
+          stored.metadata.u === userId &&
+          (typeof draftId === "undefined" || stored.metadata.draft === draftId)
+        ) {
+          const deleted = await this.s3Service.deleteObjectVersion(
+            bucket,
+            key,
+            stored.versionId
+          );
+          this.logger.info(
+            { userId, attachmentId, key, deleted: deleted.ok },
+            "[Asset Upload Complete] upload finished after its removal; object deleted"
+          );
+        } else {
+          this.logger.info(
+            { userId, attachmentId, key, ownKey, exists: stored?.exists },
+            "[Asset Upload Complete] no row for this completion; nothing deleted"
+          );
+        }
+        return;
+      }
+
+      if (getAtt.userId !== userId) {
+        this.logger.warn(
+          { userId, attachmentId },
+          "[Asset Upload Complete] completion for another user's attachment ignored"
+        );
+        return;
+      }
+
       const {
         publicUrl,
         bucket: finalBucket,
@@ -173,7 +331,6 @@ export class ResolverAssetCompleteService extends ResolverAssetFetchService {
         lastModified ?? Number.parseInt(timestamp, 10)
       );
 
-      const getAtt = await this.wsServer.prisma.getAttachment(attachmentId);
 
       const draftKey = draftId ?? getAtt.draftId;
       const draft = draftKey
@@ -263,6 +420,9 @@ export class ResolverAssetCompleteService extends ResolverAssetFetchService {
         cdnUrl: original.cdnUrl,
         publicUrl,
         attachmentId,
+        ordinal: attachment.ordinal,
+        compatStatus:
+          attachment.compatStatus === "ALIASED" ? "ALIASED" : "PENDING",
         s3ObjectId: finalS3ObjectId,
         batchId,
         draftId,
@@ -295,16 +455,82 @@ export class ResolverAssetCompleteService extends ResolverAssetFetchService {
         original.ext !== "pdf" &&
         original.ext !== "md"
       ) {
-        await this.wsServer.pdfService.convertToPdf({
-          assetType: attachment.assetType,
-          bucket: original.bucket,
-          cdnUrl: original.cdnUrl,
-          filename: original.filename,
-          id: attachment.id,
-          key: original.key,
-          mime: original.mime,
-          origin: attachment.origin
-        });
+        // a Word document is converted here, in its own try like an image. One
+        // the converter did not finish goes on to Adobe with every other kind
+        let docxOutcome: "ACTIVE" | "FAILED" | "ADOBE" = "ADOBE";
+        let docxError: string | undefined = undefined;
+        if (original.ext === "docx") {
+          try {
+            const converted = await this.wsServer.pdfService.convertDocx({
+              id: attachment.id,
+              cdnUrl: original.cdnUrl,
+              origin: attachment.origin,
+              filename: original.filename ?? `${attachment.id}.docx`,
+              userId,
+              conversationId
+            });
+            if (converted.ok) {
+              docxOutcome = "ACTIVE";
+            } else {
+              this.logger.warn(
+                {
+                  userId,
+                  attachmentId,
+                  why: converted.why,
+                  detail: converted.detail
+                },
+                "[Asset Compat] document not converted here, handing it to Adobe"
+              );
+            }
+          } catch (compatError) {
+            // the PDF was made and could not be stored or recorded, which
+            // Adobe's copy would meet too
+            docxOutcome = "FAILED";
+            docxError = this.wsServer.prisma.safeErrMsg(compatError);
+            this.logger.warn(
+              { userId, attachmentId, err: docxError },
+              "[Asset Compat] converted document could not be stored"
+            );
+          }
+        }
+        if (docxOutcome === "ADOBE") {
+          // one attempt at handing the document to Adobe. A submit that works
+          // settles nothing here: the webhook does, when the PDF lands
+          try {
+            await this.wsServer.pdfService.convertToPdf({
+              assetType: attachment.assetType,
+              bucket: original.bucket,
+              cdnUrl: original.cdnUrl,
+              filename: original.filename,
+              id: attachment.id,
+              key: original.key,
+              mime: original.mime,
+              origin: attachment.origin
+            });
+            this.documentCompatSocketRegistry.set(attachment.id, ws);
+          } catch (compatError) {
+            const reason = this.wsServer.prisma.safeErrMsg(compatError);
+            this.logger.warn(
+              { userId, attachmentId, err: reason },
+              "[Asset Compat] document conversion could not be submitted"
+            );
+            await this.settleCompat(
+              userId,
+              attachment.id,
+              "FAILED",
+              reason,
+              ws
+            );
+          }
+        } else {
+          await this.settleCompat(
+            userId,
+            attachment.id,
+            docxOutcome,
+            docxError,
+            ws
+          );
+        }
         void this.wsServer.redis.publishTypedEvent(
           redisChannel,
           "asset_ready",
@@ -319,15 +545,36 @@ export class ResolverAssetCompleteService extends ResolverAssetFetchService {
         s.ok &&
         s.specs.facts.type === "image"
       ) {
-        await this.imgCompatService.convertImage({
-          id: attachment.id,
-          cdnUrl: original.cdnUrl,
-          filename: original.filename,
-          origin: attachment.origin,
-          specs: s.specs,
+        // one attempt, in its own try: a conversion that fails must not reach
+        // the catch below and be reported as a failed upload after asset_ready
+        let imageOutcome: "ACTIVE" | "FAILED" = "FAILED";
+        let imageError: string | undefined = undefined;
+        try {
+          const converted = await this.imgCompatService.convertImage({
+            id: attachment.id,
+            cdnUrl: original.cdnUrl,
+            filename: original.filename,
+            origin: attachment.origin,
+            specs: s.specs,
+            userId,
+            conversationId
+          });
+          if (converted === "ACTIVE") imageOutcome = "ACTIVE";
+          else imageError = "conversion produced no output";
+        } catch (compatError) {
+          imageError = this.wsServer.prisma.safeErrMsg(compatError);
+          this.logger.warn(
+            { userId, attachmentId, err: imageError },
+            "[Asset Compat] image conversion failed"
+          );
+        }
+        await this.settleCompat(
           userId,
-          conversationId
-        });
+          attachment.id,
+          imageOutcome,
+          imageError,
+          ws
+        );
         void this.wsServer.redis.publishTypedEvent(
           redisChannel,
           "asset_ready",

@@ -337,7 +337,8 @@ export class ImageCompatService {
     const s = await this.prisma.extractor.specs(toS3.cdnUrl);
 
     if (s.ok && s.specs.facts.type === "image") {
-      await this.prisma.updateImgAttachmentCompat({
+      try {
+        await this.prisma.updateImgAttachmentCompat({
         attachmentId: id,
         compatCdnUrl: toS3.cdnUrl,
         compatKey: toS3.key,
@@ -379,6 +380,25 @@ export class ImageCompatService {
           width: s.specs.facts.image.width
         } as const
       });
+      } catch (writeError) {
+        // nothing recorded the converted object (the row may have been removed
+        // mid-conversion), so it does not stay in the bucket
+        if (toS3.versionId && toS3.versionId !== "nov") {
+          await this.s3.deleteObjectVersion(
+            toS3.bucket,
+            toS3.key,
+            toS3.versionId
+          );
+        }
+        throw writeError;
+      }
+      return "ACTIVE" as const;
     }
+    // the converted object could not be read back: nothing is recorded, so it
+    // does not stay in the bucket either
+    if (toS3.versionId && toS3.versionId !== "nov") {
+      await this.s3.deleteObjectVersion(toS3.bucket, toS3.key, toS3.versionId);
+    }
+    return;
   }
 }

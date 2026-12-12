@@ -330,6 +330,12 @@ export type PrismaFindManyAtts = PrismaFlexi<
   }
 >;
 
+export type PrismaFindRemovableAtt = PrismaFlexi<
+  "attachment",
+  "findUnique",
+  { select: PrismaUtilsService["attachmentSelectForRemoval"] }
+>;
+
 export type WithAssetInfo = {
   assetCounts: number;
   assets:

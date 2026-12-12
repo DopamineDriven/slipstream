@@ -21,24 +21,20 @@ class EventHandlerRegistry {
     "ai_chat_request",
     "ai_chat_response",
     "asset_attached",
-    "asset_batch_upload",
-    "asset_deleted",
-    "asset_fetch_error",
-    "asset_fetch_request",
-    "asset_fetch_response",
+    "asset_compat_error",
+    "asset_compat_ready",
     "asset_paste",
     "asset_ready",
-    "asset_upload_abort",
-    "asset_upload_aborted",
+    "asset_removed_in_flight",
+    "asset_removed_in_flight_ack",
+    "asset_removed_post_completion",
+    "asset_removed_post_completion_ack",
     "asset_upload_complete",
     "asset_upload_complete_error",
-    "asset_upload_error",
     "asset_upload_instructions",
+    "asset_upload_instructions_error",
     "asset_upload_prepare",
     "asset_upload_progress",
-    "asset_upload_request",
-    "asset_upload_response",
-    "asset_uploaded",
     "cli_config_hydrate",
     "cli_config_hydrate_ack",
     "cli_config_update",
@@ -202,33 +198,33 @@ class EventHandlerRegistry {
           handler(event, socket);
         }
       },
-      asset_batch_upload: () => {
-        const handler = this.handlers.asset_batch_upload;
-        if (handler && event.type === "asset_batch_upload") {
+      asset_compat_error: () => {
+        const handler = this.handlers.asset_compat_error;
+        if (handler && event.type === "asset_compat_error") {
           handler(event, socket);
         }
       },
-      asset_deleted: () => {
-        const handler = this.handlers.asset_deleted;
-        if (handler && event.type === "asset_deleted") {
+      asset_compat_ready: () => {
+        const handler = this.handlers.asset_compat_ready;
+        if (handler && event.type === "asset_compat_ready") {
           handler(event, socket);
         }
       },
-      asset_fetch_error: () => {
-        const handler = this.handlers.asset_fetch_error;
-        if (handler && event.type === "asset_fetch_error") {
+      asset_removed_in_flight: () => {
+        const handler = this.handlers.asset_removed_in_flight;
+        if (handler && event.type === "asset_removed_in_flight") {
           handler(event, socket);
         }
       },
-      asset_fetch_request: () => {
-        const handler = this.handlers.asset_fetch_request;
-        if (handler && event.type === "asset_fetch_request") {
+      asset_removed_in_flight_ack: () => {
+        const handler = this.handlers.asset_removed_in_flight_ack;
+        if (handler && event.type === "asset_removed_in_flight_ack") {
           handler(event, socket);
         }
       },
-      asset_fetch_response: () => {
-        const handler = this.handlers.asset_fetch_response;
-        if (handler && event.type === "asset_fetch_response") {
+      asset_removed_post_completion: () => {
+        const handler = this.handlers.asset_removed_post_completion;
+        if (handler && event.type === "asset_removed_post_completion") {
           handler(event, socket);
         }
       },
@@ -244,15 +240,15 @@ class EventHandlerRegistry {
           handler(event, socket);
         }
       },
-      asset_upload_abort: () => {
-        const handler = this.handlers.asset_upload_abort;
-        if (handler && event.type === "asset_upload_abort") {
+      asset_removed_post_completion_ack: () => {
+        const handler = this.handlers.asset_removed_post_completion_ack;
+        if (handler && event.type === "asset_removed_post_completion_ack") {
           handler(event, socket);
         }
       },
-      asset_upload_aborted: () => {
-        const handler = this.handlers.asset_upload_aborted;
-        if (handler && event.type === "asset_upload_aborted") {
+      asset_upload_instructions_error: () => {
+        const handler = this.handlers.asset_upload_instructions_error;
+        if (handler && event.type === "asset_upload_instructions_error") {
           handler(event, socket);
         }
       },
@@ -265,12 +261,6 @@ class EventHandlerRegistry {
       asset_upload_complete_error: () => {
         const handler = this.handlers.asset_upload_complete_error;
         if (handler && event.type === "asset_upload_complete_error") {
-          handler(event, socket);
-        }
-      },
-      asset_upload_error: () => {
-        const handler = this.handlers.asset_upload_error;
-        if (handler && event.type === "asset_upload_error") {
           handler(event, socket);
         }
       },
@@ -289,24 +279,6 @@ class EventHandlerRegistry {
       asset_upload_progress: () => {
         const handler = this.handlers.asset_upload_progress;
         if (handler && event.type === "asset_upload_progress") {
-          handler(event, socket);
-        }
-      },
-      asset_upload_request: () => {
-        const handler = this.handlers.asset_upload_request;
-        if (handler && event.type === "asset_upload_request") {
-          handler(event, socket);
-        }
-      },
-      asset_upload_response: () => {
-        const handler = this.handlers.asset_upload_response;
-        if (handler && event.type === "asset_upload_response") {
-          handler(event, socket);
-        }
-      },
-      asset_uploaded: () => {
-        const handler = this.handlers.asset_uploaded;
-        if (handler && event.type === "asset_uploaded") {
           handler(event, socket);
         }
       },

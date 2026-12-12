@@ -7,24 +7,20 @@ import type {
 } from "@/contract/ai-chat-events.ts";
 import type {
   AssetAttachedToMessage,
-  AssetBatchUpload,
-  AssetDeleted,
-  AssetFetchError,
-  AssetFetchRequest,
-  AssetFetchResponse,
+  AssetCompatError,
+  AssetCompatReady,
   AssetPasteEvent,
   AssetReady,
-  AssetUploadAbort,
-  AssetUploadAborted,
+  AssetRemovedInFlight,
+  AssetRemovedInFlightAck,
+  AssetRemovedPostCompletion,
+  AssetRemovedPostCompletionAck,
   AssetUploadComplete,
   AssetUploadCompleteError,
-  AssetUploadedNotification,
-  AssetUploadError,
   AssetUploadInstructions,
+  AssetUploadInstructionsError,
   AssetUploadPrepare,
-  AssetUploadProgress,
-  AssetUploadRequest,
-  AssetUploadResponse
+  AssetUploadProgress
 } from "@/contract/asset-events.ts";
 import type {
   CliConfigHydrate,
@@ -104,24 +100,20 @@ export type AnyEvent =
   | AIChatRequest
   | AIChatResponse
   | AssetAttachedToMessage
-  | AssetBatchUpload
-  | AssetDeleted
-  | AssetFetchError
-  | AssetFetchRequest
-  | AssetFetchResponse
+  | AssetCompatError
+  | AssetCompatReady
   | AssetPasteEvent
   | AssetReady
-  | AssetUploadAbort
-  | AssetUploadAborted
-  | AssetUploadedNotification
+  | AssetRemovedInFlight
+  | AssetRemovedInFlightAck
+  | AssetRemovedPostCompletion
+  | AssetRemovedPostCompletionAck
   | AssetUploadComplete
   | AssetUploadCompleteError
-  | AssetUploadError
   | AssetUploadInstructions
+  | AssetUploadInstructionsError
   | AssetUploadPrepare
   | AssetUploadProgress
-  | AssetUploadRequest
-  | AssetUploadResponse
   | CliConfigHydrate
   | CliConfigHydrateAck
   | CliConfigUpdate
@@ -194,42 +186,3 @@ export type EventMap<
 > = {
   [P in T]: EventTypeMap<V>[P];
 }[T];
-
-export type AttachmentExcludeUnion =
-  | "audio"
-  | "audioGenOutput"
-  | "parentAttachment"
-  | "parentAttachmentId"
-  | "rootAttachment"
-  | "rootAttachmentId"
-  | "audioRefs"
-  | "childAttachments"
-  | "deletedAt"
-  | "derivedAttachments"
-  | "dictationJobs"
-  | "document"
-  | "documentRefs"
-  | "keyframes"
-  | "originalDocument"
-  | "originalAudio"
-  | "originalImage"
-  | "id"
-  | "image"
-  | "imageGenOutput"
-  | "imageRefs"
-  | "messageBlockId"
-  | "videoRefs"
-  | "videoTrim"
-  | "ttsJob"
-  | "providerLinks"
-  | "providerStoreDocs"
-  | "originalVideo"
-  | "video"
-  | "videoGenOutput"
-  | "inlineImageGenOutput"
-  | "poster"
-  | "userStoreDoc"
-  | "messageBlock"
-  | "messageId"
-  | "createdAt"
-  | "updatedAt";

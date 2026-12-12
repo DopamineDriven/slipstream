@@ -4,7 +4,7 @@ import type {
   ImageSingleton,
   VideoSingleton
 } from "@/types.ts";
-import type { RTC, UTR } from "@/utils.ts";
+import type { Rm, RTC, UTR } from "@/utils.ts";
 import type { $Enums } from "@slipstream/db/node/generated/client";
 
 export type UploadMethod = $Enums.UploadMethod;
@@ -100,24 +100,26 @@ export type UnknownSpecs = {
   type: "UNKNOWN";
   [record: string | number | symbol]: unknown;
 };
+export type RTCFieldsSToC =
+  "createdAt" | "updatedAt" | "attachmentId" | "attBlockId" | "id";
 
-export type MetadataUnion =
-  | RTC<
-      ImageSpecs,
-      "createdAt" | "updatedAt" | "attachmentId" | "attBlockId" | "id"
-    >
-  | RTC<
-      DocSpecs,
-      "createdAt" | "updatedAt" | "attachmentId" | "attBlockId" | "id"
-    >
-  | RTC<
-      VideoSpecs,
-      "createdAt" | "updatedAt" | "attachmentId" | "attBlockId" | "id"
-    >
-  | RTC<
-      AudioSpecs,
-      "createdAt" | "updatedAt" | "attachmentId" | "attBlockId" | "id"
-    >;
+export type RmFieldsCToS = RTCFieldsSToC | "cdnUrl" | "attBlock";
+
+export type MetadataUnionSToC =
+  | RTC<ImageSpecs, RTCFieldsSToC>
+  | RTC<DocSpecs, RTCFieldsSToC>
+  | RTC<VideoSpecs, RTCFieldsSToC>
+  | RTC<AudioSpecs, RTCFieldsSToC>;
+
+export type MetadataUnionCToS =
+  | Rm<ImageSpecs, RmFieldsCToS>
+  | Rm<DocSpecs, RmFieldsCToS>
+  | Rm<VideoSpecs, RmFieldsCToS | "poster" | "posterId">
+  | Rm<AudioSpecs, RmFieldsCToS | "poster" | "posterId">;
+
+export type MetadataUnion<D extends "C->S" | "S->C" = "S->C"> = D extends "C->S"
+  ? MetadataUnionCToS
+  : MetadataUnionSToC;
 
 export type MetadataTypeUnion = MetadataUnion["type"];
 

@@ -43,32 +43,34 @@ export class OpenAIResponsesChatService extends OpenAIResponsesImgGenService {
 
   private reasoningByModel(m: string) {
     if (
+      m === "gpt-6.3-astra-healthcare" ||
+      m === "gpt-6.3-astra" ||
+      m === "gpt-6.2-sol-healthcare" ||
+      m === "gpt-6.2-sol" ||
+      m === "gpt-6.2-astra-healthcare" ||
+      m === "gpt-6.2-astra" ||
+      m === "gpt-6.1-terra" ||
+      m === "gpt-6.1-sol-healthcare" ||
       m === "gpt-6.1-sol" ||
       m === "gpt-6-sol" ||
       m === "gpt-6-luna" ||
+      m === "gpt-6-astra-healthcare" ||
       m === "gpt-6-astra" ||
-      m === "gpt-5.6=sol" ||
+      m === "gpt-5.6-sol" ||
       m === "gpt-5.6-terra" ||
       m === "gpt-5.6-luna" ||
       m === "gpt-5.5" ||
       m === "gpt-5.5-pro" ||
-      m === "gpt-5.2" ||
       m === "gpt-5.4" ||
       m === "gpt-5.4-pro" ||
-      m === "gpt-5.3-codex" ||
+      m === "gpt-5.2" ||
       m === "gpt-5.2-pro"
     ) {
       return "xhigh";
     } else if (
-      m === "gpt-5" ||
-      m === "gpt-5-mini" ||
-      m === "gpt-5-nano" ||
-      m === "gpt-5-pro" ||
       m === "gpt-5.1" ||
       m === "gpt-5.4-mini" ||
-      m === "gpt-5.4-nano" ||
-      m === "o3-pro" ||
-      m === "o1-pro"
+      m === "gpt-5.4-nano"
     ) {
       return "high";
     } else return "medium";

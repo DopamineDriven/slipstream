@@ -1,7 +1,13 @@
 import { readFile } from "node:fs/promises";
+import type { LoggerService } from "@/logger/index.ts";
+import type { ImageGenPartialArr } from "@/openai/types.ts";
+import type { PrismaService } from "@/prisma/index.ts";
+import type { UserStoreVectorService } from "@/store/vector-store.ts";
+import type { MessageBoundAssets } from "@/types/index.ts";
 import type { ResponseTextConfig } from "openai/resources/responses/responses.mjs";
 import type { Reasoning, ReasoningEffort } from "openai/resources/shared.mjs";
 import type { Logger as PinoLogger } from "pino";
+import { OpenAI } from "openai";
 import type { S3Storage } from "@slipstream/storage-s3";
 import type {
   AIChatRequestImgGenFields,
@@ -9,12 +15,6 @@ import type {
   AttachmentSingleton,
   ImgGenWorkupResRT
 } from "@slipstream/types";
-import { OpenAI } from "openai";
-import type { LoggerService } from "@/logger/index.ts";
-import type { ImageGenPartialArr } from "@/openai/types.ts";
-import type { PrismaService } from "@/prisma/index.ts";
-import type { UserStoreVectorService } from "@/store/vector-store.ts";
-import type { MessageBoundAssets } from "@/types/index.ts";
 
 export class OpenAIBaseService {
   protected readonly vsCache = new Map<string, string>();
@@ -46,7 +46,7 @@ export class OpenAIBaseService {
       apiKey: this.apiKey,
       logger: this.logger
     });
-    this.nanoId = import("nanoid").then((t) => t.nanoid);
+    this.nanoId = import("nanoid").then(t => t.nanoid);
   }
   public getClient(overrideKey?: string) {
     const client = this.defaultClient;
@@ -107,7 +107,7 @@ export class OpenAIBaseService {
     const msgBoundImgAssets =
       typeof currentMsgBoundAssets?.assets !== "undefined" &&
       currentMsgBoundAssets.assetCounts > 0 &&
-      currentMsgBoundAssets?.assets?.filter((t) => t.type === "IMAGE")?.length >
+      currentMsgBoundAssets?.assets?.filter(t => t.type === "IMAGE")?.length >
         0;
 
     // facilitating models automatically recruit gpt-image-1 via the image_generation tool -> streaming = true
@@ -138,26 +138,24 @@ export class OpenAIBaseService {
       input_image_mask,
       isPureImgGenModel: pureImgGenModel ?? this.prisma.isOpenAIImgModel(model),
       msgBoundImgAssets,
-      n: this.prisma.handleImgGenCount(model, { n }),
+      n: this.prisma.handleImgGenCount(model, { n }) ?? 1,
       moderation: moderate,
       output_format: outputFormat,
       output_compression: this.prisma.handleImgGenCompression(model, {
         output_compression,
         output_format
       }),
-      model: model,
-      output_quality: this.prisma.handleImgGenOutputQuality(model, {
-        output_quality:
-          output_quality && this.prisma.isValidOpenAIQuality(output_quality)
-            ? output_quality
-            : "high"
-      }),
-      output_size: this.prisma.handleOutputSize(model, {
-        output_size:
-          output_size && this.prisma.isValidOpenAISize(output_size)
-            ? output_size
-            : "auto"
-      }),
+      model: this.generatingModel,
+      output_quality:
+        output_quality && this.prisma.isValidOpenAI2Dot5Quality(output_quality)
+          ? output_quality
+          : "high",
+      output_size:
+        output_size && this.prisma.isValidGPTImage2Size(output_size)
+          ? output_size
+          : "auto",
+      complexity: "high",
+      input_fidelity: undefined,
       output_background: bg,
       targetApi: this.prisma.isOpenAIImgGenFacilitating(model)
         ? ("responses" as const)
@@ -165,7 +163,7 @@ export class OpenAIBaseService {
       partialImagesRequested: this.prisma.handlePartialImgGen(model, {
         partialImagesRequested: output_partial_images
       })
-    };
+    } satisfies ImgGenWorkupResRT<typeof model>;
     return sharedOpts as ImgGenWorkupResRT<typeof model>;
   }
   protected mapPersistenceImgGenArr(
@@ -174,10 +172,10 @@ export class OpenAIBaseService {
     facilitatingModel: string,
     generatingModel: string = this.generatingModel
   ) {
-
     return props.map((t, o) => {
       const spec = t[26];
-      if (spec.facts.type!=="image") throw new Error("mapPersistenceImgGenArr Error");
+      if (spec.facts.type !== "image")
+        throw new Error("mapPersistenceImgGenArr Error");
       const img = spec.facts.image;
       const rt = t[25];
       const p = rt.cdnUrl?.split(/\//gm);
@@ -243,7 +241,7 @@ export class OpenAIBaseService {
           cameraMake: img.cameraMake,
           cameraModel: img.cameraModel,
           colorSpace: img.colorSpace,
-          colorModel:img.colorModel,
+          colorModel: img.colorModel,
           dominantColorHex: null,
           exifDateTimeOriginal: img.exifDateTimeOriginal
             ? new Date(img.exifDateTimeOriginal)
@@ -313,41 +311,6 @@ export class OpenAIBaseService {
   ) {
     if (!this.prisma.isOpenAIReasoningModel(m)) return;
     switch (m) {
-      // gpt-5-pro only supports high reasoning
-      case "gpt-5-pro": {
-        return { effort: "high", summary } as const satisfies Reasoning;
-      }
-      case "o3":
-      case "o3-pro": {
-        if (imgGenEnabled === true) {
-          return { effort: "low", summary } as const satisfies Reasoning;
-        } else {
-          if (effort && this.isEffortHighMedLow(effort)) {
-            return { effort, summary } as const satisfies Reasoning;
-          } else {
-            return { effort: "high", summary } as const satisfies Reasoning;
-          }
-        }
-      }
-      /**
-       * minimal only supported by gpt-5, gpt-5-mini, and gpt-5-nano
-       */
-      case "gpt-5":
-      case "gpt-5-mini":
-      case "gpt-5-nano": {
-        if (imgGenEnabled === true) {
-          return { effort: "minimal", summary } as const satisfies Reasoning;
-        } else {
-          if (
-            effort &&
-            (this.isEffortHighMedLow(effort) || this.isEffortMinimal(effort))
-          ) {
-            return { effort, summary } as const satisfies Reasoning;
-          } else {
-            return { effort: "high", summary } as const satisfies Reasoning;
-          }
-        }
-      }
       /**
        * gpt-5.1 only supports "none" | "low" | "medium" | "high"
        */
@@ -401,6 +364,8 @@ export class OpenAIBaseService {
           }
         }
       }
+      case "gpt-6.3-astra":
+        case "gpt-6.3-astra-healthcare":
       case "gpt-6.1-sol":
       case "gpt-6-sol":
       case "gpt-6-luna":
@@ -444,8 +409,12 @@ export class OpenAIBaseService {
     verbosity: ResponseTextConfig["verbosity"] = "medium",
     imgGenEnabled = false
   ) {
-    if (!this.prisma.isOpenAIModel(model)) throw new Error(`model ${model} is not an openai model`)
+    const _o = imgGenEnabled;
+    if (!this.prisma.isOpenAIModel(model))
+      throw new Error(`model ${model} is not an openai model`);
     switch (model) {
+      case "gpt-6.3-astra":
+      case "gpt-6.3-astra-healthcare":
       case "gpt-6-astra-healthcare":
       case "gpt-6.1-sol-healthcare":
       case "gpt-6.1-terra":
@@ -469,17 +438,8 @@ export class OpenAIBaseService {
       case "gpt-5.4-pro":
       case "gpt-5.2":
       case "gpt-5.1":
-      case "gpt-5.2-pro":
-      case "gpt-5":
-      case "gpt-5-pro": {
+      case "gpt-5.2-pro": {
         return { verbosity: "high" } as const satisfies ResponseTextConfig;
-      }
-      case "gpt-5-mini":
-      case "gpt-5-nano": {
-        if (imgGenEnabled) {
-          return { verbosity: "low" } as const satisfies ResponseTextConfig;
-        }
-        return { verbosity } as const satisfies ResponseTextConfig;
       }
       case "gpt-image-2.6-flare":
       case "gpt-image-2.6-sunburst":
@@ -488,8 +448,6 @@ export class OpenAIBaseService {
       case "gpt-image-2": {
         return { verbosity } as const satisfies ResponseTextConfig;
       }
-      case "o3":
-      case "o3-pro":
       case "gpt-4.1":
       case "gpt-4.1-mini":
       case "gpt-4o":

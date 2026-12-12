@@ -244,12 +244,18 @@ async function exe() {
 
     const { PdfService } = await import("@/pdf/index.ts");
 
+    const { DocxPdf } = await import("@d0paminedriven/docx2pdf");
+
+    // one converter for the process: its font list is read once and kept
+    const docxPdf = new DocxPdf({ maxPicturePixels: 100_000_000 });
+
     const pdfService = new PdfService(
       cfg.PDF_SERVICES_CLIENT_ID,
       cfg.PDF_SERVICES_CLIENT_SECRET,
       cfg.ADOBE_WEBHOOK_SECRET,
       s3,
-      prisma
+      prisma,
+      docxPdf
     );
 
     const { WSServer } = await import("@/ws-server/index.ts");

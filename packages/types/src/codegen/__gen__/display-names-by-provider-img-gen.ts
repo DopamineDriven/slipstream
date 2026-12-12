@@ -1,5 +1,7 @@
 export const displayNameModelsByProviderImgGen = {
   openai: [
+    "GPT-6.3 Astra Healthcare",
+    "GPT-6.3 Astra",
     "GPT-6.2 Sol Healthcare",
     "GPT-6.2 Sol",
     "GPT-6.2 Astra Healthcare",
@@ -23,10 +25,6 @@ export const displayNameModelsByProviderImgGen = {
     "GPT-5.2",
     "GPT-5.2 Pro",
     "GPT-5.1",
-    "GPT-5 Pro",
-    "GPT-5",
-    "GPT-5 Mini",
-    "GPT-5 nano",
     "GPT-4.1",
     "GPT-4.1 Mini",
     "GPT-4o",

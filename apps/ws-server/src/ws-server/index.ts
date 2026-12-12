@@ -42,6 +42,12 @@ export class WSServer {
       userId: string,
       userData?: UserData
     ): Promise<void>;
+    settleCompat(
+      userId: string,
+      attachmentId: string,
+      outcome: "ACTIVE" | "FAILED",
+      error?: string
+    ): Promise<void>;
   };
   /**
    * In-flight TTS service reference (set via `setTTSService` after
@@ -90,7 +96,8 @@ export class WSServer {
     this.httpServer = createServer(async (req, res) => {
       const startTime = performance.now();
       if (req.url === "/webhooks/adobe/pdf-created" && req.method === "POST") {
-        await this.pdfService.handleWebhook(req, res);
+        const job = await this.pdfService.handleWebhook(req, res);
+        if (job) void this.finishDocumentCompat(job);
         return;
       }
       if (req.url === "/health") {
@@ -122,6 +129,12 @@ export class WSServer {
       ws: WebSocket,
       userId: string,
       userData?: UserData
+    ): Promise<void>;
+    settleCompat(
+      userId: string,
+      attachmentId: string,
+      outcome: "ACTIVE" | "FAILED",
+      error?: string
     ): Promise<void>;
   }) {
     this.resolver = resolver;
@@ -161,6 +174,44 @@ export class WSServer {
       return false;
     }
   }
+  /**
+   * Adobe's webhook said the PDF is written: record it, then tell the owner
+   * how the conversion ended. A finalize that throws ends it as FAILED
+   */
+  private async finishDocumentCompat(
+    job: NonNullable<Awaited<ReturnType<PdfService["handleWebhook"]>>>
+  ) {
+    try {
+      await this.pdfService.finalizeCompatAfterWebhook(
+        job.attachmentId,
+        job.origin
+      );
+      await this.resolver?.settleCompat(job.userId, job.attachmentId, "ACTIVE");
+    } catch (err) {
+      const reason = err instanceof Error ? err.message : String(err);
+      this.logger.warn(
+        { attachmentId: job.attachmentId, err: reason },
+        "document conversion could not be finalized"
+      );
+      try {
+        await this.resolver?.settleCompat(
+          job.userId,
+          job.attachmentId,
+          "FAILED",
+          reason
+        );
+      } catch (settleErr) {
+        this.logger.warn(
+          {
+            attachmentId: job.attachmentId,
+            err: settleErr instanceof Error ? settleErr.message : "unknown"
+          },
+          "document conversion failure could not be recorded"
+        );
+      }
+    }
+  }
+
   private peekEvent(raw: RawData) {
     let text: string;
     if (typeof raw === "string") text = raw;

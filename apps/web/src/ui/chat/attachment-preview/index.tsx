@@ -1,10 +1,7 @@
 "use client";
 
 import type { AttachmentPreview } from "@/hooks/use-asset-metadata";
-import type {
-  ExpandedDocSpecs,
-  ExpandedImgSpecs
-} from "@d0paminedriven/fs";
+import type { FileSpecs } from "@/utils/mimedown-worker";
 import { default as NextImage } from "next/image";
 import { useAssetMetadata } from "@/hooks/use-asset-metadata";
 import { imgSrcMapper } from "@/lib/img-helper";
@@ -17,11 +14,13 @@ interface AttachmentPreviewProps {
   className?: string;
   // Optional: if provided, component won't run useAssetMetadata
   thumbnails?: Record<string, string>;
-  metadata?: Record<string, ExpandedImgSpecs | ExpandedDocSpecs>;
+  metadata?: Record<string, FileSpecs>;
   getStatusText?: (attachment: AttachmentPreview) => string;
   getStatusColor?: (status: AttachmentPreview["status"]) => string;
   formatFileSize?: (bytes: number) => string;
 }
+
+const NO_ATTACHMENTS = Array.of<AttachmentPreview>();
 
 export function AttachmentPreviewComponent({
   attachments,
@@ -33,8 +32,11 @@ export function AttachmentPreviewComponent({
   getStatusColor: externalGetStatusColor,
   formatFileSize: externalFormatFileSize
 }: AttachmentPreviewProps) {
-  // Always call hook (React rules) but only use if external props not provided
-  const internalData = useAssetMetadata({ attachments });
+  // Always call hook (React rules) but only use if external props not provided;
+  // with them provided it is given nothing to read, so no file is read twice
+  const internalData = useAssetMetadata({
+    attachments: externalMetadata ? NO_ATTACHMENTS : attachments
+  });
   // Use external props if provided, otherwise fall back to hook data
   const thumbnails = externalThumbnails ?? internalData.thumbnails;
   const metadata = externalMetadata ?? internalData.metadata;
@@ -53,7 +55,7 @@ export function AttachmentPreviewComponent({
       {attachments.map(attachment => {
         const meta = metadata[attachment.id];
         // Determine meta type robustly
-        let metaType: "IMAGE" | "DOCUMENT";
+        let metaType: FileSpecs["type"];
         if (meta?.type) {
           metaType = meta.type;
         } else if (attachment.mime.startsWith("image/")) {
@@ -69,11 +71,13 @@ export function AttachmentPreviewComponent({
         let docEncoding: string | null = null;
         if (metaType === "DOCUMENT") {
           if (meta?.type === "DOCUMENT") {
-            const d = meta satisfies ExpandedDocSpecs;
-            docFormat = d.format ? d.format.toUpperCase() : null;
-            docPageCount = d.pageCount ?? null;
-            docWordCount = d.wordCount ?? null;
-            docEncoding = d.encoding ? d.encoding.toUpperCase() : null;
+            docFormat = meta.ext.toUpperCase();
+            docPageCount = meta.facts.pageCount;
+            docWordCount = meta.facts.wordCount;
+            docEncoding =
+              meta.detail.type === "text"
+                ? meta.detail.detail.encoding.toUpperCase()
+                : null;
           } else {
             const m = attachment.mime;
             if (m === "application/pdf") docFormat = "PDF";
@@ -87,7 +91,12 @@ export function AttachmentPreviewComponent({
 
         const thumbnail = thumbnails[attachment.id];
         return (
-          <Card key={attachment.id} className="border-border/50 bg-muted/30">
+          <Card
+            key={attachment.id}
+            className={cn(
+              "border-border/50 bg-muted/30",
+              attachment.status === "removing" && "opacity-50"
+            )}>
             <CardContent className="flex items-center gap-3 p-1.5">
               <div className="shrink-0">
                 {attachment.mime.startsWith("image/") ? (
@@ -115,9 +124,9 @@ export function AttachmentPreviewComponent({
                       }
                       className="h-10 w-10 rounded-md object-cover md:h-12 md:w-12"
                     />
-                    {meta?.type === "IMAGE" && meta.animated && (
+                    {meta?.type === "IMAGE" && meta.facts.animated && (
                       <div className="absolute -top-1 -right-1 rounded-full bg-blue-500 px-1 text-xs text-white">
-                        {meta.format.toUpperCase()}
+                        {meta.ext.toUpperCase()}
                       </div>
                     )}
                     {attachment.status === "uploading" &&
@@ -153,31 +162,27 @@ export function AttachmentPreviewComponent({
                       <>
                         <span className="text-muted-foreground">•</span>
                         <span className="text-muted-foreground">
-                          {meta.width} × {meta.height}
+                          {meta.facts.width} × {meta.facts.height}
                         </span>
-                        {meta.hasAlpha && (
+                        {meta.facts.hasAlpha && (
                           <>
                             <span className="text-muted-foreground">•</span>
                             <span className="text-muted-foreground">Alpha</span>
                           </>
                         )}
-                        {meta.format && meta.format !== "unknown" && (
+                        <span className="text-muted-foreground">•</span>
+                        <span className="text-muted-foreground">
+                          {meta.ext.toUpperCase()}
+                        </span>
+                        {meta.facts.colorSpace !== "unknown" && (
                           <>
                             <span className="text-muted-foreground">•</span>
                             <span className="text-muted-foreground">
-                              {meta.format.toUpperCase()}
+                              {meta.facts.colorSpace.toUpperCase()}
                             </span>
                           </>
                         )}
-                        {meta.colorSpace && meta.colorSpace !== "unknown" && (
-                          <>
-                            <span className="text-muted-foreground">•</span>
-                            <span className="text-muted-foreground">
-                              {meta.colorSpace.toUpperCase()}
-                            </span>
-                          </>
-                        )}
-                        {meta.iccProfile && (
+                        {meta.facts.iccProfile && (
                           <>
                             <span className="text-muted-foreground">•</span>
                             <span className="text-muted-foreground">ICC</span>
@@ -242,7 +247,7 @@ export function AttachmentPreviewComponent({
                 size="icon"
                 onClick={() => onRemove(attachment.id)}
                 className="text-muted-foreground hover:text-foreground h-6 w-6 md:h-8 md:w-8"
-                disabled={attachment.status === "uploading"}>
+                disabled={attachment.status === "removing"}>
                 <X className="h-3 w-3 md:h-4 md:w-4" />
                 <span className="sr-only">Remove attachment</span>
               </Button>

@@ -11,7 +11,7 @@ import type {
 import type { WSServer } from "@/ws-server/index.ts";
 import type { Responses } from "openai/resources";
 import type { WebSocket } from "ws";
-import { ResolverAssetCompleteService } from "@/resolver/asset-complete.ts";
+import { ResolverAssetRemovedPostCompletionService } from "@/resolver/asset-removed-post-completion.ts";
 import type { S3Storage } from "@slipstream/storage-s3";
 import type {
   EventTypeMap,
@@ -19,7 +19,7 @@ import type {
   Provider
 } from "@slipstream/types";
 
-export class ResolverChatUtilsService extends ResolverAssetCompleteService {
+export class ResolverChatUtilsService extends ResolverAssetRemovedPostCompletionService {
   constructor(
     wsServer: WSServer,
     providers: ProviderService,
@@ -271,7 +271,10 @@ export class ResolverChatUtilsService extends ResolverAssetCompleteService {
           systemPrompt,
           temperature,
           topP,
-          title: `${provider}`.slice(0,1).toUpperCase().concat(`${provider}`.slice(1)),
+          title: `${provider}`
+            .slice(0, 1)
+            .toUpperCase()
+            .concat(`${provider}`.slice(1)),
           userId,
           userMsgId,
           done: true,

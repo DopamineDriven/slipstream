@@ -569,7 +569,7 @@ export type ImgGenWorkupRT<T extends OpenAIModelIdUnion> =
 export type ImgGenWorkupRTObj = DX<
   Record<
     Exclude<OpenAIImgCapableModels, "gpt-image-2">,
-    GptImageAndFacilitatorsImgGenWorkupRT<"gpt-image-2.5-sunburst">
+    GptImageAndFacilitatorsImgGenWorkupRT<"gpt-image-2.6-sunburst">
   > &
     Record<
       "gpt-image-2",

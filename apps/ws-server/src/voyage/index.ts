@@ -7,7 +7,7 @@ export class VoyageEmbeddingService {
   constructor(private readonly apiKey: string) {
     this.#python = import("pythonia").then(t => t.python);
   }
-
+/* oxlint-disable no-useless-default-assignment */
   private targetUrl<
     const T extends Voyage.EndpointUnion = "contextualizedembeddings"
   >(target: T) {

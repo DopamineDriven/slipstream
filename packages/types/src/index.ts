@@ -1,6 +1,21 @@
 import type { Socket } from "net";
 
 export type {
+  ValidAsciiMap,
+  ValidAsciiUnion,
+  ValidSymbolMap,
+  ValidSymbolUnion
+} from "@/ascii.ts";
+
+export {
+  asciiEpimer,
+  asciiToSymbol,
+  isValidCode,
+  isValidSymbol,
+  symbolToAscii
+} from "@/ascii.ts";
+
+export type {
   AnthropicError,
   AnthropicModel,
   AnthropicResponse,
@@ -64,8 +79,12 @@ export type {
   MetadataTypeMap,
   MetadataTypeUnion,
   MetadataUnion,
+  MetadataUnionCToS,
   MetadataUnioned,
+  MetadataUnionSToC,
   RecordCountsProps,
+  RmFieldsCToS,
+  RTCFieldsSToC,
   S3ObjectId,
   UnknownSpecs,
   UploadMethod,
@@ -81,7 +100,6 @@ export type {
 export type {
   AnyEvent,
   AnyEventTypeUnion,
-  AttachmentExcludeUnion,
   ChatWsEvent,
   ChatWsEventTypeUnion,
   EventMap,
@@ -104,26 +122,26 @@ export type {
 
 export type {
   AssetAttachedToMessage,
-  AssetBatchUpload,
-  AssetDeleted,
+  AssetCompatError,
+  AssetCompatReady,
+  AssetDeleteDatabaseFailureReason,
+  AssetDeleteS3FailureReason,
+  AssetDeleteStatusUnion,
+  AssetEventTypeUnion,
   AssetEventRecord,
   AssetEventUnion,
-  AssetFetchError,
-  AssetFetchRequest,
-  AssetFetchResponse,
   AssetPasteEvent,
   AssetReady,
-  AssetUploadAbort,
-  AssetUploadAborted,
+  AssetRemovedInFlight,
+  AssetRemovedInFlightAck,
+  AssetRemovedPostCompletion,
+  AssetRemovedPostCompletionAck,
   AssetUploadComplete,
   AssetUploadCompleteError,
-  AssetUploadError,
   AssetUploadInstructions,
+  AssetUploadInstructionsError,
   AssetUploadPrepare,
-  AssetUploadProgress,
-  AssetUploadedNotification,
-  AssetUploadRequest,
-  AssetUploadResponse
+  AssetUploadProgress
 } from "@/contract/asset-events.ts";
 
 export type {
@@ -606,13 +624,7 @@ export type {
   XOR
 } from "@/utils.ts";
 
-export {
-  asciiToSymbol,
-  createDraftId,
-  instanceFunc,
-  parseDraftId,
-  symbolToAscii
-} from "@/utils.ts";
+export { createDraftId, instanceFunc, parseDraftId } from "@/utils.ts";
 
 export type { STTTypes } from "@/stt.ts";
 

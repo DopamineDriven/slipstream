@@ -15,75 +15,79 @@ import type { S3Storage } from "@slipstream/storage-s3";
  *
  * `@/resolver/index.ts`
  *
- *  ⬆
+ *  &uarr;
  *
  * `@/resolver/dispatch.ts`
  *
- *  ⬆
+ *  &uarr;
  *
  * `@/resolver/connection.ts`
  *
- *  ⬆
+ *  &uarr;
  *
  * `@/resolver/cli-recent-convos.ts`
  *
- *  ⬆
+ *  &uarr;
  *
  * `@/resolver/cli-config-hydrate.ts`
  *
- *  ⬆
+ *  &uarr;
  *
  * `@/resolver/cli-config-update.ts`
  *
- *  ⬆
+ *  &uarr;
  *
  * `@/resolver/local-tool-result.ts`
  *
- *  ⬆
+ *  &uarr;
  *
  * `@/resolver/convo-list.ts`
  *
- *  ⬆
+ *  &uarr;
  *
  * `@/resolver/convo-hydration.ts`
  *
- *  ⬆
+ *  &uarr;
  *
  * `@/resolver/chat.ts`
  *
- *  ⬆
+ *  &uarr;
  *
  * `@/resolver/tts.ts`
  *
- *  ⬆
+ *  &uarr;
  *
  * `@/resolver/stt.ts`
  *
- *  ⬆
+ *  &uarr;
  *
  * `@/resolver/chat-utils.ts`
  *
- *  ⬆
+ *  &uarr;
+ *
+ * `@/resolver/asset-removed-post-completion.ts`
+ *
+ *  &uarr;
+ *
+ * `@/resolver/asset-removed-in-flight.ts`
+ *
+ *  &uarr;
  *
  * `@/resolver/asset-complete.ts`
  *
- *  ⬆
- *
- * `@/resolver/asset-fetch.ts`
- *
- *  ⬆
+ *  &uarr;
  *
  * `@/resolver/asset-attach-or-paste.ts`
  *
- *  ⬆
+ *  &uarr;
  *
  * `@/resolver/attachment-hydration.ts`
  *
- *  ⬆
+ *  &uarr;
  *
  * `@/resolver/asset-compat.ts`
  *
- *  ⬆
+ *  &uarr;
  *
  * `@/resolver/utils.ts`
  *

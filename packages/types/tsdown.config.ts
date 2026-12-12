@@ -11,6 +11,7 @@ export default defineConfig(
         "!src/codegen/__out__/gemini-results.json",
         "!src/codegen/index.ts",
         "!src/services/automate-tsdown.ts",
+        "src/ascii.ts",
         "src/codegen-types.ts",
         "src/codegen/__gen__/display-name-to-model-id-audio-gen.ts",
         "src/codegen/__gen__/display-name-to-model-id-img-gen.ts",

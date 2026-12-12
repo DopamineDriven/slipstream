@@ -161,8 +161,7 @@ export class ClientContext extends CliConfigService {
       via: "cli",
       locale: ctx.locale,
       ip: ctx.ip,
-      lat,
-      lng,
+      latlng: `${lat},${lng}`,
       tz
     } satisfies UserMetadata;
   }
@@ -208,8 +207,7 @@ export class ClientContext extends CliConfigService {
       country: "US",
       tz: "America/Chicago",
       postalCode: "60010",
-      lat: 41.8338486,
-      lng: -87.8966849,
+      latlng: `41.8338486,-87.8966849`,
       locale: "en-US",
       ua: this.cliIdentity.ua,
       via: "cli",
@@ -243,7 +241,7 @@ export class ClientContext extends CliConfigService {
       postalCode: m.postalCode,
       locale: m.locale,
       ip: m.ip,
-      latlng: `${m.lat},${m.lng}`,
+      latlng: m.latlng,
       ua: identity.ua,
       viewport: identity.viewport,
       browserName: identity.browserName,

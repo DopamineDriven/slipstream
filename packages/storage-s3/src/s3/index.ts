@@ -1010,6 +1010,80 @@ export class S3Storage extends S3Utils {
       return undefined;
     }
   }
+
+  /**
+   * removes one stored version for good (a delete without a version id only
+   * adds a marker). A version that is already gone counts as deleted
+   */
+  public async deleteObjectVersion(
+    bucket: string,
+    key: string,
+    versionId: string
+  ) {
+    try {
+      await this.client.send(
+        new DeleteObjectCommand({
+          Bucket: bucket,
+          Key: key,
+          VersionId: versionId
+        })
+      );
+      this.commandCache.delete(`${bucket}:${key}#${versionId}`);
+      return { ok: true } as const;
+    } catch (error) {
+      if (error instanceof S3ServiceException) {
+        if (error.name === "NoSuchKey" || error.name === "NoSuchVersion") {
+          return { ok: true } as const;
+        }
+        if (typeof error.$metadata.httpStatusCode === "number") {
+          return {
+            ok: false,
+            reason: "INTERNAL_ERROR",
+            error: `${error.name}: ${error.message}`
+          } as const;
+        }
+      }
+      // no HTTP answer came back: the request never completed
+      return {
+        ok: false,
+        reason: "NETWORK_ERROR",
+        error: error instanceof Error ? error.message : String(error)
+      } as const;
+    }
+  }
+
+  /**
+   * the current version of an object and the metadata signed into its
+   * upload (`u`, `conv`, `batch`, `draft`, `origin`, `filename`). Only a
+   * missing object is `exists: false`; any other failure is thrown, so a
+   * network fault is never read as "no object"
+   */
+  public async objectMetadata(bucket: string, key: string) {
+    try {
+      const response = await this.client.send(
+        new HeadObjectCommand({ Bucket: bucket, Key: key })
+      );
+      if (!response.VersionId) {
+        throw new Error(`unversioned object: ${bucket}/${key}`);
+      }
+      return {
+        exists: true,
+        versionId: response.VersionId,
+        metadata: response.Metadata ?? {}
+      } as const;
+    } catch (error) {
+      if (
+        error instanceof S3ServiceException &&
+        (error.name === "NotFound" ||
+          error.name === "NoSuchKey" ||
+          error.$metadata.httpStatusCode === 404)
+      ) {
+        return { exists: false } as const;
+      }
+      throw error;
+    }
+  }
+
   public buildContentDisposition(
     filename: string | undefined,
     asAttachment = false

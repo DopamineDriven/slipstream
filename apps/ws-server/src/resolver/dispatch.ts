@@ -78,11 +78,19 @@ export class ResolverDispatchService extends ResolverConnectionService {
       case "asset_attached":
         await this.handleAssetAttached(event, ws, userId, userData);
         break;
-      case "asset_fetch_request":
-        await this.handleAssetFetchRequest(event, ws, userId, userData);
-        break;
       case "asset_paste":
         await this.handleAssetPaste(event, ws, userId, userData);
+        break;
+      case "asset_removed_in_flight":
+        await this.handleAssetRemovedInFlight(event, ws, userId, userData);
+        break;
+      case "asset_removed_post_completion":
+        await this.handleAssetRemovedPostCompletion(
+          event,
+          ws,
+          userId,
+          userData
+        );
         break;
       case "asset_upload_complete":
         await this.handleAssetUploadComplete(event, ws, userId, userData);
@@ -176,24 +184,20 @@ export class ResolverDispatchService extends ResolverConnectionService {
     "ai_chat_request",
     "ai_chat_response",
     "asset_attached",
-    "asset_batch_upload",
-    "asset_deleted",
-    "asset_fetch_error",
-    "asset_fetch_request",
-    "asset_fetch_response",
+    "asset_compat_error",
+    "asset_compat_ready",
     "asset_paste",
     "asset_ready",
-    "asset_upload_abort",
-    "asset_upload_aborted",
+    "asset_removed_in_flight",
+    "asset_removed_in_flight_ack",
+    "asset_removed_post_completion",
+    "asset_removed_post_completion_ack",
     "asset_upload_complete",
     "asset_upload_complete_error",
-    "asset_upload_error",
     "asset_upload_instructions",
+    "asset_upload_instructions_error",
     "asset_upload_prepare",
     "asset_upload_progress",
-    "asset_upload_request",
-    "asset_upload_response",
-    "asset_uploaded",
     "cli_config_hydrate",
     "cli_config_hydrate_ack",
     "cli_config_update",
@@ -340,26 +344,29 @@ export class ResolverDispatchService extends ResolverConnectionService {
   }
 
   public registerAll() {
-    this.wsServer.on("typing", this.handleTyping.bind(this));
     this.wsServer.on("ping", this.handlePing.bind(this));
+    this.wsServer.on("asset_attached", this.handleAssetAttached.bind(this));
     this.wsServer.on("asset_paste", this.handleAssetPaste.bind(this));
     this.wsServer.on(
-      "asset_fetch_request",
-      this.handleAssetFetchRequest.bind(this)
+      "asset_removed_in_flight",
+      this.handleAssetRemovedInFlight.bind(this)
+    );
+    this.wsServer.on(
+      "asset_removed_post_completion",
+      this.handleAssetRemovedPostCompletion.bind(this)
+    );
+    this.wsServer.on(
+      "asset_upload_complete",
+      this.handleAssetUploadComplete.bind(this)
+    );
+    this.wsServer.on(
+      "asset_upload_progress",
+      this.handleAssetProgress.bind(this)
     );
     this.wsServer.on("cli_config_hydrate", this.cliConfigHydrate.bind(this));
     this.wsServer.on("cli_config_update", this.cliConfigUpdate.bind(this));
     this.wsServer.on("cli_recent_convos", this.cliRecentConvos.bind(this));
     this.wsServer.on("ai_chat_request", this.handleAIChat.bind(this));
-    this.wsServer.on(
-      "asset_upload_complete",
-      this.handleAssetUploadComplete.bind(this)
-    );
-    this.wsServer.on("asset_attached", this.handleAssetAttached.bind(this));
-    this.wsServer.on(
-      "asset_upload_progress",
-      this.handleAssetProgress.bind(this)
-    );
     this.wsServer.on(
       "provider_context_ping",
       this.handleProviderContextPing.bind(this)
@@ -395,5 +402,6 @@ export class ResolverDispatchService extends ResolverConnectionService {
       "hydrate_attachments_by_conversation_id",
       this.hydrateAttachmentByConversationId.bind(this)
     );
+     this.wsServer.on("typing", this.handleTyping.bind(this));
   }
 }
