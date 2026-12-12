@@ -1,5 +1,7 @@
 export const displayNameToModelIdImgGen = {
   openai: {
+    "GPT-6.3 Astra Healthcare": "gpt-6.3-astra-healthcare",
+    "GPT-6.3 Astra": "gpt-6.3-astra",
     "GPT-6.2 Sol Healthcare": "gpt-6.2-sol-healthcare",
     "GPT-6.2 Sol": "gpt-6.2-sol",
     "GPT-6.2 Astra Healthcare": "gpt-6.2-astra-healthcare",
@@ -23,10 +25,6 @@ export const displayNameToModelIdImgGen = {
     "GPT-5.2": "gpt-5.2",
     "GPT-5.2 Pro": "gpt-5.2-pro",
     "GPT-5.1": "gpt-5.1",
-    "GPT-5 Pro": "gpt-5-pro",
-    "GPT-5": "gpt-5",
-    "GPT-5 Mini": "gpt-5-mini",
-    "GPT-5 nano": "gpt-5-nano",
     "GPT-4.1": "gpt-4.1",
     "GPT-4.1 Mini": "gpt-4.1-mini",
     "GPT-4o": "gpt-4o",

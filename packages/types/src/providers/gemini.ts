@@ -234,7 +234,123 @@ export function geminiMixin<TBase extends Constructor>(Base: TBase) {
         id === "deep-research-preview-04-2026"
       );
     }
+    public GEMINI_NAME_OVERRIDES_HISTORIC = {
+      ...this.GEMINI_NAME_OVERRIDES,
+      "gemini-3-pro-preview": "Gemini 3 Pro Preview",
+      "gemini-2.5-flash-image-preview": "Nano Banana Preview",
+      "gemini-2.0-flash-preview-image-generation":
+        "Gemini 2.0 Flash Preview Image Generation",
+      "gemini-2.0-flash-exp-image-generation":
+        "Gemini 2.0 Flash Experimental Image Generation",
+      "gemini-2.5-pro-preview-06-05": "Gemini 2.5 Pro Preview",
+      "gemini-2.5-pro-preview-05-06": "Gemini 2.5 Pro Preview",
+      "gemini-2.5-pro-preview-03-25": "Gemini 2.5 Pro Preview",
+      "gemini-2.5-pro-exp-03-25": "Gemini 2.5 Pro Experimental",
+      "gemini-2.5-flash-preview-09-2025": "Gemini 2.5 Flash Preview",
+      "gemini-2.5-flash-preview-05-20": "Gemini 2.5 Flash Preview",
+      "gemini-2.5-flash-preview-04-17": "Gemini 2.5 Flash Preview",
+      "gemini-2.5-flash-preview-04-17-thinking":
+        "Gemini 2.5 Flash Preview Thinking",
+      "gemini-2.5-flash-lite-preview-09-2025": "Gemini 2.5 Flash-Lite Preview",
+      "gemini-2.5-flash-lite-preview-06-17": "Gemini 2.5 Flash-Lite Preview",
+      "gemini-2.0-pro-exp": "Gemini 2.0 Pro Experimental",
+      "gemini-2.0-pro-exp-02-05": "Gemini 2.0 Pro Experimental",
+      "gemini-2.0-flash": "Gemini 2.0 Flash",
+      "gemini-2.0-flash-exp": "Gemini 2.0 Flash Experimental",
+      "gemini-2.0-flash-thinking-exp": "Gemini 2.0 Flash Thinking Experimental",
+      "gemini-2.0-flash-thinking-exp-01-21":
+        "Gemini 2.0 Flash Thinking Experimental",
+      "gemini-2.0-flash-thinking-exp-1219":
+        "Gemini 2.0 Flash Thinking Experimental",
+      "gemini-2.0-flash-lite": "Gemini 2.0 Flash-Lite",
+      "gemini-2.0-flash-lite-preview": "Gemini 2.0 Flash-Lite Preview",
+      "gemini-2.0-flash-lite-preview-02-05": "Gemini 2.0 Flash-Lite Preview",
+      "gemini-1.5-pro": "Gemini 1.5 Pro",
+      "gemini-1.5-pro-latest": "Gemini 1.5 Pro",
+      "gemini-1.5-pro-exp-0827": "Gemini 1.5 Pro Experimental",
+      "gemini-1.5-pro-exp-0801": "Gemini 1.5 Pro Experimental",
+      "gemini-1.5-flash": "Gemini 1.5 Flash",
+      "gemini-1.5-flash-latest": "Gemini 1.5 Flash",
+      "gemini-1.5-flash-exp-0827": "Gemini 1.5 Flash Experimental",
+      "gemini-1.5-flash-8b": "Gemini 1.5 Flash 8B",
+      "gemini-1.5-flash-8b-latest": "Gemini 1.5 Flash 8B",
+      "gemini-1.5-flash-8b-exp-0924": "Gemini 1.5 Flash 8B Experimental",
+      "gemini-1.5-flash-8b-exp-0827": "Gemini 1.5 Flash 8B Experimental",
+      "gemini-exp-1206": "Gemini Experimental 1206",
+      "gemini-exp-1121": "Gemini Experimental 1121",
+      "gemini-exp-1114": "Gemini Experimental 1114",
+      "gemini-pro": "Gemini 1.0 Pro",
+      "gemini-1.0-pro": "Gemini 1.0 Pro",
+      "gemini-1.0-pro-latest": "Gemini 1.0 Pro",
+      "gemini-pro-vision": "Gemini 1.0 Pro Vision",
+      "gemini-1.0-pro-vision": "Gemini 1.0 Pro Vision",
+      "gemini-1.0-pro-vision-latest": "Gemini 1.0 Pro Vision",
+      "deep-research-pro-preview-12-2025":
+        "Deep Research Pro Preview (Dec-11-2025)",
+      "gemini-2.5-computer-use-preview-10-2025":
+        "Gemini 2.5 Computer Use Preview",
+      "gemini-robotics-er-1.6-preview": "Gemini Robotics-ER 1.6 Preview",
+      "gemini-robotics-er-1.5-preview": "Gemini Robotics-ER 1.5 Preview"
+    } as const;
+    public filterForGeminiHistoric(id: string) {
+      return (
+        this.filterForGemini(id) ||
+        id === "gemini-3-pro-preview" ||
+        id === "gemini-2.5-flash-image-preview" ||
+        id === "gemini-2.0-flash-preview-image-generation" ||
+        id === "gemini-2.0-flash-exp-image-generation" ||
+        id === "gemini-2.5-pro-preview-06-05" ||
+        id === "gemini-2.5-pro-preview-05-06" ||
+        id === "gemini-2.5-pro-preview-03-25" ||
+        id === "gemini-2.5-pro-exp-03-25" ||
+        id === "gemini-2.5-flash-preview-09-2025" ||
+        id === "gemini-2.5-flash-preview-05-20" ||
+        id === "gemini-2.5-flash-preview-04-17" ||
+        id === "gemini-2.5-flash-preview-04-17-thinking" ||
+        id === "gemini-2.5-flash-lite-preview-09-2025" ||
+        id === "gemini-2.5-flash-lite-preview-06-17" ||
+        id === "gemini-2.0-pro-exp" ||
+        id === "gemini-2.0-pro-exp-02-05" ||
+        id === "gemini-2.0-flash" ||
+        id === "gemini-2.0-flash-exp" ||
+        id === "gemini-2.0-flash-thinking-exp" ||
+        id === "gemini-2.0-flash-thinking-exp-01-21" ||
+        id === "gemini-2.0-flash-thinking-exp-1219" ||
+        id === "gemini-2.0-flash-lite" ||
+        id === "gemini-2.0-flash-lite-preview" ||
+        id === "gemini-2.0-flash-lite-preview-02-05" ||
+        id === "gemini-1.5-pro" ||
+        id === "gemini-1.5-pro-latest" ||
+        id === "gemini-1.5-pro-exp-0827" ||
+        id === "gemini-1.5-pro-exp-0801" ||
+        id === "gemini-1.5-flash" ||
+        id === "gemini-1.5-flash-latest" ||
+        id === "gemini-1.5-flash-exp-0827" ||
+        id === "gemini-1.5-flash-8b" ||
+        id === "gemini-1.5-flash-8b-latest" ||
+        id === "gemini-1.5-flash-8b-exp-0924" ||
+        id === "gemini-1.5-flash-8b-exp-0827" ||
+        id === "gemini-exp-1206" ||
+        id === "gemini-exp-1121" ||
+        id === "gemini-exp-1114" ||
+        id === "gemini-pro" ||
+        id === "gemini-1.0-pro" ||
+        id === "gemini-1.0-pro-latest" ||
+        id === "gemini-pro-vision" ||
+        id === "gemini-1.0-pro-vision" ||
+        id === "gemini-1.0-pro-vision-latest" ||
+        id === "deep-research-pro-preview-12-2025" ||
+        id === "gemini-2.5-computer-use-preview-10-2025" ||
+        id === "gemini-robotics-er-1.6-preview" ||
+        id === "gemini-robotics-er-1.5-preview"
+      );
+    }
 
+    public toGeminiDisplayNameHistoric(id: string) {
+      if (this.filterForGeminiHistoric(id)) {
+        return this.GEMINI_NAME_OVERRIDES_HISTORIC[id];
+      } else throw new Error("error in toGeminiDisplayNameHistoric");
+    }
     public toGeminiDisplayName(id: string) {
       if (this.filterForGemini(id)) {
         return this.GEMINI_NAME_OVERRIDES[id];
@@ -242,6 +358,7 @@ export function geminiMixin<TBase extends Constructor>(Base: TBase) {
     }
   };
 }
+
 export class GeminiRoster extends AnthropicRoster {
   public get imageFacilitatingGemini() {
     return [
@@ -399,11 +516,127 @@ export class GeminiRoster extends AnthropicRoster {
       id === "deep-research-preview-04-2026"
     );
   }
+  public GEMINI_NAME_OVERRIDES_HISTORIC = {
+    ...this.GEMINI_NAME_OVERRIDES,
+    "gemini-3-pro-preview": "Gemini 3 Pro Preview",
+    "gemini-2.5-flash-image-preview": "Nano Banana Preview",
+    "gemini-2.0-flash-preview-image-generation":
+      "Gemini 2.0 Flash Preview Image Generation",
+    "gemini-2.0-flash-exp-image-generation":
+      "Gemini 2.0 Flash Experimental Image Generation",
+    "gemini-2.5-pro-preview-06-05": "Gemini 2.5 Pro Preview",
+    "gemini-2.5-pro-preview-05-06": "Gemini 2.5 Pro Preview",
+    "gemini-2.5-pro-preview-03-25": "Gemini 2.5 Pro Preview",
+    "gemini-2.5-pro-exp-03-25": "Gemini 2.5 Pro Experimental",
+    "gemini-2.5-flash-preview-09-2025": "Gemini 2.5 Flash Preview",
+    "gemini-2.5-flash-preview-05-20": "Gemini 2.5 Flash Preview",
+    "gemini-2.5-flash-preview-04-17": "Gemini 2.5 Flash Preview",
+    "gemini-2.5-flash-preview-04-17-thinking":
+      "Gemini 2.5 Flash Preview Thinking",
+    "gemini-2.5-flash-lite-preview-09-2025": "Gemini 2.5 Flash-Lite Preview",
+    "gemini-2.5-flash-lite-preview-06-17": "Gemini 2.5 Flash-Lite Preview",
+    "gemini-2.0-pro-exp": "Gemini 2.0 Pro Experimental",
+    "gemini-2.0-pro-exp-02-05": "Gemini 2.0 Pro Experimental",
+    "gemini-2.0-flash": "Gemini 2.0 Flash",
+    "gemini-2.0-flash-exp": "Gemini 2.0 Flash Experimental",
+    "gemini-2.0-flash-thinking-exp": "Gemini 2.0 Flash Thinking Experimental",
+    "gemini-2.0-flash-thinking-exp-01-21":
+      "Gemini 2.0 Flash Thinking Experimental",
+    "gemini-2.0-flash-thinking-exp-1219":
+      "Gemini 2.0 Flash Thinking Experimental",
+    "gemini-2.0-flash-lite": "Gemini 2.0 Flash-Lite",
+    "gemini-2.0-flash-lite-preview": "Gemini 2.0 Flash-Lite Preview",
+    "gemini-2.0-flash-lite-preview-02-05": "Gemini 2.0 Flash-Lite Preview",
+    "gemini-1.5-pro": "Gemini 1.5 Pro",
+    "gemini-1.5-pro-latest": "Gemini 1.5 Pro",
+    "gemini-1.5-pro-exp-0827": "Gemini 1.5 Pro Experimental",
+    "gemini-1.5-pro-exp-0801": "Gemini 1.5 Pro Experimental",
+    "gemini-1.5-flash": "Gemini 1.5 Flash",
+    "gemini-1.5-flash-latest": "Gemini 1.5 Flash",
+    "gemini-1.5-flash-exp-0827": "Gemini 1.5 Flash Experimental",
+    "gemini-1.5-flash-8b": "Gemini 1.5 Flash 8B",
+    "gemini-1.5-flash-8b-latest": "Gemini 1.5 Flash 8B",
+    "gemini-1.5-flash-8b-exp-0924": "Gemini 1.5 Flash 8B Experimental",
+    "gemini-1.5-flash-8b-exp-0827": "Gemini 1.5 Flash 8B Experimental",
+    "gemini-exp-1206": "Gemini Experimental 1206",
+    "gemini-exp-1121": "Gemini Experimental 1121",
+    "gemini-exp-1114": "Gemini Experimental 1114",
+    "gemini-pro": "Gemini 1.0 Pro",
+    "gemini-1.0-pro": "Gemini 1.0 Pro",
+    "gemini-1.0-pro-latest": "Gemini 1.0 Pro",
+    "gemini-pro-vision": "Gemini 1.0 Pro Vision",
+    "gemini-1.0-pro-vision": "Gemini 1.0 Pro Vision",
+    "gemini-1.0-pro-vision-latest": "Gemini 1.0 Pro Vision",
+    "deep-research-pro-preview-12-2025":
+      "Deep Research Pro Preview (Dec-11-2025)",
+    "gemini-2.5-computer-use-preview-10-2025":
+      "Gemini 2.5 Computer Use Preview",
+    "gemini-robotics-er-1.6-preview": "Gemini Robotics-ER 1.6 Preview",
+    "gemini-robotics-er-1.5-preview": "Gemini Robotics-ER 1.5 Preview"
+  } as const;
+  public filterForGeminiHistoric(id: string) {
+    return (
+      this.filterForGemini(id) ||
+      id === "gemini-3-pro-preview" ||
+      id === "gemini-2.5-flash-image-preview" ||
+      id === "gemini-2.0-flash-preview-image-generation" ||
+      id === "gemini-2.0-flash-exp-image-generation" ||
+      id === "gemini-2.5-pro-preview-06-05" ||
+      id === "gemini-2.5-pro-preview-05-06" ||
+      id === "gemini-2.5-pro-preview-03-25" ||
+      id === "gemini-2.5-pro-exp-03-25" ||
+      id === "gemini-2.5-flash-preview-09-2025" ||
+      id === "gemini-2.5-flash-preview-05-20" ||
+      id === "gemini-2.5-flash-preview-04-17" ||
+      id === "gemini-2.5-flash-preview-04-17-thinking" ||
+      id === "gemini-2.5-flash-lite-preview-09-2025" ||
+      id === "gemini-2.5-flash-lite-preview-06-17" ||
+      id === "gemini-2.0-pro-exp" ||
+      id === "gemini-2.0-pro-exp-02-05" ||
+      id === "gemini-2.0-flash" ||
+      id === "gemini-2.0-flash-exp" ||
+      id === "gemini-2.0-flash-thinking-exp" ||
+      id === "gemini-2.0-flash-thinking-exp-01-21" ||
+      id === "gemini-2.0-flash-thinking-exp-1219" ||
+      id === "gemini-2.0-flash-lite" ||
+      id === "gemini-2.0-flash-lite-preview" ||
+      id === "gemini-2.0-flash-lite-preview-02-05" ||
+      id === "gemini-1.5-pro" ||
+      id === "gemini-1.5-pro-latest" ||
+      id === "gemini-1.5-pro-exp-0827" ||
+      id === "gemini-1.5-pro-exp-0801" ||
+      id === "gemini-1.5-flash" ||
+      id === "gemini-1.5-flash-latest" ||
+      id === "gemini-1.5-flash-exp-0827" ||
+      id === "gemini-1.5-flash-8b" ||
+      id === "gemini-1.5-flash-8b-latest" ||
+      id === "gemini-1.5-flash-8b-exp-0924" ||
+      id === "gemini-1.5-flash-8b-exp-0827" ||
+      id === "gemini-exp-1206" ||
+      id === "gemini-exp-1121" ||
+      id === "gemini-exp-1114" ||
+      id === "gemini-pro" ||
+      id === "gemini-1.0-pro" ||
+      id === "gemini-1.0-pro-latest" ||
+      id === "gemini-pro-vision" ||
+      id === "gemini-1.0-pro-vision" ||
+      id === "gemini-1.0-pro-vision-latest" ||
+      id === "deep-research-pro-preview-12-2025" ||
+      id === "gemini-2.5-computer-use-preview-10-2025" ||
+      id === "gemini-robotics-er-1.6-preview" ||
+      id === "gemini-robotics-er-1.5-preview"
+    );
+  }
 
   public toGeminiDisplayName(id: string) {
     if (this.filterForGemini(id)) {
       return this.GEMINI_NAME_OVERRIDES[id];
     } else throw new Error("error in toGeminiDisplayName");
+  }
+  public toGeminiDisplayNameHistoric(id: string) {
+    if (this.filterForGeminiHistoric(id)) {
+      return this.GEMINI_NAME_OVERRIDES_HISTORIC[id];
+    } else throw new Error("error in toGeminiDisplayNameHistoric");
   }
   public filterForGeminiImgModels(s: string) {
     return (

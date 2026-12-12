@@ -218,7 +218,7 @@ export type AIChatRequestImgGenFields = {
    */
   enhancePrompt?: boolean;
 
-  complexity?: "low" | "medium" |"high";
+  complexity?: "low" | "medium" | "high";
   task?: "svg_layering" | "upscale";
 };
 

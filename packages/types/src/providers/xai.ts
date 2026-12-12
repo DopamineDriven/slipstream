@@ -66,6 +66,28 @@ export function grokMixin<TBase extends Constructor>(Base: TBase) {
       "grok-imagine-video": "Grok Imagine Video"
     } as const;
 
+    public GROK_NAME_OVERRIDES_HISTORIC = {
+      ...this.GROK_NAME_OVERRIDES,
+      "grok-4.20-multi-agent-experimental-beta-0304":
+        "Grok 4.20 Multi-Agent Beta",
+      "grok-4-1-fast-non-reasoning": "Grok 4.1 Fast Non-Reasoning",
+      "grok-4-1-fast-reasoning": "Grok 4.1 Fast Reasoning",
+      "grok-4-fast-non-reasoning": "Grok 4 Fast Non-Reasoning",
+      "grok-4-fast-reasoning": "Grok 4 Fast Reasoning",
+      "grok-4-0709": "Grok 4",
+      "grok-code-fast-1": "Grok Code Fast 1",
+      "grok-3-fast": "Grok 3 Fast",
+      "grok-3": "Grok 3",
+      "grok-3-mini": "Grok 3 Mini",
+      "grok-3-mini-fast": "Grok 3 Mini Fast",
+      "grok-imagine-image-quality": "Grok Imagine Image Quality",
+      "grok-imagine-image-pro": "Grok Imagine Image Pro",
+      "grok-2-1212": "Grok 2",
+      "grok-2-image-1212": "Grok 2 Image 1212",
+      "grok-2-vision-1212": "Grok 2 Vision 1212",
+      "grok-beta": "Grok Beta"
+    } as const;
+
     public filterForGrokVideoGenModel(id: string) {
       return (
         id === "grok-imagine-video-1.5" ||
@@ -98,6 +120,35 @@ export function grokMixin<TBase extends Constructor>(Base: TBase) {
         id === "grok-imagine-video-1.5-lite" ||
         id === "grok-imagine-video"
       );
+    }
+
+    public filterForGrokHistoric(id: string) {
+      return (
+        this.filterForGrok(id) ||
+        id === "grok-4.20-multi-agent-experimental-beta-0304" ||
+        id === "grok-4-1-fast-non-reasoning" ||
+        id === "grok-4-1-fast-reasoning" ||
+        id === "grok-4-fast-non-reasoning" ||
+        id === "grok-4-fast-reasoning" ||
+        id === "grok-4-0709" ||
+        id === "grok-code-fast-1" ||
+        id === "grok-3-fast" ||
+        id === "grok-3" ||
+        id === "grok-3-mini" ||
+        id === "grok-3-mini-fast" ||
+        id === "grok-imagine-image-quality" ||
+        id === "grok-imagine-image-pro" ||
+        id === "grok-2-1212" ||
+        id === "grok-2-image-1212" ||
+        id === "grok-2-vision-1212" ||
+        id === "grok-beta"
+      );
+    }
+
+    public toGrokDisplayNameHistoric(id: string) {
+      if (this.filterForGrokHistoric(id)) {
+        return this.GROK_NAME_OVERRIDES_HISTORIC[id];
+      } else throw new Error("error in toGrokDisplayNameHistoric");
     }
 
     public toGrokDisplayName(id: string) {
@@ -172,6 +223,28 @@ export class GrokRoster extends GeminiRoster {
     "grok-imagine-video": "Grok Imagine Video"
   } as const;
 
+  public GROK_NAME_OVERRIDES_HISTORIC = {
+    ...this.GROK_NAME_OVERRIDES,
+    "grok-4.20-multi-agent-experimental-beta-0304":
+      "Grok 4.20 Multi-Agent Beta",
+    "grok-4-1-fast-non-reasoning": "Grok 4.1 Fast Non-Reasoning",
+    "grok-4-1-fast-reasoning": "Grok 4.1 Fast Reasoning",
+    "grok-4-fast-non-reasoning": "Grok 4 Fast Non-Reasoning",
+    "grok-4-fast-reasoning": "Grok 4 Fast Reasoning",
+    "grok-4-0709": "Grok 4",
+    "grok-code-fast-1": "Grok Code Fast 1",
+    "grok-3-fast": "Grok 3 Fast",
+    "grok-3": "Grok 3",
+    "grok-3-mini": "Grok 3 Mini",
+    "grok-3-mini-fast": "Grok 3 Mini Fast",
+    "grok-imagine-image-quality": "Grok Imagine Image Quality",
+    "grok-imagine-image-pro": "Grok Imagine Image Pro",
+    "grok-2-1212": "Grok 2",
+    "grok-2-image-1212": "Grok 2 Image 1212",
+    "grok-2-vision-1212": "Grok 2 Vision 1212",
+    "grok-beta": "Grok Beta"
+  } as const;
+
   public filterForGrok(id: string) {
     return (
       id === "grok-4.7" ||
@@ -189,11 +262,37 @@ export class GrokRoster extends GeminiRoster {
       id === "grok-imagine-video"
     );
   }
-
+  public filterForGrokHistoric(id: string) {
+    return (
+      this.filterForGrok(id) ||
+      id === "grok-4.20-multi-agent-experimental-beta-0304" ||
+      id === "grok-4-1-fast-non-reasoning" ||
+      id === "grok-4-1-fast-reasoning" ||
+      id === "grok-4-fast-non-reasoning" ||
+      id === "grok-4-fast-reasoning" ||
+      id === "grok-4-0709" ||
+      id === "grok-code-fast-1" ||
+      id === "grok-3-fast" ||
+      id === "grok-3" ||
+      id === "grok-3-mini" ||
+      id === "grok-3-mini-fast" ||
+      id === "grok-imagine-image-quality" ||
+      id === "grok-imagine-image-pro" ||
+      id === "grok-2-1212" ||
+      id === "grok-2-image-1212" ||
+      id === "grok-2-vision-1212" ||
+      id === "grok-beta"
+    );
+  }
   public toGrokDisplayName(id: string) {
     if (this.filterForGrok(id)) {
       return this.GROK_NAME_OVERRIDES[id];
     } else throw new Error("error in toGrokDisplayName");
+  }
+  public toGrokDisplayNameHistoric(id: string) {
+    if (this.filterForGrokHistoric(id)) {
+      return this.GROK_NAME_OVERRIDES_HISTORIC[id];
+    } else throw new Error("error in toGrokDisplayNameHistoric");
   }
   public filterForGrokVideoGenModel(id: string) {
     return (

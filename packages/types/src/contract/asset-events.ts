@@ -1,87 +1,43 @@
 import type {
-  AssetUploadAbortReason,
   AssetUploadInstructionsMethod,
   MetadataUnion,
-  S3ObjectId,
-  WithExpiry
+  S3ObjectId
 } from "@/contract/workup.ts";
-import type { DX, UTR } from "@/utils.ts";
+import type { UTR } from "@/utils.ts";
 import type { $Enums } from "@slipstream/db/node/generated/client";
 
-/**
- * Server notifies client that an asset was uploaded server-side
- * (After successful upload via API route or server action)
- */
-export type AssetUploadedNotification = DX<
-  {
-    type: "asset_uploaded";
-    conversationId: string;
-    attachmentId: string;
-    userId: string;
-    filename: string;
-    mime: string;
-    size: number;
-    draftId?: string;
-    batchId?: string;
-    bucket: string;
-    key: string;
-    versionId: string;
-    s3ObjectId: S3ObjectId;
-  } & WithExpiry<"downloadUrl"> &
-    WithExpiry<"uploadUrl"> & {
-      origin: $Enums.AssetOrigin;
-      status: $Enums.AssetStatus;
-      etag?: string;
-      /** @deprecated use downloadUrl */
-      url?: string;
-    }
->;
-
-export type AssetPasteEvent = {
-  type: "asset_paste";
+export type AssetReady = {
+  type: "asset_ready";
+  userId: string;
   conversationId: string;
-  draftId: string;
-  batchId: string;
+  attachmentId: string;
+  ordinal: number;
+  bucket: string;
+  key: string;
+  compatStatus: Extract<$Enums.CompatStatus, "PENDING" | "ALIASED">;
+  draftId?: string;
+  batchId?: string;
+  publicUrl?: string;
+  cdnUrl: string;
+  versionId?: string;
   /**
-   *  Usually "paste.png" or similar
+   * eg, "s3://bucket/key#<versionId|nov>"
    */
-  filename: string;
-  mime: string;
+  s3ObjectId: S3ObjectId;
+  etag?: string;
+  /**
+   * bytes
+   */
   size: number;
-  width?: number;
-  height?: number;
+  mime: string;
+  origin: $Enums.AssetOrigin;
+  status: $Enums.AssetStatus;
   metadata?: MetadataUnion;
+  downloadUrl?: string;
+  downloadUrlExpiresAt?: number;
+  thumbnailUrl?: string | undefined;
+  thumbnailUrlExpiresAt?: number | undefined;
 };
-
-export type AssetReady = DX<
-  {
-    type: "asset_ready";
-    userId: string;
-    conversationId: string;
-    attachmentId: string;
-    bucket: string;
-    key: string;
-    draftId?: string;
-    batchId?: string;
-    publicUrl?: string;
-    cdnUrl?: string;
-    versionId?: string;
-    /**
-     * eg, "s3://bucket/key#<versionId|nov>"
-     */
-    s3ObjectId: S3ObjectId;
-    etag?: string;
-    /**
-     * bytes
-     */
-    size: number;
-    mime: string;
-    origin: $Enums.AssetOrigin;
-    status: $Enums.AssetStatus;
-    metadata?: MetadataUnion;
-  } & WithExpiry<"downloadUrl"> &
-    Partial<WithExpiry<"thumbnailUrl">>
->;
 
 export type AssetUploadProgress = {
   type: "asset_upload_progress";
@@ -98,12 +54,35 @@ export type AssetUploadProgress = {
   totalBytes: number;
 };
 
+/**
+ * C->S
+ */
+export type AssetPasteEvent = {
+  type: "asset_paste";
+  conversationId: string;
+  draftId: string;
+  batchId: string;
+  ordinal: number;
+  /**
+   *  Usually "paste.png" or similar
+   */
+  filename: string;
+  mime: string;
+  size: number;
+  width?: number;
+  height?: number;
+  metadata?: MetadataUnion;
+};
+/**
+ * C->S
+ */
 export type AssetAttachedToMessage = {
   type: "asset_attached";
   conversationId: string;
   filename: string;
   mime: string;
   size: number;
+  ordinal: number;
   draftId: string;
   batchId: string;
   width?: number;
@@ -111,131 +90,102 @@ export type AssetAttachedToMessage = {
   metadata?: MetadataUnion;
 };
 
-export type AssetDeleted = {
-  type: "asset_deleted";
-  conversationId: string;
-  attachmentId: string;
-  messageId?: string;
-  draftId?: string;
-  batchId?: string;
-  userId: string;
-  bucket: string;
-  key: string;
-  versionId: string;
-  s3ObjectId: S3ObjectId;
-};
-
-export type AssetFetchRequest = {
-  type: "asset_fetch_request";
-  conversationId: string;
-  sourceUrl: string;
-};
-
 /**
- * Response for fetched remote asset
+ * C->S
  */
-export type AssetFetchResponse = DX<
-  {
-    type: "asset_fetch_response";
-    userId: string;
-    conversationId: string;
-    attachmentId?: string;
-    sourceUrl?: string;
-    success: boolean;
-    error?: string;
-    bucket?: string;
-    key?: string;
-    versionId?: string;
-    s3ObjectId?: S3ObjectId;
-  } & Partial<WithExpiry<"downloadUrl">>
->;
-
-export type AssetFetchError = {
-  type: "asset_fetch_error";
-  userId: string;
-  conversationId: string;
+export type AssetRemovedInFlight = {
+  type: "asset_removed_in_flight";
+  batchId: string;
+  draftId: string;
+  ordinal: number;
   attachmentId?: string;
-  sourceUrl?: string;
-  success: false;
-  statusCode?: number;
-  error?: string;
 };
-
-export type AssetUploadAbort = {
-  type: "asset_upload_abort";
-  userId: string;
-  conversationId: string;
-  attachmentId: string;
-  draftId?: string;
-  batchId?: string;
-  reason?: AssetUploadAbortReason;
-  bytesUploaded?: number; // last known
-  totalBytes?: number;
-};
-
+export type AssetDeleteStatusUnion = "SUCCESS" | "FAILED" | "REFUSED";
+export type AssetDeleteS3FailureReason =
+  "ALREADY_SENT" | "INTERNAL_ERROR" | "NETWORK_ERROR";
+export type AssetDeleteDatabaseFailureReason =
+  "NOT_FOUND" | "ALREADY_SENT" | "INTERNAL_ERROR";
 /**
- * (Optional) Server → Client ack for the abort
- * Use if you want the UI to reconcile list state immediately.
- * Status sticks to your existing enum; we flag the reason separately.
+ * S->C
  */
-export type AssetUploadAborted = {
-  type: "asset_upload_aborted";
-  userId: string;
-  conversationId: string;
-  draftId?: string;
-  batchId?: string;
-  attachmentId: string;
-  status: Extract<$Enums.AssetStatus, "FAILED">;
-  error?: string; // eg, "aborted_by_user"
-};
-
-/**
- * Legacy: Direct base64 upload (backward compatibility)
- * @deprecated Use server-side uploads instead
- */
-export type AssetUploadRequest = {
-  type: "asset_upload_request";
-  userId: string;
-  conversationId: string;
-  filename: string;
-  contentType: string;
-  base64: string;
-  origin?: $Enums.AssetOrigin;
-};
-
-/**
- * Legacy: Response for direct upload
- * @deprecated
- */
-export type AssetUploadResponse = {
-  type: "asset_upload_response";
-  userId: string;
-  conversationId: string;
-  url?: string;
+export type AssetRemovedInFlightAck = {
+  type: "asset_removed_in_flight_ack";
+  batchId: string;
+  draftId: string;
+  ordinal: number;
   attachmentId?: string;
-  success: boolean;
-  error?: string;
+  s3Deletion?: AssetDeleteStatusUnion;
+  s3Reason?: AssetDeleteS3FailureReason;
+  databaseReason?: AssetDeleteDatabaseFailureReason;
+  databaseDeletion?: AssetDeleteStatusUnion;
+};
+/**
+ * C->S
+ */
+export type AssetRemovedPostCompletion = {
+  type: "asset_removed_post_completion";
+  batchId: string;
+  draftId: string;
+  ordinal: number;
+  attachmentId: string;
+};
+/**
+ * S->C
+ */
+export type AssetRemovedPostCompletionAck = {
+  type: "asset_removed_post_completion_ack";
+  batchId: string;
+  draftId: string;
+  ordinal: number;
+  attachmentId: string;
+  s3Deletion?: AssetDeleteStatusUnion;
+  s3Reason?: AssetDeleteS3FailureReason;
+  databaseReason?: AssetDeleteDatabaseFailureReason;
+  databaseDeletion?: AssetDeleteStatusUnion;
+};
+/**
+ * S->C
+ */
+export type AssetCompatReady = {
+  type: "asset_compat_ready";
+  attachmentId: string;
+  ordinal: number;
+  batchId: string;
+  draftId: string;
+  originalUrl: string;
+  originalMime: string;
+  compatUrl: string;
+  compatMime: string;
+  compatStatus: Extract<$Enums.CompatStatus, "ACTIVE" | "FAILED">;
+};
+/**
+ * S->C
+ */
+export type AssetCompatError = {
+  type: "asset_compat_error";
+  attachmentId: string;
+  ordinal: number;
+  batchId: string;
+  draftId: string;
+  compatStatus: Extract<$Enums.CompatStatus, "FAILED">;
+  error: string;
 };
 
-export type AssetUploadError = {
-  type: "asset_upload_error";
-  userId: string;
-  conversationId: string;
-  draftId?: string;
-  batchId?: string;
-  url?: string;
-  attachmentId: string;
-  success: false;
-  error?: string;
+/**
+ * S->C
+ */
+export type AssetUploadInstructionsError = {
+  type: "asset_upload_instructions_error";
+  batchId: string;
+  draftId: string;
+  ordinal: number;
+  error: string;
 };
 
 export type AssetUploadPrepare = {
   type: "asset_upload_prepare";
   conversationId: string;
   filename: string;
-  /**
-   * keep naming consistent with other events
-   */
   mime: string;
   size: number;
   origin: Exclude<
@@ -246,14 +196,14 @@ export type AssetUploadPrepare = {
   batchId?: string;
 };
 
-// server -> client
+// S->C
 export type AssetUploadInstructions = {
   type: "asset_upload_instructions";
   userId: string;
   conversationId: string;
-  draftId?: string;
+  draftId: string;
   mimeType: string;
-  batchId?: string;
+  batchId: string;
   attachmentId: string;
   method: AssetUploadInstructionsMethod;
   uploadUrl: string;
@@ -269,7 +219,9 @@ export type AssetUploadInstructions = {
   key: string;
 };
 
-// client -> server
+/**
+ * C->S
+ */
 export type AssetUploadComplete = {
   type: "asset_upload_complete";
   conversationId: string;
@@ -294,7 +246,7 @@ export type AssetUploadComplete = {
 };
 
 /**
- * client -> server
+ * C->S
  */
 export type AssetUploadCompleteError = {
   type: "asset_upload_complete_error";
@@ -321,40 +273,24 @@ export type AssetUploadCompleteError = {
   code?: number;
 };
 
-/**
- * Batch upload notification
- */
-export type AssetBatchUpload = {
-  type: "asset_batch_upload";
-  userId: string;
-  conversationId: string;
-  attachmentIds: string[];
-  totalCount: number;
-  successCount: number;
-  failedCount: number;
-};
-
 export type AssetEventUnion =
   | AssetAttachedToMessage
-  | AssetBatchUpload
-  | AssetDeleted
-  | AssetFetchError
-  | AssetFetchRequest
-  | AssetFetchResponse
+  | AssetCompatError
+  | AssetCompatReady
   | AssetPasteEvent
   | AssetReady
-  | AssetUploadAbort
-  | AssetUploadAborted
-  | AssetUploadedNotification
+  | AssetRemovedInFlight
+  | AssetRemovedInFlightAck
+  | AssetRemovedPostCompletion
+  | AssetRemovedPostCompletionAck
   | AssetUploadComplete
   | AssetUploadCompleteError
-  | AssetUploadError
+  | AssetUploadInstructionsError
   | AssetUploadInstructions
   | AssetUploadPrepare
-  | AssetUploadProgress
-  | AssetUploadRequest
-  | AssetUploadResponse;
+  | AssetUploadProgress;
 
+export type AssetEventTypeUnion = AssetEventUnion["type"];
 export type AssetEventRecord<T extends boolean = false> = UTR<
   AssetEventUnion,
   "type",

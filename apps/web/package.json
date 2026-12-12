@@ -6,7 +6,11 @@
   "license": "BUSL-1.1",
   "prettier": "@slipstream/prettier-config",
   "scripts": {
-    "dev": "rm -rf .next && next dev -p 3030",
+    "mimedown:worker": "tsx src/scripts/mimedown-worker.ts",
+    "rmrf:output": "rm -rf .next",
+    "predev":"pnpm rmrf:output && pnpm mimedown:worker",
+    "dev": "next dev -p 3030",
+    "prebuild": "pnpm rmrf:output && pnpm mimedown:worker",
     "build": "next build",
     "format": "prettier --write \"src/**/*.{ts,tsx,cts,mts,js,jsx,mjs,cjs,json,yaml,yml,css,html,md,mdx,graphql,gql}\" --ignore-unknown --cache",
     "start": "next start",

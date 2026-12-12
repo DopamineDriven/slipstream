@@ -60,6 +60,13 @@ export function AttachmentRegistryProvider({
           if (!event.attachment) return;
           store.setOne(event.conversationId, event.attachment);
           return;
+        case "asset_removed_in_flight_ack":
+        case "asset_removed_post_completion_ack":
+          // the server deleted the row; the mirror drops it too
+          if (event.databaseDeletion === "SUCCESS" && event.attachmentId) {
+            store.remove(event.attachmentId);
+          }
+          return;
         case "ai_chat_response":
           // the AI message's generated rows arrive inside convo — the server
           // registry got them at persist, the mirror gets them here; no frame

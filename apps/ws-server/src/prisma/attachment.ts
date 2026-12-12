@@ -1,5 +1,6 @@
 import type { ExtractService } from "@/extract/index.ts";
 import type { LoggerService } from "@/logger/index.ts";
+import type { PrismaFindRemovableAtt } from "@/prisma/types.ts";
 import type { UpdateAttachmentCompatProps } from "@/types/index.ts";
 import { PrismaUserStoreService } from "@/prisma/user-store.ts";
 import type { PrismaDbService } from "@slipstream/db/factory";
@@ -184,7 +185,7 @@ export class PrismaAttachmentService extends PrismaUserStoreService {
       } as const;
     } else if (rt.specs.facts.type === "video") {
       const v = rt.specs.facts.video;
-      
+
       return {
         video: {
           type: "VIDEO",
@@ -597,6 +598,58 @@ export class PrismaAttachmentService extends PrismaUserStoreService {
     return await this.prismaClient.attachment.findUnique({
       where: { id: attachmentId }
     });
+  }
+
+  public async findRemovableAttachmentById(
+    userId: string,
+    attachmentId: string
+  ) {
+    return (await this.prismaClient.attachment.findUnique({
+      where: { id: attachmentId, userId },
+      select: this.attachmentSelectForRemoval
+    })) satisfies PrismaFindRemovableAtt;
+  }
+
+  /** by the unique `(batchId, ordinal)` pair a `draftId` ends in, scoped to the session's user */
+  public async findRemovableAttachmentByDraftId(
+    userId: string,
+    draftId: string
+  ) {
+    const [remainderAlpha, ordinal] = [
+      draftId.slice(0, draftId.lastIndexOf("~")),
+      Number.parseInt(draftId.slice(draftId.lastIndexOf("~") + 1), 10)
+    ];
+    const batchId = remainderAlpha.slice(remainderAlpha.lastIndexOf("~") + 1);
+    return (await this.prismaClient.attachment.findUnique({
+      where: { batchId_ordinal: { batchId, ordinal }, userId },
+      select: this.attachmentSelectForRemoval
+    })) satisfies PrismaFindRemovableAtt;
+  }
+
+  /**
+   * the "not sent" check and the delete are one statement; count 0 means the
+   * row is gone or already belongs to a message. Blocks, their metadata rows
+   * and the provider / store links go with it (all `onDelete: Cascade`).
+   * A row that was deleted is dropped from the attachment registry here, so
+   * no caller has to remember to
+   */
+  public async deleteUnsentAttachment(userId: string, attachmentId: string) {
+    const deleted = await this.prismaClient.attachment.deleteMany({
+      where: { id: attachmentId, userId, messageId: null }
+    });
+    if (deleted.count === 1) {
+      this.deleteRegistryAttachment(userId, attachmentId);
+    }
+    return deleted.count;
+  }
+
+  /** `PENDING` → `FAILED`; count 0 means the row is gone or already settled */
+  public async markCompatFailed(attachmentId: string) {
+    const failed = await this.prismaClient.attachment.updateMany({
+      where: { id: attachmentId, compatStatus: "PENDING" },
+      data: { compatStatus: "FAILED" }
+    });
+    return failed.count;
   }
 
   public async updateAttachmentCompat({

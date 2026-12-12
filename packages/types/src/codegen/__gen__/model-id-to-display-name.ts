@@ -1,5 +1,7 @@
 export const modelIdToDisplayName = {
   openai: {
+    "gpt-6.3-astra-healthcare": "GPT-6.3 Astra Healthcare",
+    "gpt-6.3-astra": "GPT-6.3 Astra",
     "gpt-6.2-sol-healthcare": "GPT-6.2 Sol Healthcare",
     "gpt-6.2-sol": "GPT-6.2 Sol",
     "gpt-6.2-astra-healthcare": "GPT-6.2 Astra Healthcare",
@@ -23,10 +25,6 @@ export const modelIdToDisplayName = {
     "gpt-5.2": "GPT-5.2",
     "gpt-5.2-pro": "GPT-5.2 Pro",
     "gpt-5.1": "GPT-5.1",
-    "gpt-5-pro": "GPT-5 Pro",
-    "gpt-5": "GPT-5",
-    "gpt-5-mini": "GPT-5 Mini",
-    "gpt-5-nano": "GPT-5 nano",
     "gpt-4.1": "GPT-4.1",
     "gpt-4.1-mini": "GPT-4.1 Mini",
     "gpt-4o": "GPT-4o",
@@ -36,9 +34,7 @@ export const modelIdToDisplayName = {
     "gpt-image-2.6-flare": "GPT-Image-2.6 Flare",
     "gpt-image-2.5-sunburst": "GPT-Image-2.5 Sunburst",
     "gpt-image-2.5-flare": "GPT-Image-2.5 Flare",
-    "gpt-image-2": "GPT-Image-2",
-    "o3-pro": "o3-pro",
-    o3: "o3"
+    "gpt-image-2": "GPT-Image-2"
   },
   gemini: {
     "gemini-4-neon": "Gemini 4 Neon",

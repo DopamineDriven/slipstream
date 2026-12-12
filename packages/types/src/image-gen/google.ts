@@ -271,7 +271,9 @@ export type NanoBananaImageGenOpts<
        * The model ID.
        */
       model: T;
-      task?: T extends "gemini-nano-banana-3" ? "upscale" | "svg_layering" : never;
+      task?: T extends "gemini-nano-banana-3"
+        ? "upscale" | "svg_layering"
+        : never;
       /**
        * The prompt, which can be simple text or a mix of
        * text and image parts (for image-to-image tasks).

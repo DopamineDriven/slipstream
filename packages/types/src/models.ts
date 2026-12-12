@@ -167,10 +167,6 @@ export const providerModelImageGenFacilitatingApi = {
     "gpt-5.2",
     "gpt-5.2-pro",
     "gpt-5.1",
-    "gpt-5-pro",
-    "gpt-5",
-    "gpt-5-mini",
-    "gpt-5-nano",
     "gpt-4.1",
     "gpt-4.1-mini",
     "gpt-4o",
@@ -722,7 +718,7 @@ export const defaultModelDisplayNameByProvider = {
 } as const;
 
 export const defaultModelIdByProvider = {
-  openai: "gpt-6.2-sol" satisfies OpenAiModelIdUnion,
+  openai: "gpt-6.2-sol" satisfies OpenAIModelIdUnion,
   gemini: "gemini-3.1-pro-preview" satisfies GeminiModelIdUnion,
   grok: "grok-4.7" satisfies GrokModelIdUnion,
   anthropic: "claude-opus-4-6" satisfies AnthropicModelIdUnion,

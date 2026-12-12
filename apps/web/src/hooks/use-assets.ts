@@ -5,12 +5,11 @@ import type { AttachmentPreview } from "./use-asset-metadata";
 import { useAssetMetadata } from "./use-asset-metadata";
 
 export interface UseAssetsOptions {
-  max?: number;
   allowedTypes?: string[];
 }
 
 export function useAssets(options: UseAssetsOptions = {}) {
-  const { max = 10, allowedTypes = ["image/*"] } = options;
+  const { allowedTypes = ["image/*"] } = options;
   const [attachments, setAttachments] = useState<AttachmentPreview[]>([]);
   const nextId = useRef(0);
 
@@ -71,14 +70,11 @@ export function useAssets(options: UseAssetsOptions = {}) {
         ...dimensions
       };
 
-      setAttachments(prev => {
-        const updated = [...prev, newAttachment];
-        return updated.slice(-max); // Keep only last 'max' items
-      });
+      setAttachments(prev => [...prev, newAttachment]);
 
       return newAttachment;
     },
-    [allowedTypes, max]
+    [allowedTypes]
   );
 
   const handlePaste = useCallback(

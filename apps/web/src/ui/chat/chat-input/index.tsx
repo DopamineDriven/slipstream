@@ -163,7 +163,6 @@ export function ChatInput({
   const { isHome } = usePathnameContext();
 
   const assets = useAssets({
-    max: 10,
     allowedTypes: [
       "image/*",
       "application/text",
@@ -207,6 +206,8 @@ export function ChatInput({
             return "Ready";
           case "FAILED":
             return "Failed";
+          case "REMOVING":
+            return "Removing";
           case "REQUESTED":
           default:
             return "Pending";
@@ -225,6 +226,29 @@ export function ChatInput({
       }
     },
     [assetUpload]
+  );
+
+  // the "X": the chip stays, dimmed, until the server has answered. "KEPT"
+  // means the attachment is still on the message being composed, so it is
+  // put back as it was
+  const handleRemoveAttachment = useCallback(
+    async (id: string) => {
+      const preview = attachmentsRef.current.find(a => a.id === id);
+      if (!preview || preview.status === "removing") return;
+      assets.updateStatus(id, "removing", preview.progress, preview.error);
+      const outcome = await assetUpload.removeAsset(id);
+      if (outcome === "REMOVED") {
+        assets.remove(id);
+      } else {
+        assets.updateStatus(
+          id,
+          preview.status,
+          preview.progress,
+          preview.error
+        );
+      }
+    },
+    [assets, assetUpload]
   );
 
   const attachmentsReadyForSend = useMemo(() => {
@@ -474,12 +498,7 @@ export function ChatInput({
       const created = await assets.handlePaste(e);
       if (created && created.length > 0) {
         const convId = activeConversationId ?? "new-chat";
-        const enriched = created.map(a => ({
-          ...a,
-          metadata: assets.metadata[a.id] ?? a.metadata,
-          size: assets.metadata[a.id]?.byteSize ?? a.size
-        }));
-        assetUpload.registerAssets(enriched, convId, "PASTED");
+        assetUpload.registerAssets(created, convId, "PASTED");
       }
     },
     [assets, assetUpload, activeConversationId]
@@ -497,12 +516,7 @@ export function ChatInput({
         if (added) created.push(added);
       }
       if (created.length) {
-        const enriched = created.map(a => ({
-          ...a,
-          metadata: assets.metadata[a.id] ?? a.metadata,
-          size: assets.metadata[a.id]?.byteSize ?? a.size
-        }));
-        assetUpload.registerAssets(enriched, convId, "UPLOAD", batchId);
+        assetUpload.registerAssets(created, convId, "UPLOAD", batchId);
       }
       setOpenAttach(false);
     },
@@ -639,7 +653,7 @@ export function ChatInput({
               <div className="relative">
                 <AttachmentPreviewComponent
                   attachments={assets.attachments}
-                  onRemove={assets.remove}
+                  onRemove={id => void handleRemoveAttachment(id)}
                   thumbnails={assets.thumbnails}
                   metadata={assets.metadata}
                   getStatusText={getStatusText}

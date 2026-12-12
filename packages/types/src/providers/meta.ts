@@ -52,8 +52,39 @@ export function metaMixin<TBase extends Constructor>(Base: TBase) {
         id === "muse-image-1.0"
       );
     }
+    public META_NAME_OVERRIDES_HISTORIC = {
+      ...this.META_NAME_OVERRIDES,
+      "Llama-4-Maverick-17B-128E-Instruct-FP8": "Llama 4 Maverick",
+      "Llama-4-Scout-17B-16E-Instruct-FP8": "Llama 4 Scout",
+      "Llama-3.3-70B-Instruct": "Llama 3.3 70B Instruct",
+      "Llama-3.3-8B-Instruct": "Llama 3.3 8B Instruct",
+      "Cerebras-Llama-4-Maverick-17B-128E-Instruct":
+        "Llama 4 Maverick (Cerebras)",
+      "Cerebras-Llama-4-Scout-17B-16E-Instruct": "Llama 4 Scout (Cerebras)",
+      "Groq-Llama-4-Maverick-17B-128E-Instruct": "Llama 4 Maverick (Groq)"
+    } as const;
+
+    public filterForMetaHistoric(id: string) {
+      return (
+        this.filterForMeta(id) ||
+        id === "Llama-4-Maverick-17B-128E-Instruct-FP8" ||
+        id === "Llama-4-Scout-17B-16E-Instruct-FP8" ||
+        id === "Llama-3.3-70B-Instruct" ||
+        id === "Llama-3.3-8B-Instruct" ||
+        id === "Cerebras-Llama-4-Maverick-17B-128E-Instruct" ||
+        id === "Cerebras-Llama-4-Scout-17B-16E-Instruct" ||
+        id === "Groq-Llama-4-Maverick-17B-128E-Instruct"
+      );
+    }
+
     public filterForMetaImgGenModel(id: string) {
       return id === "muse-image-1.0";
+    }
+
+    public toMetaDisplayNameHistoric(id: string) {
+      if (this.filterForMetaHistoric(id)) {
+        return this.META_NAME_OVERRIDES_HISTORIC[id];
+      } else throw new Error("error in toMetaDisplayNameHistoric");
     }
     public toMetaDisplayName(id: string) {
       if (this.filterForMeta(id)) {
@@ -113,8 +144,38 @@ export class MetaRoster extends AlibabaRoster {
       id === "muse-image-1.0"
     );
   }
+  public META_NAME_OVERRIDES_HISTORIC = {
+    ...this.META_NAME_OVERRIDES,
+    "Llama-4-Maverick-17B-128E-Instruct-FP8": "Llama 4 Maverick",
+    "Llama-4-Scout-17B-16E-Instruct-FP8": "Llama 4 Scout",
+    "Llama-3.3-70B-Instruct": "Llama 3.3 70B Instruct",
+    "Llama-3.3-8B-Instruct": "Llama 3.3 8B Instruct",
+    "Cerebras-Llama-4-Maverick-17B-128E-Instruct":
+      "Llama 4 Maverick (Cerebras)",
+    "Cerebras-Llama-4-Scout-17B-16E-Instruct": "Llama 4 Scout (Cerebras)",
+    "Groq-Llama-4-Maverick-17B-128E-Instruct": "Llama 4 Maverick (Groq)"
+  } as const;
+
+  public filterForMetaHistoric(id: string) {
+    return (
+      this.filterForMeta(id) ||
+      id === "Llama-4-Maverick-17B-128E-Instruct-FP8" ||
+      id === "Llama-4-Scout-17B-16E-Instruct-FP8" ||
+      id === "Llama-3.3-70B-Instruct" ||
+      id === "Llama-3.3-8B-Instruct" ||
+      id === "Cerebras-Llama-4-Maverick-17B-128E-Instruct" ||
+      id === "Cerebras-Llama-4-Scout-17B-16E-Instruct" ||
+      id === "Groq-Llama-4-Maverick-17B-128E-Instruct"
+    );
+  }
+
   public filterForMetaImgGenModel(id: string) {
     return id === "muse-image-1.0";
+  }
+  public toMetaDisplayNameHistoric(id: string) {
+    if (this.filterForMetaHistoric(id)) {
+      return this.META_NAME_OVERRIDES_HISTORIC[id];
+    } else throw new Error("error in toMetaDisplayNameHistoric");
   }
   public toMetaDisplayName(id: string) {
     if (this.filterForMeta(id)) {

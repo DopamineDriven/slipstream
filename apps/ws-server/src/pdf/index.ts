@@ -1,5 +1,6 @@
 import type http from "http";
 import { timingSafeEqual } from "node:crypto";
+import type { DocxPdf } from "@d0paminedriven/docx2pdf";
 import type { $Enums } from "@slipstream/db/node/generated/client";
 import type { S3Storage } from "@slipstream/storage-s3";
 import type { PrismaService } from "@/prisma/index.ts";
@@ -23,7 +24,8 @@ export class PdfService {
     private clientSecret: string,
     private webhookSecret: string,
     private s3: S3Storage,
-    private prisma: PrismaService
+    private prisma: PrismaService,
+    private docxPdf: DocxPdf
   ) {}
 
   private async getAdobeAccessToken() {
@@ -165,6 +167,99 @@ export class PdfService {
     return { compatCdnUrl, compatKey };
   }
 
+  /**
+   * A Word document converted in this process, its PDF stored and recorded as
+   * the compat block. `ok: false` is a document the converter did not finish:
+   * nothing was stored, and the caller may hand it to Adobe instead. A throw is
+   * a PDF that was made and could not be stored or recorded.
+   */
+  public async convertDocx(attachment: {
+    id: string;
+    cdnUrl: string;
+    origin: $Enums.AssetOrigin;
+    filename: string;
+    userId: string;
+    conversationId?: string;
+  }) {
+    const response = await fetch(attachment.cdnUrl, { method: "GET" });
+    if (!response.ok) {
+      return {
+        ok: false,
+        why: "FETCH",
+        detail: `${response.status} ${response.statusText}`
+      } as const;
+    }
+    const source = Buffer.from(await response.arrayBuffer());
+
+    const outcome = await this.docxPdf.convertAsync(source).then(
+      converted => ({ ok: true, converted }) as const,
+      (error: unknown) =>
+        ({ ok: false, message: this.prisma.safeErrMsg(error) }) as const
+    );
+    if (!outcome.ok) {
+      return {
+        ok: false,
+        why: outcome.message.startsWith("refused:")
+          ? "REFUSED"
+          : outcome.message.startsWith("not a Word document:")
+            ? "NOT_WORD"
+            : "ENGINE",
+        detail: outcome.message
+      } as const;
+    }
+    const { pdf, pages, report } = outcome.converted;
+    if (!report.complete) {
+      return {
+        ok: false,
+        why: "INCOMPLETE",
+        detail: report.reasons.join("; ")
+      } as const;
+    }
+
+    const toS3 = await this.s3.uploadCompatGenerated(pdf, this.prisma.isProd, {
+      attachmentId: attachment.id,
+      target: "pdf",
+      contentType: "application/pdf",
+      filename: attachment.filename,
+      origin: attachment.origin,
+      userId: attachment.userId,
+      conversationId: attachment.conversationId,
+      messageId: undefined,
+      size: pdf.byteLength
+    });
+
+    try {
+      await this.prisma.updateAttachmentCompat({
+        attachmentId: attachment.id,
+        compatFilename: toS3.cdnUrl.slice(toS3.cdnUrl.lastIndexOf("/") + 1),
+        compatKey: toS3.key,
+        compatCdnUrl: toS3.cdnUrl,
+        compatReadyAt: toS3.lastModified
+          ? new Date(toS3.lastModified)
+          : new Date(Date.now()),
+        compatStatus: "ACTIVE",
+        compatVersionId: toS3.versionId,
+        image: null,
+        compatSize: toS3.size ? BigInt(toS3.size) : null,
+        compatS3ObjectId: toS3.s3ObjectId,
+        compatExt: "pdf",
+        compatMime: "application/pdf"
+      });
+    } catch (writeError) {
+      // nothing recorded the PDF (the row may have been removed while it was
+      // being made), so it does not stay in the bucket
+      if (toS3.versionId && toS3.versionId !== "nov") {
+        await this.s3.deleteObjectVersion(
+          toS3.bucket,
+          toS3.key,
+          toS3.versionId
+        );
+      }
+      throw writeError;
+    }
+    return { ok: true, pages, fonts: report.fonts } as const;
+  }
+
   public async handleWebhook(
     req: http.IncomingMessage,
     res: http.ServerResponse<http.IncomingMessage> & {
@@ -196,6 +291,26 @@ export class PdfService {
       }
       const job = await this.prisma.findUniqueAttachment(attachmentId);
       if (!job) {
+        // the attachment was removed while Adobe was converting it: the PDF
+        // it just wrote has no row to belong to. Documents are uploads only
+        try {
+          const bucket = this.s3.selectBucket("UPLOAD");
+          const compatKey = this.s3.generateCompatKey({
+            attachmentId,
+            origin: "UPLOAD",
+            target: "pdf"
+          });
+          const stored = await this.s3.objectMetadata(bucket, compatKey);
+          if (stored.exists) {
+            await this.s3.deleteObjectVersion(
+              bucket,
+              compatKey,
+              stored.versionId
+            );
+          }
+        } catch {
+          /* the cleanup must not change the webhook's answer */
+        }
         res
           .writeHead(404, { "Content-Type": "application/json" })
           .end(JSON.stringify({ ack: "not_found" }));
@@ -212,18 +327,19 @@ export class PdfService {
         .writeHead(200, { "Content-Type": "application/json" })
         .end(JSON.stringify({ ack: "done" }));
 
-      setImmediate(() => {
-        this.finalizeCompatAfterWebhook(attachmentId, job.origin).catch(() => {
-          /* swallow; add logging if desired */
-        });
-      });
+      // the caller finishes the conversion and tells the owner how it ended
+      return {
+        attachmentId,
+        origin: job.origin,
+        userId: job.userId
+      } as const;
     } catch {
       res
         .writeHead(500, { "Content-Type": "application/json" })
         .end(JSON.stringify({ ack: "error" }));
     }
   }
-  private async finalizeCompatAfterWebhook(
+  public async finalizeCompatAfterWebhook(
     attachmentId: string,
     origin: $Enums.AssetOrigin
   ) {

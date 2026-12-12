@@ -51,13 +51,27 @@ export class ResolverAssetAttachOrPasteService extends ResolverAttachmentHydrati
     userId: string,
     userData?: UserData
   ) {
-    console.log(
+    this.logger.info(
       `user ${userId} from ${userData?.city}, ${userData?.region} ${userData?.postalCode} ${userData?.country} attached an asset in chat driving this event.`
     );
-    const { conversationId, filename, mime, size, batchId, type, draftId } =
-      event;
+    const {
+      conversationId,
+      ordinal: sentOrdinal,
+      filename,
+      mime,
+      size,
+      batchId,
+      type,
+      draftId
+    } = event;
+    // a web bundle from before `ordinal` was on the frame still has it at the
+    // end of the draft id
+    const ordinal =
+      sentOrdinal ??
+      Number.parseInt(draftId.slice(draftId.lastIndexOf("~") + 1), 10);
 
     const streamChannel = this.resolveChannel(conversationId, userId);
+    let createdId: string | undefined = undefined;
     try {
       const mimeType =
         mime === "text/markdown"
@@ -94,10 +108,7 @@ export class ResolverAssetAttachOrPasteService extends ResolverAttachmentHydrati
         conversationId,
         userId,
         seriesId: null,
-        ordinal: Number.parseInt(
-          draftId.slice(draftId.lastIndexOf(`~`) + 1),
-          10
-        ),
+        ordinal,
         batchId,
         allBlocksDeletedAt: null,
         compatStatus: "PENDING",
@@ -108,7 +119,8 @@ export class ResolverAssetAttachOrPasteService extends ResolverAttachmentHydrati
         status: "REQUESTED",
         uploadMethod: "PRESIGNED"
       });
-      console.log(
+      createdId = attachment.id;
+      this.logger.info(
         `[Asset Attached] Created attachment ${attachment.id} with key: ${presignedData.key}`
       );
 
@@ -157,24 +169,35 @@ export class ResolverAssetAttachOrPasteService extends ResolverAttachmentHydrati
       );
       // TODO implement polling REQUESTED -> UPLOADING -> READY via a listener--alternatively have the client send an event
     } catch (error) {
-      console.error("[Asset Paste] Error:", error);
+      this.logger.error(error, "[Asset Paste Error]");
+
+      // INIT threw after the row was written: the client never learns its id,
+      // so the row and its draft entry go before the error is reported
+      if (createdId) {
+        this.assetDraftCacheByDraftId.delete(draftId);
+        try {
+          await this.wsServer.prisma.deleteUnsentAttachment(userId, createdId);
+        } catch (cleanupError) {
+          this.logger.error(
+            { userId, attachmentId: createdId, err: cleanupError },
+            "[Asset INIT] could not delete the row left by a failed INIT"
+          );
+        }
+      }
 
       const uploadError = {
-        type: "asset_upload_error",
-        userId,
-        attachmentId: "",
+        type: "asset_upload_instructions_error",
+        ordinal,
         batchId,
         draftId,
-        conversationId: event.conversationId,
-        success: false,
         error: this.wsServer.prisma.safeErrMsg(error)
-      } satisfies EventTypeMap["asset_upload_error"];
+      } satisfies EventTypeMap["asset_upload_instructions_error"];
 
       ws.send(JSON.stringify(uploadError));
 
       void this.wsServer.redis.publishTypedEvent(
         streamChannel,
-        "asset_upload_error",
+        "asset_upload_instructions_error",
         uploadError
       );
     }
@@ -193,12 +216,26 @@ export class ResolverAssetAttachOrPasteService extends ResolverAttachmentHydrati
       "postalCode" in userData &&
       "region" in userData
     ) {
-      console.log(
+      this.logger.info(
         `user ${userId} from ${userData.city}, ${userData.region} ${userData?.postalCode} ${userData.country} pasted an asset in chat driving this event.`
       );
     }
-    const { conversationId, filename, mime, size, batchId, draftId } = event;
+    const {
+      conversationId,
+      ordinal: sentOrdinal,
+      filename,
+      mime,
+      size,
+      batchId,
+      draftId
+    } = event;
+    // a web bundle from before `ordinal` was on the frame still has it at the
+    // end of the draft id
+    const ordinal =
+      sentOrdinal ??
+      Number.parseInt(draftId.slice(draftId.lastIndexOf("~") + 1), 10);
     const streamChannel = this.resolveChannel(conversationId, userId);
+    let createdId: string | undefined = undefined;
     try {
       const mimeType = mime;
 
@@ -211,7 +248,7 @@ export class ResolverAssetAttachOrPasteService extends ResolverAttachmentHydrati
 
       const sizeInfo = this.wsServer.prisma.extractor.autoFileSizeRaw(size);
 
-      console.log(
+      this.logger.info(
         `[Asset Paste] User ${userId} pasting ${properFilename} (${sizeInfo.value} ${sizeInfo.unit})`
       );
 
@@ -233,10 +270,7 @@ export class ResolverAssetAttachOrPasteService extends ResolverAttachmentHydrati
         conversationId,
         userId,
         seriesId: null,
-        ordinal: Number.parseInt(
-          draftId.slice(draftId.lastIndexOf(`~`) + 1),
-          10
-        ),
+        ordinal,
         batchId,
         allBlocksDeletedAt: null,
         compatStatus: "PENDING",
@@ -247,12 +281,13 @@ export class ResolverAssetAttachOrPasteService extends ResolverAttachmentHydrati
         status: "REQUESTED",
         uploadMethod: "PRESIGNED"
       });
-      console.log(
+      createdId = attachment.id;
+      this.logger.info(
         `[Asset Paste] Created attachment ${attachment.id} with key: ${presignedData.key}`
       );
 
       const uploadInstructions = {
-        type: "asset_upload_instructions", // Changed event type
+        type: "asset_upload_instructions",
         conversationId,
         attachmentId: attachment.id,
         bucket: presignedData.bucket,
@@ -266,7 +301,7 @@ export class ResolverAssetAttachOrPasteService extends ResolverAttachmentHydrati
         method: "PUT",
         requiredHeaders: presignedData.requiredHeaders
       } satisfies EventTypeMap["asset_upload_instructions"];
-      // Send presigned URL to client for direct upload
+
       this.assetDraftCacheByDraftId.set(draftId, {
         attachmentId: attachment.id,
         bucket: presignedData.bucket,
@@ -276,9 +311,9 @@ export class ResolverAssetAttachOrPasteService extends ResolverAttachmentHydrati
         mime: mimeType,
         batchId
       });
+
       ws.send(JSON.stringify(uploadInstructions));
 
-      // Notify other participants via Redis
       void this.wsServer.redis.publishTypedEvent(
         streamChannel,
         "asset_upload_progress",
@@ -295,24 +330,35 @@ export class ResolverAssetAttachOrPasteService extends ResolverAttachmentHydrati
         } satisfies EventTypeMap["asset_upload_progress"]
       );
     } catch (error) {
-      console.error("[Asset Paste] Error:", error);
+      this.logger.error(error, "[Asset Paste Error]");
+
+      // INIT threw after the row was written: the client never learns its id,
+      // so the row and its draft entry go before the error is reported
+      if (createdId) {
+        this.assetDraftCacheByDraftId.delete(draftId);
+        try {
+          await this.wsServer.prisma.deleteUnsentAttachment(userId, createdId);
+        } catch (cleanupError) {
+          this.logger.error(
+            { userId, attachmentId: createdId, err: cleanupError },
+            "[Asset INIT] could not delete the row left by a failed INIT"
+          );
+        }
+      }
 
       const uploadError = {
-        type: "asset_upload_error",
-        userId,
-        attachmentId: "",
+        type: "asset_upload_instructions_error",
+        ordinal,
         batchId,
         draftId,
-        conversationId: event.conversationId,
-        success: false,
         error: this.wsServer.prisma.safeErrMsg(error)
-      } satisfies EventTypeMap["asset_upload_error"];
+      } satisfies EventTypeMap["asset_upload_instructions_error"];
 
       ws.send(JSON.stringify(uploadError));
 
       void this.wsServer.redis.publishTypedEvent(
         streamChannel,
-        "asset_upload_error",
+        "asset_upload_instructions_error",
         uploadError
       );
     }

@@ -76,7 +76,6 @@ class PCMCaptureProcessor extends AudioWorkletProcessor {
     if (!ch) return true;
 
     if (this.boxFilter) {
-      // eslint-disable-next-line
       for (let i = 0; i < ch.length; i++) {
         this.acc += Math.max(-1, Math.min(1, ch[i] ?? 0));
         if (++this.accCount === this.step) {
@@ -122,3 +121,4 @@ class PCMCaptureProcessor extends AudioWorkletProcessor {
 }
 
 registerProcessor("pcm-capture", PCMCaptureProcessor);
+
