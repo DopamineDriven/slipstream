@@ -13,7 +13,7 @@ import type {
   DeepSeekModelIdUnion,
   KimiModelIdUnion,
   MiniMaxModelIdUnion,
-  OpenAiModelIdUnion,
+  OpenAIModelIdUnion,
   Unenumerate,
   ZaiModelIdUnion
 } from "@slipstream/types";
@@ -226,7 +226,7 @@ export type SummarizerArmEntry =
     })
   | (SummarizerArmBase & {
       provider: "OPENAI";
-      model: OpenAiModelIdUnion;
+      model: OpenAIModelIdUnion;
       effort: ReasoningEffort;
       /** the Responses arm passes an explicit value — pin it at the model ceiling */
       maxOutputTokens: number;
