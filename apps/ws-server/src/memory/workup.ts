@@ -166,24 +166,29 @@ export class ConversationMemoryWorkupService {
 
   /**
    * Postgres text rejects \0 outright (the claim insert would fail, not
-   * just to_tsvector), and persisted ANTHROPIC content can carry history-format
+   * just to_tsvector). A reply may lead with its [provider/model] name tag:
+   * one is fine, a run of the same tag collapses to one. Persisted ANTHROPIC
+   * content can also carry the older history-format
    * <model provider="..." name="..."> wrappers that would poison the tsv.
    */
   protected sanitizeMemoryContent(content: string, provider: $Enums.Provider) {
-    const nullByteFree = content.replace(/\0/g, "");
+    const cleaned = content
+      .replace(/\0/g, "")
+      .replace(/(\[[a-z0-9]+\/[^\]\s]+\])(?:\s*\1)+/g, "$1");
     if (provider === "ANTHROPIC") {
-      return nullByteFree
+      return cleaned
         .replace(/<model\s+provider="[^"]*"\s+name="[^"]*"\s*>/g, "")
         .replace(/<\/model>/g, "")
         .trim();
     }
-    return nullByteFree;
+    return cleaned;
   }
 
   protected attachmentProvenanceOrNull(
     att: MemoryRangeMessage["attachments"][number]
   ) {
     // toVectorStoreFilename throws on these — guard its preconditions, don't catch
+    if (!att.conversationId || !att.messageId) return null;
     return this.prisma.toVectorStoreFilename({
       ...att
     });
@@ -200,6 +205,14 @@ export class ConversationMemoryWorkupService {
     for (const block of msg.messageBlocks) {
       if (block.type === "TEXT") {
         textParts.push(this.sanitizeMemoryContent(block.content, msg.provider));
+      } else if (block.type === "IMAGE_GEN") {
+        // the block's content is the image's revised prompt; the image
+        // itself is on the attachment line below
+        if (block.content.length > 0) {
+          textParts.push(
+            `[image: ${this.sanitizeMemoryContent(block.content, msg.provider)}]`
+          );
+        }
       } else if (block.type === "THINKING") {
         thinkingDurMs += block.durationMs;
         if (includeThinking) {
@@ -213,11 +226,7 @@ export class ConversationMemoryWorkupService {
       }
     }
 
-    // deprecated Message.content is the fallback for pre-block rows
-    const content =
-      textParts.length > 0
-        ? textParts.join("\n")
-        : this.sanitizeMemoryContent(msg.content, msg.provider);
+    const content = textParts.join("\n");
 
     const attachmentLines = Array.of<string>();
     const attachmentProvenanceIds = Array.of<string>();

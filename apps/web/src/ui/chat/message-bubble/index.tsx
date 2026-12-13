@@ -607,6 +607,9 @@ function MessageBubbleImpl({
       }
 
       if (block.type === "IMAGE_GEN") {
+        // a job message paints its image on the canvas below; its block is
+        // the record, not a second figure
+        if (message.messageType === "IMAGE_GEN") continue;
         // an IMAGE_GEN block is only ever sent once its url exists, and the
         // persisted row carries the same three columns
         if (!block.cdnUrl || !block.width || !block.height) continue;
@@ -671,6 +674,7 @@ function MessageBubbleImpl({
     latestMessageBlock?.ordinal,
     liveIsThinking,
     message.id,
+    message.messageType,
     message.attachments,
     inlineImgGenData,
     blockOrdinalKey,

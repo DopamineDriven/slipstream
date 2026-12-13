@@ -15,6 +15,8 @@ import type { EnhancedRedisPubSub } from "@slipstream/redis-service";
 import type { S3Storage } from "@slipstream/storage-s3";
 import type {
   AIChatResponseImgGenSubFields,
+  ChatChunkAndResBlock,
+  ChatChunkAndResMsgBlock,
   EventTypeMap,
   GptImageAndFacilitatorsImgGenWorkupRT
 } from "@slipstream/types";
@@ -188,13 +190,7 @@ export class OpenAIResponsesImgGenService extends OpenAIGPTImageService {
     let activeBlock: OpenAIImgGenActiveMessageBlock | undefined = undefined;
     let nextOrdinal = 0;
 
-    const roundTrack = Array.of<{
-      type: $Enums.MessageBlockType;
-      content: string;
-      durationMs: number;
-      ordinal: number;
-      conversationId: string;
-    }>();
+    const roundTrack = Array.of<ChatChunkAndResMsgBlock>();
 
     const finalizeActiveBlock = () => {
       if (!activeBlock) {
@@ -322,7 +318,7 @@ export class OpenAIResponsesImgGenService extends OpenAIGPTImageService {
 
     const r = resImg as GptImageAndFacilitatorsImgGenWorkupRT;
 
-    partialImgsRequested = (r.partialImagesRequested ?? 3) > 0;
+    partialImgsRequested = true
     outputFormat = r.output_format;
     const tools = this.handleTooling(
       mod,
@@ -337,9 +333,8 @@ export class OpenAIResponsesImgGenService extends OpenAIGPTImageService {
         background: r.output_background,
         model: this.generatingModel,
         moderation: "low",
-        output_compression: r.output_compression,
         output_format: r.output_format,
-        partial_images: r.partialImagesRequested ?? 3,
+        partial_images:  r.partialImagesRequested ?? 3,
         quality: "xhigh",
         size: r.output_size ?? "auto"
       } satisfies OpenAI.Responses.Tool.ImageGeneration
@@ -987,6 +982,18 @@ export class OpenAIResponsesImgGenService extends OpenAIGPTImageService {
               conversationId
             });
           }
+
+          // the final image joins the block system the way grok's does: the
+          // revised prompt is its content, the paint facts ride with it
+          roundTrack.push({
+            type: "IMAGE_GEN",
+            content: finalImgObj.revised_prompt ?? "",
+            durationMs: 0,
+            ordinal: nextOrdinal,
+            conversationId,
+            inlineImageData: { width, height, cdnUrl: rt.cdnUrl, kind: "FINAL" }
+          } satisfies ChatChunkAndResBlock<"IMAGE_GEN">);
+          nextOrdinal += 1;
 
           const d = await this.prisma.handleAiChatResponse({
             chunk: openaiAgg,

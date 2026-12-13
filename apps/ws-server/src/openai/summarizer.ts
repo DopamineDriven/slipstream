@@ -9,10 +9,10 @@ import type { OpenAI } from "openai";
 import type { ReasoningEffort } from "openai/resources/shared.mjs";
 import { OpenAIServiceWorkup } from "@/openai/workup.ts";
 import type { S3Storage } from "@slipstream/storage-s3";
-import type { OpenAiModelIdUnion } from "@slipstream/types";
+import type { OpenAIModelIdUnion } from "@slipstream/types";
 
 export interface OpenAIStreamSummaryParams {
-  model: OpenAiModelIdUnion;
+  model: OpenAIModelIdUnion;
   maxOutputTokens: number;
   effort: ReasoningEffort;
   system: string;
