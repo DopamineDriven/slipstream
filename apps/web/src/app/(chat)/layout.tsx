@@ -6,6 +6,7 @@ import { AssetProvider } from "@/context/asset-context";
 import { AttachmentRegistryProvider } from "@/context/attachment-registry-context";
 import { AudioGenProvider } from "@/context/audio-gen-context";
 import { ChatWebSocketProvider } from "@/context/chat-ws-context";
+import { ConversationIdProvider } from "@/context/conversation-id-context";
 import { ConversationHydrationProvider } from "@/context/convo-hydration-context";
 import { ImageGenProvider } from "@/context/image-gen-context";
 import { ModelSelectionProvider } from "@/context/model-selection-context";
@@ -27,33 +28,35 @@ export default async function AuthedLayout({
   if (!session?.user) redirect("/auth/login");
   return (
     <ChatWebSocketProvider user={session.user}>
-      <ModelSelectionProvider>
-        <ApiKeysProvider>
-          <SettingsDrawerProvider>
-            <AssetProvider userId={session.user.id}>
-              <STTProvider userId={session.user.id}>
-                <AudioGenProvider>
-                  <ImageGenProvider>
-                    <TTSProvider>
-                      <ConversationHydrationProvider userId={session.user.id}>
-                        <AttachmentRegistryProvider>
-                          <NavigationSync />
-                          <AIChatProvider userId={session.user.id}>
-                            <PlaybackProvider>
-                              {children}
-                              {modal}
-                            </PlaybackProvider>
-                          </AIChatProvider>
-                        </AttachmentRegistryProvider>
-                      </ConversationHydrationProvider>
-                    </TTSProvider>
-                  </ImageGenProvider>
-                </AudioGenProvider>
-              </STTProvider>
-            </AssetProvider>
-          </SettingsDrawerProvider>
-        </ApiKeysProvider>
-      </ModelSelectionProvider>
+      <ConversationIdProvider>
+        <ModelSelectionProvider>
+          <ApiKeysProvider>
+            <SettingsDrawerProvider>
+              <AssetProvider userId={session.user.id}>
+                <STTProvider userId={session.user.id}>
+                  <AudioGenProvider>
+                    <ImageGenProvider>
+                      <TTSProvider>
+                        <ConversationHydrationProvider userId={session.user.id}>
+                          <AttachmentRegistryProvider>
+                            <NavigationSync />
+                            <AIChatProvider userId={session.user.id}>
+                              <PlaybackProvider>
+                                {children}
+                                {modal}
+                              </PlaybackProvider>
+                            </AIChatProvider>
+                          </AttachmentRegistryProvider>
+                        </ConversationHydrationProvider>
+                      </TTSProvider>
+                    </ImageGenProvider>
+                  </AudioGenProvider>
+                </STTProvider>
+              </AssetProvider>
+            </SettingsDrawerProvider>
+          </ApiKeysProvider>
+        </ModelSelectionProvider>
+      </ConversationIdProvider>
     </ChatWebSocketProvider>
   );
 }

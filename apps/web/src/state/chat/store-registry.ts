@@ -7,8 +7,9 @@
  * single-handler-per-event and is already owned by the asset / tts / api-key providers for their disjoint event
  * families), routes every `ai_chat_chunk` / `ai_chat_response` / `ai_chat_error` to its conversation's store by
  * `conversationId`, and owns the React-free half of the new-chat → real-id router-deception protocol (the raw
- * `history.replaceState` + the store-key migration). The façade supplies the two React-bound halves via
- * `setRekeyHandler` (active-id re-point on `"decoupled"`, the mandatory `router.replace` on `"recoupled"`).
+ * `history.replaceState` + the store-key migration). The façade supplies the React-bound half via
+ * `setRekeyHandler` (active-id re-point on `"decoupled"`). `"recoupled"` is still emitted when the flag clears,
+ * and nothing navigates on it any more.
  *
  * The data path is pure JS: network → `client.onmessage` → this listener → `store.applyX(evt)`. React touches it
  * at exactly two seams — the façade's `useEffect(() => registry.bindClient(client), [client])` handshake (input
@@ -21,6 +22,7 @@
  */
 
 import { ChatStore } from "@/state/chat/store";
+import { conversationIdStore } from "@/state/conversation-id/store";
 import type {
   ChatEventListener,
   ChatWebSocketClient
@@ -35,12 +37,13 @@ type WsListenerHost = Pick<ChatWebSocketClient, "addListener" | "removeListener"
  * the registry drives directly via `replaceState`) and Next's React Router (which only learns the real id at the
  * end). The façade `switch`es on it:
  *   - `"decoupled"` — mid-stream, the registry shallow-`replaceState`d the real id into the URL WITHOUT notifying
- *                     the router (the deception). The URL leads; `usePathname()` trails. The façade re-points its
- *                     active conversationId off this event (the SAME store instance, now under its real key), NOT
- *                     the stale pathname — so subscribers never miss a chunk.
- *   - `"recoupled"` — on `ai_chat_response`(done) / `ai_chat_error`, the façade runs the MANDATORY
- *                     `router.replace("/chat/"+conversationId, { scroll: false })`, bringing the router back in
- *                     sync with the URL the user has seen since `"decoupled"` (then the passive path effect resumes).
+ *                     the router (the deception). The URL leads and `usePathname()` follows it (Next patches the
+ *                     history methods); the route's params are what stay stale. The façade re-points its active
+ *                     conversationId off this event (the SAME store instance, now under its real key) — so
+ *                     subscribers never miss a chunk.
+ *   - `"recoupled"` — on `ai_chat_response`(done) / `ai_chat_error`, the transition flag clears and the passive
+ *                     path effect resumes. The façade used to run `router.replace` here to bring the router back
+ *                     in sync; it no longer does, because that real route change re-suspended the page.
  * See memory `project_newchat_router_deception`.
  */
 export type ChatRekeyPhase = "decoupled" | "recoupled";
@@ -70,6 +73,13 @@ export class ChatStoreRegistry {
   private boundClient: WsListenerHost | null = null;
   private boundListener: ChatEventListener | null = null;
   private rekeyHandler: ChatRekeyHandler | null = null;
+
+  /**
+   * Conversations that started in this tab, by real id. Their store already holds every message, so the chat
+   * surface never fetches history for them. Filled at the mint (or at the rekey, for a send that still used the
+   * sentinel); one id per new chat for the life of the tab.
+   */
+  private readonly bornHere = new Set<string>();
 
   // ── store lifecycle ───────────────────────────────────────────────────────
 
@@ -136,11 +146,14 @@ export class ChatStoreRegistry {
   private route(evt: ChatWsEvent) {
     switch (evt.type) {
       case "ai_chat_chunk":
+        // a chunk for an id this tab minted means the persist ran: the row exists
+        conversationIdStore.settle(evt.conversationId);
         this.resolveStore(evt.conversationId)?.applyChunk(evt);
         break;
       case "ai_chat_response": {
         const store = this.resolveStore(evt.conversationId);
         if (store === null) break;
+        conversationIdStore.settle(evt.conversationId);
         store.applyResponse(evt);
         if (evt.done) this.recoupleIfInFlight(store, evt.conversationId);
         break;
@@ -148,6 +161,11 @@ export class ChatStoreRegistry {
       case "ai_chat_error": {
         const store = this.resolveStore(evt.conversationId);
         if (store === null) break;
+        // an error can land either side of the persist: the ones sent before it carry the placeholder
+        // userMsgId, every provider error carries the real one
+        if (evt.userMsgId !== "no-msg-id-yet") {
+          conversationIdStore.settle(evt.conversationId);
+        }
         store.applyError(evt);
         this.recoupleIfInFlight(store, evt.conversationId);
         break;
@@ -187,13 +205,14 @@ export class ChatStoreRegistry {
    * `"new-chat"` key to its real id (no transplant — subscribers keep their `subscribe*` refs and never miss a
    * chunk), re-point the store's own id, then shallow-`replaceState` so the URL reads `/chat/<realId>` WITHOUT
    * notifying Next's router (the deception; guarded for SSR/tests), and flag the transition. The `"decoupled"`
-   * event re-points the façade's active id off `usePathname()` (which still reports the stale `new-chat`).
+   * event re-points the façade's active id directly, while its path effect is bailing on the flag.
    */
   private rekeyBegin(store: ChatStore, conversationId: string) {
     this.stores.delete("new-chat");
     this.lastAccess.delete("new-chat");
     this.stores.set(conversationId, store);
     this.touch(conversationId);
+    this.bornHere.add(conversationId);
 
     store.setConversationId(conversationId);
     if (typeof window !== "undefined") {
@@ -209,8 +228,8 @@ export class ChatStoreRegistry {
 
   /**
    * Router deception — STEP 3 (recouple), fired on `applyResponse(done)` / `applyError` for a store mid-transition.
-   * Clears the flag and emits `"recoupled"` so the façade runs the MANDATORY `router.replace` that finally
-   * reconciles Next's router to the real id. No-op for an ordinary existing-conversation completion (flag false).
+   * Clears the flag and emits `"recoupled"`. Nothing navigates on it any more. No-op for an ordinary
+   * existing-conversation completion (flag false).
    */
   private recoupleIfInFlight(store: ChatStore, conversationId: string) {
     if (!store.getStatusSnapshot().urlTransitionInFlight) return;
@@ -218,9 +237,19 @@ export class ChatStoreRegistry {
     this.rekeyHandler?.({ phase: "recoupled", conversationId });
   }
 
-  /** The façade registers the React-bound half of the rekey (active-id re-point + `router.replace`); `null` clears. */
+  /** The façade registers the React-bound half of the rekey (the active-id re-point); `null` clears. */
   public setRekeyHandler(handler: ChatRekeyHandler | null) {
     this.rekeyHandler = handler;
+  }
+
+  /** A chat minted in this tab is born here from the send, with no rekey to mark it. */
+  public markBornHere(conversationId: string) {
+    this.bornHere.add(conversationId);
+  }
+
+  /** Whether this conversation started in this tab (see `bornHere`). */
+  public wasBornHere(conversationId: string) {
+    return this.bornHere.has(conversationId);
   }
 
   // ── eviction (bounded LRU) ─────────────────────────────────────────────────

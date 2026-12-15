@@ -114,7 +114,7 @@ export interface ConversationMessagesPage {
 /**
  * Store command surface (signatures live on the `ChatStore` class in `store.ts`) — all reflexive, no param bags:
  *   - `beginSend(request: AIChatRequest, optimisticUser: MessageSingleton<true>)` — the send event + the
- *     optimistic user bubble; `isNewChat` (`conversationId === "new-chat"`) is derived inside the store.
+ *     optimistic user bubble; `isNewChat` is read off the request's own flag.
  *   - `applyChunk(AIChatChunk)` / `applyResponse(AIChatResponse)` / `applyError(AIChatError)` — verbatim events.
  *   - `hydratePage(ConversationMessagesPage)` / `prependHistory(ConversationMessagesPage)` — the singleton page.
  *   - `patchMessageReaction(message: MessageSingleton<true>)` — re-commit the `rxnAction` server-action result.

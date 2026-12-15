@@ -6,8 +6,10 @@ import {
   useCallback,
   useContext,
   useMemo,
-  useState
+  useState,
+  useSyncExternalStore
 } from "react";
+import { conversationIdStore } from "@/state/conversation-id/store";
 
 interface PathnameContextValue {
   pathname: string;
@@ -29,6 +31,17 @@ export function PathnameProvider({
     setCurrentPathname(pathname);
   }, []);
 
+  // An id this tab minted has no row until the server has persisted the conversation. Until then everything that
+  // takes its conversation from here (uploads, dictation) is told the chat is unbound, exactly as it is on "/".
+  const pathSegment = currentPathname.split("/")[2];
+  const pathId =
+    currentPathname.startsWith("/chat") && pathSegment ? pathSegment : null;
+  const unpersisted = useSyncExternalStore(
+    conversationIdStore.subscribe,
+    () => pathId !== null && conversationIdStore.isUnpersisted(pathId),
+    () => false
+  );
+
   const value = useMemo<PathnameContextValue>(() => {
     const isHome = currentPathname === "/";
     const isChat = currentPathname.startsWith("/chat");
@@ -42,7 +55,7 @@ export function PathnameProvider({
     } else if (isChat) {
       const parts = currentPathname.split("/");
       if (parts.length >= 3 && parts[2]) {
-        conversationId = parts[2];
+        conversationId = unpersisted ? "new-chat" : parts[2];
       } else {
         conversationId = "new-chat";
       }
@@ -56,7 +69,7 @@ export function PathnameProvider({
       conversationId,
       setPathname
     };
-  }, [currentPathname, setPathname]);
+  }, [currentPathname, setPathname, unpersisted]);
 
   return (
     <PathnameContext.Provider value={value}>

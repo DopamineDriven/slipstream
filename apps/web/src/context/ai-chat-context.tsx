@@ -8,9 +8,10 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState
 } from "react";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { useChatWebSocketContext } from "@/context/chat-ws-context";
 import { useModelSelection } from "@/context/model-selection-context";
 import {
@@ -102,7 +103,6 @@ export function AIChatProvider({
   children: ReactNode;
   userId?: string;
 }) {
-  const router = useRouter();
   const pathname = usePathname();
   const { client, isConnected } = useChatWebSocketContext();
   const { selectedModel } = useModelSelection();
@@ -133,18 +133,18 @@ export function AIChatProvider({
   // Rebinds on client identity change (reconnect / user switch); idempotent under StrictMode.
   useEffect(() => chatStoreRegistry.bindClient(client), [client]);
 
-  // The React-bound half of the router deception: re-point the active id on the shallow rekey (`decoupled`), and
-  // run the MANDATORY router reconcile at completion (`recoupled`). See memory `project_newchat_router_deception`.
+  // The React-bound half of the rekey: re-point the active id when the registry moves the store to its real id
+  // (`decoupled`). The router is not reconciled at completion any more: the URL already reads `/chat/<realId>`
+  // from the rekey's `replaceState` (and `usePathname()` follows it), and the chat surface takes its id from this
+  // façade, not from the route param, so the stale param is never read.
   useEffect(() => {
     chatStoreRegistry.setRekeyHandler(event => {
       if (event.phase === "decoupled") {
         setActiveConversationId(event.conversationId);
-      } else {
-        router.replace(`/chat/${event.conversationId}`, { scroll: false });
       }
     });
     return () => chatStoreRegistry.setRekeyHandler(null);
-  }, [router]);
+  }, []);
 
   const status = useChatStatus(store);
   const draft = useChatDraft(store);
@@ -155,9 +155,13 @@ export function AIChatProvider({
   useEffect(() => {
     if (status.isStreaming || status.urlTransitionInFlight) return;
     const pathId = pathParser(pathname).conversationId ?? null;
-    if (pathId && pathId !== activeConversationId) {
+    // "/" has no conversation, so the last one visited is dropped there. Any
+    // other path without an id (the lightbox, settings) sits over a chat and
+    // keeps it.
+    const next = pathId ?? (pathname === "/" ? null : activeConversationId);
+    if (next !== activeConversationId) {
       // eslint-disable-next-line react-hooks/set-state-in-effect
-      setActiveConversationId(pathId);
+      setActiveConversationId(next);
     }
   }, [
     pathname,
@@ -170,9 +174,17 @@ export function AIChatProvider({
   // `pathname` is a dependency on purpose: when the router resyncs at recouple (`router.replace` → `/chat/<id>`),
   // Next re-renders the layout's static `<title>` and clobbers the imperative write. The title itself has not
   // changed since the first chunk, so without the path this effect would never reassert it.
+  // The page's own title is remembered before the first override. With no router reconcile after a new chat, going
+  // back to "/" is no longer a route change Next re-renders the layout's `<title>` for, so it is put back here.
+  const baseTitleRef = useRef<string | undefined>(undefined);
   useEffect(() => {
-    if (!status.title) return;
-    if (typeof window !== "undefined") window.document.title = status.title;
+    if (typeof window === "undefined") return;
+    baseTitleRef.current ??= window.document.title;
+    if (status.title) {
+      window.document.title = status.title;
+    } else if (pathname === "/") {
+      window.document.title = baseTitleRef.current;
+    }
   }, [status.title, pathname]);
 
   // ONE draft fold per token — drives BOTH the legacy scalar fields and the synthetic streaming bubble.
@@ -197,7 +209,22 @@ export function AIChatProvider({
     [derived, renderContext]
   );
 
-  const sendChat = useSendChat(store, userId);
+  // A send that starts a conversation switches the façade to that conversation's store in the same batch as its
+  // active id. The store is already streaming by the time React renders, so the path effect above bails instead
+  // of dropping back to "no conversation" while `usePathname()` is still catching up with the pushed URL.
+  const adoptConversation = useCallback(
+    (conversationId: string, next: ChatStore) => {
+      setActiveConversationId(conversationId);
+      setStore(next);
+    },
+    []
+  );
+  const sendChat = useSendChat(
+    store,
+    userId,
+    activeConversationId,
+    adoptConversation
+  );
   const clearError = useCallback(() => store.clearError(), [store]);
   const resetStreamingState = useCallback(
     () => store.resetStreamingState(),
@@ -212,7 +239,10 @@ export function AIChatProvider({
         streamedText: derived?.text ?? "",
         isStreaming: status.isStreaming,
         isComplete: !status.isStreaming,
-        isNewChat: status.urlTransitionInFlight,
+        // the first response of a chat that started in this tab, whichever way it got its id
+        isNewChat:
+          status.urlTransitionInFlight ||
+          (status.isNewChat && status.isStreaming),
         error,
         thinkingText: derived?.thinkingText ?? "",
         isThinking: derived?.isThinking ?? false,
@@ -254,8 +284,8 @@ export function useAIChatContext() {
  * listener. The façade's whole job is the React seam:
  *   - resolve the active store CLIENT-ONLY (the registry's module-global Map must never be mutated server-side),
  *   - bind the registry's fan-out listener to the live client (`bindClient`),
- *   - own the React-bound half of the new-chat → real-id router deception (`setRekeyHandler`: re-point the active
- *     id on `decoupled`, the MANDATORY `router.replace` on `recoupled`),
+ *   - own the React-bound half of the new-chat → real-id rekey (`setRekeyHandler`: re-point the active id on
+ *     `decoupled`; the router is no longer reconciled on `recoupled`),
  *   - derive the live draft ONCE and assemble the legacy `AIChatContextValue` so existing consumers
  *     (`dynamic`, `sidebar`) keep their `useAIChatContext()` ergonomics unchanged.
  *

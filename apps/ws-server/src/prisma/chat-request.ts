@@ -4,6 +4,7 @@ import type { VideoGenValidation } from "@slipstream/video-gen";
 import type { ExtractService } from "@/extract/index.ts";
 import type { LoggerService } from "@/logger/index.ts";
 import { PrismaChatRequestWorkupService } from "@/prisma/chat-request-workup.ts";
+import { isCuid } from "@paralleldrive/cuid2";
 
 export class PrismaChatRequestService extends PrismaChatRequestWorkupService {
   constructor(
@@ -27,6 +28,14 @@ export class PrismaChatRequestService extends PrismaChatRequestWorkupService {
   }>) {
     const { keyId, apiKey } = await this.handleApiKeyLookup(provider, userId);
     const { model, topP, maxTokens, systemPrompt, temperature } = data;
+    const isNewChat = data.isNewChat === true || this.isNewChat(conversationId);
+    // the sentinel leaves the id to the schema default; an id the client
+    // minted is used as sent
+    const id = this.isNewChat(conversationId) ? undefined : conversationId;
+    // client input headed for a primary key: shape first
+    if (isNewChat && typeof id !== "undefined" && !isCuid(id)) {
+      throw new Error(`malformed conversation id ${id}`);
+    }
     if (
       this.isAudioGenCapable(provider) &&
       data?.audioGenEnabled === true &&
@@ -53,10 +62,11 @@ export class PrismaChatRequestService extends PrismaChatRequestWorkupService {
           }
         }
       } as const;
-      if (this.isNewChat(conversationId)) {
+      if (isNewChat) {
         if (typeof batchId !== "undefined") {
           /** CREATE, WITH ATTACHMENTS, WITH AUDIO GEN */
           return await this.createWithAttachmentsWithAudioGen({
+            id,
             batchId,
             create: {
               maxTokens,
@@ -73,6 +83,7 @@ export class PrismaChatRequestService extends PrismaChatRequestWorkupService {
         } else {
           /** CREATE, SANS ATTACHMENTS, WITH AUDIO GEN */
           return await this.createSansAttachmentsWithAudioGen({
+            id,
             apiKey,
             keyId,
             userId,
@@ -142,10 +153,11 @@ export class PrismaChatRequestService extends PrismaChatRequestWorkupService {
         keyId,
         ...data
       });
-      if (this.isNewChat(conversationId)) {
+      if (isNewChat) {
         if (typeof batchId !== "undefined") {
           /** CREATE, WITH ATTACHMENTS, WITH VIDEO GEN */
           return await this.createWithAttachmentsWithVideoGen({
+            id,
             batchId,
             apiKey,
             create: {
@@ -162,6 +174,7 @@ export class PrismaChatRequestService extends PrismaChatRequestWorkupService {
         } else {
           /** CREATE, SANS ATTACHMENTS, WITH VIDEO GEN */
           return await this.createSansAttachmentsWithVideoGen({
+            id,
             apiKey,
             create: {
               enableAssetGen: true,
@@ -232,10 +245,11 @@ export class PrismaChatRequestService extends PrismaChatRequestWorkupService {
         ...data
       });
       /** CREATE */
-      if (this.isNewChat(conversationId)) {
+      if (isNewChat) {
         if (typeof batchId !== "undefined") {
           /** CREATE, WITH ATTACHMENTS, WITH IMAGE GEN */
           return await this.createWithAttachmentsWithImgGen({
+            id,
             batchId,
             create: {
               maxTokens,
@@ -253,6 +267,7 @@ export class PrismaChatRequestService extends PrismaChatRequestWorkupService {
         } else {
           /** CREATE, SANS ATTACHMENTS, WITH IMAGE GEN */
           return await this.createSansAttachmentsWithImgGen({
+            id,
             create: {
               maxTokens,
               enableAssetGen: true,
@@ -303,10 +318,11 @@ export class PrismaChatRequestService extends PrismaChatRequestWorkupService {
         }
       }
     }
-    if (conversationId === "new-chat" && model) {
+    if (isNewChat && model) {
       if (typeof batchId !== "undefined") {
         /** CREATE, WITH ATTACHMENTS */
         return await this.createWithAttachments({
+          id,
           apiKey,
           batchId,
           create: { maxTokens, systemPrompt, temperature, topP },
@@ -319,6 +335,7 @@ export class PrismaChatRequestService extends PrismaChatRequestWorkupService {
       } else {
         /** CREATE, SANS ATTACHMENTS */
         return await this.createSansAttachments({
+          id,
           apiKey,
           create: { maxTokens, systemPrompt, temperature, topP },
           keyId,

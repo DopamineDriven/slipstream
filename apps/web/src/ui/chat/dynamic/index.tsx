@@ -18,9 +18,13 @@ import { ChatScrollProvider } from "@/context/chat-scroll-context";
 import { useCookiesCtx } from "@/context/cookie-context";
 import { useModelSelection } from "@/context/model-selection-context";
 import { usePathnameContext } from "@/context/pathname-context";
-import { useChatCommitted } from "@/hooks/use-chat-store-selector";
+import {
+  useChatCommitted,
+  useChatStatus
+} from "@/hooks/use-chat-store-selector";
 import { useHydrateChatStore } from "@/hooks/use-hydrate-chat-store";
 import { cn } from "@/lib/utils";
+import { chatStoreRegistry } from "@/state/chat/store-registry";
 import { ChatAreaSkeleton } from "@/ui/chat/chat-area-skeleton";
 import { ChatFeed } from "@/ui/chat/chat-feed";
 import { ChatHero } from "@/ui/chat/chat-hero";
@@ -95,10 +99,16 @@ export function ChatInterface({
 
   // Hydrate cold history client-side via SWR (replaces the old server-route `initialMessages` seed). Home / new-chat
   // carry no server history, so skip the fetch. The store stays the single read model; the bridge writes into it.
+  // The id is read off the store being hydrated, not off the route param or the façade's active id, so the two can
+  // never name different conversations. The façade swaps its store one commit after its active id; pairing the
+  // new id with the old store would pour one conversation's cached pages into another's store. A chat that
+  // started in this tab already holds every message, so it never fetches.
+  const storeConversationId = useChatStatus(store).conversationId;
   const historyConversationId =
-    conversationId === "new-chat" || conversationId === "home"
+    storeConversationId === "new-chat" ||
+    chatStoreRegistry.wasBornHere(storeConversationId)
       ? undefined
-      : conversationId;
+      : storeConversationId;
   const {
     error: historyError,
     loadMore,

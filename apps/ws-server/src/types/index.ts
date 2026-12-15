@@ -207,6 +207,8 @@ export type ConversationSettingsCreatePropsWithAssetGen = {
 };
 
 export type CreateWithAttachmentsProps = {
+  /** set when the client minted the conversation id; absent leaves it to the schema default */
+  id?: string;
   batchId: string;
   prompt: string;
   provider: Provider;
@@ -230,6 +232,8 @@ export type UpdateWithAttachmentsProps = {
 };
 
 export type CreateSansAttachmentsProps = {
+  /** set when the client minted the conversation id; absent leaves it to the schema default */
+  id?: string;
   prompt: string;
   provider: Provider;
   model?: AllModelsUnion;
@@ -257,6 +261,8 @@ export type ConversationSettingsCreatePropsSansAssetGen = {
 };
 
 export type CreateWithAttachmentsWithImgGenProps = {
+  /** set when the client minted the conversation id; absent leaves it to the schema default */
+  id?: string;
   batchId: string;
   userId: string;
   apiKey: string | null;
@@ -266,6 +272,8 @@ export type CreateWithAttachmentsWithImgGenProps = {
 };
 
 export type CreateWithAttachmentsWithAudioGenProps = {
+  /** set when the client minted the conversation id; absent leaves it to the schema default */
+  id?: string;
   batchId: string;
   userId: string;
   apiKey: string | null;
@@ -295,6 +303,8 @@ export type UpdateWithAttachmentsWithAudioGenProps = {
 };
 
 export type CreateWithAttachmentsWithVideoGenProps = {
+  /** set when the client minted the conversation id; absent leaves it to the schema default */
+  id?: string;
   batchId: string;
   userId: string;
   apiKey: string | null;
@@ -304,6 +314,8 @@ export type CreateWithAttachmentsWithVideoGenProps = {
 };
 
 export type CreateSansAttachmentsWithVideoGenProps = {
+  /** set when the client minted the conversation id; absent leaves it to the schema default */
+  id?: string;
   userId: string;
   apiKey: string | null;
   keyId: string | null;
@@ -312,6 +324,8 @@ export type CreateSansAttachmentsWithVideoGenProps = {
 };
 
 export type CreateSansAttachmentsWithAudioGenProps = {
+  /** set when the client minted the conversation id; absent leaves it to the schema default */
+  id?: string;
   userId: string;
   apiKey: string | null;
   keyId: string | null;
@@ -339,6 +353,8 @@ export type UpdateWithAttachmentsWithVideoGenProps = {
 };
 
 export type CreateSansAttachmentsWithImgGenProps = {
+  /** set when the client minted the conversation id; absent leaves it to the schema default */
+  id?: string;
   userId: string;
   apiKey: string | null;
   keyId: string | null;
