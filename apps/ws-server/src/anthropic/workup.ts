@@ -150,7 +150,7 @@ export class AnthropicWorkup extends AnthropicBaseService {
         } else {
           const fourWeeks = 28 * 24 * 60 * 60 * 1000;
           const createdAtVsNow =
-            Date.now() - new Date(file.created_at).getMilliseconds();
+            Date.now() - new Date(file.created_at).getTime();
           if (createdAtVsNow > fourWeeks) {
             arrToDelete.push({
               id: file.id,
@@ -343,13 +343,17 @@ export class AnthropicWorkup extends AnthropicBaseService {
     apiKey?: string
   ) {
     const cacheKey = `${keyFingerprint}:${attachment.id}`;
+    // the block models are served right now (compat when there are two), the
+    // same one the history formatters resolve. A stored file is reused only
+    // when it was uploaded from that block: its filename ends in the block's ext
+    const { ext } = this.prisma.attBlockConvoHistory(attachment);
 
     // Check in-memory cache AND verify file exists in authoritative registry
     const cached = this.assetCache.get(cacheKey);
     if (cached?.fileId && cached?.dbRecordId) {
       // Verify the file still exists in the authoritative registry
       const registryEntry = this.fileRegistry.get(cached.fileId);
-      if (registryEntry) {
+      if (registryEntry?.filename.endsWith(`.${ext}`)) {
         this.logger.debug(
           {
             dbRecordId: cached.dbRecordId,
@@ -362,10 +366,11 @@ export class AnthropicWorkup extends AnthropicBaseService {
         void this.markFileAccessed(cached.fileId, cached.dbRecordId, cacheKey);
         return cached.fileId;
       } else {
-        // File not in registry, clear from cache as it may have been deleted
+        // File not in registry (it may have been deleted) or uploaded from
+        // another block of this attachment: clear it from cache
         this.logger.warn(
           { fileId: cached.fileId },
-          "Cached file not found in registry, clearing cache entry"
+          "Cached file not in registry or not the served block, clearing cache entry"
         );
         this.assetCache.delete(cacheKey);
       }
@@ -380,7 +385,7 @@ export class AnthropicWorkup extends AnthropicBaseService {
     if (existing?.providerRef && existing?.id) {
       // Verify the file exists in the authoritative registry
       const registryEntry = this.fileRegistry.get(existing.providerRef);
-      if (registryEntry) {
+      if (registryEntry?.filename.endsWith(`.${ext}`)) {
         this.logger.debug(
           {
             providerRef: existing.providerRef,
@@ -397,10 +402,11 @@ export class AnthropicWorkup extends AnthropicBaseService {
         void this.markFileAccessed(existing.providerRef, existing.id, cacheKey);
         return existing.providerRef;
       } else {
-        // File exists in DB but not in registry - it may have been deleted
+        // File exists in DB but not in registry (it may have been deleted),
+        // or it was uploaded from another block of this attachment
         this.logger.warn(
           { providerRef: existing.providerRef },
-          "DB file not found in registry, will re-upload"
+          "DB file not in registry or not the served block, will re-upload"
         );
       }
     }

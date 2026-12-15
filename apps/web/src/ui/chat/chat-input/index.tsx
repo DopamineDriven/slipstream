@@ -10,7 +10,6 @@ import type {
   RefObject
 } from "react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
 import { useAssetUpload } from "@/context/asset-context";
 import { useCookiesCtx } from "@/context/cookie-context";
 import { useImageGen } from "@/context/image-gen-context";
@@ -97,7 +96,6 @@ export function ChatInput({
   children,
   autoSubmitInitialPrompt = true
 }: UnifiedChatInputProps) {
-  const router = useRouter();
 
   const [openAttach, setOpenAttach] = useState(false);
 
@@ -160,7 +158,8 @@ export function ChatInput({
 
   const isLockedRef = useRef(false);
 
-  const { isHome } = usePathnameContext();
+  // the conversation an upload belongs to: "new-chat" on "/" and until a chat minted here has been persisted
+  const { conversationId: boundConversationId } = usePathnameContext();
 
   const assets = useAssets({
     allowedTypes: [
@@ -311,7 +310,6 @@ export function ChatInput({
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setMessage(prompt);
     if (autoSubmitInitialPrompt) {
-      if (isHome) router.replace("/chat/new-chat", { scroll: false });
       requestAnimationFrame(() => formRef.current?.requestSubmit());
     }
     try {
@@ -395,43 +393,6 @@ export function ChatInput({
       const composed = quotedMarkdown
         ? `${quotedMarkdown}\n\n${trimmedMessage}`
         : trimmedMessage;
-      if (isHome) {
-        try {
-          sessionStorage.setItem("chat.initialPrompt", composed);
-          // Persist any current attachments for optimistic display across navigation
-          const optimistic = attachmentsRef.current;
-          if (optimistic.length > 0) {
-            const batchId = assetUpload.getBatchId();
-            const payload = optimistic.map(a => {
-              const info = assetUpload.getByPreviewId(a.id);
-              return {
-                id: a.id,
-                filename: a.filename,
-                mime: a.mime,
-                size: a.size,
-                width: a.width,
-                height: a.height,
-                draftId: info?.draftId ?? null,
-                cdnUrl: info?.cdnUrl ?? null,
-                publicUrl: info?.publicUrl ?? null
-              };
-            });
-            sessionStorage.setItem(
-              "chat.initialAttachments",
-              JSON.stringify(payload)
-            );
-            if (batchId) {
-              sessionStorage.setItem("chat.initialAttachmentsBatchId", batchId);
-            }
-          }
-        } catch (err) {
-          console.log(err);
-        }
-        router.push(`/chat/new-chat`, { scroll: false });
-        setIsSubmitting(false);
-        isLockedRef.current = false;
-        return;
-      }
       try {
         console.log(
           `[ChatInput] Sending message in conversation: ${activeConversationId ?? conversationId}`
@@ -473,8 +434,6 @@ export function ChatInput({
       quotes,
       isSubmitting,
       message,
-      router,
-      isHome,
       imgGen.enabled,
       imgGen.fields,
       assetUpload,
@@ -497,17 +456,17 @@ export function ChatInput({
     async (e: ReactClipboardEvent<HTMLTextAreaElement>) => {
       const created = await assets.handlePaste(e);
       if (created && created.length > 0) {
-        const convId = activeConversationId ?? "new-chat";
+        const convId = boundConversationId ?? "new-chat";
         assetUpload.registerAssets(created, convId, "PASTED");
       }
     },
-    [assets, assetUpload, activeConversationId]
+    [assets, assetUpload, boundConversationId]
   );
 
   const handleFilesFromPopover = useCallback(
     async (files: File[]) => {
       if (!files.length) return;
-      const convId = activeConversationId ?? "new-chat";
+      const convId = boundConversationId ?? "new-chat";
       const batchId = assetUpload.getBatchId();
 
       const created: AttachmentPreview[] = [];
@@ -520,7 +479,7 @@ export function ChatInput({
       }
       setOpenAttach(false);
     },
-    [assets, assetUpload, activeConversationId]
+    [assets, assetUpload, boundConversationId]
   );
 
   const onInputChange = useCallback(

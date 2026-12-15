@@ -73,6 +73,7 @@ export function makeRequest(
   return {
     type: "ai_chat_request",
     conversationId,
+    isNewChat: conversationId === "new-chat",
     prompt: "test prompt",
     provider: "openai",
     ...overrides

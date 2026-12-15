@@ -49,6 +49,10 @@ export interface AIChatResEntity<T extends `ai_chat_${AIChatEventTypeUnion}`> {
 
 export type AIChatRequest = {
   type: "ai_chat_request";
+  /**
+   * default: false
+   */
+  isNewChat: boolean;
   conversationId: string;
   prompt: string;
   provider: Lowercase<$Enums.Provider>;

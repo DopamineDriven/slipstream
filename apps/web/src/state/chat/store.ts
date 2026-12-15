@@ -186,7 +186,7 @@ export class ChatStore extends ChatMessageWorkup {
     request: AIChatRequest,
     optimisticUser: MessageSingleton<true>
   ) {
-    this.isNewChat = request.conversationId === "new-chat";
+    this.isNewChat = request.isNewChat;
     this.phase = this.isNewChat ? "awaiting-id" : "streaming";
     this.isStreaming = true;
     this.isInterrupted = false;

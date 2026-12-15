@@ -23,6 +23,7 @@ export class PrismaChatRequestWorkupImgGenService extends PrismaChatRequestWorku
   }
 
   protected async createWithAttachmentsWithImgGen({
+    id,
     batchId,
     create,
     messageData,
@@ -34,6 +35,7 @@ export class PrismaChatRequestWorkupImgGenService extends PrismaChatRequestWorku
       await this.handleAiChatReqCreateConAttachments({ userId, batchId });
     const convo = (await this.prismaClient.conversation.create({
       data: {
+        id,
         userId,
         userKeyId: keyId,
         conversationSettings: { create }
@@ -72,6 +74,7 @@ export class PrismaChatRequestWorkupImgGenService extends PrismaChatRequestWorku
   }
 
   protected async createSansAttachmentsWithImgGen({
+    id,
     create,
     messageData,
     userId,
@@ -82,6 +85,7 @@ export class PrismaChatRequestWorkupImgGenService extends PrismaChatRequestWorku
 
     const convo = await this.prismaClient.conversation.create({
       data: {
+        id,
         userId,
         userKeyId: keyId,
         conversationSettings

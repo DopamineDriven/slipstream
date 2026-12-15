@@ -91,10 +91,16 @@ export class ResolverChatService extends ResolverTTSService {
       );
     }
 
+    // the client says so, or the sentinel does (the CLI, a tab on an older bundle
+    // that sends no flag at all)
+    const isNewChat =
+      event.isNewChat === true || conversationIdInitial.startsWith("new-chat");
+
     const reqObj = {
       userId,
       batchId,
       conversationId: conversationIdInitial,
+      isNewChat,
       prompt,
       provider,
       imgGenEnabled: isImgGenEnabled,
@@ -167,8 +173,7 @@ export class ResolverChatService extends ResolverTTSService {
         : "America/Chicago"
     } as const;
 
-    const isNewChat = conversationIdInitial.startsWith("new-chat"),
-      msgs = res.messages satisfies MessageSingleton<true>[],
+    const msgs = res.messages satisfies MessageSingleton<true>[],
       userMsgId = res.messages.at(-1)?.id ?? "",
       conversationId = res.id,
       apiKey = res.apiKey ?? undefined,

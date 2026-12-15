@@ -21,6 +21,7 @@ export class PrismaChatRequestWorkupAudioService extends PrismaChatRequestWorkup
     super(prisma, extractor, logger, videoGen, isProd);
   }
   protected async createSansAttachmentsWithAudioGen({
+    id,
     create,
     messageData,
     userId,
@@ -31,6 +32,7 @@ export class PrismaChatRequestWorkupAudioService extends PrismaChatRequestWorkup
 
     const convo = await this.prismaClient.conversation.create({
       data: {
+        id,
         userId,
         userKeyId: keyId,
         conversationSettings
@@ -65,6 +67,7 @@ export class PrismaChatRequestWorkupAudioService extends PrismaChatRequestWorkup
   }
 
   protected async createWithAttachmentsWithAudioGen({
+    id,
     batchId,
     create,
     messageData,
@@ -76,6 +79,7 @@ export class PrismaChatRequestWorkupAudioService extends PrismaChatRequestWorkup
       await this.handleAiChatReqCreateConAttachments({ userId, batchId });
     const convo = await this.prismaClient.conversation.create({
       data: {
+        id,
         userId,
         userKeyId: keyId,
         conversationSettings: { create }
