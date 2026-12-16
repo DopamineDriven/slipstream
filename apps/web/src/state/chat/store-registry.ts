@@ -271,6 +271,8 @@ export class ChatStoreRegistry {
       if (this.stores.size <= ChatStoreRegistry.MAX_STORES) break;
       this.stores.delete(id);
       this.lastAccess.delete(id);
+      // its messages went with the store, so the next visit has to load them from the API
+      this.bornHere.delete(id);
     }
   }
 

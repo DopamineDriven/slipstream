@@ -11,6 +11,7 @@ if [ -z "${GOOGLE_API_KEY:-}" ]; then
 fi
 
 MODEL="${1:-lyria-3.5}"
+THINKING="${2:-high}"
 
 if [[ -z "${PROMPT:-}" ]]; then
     PROMPT="$(
@@ -152,6 +153,7 @@ PAYLOAD="$(
     jq -n \
         --arg model "$MODEL" \
         --arg prompt "$PROMPT" \
+        --arg thinking "$THINKING" \
         '{
             model: $model,
             store: false,
@@ -170,7 +172,10 @@ PAYLOAD="$(
                     type: "text",
                     text: $prompt
                 }
-            ]
+            ],
+            generation_config: {
+                thinking_summaries: "auto"
+            }
         }'
 )"
 

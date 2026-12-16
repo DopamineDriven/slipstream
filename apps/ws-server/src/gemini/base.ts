@@ -281,7 +281,9 @@ export class GeminiBaseService {
   protected isNanoBanana3(m: string) {
     return m==="gemini-nano-banana-3"
   }
-
+protected isLyria4(m: string) {
+  return m ==="lyria-4"
+}
   protected isNanoBananaFam(m: string) {
     return (
       this.isNanoBanana3(m) ||

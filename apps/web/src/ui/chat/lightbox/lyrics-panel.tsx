@@ -1,5 +1,7 @@
 import { parseLyrics } from "@/lib/lyrics";
+import { isMarkdownLyrics } from "@/lib/lyrics-markdown";
 import { cn } from "@/lib/utils";
+import { LyricsMarkdown } from "@/ui/chat/lightbox/lyrics-markdown";
 
 export function LyricsPanel({
   lyrics,
@@ -8,6 +10,9 @@ export function LyricsPanel({
   lyrics: string;
   className?: string | undefined;
 }) {
+  if (isMarkdownLyrics(lyrics)) {
+    return <LyricsMarkdown lyrics={lyrics} className={className} />;
+  }
   const sections = parseLyrics(lyrics);
   return (
     <section

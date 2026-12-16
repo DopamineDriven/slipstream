@@ -20,7 +20,7 @@ const absPath = [
 const audioService = new AudioService();
 (async (path: string) => {
   return audioService.parseAudio(
-    new Uint8Array(await fs.fileToBufferAsync(resolve(path)))
+    new Uint8Array(await fs.fileToBufferAsync(resolve(path)) as Buffer)
   );
 })(absPath["9"]).then(t => {
   const filename = absPath["9"].slice(absPath["9"].lastIndexOf("/") + 1);

@@ -56,6 +56,7 @@ export const displayNameModelsByProvider = {
     "Nano Banana 2",
     "Nano Banana Pro",
     "Nano Banana",
+    "Lyria 4",
     "Lyria 3.5",
     "Lyria 3 Pro Preview",
     "Lyria 3 Clip Preview",

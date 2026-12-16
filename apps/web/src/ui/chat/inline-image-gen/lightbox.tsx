@@ -8,7 +8,7 @@ import { useCookiesCtx } from "@/context/cookie-context";
 import { audioSubtitle, playbackTrack } from "@/lib/asset-view";
 import { formatDate, truncateMiddle } from "@/lib/format";
 import { downloadAsset } from "@/lib/helpers";
-import { formatLyrics, parseLyrics } from "@/lib/lyrics";
+import { lyricsForClipboard } from "@/lib/lyrics-markdown";
 import { cn } from "@/lib/utils";
 import {
   ProvenanceGlyph,
@@ -131,7 +131,7 @@ function AudioBody({ asset }: { asset: AudioAsset }) {
             className="max-h-[calc(100dvh-20rem)] min-w-0 flex-1 overflow-y-auto overscroll-contain"
           />
           <div className="-mt-2 -mr-2 shrink-0">
-            <CopyLyrics text={formatLyrics(parseLyrics(asset.content))} />
+            <CopyLyrics text={lyricsForClipboard(asset.content)} />
           </div>
         </div>
       ) : null}
