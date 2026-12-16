@@ -364,6 +364,7 @@ export class GeminiInteractionsService extends GeminiWorkupService {
 
   protected get lyriaFamTokenMax() {
     return {
+      "lyria-4": 131072,
       "lyria-3.5": 131072,
       "lyria-3-pro-preview": 131072,
       "lyria-3-clip-preview": 131072
@@ -453,14 +454,14 @@ export class GeminiInteractionsService extends GeminiWorkupService {
       this.prisma.videoGen.videoGenJobHelper("gemini", model, v);
 
     const _c = counts;
-    const ar = this.prisma.videoGen.epimerizeAR(
-      this.prisma.videoGen.aspectRatioValidation(provider, model, v)
+    const arConditional = this.prisma.videoGen.floatToAr[this.prisma.videoGen.aspectRatioValidation(provider, model, v) ?? 1] ;
+    const ar = this.prisma.videoGen.epimerizeAR(arConditional ? arConditional : "16:9"
     );
     const reso = this.prisma.videoGen.resolutionValidation(provider, model, v);
     const dur = this.prisma.videoGen.durationValidation(provider, model, v);
 
-    if (this.prisma.videoGen.geminiValidAspectRatio(ar)) {
-      aspect_ratio = ar;
+    if (this.prisma.videoGen.geminiValidAspectRatio(this.prisma.videoGen.floatToAr[ar])) {
+      aspect_ratio = this.prisma.videoGen.floatToAr[ar];
     } else {
       aspect_ratio = "16:9";
     }
@@ -648,6 +649,25 @@ export class GeminiInteractionsService extends GeminiWorkupService {
     else return m;
   }
 
+  protected handleLyriaGenerationConfig(
+    m: string | undefined,
+    max_tokens?: number
+  ) {
+    const model = this.handleLyriaModel(m);
+
+    if (model === "lyria-4") {
+      return {
+        max_output_tokens: max_tokens,
+        thinking_summaries: "auto",
+        thinking_level: this.interactionsThinkingConfig(model)
+      } as const satisfies Interactions.GenerationConfig;
+    } else {
+      return {
+        max_output_tokens: max_tokens
+      } as const satisfies Interactions.GenerationConfig;
+    }
+  }
+
   /**
    * 🎵 🎵 🎵 🎵 🎵
    */
@@ -689,6 +709,8 @@ export class GeminiInteractionsService extends GeminiWorkupService {
       }
     }
 
+    const _generation_config = this.handleLyriaGenerationConfig(model, max_tokens);
+if (!this.isLyria4(model)) {
     return {
       input: lyriaInput,
       model,
@@ -701,11 +723,23 @@ export class GeminiInteractionsService extends GeminiWorkupService {
         { type: "text", mime_type: "text/plain" }
       ],
       stream: true,
-      generation_config: {
-        max_output_tokens: max_tokens
-      }
+      generation_config: {   max_output_tokens: max_tokens}
     } satisfies Interactions.CreateModelInteractionParamsStreaming;
-  }
+  } else {
+        return {
+      input: lyriaInput,
+      model,
+      store: false,
+      response_format: [
+        {
+          type: "audio"
+        },
+        { type: "text", mime_type: "text/plain" }
+      ],
+      stream: true,
+      generation_config: {  max_output_tokens: max_tokens, thinking_summaries: "auto" }
+    } satisfies Interactions.CreateModelInteractionParamsStreaming;
+  }}
 
   protected async interactionCreate({
     model = "gemini-4-argon",

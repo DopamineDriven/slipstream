@@ -66,6 +66,7 @@ export function geminiMixin<TBase extends Constructor>(Base: TBase) {
 
     public get audioLyriaGemini() {
       return [
+        "lyria-4",
         "lyria-3.5",
         "lyria-3-pro-preview",
         "lyria-3-clip-preview"
@@ -74,6 +75,7 @@ export function geminiMixin<TBase extends Constructor>(Base: TBase) {
 
     public filterForGeminiAudioGenModels(s: string) {
       return (
+        s === "lyria-4" ||
         s === "lyria-3-clip-preview" ||
         s === "lyria-3-pro-preview" ||
         s === "lyria-3.5"
@@ -186,6 +188,7 @@ export function geminiMixin<TBase extends Constructor>(Base: TBase) {
       "gemini-3.1-flash-image-preview": "Nano Banana 2",
       "gemini-3-pro-image-preview": "Nano Banana Pro",
       "gemini-2.5-flash-image": "Nano Banana",
+      "lyria-4": "Lyria 4",
       "lyria-3.5": "Lyria 3.5",
       "lyria-3-pro-preview": "Lyria 3 Pro Preview",
       "lyria-3-clip-preview": "Lyria 3 Clip Preview",
@@ -221,6 +224,7 @@ export function geminiMixin<TBase extends Constructor>(Base: TBase) {
         id === "gemini-3.1-flash-image-preview" ||
         id === "gemini-3-pro-image-preview" ||
         id === "gemini-2.5-flash-image" ||
+        id === "lyria-4" ||
         id === "lyria-3.5" ||
         id === "lyria-3-pro-preview" ||
         id === "lyria-3-clip-preview" ||
@@ -396,6 +400,7 @@ export class GeminiRoster extends AnthropicRoster {
 
   public get audioLyriaGemini() {
     return [
+      "lyria-4",
       "lyria-3.5",
       "lyria-3-pro-preview",
       "lyria-3-clip-preview"
@@ -468,6 +473,7 @@ export class GeminiRoster extends AnthropicRoster {
     "gemini-3.1-flash-image-preview": "Nano Banana 2",
     "gemini-3-pro-image-preview": "Nano Banana Pro",
     "gemini-2.5-flash-image": "Nano Banana",
+    "lyria-4": "Lyria 4",
     "lyria-3.5": "Lyria 3.5",
     "lyria-3-pro-preview": "Lyria 3 Pro Preview",
     "lyria-3-clip-preview": "Lyria 3 Clip Preview",
@@ -503,6 +509,7 @@ export class GeminiRoster extends AnthropicRoster {
       id === "gemini-3.1-flash-image-preview" ||
       id === "gemini-3-pro-image-preview" ||
       id === "gemini-2.5-flash-image" ||
+      id === "lyria-4" ||
       id === "lyria-3.5" ||
       id === "lyria-3-pro-preview" ||
       id === "lyria-3-clip-preview" ||
@@ -665,6 +672,7 @@ export class GeminiRoster extends AnthropicRoster {
 
   public filterForGeminiAudioGenModels(s: string) {
     return (
+      s === "lyria-4" ||
       s === "lyria-3-clip-preview" ||
       s === "lyria-3-pro-preview" ||
       s === "lyria-3.5"

@@ -3,7 +3,7 @@
 import type { Transition } from "motion/react";
 import type { ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";
-import { formatLyrics, parseLyrics } from "@/lib/lyrics";
+import { lyricsForClipboard } from "@/lib/lyrics-markdown";
 import { cn } from "@/lib/utils";
 import { LyricsPanel } from "@/ui/chat/lightbox/lyrics-panel";
 import { AnimatePresence, motion } from "motion/react";
@@ -86,7 +86,7 @@ export function LyricsDrawer({
               className="max-h-[60dvh] min-w-0 flex-1 gap-5 overflow-y-auto overscroll-contain"
             />
             <div className="-mt-2 -mr-2 flex shrink-0 flex-col items-center gap-1">
-              <CopyLyrics text={formatLyrics(parseLyrics(lyrics))} />
+              <CopyLyrics text={lyricsForClipboard(lyrics)} />
               {actions}
             </div>
           </motion.div>

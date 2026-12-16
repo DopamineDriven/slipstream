@@ -570,7 +570,8 @@ export class GeminiWorkupService extends GeminiEnsureService {
       this.isNanoBanana2(m) ||
       this.isNanoBanana2Lite(m) ||
       this.isGemini2dot5Model(m) ||
-      this.isNanoBananaPro(m)
+      this.isNanoBananaPro(m) ||
+      this.isLyria4(m)
     ) {
       return "high" as const;
     } else return;

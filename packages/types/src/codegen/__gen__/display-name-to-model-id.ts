@@ -56,6 +56,7 @@ export const displayNameToModelId = {
     "Nano Banana 2": "gemini-3.1-flash-image-preview",
     "Nano Banana Pro": "gemini-3-pro-image-preview",
     "Nano Banana": "gemini-2.5-flash-image",
+    "Lyria 4": "lyria-4",
     "Lyria 3.5": "lyria-3.5",
     "Lyria 3 Pro Preview": "lyria-3-pro-preview",
     "Lyria 3 Clip Preview": "lyria-3-clip-preview",

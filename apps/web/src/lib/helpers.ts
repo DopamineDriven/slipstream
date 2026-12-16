@@ -39,6 +39,7 @@ export const fromPrismaFormat = (provider: $Enums.Provider) => {
  */
 export const isAudioGenModel = (m: string) => {
   return (
+    m==="lyria-4" ||
     m === "lyria-3.5" ||
     m === "lyria-3-pro-preview" ||
     m === "lyria-3-clip-preview"

@@ -12,7 +12,7 @@ import {
   playbackTrack,
   toAssetView
 } from "@/lib/asset-view";
-import { formatLyrics, parseLyrics } from "@/lib/lyrics";
+import { lyricsForClipboard } from "@/lib/lyrics-markdown";
 import { DownloadButton } from "@/ui/chat/download-button";
 import {
   eyebrow,
@@ -91,7 +91,7 @@ function Hero({ asset }: { asset: AssetView }) {
         <div className="border-border/60 flex items-start gap-3 border-t px-6 py-5">
           <LyricsPanel lyrics={asset.content} className="min-w-0 flex-1" />
           <div className="-mt-2 -mr-2 shrink-0">
-            <CopyLyrics text={formatLyrics(parseLyrics(asset.content))} />
+            <CopyLyrics text={lyricsForClipboard(asset.content)} />
           </div>
         </div>
       ) : null}
