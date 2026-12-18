@@ -52,9 +52,10 @@ export class ModelToolDefsService extends ModelServiceWorkup {
   }
 
   public fileSearchToolOpenAI<const T extends string>(
-    name = "file_search" as T
+    name = "file_search" as T,
+    withAllowedCallers = false
   ) {
-    return {
+    const tool = {
       type: "function",
       name,
       description:
@@ -97,6 +98,13 @@ export class ModelToolDefsService extends ModelServiceWorkup {
         additionalProperties: false
       }
     } as const satisfies OpenAI.Responses.FunctionTool;
+    if (withAllowedCallers) {
+      return {
+        ...tool,
+        allowed_callers: ["direct", "programmatic"]
+      } satisfies OpenAI.Responses.FunctionTool;
+    }
+    return tool satisfies OpenAI.Responses.FunctionTool;
   }
 
   public memorySearchTool() {
@@ -155,8 +163,8 @@ export class ModelToolDefsService extends ModelServiceWorkup {
     } as const;
   }
 
-  public memorySearchToolOpenAI() {
-    return {
+  public memorySearchToolOpenAI(withAllowedCallers = false) {
+    const tool = {
       type: "function",
       name: "conversation_memory_search",
       description:
@@ -208,6 +216,13 @@ export class ModelToolDefsService extends ModelServiceWorkup {
         additionalProperties: false
       }
     } as const satisfies OpenAI.Responses.FunctionTool;
+    if (withAllowedCallers) {
+      return {
+        ...tool,
+        allowed_callers: ["programmatic", "direct"]
+      } satisfies OpenAI.Responses.FunctionTool;
+    }
+    return tool satisfies OpenAI.Responses.FunctionTool;
   }
 
   public memoryGetChunkTool() {
@@ -250,8 +265,8 @@ export class ModelToolDefsService extends ModelServiceWorkup {
     } as const;
   }
 
-  public memoryGetChunkToolOpenAI() {
-    return {
+  public memoryGetChunkToolOpenAI(withAllowedCallers = false) {
+    const tool = {
       type: "function",
       name: "conversation_memory_get_chunk",
       description:
@@ -287,5 +302,12 @@ export class ModelToolDefsService extends ModelServiceWorkup {
         additionalProperties: false
       }
     } as const satisfies OpenAI.Responses.FunctionTool;
+    if (withAllowedCallers) {
+      return {
+        ...tool,
+        allowed_callers: ["programmatic", "direct"]
+      } satisfies OpenAI.Responses.FunctionTool;
+    }
+    return tool satisfies OpenAI.Responses.FunctionTool;
   }
 }

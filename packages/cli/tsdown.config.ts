@@ -12,6 +12,7 @@ export default defineConfig(
         "src/client-context.ts",
         "src/client.ts",
         "src/config.ts",
+        "src/conversation-id.ts",
         "src/convo-picker.ts",
         "src/hydrated-history.ts",
         "src/identity-config.ts",

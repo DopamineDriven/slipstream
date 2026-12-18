@@ -372,6 +372,9 @@ export class OpenAIResponsesImgGenService extends OpenAIGPTImageService {
       );
       const functionCalls =
         Array.of<OpenAI.Responses.ResponseFunctionToolCall>();
+      // the round's output, replayed whole (see responses-chat.ts) except the
+      // image calls: those carry base64, which never goes back to a provider
+      let roundOutput = Array.of<OpenAI.Responses.ResponseInputItem>();
       for await (const s of streamRes) {
         let text: string | undefined = undefined,
           thinkingText: string | undefined = undefined,
@@ -444,6 +447,9 @@ export class OpenAIResponsesImgGenService extends OpenAIGPTImageService {
         if (s.type === "response.completed") {
           openaiResId = s.response.id;
           finalizeActiveBlock();
+          roundOutput = this.replayableOutput(s.response.output).filter(
+            o => o.type !== "image_generation_call"
+          );
           for (const output of s.response.output) {
             if (output.type === "function_call") {
               functionCalls.push(output);
@@ -1185,9 +1191,12 @@ export class OpenAIResponsesImgGenService extends OpenAIGPTImageService {
           conversationId,
           call
         );
-        toolOutputs.push(output);
+        toolOutputs.push({
+          ...output,
+          caller: call.caller
+        } satisfies OpenAI.Responses.ResponseInputItem.FunctionCallOutput);
       }
-      roundInput = [...roundInput, ...functionCalls, ...toolOutputs];
+      roundInput = [...roundInput, ...roundOutput, ...toolOutputs];
     }
   }
 }

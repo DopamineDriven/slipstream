@@ -59,7 +59,6 @@ flowchart TD
     X1 --> S1["local_tool_result via sendVolatile — never the reconnect queue"]
     E1 --> S1
     E2 --> S1
-    K1["first ai_chat_chunk carries real conversationId"] --> K2["rekeyLocalToolTurn — gate follows the new-chat rekey"]
   end
 
   subgraph WSServer
@@ -122,16 +121,14 @@ makes every mapping total and mechanical.
   busy gate rejects genuine overlap with a retryable `TOOL_BUSY`.
 - **Capability is per-turn and default-dormant.** No `--workspace`, no
   `localTools` field, zero definitions attached server-side; a stray
-  request is rejected as `TURN_MISMATCH`. The new-chat→real-id rekey is
-  followed by the CLI's turn gate, or every request in a fresh
-  conversation would mismatch.
-- **Pre-rekey adoption.** A model may call tools before the first
-  `ai_chat_chunk` lands (glm-5.1 does — straight to tool calls, zero
-  preceding chunks), so a turn still keyed to `"new-chat"` adopts the
-  real conversationId from its first request. Same trust model as the
-  chunk-driven rekey: one armed turn per socket, server-minted id.
-  Without it the gate TURN_MISMATCH-looped an entire turn (observed
-  live: glm-5.1 retried the mismatch 290+ rounds before the fix).
+  request is rejected as `TURN_MISMATCH`.
+- **The gate is keyed once, at send.** The CLI mints the conversation id
+  (cuid2, 2026-12-17), so the gate, the request and every frame agree from
+  the first moment. This replaced two mechanisms that existed only because
+  the server used to mint the id: following the new-chat rekey, and
+  adopting the id from a tool request that beat the first chunk (glm-5.1
+  calls tools with zero preceding chunks; before that fix it retried a
+  `TURN_MISMATCH` 290+ rounds).
 - **`allowed_callers: ["direct"]` on anthropic is a security boundary, not
   syntax** — local filesystem reads are model-direct only for the alpha; a
   PTC loop programmatically firing filesystem reads is a capability

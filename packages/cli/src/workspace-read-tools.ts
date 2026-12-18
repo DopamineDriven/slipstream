@@ -135,6 +135,26 @@ export class WorkspaceBoundary {
 export class WorkspaceReadTools {
   private readonly execFileAsync = promisify(execFile);
 
+  /**
+   * Directories list_directory names but never opens while recursing:
+   * version control, dependencies, and what tools write (build output and
+   * caches). One turbo run alone leaves a .turbo in every package, and a
+   * recursive listing spent its entry budget on those instead of source.
+   * Matched by name at any depth; asking for one by path still lists it.
+   */
+  private readonly opaqueDirectories = new Set([
+    ".git",
+    "node_modules",
+    ".turbo",
+    ".next",
+    "dist",
+    ".cache",
+    ".vercel",
+    ".swc",
+    "coverage",
+    "target"
+  ]);
+
   private constructor(
     private readonly boundary: WorkspaceBoundary,
     private readonly caps: WorkspaceReadToolCaps
@@ -372,13 +392,12 @@ export class WorkspaceReadTools {
               : "other";
         entries.push({ path: this.boundary.display(absolute), kind });
 
-        // never follow symlinks; show that dependency/VCS internals exist
-        // without ever descending into them
+        // never follow symlinks; show that dependency/VCS internals, build
+        // output and caches exist without ever descending into them
         const mayDescend =
           child.isDirectory() &&
           depth < maxDepth &&
-          child.name !== ".git" &&
-          child.name !== "node_modules";
+          !this.opaqueDirectories.has(child.name);
         if (mayDescend) {
           await visit(absolute, depth + 1);
           if (truncated) return;

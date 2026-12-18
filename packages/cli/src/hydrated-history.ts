@@ -32,7 +32,8 @@ export class FormatHydratedTailService extends MessageBlocksService {
         model: msg.model,
         body: truncated ? full.slice(0, options.perMessageCharCap) : full,
         truncated,
-        totalChars
+        totalChars,
+        media: this.messageMedia(msg)
       } satisfies FormattedTailMessage;
     });
 

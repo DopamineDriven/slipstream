@@ -1,5 +1,6 @@
 import type {
   AllModelsUnion,
+  AttachmentSingleton,
   ChatChunkAndResMsgBlock,
   ConversationListEntry,
   Provider,
@@ -14,25 +15,27 @@ export interface CliModelEntry {
 
 /**
  * The curated roster (single-operator scope, plan §0.1) — not the 100+
- * registry. Fable-first; GLM 5.2 / MiniMax M3 join later.
+ * registry. Fable-first.
  */
 export const CLI_MODELS = [
-  { alias: "fable", model: "claude-fable-5", provider: "anthropic" },
+  { alias: "fable", model: "claude-fable-5-2", provider: "anthropic" },
   { alias: "fugu", model: "fugu", provider: "sakana" },
   { alias: "cyber", model: "fugu-cyber", provider: "sakana" },
   { alias: "opus", model: "claude-opus-4-6", provider: "anthropic" },
   { alias: "opus-5", model: "claude-opus-5", provider: "anthropic" },
-  { alias: "kimi", model: "kimi-k3", provider: "moonshotai" },
-  { alias: "glm", model: "glm-5.2", provider: "zai" },
+  { alias: "opus-5.5", model: "claude-opus-5-5", provider: "anthropic" },
+  { alias: "kimi", model: "kimi-k3.1-pro", provider: "moonshotai" },
+  { alias: "glm", model: "glm-5.4", provider: "zai" },
   { alias: "mistral", model: "mistral-medium-3.5", provider: "mistral" },
-  { alias: "qwen", model: "qwen3.7-plus", provider: "alibaba" },
-  { alias: "deepseek", model: "deepseek-v4-pro", provider: "deepseek" },
-  { alias: "gpt", model: "gpt-5.6-sol", provider: "openai" },
-  { alias: "minimax", model: "minimax-m3", provider: "minimax" },
-  { alias: "grok", model: "grok-4.6", provider: "grok" },
+  { alias: "qwen", model: "qwen3.8-max", provider: "alibaba" },
+  { alias: "deepseek", model: "deepseek-v4-pro-0813", provider: "deepseek" },
+  { alias: "gpt", model: "gpt-6.3-astra", provider: "openai" },
+  { alias: "solpremo", model: "gpt-5.6-sol", provider: "openai" },
+  { alias: "minimax", model: "minimax-m4", provider: "minimax" },
+  { alias: "grok", model: "grok-4.20-0309-reasoning", provider: "grok" },
   { alias: "gemini", model: "gemini-3.1-pro-preview", provider: "gemini" },
   { alias: "cohere", model: "command-a-plus-05-2026", provider: "cohere" },
-  { alias: "meta", model: "muse-spark-1.2", provider: "meta" }
+  { alias: "meta", model: "muse-wonder-1.0", provider: "meta" }
 ] as const satisfies readonly CliModelEntry[];
 
 export type CliRosterEntry = (typeof CLI_MODELS)[number];
@@ -125,12 +128,23 @@ export type CookieKey =
 /**
  * Block-authoritative rendering helpers (shared by the live stream and the
  * resume/expand paths). MessageBlock is the newer, ordinal-keyed contract —
- * the flat `content` column is legacy fallback. Three block types exist;
- * `type` is the switch between reasoning and the model's actual answer.
+ * the flat `content` column is legacy fallback. `type` is the switch between
+ * reasoning, the model's actual answer, and an image it drew.
  */
 
 /** the wire block-type enum, sourced through the types package (no db dep) */
 export type BlockType = ChatChunkAndResMsgBlock["type"];
+
+/** the attachment fields a link needs, structural so tests stay small */
+export interface MediaBearingAttachment {
+  assetType: AttachmentSingleton<true>["assetType"];
+  attBlocks?: {
+    kind: string;
+    cdnUrl: string;
+    filename: string | null;
+  }[];
+  imageGenOutput?: { kind: string } | null;
+}
 
 /** structural minimum both MessageSingleton and the hydrated-tail shape satisfy */
 export interface BlockBearingMessage {
@@ -139,7 +153,20 @@ export interface BlockBearingMessage {
     type: BlockType | null;
     content: string | null;
     ordinal: number | null;
+    /** IMAGE_GEN only — the finished image */
+    cdnUrl?: string | null;
+    width?: number | null;
+    height?: number | null;
   }[];
+  attachments?: MediaBearingAttachment[];
+}
+
+/** one file a message carries — a terminal shows it as a labelled link */
+export interface MessageMedia {
+  assetType: AttachmentSingleton<true>["assetType"];
+  url: string;
+  /** "1672×941" for an image block, the filename for an attachment */
+  detail?: string;
 }
 export interface RenderableBlock {
   type: BlockType;
@@ -186,6 +213,8 @@ export interface FormattedTailMessage {
   truncated: boolean;
   /** original character count — surfaced in the truncation marker */
   totalChars: number;
+  /** generated and uploaded files, linked below the body */
+  media: MessageMedia[];
 }
 
 export interface FormattedHydratedTail {

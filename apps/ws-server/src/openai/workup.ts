@@ -1,5 +1,6 @@
 import { createReadStream } from "node:fs";
 import type { LoggerService } from "@/logger/index.ts";
+import type { OpenAIInputItemUnion } from "@/openai/types.ts";
 import type { PrismaService } from "@/prisma/index.ts";
 import type { UserStoreVectorService } from "@/store/vector-store.ts";
 import type { ProviderOpenaiRequestEntity } from "@/types/index.ts";
@@ -14,7 +15,6 @@ import type {
   OpenAIModelIdUnion
 } from "@slipstream/types";
 import { LOCAL_TOOL_DEFINITIONS } from "@slipstream/types";
-import type { OpenAIInputItemUnion } from "@/openai/types.ts";
 
 export class OpenAIServiceWorkup extends OpenAIBaseService {
   constructor(
@@ -208,16 +208,17 @@ export class OpenAIServiceWorkup extends OpenAIBaseService {
     ) satisfies OpenAI.Responses.WebSearchTool.UserLocation | null | undefined;
   }
 
-  protected userStoreSearchFunctionTool() {
-    return this.prisma.fileSearchToolOpenAI("user_store_search");
+  /** `programmatic`: also callable from a program the model writes */
+  protected userStoreSearchFunctionTool(programmatic = false) {
+    return this.prisma.fileSearchToolOpenAI("user_store_search", programmatic);
   }
 
-  protected memorySearchFunctionTool() {
-    return this.prisma.memorySearchToolOpenAI();
+  protected memorySearchFunctionTool(programmatic = false) {
+    return this.prisma.memorySearchToolOpenAI(programmatic);
   }
 
-  protected memoryGetChunkFunctionTool() {
-    return this.prisma.memoryGetChunkToolOpenAI();
+  protected memoryGetChunkFunctionTool(programmatic = false) {
+    return this.prisma.memoryGetChunkToolOpenAI(programmatic);
   }
 
   /**
@@ -249,6 +250,82 @@ export class OpenAIServiceWorkup extends OpenAIBaseService {
     );
   }
 
+  /**
+   * A round's output items as input for the next request. Five kinds the API
+   * returns are not accepted back (tool-search, computer-use and video
+   * results); none of the tools attached below produce them, and the
+   * compiler holds this list to the SDK's two unions.
+   */
+  protected replayableOutput(output: OpenAI.Responses.ResponseOutputItem[]) {
+    return output.filter(
+      o =>
+        o.type !== "additional_tools" &&
+        o.type !== "computer_call_output" &&
+        o.type !== "video_metadata_call_output" &&
+        o.type !== "video_read_call" &&
+        o.type !== "video_read_call_output"
+    );
+  }
+
+  /**
+   * On these models OpenAI rejects the whole request (400) when it carries
+   * the programmatic_tool_calling tool OR "programmatic" in any tool's
+   * allowed_callers. Probed 2026-12-17 against every chat model in the
+   * registry: gpt-5.6 and up accept both, gpt-5.5 and below accept neither.
+   */
+  protected lacksProgrammaticToolCalling(model: string) {
+    return (
+      model === "gpt-4.1" ||
+      model === "gpt-4.1-mini" ||
+      model === "gpt-4o" ||
+      model === "gpt-4o-mini" ||
+      model === "gpt-5.1" ||
+      model === "gpt-5.2" ||
+      model === "gpt-5.2-pro" ||
+      model === "gpt-5.3-codex" ||
+      model === "gpt-5.4" ||
+      model === "gpt-5.4-mini" ||
+      model === "gpt-5.4-nano" ||
+      model === "gpt-5.4-pro" ||
+      model === "gpt-5.5" ||
+      model === "gpt-5.5-pro" ||
+      model === "gpt-image-2" ||
+      model === "gpt-image-2.6-sunburst" ||
+      model === "gpt-image-2.6-flare" ||
+      model === "gpt-image-2.5-sunburst" ||
+      model === "gpt-image-2.5-flare"
+    );
+  }
+
+  private toolingDefaults(
+    model?: string,
+    user_location?: OpenAI.Responses.WebSearchPreviewTool.UserLocation
+  ) {
+    if (!model) throw new Error(`model undefined in toolingDefaults`);
+    if (!this.prisma.isOpenAIModel(model))
+      throw new Error(`non-openai model ${model} passed to toolingDefaults`);
+    if (this.lacksProgrammaticToolCalling(model)) {
+      return [
+        {
+          type: "web_search",
+          user_location
+        }
+      ] satisfies OpenAI.Responses.Tool[];
+    } else
+      return [
+        {
+          type: "web_search",
+          user_location
+        },
+        {
+          type: "code_interpreter",
+          container: { type: "auto" },
+          allowed_callers: ["direct", "programmatic"]
+        },
+        { type: "programmatic_tool_calling" }
+      ] satisfies OpenAI.Responses.Tool[];
+  }
+
   protected handleTooling(
     model: OpenAIModelIdUnion,
     fileSearchEnabled: boolean,
@@ -268,17 +345,15 @@ export class OpenAIServiceWorkup extends OpenAIBaseService {
     const withLocal = (tools: OpenAI.Responses.Tool[]) =>
       localTools.length > 0 ? [...tools, ...localTools] : tools;
     const pureImgModel = this.canCallImageApi(model);
+    const programmatic = !this.lacksProgrammaticToolCalling(model);
     // memory tools attach unconditionally — conversation memory exists
     // independently of uploaded documents
     if (localFileSearchEnabled) {
       return withLocal([
-        this.userStoreSearchFunctionTool(),
-        this.memorySearchFunctionTool(),
-        this.memoryGetChunkFunctionTool(),
-        {
-          type: "web_search",
-          user_location
-        }
+        ...this.toolingDefaults(model, user_location),
+        this.userStoreSearchFunctionTool(programmatic),
+        this.memorySearchFunctionTool(programmatic),
+        this.memoryGetChunkFunctionTool(programmatic)
       ] satisfies OpenAI.Responses.Tool[]);
     }
     if (fileSearchEnabled && vector_store_ids && vector_store_ids.length >= 1) {
@@ -286,39 +361,31 @@ export class OpenAIServiceWorkup extends OpenAIBaseService {
         // memory rides the img-gen flow too — facilitators (gpt-5.5 et al.)
         // think + write + recall while recruiting gpt-image-2
         return withLocal([
+          ...this.toolingDefaults(model, user_location),
           imgGen,
-          this.memorySearchFunctionTool(),
-          this.memoryGetChunkFunctionTool(),
-          {
-            type: "web_search",
-            user_location
-          }
+          this.memorySearchFunctionTool(programmatic),
+          this.memoryGetChunkFunctionTool(programmatic)
         ] satisfies OpenAI.Responses.Tool[]);
       }
       return withLocal([
+        ...this.toolingDefaults(model, user_location),
         { type: "file_search", vector_store_ids, max_num_results: 10 },
-        this.memorySearchFunctionTool(),
-        this.memoryGetChunkFunctionTool(),
-        {
-          type: "web_search",
-          user_location
-        }
+        this.memorySearchFunctionTool(programmatic),
+        this.memoryGetChunkFunctionTool(programmatic)
       ] satisfies OpenAI.Responses.Tool[]);
     } else {
       if (imgGenEnabled === true && imgGen && pureImgModel === false) {
         return withLocal([
+          ...this.toolingDefaults(model, user_location),
           imgGen,
-          this.memorySearchFunctionTool(),
-          this.memoryGetChunkFunctionTool()
+          this.memorySearchFunctionTool(programmatic),
+          this.memoryGetChunkFunctionTool(programmatic)
         ] satisfies OpenAI.Responses.Tool[]);
       }
       return withLocal([
-        this.memorySearchFunctionTool(),
-        this.memoryGetChunkFunctionTool(),
-        {
-          type: "web_search",
-          user_location
-        }
+        ...this.toolingDefaults(model, user_location),
+        this.memorySearchFunctionTool(programmatic),
+        this.memoryGetChunkFunctionTool(programmatic)
       ] satisfies OpenAI.Responses.Tool[]);
     }
   }

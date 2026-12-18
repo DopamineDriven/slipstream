@@ -224,8 +224,9 @@ export const LOCAL_TOOL_DEFINITIONS = [
     name: "list_directory",
     description:
       "List a workspace-relative directory without following symbolic links. " +
-      "Traversal is depth- and entry-bounded; .git and node_modules are " +
-      "shown but never descended into.",
+      "Traversal is depth- and entry-bounded; .git, node_modules, build " +
+      "output and caches (.turbo, .next, dist, target, coverage) are shown " +
+      "but never descended into. List one by its own path to see inside.",
     inputSchema: {
       type: "object",
       properties: {

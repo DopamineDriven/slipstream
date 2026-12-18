@@ -1,4 +1,4 @@
-import type { BlockBearingMessage } from "@/types.ts";
+import type { BlockBearingMessage, MessageMedia } from "@/types.ts";
 import { ModelPickerService } from "@/model-picker.ts";
 import pc from "picocolors";
 import type { ChatChunkAndResMsgBlock, EventTypeMap } from "@slipstream/types";
@@ -33,9 +33,13 @@ export class CliRendererService extends ModelPickerService {
    */
   private mdStream = this.createMarkdownStream();
 
+  /** urls already linked this turn — a streamed image comes back in the response */
+  private printedMedia = new Set<string>();
+
   /** reset per-turn render state — call at send time */
   protected beginTurnRender() {
     this.printedByOrdinal.clear();
+    this.printedMedia.clear();
     this.lastRenderedClass = undefined;
     this.mdStream = this.createMarkdownStream();
   }
@@ -72,8 +76,38 @@ export class CliRendererService extends ModelPickerService {
     process.stdout.write(this.mdStream.push(piece));
   }
 
+  /** `▣ image · 1672×941 · https://…` — terminals make the url clickable */
+  protected mediaLine(media: MessageMedia) {
+    return `${pc.magenta(`▣ ${media.assetType.toLowerCase()}`)} ${pc.dim(
+      media.detail ? `· ${media.detail} ·` : "·"
+    )} ${media.url}`;
+  }
+
+  /** link a file once per turn, on its own line between blocks */
+  private emitMedia(media: MessageMedia) {
+    if (this.printedMedia.has(media.url)) return;
+    this.printedMedia.add(media.url);
+    const pendingText = this.mdStream.flush();
+    if (pendingText.length > 0) process.stdout.write(pendingText);
+    process.stdout.write(`\n${this.mediaLine(media)}\n`);
+    this.lastRenderedClass = undefined;
+  }
+
   /** advance the watermark and emit only the growth for a block's ordinal */
   private renderBlock(block: ChatChunkAndResMsgBlock) {
+    // an image block's content is the prompt it was drawn from, never part of
+    // the answer; the finished image is the result, partials are not
+    if (block.type === "IMAGE_GEN") {
+      const image = block.inlineImageData;
+      if (image?.kind === "FINAL") {
+        this.emitMedia({
+          assetType: "IMAGE",
+          url: image.cdnUrl,
+          detail: this.imageDimensions(image.width, image.height)
+        });
+      }
+      return;
+    }
     const already = this.printedByOrdinal.get(block.ordinal) ?? 0;
     const piece = block.content.slice(already);
     this.printedByOrdinal.set(
@@ -116,6 +150,10 @@ export class CliRendererService extends ModelPickerService {
     )) {
       if (block.type === "ENCRYPTED_THINKING") continue;
       this.renderBlock(block);
+    }
+    // anything the stream never linked — the shared set makes it once each
+    if (aiMsg) {
+      for (const media of this.messageMedia(aiMsg)) this.emitMedia(media);
     }
     // the final answer line rarely ends with \n — land it before the meta rule
     const pendingText = this.mdStream.flush();
@@ -161,14 +199,18 @@ export class CliRendererService extends ModelPickerService {
   ) {
     const body = this.renderableBlocks(msg)
       .map(b =>
-        this.isReasoningBlock(b.type)
+        // an image's prompt reads as an aside, like reasoning
+        this.isReasoningBlock(b.type) || b.type === "IMAGE_GEN"
           ? pc.dim(b.content)
           : msg.senderType === "USER"
             ? b.content
             : this.styleMarkdown(b.content)
       )
       .join("\n\n");
-    process.stdout.write(`\n${this.speakerTag(msg)}\n${body}\n\n`);
+    const media = this.messageMedia(msg).map(m => `${this.mediaLine(m)}\n`);
+    process.stdout.write(
+      `\n${this.speakerTag(msg)}\n${body}\n${media.join("")}\n`
+    );
   }
 
   /**
@@ -204,6 +246,9 @@ export class CliRendererService extends ModelPickerService {
             `truncated for display — ${msg.totalChars.toLocaleString()} chars total · /expand ${msg.ordinal} for the full message`
           )}\n`
         );
+      }
+      for (const media of msg.media) {
+        process.stdout.write(`${this.mediaLine(media)}\n`);
       }
     }
     process.stdout.write("\n");

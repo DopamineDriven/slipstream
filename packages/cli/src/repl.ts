@@ -2,8 +2,8 @@ import { emitKeypressEvents } from "node:readline";
 import { createInterface } from "node:readline/promises";
 import pc from "picocolors";
 import { wsDebug } from "@/chat-ws-client.ts";
+import { CliConversationIdService } from "@/conversation-id.ts";
 import { CliConvoPicker } from "@/convo-picker.ts";
-import { CliLocalToolsService } from "@/local-tools.ts";
 import { CliModelPicker } from "@/model-picker.ts";
 import { CLI_MODELS } from "@/types.ts";
 import type { ChatSessionState, CliActiveModel } from "@/types.ts";
@@ -21,7 +21,7 @@ import type {
  * active conversation/model state. The prompt yields while a response
  * streams (Promise.withResolvers resolved by ai_chat_response).
  */
-export class SlipstreamReplService extends CliLocalToolsService {
+export class SlipstreamReplService extends CliConversationIdService {
   constructor(wsUrl?: string) {
     super(wsUrl);
   }
@@ -34,7 +34,7 @@ export class SlipstreamReplService extends CliLocalToolsService {
 
   /**
    * id → conversation metadata, warmed by the post-handshake push (one ack
-   * per generator page, newest first) and kept fresh by rekey upserts +
+   * per generator page, newest first) and kept fresh by own-turn upserts +
    * /convos refresh. Powers Tab-completion and the picker snapshot — every
    * attachable id comes from here (server-fed), never from typed text.
    */
@@ -116,7 +116,7 @@ export class SlipstreamReplService extends CliLocalToolsService {
   private messageIndex = new Map<number, MessageSingleton<true>>();
 
   private state: ChatSessionState = {
-    conversationId: this.freshConversationId(),
+    conversationId: this.mintConversationId(),
     title: null,
     entry: CLI_MODELS[0],
     systemPrompt: undefined,
@@ -321,12 +321,6 @@ export class SlipstreamReplService extends CliLocalToolsService {
     return byTitle.length === 1 ? byTitle[0] : undefined;
   }
 
-  private freshConversationId() {
-    // the LITERAL sentinel — chat-request.ts branches on exact equality
-    // (=== "new-chat"); anything else routes to the UPDATE path and P2025s
-    return "new-chat" as const;
-  }
-
   private commands = new Map<string, (args: string) => void | Promise<void>>([
     [
       "help",
@@ -378,7 +372,7 @@ export class SlipstreamReplService extends CliLocalToolsService {
     [
       "new",
       () => {
-        this.state.conversationId = this.freshConversationId();
+        this.state.conversationId = this.mintConversationId();
         this.state.title = null;
         this.messageIndex.clear();
         this.renderNotice("fresh conversation");
@@ -607,23 +601,7 @@ export class SlipstreamReplService extends CliLocalToolsService {
           )
         );
       }
-      // first chunk carries the real conversationId + title — the
-      // deterministic rekey contract. No router to deceive here: the CLI
-      // adopts the real id immediately (the easy half of the web's dance)
-      if (data.conversationId && this.state.conversationId === "new-chat") {
-        this.state.conversationId = data.conversationId;
-        // the local-tool turn gate follows the rekey or every tool request
-        // in a fresh conversation would reject as TURN_MISMATCH
-        this.rekeyLocalToolTurn(data.conversationId);
-        // own-session freshness: the rekey hands us id + title — the index
-        // stays current without a push-on-create event
-        this.convoIndex.set(data.conversationId, {
-          id: data.conversationId,
-          title: data.title ?? null,
-          updatedAt: Date.now(),
-          messageCount: 0
-        });
-      }
+      this.confirmConversation(data.conversationId, data.title);
       if (data.title && !this.state.title) {
         this.state.title = data.title;
       }
@@ -638,9 +616,8 @@ export class SlipstreamReplService extends CliLocalToolsService {
         );
       }
       if (!this.isActiveTurnFrame(data.conversationId)) return;
-      if (data.conversationId) {
-        this.state.conversationId = data.conversationId;
-      }
+      // a job with nothing to stream sends no chunk before this
+      this.confirmConversation(data.conversationId, data.title);
       if (data.title) {
         this.state.title = data.title;
       }
@@ -652,6 +629,11 @@ export class SlipstreamReplService extends CliLocalToolsService {
     });
     this.on("ai_chat_error", data => {
       if (!this.isActiveTurnFrame(data.conversationId)) return;
+      // "no-msg-id-yet" is an error from before the persist: no row, so the
+      // next send still has to create it. Any other id means it exists
+      if (data.userMsgId !== "no-msg-id-yet") {
+        this.confirmConversation(data.conversationId, data.title);
+      }
       this.renderNotice(
         `${data.provider ?? "provider"} error: ${data.message}`
       );
@@ -693,16 +675,24 @@ export class SlipstreamReplService extends CliLocalToolsService {
     this.turn = undefined;
   }
 
-  /**
-   * a frame settles the turn only when it targets the active conversation;
-   * "new-chat" means the rekey is still in flight, so the first real id is
-   * accepted (and adopted by the chunk/response handlers)
-   */
+  /** a frame settles the turn only when it targets the active conversation */
   private isActiveTurnFrame(conversationId: string) {
-    return (
-      this.state.conversationId === "new-chat" ||
-      conversationId === this.state.conversationId
-    );
+    return conversationId === this.state.conversationId;
+  }
+
+  /**
+   * the server has persisted a conversation started here — index it so
+   * /convo and Tab know it without a push-on-create event. A no-op for every
+   * later frame and for conversations that already existed
+   */
+  private confirmConversation(conversationId: string, title?: string) {
+    if (!this.settleConversation(conversationId)) return;
+    this.convoIndex.set(conversationId, {
+      id: conversationId,
+      title: title ?? null,
+      updatedAt: Date.now(),
+      messageCount: 0
+    });
   }
 
   private async sendPrompt(prompt: string) {
@@ -715,6 +705,7 @@ export class SlipstreamReplService extends CliLocalToolsService {
     try {
       this.send({
         type: "ai_chat_request",
+        isNewChat: this.isUnpersisted(this.state.conversationId),
         conversationId: this.state.conversationId,
         prompt,
         provider: this.state.entry.provider,
@@ -755,6 +746,12 @@ export class SlipstreamReplService extends CliLocalToolsService {
           this.renderNotice(
             `connection lost mid-turn (code ${code}) — partial response above; reconnect + resend to continue`
           );
+          // lost before any frame came back: whether the row was created is
+          // unknowable here, and creating it twice fails for good. A resend
+          // starts under a new id
+          if (this.isUnpersisted(this.state.conversationId)) {
+            this.state.conversationId = this.mintConversationId();
+          }
           this.settleTurn();
         }
       };
