@@ -204,6 +204,22 @@ export class AnthropicVectorStoreWorkup extends AnthropicWorkup {
     } satisfies Anthropic.Beta.BetaToolUnion;
   }
 
+  protected termOriginTool(): Anthropic.Beta.BetaToolUnion {
+    // the canonical definition (models/tool-defs.ts) in the anthropic dialect
+    const { name, description, parameters } =
+      this.prisma.findTermOrigin().function;
+    return {
+      name,
+      allowed_callers: ["direct", "code_execution_20250825"],
+      description,
+      input_schema: {
+        type: "object" as const,
+        properties: parameters.properties,
+        required: [...parameters.required]
+      }
+    } satisfies Anthropic.Beta.BetaToolUnion;
+  }
+
   protected async executeConversationMemorySearch(
     userId: string,
     conversationId: string,
@@ -221,6 +237,13 @@ export class AnthropicVectorStoreWorkup extends AnthropicWorkup {
     parsed: Record<string, unknown>
   ) {
     return await this.memoryService.getMemoryChunkFromToolInput(userId, parsed);
+  }
+
+  protected async executeTermOrigin(
+    userId: string,
+    parsed: Record<string, unknown>
+  ) {
+    return await this.memoryService.findTermOriginFromToolInput(userId, parsed);
   }
 
   protected toolCatalogTool() {
@@ -290,6 +313,7 @@ export class AnthropicVectorStoreWorkup extends AnthropicWorkup {
         this.fileSearchTool(),
         this.conversationMemorySearchTool(),
         this.conversationMemoryGetChunkTool(),
+        this.termOriginTool(),
         this.toolCatalogTool(),
         this.webSearchTool(user_location),
         this.webFetchTool()

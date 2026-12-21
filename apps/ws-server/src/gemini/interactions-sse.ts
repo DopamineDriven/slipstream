@@ -176,6 +176,19 @@ export class GeminiInteractionsSseService extends GeminiInteractionsVideoService
         } satisfies Interactions.FunctionResultStep;
       }
 
+      if (toolName === "term_origin") {
+        const output = await this.memoryService.findTermOriginFromToolInput(
+          userId,
+          functionCall.arguments
+        );
+        return {
+          type: "function_result",
+          call_id: functionCall.id,
+          name: toolName,
+          result: output
+        } satisfies Interactions.FunctionResultStep;
+      }
+
       return {
         type: "function_result",
         call_id: functionCall.id,

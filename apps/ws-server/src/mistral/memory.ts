@@ -265,6 +265,23 @@ export class MistralMemoryService extends MistralWorkupService {
         } as const satisfies MistralToolMessage;
       }
 
+      if (toolName === "term_origin") {
+        const parsed = this.userStoreVector.parseUserStoreArgs(
+          this.toolCallArgumentsToString(toolCall.function.arguments),
+          toolName
+        );
+        const output = await this.memoryService.findTermOriginFromToolInput(
+          userId,
+          parsed
+        );
+        return {
+          role: "tool",
+          toolCallId: toolCall.id,
+          name: toolName,
+          content: output
+        } as const satisfies MistralToolMessage;
+      }
+
       return {
         role: "tool",
         toolCallId: toolCall.id,

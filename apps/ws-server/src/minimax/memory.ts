@@ -222,6 +222,22 @@ export class MiniMaxMemoryService extends MiniMaxWorkupService {
         } as const satisfies MiniMaxToolMessage;
       }
 
+      if (toolName === "term_origin") {
+        const parsed = this.userStoreVector.parseUserStoreArgs(
+          toolCall.function.arguments,
+          toolName
+        );
+        const output = await this.memoryService.findTermOriginFromToolInput(
+          userId,
+          parsed
+        );
+        return {
+          role: "tool",
+          tool_call_id: toolCall.id,
+          content: output
+        } as const satisfies MiniMaxToolMessage;
+      }
+
       return {
         role: "tool",
         tool_call_id: toolCall.id,

@@ -481,6 +481,21 @@ export class ConversationMemoryVectorService extends ConversationMemoryWorkupSer
     return await this.getMemoryChunkForTool(userId, target);
   }
 
+  public async findTermOriginFromToolInput(
+    userId: string,
+    parsed: Record<string, unknown>
+  ) {
+    const input = this.parseTermOriginInput(parsed);
+    const rows = await this.prisma.findTermOriginTool(
+      userId,
+      input.term,
+      input.case_sensitive,
+      input.max_results,
+      input.whole_word
+    );
+    return JSON.stringify(rows);
+  }
+
   public async searchMemory(
     userId: string,
     conversationId: string,

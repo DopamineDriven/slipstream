@@ -233,6 +233,22 @@ export class ZaiMemoryService extends ZaiWorkupService {
         } as const satisfies ZaiToolMessage;
       }
 
+      if (toolName === "term_origin") {
+        const parsed = this.userStoreVector.parseUserStoreArgs(
+          toolCall.function.arguments,
+          toolName
+        );
+        const output = await this.memoryService.findTermOriginFromToolInput(
+          userId,
+          parsed
+        );
+        return {
+          role: "tool",
+          tool_call_id: toolCall.id,
+          content: output
+        } as const satisfies ZaiToolMessage;
+      }
+
       return {
         role: "tool",
         tool_call_id: toolCall.id,

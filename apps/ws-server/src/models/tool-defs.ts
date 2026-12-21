@@ -6,6 +6,112 @@ export class ModelToolDefsService extends ModelServiceWorkup {
   constructor(videoGen: VideoGenValidation) {
     super(videoGen);
   }
+
+  public findTermOrigin() {
+    return {
+      type: "function",
+      function: {
+        name: "term_origin",
+        description:
+          "Find where a term first appeared in the user's conversation history: who said it first (the user or which model), " +
+          "when, and in which conversation. Literal and chronological, not semantic: it scans the visible text of every message " +
+          "across all of the user's conversations (user and AI turns; reasoning is excluded) for the exact term and returns the " +
+          "earliest matches first. Use it for provenance questions: who coined a name, when a phrase first came up, whether an " +
+          "idea was the user's or a model's. For recall by topic or meaning, use conversation_memory_search instead. " +
+          "Matching is whole-word by default, so 'omni' does not match 'omnipresent'; set whole_word to false to match inside " +
+          "longer words. It is case-sensitive unless case_sensitive is false. Returns an array, earliest first, of " +
+          "{ firstUsedAt, senderType, speaker, model, conversationId, messageOrdinal, messageId, messageText }, where speaker " +
+          "is the user's name or the model id and messageText is the full text of that message. conversationId + messageOrdinal " +
+          "(0-based) locate the message in its conversation; expand its surroundings with conversation_memory_get_chunk. " +
+          "An empty array means the term never appears " +
+          "as written: try another spelling or casing, set case_sensitive to false, or set whole_word to false.",
+        parameters: {
+          type: "object",
+          properties: {
+            term: {
+              type: "string",
+              description:
+                "The exact word or phrase to trace. Spelling must match, and casing too by default. Prefer the shortest distinctive form."
+            },
+            case_sensitive: {
+              type: "boolean",
+              description:
+                "Match casing exactly (default true). Set false to ignore case."
+            },
+            whole_word: {
+              type: "boolean",
+              description:
+                "Match the term as a whole word (default true). Set false to also match inside longer words, e.g. a stem like 'forag'."
+            },
+            max_results: {
+              type: "number",
+              description:
+                "How many of the earliest matches to return (default 1). Ask for 2-3 when the first hit may be a different " +
+                "sense of the term, or to see how the term spread."
+            }
+          },
+          required: ["term"],
+          additionalProperties: false
+        }
+      }
+    } as const;
+  }
+
+  public findTermOriginOpenAI(withAllowedCallers = true) {
+    const tool = {
+      type: "function",
+      strict: false,
+      name: "term_origin",
+      description:
+        "Find where a term first appeared in the user's conversation history: who said it first (the user or which model), " +
+        "when, and in which conversation. Literal and chronological, not semantic: it scans the visible text of every message " +
+        "across all of the user's conversations (user and AI turns; reasoning is excluded) for the exact term and returns the " +
+        "earliest matches first. Use it for provenance questions: who coined a name, when a phrase first came up, whether an " +
+        "idea was the user's or a model's. For recall by topic or meaning, use conversation_memory_search instead. " +
+        "Matching is whole-word by default, so 'omni' does not match 'omnipresent'; set whole_word to false to match inside " +
+        "longer words. It is case-sensitive unless case_sensitive is false. Returns an array, earliest first, of " +
+        "{ firstUsedAt, senderType, speaker, model, conversationId, messageOrdinal, messageId, messageText }, where speaker " +
+        "is the user's name or the model id and messageText is the full text of that message. conversationId + messageOrdinal " +
+        "(0-based) locate the message in its conversation; expand its surroundings with conversation_memory_get_chunk. " +
+        "An empty array means the term never appears " +
+        "as written: try another spelling or casing, set case_sensitive to false, or set whole_word to false.",
+      parameters: {
+        type: "object",
+        properties: {
+          term: {
+            type: "string",
+            description:
+              "The exact word or phrase to trace. Spelling must match, and casing too by default. Prefer the shortest distinctive form."
+          },
+          case_sensitive: {
+            type: "boolean",
+            description:
+              "Match casing exactly (default true). Set false to ignore case."
+          },
+          whole_word: {
+            type: "boolean",
+            description:
+              "Match the term as a whole word (default true). Set false to also match inside longer words, e.g. a stem like 'forag'."
+          },
+          max_results: {
+            type: "number",
+            description:
+              "How many of the earliest matches to return (default 1). Ask for 2-3 when the first hit may be a different " +
+              "sense of the term, or to see how the term spread."
+          }
+        },
+        required: ["term"],
+        additionalProperties: false
+      }
+    } as const satisfies OpenAI.Responses.FunctionTool;
+    if (withAllowedCallers) {
+      return {
+        ...tool,
+        allowed_callers: ["direct", "programmatic"]
+      } satisfies OpenAI.Responses.FunctionTool;
+    } else return tool satisfies OpenAI.Responses.FunctionTool;
+  }
+
   public FileSearchTool() {
     return {
       type: "function",
@@ -103,8 +209,7 @@ export class ModelToolDefsService extends ModelServiceWorkup {
         ...tool,
         allowed_callers: ["direct", "programmatic"]
       } satisfies OpenAI.Responses.FunctionTool;
-    }
-    return tool satisfies OpenAI.Responses.FunctionTool;
+    } else return tool satisfies OpenAI.Responses.FunctionTool;
   }
 
   public memorySearchTool() {

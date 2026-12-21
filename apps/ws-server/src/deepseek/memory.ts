@@ -223,6 +223,22 @@ export class DeepSeekMemoryService extends DeepSeekWorkupService {
         } as const satisfies DeepSeekToolMessage;
       }
 
+      if (toolName === "term_origin") {
+        const parsed = this.userStoreVector.parseUserStoreArgs(
+          toolCall.function.arguments,
+          toolName
+        );
+        const output = await this.memory.findTermOriginFromToolInput(
+          userId,
+          parsed
+        );
+        return {
+          role: "tool",
+          tool_call_id: toolCall.id,
+          content: output
+        } as const satisfies DeepSeekToolMessage;
+      }
+
       return {
         role: "tool",
         tool_call_id: toolCall.id,

@@ -363,11 +363,13 @@ export class MistralService extends MistralMemoryService {
             this.fileSearchFunctionTool(),
             this.memorySearchFunctionTool(),
             this.memoryGetChunkFunctionTool(),
+            this.termOriginFunctionTool(),
             ...this.localToolFunctionTools(localToolNames)
           ]
         : [
             this.memorySearchFunctionTool(),
             this.memoryGetChunkFunctionTool(),
+            this.termOriginFunctionTool(),
             ...this.localToolFunctionTools(localToolNames)
           ]
     ) satisfies ToolTypes;

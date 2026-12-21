@@ -108,6 +108,10 @@ export class MistralWorkupService extends MistralStreamContentService {
     return this.prisma.memoryGetChunkTool() satisfies MistralFunctionTool;
   }
 
+  protected termOriginFunctionTool() {
+    return this.prisma.findTermOrigin() satisfies MistralFunctionTool;
+  }
+
   /**
    * Local read-only tool bridge (Sovereign CLI) — canonical definitions
    * mapped into mistral's completions function-tool dialect. Plain JSON

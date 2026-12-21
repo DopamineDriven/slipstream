@@ -9,6 +9,8 @@ export * from "./sql/claimMemorySection.ts"
 
 export * from "./sql/findStaleMemoryClaims.ts"
 
+export * from "./sql/findTermOrigin.ts"
+
 export * from "./sql/getMemoryChunksByConversation.ts"
 
 export * from "./sql/insertMemoryChunk.ts"

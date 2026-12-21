@@ -332,6 +332,7 @@ export class GeminiInteractionsService extends GeminiWorkupService {
         { type: "url_context" },
         this.memorySearchToolInteractions(),
         this.getMemoryChunkToolInteractions(),
+        this.termOriginToolInteractions(),
         this.userStoreSearchToolInteractions(),
         ...localTools
       ] satisfies Interactions.Tool[];

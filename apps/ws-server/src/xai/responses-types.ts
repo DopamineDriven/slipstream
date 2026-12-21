@@ -122,7 +122,10 @@ export type SlatherUserStoreTool = {
 
 export type MemoryFunctionTool = {
   type: "function";
-  name: "conversation_memory_search" | "conversation_memory_get_chunk";
+  name:
+    | "conversation_memory_search"
+    | "conversation_memory_get_chunk"
+    | "term_origin";
   description: string;
   parameters: {
     type: "object";

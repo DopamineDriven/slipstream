@@ -85,6 +85,27 @@ export class ToolCatalogService {
         ]
       },
       {
+        id: "term_origin",
+        category: "conversation_memory",
+        summary:
+          "Provenance lookup over the user's whole message history: the earliest message(s) containing an exact term, with who said it (the user or which model), when, and where (conversation id + 0-based message ordinal). Literal and chronological, not semantic.",
+        bestFor: [
+          "settling who coined a name or phrase, the user or a model",
+          "dating the first appearance of a term across every conversation",
+          "checking whether an idea predates the conversation it is credited to"
+        ],
+        pairsWith: [
+          {
+            tool: "conversation_memory_get_chunk",
+            how: "term_origin pins the message (conversation_id + ordinal); get_chunk expands the section around it"
+          },
+          {
+            tool: "conversation_memory_search",
+            how: "search finds what was said about a topic; term_origin finds where an exact word first surfaced"
+          }
+        ]
+      },
+      {
         id: "tool_catalog",
         category: "meta",
         summary:

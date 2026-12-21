@@ -377,6 +377,7 @@ export class GrokStreamWorkupService extends GrokUserStoreService {
       tools.push(
         this.memorySearchFunctionTool(),
         this.memoryGetChunkFunctionTool(),
+        this.termOriginFunctionTool(),
         ...this.localToolFunctionTools(localToolNames)
       );
     }

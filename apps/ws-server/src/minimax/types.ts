@@ -36,7 +36,7 @@ interface MiniMaxFunctionTool {
           maxItems?: number;
         }
       >;
-      required: readonly ["query"] | readonly [];
+      required: readonly ["query"] | readonly ["term"] | readonly [];
       additionalProperties: boolean;
     };
   };

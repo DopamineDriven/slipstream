@@ -260,6 +260,7 @@ export namespace xAIResponses {
           | "slather_user_store"
           | "conversation_memory_search"
           | "conversation_memory_get_chunk"
+          | "term_origin"
           | "tool_catalog"
           | (string & {});
         type: "function_call";
@@ -392,6 +393,7 @@ export namespace xAIResponses {
           | "slather_user_store"
           | "conversation_memory_search"
           | "conversation_memory_get_chunk"
+          | "term_origin"
           | "tool_catalog"
           | (string & {});
         type: "function_call";

@@ -450,6 +450,23 @@ protected isLyria4(m: string) {
     } as const satisfies Interactions.Function;
   }
 
+  protected termOriginToolInteractions() {
+    // the canonical definition (models/tool-defs.ts) in the interactions dialect
+    const { name, description, parameters } =
+      this.prisma.findTermOriginOpenAI(false);
+    return {
+      type: "function",
+      name,
+      description,
+      parameters: {
+        type: "object",
+        properties: parameters.properties,
+        required: [...parameters.required],
+        additionalProperties: false
+      }
+    } as const satisfies Interactions.Function;
+  }
+
   protected repoSearchToolInteractions() {
     return {
       type: "function",
@@ -678,6 +695,36 @@ protected isLyria4(m: string) {
               "Optional: return the adjacent section instead of the resolved one"
           }
         }
+      }
+    } satisfies FunctionDeclaration;
+  }
+
+  protected termOriginTool() {
+    // the canonical definition (models/tool-defs.ts) in the generateContent dialect
+    const { name, description, parameters } =
+      this.prisma.findTermOrigin().function;
+    const p = parameters.properties;
+    return {
+      name,
+      description,
+      parameters: {
+        type: Type.OBJECT,
+        properties: {
+          term: { type: Type.STRING, description: p.term.description },
+          case_sensitive: {
+            type: Type.BOOLEAN,
+            description: p.case_sensitive.description
+          },
+          whole_word: {
+            type: Type.BOOLEAN,
+            description: p.whole_word.description
+          },
+          max_results: {
+            type: Type.NUMBER,
+            description: p.max_results.description
+          }
+        },
+        required: [...parameters.required]
       }
     } satisfies FunctionDeclaration;
   }

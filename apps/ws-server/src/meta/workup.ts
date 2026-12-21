@@ -367,6 +367,7 @@ export class MetaWorkupService extends MetaStoreService {
     tools.push(
       this.memorySearchFunctionTool(),
       this.memoryGetChunkFunctionTool(),
+      this.termOriginFunctionTool(),
       ...this.localToolFunctionTools(localToolNames)
     );
 

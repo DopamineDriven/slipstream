@@ -681,6 +681,31 @@ export class ConversationMemoryWorkupService {
     );
   }
 
+  public parseTermOriginInput(parsed: Record<string, unknown>) {
+    if (
+      !("term" in parsed) ||
+      typeof parsed.term !== "string" ||
+      parsed.term.length === 0
+    ) {
+      throw new Error(`term_origin input missing required "term"`);
+    }
+    // the term is matched exactly as sent, so it is not trimmed; an absent,
+    // null, or mistyped option is undefined, so the query's defaults apply
+    return {
+      term: parsed.term,
+      case_sensitive:
+        typeof parsed.case_sensitive === "boolean"
+          ? parsed.case_sensitive
+          : undefined,
+      whole_word:
+        typeof parsed.whole_word === "boolean" ? parsed.whole_word : undefined,
+      max_results:
+        typeof parsed.max_results === "number" && parsed.max_results >= 1
+          ? Math.trunc(parsed.max_results)
+          : undefined
+    };
+  }
+
   private memoryExcerpt(transcriptMarkdown: string | null) {
     const text = transcriptMarkdown ?? "";
     if (text.length <= 1200) return text;

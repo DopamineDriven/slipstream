@@ -27,6 +27,7 @@ import type {
   InlineImageGenAggProps
 } from "@slipstream/types";
 import type { VideoGenValidation } from "@slipstream/video-gen";
+import { findTermOrigin } from "@slipstream/db/sql-node";
 
 export class PrismaDtoService extends PrismaUtilsService {
   constructor(
@@ -869,5 +870,17 @@ export class PrismaDtoService extends PrismaUtilsService {
       apiKey,
       counts
     };
+  }
+
+  public async findTermOriginTool(
+    userId: string,
+    phrase: string,
+    caseSensitive = true,
+    limit = 1,
+    wholeWord = true
+  ) {
+    return await this.prismaClient.$queryRawTyped(
+      findTermOrigin(userId, phrase, caseSensitive, limit, wholeWord)
+    );
   }
 }
