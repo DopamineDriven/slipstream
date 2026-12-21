@@ -130,4 +130,8 @@ export class AlibabaWorkupService {
   protected memoryGetChunkFunctionTool() {
     return this.prisma.memoryGetChunkTool() satisfies AlibabaFunctionTool;
   }
+
+  protected termOriginFunctionTool() {
+    return this.prisma.findTermOrigin() satisfies AlibabaFunctionTool;
+  }
 }

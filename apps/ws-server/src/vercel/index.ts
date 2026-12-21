@@ -379,6 +379,25 @@ export class v0Service {
       }
     } as const satisfies V0FunctionTool;
   }
+
+  private termOriginFunctionTool() {
+    // the canonical definition (models/tool-defs.ts) in the v0 dialect
+    const { name, description, parameters } =
+      this.prisma.findTermOrigin().function;
+    return {
+      type: "function",
+      function: {
+        name,
+        description,
+        parameters: {
+          type: "object",
+          properties: parameters.properties,
+          required: [...parameters.required],
+          additionalProperties: false
+        }
+      }
+    } satisfies V0FunctionTool;
+  }
   private async executeToolCall(
     userId: string,
     conversationId: string,
@@ -425,6 +444,22 @@ export class v0Service {
           toolName
         );
         const output = await this.memoryService.getMemoryChunkFromToolInput(
+          userId,
+          parsed
+        );
+        return {
+          role: "tool",
+          tool_call_id: toolCall.id,
+          content: output
+        } as const satisfies V0ToolMessage;
+      }
+
+      if (toolName === "term_origin") {
+        const parsed = this.userStoreVector.parseUserStoreArgs(
+          toolCall.function.arguments,
+          toolName
+        );
+        const output = await this.memoryService.findTermOriginFromToolInput(
           userId,
           parsed
         );
@@ -653,9 +688,14 @@ export class v0Service {
       ? [
           this.fileSearchFunctionTool(),
           this.memorySearchFunctionTool(),
-          this.memoryGetChunkFunctionTool()
+          this.memoryGetChunkFunctionTool(),
+          this.termOriginFunctionTool()
         ]
-      : [this.memorySearchFunctionTool(), this.memoryGetChunkFunctionTool()];
+      : [
+          this.memorySearchFunctionTool(),
+          this.memoryGetChunkFunctionTool(),
+          this.termOriginFunctionTool()
+        ];
     const systemInstruction = this.prisma.formatSysNote(systemPrompt);
 
     let roundMessages = Array.of<V0RequestMessage>(

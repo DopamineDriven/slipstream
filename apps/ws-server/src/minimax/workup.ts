@@ -132,4 +132,8 @@ export class MiniMaxWorkupService {
   protected memoryGetChunkFunctionTool() {
     return this.prisma.memoryGetChunkTool() satisfies MiniMaxFunctionTool;
   }
+
+  protected termOriginFunctionTool() {
+    return this.prisma.findTermOrigin() satisfies MiniMaxFunctionTool;
+  }
 }

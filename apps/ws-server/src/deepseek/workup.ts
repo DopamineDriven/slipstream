@@ -128,4 +128,8 @@ export class DeepSeekWorkupService {
   protected memoryGetChunkFunctionTool() {
     return this.prisma.memoryGetChunkTool() satisfies DeepSeekFunctionTool;
   }
+
+  protected termOriginFunctionTool() {
+    return this.prisma.findTermOrigin() satisfies DeepSeekFunctionTool;
+  }
 }

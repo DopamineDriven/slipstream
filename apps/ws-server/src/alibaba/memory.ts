@@ -240,6 +240,22 @@ export class AlibabaMemoryService extends AlibabaWorkupService {
         } as const satisfies AlibabaToolMessage;
       }
 
+      if (toolName === "term_origin") {
+        const parsed = this.userStoreVector.parseUserStoreArgs(
+          toolCall.function.arguments,
+          toolName
+        );
+        const output = await this.memoryService.findTermOriginFromToolInput(
+          userId,
+          parsed
+        );
+        return {
+          role: "tool",
+          tool_call_id: toolCall.id,
+          content: output
+        } as const satisfies AlibabaToolMessage;
+      }
+
       return {
         role: "tool",
         tool_call_id: toolCall.id,

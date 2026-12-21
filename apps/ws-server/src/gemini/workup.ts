@@ -377,6 +377,7 @@ export class GeminiWorkupService extends GeminiEnsureService {
             this.userStoreSearchTool(),
             this.memorySearchTool(),
             this.memoryGetChunkTool(),
+            this.termOriginTool(),
             ...localDeclarations
           ]
         }

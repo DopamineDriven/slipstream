@@ -30,6 +30,10 @@ export class MetaStoreService extends MetaBaseService {
     return this.prisma.memoryGetChunkToolOpenAI();
   }
 
+  protected termOriginFunctionTool() {
+    return this.prisma.findTermOriginOpenAI(false);
+  }
+
   protected async executeFunctionToolCall(
     userId: string,
     conversationId: string,
@@ -76,6 +80,22 @@ export class MetaStoreService extends MetaBaseService {
           toolName
         );
         const output = await this.memoryService.getMemoryChunkFromToolInput(
+          userId,
+          parsed
+        );
+        return {
+          type: "function_call_output",
+          call_id: toolCall.call_id,
+          output
+        } as const satisfies OpenAI.Responses.ResponseInputItem.FunctionCallOutput;
+      }
+
+      if (toolName === "term_origin") {
+        const parsed = this.userStoreVector.parseUserStoreArgs(
+          toolCall.arguments,
+          toolName
+        );
+        const output = await this.memoryService.findTermOriginFromToolInput(
           userId,
           parsed
         );

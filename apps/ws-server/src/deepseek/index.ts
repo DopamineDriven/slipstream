@@ -182,11 +182,13 @@ export class DeepSeekService extends DeepSeekMemoryService {
           this.fileSearchFunctionTool(),
           this.memorySearchFunctionTool(),
           this.memoryGetChunkFunctionTool(),
+          this.termOriginFunctionTool(),
           ...this.localToolFunctionTools(localToolNames)
         ]
       : [
           this.memorySearchFunctionTool(),
           this.memoryGetChunkFunctionTool(),
+          this.termOriginFunctionTool(),
           ...this.localToolFunctionTools(localToolNames)
         ];
     const systemInstruction = this.prisma.formatSysNote(systemPrompt);

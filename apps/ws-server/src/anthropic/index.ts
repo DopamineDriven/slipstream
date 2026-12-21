@@ -1140,6 +1140,7 @@ export class AnthropicService extends AnthropicVectorStoreWorkup {
                 "file_search",
                 "conversation_memory_search",
                 "conversation_memory_get_chunk",
+                "term_origin",
                 "tool_catalog",
                 ...(localToolTurn
                   ? [...localToolTurn.advertised].filter(t =>
@@ -1177,6 +1178,33 @@ export class AnthropicService extends AnthropicVectorStoreWorkup {
               type: "tool_result",
               tool_use_id: acc.id,
               content: `conversation_memory_get_chunk error: ${String(e)}`,
+              is_error: true
+            });
+          }
+        } else if (acc.name === "term_origin") {
+          try {
+            const parsed = acc.inputJson
+              ? JSON.parse<Record<string, unknown>>(acc.inputJson)
+              : {};
+            const json = await this.executeTermOrigin(userId, parsed);
+            this.logger.info(
+              { resultLength: json.length },
+              "PTC term_origin result"
+            );
+            toolResults.push({
+              type: "tool_result",
+              tool_use_id: acc.id,
+              content: json
+            });
+          } catch (e) {
+            this.logger.error(
+              { inputJson: acc.inputJson, error: String(e) },
+              "PTC term_origin execution failed"
+            );
+            toolResults.push({
+              type: "tool_result",
+              tool_use_id: acc.id,
+              content: `term_origin error: ${String(e)}`,
               is_error: true
             });
           }

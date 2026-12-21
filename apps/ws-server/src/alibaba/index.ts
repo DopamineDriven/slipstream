@@ -182,11 +182,13 @@ export class AlibabaService extends AlibabaMemoryService {
           this.fileSearchFunctionTool(),
           this.memorySearchFunctionTool(),
           this.memoryGetChunkFunctionTool(),
+          this.termOriginFunctionTool(),
           ...this.localToolFunctionTools(localToolNames)
         ]
       : [
           this.memorySearchFunctionTool(),
           this.memoryGetChunkFunctionTool(),
+          this.termOriginFunctionTool(),
           ...this.localToolFunctionTools(localToolNames)
         ];
 

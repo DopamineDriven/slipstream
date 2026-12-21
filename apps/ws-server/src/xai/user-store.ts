@@ -165,6 +165,23 @@ export class GrokUserStoreService extends GrokCollectionsService {
     } as const satisfies MemoryFunctionTool;
   }
 
+  protected termOriginFunctionTool() {
+    // the canonical definition (models/tool-defs.ts) in the xai dialect
+    const { name, description, parameters } =
+      this.prisma.findTermOriginOpenAI(false);
+    return {
+      type: "function",
+      name,
+      description,
+      parameters: {
+        type: "object",
+        properties: parameters.properties,
+        required: parameters.required
+      },
+      strict: null
+    } as const satisfies MemoryFunctionTool;
+  }
+
   protected async executeFunctionToolCall(
     userId: string,
     conversationId: string,
@@ -205,6 +222,22 @@ export class GrokUserStoreService extends GrokCollectionsService {
           toolName
         );
         const output = await this.memoryService.getMemoryChunkFromToolInput(
+          userId,
+          parsed
+        );
+        return {
+          type: "function_call_output",
+          call_id: toolCall.call_id,
+          output
+        } as const satisfies FunctionCallOutput<string>;
+      }
+
+      if (toolName === "term_origin") {
+        const parsed = this.userStore.parseUserStoreArgs(
+          toolCall.arguments,
+          toolName
+        );
+        const output = await this.memoryService.findTermOriginFromToolInput(
           userId,
           parsed
         );

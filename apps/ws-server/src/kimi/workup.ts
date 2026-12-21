@@ -116,4 +116,8 @@ export class KimiWorkupService {
   protected memoryGetChunkFunctionTool() {
     return this.prisma.memoryGetChunkTool() satisfies KimiFunctionTool;
   }
+
+  protected termOriginFunctionTool() {
+    return this.prisma.findTermOrigin() satisfies KimiFunctionTool;
+  }
 }

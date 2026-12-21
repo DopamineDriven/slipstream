@@ -283,6 +283,7 @@ export class SakanaWorkupService extends SakanaStoreService {
     tools.push(
       this.memorySearchFunctionTool(),
       this.memoryGetChunkFunctionTool(),
+      this.termOriginFunctionTool(),
       ...this.localToolFunctionTools(localToolNames)
     );
 

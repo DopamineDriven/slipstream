@@ -115,4 +115,8 @@ export class ZaiWorkupService {
   protected memoryGetChunkFunctionTool() {
     return this.prisma.memoryGetChunkTool() satisfies ZaiFunctionTool;
   }
+
+  protected termOriginFunctionTool() {
+    return this.prisma.findTermOrigin() satisfies ZaiFunctionTool;
+  }
 }

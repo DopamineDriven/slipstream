@@ -168,6 +168,22 @@ export class GeminiChatService extends GeminiWorkupService {
         } satisfies Part;
       }
 
+      if (toolName === "term_origin") {
+        const output = await this.memoryService.findTermOriginFromToolInput(
+          userId,
+          functionCall.args ?? {}
+        );
+        return {
+          functionResponse: {
+            ...(functionCall.id ? { id: functionCall.id } : {}),
+            name: toolName,
+            response: {
+              output: this.normalizeFunctionResponseOutput(output)
+            }
+          }
+        } satisfies Part;
+      }
+
       return {
         functionResponse: {
           ...(functionCall.id ? { id: functionCall.id } : {}),

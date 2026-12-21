@@ -103,6 +103,22 @@ export class OpenAIResponsesImgGenService extends OpenAIGPTImageService {
         } as const satisfies OpenAI.Responses.ResponseInputItem.FunctionCallOutput;
       }
 
+      if (toolName === "term_origin") {
+        const parsed = this.userStoreVector.parseUserStoreArgs(
+          toolCall.arguments,
+          toolName
+        );
+        const output = await this.memoryService.findTermOriginFromToolInput(
+          userId,
+          parsed
+        );
+        return {
+          type: "function_call_output",
+          call_id: toolCall.call_id,
+          output
+        } as const satisfies OpenAI.Responses.ResponseInputItem.FunctionCallOutput;
+      }
+
       return {
         type: "function_call_output",
         call_id: toolCall.call_id,

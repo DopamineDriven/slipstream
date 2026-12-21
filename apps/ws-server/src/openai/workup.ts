@@ -221,6 +221,10 @@ export class OpenAIServiceWorkup extends OpenAIBaseService {
     return this.prisma.memoryGetChunkToolOpenAI(programmatic);
   }
 
+  protected termOriginFunctionTool(programmatic = false) {
+    return this.prisma.findTermOriginOpenAI(programmatic);
+  }
+
   /**
    * Local read-only tool bridge (Sovereign CLI) — canonical definitions
    * mapped into the OpenAI Responses function-tool dialect. The contract's
@@ -353,7 +357,8 @@ export class OpenAIServiceWorkup extends OpenAIBaseService {
         ...this.toolingDefaults(model, user_location),
         this.userStoreSearchFunctionTool(programmatic),
         this.memorySearchFunctionTool(programmatic),
-        this.memoryGetChunkFunctionTool(programmatic)
+        this.memoryGetChunkFunctionTool(programmatic),
+        this.termOriginFunctionTool(programmatic)
       ] satisfies OpenAI.Responses.Tool[]);
     }
     if (fileSearchEnabled && vector_store_ids && vector_store_ids.length >= 1) {
@@ -364,14 +369,16 @@ export class OpenAIServiceWorkup extends OpenAIBaseService {
           ...this.toolingDefaults(model, user_location),
           imgGen,
           this.memorySearchFunctionTool(programmatic),
-          this.memoryGetChunkFunctionTool(programmatic)
+          this.memoryGetChunkFunctionTool(programmatic),
+          this.termOriginFunctionTool(programmatic)
         ] satisfies OpenAI.Responses.Tool[]);
       }
       return withLocal([
         ...this.toolingDefaults(model, user_location),
         { type: "file_search", vector_store_ids, max_num_results: 10 },
         this.memorySearchFunctionTool(programmatic),
-        this.memoryGetChunkFunctionTool(programmatic)
+        this.memoryGetChunkFunctionTool(programmatic),
+        this.termOriginFunctionTool(programmatic)
       ] satisfies OpenAI.Responses.Tool[]);
     } else {
       if (imgGenEnabled === true && imgGen && pureImgModel === false) {
@@ -379,13 +386,15 @@ export class OpenAIServiceWorkup extends OpenAIBaseService {
           ...this.toolingDefaults(model, user_location),
           imgGen,
           this.memorySearchFunctionTool(programmatic),
-          this.memoryGetChunkFunctionTool(programmatic)
+          this.memoryGetChunkFunctionTool(programmatic),
+          this.termOriginFunctionTool(programmatic)
         ] satisfies OpenAI.Responses.Tool[]);
       }
       return withLocal([
         ...this.toolingDefaults(model, user_location),
         this.memorySearchFunctionTool(programmatic),
-        this.memoryGetChunkFunctionTool(programmatic)
+        this.memoryGetChunkFunctionTool(programmatic),
+        this.termOriginFunctionTool(programmatic)
       ] satisfies OpenAI.Responses.Tool[]);
     }
   }

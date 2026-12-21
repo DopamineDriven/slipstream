@@ -228,6 +228,22 @@ export class KimiMemoryService extends KimiWorkupService {
         } as const satisfies KimiToolMessage;
       }
 
+      if (toolName === "term_origin") {
+        const parsed = this.userStoreVector.parseUserStoreArgs(
+          toolCall.function.arguments,
+          toolName
+        );
+        const output = await this.memoryService.findTermOriginFromToolInput(
+          userId,
+          parsed
+        );
+        return {
+          role: "tool",
+          tool_call_id: toolCall.id,
+          content: output
+        } as const satisfies KimiToolMessage;
+      }
+
       return {
         role: "tool",
         tool_call_id: toolCall.id,

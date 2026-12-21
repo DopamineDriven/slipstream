@@ -316,6 +316,10 @@ export class CohereService {
     return this.prisma.memoryGetChunkTool() satisfies Cohere.ToolV2;
   }
 
+  private termOriginTool() {
+    return this.prisma.findTermOrigin() satisfies Cohere.ToolV2;
+  }
+
   private async executeToolCall(
     userId: string,
     conversationId: string,
@@ -365,6 +369,23 @@ export class CohereService {
           toolName
         );
         const output = await this.memoryService.getMemoryChunkFromToolInput(
+          userId,
+          parsed
+        );
+
+        return {
+          role: "tool",
+          toolCallId: toolCall.id,
+          content: output
+        } as const satisfies Cohere.ChatMessageV2.Tool;
+      }
+
+      if (toolName === "term_origin") {
+        const parsed = this.userStoreVector.parseUserStoreArgs(
+          toolCall.function?.arguments ?? "",
+          toolName
+        );
+        const output = await this.memoryService.findTermOriginFromToolInput(
           userId,
           parsed
         );
@@ -815,6 +836,7 @@ export class CohereService {
             : Array.of<Cohere.ToolV2>()),
           this.memorySearchTool(),
           this.memoryGetChunkTool(),
+          this.termOriginTool(),
           ...this.localToolFunctionTools(localToolNames)
         ]
       : undefined;
