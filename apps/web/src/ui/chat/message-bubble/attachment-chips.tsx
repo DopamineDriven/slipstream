@@ -4,7 +4,7 @@ import type { AssetView } from "@/lib/asset-view";
 import Image from "next/image";
 import Link from "next/link";
 import { formatBytes } from "@/lib/format";
-import { AudioLines, Eye, FileText } from "@slipstream/ui";
+import { AudioLines, Eye, FileText, Play } from "@slipstream/ui";
 
 /**
  * Inherited from the display this replaces: web-native formats are served
@@ -38,7 +38,12 @@ function Chip({ asset }: { asset: AssetView }) {
     );
   }
 
-  const Icon = asset.kind === "AUDIO" ? AudioLines : FileText;
+  const Icon =
+    asset.kind === "AUDIO"
+      ? AudioLines
+      : asset.kind === "VIDEO"
+        ? Play
+        : FileText;
   const meta = [asset.format.toUpperCase(), formatBytes(asset.byteSize)]
     .filter((part): part is string => part !== undefined)
     .join(" · ");

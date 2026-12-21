@@ -13,7 +13,7 @@ export type Provenance = {
   origin: $Enums.AssetOrigin;
   compat: $Enums.CompatStatus;
   createdAt: Date;
-  /** Image series from the lineage row, or the audio job; ordinal and kind are image-only. */
+  /** Image series from the lineage row, the audio job, or a clip's series from its url; kind is image-only. */
   series:
     | {
         id: string;
@@ -107,7 +107,22 @@ export type DocumentAsset = AssetBase & {
   preview: string | undefined;
 };
 
-export type AssetView = ImageAsset | DocumentAsset | AudioAsset;
+export type VideoAsset = AssetBase & {
+  kind: "VIDEO";
+  /** Unknown when no relation carries them; the frame then sizes itself. */
+  width: number | undefined;
+  height: number | undefined;
+  /** Seconds, from the extractor; the element still decides once it loads. */
+  duration: number | undefined;
+  poster: string | undefined;
+  frameRate: number | undefined;
+  codec: string | undefined;
+  hasAudio: boolean;
+  /** The model's text beside the clip, when it wrote any. */
+  content: string | undefined;
+};
+
+export type AssetView = ImageAsset | DocumentAsset | AudioAsset | VideoAsset;
 
 /* -------------------------------- helpers -------------------------------- */
 
@@ -196,14 +211,12 @@ export function imageCompatibility(
 
 /**
  * Builds the viewer's model from a registry row. `null` only when there is
- * nothing to show: soft-deleted, no CDN object yet, or a video (no lane). An
- * image with no dimensions on any relation still renders; its edges read as
- * unknown. Pure — called at render on the row the registry hands back,
+ * nothing to show: soft-deleted or no CDN object yet. An image or a clip with
+ * no dimensions on any relation still renders; its edges read as unknown. Pure — called at render on the row the registry hands back,
  * memoised by the consumer on that row's reference.
  */
 export function toAssetView(row: AttachmentSingleton<true>): AssetView | null {
   if (row.allBlocksDeletedAt !== null) return null;
-  if (row.assetType === "VIDEO") return null;
   // a row with no block has no CDN object yet
   if (!row.attBlocks || row.attBlocks.length === 0) return null;
 
@@ -221,6 +234,7 @@ export function toAssetView(row: AttachmentSingleton<true>): AssetView | null {
   const inline = row.inlineImageGenOutput;
   const gen = row.imageGenOutput;
   const audioGen = row.audioGenOutput;
+  const videoGen = row.videoGenOutput;
 
   const sender: SenderType = parsed.senderType;
   const compat: $Enums.CompatStatus = row.compatStatus ?? parsed.compatStatus;
@@ -244,12 +258,18 @@ export function toAssetView(row: AttachmentSingleton<true>): AssetView | null {
   const generatingModel =
     inline?.generatingModel ??
     gen?.generatingModel ??
-    audioGen?.generatingModel;
+    audioGen?.generatingModel ??
+    videoGen?.generatingModel;
   const facilitatingModel =
     inline?.facilitatingModel ??
     gen?.facilitatingModel ??
-    audioGen?.facilitatingModel;
-  const provider = inline?.provider ?? gen?.provider ?? audioGen?.provider;
+    audioGen?.facilitatingModel ??
+    videoGen?.facilitatingModel;
+  const provider =
+    inline?.provider ??
+    gen?.provider ??
+    audioGen?.provider ??
+    videoGen?.provider;
   const generatedBy =
     sender === "AI" ? modelDisplayName(generatingModel, provider) : undefined;
   // a pure lane writes the same id to both columns; a facilitated lane writes
@@ -411,6 +431,28 @@ export function toAssetView(row: AttachmentSingleton<true>): AssetView | null {
     } satisfies AudioAsset;
   }
 
+  if (row.assetType === "VIDEO") {
+    const meta = originalBlock.video;
+    return {
+      ...base,
+      kind: "VIDEO",
+      title:
+        sender === "AI"
+          ? `${generatedBy ?? "Generated"} video`
+          : (originalBlock.filename ?? parsedFilename ?? "Uploaded video"),
+      // the block carries the display size (turned when the rotation says so)
+      width: originalBlock.width ?? meta?.width ?? videoGen?.width,
+      height: originalBlock.height ?? meta?.height ?? videoGen?.height,
+      // ms on the row
+      duration: meta && meta.duration > 0 ? meta.duration / 1000 : undefined,
+      poster: videoGen?.posterCdnUrl ?? meta?.poster?.cdnUrl,
+      frameRate: nonNull(meta?.frameRate),
+      codec: nonNull(meta?.codec),
+      hasAudio: meta?.hasAudio ?? false,
+      content: nonNull(videoGen?.content)
+    } satisfies VideoAsset;
+  }
+
   // the facts of the file the viewer previews: the PDF copy for an Office
   // document, otherwise the original
   const doc =
@@ -461,7 +503,9 @@ export function kindLabel(asset: AssetView) {
     ? "image"
     : asset.kind === "AUDIO"
       ? "audio"
-      : "document";
+      : asset.kind === "VIDEO"
+        ? "video"
+        : "document";
 }
 
 /**

@@ -571,7 +571,10 @@ export class GeminiWorkupService extends GeminiEnsureService {
       this.isNanoBanana2Lite(m) ||
       this.isGemini2dot5Model(m) ||
       this.isNanoBananaPro(m) ||
-      this.isLyria4(m)
+      this.isLyria4(m) ||
+      // omni reasons before it renders; its summaries only came back in the
+      // probes that set a level
+      this.prisma.filterForGeminiVideoGenModels(m)
     ) {
       return "high" as const;
     } else return;

@@ -30,6 +30,7 @@ import { chatStoreRegistry } from "@/state/chat/store-registry";
 import type {
   AIChatResponseAudioGenFields,
   AIChatResponseImgGenFieldsFinal,
+  AIChatResponseVideoGenFields,
   ChatChunkAndResMsgBlock,
   InlineImageGenAggProps,
   MessageSingleton
@@ -77,6 +78,11 @@ interface AIChatContextValue {
   // audioGenFields-bearing chunk once the in-flight persist completes.
   audioGenEnabled: boolean;
   audioGenFields: AIChatResponseAudioGenFields | undefined;
+
+  // Live video generation (omni) state — the envelope arrives on the one
+  // videoGenFields-bearing chunk once the clip and its poster are uploaded.
+  videoGenEnabled: boolean;
+  videoGenFields: AIChatResponseVideoGenFields | undefined;
 
   /** The active per-conversation store — `dynamic` reads the committed timeline via `useChatCommitted(store)`. */
   store: ChatStore;
@@ -263,6 +269,8 @@ export function AIChatProvider({
         imgGenFields: derived?.imgGenFields,
         audioGenEnabled: derived?.audioGenEnabled ?? false,
         audioGenFields: derived?.audioGenFields,
+        videoGenEnabled: derived?.videoGenEnabled ?? false,
+        videoGenFields: derived?.videoGenFields,
         store
       }}>
       {children}

@@ -449,7 +449,8 @@ export class GeminiInteractionsService extends GeminiWorkupService {
     const model = this.handleOmniModel(m);
     let aspect_ratio: VideoGen.Google.Params.AspectRatio;
     let resolution: VideoGen.Google.Params.Resolution;
-    let duration: VideoGen.Google.Params.Duration;
+    // Google takes the duration as seconds with an "s" suffix: "10s", not "10"
+    let duration: `${VideoGen.Google.Params.Duration}s`;
     const { counts, intent, setIntent, provider, isConsistent } =
       this.prisma.videoGen.videoGenJobHelper("gemini", model, v);
 
@@ -471,15 +472,17 @@ export class GeminiInteractionsService extends GeminiWorkupService {
       resolution = "1080p";
     }
     if (dur && this.prisma.videoGen.geminiDuration(dur)) {
-      duration = `${dur}` as const;
+      duration = `${dur}s` as const;
     } else {
-      duration = "10";
+      duration = "10s";
     }
 
     const keyFingerprint = keyId ?? "server";
 
     const { input } = await this.formatInteractionsHistory(
-      msgs,
+      // a stored parent already holds the earlier turns: with it, only this
+      // turn goes out. Without one, the whole conversation, as for chat
+      previous_interaction_id ? msgs.slice(-1) : msgs,
       keyFingerprint,
       systemPrompt,
       keyId ?? undefined,
@@ -538,14 +541,7 @@ export class GeminiInteractionsService extends GeminiWorkupService {
         duration,
         delivery: "inline"
       },
-      { type: "text", mime_type: "text/plain" },
-      {
-        type: "image",
-        delivery: "inline",
-        aspect_ratio,
-        image_size: "2K",
-        mime_type: "image/jpeg"
-      }
+      { type: "text", mime_type: "text/plain" }
     ] as const satisfies ResponseFormat;
 
     return {

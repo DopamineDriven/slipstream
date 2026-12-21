@@ -62,6 +62,7 @@ export function ChatInterface({
     imgGenEnabled,
     imgGenFields,
     audioGenFields,
+    videoGenFields,
     currentImgGenAttachmentId,
     currentAiMsgId,
     currentStreamingMessage,
@@ -256,6 +257,7 @@ export function ChatInterface({
             imgGenFields={imgGenFields}
             audioGenFields={audioGenFields}
             audioGenHasLyrics={hasLyrics}
+            videoGenFields={videoGenFields}
             imgGenAttachmentId={currentImgGenAttachmentId ?? undefined}
             currentAiMsgId={currentAiMsgId ?? undefined}
             loadOlderMessages={loadMore}

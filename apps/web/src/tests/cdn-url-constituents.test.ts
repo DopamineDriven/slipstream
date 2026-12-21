@@ -2,9 +2,11 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
   cdnUrlHandler,
+  fileDownloadName,
   getCdnUrlBase,
   isImage,
-  isUserImage
+  isUserImage,
+  isVideo
 } from "@/lib/helpers";
 import devUrls from "./__fixtures__/dev/att-urls.json" with { type: "json" };
 import prodUrls from "./__fixtures__/prod/att-urls.json" with { type: "json" };
@@ -62,6 +64,40 @@ describe("getCdnUrlBase", () => {
   });
 });
 
+/**
+ * No clip is in the fixtures yet (they predate the first one), so the video
+ * arm is pinned here on a url of the lane's own shape: the clip is ordinal 0
+ * of its series and its poster is ordinal 1, exactly as an image series is.
+ */
+describe("cdnUrlHandler — generated video", () => {
+  const userId = "u1v2w3x4y5z6a7b8c9d0e1f2";
+  const seriesId = "a1b2c3d4e5f6g7h8i9j0k1l2";
+  const basename = `1797823053129-${seriesId}-0.mp4`;
+
+  it("reads <ms>-<seriesId>-<ordinal>.mp4 as a VIDEO with its series and ordinal", () => {
+    const { host, isProd } = FIXTURES.dev;
+    const c = cdnUrlHandler(`${host}/generated/${userId}/${basename}`, isProd);
+    if (c.senderType !== "AI" || c.assetType !== "VIDEO") {
+      assert.fail(`parsed as ${c.senderType} ${c.assetType}`);
+    }
+    assert.equal(c.type, "VideoGenOutput");
+    assert.equal(c.ext, "mp4");
+    assert.equal(c.sId, seriesId);
+    assert.equal(c.sOrdinal, 0);
+    assert.equal(c.timestampMs, 1797823053129);
+    assert.equal(c.userId, userId);
+  });
+
+  it("downloads under <seriesId>-<ordinal>.mp4", () => {
+    // fileDownloadName takes no isProd, and the runner loads no .env, so the
+    // host it expects is prod's
+    assert.equal(
+      fileDownloadName(`${FIXTURES.prod.host}/generated/${userId}/${basename}`),
+      `${seriesId}-0.mp4`
+    );
+  });
+});
+
 for (const [env, { host, isProd, urls }] of Object.entries(FIXTURES)) {
   describe(`${env} fixture — ${urls.length} urls on ${host}`, () => {
     const generated = urls.filter(u => segments(u).origin === "generated");
@@ -112,7 +148,8 @@ for (const [env, { host, isProd, urls }] of Object.entries(FIXTURES)) {
           InlineImageGenOutput: 0,
           ImageGenOutput: 0,
           AudioGenOutput: 0,
-          TTSJob: 0
+          TTSJob: 0,
+          VideoGenOutput: 0
         };
 
         for (const u of current) {
@@ -143,16 +180,24 @@ for (const [env, { host, isProd, urls }] of Object.entries(FIXTURES)) {
           if (c.sId !== sId) problems.push(`sId ${c.sId} ≠ ${sId}`);
           if (c.sOrdinal !== Number.parseInt(ordinal, 10))
             problems.push(`sOrdinal ${c.sOrdinal}`);
-          if (
-            c.type !==
-            (CUID2.test(sId) ? "InlineImageGenOutput" : "ImageGenOutput")
-          )
+          const expectedType = isVideo(urlExt)
+            ? "VideoGenOutput"
+            : CUID2.test(sId)
+              ? "InlineImageGenOutput"
+              : "ImageGenOutput";
+          if (c.type !== expectedType)
             problems.push(`type ${c.type} for ${sId}`);
-          // images keep their extension; anything else is reported as pdf by contract
-          const expectedExt = isImage(urlExt) ? urlExt : "pdf";
+          // images and clips keep their extension; anything else is reported as pdf by contract
+          const expectedExt =
+            isImage(urlExt) || isVideo(urlExt) ? urlExt : "pdf";
           if (c.ext !== expectedExt)
             problems.push(`ext ${c.ext} ≠ ${expectedExt}`);
-          if (c.assetType !== (isImage(urlExt) ? "IMAGE" : "DOCUMENT"))
+          const expectedAssetType = isImage(urlExt)
+            ? "IMAGE"
+            : isVideo(urlExt)
+              ? "VIDEO"
+              : "DOCUMENT";
+          if (c.assetType !== expectedAssetType)
             problems.push(`assetType ${c.assetType}`);
           if (problems.length > 0)
             failures.push(`${u}\n    ${problems.join(" · ")}`);

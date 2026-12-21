@@ -2,10 +2,10 @@ import type {
   AIChatRequestVideoGenFields,
   AllModelsUnion,
   Include,
-  KeyframeWireProps,
   Provider,
   VideoGen
 } from "@slipstream/types";
+import { ProviderRosters } from "@slipstream/types";
 
 export type VideoGenCountsProps = {
   readonly firstFrame: 0 | 1;
@@ -114,7 +114,7 @@ export type ModelToDurationOutput<
   duration?: ModelToDuration<T, V>;
 };
 
-export class VideoGenValidation {
+export class VideoGenValidation extends ProviderRosters {
   public geminiVideoMimeInputValid(v: string) {
     return (
       v === "video/mp4" ||
@@ -146,17 +146,11 @@ export class VideoGenValidation {
     );
   }
 
-  
-
   public isGrokVideoGenModel(m: string) {
-    return (
-      m === "grok-imagine-video" ||
-      m === "grok-imagine-video-1.5" ||
-      m === "grok-imagine-video-1.5-lite"
-    );
+    return this.filterForGrokVideoGenModel(m)
   }
   public isGeminiVideoGenModel(m: string) {
-    return m === "gemini-omni-1.1-flash" || m === "gemini-omni-flash-preview";
+    return this.filterForGeminiVideoGenModels(m)
   }
 
   public isVideoGenModel(m: string) {
@@ -702,14 +696,14 @@ export class VideoGenValidation {
       return { isVideoGenJob: false, data: undefined } as const;
     }
     const counts = {
-      firstFrame: props.firstFrameAttachmentId ? 1 : 0,
-      lastFrame: props.lastFrameAttachmentId ? 1 : 0,
+      firstFrame: props.firstFrame?.attachmentId ? 1 : 0,
+      lastFrame: props.lastFrame?.attachmentId ? 1 : 0,
       videoRefs: props.videoRefs ? props.videoRefs.length : 0,
       audioRefs: props.audioRefs ? props.audioRefs.length : 0,
       imageRefs: props.imageRefs ? props.imageRefs.length : 0,
       keyframes: props.keyframes ? props.keyframes.length : 0,
-      sourceVideo: props.sourceVideoAttachmentId ? 1 : 0,
-      sourceImage: props.sourceImageAttachmentId ? 1 : 0
+      sourceVideo: props.sourceVideo?.attachmentId ? 1 : 0,
+      sourceImage: props.sourceImage?.attachmentId ? 1 : 0
     } as const;
     return {
       isVideoGenJob: true,
@@ -1048,32 +1042,8 @@ export class VideoGenValidation {
               : "TEXT_TO_VIDEO";
   }
 
-  public keyframesFlatten(keyframes: AIChatRequestVideoGenFields["keyframes"]) {
-    if (!keyframes) return;
-    return keyframes?.map(t => `${t.attachmentId}:${t.timestamp_s}`);
-  }
-
   public canParseKeyframe(k: string) {
     return /^[a-z0-9]{24}:(?:0|[1-9]\d*)(?:\.\d+)?$/.test(k);
-  }
-
-  public keyframesUnflatten(kf?: string[]) {
-    if (!kf) return;
-    const arr = Array.of<KeyframeWireProps>();
-    for (const k of kf) {
-      if (!this.canParseKeyframe(k)) {
-        console.error(
-          `always guard keyframesUnflatten with canParseKeyframe! invalid token ${k}`
-        );
-        continue;
-      }
-      const [attachmentId, timestamp_s] = [
-        k.slice(0, k.lastIndexOf(":")),
-        Number.parseFloat(k.slice(k.lastIndexOf(":") + 1))
-      ];
-      arr.push({ attachmentId, timestamp_s });
-    }
-    return arr;
   }
 
   public videoRefsToDb(v: AIChatRequestVideoGenFields["videoRefs"]) {

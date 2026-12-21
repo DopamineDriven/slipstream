@@ -123,14 +123,13 @@ export class PrismaChatResponseService extends PrismaChatRequestService {
     }
 
     const { keyId } = await this.handleApiKeyLookup(provider, userId);
-    const persistedThinkingDuration =
-      typeof data.thinkingDuration === "number"
-        ? Math.round(data.thinkingDuration)
-        : undefined;
+    // durations are stored exactly as the lane measured them, to the decimal:
+    // both columns are Float and nothing here rounds
+    const persistedThinkingDuration = data.thinkingDuration;
     const persistedMessageBlocks = data.messageBlocks?.map(block => ({
       content: block.content,
       conversationId: data.conversationId,
-      durationMs: Math.round(block.durationMs),
+      durationMs: block.durationMs,
       ordinal: block.ordinal,
       type: block.type,
       // IMAGE_GEN only — the FINAL frame's paint facts, copied onto the row
@@ -291,8 +290,87 @@ export class PrismaChatResponseService extends PrismaChatRequestService {
     } else {
       mapAudio = undefined;
     }
+
+    // one clip and its poster. The poster row exists first so the clip's
+    // output and its Video row can point at it; four ids are minted here so
+    // each row can name the others without a second write
+    const clip = data.videoGenFields?.video;
+    const clipPoster = data.videoGenFields?.poster;
+    let mapPoster: AttachmentUncheckedCreateWithoutMessageInput | undefined;
+    let mapVideo: AttachmentUncheckedCreateWithoutMessageInput | undefined;
+    // read again inside the transaction, to tie the poster to its message
+    let posterAttachmentId: string | undefined = undefined;
+    if (clip?.attBlock && clip.video && clip.videoGenOutput && clipPoster) {
+      posterAttachmentId = createId();
+      const posterRowId = createId();
+      const videoAttachmentId = createId();
+      const videoRowId = createId();
+      mapPoster = {
+        id: posterAttachmentId,
+        userId,
+        conversationId: clipPoster.conversationId ?? data.conversationId,
+        assetType: "IMAGE",
+        origin: "GENERATED",
+        compatStatus: "ALIASED",
+        seriesId: clipPoster.seriesId,
+        ordinal: clipPoster.ordinal,
+        status: "READY",
+        uploadMethod: "GENERATED",
+        generationGroupId: clipPoster.generationGroupId,
+        attBlocks: {
+          create: {
+            ...clipPoster.attBlock,
+            image: {
+              create: { ...clipPoster.image, attachmentId: posterAttachmentId }
+            }
+          }
+        },
+        // videoId is the plain copy kept on Poster, filled from the
+        // pre-minted Video row id
+        poster: {
+          create: { ...clipPoster.poster, id: posterRowId, videoId: videoRowId }
+        }
+      } satisfies AttachmentUncheckedCreateWithoutMessageInput;
+      mapVideo = {
+        id: videoAttachmentId,
+        userId,
+        conversationId: clip.conversationId ?? data.conversationId,
+        assetType: "VIDEO",
+        origin: "GENERATED",
+        compatStatus: "ALIASED",
+        seriesId: clip.seriesId,
+        ordinal: clip.ordinal,
+        status: "READY",
+        uploadMethod: "GENERATED",
+        generationGroupId: clip.generationGroupId,
+        attBlocks: {
+          create: {
+            ...clip.attBlock,
+            video: {
+              create: {
+                ...clip.video,
+                id: videoRowId,
+                attachmentId: videoAttachmentId,
+                posterId: posterRowId
+              }
+            }
+          }
+        },
+        videoGenOutput: {
+          create: { ...clip.videoGenOutput, posterId: posterRowId }
+        }
+      } satisfies AttachmentUncheckedCreateWithoutMessageInput;
+    } else {
+      mapPoster = undefined;
+      mapVideo = undefined;
+    }
     const ordinal = await this.convoCount(data.conversationId);
     const transaction = await this.prismaClient.$transaction(async t => {
+      // the poster first: VideoGenOutput.posterId and Video.posterId need the
+      // row to exist. It has no message yet; it is tied to it below
+      if (mapPoster) {
+        await t.attachment.create({ data: mapPoster });
+      }
       const persist = await t.conversation.update({
         include: {
           messages: {
@@ -318,14 +396,18 @@ export class PrismaChatResponseService extends PrismaChatRequestService {
                   ? "IMAGE_GEN"
                   : data?.audioGenEnabled === true
                     ? "AUDIO_GEN"
-                    : "TEXT",
+                    : data?.videoGenEnabled === true
+                      ? "VIDEO_GEN"
+                      : "TEXT",
               attachments: mapImgs
                 ? { create: mapImgs }
                 : mapAudio
                   ? { create: [mapAudio] }
-                  : inline
-                    ? { create: inline.creates }
-                    : undefined,
+                  : mapVideo
+                    ? { create: [mapVideo] }
+                    : inline
+                      ? { create: inline.creates }
+                      : undefined,
               ordinal,
               messageBlocks:
                 persistedMessageBlocks && persistedMessageBlocks.length > 0
@@ -452,6 +534,39 @@ export class PrismaChatResponseService extends PrismaChatRequestService {
           inlineImgAttachmentIds: undefined,
           convo: convo satisfies AIChatResponse["convo"]
         };
+      }
+
+      if (
+        data.videoGenEnabled === true &&
+        typeof data.videoGenFields !== "undefined"
+      ) {
+        // the poster was created before the message existed: tie it now. The
+        // read above ran first, so the response lists the clip alone, which
+        // is what hydration shows too (attWhere hides an image with no output)
+        if (posterAttachmentId) {
+          await t.attachment.update({
+            where: { id: posterAttachmentId },
+            data: { messageId: msg.id }
+          });
+        }
+        if (jobId) {
+          await t.videoGenJob.update({
+            where: { id: jobId },
+            data: {
+              stage: "COMPLETED",
+              progress: 100,
+              actualModel: clip?.videoGenOutput?.generatingModel,
+              actualAspectRatio: clip?.video?.aspectRatio,
+              actualResolution: clip?.video?.resolution,
+              playbackDurationMs: data.videoGenFields.playbackDuration,
+              generationDurationMs: data.videoGenFields.generationDuration,
+              uploadDurationMs: data.videoGenFields.uploadDuration,
+              usage: data.usage,
+              providerJobId: clip?.generationGroupId
+            }
+          });
+        }
+        // no return here: the generic shape at the end is the video turn's too
       }
 
       if (

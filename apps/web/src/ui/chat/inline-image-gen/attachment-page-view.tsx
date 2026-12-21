@@ -78,6 +78,27 @@ function Hero({ asset }: { asset: AssetView }) {
       />
     );
   }
+  if (asset.kind === "VIDEO") {
+    // a hard load or a shared link: the clip waits on its poster
+    return (
+      <video
+        src={asset.src}
+        poster={asset.poster}
+        controls
+        playsInline
+        preload="metadata"
+        className="bg-muted ring-border/60 max-h-[72dvh] max-w-full rounded-2xl shadow-2xl ring-1"
+        style={
+          asset.width !== undefined && asset.height !== undefined
+            ? {
+                aspectRatio: `${asset.width} / ${asset.height}`,
+                width: `min(100%, ${asset.width}px)`
+              }
+            : undefined
+        }
+      />
+    );
+  }
   return (
     <div className="bg-card text-card-foreground border-border/60 flex w-full max-w-2xl flex-col rounded-2xl border shadow-2xl">
       <div className="p-6">

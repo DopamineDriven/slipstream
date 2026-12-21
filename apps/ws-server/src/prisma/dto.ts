@@ -386,7 +386,8 @@ export class PrismaDtoService extends PrismaUtilsService {
       uploadMethod: "GENERATED",
       generationGroupId,
       allBlocksDeletedAt: null,
-      ordinal: 0,
+      // the clip is ordinal 0 in the same series
+      ordinal: 1,
       assetType: "IMAGE",
       conversationId
     } satisfies AIChatResponsePosterSubFields;

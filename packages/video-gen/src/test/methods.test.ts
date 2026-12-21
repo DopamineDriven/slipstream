@@ -1,7 +1,12 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { VideoGenValidation } from "@/provider-validation/index.ts";
-import type { AIChatRequestVideoGenFields } from "@slipstream/types";
+import type {
+  AIChatRequestVideoGenFields,
+  ImageRefWireProps,
+  KeyframeWireProps,
+  VideoRefWireProps
+} from "@slipstream/types";
 
 const p = new VideoGenValidation();
 
@@ -644,21 +649,97 @@ describe("isValid* unions", () => {
   );
 });
 
+// the inputs a request carries are wire rows cut from the ref tables, one per
+// input: an image, a clip, a keyframe
+const imgA = {
+  ordinal: 0,
+  cdnUrl: "https://cdn.test/upload/user_a/1700000000000-img_a.png",
+  width: 1280,
+  height: 720,
+  designation: "REFERENCE",
+  attachmentId: "img_a",
+  sourceBatchId: null,
+  name: "img_a.png",
+  mime: "image/png"
+} satisfies ImageRefWireProps;
+const imgB = {
+  ...imgA,
+  ordinal: 1,
+  attachmentId: "img_b",
+  name: "img_b.png"
+} satisfies ImageRefWireProps;
+const imgC = {
+  ...imgA,
+  ordinal: 2,
+  attachmentId: "img_c",
+  name: "img_c.png"
+} satisfies ImageRefWireProps;
+const sourceImage = {
+  ...imgA,
+  designation: "SOURCE"
+} satisfies ImageRefWireProps;
+const firstFrame = {
+  ...imgA,
+  designation: "FIRST_FRAME",
+  attachmentId: "img_f",
+  name: "img_f.png"
+} satisfies ImageRefWireProps;
+const lastFrame = {
+  ...imgA,
+  designation: "LAST_FRAME",
+  attachmentId: "img_l",
+  name: "img_l.png"
+} satisfies ImageRefWireProps;
+const vidA = {
+  ordinal: 0,
+  start_offset: null,
+  end_offset: null,
+  cdnUrl: "https://cdn.test/upload/user_a/1700000000000-vid_a.mp4",
+  width: 1280,
+  height: 720,
+  attachmentId: "vid_a",
+  sourceBatchId: null,
+  name: "vid_a.mp4",
+  mime: "video/mp4",
+  playbackDuration: 8000,
+  designation: "SOURCE",
+  fps: null
+} satisfies VideoRefWireProps;
+// seconds = tick / 3
+const keyframeA = {
+  ordinal: 0,
+  tick: 4,
+  cdnUrl: "https://cdn.test/upload/user_a/1700000000000-k1.png",
+  width: 1280,
+  height: 720,
+  mime: "image/png",
+  attachmentId: "k1",
+  sourceBatchId: null,
+  name: "k1.png"
+} satisfies KeyframeWireProps;
+const keyframeB = {
+  ...keyframeA,
+  ordinal: 1,
+  tick: 8,
+  attachmentId: "k2",
+  name: "k2.png"
+} satisfies KeyframeWireProps;
+
 const t2v = { intent: "text_to_video", setIntent: true } satisfies AIChatRequestVideoGenFields;
 const r2vOneImage = {
   intent: "reference_to_video",
   setIntent: true,
-  imageRefs: ["img_a"]
+  imageRefs: [imgA]
 } satisfies AIChatRequestVideoGenFields;
 const extendClassic = {
   intent: "extend",
   setIntent: true,
-  sourceVideoAttachmentId: "vid_a"
+  sourceVideo: vidA
 } satisfies AIChatRequestVideoGenFields;
 const editClip = {
   intent: "edit",
   setIntent: true,
-  sourceVideoAttachmentId: "vid_a"
+  sourceVideo: vidA
 } satisfies AIChatRequestVideoGenFields;
 
 describe("arToFloat", () => {
@@ -687,13 +768,10 @@ describe("getVideoGenJobCounts", () => {
     const counts = p.getVideoGenJobCounts({
       intent: "reference_to_video",
       setIntent: true,
-      imageRefs: ["a", "b", "c"],
-      keyframes: [
-        { attachmentId: "k1", timestamp_s: 1.333 },
-        { attachmentId: "k2", timestamp_s: 2.667 }
-      ],
-      sourceVideoAttachmentId: "vid_a",
-      firstFrameAttachmentId: "img_f"
+      imageRefs: [imgA, imgB, imgC],
+      keyframes: [keyframeA, keyframeB],
+      sourceVideo: vidA,
+      firstFrame
     });
     assert.equal(counts.imageRefs, 3);
     assert.equal(counts.keyframes, 2);
@@ -714,7 +792,7 @@ describe("getRouting", () => {
   });
   it("text_to_video with an image ref is inconsistent (every flag false)", {}, () => {
     const r = p.getRouting(
-      p.getVideoGenJobCounts({ ...t2v, imageRefs: ["img_a"] }),
+      p.getVideoGenJobCounts({ ...t2v, imageRefs: [imgA] }),
       "text_to_video"
     );
     assert.equal(r.isT2V, false);
@@ -723,7 +801,7 @@ describe("getRouting", () => {
   });
   it("image_to_video needs a still (source image or first frame)", {}, () => {
     const withStill = p.getRouting(
-      p.getVideoGenJobCounts({ intent: "image_to_video", setIntent: true, sourceImageAttachmentId: "img_a" }),
+      p.getVideoGenJobCounts({ intent: "image_to_video", setIntent: true, sourceImage }),
       "image_to_video"
     );
     const without = p.getRouting(p.getVideoGenJobCounts(t2v), "image_to_video");
@@ -733,7 +811,7 @@ describe("getRouting", () => {
   });
   it("reference_to_video needs at least one reference input (a last frame counts)", {}, () => {
     const lastFrameOnly = p.getRouting(
-      p.getVideoGenJobCounts({ intent: "reference_to_video", setIntent: true, lastFrameAttachmentId: "img_l" }),
+      p.getVideoGenJobCounts({ intent: "reference_to_video", setIntent: true, lastFrame }),
       "reference_to_video"
     );
     assert.equal(lastFrameOnly.isR2V, true);
@@ -831,14 +909,14 @@ describe("durationValidation", () => {
       p.durationValidation("grok", "grok-imagine-video-1.5-lite", {
         intent: "image_to_video",
         setIntent: true,
-        sourceImageAttachmentId: "img_a"
+        sourceImage
       }),
       15
     );
   });
   it("should return undefined when the intent and the inputs disagree", {}, () => {
     assert.equal(
-      p.durationValidation("grok", "grok-imagine-video-1.5", { ...t2v, imageRefs: ["img_a"], durationSeconds: 8 }),
+      p.durationValidation("grok", "grok-imagine-video-1.5", { ...t2v, imageRefs: [imgA], durationSeconds: 8 }),
       undefined
     );
   });

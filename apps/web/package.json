@@ -80,7 +80,7 @@
     "js-cookie": "catalog:cookies",
     "katex": "catalog:katex",
     "motion": "catalog:motion",
-    "motion-plus": "npm:@motionplus/core@^6.0.0",
+    "motion-plus": "catalog:motion",
     "nanoid": "catalog:nanoid",
     "next": "catalog:next",
     "next-themes": "catalog:next",

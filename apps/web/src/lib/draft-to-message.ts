@@ -17,6 +17,7 @@ import { createAIMessage, toMessageBlocks } from "@/lib/ui-message-helpers";
 import type {
   AIChatResponseAudioGenFields,
   AIChatResponseImgGenFieldsFinal,
+  AIChatResponseVideoGenFields,
   AttachmentSingleton,
   ChatChunkAndResMsgBlock,
   InlineImageGenAggProps,
@@ -86,6 +87,8 @@ export interface DraftDerivation {
   readonly imgGenFields: AIChatResponseImgGenFieldsFinal | undefined;
   readonly audioGenEnabled: boolean;
   readonly audioGenFields: AIChatResponseAudioGenFields | undefined;
+  readonly videoGenEnabled: boolean;
+  readonly videoGenFields: AIChatResponseVideoGenFields | undefined;
   readonly userMsgId: string | undefined;
   readonly aiMsgId: string | undefined;
   readonly imgGenAttachmentId: string | undefined;
@@ -108,6 +111,8 @@ export function deriveDraft(draft: ChatDraft): DraftDerivation {
   let imgGenFields: AIChatResponseImgGenFieldsFinal | undefined = undefined;
   let audioGenEnabled = false;
   let audioGenFields: AIChatResponseAudioGenFields | undefined = undefined;
+  let videoGenEnabled = false;
+  let videoGenFields: AIChatResponseVideoGenFields | undefined = undefined;
   let userMsgId: string | undefined;
   let aiMsgId: string | undefined;
   let imgGenAttachmentId: string | undefined;
@@ -130,6 +135,13 @@ export function deriveDraft(draft: ChatDraft): DraftDerivation {
       audioGenEnabled = true;
       // n=1, no partials — the latest frame wins wholesale
       audioGenFields = evt.audioGenFields;
+    }
+
+    if (evt.videoGenEnabled) videoGenEnabled = true;
+    if (evt.videoGenFields) {
+      videoGenEnabled = true;
+      // n=1, no partials — the latest frame wins wholesale
+      videoGenFields = evt.videoGenFields;
     }
 
     if (evt.messageBlocks) {
@@ -172,6 +184,8 @@ export function deriveDraft(draft: ChatDraft): DraftDerivation {
     imgGenFields,
     audioGenEnabled,
     audioGenFields,
+    videoGenEnabled,
+    videoGenFields,
     userMsgId,
     aiMsgId,
     imgGenAttachmentId,
@@ -224,9 +238,11 @@ export function streamingMessageFromDerived(
     userId: ctx.userId,
     messageType: isAudioGenModel(ctx.model)
       ? "AUDIO_GEN"
-      : derived.imgGenEnabled
-        ? "IMAGE_GEN"
-        : "TEXT",
+      : derived.videoGenEnabled
+        ? "VIDEO_GEN"
+        : derived.imgGenEnabled
+          ? "IMAGE_GEN"
+          : "TEXT",
     provider: toPrismaFormat(ctx.provider),
     model: ctx.model,
     conversationId: ctx.conversationId,

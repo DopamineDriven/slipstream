@@ -1,6 +1,11 @@
 "use client";
 
-import type { AssetView, AudioAsset, ImageAsset } from "@/lib/asset-view";
+import type {
+  AssetView,
+  AudioAsset,
+  ImageAsset,
+  VideoAsset
+} from "@/lib/asset-view";
 import type { CSSProperties, MouseEvent } from "react";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
@@ -139,6 +144,34 @@ function AudioBody({ asset }: { asset: AudioAsset }) {
   );
 }
 
+/**
+ * The clip at its own size, capped by the viewport the way a fitted image is.
+ * Opening the lightbox is asking to watch, so it plays on open.
+ */
+function VideoBody({ asset }: { asset: VideoAsset }) {
+  return (
+    <video
+      src={asset.src}
+      poster={asset.poster}
+      controls
+      autoPlay
+      playsInline
+      preload="metadata"
+      className={cn(
+        "bg-muted rounded-xl shadow-2xl",
+        asset.width === undefined || asset.height === undefined
+          ? "max-h-[calc(100dvh-9rem)] max-w-[calc(100vw-2rem)]"
+          : undefined
+      )}
+      style={
+        asset.width !== undefined && asset.height !== undefined
+          ? frameStyle(asset.width, asset.height, true)
+          : undefined
+      }
+    />
+  );
+}
+
 export function Lightbox({
   asset,
   onClose
@@ -259,6 +292,8 @@ export function Lightbox({
                 title={asset.title}
                 className="ring-border/60 h-[calc(100dvh-8rem)] w-[min(56rem,calc(100vw-2rem))] overflow-hidden rounded-xl shadow-2xl ring-1"
               />
+            ) : asset.kind === "VIDEO" ? (
+              <VideoBody asset={asset} />
             ) : (
               <AudioBody asset={asset} />
             )}
