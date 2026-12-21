@@ -152,10 +152,9 @@ describe("normalizeServerlessClientContext — Vercel's URI-encoded city decoded
 });
 
 describe("serverlessToUserMetadata — per-message metadata from server geo", () => {
-  it("parses latlng into numeric lat/lng and honors the tz param", () => {
+  it("carries latlng as the one string the contract takes and honors the tz param", () => {
     const meta = ctx.toMetadata(serverCtx, "America/Chicago");
-    assert.equal(meta.lat, 41.8338486);
-    assert.equal(meta.lng, -87.8966849);
+    assert.equal(meta.latlng, "41.8338486,-87.8966849");
     assert.equal(meta.tz, "America/Chicago");
     assert.equal(meta.city, "Barrington");
     assert.equal(meta.ip, "203.0.113.7");

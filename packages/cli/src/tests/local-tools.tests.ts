@@ -230,6 +230,52 @@ describe("list_directory — bounds and symlink discipline", () => {
     assert.equal(out.entries.length, 2);
     assert.equal(out.truncated, true);
   });
+
+  it("names build output and caches without opening them, at any depth", async () => {
+    const ws = mkdtempSync(join(tmpdir(), "aic-opaque-dirs-"));
+    for (const dir of [
+      ".turbo/cache",
+      ".next/server",
+      "node_modules/pkg",
+      "apps/web/.turbo",
+      "apps/web/dist",
+      "apps/web/src",
+      "generated"
+    ]) {
+      mkdirSync(join(ws, dir), { recursive: true });
+      writeFileSync(join(ws, dir, "file.txt"), "x");
+    }
+    const tools = await WorkspaceReadTools.create(ws);
+    const out = await tools.execute(
+      "list_directory",
+      { path: ".", maxDepth: 4 },
+      NO_ABORT
+    );
+    if (out.tool !== "list_directory") assert.fail("wrong output tool");
+    const paths = out.entries.map(e => e.path);
+    // each one is still listed, so a model knows it is there
+    for (const shown of [".turbo", ".next", "node_modules", "apps/web/dist"]) {
+      assert.ok(paths.includes(shown), `${shown} should be listed`);
+    }
+    assert.deepEqual(
+      paths.filter(p => /(^|\/)(\.turbo|\.next|node_modules|dist)\//.test(p)),
+      []
+    );
+    // source, and folders that only sound generated, still open
+    assert.ok(paths.includes("apps/web/src/file.txt"));
+    assert.ok(paths.includes("generated/file.txt"));
+    // asking for one by path is an explicit request, and still works
+    const inside = await tools.execute(
+      "list_directory",
+      { path: "apps/web/dist" },
+      NO_ABORT
+    );
+    if (inside.tool !== "list_directory") assert.fail("wrong output tool");
+    assert.deepEqual(
+      inside.entries.map(e => e.path),
+      ["apps/web/dist/file.txt"]
+    );
+  });
 });
 
 describe("repo_search — fixed executable, bounded output", () => {
@@ -292,10 +338,6 @@ class TestLocalToolsService extends CliLocalToolsService {
     this.beginLocalToolTurn(conversationId);
   }
 
-  public rekey(conversationId: string) {
-    this.rekeyLocalToolTurn(conversationId);
-  }
-
   public end() {
     this.endLocalToolTurn();
   }
@@ -353,17 +395,13 @@ describe("CliLocalToolsService — turn gating and exactly-one-result", () => {
     if (r && !r.ok) assert.equal(r.error.code, "TURN_MISMATCH");
   });
 
-  it("pre-rekey adoption — a new-chat turn adopts its first request's id; cross-conversation still rejects", async () => {
+  it("a fresh conversation's minted id gates from the first request — before any chunk, with nothing to adopt", async () => {
     const svc = new TestLocalToolsService();
     await svc.arm(WS);
-    svc.begin("new-chat");
-    // glm-5.1 case: the model calls a tool BEFORE any chunk lands — the
-    // gate adopts the server-minted id instead of TURN_MISMATCH-looping
-    await svc.handle(request({ conversationId: "cm_real" }));
-    const first = svc.emitted[0]?.result;
-    assert.equal(first?.ok, true);
-    // the gate is now keyed to cm_real — a cross-conversation request
-    // still rejects
+    svc.begin("minted_id");
+    // glm-5.1 case: the model calls a tool BEFORE any chunk lands
+    await svc.handle(request({ conversationId: "minted_id" }));
+    assert.equal(svc.emitted[0]?.result.ok, true);
     await svc.handle(
       request({ conversationId: "cm_other", toolCallId: "toolu_002" })
     );
@@ -372,13 +410,6 @@ describe("CliLocalToolsService — turn gating and exactly-one-result", () => {
     if (second && !second.ok) {
       assert.equal(second.error.code, "TURN_MISMATCH");
     }
-    // the chunk-driven rekey remains idempotent with the adopted id
-    svc.rekey("cm_real");
-    await svc.handle(
-      request({ conversationId: "cm_real", toolCallId: "toolu_003" })
-    );
-    const third = svc.emitted[2]?.result;
-    assert.equal(third?.ok, true);
     svc.end();
   });
 

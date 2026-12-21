@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { ModelPickerService } from "@/model-picker.ts";
+import { CLI_MODELS } from "@/types.ts";
 import { modelIdsByProvider } from "@slipstream/types";
 
 /**
@@ -75,5 +76,17 @@ describe("ModelPickerService — registry-backed provider → model decisions", 
     assert.equal(tail.start, 20);
     assert.deepEqual(tail.slice, rows.slice(20));
     assert.deepEqual(svc.windowRows(Array.of<number>(), 0, 10).slice, []);
+  });
+});
+
+describe("CLI_MODELS — the alias roster", () => {
+  it("every alias is unique and resolves in the registry under its own provider", () => {
+    assert.equal(new Set(CLI_MODELS.map(x => x.alias)).size, CLI_MODELS.length);
+    for (const { model, provider } of CLI_MODELS) {
+      assert.deepEqual(svc.resolveTypedModel(model), {
+        provider,
+        modelId: model
+      });
+    }
   });
 });

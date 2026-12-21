@@ -223,6 +223,10 @@ export function isAudio(s: string) {
   return s === "mp3" || s === "wav";
 }
 
+export function isVideo(s: string) {
+  return s==="mp4" || s==="mov";
+}
+
 export function isUserImage(s: string) {
   return (
     isImage(s) ||
@@ -405,6 +409,20 @@ export function toCdnUrlConstituents(cdnUrl: string) {
     filename.slice(0, filename.lastIndexOf("-")),
     Number.parseInt(filename.slice(filename.lastIndexOf("-") + 1), 10)
   ];
+  if (/[a-z0-9]{24}/.test(filename) && isVideo(ext)) {
+    return {
+      type: "VideoGenOutput",
+      senderType,
+      sId,
+      sOrdinal,
+      ext,
+      timestampMs,
+      userId,
+      assetOrigin: assetOriginToUppercase(assetOrigin),
+      assetType: "VIDEO",
+      compatStatus: "ALIASED"
+    } as const;
+  }
   const generatedType = /^[a-z0-9]{24}$/.test(sId)
     ? "InlineImageGenOutput"
     : "ImageGenOutput";
@@ -464,7 +482,7 @@ export function cdnUrlHandler(cdnUrl: string, isProd?: string) {
 export function fileDownloadName(cdnUrl: string) {
   const d = cdnUrlHandler(cdnUrl);
   if (d.senderType === "AI") {
-    if (d.assetType === "IMAGE") {
+    if (d.assetType === "IMAGE" || d.assetType === "VIDEO") {
       return `${d.sId}-${d.sOrdinal}.${d.ext}`;
     } else if (d.assetType === "AUDIO") {
       return `${d.sId}.${d.ext}`;

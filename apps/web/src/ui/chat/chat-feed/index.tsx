@@ -13,6 +13,7 @@ import { motion } from "motion/react";
 import type {
   AIChatResponseAudioGenFields,
   AIChatResponseImgGenFieldsFinal,
+  AIChatResponseVideoGenFields,
   InlineImageGenAggProps,
   MessageSingleton,
   Rm
@@ -40,6 +41,7 @@ interface ChatFeedProps {
   audioGenFields?: AIChatResponseAudioGenFields;
   /** per-turn milestone from AudioGenCtx — lyrics landed, audio still compiling */
   audioGenHasLyrics?: boolean;
+  videoGenFields?: AIChatResponseVideoGenFields;
   imgGenAttachmentId?: string;
   currentAiMsgId?: string;
   /** Upward pagination (UI-oriented names; the SWR `loadMore`/`hasMore`/`isLoadingMore` forwarded from the bridge). */
@@ -76,6 +78,7 @@ function ChatFeedScroll({
   audioGenFields,
   inlineImgGenData,
   audioGenHasLyrics,
+  videoGenFields,
   imgGenAttachmentId,
   currentAiMsgId,
   loadOlderMessages,
@@ -239,6 +242,9 @@ function ChatFeedScroll({
               }
               liveHasLyrics={
                 isStreamingMessage ? audioGenHasLyrics : undefined
+              }
+              liveVideoGenFields={
+                isStreamingMessage ? (videoGenFields ?? undefined) : undefined
               }
               liveImgGenAttachmentId={
                 // Pass attachment ID for streaming messages and the specific AI message with matching ID

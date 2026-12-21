@@ -16,16 +16,22 @@ import { useImageGen } from "@/context/image-gen-context";
 import { useModelSelection } from "@/context/model-selection-context";
 import { usePathnameContext } from "@/context/pathname-context";
 import { useSTTCtx } from "@/context/stt-context";
+import { useVideoGen } from "@/context/video-gen-context";
 import { useAssets } from "@/hooks/use-assets";
 import { isPureImageModel } from "@/lib/helpers";
 import { providerMetadata } from "@/lib/models";
 import { cn } from "@/lib/utils";
+import { videoCtx } from "@/lib/video-ctx";
 import { AttachmentPreviewComponent } from "@/ui/chat/attachment-preview";
 import { ChatInputImageGenSettingsDrawer } from "@/ui/chat/chat-input/image-gen-controls";
+import { ChatInputVideoGenSettingsDrawer } from "@/ui/chat/chat-input/video-gen-controls";
 import { FullscreenTextInputDialog } from "@/ui/chat/fullscreen-text-input-dialog";
 import { SpeechWaveform } from "@/ui/chat/stt/speech-waveform";
 import { AnimatePresence, motion } from "motion/react";
-import type { AIChatRequestImgGenFields } from "@slipstream/types";
+import type {
+  AIChatRequestImgGenFields,
+  AIChatRequestVideoGenFields
+} from "@slipstream/types";
 import {
   Button,
   Camera,
@@ -42,7 +48,8 @@ import {
   SendMessage,
   Textarea,
   Tools,
-  UploadProgress
+  UploadProgress,
+  VideoGen
 } from "@slipstream/ui";
 
 const MAX_TEXTAREA_HEIGHT_PX = 144;
@@ -64,6 +71,8 @@ interface UnifiedChatInputProps {
     batchId?: string;
     imgGenEnabled?: boolean;
     imgGenFields?: AIChatRequestImgGenFields;
+    videoGenEnabled?: boolean;
+    videoGenFields?: AIChatRequestVideoGenFields;
   }) => void;
   disabled?: boolean;
   placeholder?: string;
@@ -109,9 +118,11 @@ export function ChatInput({
 
   const [showExpandButton, setShowExpandButton] = useState(false);
   const [isImageSettingsOpen, setIsImageSettingsOpen] = useState(false);
+  const [isVideoSettingsOpen, setIsVideoSettingsOpen] = useState(false);
 
   const [message, setMessage] = useState("");
   const imgGen = useImageGen();
+  const videoGen = useVideoGen();
   const stt = useSTTCtx();
   const {
     pendingInserts: sttPendingInserts,
@@ -193,6 +204,13 @@ export function ChatInput({
     }
   }, [imgGen.enabled, imgGen.supported]);
 
+  useEffect(() => {
+    if (!videoGen.supported || !videoGen.enabled) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setIsVideoSettingsOpen(false);
+    }
+  }, [videoGen.enabled, videoGen.supported]);
+
   // Track upload status for previews using AssetProvider as source of truth
   const getStatusText = useCallback(
     (attachment: AttachmentPreview): string => {
@@ -268,7 +286,13 @@ export function ChatInput({
     };
   }, []);
 
+  // one settings icon for both modes: with video on it opens Video Settings,
+  // otherwise the image behavior below is unchanged
   const handleImageSettingsClick = useCallback(() => {
+    if (videoGen.enabled) {
+      setIsVideoSettingsOpen(prev => !prev);
+      return;
+    }
     if (!imgGen.supported) return;
     if (!imgGen.enabled) {
       imgGen.setEnabled(true);
@@ -276,7 +300,7 @@ export function ChatInput({
       return;
     }
     setIsImageSettingsOpen(prev => !prev);
-  }, [imgGen]);
+  }, [imgGen, videoGen.enabled]);
 
   // pure image-gen models are auto-enabled (derived in ImageGenProvider) and
   // can't be toggled off — the server routes on imgGenEnabled, so for these
@@ -293,6 +317,21 @@ export function ChatInput({
     }
     imgGen.setEnabled(true);
   }, [imgGen, pureImageModel]);
+
+  // pure video models are auto-enabled (derived in VideoGenProvider) and can
+  // never be toggled off, exactly as pure image models; only a facilitator
+  // model (video through a tool) could be, and none exists yet
+  const pureVideoModel = videoCtx.isGeminiVideoGenModel(selectedModel.modelId);
+
+  const handleToggleVideoMode = useCallback(() => {
+    if (!videoGen.supported || pureVideoModel) return;
+    if (videoGen.enabled) {
+      videoGen.setEnabled(false);
+      setIsVideoSettingsOpen(false);
+      return;
+    }
+    videoGen.setEnabled(true);
+  }, [videoGen, pureVideoModel]);
 
   // Consume an initial prompt passed from parent (or recovered from sessionStorage)
   useEffect(() => {
@@ -407,7 +446,9 @@ export function ChatInput({
           attachments: optimistic,
           batchId,
           imgGenEnabled: imgGen.enabled || undefined,
-          imgGenFields: imgGen.enabled ? imgGen.fields : undefined
+          imgGenFields: imgGen.enabled ? imgGen.fields : undefined,
+          videoGenEnabled: videoGen.enabled || undefined,
+          videoGenFields: videoGen.enabled ? videoGen.fields : undefined
         });
 
         setMessage("");
@@ -436,6 +477,8 @@ export function ChatInput({
       message,
       imgGen.enabled,
       imgGen.fields,
+      videoGen.enabled,
+      videoGen.fields,
       assetUpload,
       onUserMessage,
       disabled,
@@ -733,14 +776,18 @@ export function ChatInput({
                       variant="ghost"
                       size="icon"
                       title={
-                        imgGen.supported
-                          ? "Image settings"
-                          : "Image settings unavailable for selected model"
+                        videoGen.enabled
+                          ? "Video settings"
+                          : imgGen.supported
+                            ? "Image settings"
+                            : "Image settings unavailable for selected model"
                       }
                       className="text-muted-foreground hover:text-foreground hover:bg-accent h-8"
                       onClick={handleImageSettingsClick}>
                       <Tools className="size-4" />
-                      <span className="sr-only">Image settings</span>
+                      <span className="sr-only">
+                        {videoGen.enabled ? "Video settings" : "Image settings"}
+                      </span>
                     </Button>
                     <Button
                       type="button"
@@ -769,6 +816,35 @@ export function ChatInput({
                       onClick={handleToggleImageMode}>
                       <ImageGen className="size-4" />
                       <span className="sr-only">Toggle Image Generation</span>
+                    </Button>
+                    <Button
+                      type="button"
+                      variant={videoGen.enabled ? "default" : "ghost"}
+                      size="icon"
+                      title={
+                        !videoGen.supported
+                          ? "Selected model does not support video generation"
+                          : pureVideoModel
+                            ? "Pure video gen model, auto-enabled"
+                            : videoGen.enabled
+                              ? "Disable video generation"
+                              : "Enable video generation"
+                      }
+                      // NOT the `disabled` attr for pure models, for the same
+                      // reason as the image toggle: it would suppress the
+                      // hover title; the click no-ops in the handler
+                      disabled={!videoGen.supported}
+                      aria-disabled={!videoGen.supported || pureVideoModel}
+                      aria-pressed={videoGen.enabled}
+                      className={cn(
+                        videoGen.enabled
+                          ? "hover:bg-accent text-foreground h-8"
+                          : "hover:bg-accent text-muted-foreground hover:text-foreground h-8",
+                        pureVideoModel && "cursor-default"
+                      )}
+                      onClick={handleToggleVideoMode}>
+                      <VideoGen className="size-4" />
+                      <span className="sr-only">Toggle Video Generation</span>
                     </Button>
                   </div>
                   <div className="flex items-center space-x-2">
@@ -858,6 +934,11 @@ export function ChatInput({
       <ChatInputImageGenSettingsDrawer
         open={isImageSettingsOpen}
         onOpenChangeAction={setIsImageSettingsOpen}
+        isMobile={isMobile}
+      />
+      <ChatInputVideoGenSettingsDrawer
+        open={isVideoSettingsOpen}
+        onOpenChangeAction={setIsVideoSettingsOpen}
         isMobile={isMobile}
       />
     </>

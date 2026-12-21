@@ -104,6 +104,7 @@ import { TriangleAlert } from "@/icons/triangle-alert";
 import { Upload } from "@/icons/upload";
 import { User } from "@/icons/user";
 import { VercelIcon } from "@/icons/vercel";
+import { VideoGen } from "@/icons/video-gen";
 import { Voice } from "@/icons/voice";
 import { Volume } from "@/icons/volume";
 import { VolumeMuted } from "@/icons/volume-muted";
@@ -219,6 +220,7 @@ const IconComponents = {
   Upload,
   User,
   VercelIcon,
+  VideoGen,
   Voice,
   Volume,
   VolumeMuted,
@@ -362,6 +364,7 @@ export {
   Upload,
   User,
   VercelIcon,
+  VideoGen,
   Voice,
   Volume,
   VolumeMuted,

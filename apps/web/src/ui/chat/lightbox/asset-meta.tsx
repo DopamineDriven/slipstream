@@ -61,7 +61,7 @@ export function ProvenanceLine({ provenance }: { provenance: Provenance }) {
 
 /** "1792 × 1008" when both edges are known. */
 export function dimensions(asset: AssetView) {
-  return asset.kind === "IMAGE" &&
+  return (asset.kind === "IMAGE" || asset.kind === "VIDEO") &&
     asset.width !== undefined &&
     asset.height !== undefined
     ? `${asset.width} × ${asset.height}`
@@ -121,7 +121,7 @@ function specRows(asset: AssetView, locale: string, tz: string) {
   const rows: (SpecRow | null)[] = [
     p.generatedBy ? { term: "Model", value: p.generatedBy } : null,
     p.facilitatedBy ? { term: "Facilitated by", value: p.facilitatedBy } : null,
-    asset.kind === "IMAGE"
+    asset.kind === "IMAGE" || asset.kind === "VIDEO"
       ? {
           term: "Dimensions",
           value: <span className="font-mono tabular-nums">{dims ?? "—"}</span>
@@ -139,6 +139,35 @@ function specRows(asset: AssetView, locale: string, tz: string) {
         </span>
       )
     },
+    asset.kind === "VIDEO" && asset.duration !== undefined
+      ? {
+          term: "Duration",
+          value: (
+            <span className="font-mono tabular-nums">{asset.duration} s</span>
+          )
+        }
+      : null,
+    asset.kind === "VIDEO" && asset.frameRate !== undefined
+      ? {
+          term: "Frame rate",
+          value: (
+            <span className="font-mono tabular-nums">
+              {asset.frameRate} fps
+            </span>
+          )
+        }
+      : null,
+    asset.kind === "VIDEO" && asset.codec
+      ? {
+          term: "Codec",
+          value: (
+            <span className="font-mono">
+              {asset.codec}
+              {asset.hasAudio ? " · audio" : ""}
+            </span>
+          )
+        }
+      : null,
     asset.byteSize !== undefined
       ? {
           term: "Size",

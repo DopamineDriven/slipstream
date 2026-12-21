@@ -41,6 +41,10 @@ export class GeminiService extends GeminiInteractionsSseService {
     ...rest
   }: ProviderGeminiChatRequestEntity) {
     const m = this.handleModel(model);
+    // the omni ids are video models and nothing else: the model picks the lane
+    if (this.prisma.filterForGeminiVideoGenModels(m)) {
+      return this.handleGeminiVideoGenRequest({ model: m, ...rest });
+    }
     return this.handleGeminiInteractionsRequest({ model: m, ...rest });
   }
 }

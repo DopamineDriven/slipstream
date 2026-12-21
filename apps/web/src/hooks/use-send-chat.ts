@@ -26,6 +26,7 @@ import { chatStoreRegistry } from "@/state/chat/store-registry";
 import type {
   AIChatRequest,
   AIChatRequestImgGenFields,
+  AIChatRequestVideoGenFields,
   AllModelsUnion,
   ClientContextWorkupProps,
   UserMetadata
@@ -39,6 +40,8 @@ export interface SendChatPayload {
   readonly batchId?: string;
   readonly imgGenEnabled?: boolean;
   readonly imgGenFields?: AIChatRequestImgGenFields;
+  readonly videoGenEnabled?: boolean;
+  readonly videoGenFields?: AIChatRequestVideoGenFields;
 }
 
 /** Provider-key fallback when the WS provider-context hasn't arrived yet (ported from ai-chat-context.tsx). */
@@ -171,7 +174,11 @@ export function useSendChat(
         conversationId,
         createdAt: new Date(),
         responseOutput: null,
-        messageType: payload.imgGenEnabled ? "IMAGE_GEN" : "TEXT",
+        messageType: payload.imgGenEnabled
+          ? "IMAGE_GEN"
+          : payload.videoGenEnabled
+            ? "VIDEO_GEN"
+            : "TEXT",
         disliked: null,
         liked: null,
         senderType: "USER",
@@ -225,11 +232,16 @@ export function useSendChat(
         batchId,
         sttBatchId,
         imgGenEnabled: payload.imgGenEnabled,
+        // set by VideoGenProvider (on for a pure video model, no user
+        // toggle) and carried here on the composer's payload, as image is
+        videoGenEnabled: payload.videoGenEnabled,
         // auto-set from the targeted model (lyria = audio gen, no user
         // toggle) — the derivation lives in AudioGenProvider
         audioGenEnabled: isAudioGenEnabled,
         imgGenFields:
-          payload.imgGenEnabled === true ? payload.imgGenFields : undefined
+          payload.imgGenEnabled === true ? payload.imgGenFields : undefined,
+        videoGenFields:
+          payload.videoGenEnabled === true ? payload.videoGenFields : undefined
       } satisfies AIChatRequest;
 
       // re-arm the per-turn audioGen milestones (lyrics → audio) for this send

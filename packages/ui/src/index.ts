@@ -246,6 +246,7 @@ export { TriangleAlert } from "@/icons/triangle-alert";
 export { Upload } from "@/icons/upload";
 export { User } from "@/icons/user";
 export { VercelIcon } from "@/icons/vercel";
+export { VideoGen } from "@/icons/video-gen";
 export { Voice } from "@/icons/voice";
 export { Volume } from "@/icons/volume";
 export { VolumeMuted } from "@/icons/volume-muted";

@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
+import type { MediaBearingAttachment } from "@/types.ts";
 import { MessageBlocksService } from "@/message-blocks.ts";
 
 const m = new MessageBlocksService();
@@ -92,5 +93,87 @@ describe("messageAnswerText — TEXT blocks only, ordinal-joined", () => {
 
   it("falls back to flat content when there are no blocks", () => {
     assert.equal(m.messageAnswerText({ content: "legacy" }), "legacy");
+  });
+});
+
+describe("messageMedia — finished files, once each", () => {
+  const image = {
+    type: "IMAGE_GEN" as const,
+    content: "a small blue kite",
+    ordinal: 1,
+    cdnUrl: "https://cdn.test/kite.png",
+    width: 1672,
+    height: 941
+  };
+  const attachment = (
+    cdnUrl: string,
+    over: Partial<MediaBearingAttachment> = {}
+  ) => ({
+    assetType: "IMAGE" as const,
+    attBlocks: [{ kind: "ORIGINAL", cdnUrl, filename: "kite.png" }],
+    ...over
+  });
+
+  it("an inline image and its own attachment row are one file", () => {
+    assert.deepEqual(
+      m.messageMedia({
+        content: "",
+        messageBlocks: [image],
+        attachments: [attachment(image.cdnUrl)]
+      }),
+      [{ assetType: "IMAGE", url: image.cdnUrl, detail: "1672×941" }]
+    );
+  });
+
+  it("links the ORIGINAL, never the compat copy", () => {
+    const media = m.messageMedia({
+      content: "",
+      attachments: [
+        attachment("", {
+          assetType: "DOCUMENT",
+          attBlocks: [
+            { kind: "COMPAT", cdnUrl: "https://cdn.test/a.pdf", filename: null },
+            {
+              kind: "ORIGINAL",
+              cdnUrl: "https://cdn.test/a.pptx",
+              filename: "deck.pptx"
+            }
+          ]
+        })
+      ]
+    });
+    assert.deepEqual(media, [
+      {
+        assetType: "DOCUMENT",
+        url: "https://cdn.test/a.pptx",
+        detail: "deck.pptx"
+      }
+    ]);
+  });
+
+  it("skips a job's partials, unfinished blocks and rows with no block yet", () => {
+    assert.deepEqual(
+      m.messageMedia({
+        content: "",
+        messageBlocks: [{ ...image, cdnUrl: null }],
+        attachments: [
+          attachment("https://cdn.test/p.png", {
+            imageGenOutput: { kind: "PARTIAL" }
+          }),
+          attachment("", { attBlocks: [] })
+        ]
+      }),
+      []
+    );
+  });
+
+  it("an image's prompt is not the answer", () => {
+    assert.equal(
+      m.messageAnswerText({
+        content: "flat",
+        messageBlocks: [block("TEXT", "Here it is.", 0), image]
+      }),
+      "Here it is."
+    );
   });
 });

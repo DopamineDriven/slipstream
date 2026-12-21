@@ -25,11 +25,13 @@ import { InlineImageGen } from "@/ui/chat/inline-image-gen";
 import { AttachmentChips } from "@/ui/chat/message-bubble/attachment-chips";
 import { MessageIcons } from "@/ui/chat/message-bubble/message-icons";
 import { ThinkingSection } from "@/ui/chat/thinking";
+import { InlineVideoGen } from "@/ui/chat/video-gen/index";
 import { useTheme } from "next-themes";
 import type { $Enums } from "@slipstream/db/node/generated/client";
 import type {
   AIChatResponseAudioGenFields,
   AIChatResponseImgGenFieldsFinal,
+  AIChatResponseVideoGenFields,
   AttachmentSingleton,
   InlineImageGenAggProps,
   MessageSingleton,
@@ -52,6 +54,7 @@ interface ChatMessageProps {
   liveImgGenFields?: AIChatResponseImgGenFieldsFinal;
   liveImgGenAttachmentId?: string;
   liveAudioGenFields?: AIChatResponseAudioGenFields;
+  liveVideoGenFields?: AIChatResponseVideoGenFields;
   inlineImgGenData?: InlineImageGenAggProps[];
   /** per-turn AudioGenCtx milestone — lyrics landed (audio may still be compiling) */
   liveHasLyrics?: boolean;
@@ -88,6 +91,7 @@ function MessageBubbleImpl({
   liveImgGenFields,
   liveImgGenAttachmentId,
   liveAudioGenFields,
+  liveVideoGenFields,
   inlineImgGenData,
   liveHasLyrics
 }: ChatMessageProps) {
@@ -222,6 +226,42 @@ function MessageBubbleImpl({
     message.senderType,
     message.attachments,
     liveAudioGenFields
+  ]);
+
+  // omni playback source — the live envelope while streaming, the committed
+  // attachment (videoGenOutput != null) through the one adapter thereafter
+  const videoGen = useMemo(() => {
+    if (message.messageType !== "VIDEO_GEN" || message.senderType !== "AI") {
+      return undefined;
+    }
+    const live = liveVideoGenFields?.video;
+    const liveUrl = live?.attBlock?.cdnUrl;
+    if (live && liveUrl) {
+      return {
+        src: liveUrl,
+        poster: live.videoGenOutput?.posterCdnUrl,
+        width: live.attBlock?.width ?? undefined,
+        height: live.attBlock?.height ?? undefined,
+        attachmentId: undefined
+      };
+    }
+    const att = message.attachments.find(a => a.videoGenOutput != null);
+    const asset = att ? toAssetView(att) : null;
+    if (asset?.kind === "VIDEO") {
+      return {
+        src: asset.original.src,
+        poster: asset.poster,
+        width: asset.width,
+        height: asset.height,
+        attachmentId: asset.id
+      };
+    }
+    return undefined;
+  }, [
+    message.messageType,
+    message.senderType,
+    message.attachments,
+    liveVideoGenFields
   ]);
 
   // a user message's assets through the one adapter; rows with nothing to
@@ -711,6 +751,9 @@ function MessageBubbleImpl({
                   // a lyria turn is the same: the card exists before any
                   // attachment does, so it claims the width up front
                   (message.messageType === "AUDIO_GEN" &&
+                    message.senderType === "AI") ||
+                  // an omni turn too: the frame is up from the first chunk
+                  (message.messageType === "VIDEO_GEN" &&
                     message.senderType === "AI")
                 ? "w-[85%]"
                 : "",
@@ -781,6 +824,21 @@ function MessageBubbleImpl({
                 subtitle={audioGen?.subtitle}
                 attachmentId={audioGen?.attachmentId}
                 lyrics={message.content}
+                className="mt-3"
+              />
+            )}
+          {message.messageType === "VIDEO_GEN" &&
+            message.senderType === "AI" &&
+            (isStreaming || videoGen !== undefined) && (
+              // ONE mounted card for the whole turn: it appears in its
+              // generating state with the first frame and fills in when the
+              // clip's url arrives; the Eye waits for the committed row's id
+              <InlineVideoGen
+                src={videoGen?.src}
+                poster={videoGen?.poster}
+                width={videoGen?.width}
+                height={videoGen?.height}
+                attachmentId={videoGen?.attachmentId}
                 className="mt-3"
               />
             )}

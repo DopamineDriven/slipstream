@@ -6,7 +6,7 @@ import type { PrismaService } from "@/prisma/index.ts";
 import type { FileSearchToolInput } from "@/store/types.ts";
 import type { UserStoreVectorService } from "@/store/vector-store.ts";
 import type { Interactions } from "@google/genai";
-import { GeminiInteractionsService } from "@/gemini/interactions.ts";
+import { GeminiInteractionsVideoService } from "@/gemini/interactions-video.ts";
 import type { $Enums } from "@slipstream/db/node/generated/client";
 import type { EnhancedRedisPubSub } from "@slipstream/redis-service";
 import type { S3Storage } from "@slipstream/storage-s3";
@@ -58,20 +58,22 @@ interface InteractionsStepTrack {
   functionCallArgs?: Record<string, unknown>;
 }
 
-export class GeminiInteractionsSseService extends GeminiInteractionsService {
+export class GeminiInteractionsSseService extends GeminiInteractionsVideoService {
   constructor(
     logger: LoggerService,
     prisma: PrismaService,
     store: UserStoreVectorService,
-    protected redis: EnhancedRedisPubSub,
-    protected s3: S3Storage,
+    // redis and s3 are owned one class down, by the video lane; this.redis
+    // and this.s3 are inherited from it
+    redis: EnhancedRedisPubSub,
+    s3: S3Storage,
     memoryService: ConversationMemoryVectorService,
     apiKey: string,
     // local tool bridge ownership STARTS here — the interactions/fss
     // ancestors never see it, mirroring chat.ts over workup.ts
     protected localToolBroker: LocalToolBroker
   ) {
-    super(logger, prisma, store, memoryService, apiKey);
+    super(logger, prisma, store, redis, s3, memoryService, apiKey);
   }
 
   private parseUserStoreSearchInput(args?: Record<string, unknown>) {

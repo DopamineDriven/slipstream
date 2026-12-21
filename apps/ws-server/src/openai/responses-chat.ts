@@ -290,6 +290,12 @@ export class OpenAIResponsesChatService extends OpenAIResponsesImgGenService {
 
       const functionCalls =
         Array.of<OpenAI.Responses.ResponseFunctionToolCall>();
+      // everything the round produced, in order. store is false, so the next
+      // request has to carry all of it back: a program the model wrote, its
+      // reasoning, and the calls that program made. Replaying only the calls
+      // hides the program from the model and it writes the same one again,
+      // every round, without an error
+      let roundOutput = Array.of<OpenAI.Responses.ResponseInputItem>();
       let roundCompleted = false;
 
       for await (const s of streamRes) {
@@ -329,6 +335,7 @@ export class OpenAIResponsesChatService extends OpenAIResponsesImgGenService {
           if (s.response.usage?.total_tokens) {
             usage = s.response.usage.total_tokens;
           }
+          roundOutput = this.replayableOutput(s.response.output);
           for (const output of s.response.output) {
             if (output.type === "function_call") {
               functionCalls.push(output);
@@ -532,6 +539,9 @@ export class OpenAIResponsesChatService extends OpenAIResponsesImgGenService {
           toolOutputs.push({
             type: "function_call_output",
             call_id: call.call_id,
+            // a call made from a program names that program; the result has
+            // to name it back or the runtime cannot resume it
+            caller: call.caller,
             output
           } satisfies OpenAI.Responses.ResponseInputItem.FunctionCallOutput);
           continue;
@@ -541,16 +551,20 @@ export class OpenAIResponsesChatService extends OpenAIResponsesImgGenService {
           conversationId,
           call
         );
-        toolOutputs.push(output);
+        toolOutputs.push({
+          ...output,
+          caller: call.caller
+        } satisfies OpenAI.Responses.ResponseInputItem.FunctionCallOutput);
       }
 
-      roundInput = [...roundInput, ...functionCalls, ...toolOutputs];
+      roundInput = [...roundInput, ...roundOutput, ...toolOutputs];
       this.logger.info(
         {
           round,
           responseId: openaiResId,
           functionCallCount: functionCalls.length,
-          toolOutputCount: toolOutputs.length
+          toolOutputCount: toolOutputs.length,
+          outputItemTypes: roundOutput.map(o => o.type)
         },
         "OpenAI tool round complete, sending continuation"
       );

@@ -75,6 +75,7 @@
   },
   "dependencies": {
     "@d0paminedriven/fs": "catalog:dd",
+    "@paralleldrive/cuid2": "catalog:cuid2",
     "@slipstream/credentials": "workspace:*",
     "@slipstream/types": "workspace:*",
     "@types/ws": "catalog:ws",

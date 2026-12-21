@@ -18,9 +18,9 @@
     "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
   "editor.quickSuggestions": {
-    "other": "on",
+    "other": "off",
     "comments": "off",
-    "strings": "on"
+    "strings": "off"
   },
   "css.lint.unknownAtRules": "ignore",
   "C_Cpp.dimInactiveRegions": false,
@@ -103,5 +103,9 @@
   "[env]": {
     "editor.defaultFormatter": "IronGeek.vscode-env"
   },
-  "oxc.fixKind": "safe_fix"
+  "oxc.fixKind": "safe_fix",
+  "github.copilot.enable": {
+    "*": false
+  },
+  "github.copilot.nextEditSuggestions.enabled": false
 }

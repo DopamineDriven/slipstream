@@ -33,7 +33,7 @@ export class CliLocalToolsService extends CliRendererService {
   }
 
   private workspaceTools?: WorkspaceReadTools = undefined;
-  /** conversationId of the in-flight turn — rekeyed when "new-chat" resolves */
+  /** conversationId of the in-flight turn — final at send, minted ids included */
   private activeLocalToolConversation?: string = undefined;
   private activeExecution?: {
     readonly toolCallId: string;
@@ -109,17 +109,6 @@ export class CliLocalToolsService extends CliRendererService {
     this.activeLocalToolConversation = conversationId;
   }
 
-  /**
-   * "new-chat" turns rekey to the real conversationId on the first chunk —
-   * the gate must follow, or every tool request in a fresh conversation
-   * would be rejected as TURN_MISMATCH.
-   */
-  protected rekeyLocalToolTurn(conversationId: string) {
-    if (this.activeLocalToolConversation !== undefined) {
-      this.activeLocalToolConversation = conversationId;
-    }
-  }
-
   protected endLocalToolTurn() {
     this.activeExecution?.controller.abort(new Error("The owning turn ended."));
     this.activeExecution = undefined;
@@ -189,19 +178,6 @@ export class CliLocalToolsService extends CliRendererService {
 
   protected async handleLocalToolRequest(request: LocalToolRequest) {
     let result: LocalToolResult;
-
-    // pre-rekey adoption: a model may call tools BEFORE the first
-    // ai_chat_chunk lands (glm-5.1 does — straight to tool calls, zero
-    // preceding chunks), so a turn still keyed to "new-chat" adopts the
-    // real conversationId from its first request. Same trust model as the
-    // chunk-driven rekey: one armed turn per socket, server-minted id;
-    // without this the gate TURN_MISMATCHes every request of the turn.
-    if (
-      this.activeLocalToolConversation === "new-chat" &&
-      request.conversationId
-    ) {
-      this.rekeyLocalToolTurn(request.conversationId);
-    }
 
     if (
       this.activeLocalToolConversation === undefined ||

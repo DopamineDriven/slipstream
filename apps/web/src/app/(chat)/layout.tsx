@@ -14,6 +14,7 @@ import { PlaybackProvider } from "@/context/playback-context";
 import { SettingsDrawerProvider } from "@/context/settings-drawer-context";
 import { STTProvider } from "@/context/stt-context";
 import { TTSProvider } from "@/context/tts-context";
+import { VideoGenProvider } from "@/context/video-gen-context";
 import { NavigationSync } from "@/ui/navigation-sync";
 import { getSession } from "@/utils/auth";
 
@@ -36,19 +37,22 @@ export default async function AuthedLayout({
                 <STTProvider userId={session.user.id}>
                   <AudioGenProvider>
                     <ImageGenProvider>
-                      <TTSProvider>
-                        <ConversationHydrationProvider userId={session.user.id}>
-                          <AttachmentRegistryProvider>
-                            <NavigationSync />
-                            <AIChatProvider userId={session.user.id}>
-                              <PlaybackProvider>
-                                {children}
-                                {modal}
-                              </PlaybackProvider>
-                            </AIChatProvider>
-                          </AttachmentRegistryProvider>
-                        </ConversationHydrationProvider>
-                      </TTSProvider>
+                      <VideoGenProvider>
+                        <TTSProvider>
+                          <ConversationHydrationProvider
+                            userId={session.user.id}>
+                            <AttachmentRegistryProvider>
+                              <NavigationSync />
+                              <AIChatProvider userId={session.user.id}>
+                                <PlaybackProvider>
+                                  {children}
+                                  {modal}
+                                </PlaybackProvider>
+                              </AIChatProvider>
+                            </AttachmentRegistryProvider>
+                          </ConversationHydrationProvider>
+                        </TTSProvider>
+                      </VideoGenProvider>
                     </ImageGenProvider>
                   </AudioGenProvider>
                 </STTProvider>
