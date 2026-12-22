@@ -184,8 +184,6 @@ export function ImageGenProvider({ children }: { children: ReactNode }) {
         } satisfies UnifiedImageGenSettings;
       }
       case "meta": {
-        // size is muse-image-1.0's only knob — no quality tiers exist, so
-        // quality is simply absent and the picker hides
         return {
           aspectRatio: meta.settings.aspectRatio
         } satisfies UnifiedImageGenSettings;

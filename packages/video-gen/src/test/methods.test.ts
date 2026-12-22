@@ -623,18 +623,20 @@ describe("isValid* unions", () => {
     assert.equal(p.isValidResolution("4k"), true);
     assert.equal(p.isValidResolution("2k"), false);
   });
-  it("isValidDuration should accept 1 and 15, reject 0 and 16", {}, () => {
+  it("isValidDuration should accept 1 and 30 (meta runs to 30), reject 0 and 31", {}, () => {
     assert.equal(p.isValidDuration(1), true);
     assert.equal(p.isValidDuration(15), true);
+    assert.equal(p.isValidDuration(30), true);
     assert.equal(p.isValidDuration(0), false);
-    assert.equal(p.isValidDuration(16), false);
+    assert.equal(p.isValidDuration(31), false);
   });
   it(
-    "isValidDurationR2V should accept 15 (1.5 keeps its range), reject 16",
+    "isValidDurationR2V should accept 15 (1.5 keeps its range) and 30 (meta), reject 31",
     {},
     () => {
       assert.equal(p.isValidDurationR2V(15), true);
-      assert.equal(p.isValidDurationR2V(16), false);
+      assert.equal(p.isValidDurationR2V(30), true);
+      assert.equal(p.isValidDurationR2V(31), false);
     }
   );
   it(
@@ -1003,5 +1005,132 @@ describe("resolutionValidation", () => {
       p.resolutionValidation("gemini", "gemini-omni-1.1-flash", { ...editClip, setIntent: false, resolution: "360p" }),
       "360p"
     );
+  });
+});
+
+const META = "muse-video-2.0";
+const metaT2V = { intent: "text_to_video", setIntent: false } satisfies AIChatRequestVideoGenFields;
+const metaR2V = {
+  intent: "reference_to_video",
+  setIntent: false,
+  imageRefs: [imgA]
+} satisfies AIChatRequestVideoGenFields;
+const metaExtend = {
+  intent: "extend",
+  setIntent: false,
+  sourceVideo: vidA
+} satisfies AIChatRequestVideoGenFields;
+const metaEdit = {
+  intent: "edit",
+  setIntent: false,
+  sourceVideo: vidA
+} satisfies AIChatRequestVideoGenFields;
+
+describe("meta: muse-video-2.0", () => {
+  it("is a video gen model, apart from grok and gemini", {}, () => {
+    assert.equal(p.isVideoGenModel(META), true);
+    assert.equal(p.isMetaVideoGenModel(META), true);
+    assert.equal(p.isGrokVideoGenModel(META), false);
+    assert.equal(p.isGeminiVideoGenModel(META), false);
+  });
+  it("providerHelper keeps meta; modelHelper falls back to muse-video-2.0", {}, () => {
+    assert.equal(p.providerHelper("meta"), "meta");
+    assert.equal(p.providerHelper("gemini"), "gemini");
+    assert.equal(p.providerHelper("grok"), "grok");
+    assert.equal(p.modelHelper("meta", false, false, undefined), META);
+    assert.equal(p.modelHelper("meta", true, true, "gpt-5.4"), META);
+  });
+  it("videoGenJobHelper reports meta and leaves setIntent to the request", {}, () => {
+    const asked = p.videoGenJobHelper("meta", META, metaT2V);
+    assert.equal(asked.provider, "meta");
+    assert.equal(asked.model, META);
+    assert.equal(asked.setIntent, false);
+    assert.equal(asked.isT2V, true);
+    assert.equal(p.videoGenJobHelper("meta", META, { ...metaT2V, setIntent: true }).setIntent, true);
+  });
+  it("handleAspectRatio keeps meta's six, falls back to 16:9", {}, () => {
+    for (const ar of ["16:9", "9:16", "4:3", "3:4", "1:1", "21:9"] as const) {
+      assert.equal(p.handleAspectRatio(META, ar), ar);
+    }
+    assert.equal(p.handleAspectRatio(META, "2:3"), "16:9");
+    assert.equal(p.handleAspectRatio(META, "5:2"), "16:9");
+    assert.equal(p.handleAspectRatio(META), "16:9");
+  });
+  it("every resolution handler answers 720p whatever is asked", {}, () => {
+    for (const r of [undefined, "720p", "1080p", "480p", "4k"] as const) {
+      assert.equal(p.handleResolution(META, r), "720p");
+      assert.equal(p.handleResolutionR2V(META, r), "720p");
+      assert.equal(p.handleResolutionExtension(META, r), "720p");
+    }
+  });
+  it("handleDuration and handleDurationR2V: 4 to 30, default 10", {}, () => {
+    assert.equal(p.handleDuration(META, 4), 4);
+    assert.equal(p.handleDuration(META, 30), 30);
+    assert.equal(p.handleDuration(META, 3), 10);
+    assert.equal(p.handleDuration(META, 31), 10);
+    assert.equal(p.handleDuration(META), 10);
+    assert.equal(p.handleDurationR2V(META, 20), 20);
+    assert.equal(p.handleDurationR2V(META, 2), 10);
+    assert.equal(p.handleDurationR2V(META), 10);
+    assert.equal(p.isValidDurationR2V(30), true);
+    assert.equal(p.isValidDurationR2V(31), false);
+  });
+  it("handleDurationExtension: 8 to 10, default 10", {}, () => {
+    assert.equal(p.handleDurationExtension(META, 8), 8);
+    assert.equal(p.handleDurationExtension(META, 9), 9);
+    assert.equal(p.handleDurationExtension(META, 10), 10);
+    assert.equal(p.handleDurationExtension(META, 7), 10);
+    assert.equal(p.handleDurationExtension(META), 10);
+  });
+  it("reference counts: 20 images, 5 videos, 5 audios, no keyframe parameter", {}, () => {
+    assert.equal(p.handleReferenceImageCount(META, 1), 1);
+    assert.equal(p.handleReferenceImageCount(META, 20), 20);
+    assert.equal(p.handleReferenceImageCount(META, 21), undefined);
+    assert.equal(p.handleReferenceImageCount(META, 0), undefined);
+    assert.equal(p.handleReferenceVideoCount(META, 5), 5);
+    assert.equal(p.handleReferenceVideoCount(META, 6), undefined);
+    assert.equal(p.handleReferenceAudiosCount(META, 5), 5);
+    assert.equal(p.handleReferenceAudiosCount(META, 6), undefined);
+    assert.equal(p.handleKeyframesCount(META, 2), undefined);
+  });
+  it("durationValidation: asked value inside the mode's range, else 10; an edit carries none", {}, () => {
+    assert.equal(p.durationValidation("meta", META, { ...metaT2V, durationSeconds: 20 }), 20);
+    assert.equal(p.durationValidation("meta", META, metaT2V), 10);
+    assert.equal(p.durationValidation("meta", META, { ...metaR2V, durationSeconds: 20 }), 20);
+    assert.equal(p.durationValidation("meta", META, metaR2V), 10);
+    assert.equal(p.durationValidation("meta", META, { ...metaExtend, durationSeconds: 8 }), 8);
+    assert.equal(p.durationValidation("meta", META, { ...metaExtend, durationSeconds: 5 }), 10);
+    assert.equal(p.durationValidation("meta", META, metaExtend), 10);
+    assert.equal(p.durationValidation("meta", META, { ...metaEdit, durationSeconds: 12 }), undefined);
+  });
+  it("aspectRatioValidation: meta's six as floats, anything else 16:9", {}, () => {
+    assert.equal(p.aspectRatioValidation("meta", META, { ...metaT2V, aspectRatio: "1:1" }), 1.0);
+    assert.equal(p.aspectRatioValidation("meta", META, { ...metaT2V, aspectRatio: "21:9" }), 2.33333);
+    assert.equal(p.aspectRatioValidation("meta", META, { ...metaT2V, aspectRatio: "2:3" }), 1.77778);
+    assert.equal(p.aspectRatioValidation("meta", META, { ...metaT2V, aspectRatio: "5:2" }), 1.77778);
+    assert.equal(p.aspectRatioValidation("meta", META, metaT2V), 1.77778);
+  });
+  it("input mime checks: mp4 and mov video, wav and mpeg audio, meta's five image types", {}, () => {
+    assert.equal(p.metaVideoMimeInputValid("video/mp4"), true);
+    assert.equal(p.metaVideoMimeInputValid("video/mov"), true);
+    assert.equal(p.metaVideoMimeInputValid("video/webm"), false);
+    assert.equal(p.metaVideoMimeInputValid("video/mpeg"), false);
+    assert.equal(p.metaAudioMimeInputValid("audio/wav"), true);
+    assert.equal(p.metaAudioMimeInputValid("audio/mpeg"), true);
+    assert.equal(p.metaAudioMimeInputValid("audio/ogg"), false);
+    assert.equal(p.metaAudioMimeInputValid("audio/mp3"), false);
+    for (const m of ["image/jpeg", "image/png", "image/webp", "image/gif", "image/x-icon"]) {
+      assert.equal(p.metaImageMimeInputValid(m), true);
+    }
+    assert.equal(p.metaImageMimeInputValid("image/heic"), false);
+    assert.equal(p.metaImageMimeInputValid("image/avif"), false);
+  });
+  it("resolutionValidation is 720p in every mode", {}, () => {
+    assert.equal(p.resolutionValidation("meta", META, metaT2V), "720p");
+    assert.equal(p.resolutionValidation("meta", META, { ...metaT2V, resolution: "1080p" }), "720p");
+    assert.equal(p.resolutionValidation("meta", META, { ...metaT2V, resolution: "4k" }), "720p");
+    assert.equal(p.resolutionValidation("meta", META, { ...metaR2V, resolution: "720p" }), "720p");
+    assert.equal(p.resolutionValidation("meta", META, { ...metaExtend, resolution: "480p" }), "720p");
+    assert.equal(p.resolutionValidation("meta", META, metaEdit), "720p");
   });
 });

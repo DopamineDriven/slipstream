@@ -87,6 +87,7 @@ export function geminiMixin<TBase extends Constructor>(Base: TBase) {
     }
     public get chatGen4Gemini() {
       return [
+        "gemini-helium",
         "gemini-4-neon",
         "gemini-4-carbon",
         "gemini-4-hydrogen",
@@ -96,6 +97,7 @@ export function geminiMixin<TBase extends Constructor>(Base: TBase) {
 
     public filterForGeminiGen4Models(s: string) {
       return (
+        s === "gemini-helium" ||
         s === "gemini-4-neon" ||
         s === "gemini-4-carbon" ||
         s === "gemini-4-hydrogen" ||
@@ -168,6 +170,7 @@ export function geminiMixin<TBase extends Constructor>(Base: TBase) {
     }
 
     public GEMINI_NAME_OVERRIDES = {
+      "gemini-helium": "Gemini Helium",
       "gemini-4-neon": "Gemini 4 Neon",
       "gemini-4-carbon": "Gemini 4 Carbon",
       "gemini-4-hydrogen": "Gemini 4 Hydrogen",
@@ -205,6 +208,7 @@ export function geminiMixin<TBase extends Constructor>(Base: TBase) {
 
     public filterForGemini(id: string) {
       return (
+        id === "gemini-helium" ||
         id === "gemini-4-neon" ||
         id === "gemini-4-carbon" ||
         id === "gemini-4-hydrogen" ||
@@ -296,6 +300,7 @@ export function geminiMixin<TBase extends Constructor>(Base: TBase) {
       "gemini-robotics-er-1.6-preview": "Gemini Robotics-ER 1.6 Preview",
       "gemini-robotics-er-1.5-preview": "Gemini Robotics-ER 1.5 Preview"
     } as const;
+
     public filterForGeminiHistoric(id: string) {
       return (
         this.filterForGemini(id) ||
@@ -412,6 +417,7 @@ export class GeminiRoster extends AnthropicRoster {
   }
   public get chatGen4Gemini() {
     return [
+      "gemini-helium",
       "gemini-4-neon",
       "gemini-4-carbon",
       "gemini-4-hydrogen",
@@ -454,6 +460,7 @@ export class GeminiRoster extends AnthropicRoster {
   }
 
   public GEMINI_NAME_OVERRIDES = {
+    "gemini-helium": "Gemini Helium",
     "gemini-4-neon": "Gemini 4 Neon",
     "gemini-4-carbon": "Gemini 4 Carbon",
     "gemini-4-hydrogen": "Gemini 4 Hydrogen",
@@ -490,6 +497,7 @@ export class GeminiRoster extends AnthropicRoster {
 
   public filterForGemini(id: string) {
     return (
+      id === "gemini-helium" ||
       id === "gemini-4-neon" ||
       id === "gemini-4-carbon" ||
       id === "gemini-4-hydrogen" ||
@@ -681,6 +689,7 @@ export class GeminiRoster extends AnthropicRoster {
 
   public filterForGeminiGen4Models(s: string) {
     return (
+      s === "gemini-helium" ||
       s === "gemini-4-neon" ||
       s === "gemini-4-carbon" ||
       s === "gemini-4-hydrogen" ||

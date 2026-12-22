@@ -1,13 +1,63 @@
-import type { BaseOpenAISize } from "@/image-gen/openai.ts";
 import type { MetaImgGenModels, MetaModelIdUnion } from "@/models.ts";
-import type { DX } from "@/utils.ts";
+import type {
+  DX,
+  EitherOrientation,
+  Pixels,
+  ReducedRatio,
+  Repeater
+} from "@/utils.ts";
 
-export type MetaImgSize = BaseOpenAISize;
-
-export type MetaModelImgARWorkup = DX<
-  Record<MetaImgGenModels, MetaImgSize> &
-    Record<Exclude<MetaModelIdUnion, MetaImgGenModels>, undefined>
+export type MuseImage2Size = EitherOrientation<
+  | "1024x1024"
+  | "1536x1536"
+  | "2048x2048"
+  | "1024x2048"
+  | "1280x2560"
+  | "512x1536"
+  | "768x2304"
+  | "1024x3072"
+  | "512x2048"
+  | "768x3072"
+  | "1024x4096"
+  | "1024x1536"
+  | "1536x2304"
+  | "1152x1536"
+  | "1536x2048"
+  | "1024x1280"
+  | "1536x1920"
+  | "1152x2048"
+  | "1440x2560"
+  | "960x1536"
+  | "1280x2048"
+  | "1600x2560"
+  | "864x2016"
+  | "1152x2688"
 >;
+
+export type RatioLabels = {
+  "5:8": "10:16";
+  "8:5": "16:10";
+  "3:7": "9:21";
+  "7:3": "21:9";
+};
+
+export type MuseImage2AspectRatio<S extends MuseImage2Size> =
+  S extends `${infer W}x${infer H}`
+    ? ReducedRatio<Pixels<W>, Pixels<H>> extends infer R extends string
+      ? R extends keyof RatioLabels
+        ? RatioLabels[R]
+        : R
+      : never
+    : never;
+
+// Sizes that map to the same key form one union, so Extract can select an entire ratio.
+export type SizesByRatio = {
+  [S in MuseImage2Size as MuseImage2AspectRatio<S>]: S;
+};
+
+export type MuseImage2SizesUnion = {
+  [A in keyof SizesByRatio]: { ar: A; sizes: SizesByRatio[A] };
+}[keyof SizesByRatio];
 
 export type ToolEnablementProps = {
   /**
@@ -23,11 +73,14 @@ export type ToolEnablementProps = {
    */
   enable_shell?: boolean;
 };
-
+export type MetaImgSize = MuseImage2SizesUnion["sizes"] | "auto";
 export type MetaImgSizeMap = {
   [P in keyof MetaModelImgARWorkup]?: MetaModelImgARWorkup[P];
 };
-
+export type MetaModelImgARWorkup = DX<
+  Record<MetaImgGenModels, MetaImgSize> &
+    Record<Exclude<MetaModelIdUnion, MetaImgGenModels>, undefined>
+>;
 export type MetaImgGenOpts = {
   model: MetaImgGenModels;
   /**
@@ -36,10 +89,11 @@ export type MetaImgGenOpts = {
   n?: number;
 
   prompt: string;
+  image?: Repeater<{ image_url: string }, 1, 10, false>;
   /**
    * Requested image shape as width x height (e.g., '1024x1024'). The value is converted into an aspect ratio only; the image is produced at the generator's own fixed output resolution, so the returned pixel dimensions stay constant regardless of the numbers supplied — only the aspect ratio changes.
    */
-  size?: MetaImgSizeMap["muse-image-1.0"];
+  size?: MetaImgSizeMap["muse-image-1.0" | "muse-image-2.0"];
   /**
    * Format for returned images. One of: url, b64_json. Defaults to b64_json. (default: b64_json)
    */
@@ -75,8 +129,4 @@ export type MetaImgGenOpts = {
    * Per-tool controls for the image generator's planner. Omit to keep the default (all tools available).
    */
   tool_enablement?: ToolEnablementProps;
-  /**
-   * Image to edit. PNG format. (binary)
-   */
-  image?: string;
 };

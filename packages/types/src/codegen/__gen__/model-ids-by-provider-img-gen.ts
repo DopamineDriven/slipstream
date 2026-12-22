@@ -51,5 +51,5 @@ export const modelIdsByProviderImgGen = {
     "grok-imagine-image-2.0",
     "grok-imagine-image"
   ],
-  meta: ["muse-image-1.0"]
+  meta: ["muse-image-2.0", "muse-image-1.0"]
 } as const;

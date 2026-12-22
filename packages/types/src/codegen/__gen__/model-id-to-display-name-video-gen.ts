@@ -8,5 +8,8 @@ export const modelIdToDisplayNameVideoGen = {
     "grok-imagine-video-1.5": "Grok Imagine Video 1.5",
     "grok-imagine-video-1.5-lite": "Grok Imagine Video 1.5 Lite",
     "grok-imagine-video": "Grok Imagine Video"
+  },
+  meta: {
+    "muse-video-2.0": "Muse Video 2.0"
   }
 } as const;

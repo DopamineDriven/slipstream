@@ -48,6 +48,8 @@ export class AnthropicBaseService {
        * Avoid paying the prompt-cache cost twice when you retry a refused Claude Fable 5 request on another model.
        * https://platform.claude.com/docs/en/build-with-claude/fallback-credit
        */
+      case "claude-opus-5-6":
+      case "claude-sonnet-5-6":
       case "claude-fable-5-2":
       case "claude-haiku-5-5":
       case "claude-sonnet-5-5":
@@ -109,6 +111,8 @@ export class AnthropicBaseService {
   }
 
   protected outputTokenCeilingByModel = {
+    "claude-opus-5-6": 128000,
+    "claude-sonnet-5-6": 128000,
     "claude-fable-5-2": 128000,
     "claude-haiku-5-5": 128000,
     "claude-sonnet-5-5": 128000,
@@ -126,6 +130,8 @@ export class AnthropicBaseService {
   } as const;
 
   protected inputTokenCeilingByModel = {
+    "claude-opus-5-6": 1000000,
+    "claude-sonnet-5-6": 1000000,
     "claude-fable-5-2": 1000000,
     "claude-haiku-5-5": 1000000,
     "claude-sonnet-5-5": 1000000,
@@ -145,7 +151,7 @@ export class AnthropicBaseService {
   protected getMaxTokens = <const T extends AnthropicModelIdUnion>(
     model: T
   ) => {
-    return this.outputTokenCeilingByModel[model]
+    return this.outputTokenCeilingByModel[model];
   };
 
   protected handleMaxTokens(mod: AnthropicModelIdUnion, max_tokens?: number) {

@@ -572,6 +572,9 @@ export class AnthropicVectorStoreWorkup extends AnthropicWorkup {
     if (!model) return;
     if (!this.supportsEffort(model)) return;
     if (
+      model === "claude-opus-5-6" ||
+      model === "claude-sonnet-5-6" ||
+      model === "claude-fable-5-2" ||
       model === "claude-fable-5-1" ||
       model === "claude-opus-5-5" ||
       model === "claude-opus-5" ||

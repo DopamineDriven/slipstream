@@ -100,10 +100,12 @@ export type MultimodalRT = XOR<
         };
       },
     | {
+        meta: string[];
         grok: string[];
         gemini: string[];
       }
     | {
+        meta: { [k: string]: string };
         grok: {
           [k: string]: string;
         };

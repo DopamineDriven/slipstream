@@ -8,5 +8,6 @@ export const displayNameModelsByProviderVideoGen = {
     "Grok Imagine Video 1.5",
     "Grok Imagine Video 1.5 Lite",
     "Grok Imagine Video"
-  ]
+  ],
+  meta: ["Muse Video 2.0"]
 } as const;
