@@ -14,8 +14,12 @@ export function metaMixin<TBase extends Constructor>(Base: TBase) {
     public get chatSparkMeta() {
       return ["muse-spark-1.3", "muse-spark-1.2", "muse-spark-1.1"] as const;
     }
+    public get videoPureMeta() {
+      return ["muse-video-2.0"] as const;
+    }
+
     public get imagePureMeta() {
-      return ["muse-image-1.0"] as const;
+      return ["muse-image-2.0", "muse-image-1.0"] as const;
     }
 
     public get imageMeta() {
@@ -27,7 +31,8 @@ export function metaMixin<TBase extends Constructor>(Base: TBase) {
         ...this.chatWonderMeta,
         ...this.chatEmberMeta,
         ...this.chatSparkMeta,
-        ...this.imageMeta
+        ...this.imageMeta,
+        ...this.videoPureMeta
       ] as const;
     }
 
@@ -38,7 +43,9 @@ export function metaMixin<TBase extends Constructor>(Base: TBase) {
       "muse-spark-1.3": "Muse Spark 1.3",
       "muse-spark-1.2": "Muse Spark 1.2",
       "muse-spark-1.1": "Muse Spark 1.1",
-      "muse-image-1.0": "Muse Image 1.0"
+      "muse-image-2.0": "Muse Image 2.0",
+      "muse-image-1.0": "Muse Image 1.0",
+      "muse-video-2.0": "Muse Video 2.0"
     } as const;
 
     public filterForMeta(id: string) {
@@ -49,7 +56,9 @@ export function metaMixin<TBase extends Constructor>(Base: TBase) {
         id === "muse-spark-1.3" ||
         id === "muse-spark-1.2" ||
         id === "muse-spark-1.1" ||
-        id === "muse-image-1.0"
+        id === "muse-image-1.0" ||
+        id === "muse-image-2.0" ||
+        id === "muse-video-2.0"
       );
     }
     public META_NAME_OVERRIDES_HISTORIC = {
@@ -78,7 +87,11 @@ export function metaMixin<TBase extends Constructor>(Base: TBase) {
     }
 
     public filterForMetaImgGenModel(id: string) {
-      return id === "muse-image-1.0";
+      return id === "muse-image-1.0" || id === "muse-image-2.0";
+    }
+
+    public filterForMetaVideoGenModel(id: string) {
+      return id === "muse-video-2.0";
     }
 
     public toMetaDisplayNameHistoric(id: string) {
@@ -106,8 +119,12 @@ export class MetaRoster extends AlibabaRoster {
   public get chatSparkMeta() {
     return ["muse-spark-1.3", "muse-spark-1.2", "muse-spark-1.1"] as const;
   }
+  public get videoPureMeta() {
+    return ["muse-video-2.0"] as const;
+  }
+
   public get imagePureMeta() {
-    return ["muse-image-1.0"] as const;
+    return ["muse-image-2.0", "muse-image-1.0"] as const;
   }
 
   public get imageMeta() {
@@ -119,7 +136,8 @@ export class MetaRoster extends AlibabaRoster {
       ...this.chatWonderMeta,
       ...this.chatEmberMeta,
       ...this.chatSparkMeta,
-      ...this.imageMeta
+      ...this.imageMeta,
+      ...this.videoPureMeta
     ] as const;
   }
 
@@ -130,7 +148,9 @@ export class MetaRoster extends AlibabaRoster {
     "muse-spark-1.3": "Muse Spark 1.3",
     "muse-spark-1.2": "Muse Spark 1.2",
     "muse-spark-1.1": "Muse Spark 1.1",
-    "muse-image-1.0": "Muse Image 1.0"
+    "muse-image-2.0": "Muse Image 2.0",
+    "muse-image-1.0": "Muse Image 1.0",
+    "muse-video-2.0": "Muse Video 2.0"
   } as const;
 
   public filterForMeta(id: string) {
@@ -141,7 +161,9 @@ export class MetaRoster extends AlibabaRoster {
       id === "muse-spark-1.3" ||
       id === "muse-spark-1.2" ||
       id === "muse-spark-1.1" ||
-      id === "muse-image-1.0"
+      id === "muse-image-1.0" ||
+      id === "muse-image-2.0" ||
+      id === "muse-video-2.0"
     );
   }
   public META_NAME_OVERRIDES_HISTORIC = {
@@ -170,7 +192,10 @@ export class MetaRoster extends AlibabaRoster {
   }
 
   public filterForMetaImgGenModel(id: string) {
-    return id === "muse-image-1.0";
+    return id === "muse-image-1.0" || id === "muse-image-2.0";
+  }
+  public filterForMetaVideoGenModel(id: string) {
+    return id === "muse-video-2.0";
   }
   public toMetaDisplayNameHistoric(id: string) {
     if (this.filterForMetaHistoric(id)) {

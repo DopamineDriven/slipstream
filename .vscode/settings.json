@@ -17,11 +17,6 @@
   "[typescriptreact]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
-  "editor.quickSuggestions": {
-    "other": "off",
-    "comments": "off",
-    "strings": "off"
-  },
   "css.lint.unknownAtRules": "ignore",
   "C_Cpp.dimInactiveRegions": false,
   "css.completion.completePropertyWithSemicolon": true,

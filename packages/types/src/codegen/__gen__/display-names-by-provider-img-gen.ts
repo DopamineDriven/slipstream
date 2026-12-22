@@ -51,5 +51,5 @@ export const displayNameModelsByProviderImgGen = {
     "Grok Imagine Image 2.0",
     "Grok Imagine Image"
   ],
-  meta: ["Muse Image 1.0"]
+  meta: ["Muse Image 2.0", "Muse Image 1.0"]
 } as const;

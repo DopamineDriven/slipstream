@@ -37,6 +37,7 @@ export const modelIdsByProvider = {
     "gpt-image-2"
   ],
   gemini: [
+    "gemini-helium",
     "gemini-4-neon",
     "gemini-4-carbon",
     "gemini-4-hydrogen",
@@ -85,6 +86,8 @@ export const modelIdsByProvider = {
     "grok-imagine-video"
   ],
   anthropic: [
+    "claude-opus-5-6",
+    "claude-sonnet-5-6",
     "claude-fable-5-2",
     "claude-haiku-5-5",
     "claude-sonnet-5-5",
@@ -107,7 +110,9 @@ export const modelIdsByProvider = {
     "muse-spark-1.3",
     "muse-spark-1.2",
     "muse-spark-1.1",
-    "muse-image-1.0"
+    "muse-image-2.0",
+    "muse-image-1.0",
+    "muse-video-2.0"
   ],
   vercel: ["v0-1.5-md", "v0-1.0-md"],
   mistral: [

@@ -56,7 +56,7 @@ class ProviderRostersBase {
   }
 
   public narrowVideoProviders(p: string) {
-    return p === "gemini" || p === "grok";
+    return p === "gemini" || p === "grok" || p === "meta";
   }
 
   public narrowAudioProviders(p: string) {
@@ -140,7 +140,7 @@ export class ProviderRosters extends openaiMixin(
     meta: {
       chat: this.chatMeta,
       image: this.imageMeta,
-      video: [],
+      video: this.videoPureMeta,
       audio: []
     },
     vercel: {
@@ -231,7 +231,7 @@ export class ProviderRosters extends openaiMixin(
   }
 
   public filterForVideoGenProviders(s: string) {
-    return s === "gemini" || s === "grok";
+    return s === "gemini" || s === "grok" || s === "meta";
   }
 
   public filterForAudioGenProviders(s: string) {

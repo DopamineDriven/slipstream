@@ -146,7 +146,7 @@ export class ProviderValidation extends ProviderRosters {
   }
 
   public metaImgGenCapable(m: string) {
-    return this.filterForMetaImgGenModel(m)
+    return this.filterForMetaImgGenModel(m);
   }
 
   public gptImg2Model(m: string) {
@@ -168,7 +168,12 @@ export class ProviderValidation extends ProviderRosters {
     );
   }
   public isPureImageGenModel(m: string) {
-      return this.filterForGeminiImgModels(m) || this.filterForOpenAIImgModel(m) || this.filterForMetaImgGenModel(m) || this.filterForGrokImgModel(m)
+    return (
+      this.filterForGeminiImgModels(m) ||
+      this.filterForOpenAIImgModel(m) ||
+      this.filterForMetaImgGenModel(m) ||
+      this.filterForGrokImgModel(m)
+    );
   }
 
   public isPureImageGenModelHistoric(m: string) {
@@ -192,6 +197,7 @@ export class ProviderValidation extends ProviderRosters {
       "grok-imagine-image-pro": "Grok Imagine Image Pro",
       "grok-imagine-image": "Grok Imagine Image",
       "grok-2-image-1212": "Grok-2 Image 1212",
+      "muse-image-2.0": "Muse Image 2.0",
       "muse-image-1.0": "Muse Image 1.0",
       "gpt-image-2.6-sunburst": "GPT-Image-2.6 Sunburst",
       "gpt-image-2.6-flare": "GPT-Image-2.6 Flare",
@@ -217,7 +223,8 @@ export class ProviderValidation extends ProviderRosters {
   }
   public openAIImgGenCapable(model: string) {
     return (
-      this.filterForOpenAIImgFacilitatingModel(model) || this.filterForOpenAIImgModel(model)
+      this.filterForOpenAIImgFacilitatingModel(model) ||
+      this.filterForOpenAIImgModel(model)
     );
   }
   public geminiNanoBananaTwoLite(m: string) {
@@ -279,7 +286,7 @@ export class ProviderValidation extends ProviderRosters {
     if (!this.isPureImageGenModel(model)) {
       return false;
     } else {
-        return true;
+      return true;
     }
   }
 
@@ -504,7 +511,10 @@ export class ProviderValidation extends ProviderRosters {
   }
 
   public geminiAspectRatio(
-    m: "gemini-3.1-flash-image-preview" | "gemini-nano-banana-2.1" | "gemini-nano-banana-3",
+    m:
+      | "gemini-3.1-flash-image-preview"
+      | "gemini-nano-banana-2.1"
+      | "gemini-nano-banana-3",
     data?: { output_size: NanoBanana2OutputAR }
   ): NanoBanana2OutputAR | undefined;
 
@@ -526,7 +536,8 @@ export class ProviderValidation extends ProviderRosters {
     if (!data?.output_size) return;
     if (this.geminiNanoBananasModel(m)) {
       if (
-        (m==="gemini-nano-banana-3" || m === "gemini-nano-banana-2.1" ||
+        (m === "gemini-nano-banana-3" ||
+          m === "gemini-nano-banana-2.1" ||
           m === "gemini-3.1-flash-image-preview" ||
           m === "gemini-3.1-flash-lite-image") &&
         this.isValidNanoBananaGenTwoAR(data.output_size)
@@ -555,8 +566,8 @@ export class ProviderValidation extends ProviderRosters {
     return this.isValidImagenOutputQuality(q) || q === "4K";
   }
 
-  public isValidNanoBanana3OutputQuality(q: string){
-    return this.isValidNanoBananaProAndTwoOutputQuality(q) || q==="8K"
+  public isValidNanoBanana3OutputQuality(q: string) {
+    return this.isValidNanoBananaProAndTwoOutputQuality(q) || q === "8K";
   }
 
   public isValidNanoBananaTwoOutputQuality(q: string) {
@@ -617,12 +628,12 @@ export class ProviderValidation extends ProviderRosters {
     >,
     data?: { output_quality: "1K" | "2K" | "4K" }
   ): "1K" | "2K" | "4K";
-    public handleImgGenOutputQuality(
+  public handleImgGenOutputQuality(
     model: Exclude<
       AllModelsUnion,
       Exclude<AllModelsUnion, "gemini-nano-banana-3">
     >,
-    data?: { output_quality: "1K" | "2K" | "4K"| "8K" }
+    data?: { output_quality: "1K" | "2K" | "4K" | "8K" }
   ): "1K" | "2K" | "4K" | "8K";
   public handleImgGenOutputQuality(
     model: Exclude<
@@ -646,25 +657,13 @@ export class ProviderValidation extends ProviderRosters {
     data?: { output_quality: "1K" }
   ): "1K";
   public handleImgGenOutputQuality(
-    model: Exclude<
-      AllModelsUnion,
-      Exclude<
-        AllModelsUnion,
-        "gpt-image-2"
-      >
-    >,
+    model: Exclude<AllModelsUnion, Exclude<AllModelsUnion, "gpt-image-2">>,
     data?: { output_quality: "high" | "medium" | "low" | "auto" }
   ): "high" | "medium" | "low" | "auto";
   public handleImgGenOutputQuality(
     model: Exclude<
       AllModelsUnion,
-      Exclude<
-        AllModelsUnion,
-        Exclude<
-          OpenAIImgCapableModels,
-          "gpt-image-2"
-        >
-      >
+      Exclude<AllModelsUnion, Exclude<OpenAIImgCapableModels, "gpt-image-2">>
     >,
     data?: {
       output_quality: "max" | "xhigh" | "high" | "medium" | "low" | "auto";
@@ -683,10 +682,13 @@ export class ProviderValidation extends ProviderRosters {
     const q = data?.output_quality;
     const m = model;
     if (this.geminiNanoBananasModel(m) && m !== "gemini-2.5-flash-image") {
-      if (m==="gemini-nano-banana-3" && q && this.isValidNanoBanana3OutputQuality(q)) {
+      if (
+        m === "gemini-nano-banana-3" &&
+        q &&
+        this.isValidNanoBanana3OutputQuality(q)
+      ) {
         return q;
-      }
-      else if (
+      } else if (
         m === "gemini-nano-banana-2.1" &&
         q &&
         this.isValidNanoBananaProAndTwoOutputQuality(q)
@@ -747,7 +749,7 @@ export class ProviderValidation extends ProviderRosters {
         return "gpt-6.2-sol" satisfies AllModelsUnion;
       }
       case "meta": {
-        return "muse-image-1.0" satisfies AllModelsUnion;
+        return "muse-image-2.0" satisfies AllModelsUnion;
       }
       case "cohere":
       case "mistral":
@@ -870,8 +872,74 @@ export class ProviderValidation extends ProviderRosters {
     );
   }
 
-  public isValidMetaSize(s: string) {
-    return this.isValidOpenAISize(s);
+  public isValidMetaSize(m: string) {
+    return (
+      // 1:1
+      m === "1024x1024" ||
+      m === "1536x1536" ||
+      m === "2048x2048" ||
+      // 2:3
+      m === "1024x1536" ||
+      m === "1536x2304" ||
+      // 3:2
+      m === "1536x1024" ||
+      m === "2304x1536" ||
+      // 3:4
+      m === "1152x1536" ||
+      m === "1536x2048" ||
+      // 4:3
+      m === "1536x1152" ||
+      m === "2048x1536" ||
+      // 4:5
+      m === "1024x1280" ||
+      m === "1536x1920" ||
+      // 5:4
+      m === "1280x1024" ||
+      m === "1920x1536" ||
+      // 9:16
+      m === "1152x2048" ||
+      m === "1440x2560" ||
+      // 16:9
+      m === "2048x1152" ||
+      m === "2560x1440" ||
+      // 10:16
+      m === "960x1536" ||
+      m === "1280x2048" ||
+      m === "1600x2560" ||
+      // 16:10
+      m === "1536x960" ||
+      m === "2048x1280" ||
+      m === "2560x1600" ||
+      // 1:2
+      m === "1024x2048" ||
+      m === "1280x2560" ||
+      // 2:1
+      m === "2048x1024" ||
+      m === "2560x1280" ||
+      // 9:21
+      m === "864x2016" ||
+      m === "1152x2688" ||
+      // 21:9
+      m === "2016x864" ||
+      m === "2688x1152" ||
+      // 1:3
+      m === "512x1536" ||
+      m === "768x2304" ||
+      m === "1024x3072" ||
+      // 3:1
+      m === "1536x512" ||
+      m === "2304x768" ||
+      m === "3072x1024" ||
+      // 1:4
+      m === "512x2048" ||
+      m === "768x3072" ||
+      m === "1024x4096" ||
+      // 4:1
+      m === "2048x512" ||
+      m === "3072x768" ||
+      m === "4096x1024" ||
+      m === "auto"
+    );
   }
 
   public handlePartialImgGen(
@@ -894,7 +962,7 @@ export class ProviderValidation extends ProviderRosters {
   }
 
   public handleOutputSize(
-    model: AllModelsUnion = "gpt-6.1-sol",
+    model: AllModelsUnion = "gpt-6.2-sol",
     data?: { output_size?: ModelToAspectRatioOpts<typeof model> }
   ) {
     const m = model;
@@ -920,8 +988,8 @@ export class ProviderValidation extends ProviderRosters {
         } else return "auto" as const;
       }
     } else if (this.geminiImgGenCapable(m)) {
-
-      if (m==="gemini-nano-banana-3" ||
+      if (
+        m === "gemini-nano-banana-3" ||
         m === "gemini-nano-banana-2.1" ||
         m === "gemini-3.1-flash-image-preview" ||
         m === "gemini-3.1-flash-lite-image"

@@ -5,6 +5,8 @@ export function anthropicMixin<TBase extends Constructor>(Base: TBase) {
   return class AnthropicRosterMixinClass extends Base {
     public get chatClaude5Anthropic() {
       return [
+        "claude-opus-5-6",
+        "claude-sonnet-5-6",
         "claude-fable-5-2",
         "claude-haiku-5-5",
         "claude-sonnet-5-5",
@@ -35,6 +37,8 @@ export function anthropicMixin<TBase extends Constructor>(Base: TBase) {
     }
 
     public ANTHROPIC_NAME_OVERRIDES = {
+      "claude-opus-5-6": "Claude Opus 5.6",
+      "claude-sonnet-5-6": "Claude Sonnet 5.6",
       "claude-fable-5-2": "Claude Fable 5.2",
       "claude-haiku-5-5": "Claude Haiku 5.5",
       "claude-sonnet-5-5": "Claude Sonnet 5.5",
@@ -68,6 +72,8 @@ export function anthropicMixin<TBase extends Constructor>(Base: TBase) {
 
     public filterForAnthropic(id: string) {
       return (
+        id === "claude-opus-5-6" ||
+        id === "claude-sonnet-5-6" ||
         id === "claude-fable-5-2" ||
         id === "claude-haiku-5-5" ||
         id === "claude-sonnet-5-5" ||
@@ -118,6 +124,8 @@ export function anthropicMixin<TBase extends Constructor>(Base: TBase) {
 export class AnthropicRoster extends MoonshotaiRoster {
   public get chatClaude5Anthropic() {
     return [
+      "claude-opus-5-6",
+      "claude-sonnet-5-6",
       "claude-fable-5-2",
       "claude-haiku-5-5",
       "claude-sonnet-5-5",
@@ -148,6 +156,8 @@ export class AnthropicRoster extends MoonshotaiRoster {
   }
 
   public ANTHROPIC_NAME_OVERRIDES = {
+    "claude-opus-5-6": "Claude Opus 5.6",
+    "claude-sonnet-5-6": "Claude Sonnet 5.6",
     "claude-fable-5-2": "Claude Fable 5.2",
     "claude-haiku-5-5": "Claude Haiku 5.5",
     "claude-sonnet-5-5": "Claude Sonnet 5.5",
@@ -179,6 +189,8 @@ export class AnthropicRoster extends MoonshotaiRoster {
   } as const;
   public filterForAnthropic(id: string) {
     return (
+      id === "claude-opus-5-6" ||
+      id === "claude-sonnet-5-6" ||
       id === "claude-fable-5-2" ||
       id === "claude-haiku-5-5" ||
       id === "claude-sonnet-5-5" ||

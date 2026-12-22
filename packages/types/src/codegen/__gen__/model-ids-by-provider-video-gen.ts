@@ -8,5 +8,6 @@ export const modelIdsByProviderVideoGen = {
     "grok-imagine-video-1.5",
     "grok-imagine-video-1.5-lite",
     "grok-imagine-video"
-  ]
+  ],
+  meta: ["muse-video-2.0"]
 } as const;

@@ -342,6 +342,8 @@ export class ModelService extends ModelToolDefsService {
   }
   public isAnthropicAdaptiveModel(mod: string) {
     return (
+      mod==="claude-opus-5-6" ||
+      mod==="claude-sonnet-5-6"||
       mod === "claude-fable-5-2" ||
       mod === "claude-haiku-5-5" ||
       mod === "claude-sonnet-5-5" ||

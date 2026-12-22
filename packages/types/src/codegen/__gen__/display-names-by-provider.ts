@@ -37,6 +37,7 @@ export const displayNameModelsByProvider = {
     "GPT-Image-2"
   ],
   gemini: [
+    "Gemini Helium",
     "Gemini 4 Neon",
     "Gemini 4 Carbon",
     "Gemini 4 Hydrogen",
@@ -85,6 +86,8 @@ export const displayNameModelsByProvider = {
     "Grok Imagine Video"
   ],
   anthropic: [
+    "Claude Opus 5.6",
+    "Claude Sonnet 5.6",
     "Claude Fable 5.2",
     "Claude Haiku 5.5",
     "Claude Sonnet 5.5",
@@ -107,7 +110,9 @@ export const displayNameModelsByProvider = {
     "Muse Spark 1.3",
     "Muse Spark 1.2",
     "Muse Spark 1.1",
-    "Muse Image 1.0"
+    "Muse Image 2.0",
+    "Muse Image 1.0",
+    "Muse Video 2.0"
   ],
   vercel: ["v0 medium", "v0 medium (legacy)"],
   mistral: [

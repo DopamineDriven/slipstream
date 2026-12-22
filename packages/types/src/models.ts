@@ -31,7 +31,7 @@ export type ImageGenModels =
   | "gemini-3.1-flash-lite-image"
   | "gemini-nano-banana-2.1"
   | "gemini-nano-banana-3"
-  | "muse-image-1.0";
+  | "muse-image-1.0" | "muse-image-2.0";
 
 export type VideoGenModels =
   | "gemini-omni-1.2-flash"
@@ -39,7 +39,7 @@ export type VideoGenModels =
   | "gemini-omni-flash-preview"
   | "grok-imagine-video"
   | "grok-imagine-video-1.5"
-  | "grok-imagine-video-1.5-lite";
+  | "grok-imagine-video-1.5-lite" | "muse-video-2.0";
 
 export type PureImageGenModelsByProvider<
   P extends "gpt" | "gemini" | "grok" | "meta",
@@ -100,7 +100,7 @@ export const providerModelImageGenApi = {
     "deep-research-preview-04-2026"
   ],
   grok: ["grok-imagine-image-2.0", "grok-imagine-image"],
-  meta: ["muse-image-1.0"]
+  meta: ["muse-image-2.0", "muse-image-1.0"]
 } as const;
 
 export const providerModelVideoGenApi = {
@@ -113,7 +113,8 @@ export const providerModelVideoGenApi = {
     "grok-imagine-video-1.5",
     "grok-imagine-video-1.5-lite",
     "grok-imagine-video"
-  ]
+  ],
+  meta: ["muse-video-2.0"]
 } as const;
 
 export const allImgSupportingProviderModels = {
@@ -144,6 +145,8 @@ export function isProvider(s: string) {
 
 export const providerModelImageGenFacilitatingApi = {
   openai: [
+    "gpt-6.3-astra-healthcare",
+    "gpt-6.3-astra",
     "gpt-6.2-sol-healthcare",
     "gpt-6.2-sol",
     "gpt-6.2-astra-healthcare",
@@ -187,7 +190,8 @@ export const providerModelImageGenFacilitatingApi = {
 
 export const videoModelSets = {
   gemini: new Set(providerModelVideoGenApi.gemini),
-  grok: new Set(providerModelVideoGenApi.grok)
+  grok: new Set(providerModelVideoGenApi.grok),
+  meta: new Set(providerModelVideoGenApi.meta)
 } as const;
 
 export const imageModelSets = {
@@ -305,12 +309,14 @@ export type GeminiVideoGenModels = VideoGenModelMap["gemini"];
 
 export type GrokVideoGenModels = VideoGenModelMap["grok"];
 
+export type MetaVideoGenModels = VideoGenModelMap["meta"];
+
 export type AllVideoGenModels = VideoGenModelMap[VideoGenProviders];
 
 export type GetVideoModelUtilRT<T = VideoGenProviders> = T extends "gemini"
   ? GeminiVideoGenModels
   : T extends "grok"
-    ? GrokVideoGenModels
+    ? GrokVideoGenModels : T extends "meta" ? MetaVideoGenModels
     : never;
 
 export type AudioGenProviders = keyof typeof modelIdsByProviderAudioGen;
@@ -782,6 +788,12 @@ export type GeminiDisplayNameUnionVideoGen =
 export type GrokDisplayNameUnionVideoGen =
   ModelDisplayNameToModelIdVideoGen<"grok">;
 
+  /**
+ * valid video gen capable meta model display names
+ */
+export type MetaDisplayNameUnionVideoGen =
+  ModelDisplayNameToModelIdVideoGen<"meta">;
+
 /**
  * valid image gen capable openai model display names
  */
@@ -892,7 +904,11 @@ export type GeminiModelIdUnionVideoGen =
  */
 export type GrokModelIdUnionVideoGen =
   ModelIdToModelDisplayNameVideoGen<"grok">;
-
+/**
+ * valid meta video models to call
+ */
+export type MetaModelIdUnionVideoGen =
+  ModelIdToModelDisplayNameVideoGen<"meta">;
 /**
  * valid sakana models to call
  */
@@ -1047,7 +1063,7 @@ export type GetModelsForProviderRTVideoGen<T extends Provider> =
         : T extends "anthropic"
           ? undefined
           : T extends "meta"
-            ? undefined
+            ? MetaModelIdUnionVideoGen
             : T extends "vercel"
               ? undefined
               : T extends "mistral"
@@ -1168,7 +1184,7 @@ export type GetDisplayNamesForProviderRTVideoGen<T extends Provider> =
         : T extends "anthropic"
           ? undefined
           : T extends "meta"
-            ? undefined
+            ? MetaDisplayNameUnionVideoGen
             : T extends "vercel"
               ? undefined
               : T extends "mistral"
@@ -1261,7 +1277,7 @@ export function getModelsForProviderAudioGen<const T extends Provider>(
 export function getModelsForProviderVideoGen<const T extends Provider>(
   provider: T
 ) {
-  if (!(provider === "gemini" || provider === "grok")) return undefined;
+  if (!(provider === "gemini" || provider === "grok" || provider ==="meta")) return undefined;
   const p = provider satisfies VideoGenProviders;
   return Object.entries(displayNameToModelIdVideoGen[p])
     .map(([t, v]) => {
@@ -1313,7 +1329,7 @@ export function getDisplayNamesForProviderImgGen<
 export function getDisplayNamesForProviderVideoGen<
   const V extends Provider = Provider
 >(provider: V) {
-  if (!(provider === "gemini" || provider === "grok")) return undefined;
+  if (!(provider === "gemini" || provider === "grok" || provider==="meta")) return undefined;
   const p = provider as VideoGenProviders;
   return Object.entries(modelIdToDisplayNameVideoGen[p])
     .map(([k, v]) => {

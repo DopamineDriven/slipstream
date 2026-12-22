@@ -1,4 +1,8 @@
-import type { GeminiVideoGenModels, GrokVideoGenModels } from "@/models.ts";
+import type {
+  GeminiVideoGenModels,
+  GrokVideoGenModels,
+  MetaVideoGenModels
+} from "@/models.ts";
 import type { Repeater, UTR, XOR } from "@/utils.ts";
 
 export namespace VideoGen {
@@ -633,6 +637,77 @@ export namespace VideoGen {
       export type ReferenceImages = Repeater<ImageContent, 1, 10>;
 
       export type ReferenceVideos = Repeater<VideoContent, 1, 3>;
+    }
+  }
+  export namespace Meta {
+    export namespace Params {
+      /**
+       * default: "720p"
+       */
+      export type Resolution = "720p";
+      /**
+       * default: "16:9"
+       */
+      export type Ratio = "9:16" | "16:9" | "4:3" | "3:4" | "1:1" | "21:9";
+      /**
+       * default: "10"; max: "30"; min: "4"
+       */
+      export type Duration =
+        | "4"
+        | "5"
+        | "6"
+        | "7"
+        | "8"
+        | "9"
+        | "10"
+        | "11"
+        | "12"
+        | "13"
+        | "14"
+        | "15"
+        | "16"
+        | "17"
+        | "18"
+        | "19"
+        | "20"
+        | "21"
+        | "22"
+        | "23"
+        | "24"
+        | "25"
+        | "26"
+        | "27"
+        | "28"
+        | "29"
+        | "30";
+
+      export type ExtensionDuration =
+      "8" | "9" | "10";
+
+      export type ReferenceImages = Repeater<
+        { image_url: string },
+        1,
+        20,
+        false
+      >;
+      export type ReferenceVideos = Repeater<{video_url: string}, 1, 5, false>;
+      export type ReferenceAudios = Repeater<{audio_url: string}, 1, 5, false>;
+
+      export type PreviousVideo = {video_url: string};
+      export type Model = MetaVideoGenModels;
+    }
+
+    export interface Input{
+      model: Params.Model;
+      prompt: string;
+      reference_images?: Params.ReferenceImages;
+      reference_audios?: Params.ReferenceAudios;
+      reference_videos?: Params.ReferenceVideos;
+      previous_video?: Params.PreviousVideo;
+      duration?: Params.Duration;
+      ratio?: Params.Ratio;
+      resolution?: Params.Resolution;
+      safety_identifier?: string;
     }
   }
 }

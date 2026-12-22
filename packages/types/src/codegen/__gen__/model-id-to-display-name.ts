@@ -37,6 +37,7 @@ export const modelIdToDisplayName = {
     "gpt-image-2": "GPT-Image-2"
   },
   gemini: {
+    "gemini-helium": "Gemini Helium",
     "gemini-4-neon": "Gemini 4 Neon",
     "gemini-4-carbon": "Gemini 4 Carbon",
     "gemini-4-hydrogen": "Gemini 4 Hydrogen",
@@ -86,6 +87,8 @@ export const modelIdToDisplayName = {
     "grok-imagine-video": "Grok Imagine Video"
   },
   anthropic: {
+    "claude-opus-5-6": "Claude Opus 5.6",
+    "claude-sonnet-5-6": "Claude Sonnet 5.6",
     "claude-fable-5-2": "Claude Fable 5.2",
     "claude-haiku-5-5": "Claude Haiku 5.5",
     "claude-sonnet-5-5": "Claude Sonnet 5.5",
@@ -108,7 +111,9 @@ export const modelIdToDisplayName = {
     "muse-spark-1.3": "Muse Spark 1.3",
     "muse-spark-1.2": "Muse Spark 1.2",
     "muse-spark-1.1": "Muse Spark 1.1",
-    "muse-image-1.0": "Muse Image 1.0"
+    "muse-image-2.0": "Muse Image 2.0",
+    "muse-image-1.0": "Muse Image 1.0",
+    "muse-video-2.0": "Muse Video 2.0"
   },
   vercel: {
     "v0-1.5-md": "v0 medium",

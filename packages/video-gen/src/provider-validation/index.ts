@@ -10,17 +10,39 @@ import { ProviderRosters } from "@slipstream/types";
 export type VideoGenCountsProps = {
   readonly firstFrame: 0 | 1;
   readonly lastFrame: 0 | 1;
-  readonly videoRefs: 0 | 1 | 2 | 3;
-  readonly audioRefs: 0 | 1 | 2 | 3;
+  readonly videoRefs: 0 | 1 | 2 | 3 | 4 | 5;
+  readonly audioRefs: 0 | 1 | 2 | 3 | 4 | 5;
   readonly imageRefs:
-    0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14;
+    | 0
+    | 1
+    | 2
+    | 3
+    | 4
+    | 5
+    | 6
+    | 7
+    | 8
+    | 9
+    | 10
+    | 11
+    | 12
+    | 13
+    | 14
+    | 15
+    | 16
+    | 17
+    | 18
+    | 19
+    | 20;
   readonly keyframes: 0 | 1 | 2 | 3 | 4;
   readonly sourceVideo: 0 | 1;
   readonly sourceImage: 0 | 1;
 };
-export type VideoGenProviders = Include<Provider, "gemini" | "grok">;
+export type VideoGenProviders = Include<Provider, "gemini" | "grok" | "meta">;
 export type AllVideoGenModels =
-  VideoGen.Google.Params.Model | VideoGen.Grok.Params.Model;
+  | VideoGen.Google.Params.Model
+  | VideoGen.Grok.Params.Model
+  | VideoGen.Meta.Params.Model;
 
 export type AllNonVideoGenModels = Exclude<AllModelsUnion, AllVideoGenModels>;
 
@@ -33,12 +55,15 @@ export type OutputAspectRatioFloatRT =
   0.5625 | 0.66667 | 0.75 | 1.0 | 1.33333 | 1.5 | 1.77778 | 2.33333 | 2.5;
 export type GeminiResolutionRange = VideoGen.Google.Params.Resolution;
 
+export type MetaResolutionRange = VideoGen.Meta.Params.Resolution;
+
 export type OutputResolutionRT =
-  GeminiResolutionRange | GrokResolutionRange | undefined;
+  GeminiResolutionRange | GrokResolutionRange | MetaResolutionRange | undefined;
 
 export type OutputAspectRatioRT =
   | VideoGen.Grok.Params.AspectRatio
   | VideoGen.Google.Params.AspectRatio
+  | VideoGen.Meta.Params.Ratio
   | undefined;
 
 export type ModelToAspectRatio<T extends AllModelsUnion> =
@@ -46,7 +71,9 @@ export type ModelToAspectRatio<T extends AllModelsUnion> =
     ? VideoGen.Grok.Params.AspectRatio
     : T extends VideoGen.Google.Params.Model
       ? VideoGen.Google.Params.AspectRatio
-      : undefined;
+      : T extends VideoGen.Meta.Params.Model
+        ? VideoGen.Meta.Params.Ratio
+        : undefined;
 
 export type ModelToResolution<
   T extends AllModelsUnion,
@@ -61,40 +88,74 @@ export type ModelToResolution<
       : T extends "grok-imagine-video"
         ? VideoGen.Grok.Params.Resolution<"grok-imagine-video", false>
         : VideoGen.Grok.Params.Resolution<"grok-imagine-video-1.5-lite", false>
-    : undefined;
+    : T extends VideoGen.Meta.Params.Model
+      ? VideoGen.Meta.Params.Resolution
+      : undefined;
 
 export type ModelToDuration<
   T extends AllModelsUnion,
   V extends VideoGen.Google.Params.Task
-> = T extends VideoGen.Grok.Params.Model
-  ? T extends "grok-imagine-video"
-    ? V extends "reference_to_video"
-      ? | VideoGen.Grok.Params.GenerateDuration<"grok-imagine-video", true>
+> = T extends VideoGen.Meta.Params.Model
+  ? V extends "extend"
+    ? 8 | 9 | 10 | undefined
+    :
+        | 4
+        | 5
+        | 6
+        | 7
+        | 8
+        | 9
+        | 10
+        | 11
+        | 12
+        | 13
+        | 14
+        | 15
+        | 16
+        | 17
+        | 18
+        | 19
+        | 20
+        | 21
+        | 22
+        | 23
+        | 24
+        | 25
+        | 26
+        | 27
+        | 28
+        | 29
+        | 30
         | undefined
-      : V extends "extend"
-        ? VideoGen.Grok.Params.DurationExtension | undefined
-        : | VideoGen.Grok.Params.GenerateDuration<"grok-imagine-video", false>
-          | undefined
-    : T extends "grok-imagine-video-1.5"
+  : T extends VideoGen.Grok.Params.Model
+    ? T extends "grok-imagine-video"
       ? V extends "reference_to_video"
-        ? | VideoGen.Grok.Params.GenerateDuration<
-              "grok-imagine-video-1.5",
-              true
-            >
+        ? | VideoGen.Grok.Params.GenerateDuration<"grok-imagine-video", true>
           | undefined
+        : V extends "extend"
+          ? VideoGen.Grok.Params.DurationExtension | undefined
+          : | VideoGen.Grok.Params.GenerateDuration<"grok-imagine-video", false>
+            | undefined
+      : T extends "grok-imagine-video-1.5"
+        ? V extends "reference_to_video"
+          ? | VideoGen.Grok.Params.GenerateDuration<
+                "grok-imagine-video-1.5",
+                true
+              >
+            | undefined
+          : | VideoGen.Grok.Params.GenerateDuration<
+                "grok-imagine-video-1.5",
+                false
+              >
+            | undefined
         : | VideoGen.Grok.Params.GenerateDuration<
-              "grok-imagine-video-1.5",
+              "grok-imagine-video-1.5-lite",
               false
             >
           | undefined
-      : | VideoGen.Grok.Params.GenerateDuration<
-            "grok-imagine-video-1.5-lite",
-            false
-          >
-        | undefined
-  : T extends VideoGen.Google.Params.Model
-    ? 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | undefined
-    : undefined;
+    : T extends VideoGen.Google.Params.Model
+      ? 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | undefined
+      : undefined;
 
 export type ModelToAspectRatioOutput<Q extends AllModelsUnion> = {
   aspect_ratio: ModelToAspectRatio<Q>;
@@ -146,18 +207,52 @@ export class VideoGenValidation extends ProviderRosters {
     );
   }
 
+  public metaVideoMimeInputValid(v: string) {
+    return v === "video/mp4" || v === "video/mov";
+  }
+  public metaAudioMimeInputValid(m: string) {
+    return m === "audio/wav" || m === "audio/mpeg";
+  }
+  public metaImageMimeInputValid(m: string) {
+    return (
+      m === "image/jpeg" ||
+      m === "image/png" ||
+      m === "image/webp" ||
+      m === "image/gif" ||
+      m === "image/x-icon"
+    );
+  }
+
+  public isMetaVideoGenModel(m: string) {
+    return this.filterForMetaVideoGenModel(m);
+  }
   public isGrokVideoGenModel(m: string) {
-    return this.filterForGrokVideoGenModel(m)
+    return this.filterForGrokVideoGenModel(m);
   }
   public isGeminiVideoGenModel(m: string) {
-    return this.filterForGeminiVideoGenModels(m)
+    return this.filterForGeminiVideoGenModels(m);
   }
 
   public isVideoGenModel(m: string) {
-    return this.isGeminiVideoGenModel(m) || this.isGrokVideoGenModel(m);
+    return (
+      this.isGeminiVideoGenModel(m) ||
+      this.isGrokVideoGenModel(m) ||
+      this.isMetaVideoGenModel(m)
+    );
   }
   public geminiValidAspectRatio(v: string) {
     return v === "16:9" || v === "9:16";
+  }
+
+  public metaValidAspectRatio(v: string) {
+    return (
+      v === "16:9" ||
+      v === "1:1" ||
+      v === "21:9" ||
+      v === "3:4" ||
+      v === "4:3" ||
+      v === "9:16"
+    );
   }
 
   public grokValidAspectRatio(v: string) {
@@ -175,11 +270,19 @@ export class VideoGenValidation extends ProviderRosters {
   }
 
   public isValidAspectRatio(v: string) {
-    return this.geminiValidAspectRatio(v) || this.grokValidAspectRatio(v);
+    return (
+      this.geminiValidAspectRatio(v) ||
+      this.grokValidAspectRatio(v) ||
+      this.metaValidAspectRatio(v)
+    );
   }
 
   public grokImagineVideoResolution(r: string) {
     return r === "480p" || r === "720p";
+  }
+
+  public metaMuseVideoResolution(r: string) {
+    return r === "720p";
   }
 
   public grokImagineVideoResolutionR2V(r: string) {
@@ -205,7 +308,8 @@ export class VideoGenValidation extends ProviderRosters {
   public isValidResolution(r: string) {
     return (
       this.geminiOmniResolution(r) ||
-      this.grokImagineVideoOneDotFiveResolution(r)
+      this.grokImagineVideoOneDotFiveResolution(r) ||
+      this.metaMuseVideoResolution(r)
     );
   }
 
@@ -292,6 +396,44 @@ export class VideoGenValidation extends ProviderRosters {
     );
   }
 
+  public metaVideoDuration(d: number) {
+    return (
+      d === 4 ||
+      d === 5 ||
+      d === 6 ||
+      d === 7 ||
+      d === 8 ||
+      d === 9 ||
+      d === 10 ||
+      d === 11 ||
+      d === 12 ||
+      d === 13 ||
+      d === 14 ||
+      d === 15 ||
+      d === 16 ||
+      d === 17 ||
+      d === 18 ||
+      d === 19 ||
+      d === 20 ||
+      d === 21 ||
+      d === 22 ||
+      d === 23 ||
+      d === 24 ||
+      d === 25 ||
+      d === 26 ||
+      d === 27 ||
+      d === 28 ||
+      d === 29 ||
+      d === 30
+    );
+  }
+
+  public metaVideoDurationExtension(d: number) {
+    return (
+     d === 8 || d === 9 || d === 10
+    );
+  }
+
   /**
    * note: number must be converted to string for omni before passing to gemini interactions api config
    */
@@ -309,23 +451,37 @@ export class VideoGenValidation extends ProviderRosters {
   }
 
   public isValidDuration(d: number) {
-    return this.geminiDuration(d) || this.grokImagineVideoOneDotFiveDuration(d);
+    return (
+      this.geminiDuration(d) ||
+      this.grokImagineVideoOneDotFiveDuration(d) ||
+      this.metaVideoDuration(d)
+    );
   }
 
   public isValidDurationR2V(d: number) {
     return (
-      this.geminiDuration(d) || this.grokImagineVideoOneDotFiveDurationR2V(d)
+      this.geminiDuration(d) ||
+      this.grokImagineVideoOneDotFiveDurationR2V(d) ||
+      this.metaVideoDuration(d)
     );
   }
 
   public isValidDurationExtension(d: number) {
-    return this.grokImagineVideoDurationExtension(d) || this.geminiDuration(d);
+    return (
+      this.grokImagineVideoDurationExtension(d) ||
+      this.geminiDuration(d) ||
+      this.metaVideoDurationExtension(d)
+    );
   }
 
   public handleDuration(m: AllModelsUnion, d?: number) {
     if (!this.isVideoGenModel(m)) return;
     if (this.isGeminiVideoGenModel(m)) {
       if (d && this.geminiDuration(d)) {
+        return d;
+      } else return 10 as const;
+    } else if (this.isMetaVideoGenModel(m)) {
+      if (d && this.metaVideoDuration(d)) {
         return d;
       } else return 10 as const;
     } else {
@@ -337,6 +493,11 @@ export class VideoGenValidation extends ProviderRosters {
   public handleDurationR2V(m: AllModelsUnion, d?: number) {
     if (!this.isVideoGenModel(m)) return;
     if (m === "grok-imagine-video-1.5-lite") return;
+    if (this.isMetaVideoGenModel(m)) {
+      if (d && this.metaVideoDuration(d)) {
+        return d;
+      } else return 10 as const;
+    }
     if (this.isGeminiVideoGenModel(m)) {
       if (d && this.geminiDuration(d)) {
         return d;
@@ -356,6 +517,11 @@ export class VideoGenValidation extends ProviderRosters {
 
   public handleDurationExtension(m: AllModelsUnion, d?: number) {
     if (!this.isVideoGenModel(m)) return;
+    if (this.isMetaVideoGenModel(m)) {
+      if (d && this.metaVideoDurationExtension(d)) {
+        return d;
+      } else return 10 as const;
+    }
     if (this.isGeminiVideoGenModel(m)) {
       if (d && this.geminiDuration(d)) {
         return d;
@@ -404,6 +570,40 @@ export class VideoGenValidation extends ProviderRosters {
 
   public isValidVoiceId(v: string) {
     return this.grokVoiceId(v);
+  }
+
+  public metaVideoReferenceImageCheck(d: number) {
+    return (
+      d === 0 ||
+      d === 1 ||
+      d === 2 ||
+      d === 3 ||
+      d === 4 ||
+      d === 5 ||
+      d === 6 ||
+      d === 7 ||
+      d === 8 ||
+      d === 9 ||
+      d === 10 ||
+      d === 11 ||
+      d === 12 ||
+      d === 13 ||
+      d === 14 ||
+      d === 15 ||
+      d === 16 ||
+      d === 17 ||
+      d === 18 ||
+      d === 19 ||
+      d === 20
+    );
+  }
+
+  public metaVideoReferenceAudioCheck(d: number) {
+    return d === 0 || d === 1 || d === 2 || d === 3 || d === 4 || d === 5;
+  }
+
+  public metaVideoReferenceVideoCheck(d: number) {
+    return d === 0 || d === 1 || d === 2 || d === 3 || d === 4 || d === 5;
   }
 
   public grokImagineVideoOneDotFiveReferenceImageCheck(d: number) {
@@ -457,6 +657,14 @@ export class VideoGenValidation extends ProviderRosters {
 
   public handleReferenceImageCount(model: AllModelsUnion, n?: number) {
     if (!this.isVideoGenModel(model)) return;
+    if (this.isMetaVideoGenModel(model)) {
+      if (n && this.metaVideoReferenceImageCheck(n)) {
+        if (n === 0) return;
+        else return n;
+      } else {
+        return;
+      }
+    }
     if (this.isGeminiVideoGenModel(model)) {
       if (n && this.geminiReferenceImageCheck(n)) {
         if (n === 0) return;
@@ -495,6 +703,14 @@ export class VideoGenValidation extends ProviderRosters {
 
   public handleReferenceVideoCount(m: AllModelsUnion, n?: number) {
     if (!this.isVideoGenModel(m)) return;
+    if (this.isMetaVideoGenModel(m)) {
+      if (n && this.metaVideoReferenceVideoCheck(n)) {
+        if (n === 0) return;
+        else return n;
+      } else {
+        return;
+      }
+    }
     if (this.isGrokVideoGenModel(m)) {
       if (m === "grok-imagine-video") {
         if (n && this.grokImagineVideoReferenceVideoCheck(n)) {
@@ -533,6 +749,12 @@ export class VideoGenValidation extends ProviderRosters {
   }
 
   public handleReferenceAudiosCount(m: AllModelsUnion, n?: number) {
+    if (this.isMetaVideoGenModel(m)) {
+      if (n && this.metaVideoReferenceAudioCheck(n)) {
+        if (n === 0) return;
+        else return n;
+      } else return;
+    }
     if (m !== "grok-imagine-video-1.5") return;
     if (n && this.grokImagineVideoOneDotFiveAudioReferenceCheck(n)) {
       if (n === 0) return;
@@ -542,6 +764,11 @@ export class VideoGenValidation extends ProviderRosters {
 
   public handleAspectRatio(m: AllModelsUnion, ar?: string) {
     if (!this.isVideoGenModel(m)) return;
+    if (this.isMetaVideoGenModel(m)) {
+      if (ar && this.metaValidAspectRatio(ar)) {
+        return ar;
+      } else return "16:9" as const;
+    }
     if (this.isGrokVideoGenModel(m)) {
       if (ar && this.grokValidAspectRatio(ar)) {
         return ar;
@@ -555,6 +782,7 @@ export class VideoGenValidation extends ProviderRosters {
 
   public handleResolution(m: AllModelsUnion, r?: string) {
     if (!this.isVideoGenModel(m)) return;
+    if (this.isMetaVideoGenModel(m)) return "720p" as const;
     if (this.isGeminiVideoGenModel(m)) {
       if (r && this.geminiOmniResolution(r)) {
         return r;
@@ -574,6 +802,7 @@ export class VideoGenValidation extends ProviderRosters {
 
   public handleResolutionR2V(m: AllModelsUnion, r?: string) {
     if (!this.isVideoGenModel(m)) return;
+    if (this.isMetaVideoGenModel(m)) return "720p" as const;
     if (m === "grok-imagine-video-1.5-lite") return;
     if (this.isGeminiVideoGenModel(m)) {
       if (r && this.geminiOmniResolution(r)) {
@@ -594,6 +823,7 @@ export class VideoGenValidation extends ProviderRosters {
 
   public handleResolutionExtension(m: AllModelsUnion, r?: string) {
     if (!this.isVideoGenModel(m)) return;
+    if (this.isMetaVideoGenModel(m)) return "720p" as const;
     if (this.isGeminiVideoGenModel(m)) {
       if (r && this.geminiOmniResolution(r)) {
         return r;
@@ -761,7 +991,11 @@ export class VideoGenValidation extends ProviderRosters {
     return { isEdit, isR2V, isExtension, isI2V, isT2V, isConsistent } as const;
   }
   public providerHelper(provider?: Provider) {
-    return provider && provider === "gemini" ? "gemini" : "grok";
+    return provider === "gemini"
+      ? "gemini"
+      : provider === "meta"
+        ? "meta"
+        : "grok";
   }
   public modelHelper(
     provider: Provider,
@@ -774,9 +1008,11 @@ export class VideoGenValidation extends ProviderRosters {
       ? model
       : p === "gemini"
         ? "gemini-omni-1.1-flash"
-        : isEdit || isExtension
-          ? "grok-imagine-video"
-          : "grok-imagine-video-1.5";
+        : p === "meta"
+          ? "muse-video-2.0"
+          : isEdit || isExtension
+            ? "grok-imagine-video"
+            : "grok-imagine-video-1.5";
   }
   public videoGenJobHelper(
     p?: Provider,
@@ -826,7 +1062,36 @@ export class VideoGenValidation extends ProviderRosters {
       this.videoGenJobHelper(p, m, data);
 
     let durRequested:
-      | VideoGen.Grok.Params.GenerateDuration<"grok-imagine-video-1.5", false>
+      | 1
+      | 2
+      | 3
+      | 4
+      | 5
+      | 6
+      | 7
+      | 8
+      | 9
+      | 10
+      | 11
+      | 12
+      | 13
+      | 14
+      | 15
+      | 16
+      | 17
+      | 18
+      | 19
+      | 20
+      | 21
+      | 22
+      | 23
+      | 24
+      | 25
+      | 26
+      | 27
+      | 28
+      | 29
+      | 30
       | undefined;
 
     if (
@@ -847,7 +1112,9 @@ export class VideoGenValidation extends ProviderRosters {
       }
     } else {
       if (isR2V) {
-        if (
+        if (this.isMetaVideoGenModel(model)) {
+          durRequested = 10;
+        } else if (
           model === "grok-imagine-video-1.5" &&
           counts.videoRefs === 0 &&
           counts.sourceVideo === 0
@@ -875,7 +1142,8 @@ export class VideoGenValidation extends ProviderRosters {
       } else if (isExtension) {
         if (
           model === "grok-imagine-video" ||
-          this.isGeminiVideoGenModel(model)
+          this.isGeminiVideoGenModel(model) ||
+          this.isMetaVideoGenModel(model)
         ) {
           durRequested = 10;
         } else {
@@ -884,7 +1152,10 @@ export class VideoGenValidation extends ProviderRosters {
       } else if (isT2V || isI2V) {
         if (this.isGrokVideoGenModel(model)) {
           durRequested = 15;
-        } else if (this.isGeminiVideoGenModel(model)) {
+        } else if (
+          this.isGeminiVideoGenModel(model) ||
+          this.isMetaVideoGenModel(model)
+        ) {
           durRequested = 10;
         } else {
           durRequested = undefined;
@@ -909,6 +1180,12 @@ export class VideoGenValidation extends ProviderRosters {
     ) {
       if (this.isGeminiVideoGenModel(model)) {
         if (this.geminiValidAspectRatio(vidFields.aspectRatio)) {
+          requestedAspectRatio = this.arToFloat[vidFields.aspectRatio];
+        } else {
+          requestedAspectRatio = this.arToFloat["16:9"];
+        }
+      } else if (this.isMetaVideoGenModel(model)) {
+        if (this.metaValidAspectRatio(vidFields.aspectRatio)) {
           requestedAspectRatio = this.arToFloat[vidFields.aspectRatio];
         } else {
           requestedAspectRatio = this.arToFloat["16:9"];
@@ -939,7 +1216,12 @@ export class VideoGenValidation extends ProviderRosters {
 
     let requestedResolution: OutputResolutionRT;
 
-    if (vidFields?.resolution && this.isValidResolution(vidFields.resolution)) {
+    if (this.isMetaVideoGenModel(model)) {
+      requestedResolution = "720p";
+    } else if (
+      vidFields?.resolution &&
+      this.isValidResolution(vidFields.resolution)
+    ) {
       if (isR2V) {
         if (
           model === "grok-imagine-video-1.5" ||

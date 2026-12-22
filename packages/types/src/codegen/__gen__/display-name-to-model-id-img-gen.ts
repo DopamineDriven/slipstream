@@ -53,6 +53,7 @@ export const displayNameToModelIdImgGen = {
     "Grok Imagine Image": "grok-imagine-image"
   },
   meta: {
+    "Muse Image 2.0": "muse-image-2.0",
     "Muse Image 1.0": "muse-image-1.0"
   }
 } as const;

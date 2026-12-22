@@ -25,7 +25,8 @@ export class ModelServiceVideo extends ModelServiceImage {
   public get providerModelVideoApi() {
     return {
       gemini: this.videoGemini,
-      grok: this.videoGrok
+      grok: this.videoGrok,
+      meta: this.videoPureMeta
     } as const;
   }
 }
@@ -378,6 +379,18 @@ export class ModelServiceMapper extends ModelServiceFetch {
             }
             return helper;
           }
+          case "meta": {
+            const helper = Array.of<[string, string]>();
+            for (const model of models) {
+              const name = this.toMetaDisplayName(model);
+              if (modelKeys === true) {
+                helper.push([model, name]);
+              } else {
+                helper.push([name, model]);
+              }
+            }
+            return helper;
+          }
           case "grok":
           default: {
             const helper = Array.of<[string, string]>();
@@ -651,7 +664,8 @@ export class ModelServiceDisplayNameModelId extends ModelServiceMapper {
     );
     const gemini = mapper[0];
     const grok = mapper[1];
-    if (!gemini || !grok)
+    const meta = mapper[2];
+    if (!gemini || !grok || !meta)
       throw new Error("empty data in displayNameModelIdGen");
 
     if (typeof arrayOnly !== "undefined") {
@@ -659,31 +673,36 @@ export class ModelServiceDisplayNameModelId extends ModelServiceMapper {
         if (target === "keys=display-name") {
           return {
             gemini: gemini.map(([keys, _v]) => keys),
-            grok: grok.map(([keys, _v]) => keys)
+            grok: grok.map(([keys, _v]) => keys),
+            meta: meta.map(([keys, _id]) => keys)
           };
         } else {
           return {
             gemini: gemini.map(([_, vals]) => vals),
-            grok: grok.map(([_, vals]) => vals)
+            grok: grok.map(([_, vals]) => vals),
+            meta: meta.map(([_, vals]) => vals)
           };
         }
       } else {
         if (target === "keys=display-name") {
           return {
             gemini: gemini.map(([_, vals]) => vals),
-            grok: grok.map(([_, vals]) => vals)
+            grok: grok.map(([_, vals]) => vals),
+            meta: meta.map(([_, vals]) => vals)
           };
         } else {
           return {
             gemini: gemini.map(([keys, _v]) => keys),
-            grok: grok.map(([keys, _v]) => keys)
+            grok: grok.map(([keys, _v]) => keys),
+            meta: meta.map(([keys, _id]) => keys)
           };
         }
       }
     }
     return {
       gemini: Object.fromEntries(gemini),
-      grok: Object.fromEntries(grok)
+      grok: Object.fromEntries(grok),
+      meta: Object.fromEntries(meta)
     };
   }
 

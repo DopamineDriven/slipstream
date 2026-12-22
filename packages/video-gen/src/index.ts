@@ -4,6 +4,7 @@ export type {
   AllVideoGenModels,
   GeminiResolutionRange,
   GrokResolutionRange,
+  MetaResolutionRange,
   ModelToAspectRatio,
   ModelToAspectRatioOutput,
   ModelToDuration,
