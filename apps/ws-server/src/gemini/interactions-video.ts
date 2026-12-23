@@ -711,9 +711,19 @@ export class GeminiInteractionsVideoService extends GeminiInteractionsService {
         persistingFrame
       );
 
-      // there is no video block type: the clip is the attachment and the job
-      // row. The turn's blocks are the THINKING blocks, then omni's own TEXT
-      // when it wrote any; a turn with no text is the clip alone
+      // the clip joins the block system the way an image does: one closed
+      // VIDEO_GEN block after the THINKING blocks and omni's own TEXT. It
+      // carries no url here; the persist reads the clip's url and size from
+      // videoGenFields and ties the clip and its poster to the block
+      trackedBlocks.push({
+        type: "VIDEO_GEN",
+        genMode: "JOB",
+        content: "",
+        durationMs: 0,
+        ordinal: trackedBlocks.length,
+        conversationId
+      } satisfies ChatChunkAndResBlock);
+
       const d = await this.prisma.handleAiChatResponse({
         chunk: modelText,
         conversationId,

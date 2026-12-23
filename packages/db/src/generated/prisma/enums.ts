@@ -405,10 +405,20 @@ export const MessageBlockType = {
   ENCRYPTED_THINKING: 'ENCRYPTED_THINKING',
   THINKING: 'THINKING',
   TEXT: 'TEXT',
-  IMAGE_GEN: 'IMAGE_GEN'
+  IMAGE_GEN: 'IMAGE_GEN',
+  AUDIO_GEN: 'AUDIO_GEN',
+  VIDEO_GEN: 'VIDEO_GEN'
 } as const
 
 export type MessageBlockType = (typeof MessageBlockType)[keyof typeof MessageBlockType]
+
+
+export const MessageBlockGenMode = {
+  JOB: 'JOB',
+  INLINE: 'INLINE'
+} as const
+
+export type MessageBlockGenMode = (typeof MessageBlockGenMode)[keyof typeof MessageBlockGenMode]
 
 
 export const PosterPurpose = {

@@ -1009,6 +1009,7 @@ export class OpenAIResponsesImgGenService extends OpenAIGPTImageService {
           // revised prompt is its content, the paint facts ride with it
           roundTrack.push({
             type: "IMAGE_GEN",
+            genMode: "JOB",
             content: finalImgObj.revised_prompt ?? "",
             durationMs: 0,
             ordinal: nextOrdinal,

@@ -1,6 +1,6 @@
 import { Fs } from "@d0paminedriven/fs";
 import * as dotenv from "dotenv";
-import { ProviderStoreDocumentSingleton } from "@slipstream/types";
+import type { ProviderStoreDocumentSingleton } from "@slipstream/types";
 
 dotenv.config({ quiet: true });
 

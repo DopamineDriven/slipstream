@@ -60,9 +60,14 @@ export function AttachmentPreviewComponent({
           metaType = meta.type;
         } else if (attachment.mime.startsWith("image/")) {
           metaType = "IMAGE";
+        } else if (attachment.mime.startsWith("audio/")) {
+          metaType="AUDIO";
+        }  else if (attachment.mime.startsWith("video/")) {
+          metaType="VIDEO";
         } else {
           metaType = "DOCUMENT";
         }
+
 
         // Prepare doc quick facts (format/pages/words/encoding)
         let docFormat: string | null = null;
@@ -70,7 +75,7 @@ export function AttachmentPreviewComponent({
         let docWordCount: number | null = null;
         let docEncoding: string | null = null;
         if (metaType === "DOCUMENT") {
-          if (meta?.type === "DOCUMENT") {
+          if (meta?.type === "DOCUMENT" && meta.specs.facts.type ==="document") {
             docFormat = meta.ext.toUpperCase();
             docPageCount = meta.facts.pageCount;
             docWordCount = meta.facts.wordCount;
@@ -78,6 +83,7 @@ export function AttachmentPreviewComponent({
               meta.detail.type === "text"
                 ? meta.detail.detail.encoding.toUpperCase()
                 : null;
+                
           } else {
             const m = attachment.mime;
             if (m === "application/pdf") docFormat = "PDF";

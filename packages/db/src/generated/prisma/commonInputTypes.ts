@@ -959,6 +959,13 @@ export type EnumMessageBlockTypeFilter<$PrismaModel = never> = {
   not?: Prisma.NestedEnumMessageBlockTypeFilter<$PrismaModel> | $Enums.MessageBlockType
 }
 
+export type EnumMessageBlockGenModeNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.MessageBlockGenMode | Prisma.EnumMessageBlockGenModeFieldRefInput<$PrismaModel> | null
+  in?: $Enums.MessageBlockGenMode[] | Prisma.ListEnumMessageBlockGenModeFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.MessageBlockGenMode[] | Prisma.ListEnumMessageBlockGenModeFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumMessageBlockGenModeNullableFilter<$PrismaModel> | $Enums.MessageBlockGenMode | null
+}
+
 export type EnumMessageBlockTypeWithAggregatesFilter<$PrismaModel = never> = {
   equals?: $Enums.MessageBlockType | Prisma.EnumMessageBlockTypeFieldRefInput<$PrismaModel>
   in?: $Enums.MessageBlockType[] | Prisma.ListEnumMessageBlockTypeFieldRefInput<$PrismaModel>
@@ -967,6 +974,16 @@ export type EnumMessageBlockTypeWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumMessageBlockTypeFilter<$PrismaModel>
   _max?: Prisma.NestedEnumMessageBlockTypeFilter<$PrismaModel>
+}
+
+export type EnumMessageBlockGenModeNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.MessageBlockGenMode | Prisma.EnumMessageBlockGenModeFieldRefInput<$PrismaModel> | null
+  in?: $Enums.MessageBlockGenMode[] | Prisma.ListEnumMessageBlockGenModeFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.MessageBlockGenMode[] | Prisma.ListEnumMessageBlockGenModeFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumMessageBlockGenModeNullableWithAggregatesFilter<$PrismaModel> | $Enums.MessageBlockGenMode | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumMessageBlockGenModeNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumMessageBlockGenModeNullableFilter<$PrismaModel>
 }
 
 export type EnumPosterPurposeFilter<$PrismaModel = never> = {
@@ -2211,6 +2228,13 @@ export type NestedEnumMessageBlockTypeFilter<$PrismaModel = never> = {
   not?: Prisma.NestedEnumMessageBlockTypeFilter<$PrismaModel> | $Enums.MessageBlockType
 }
 
+export type NestedEnumMessageBlockGenModeNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.MessageBlockGenMode | Prisma.EnumMessageBlockGenModeFieldRefInput<$PrismaModel> | null
+  in?: $Enums.MessageBlockGenMode[] | Prisma.ListEnumMessageBlockGenModeFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.MessageBlockGenMode[] | Prisma.ListEnumMessageBlockGenModeFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumMessageBlockGenModeNullableFilter<$PrismaModel> | $Enums.MessageBlockGenMode | null
+}
+
 export type NestedEnumMessageBlockTypeWithAggregatesFilter<$PrismaModel = never> = {
   equals?: $Enums.MessageBlockType | Prisma.EnumMessageBlockTypeFieldRefInput<$PrismaModel>
   in?: $Enums.MessageBlockType[] | Prisma.ListEnumMessageBlockTypeFieldRefInput<$PrismaModel>
@@ -2219,6 +2243,16 @@ export type NestedEnumMessageBlockTypeWithAggregatesFilter<$PrismaModel = never>
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumMessageBlockTypeFilter<$PrismaModel>
   _max?: Prisma.NestedEnumMessageBlockTypeFilter<$PrismaModel>
+}
+
+export type NestedEnumMessageBlockGenModeNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.MessageBlockGenMode | Prisma.EnumMessageBlockGenModeFieldRefInput<$PrismaModel> | null
+  in?: $Enums.MessageBlockGenMode[] | Prisma.ListEnumMessageBlockGenModeFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.MessageBlockGenMode[] | Prisma.ListEnumMessageBlockGenModeFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumMessageBlockGenModeNullableWithAggregatesFilter<$PrismaModel> | $Enums.MessageBlockGenMode | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumMessageBlockGenModeNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumMessageBlockGenModeNullableFilter<$PrismaModel>
 }
 
 export type NestedEnumPosterPurposeFilter<$PrismaModel = never> = {

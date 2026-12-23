@@ -1,7 +1,7 @@
-import { ReadableStreamReadResult } from "stream/web";
-import type { ImageSpecs } from "@d0paminedriven/metadata";
+import type { ReadableStreamReadResult } from "stream/web";
+import type { ImageSpecs } from "@d0paminedriven/fs";
 import { Fs } from "@d0paminedriven/fs";
-import { ImgMetadataExtractor } from "@d0paminedriven/metadata";
+import { ImgMetadataExtractor } from "@d0paminedriven/fs";
 
 const res = {
   data: [

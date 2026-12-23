@@ -175,6 +175,10 @@ export class GeminiInteractionsService extends GeminiWorkupService {
         const model = msg.model ?? "unknown";
         const modelIdentifier = `[${msg.provider.toLowerCase()}/${model}]`;
 
+        // blocks whose image, track or clip went out as the real thing: their
+        // link is not sent too
+        const blocksSentAsMedia = new Set<string>();
+
         // Handle AI-generated attachments if they exist
         if (
           msg.attachments &&
@@ -182,7 +186,16 @@ export class GeminiInteractionsService extends GeminiWorkupService {
           msg.senderType === "AI"
         ) {
           for (const attachment of msg.attachments) {
-            if (attachment.messageBlock) continue;
+            // an attachment tied to a block goes out through its block, as a
+            // link. The exception is media another model generated, while the
+            // context is fresh: Gemini is given the image, track or clip itself
+            const tiedBlock = attachment.messageBlock;
+            if (
+              tiedBlock &&
+              !(isFreshContext && attachment.origin === "GENERATED")
+            ) {
+              continue;
+            }
             try {
               // AI-generated assets should have these fields populated
               const { cdnUrl, mime, channels, sampleRate } =
@@ -202,6 +215,9 @@ export class GeminiInteractionsService extends GeminiWorkupService {
                       resolution: "ultra_high",
                       mime_type: mimeType
                     } as const);
+                    // recorded only once the upload held: a failed one leaves
+                    // the block's link to go out below
+                    if (tiedBlock) blocksSentAsMedia.add(tiedBlock.id);
                   } else {
                     textParts.push(`![${modelIdentifier}, ${mime}](${cdnUrl})`);
                   }
@@ -236,6 +252,7 @@ export class GeminiInteractionsService extends GeminiWorkupService {
                       uri: fileUri,
                       sample_rate: sampleRate
                     });
+                    if (tiedBlock) blocksSentAsMedia.add(tiedBlock.id);
                   } else {
                     textParts.push(`[${modelIdentifier}, ${mime}](${cdnUrl})`);
                   }
@@ -253,6 +270,7 @@ export class GeminiInteractionsService extends GeminiWorkupService {
                       mime_type: mimeType,
                       uri: fileUri
                     });
+                    if (tiedBlock) blocksSentAsMedia.add(tiedBlock.id);
                   } else {
                     textParts.push(`[${modelIdentifier}, ${mime}](${cdnUrl})`);
                   }
@@ -279,8 +297,24 @@ export class GeminiInteractionsService extends GeminiWorkupService {
               block.width &&
               block.height
             ) {
+              if (blocksSentAsMedia.has(block.id)) {
+                // the image is already in this turn; its caption still reads
+                if (block.content.length > 0) blockAgg.push(block.content);
+              } else {
+                blockAgg.push(
+                  `![[${msg.provider}/${msg.model}]-${block.width}x${block.height}](${block.cdnUrl})\n\n${block.content}`
+                );
+              }
+            }
+            // a clip or track goes out through its block, the way an image
+            // does, unless the real thing is already in this turn
+            if (
+              (block.type === "VIDEO_GEN" || block.type === "AUDIO_GEN") &&
+              block.cdnUrl &&
+              !blocksSentAsMedia.has(block.id)
+            ) {
               blockAgg.push(
-                `![[${msg.provider}/${msg.model}]-${block.width}x${block.height}](${block.cdnUrl})\n\n${block.content}`
+                `[[${msg.provider}/${msg.model}]-${block.type === "VIDEO_GEN" ? "video" : "audio"}](${block.cdnUrl})`
               );
             }
           }

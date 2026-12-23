@@ -17,8 +17,12 @@ export interface GrokActiveMessageBlock {
   content: string;
   itemIds: string[];
   startedAt: number;
-  // an open block is never IMAGE_GEN — the image block is pushed closed
-  type: Exclude<$Enums.MessageBlockType, "IMAGE_GEN">;
+  // an open block is never a generation block: the wait before an output is
+  // reasoning, so the output's block is pushed closed
+  type: Exclude<
+    $Enums.MessageBlockType,
+    "IMAGE_GEN" | "VIDEO_GEN" | "AUDIO_GEN"
+  >;
   inlineImageData?: BlockImgData;
 }
 export type BlockImgData = {

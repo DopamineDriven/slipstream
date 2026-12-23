@@ -219,7 +219,7 @@ after(async () => {
 // ══════════════════════════════════════════════════════════════════════════════
 // Suite 1: pdfdown extraction + offset cache (real PDF)
 // ══════════════════════════════════════════════════════════════════════════════
-/* oxlint-disable */
+
 describe("pdfdown extraction + offset cache (Geminastics-Pt-I)", () => {
   const store = new StoreWorkupHarness();
   const attId = "att-geminastics-pt-i";

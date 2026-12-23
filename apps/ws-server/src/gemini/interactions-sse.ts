@@ -321,6 +321,7 @@ export class GeminiInteractionsSseService extends GeminiInteractionsVideoService
       durationMs: number;
       ordinal: number;
       conversationId: string;
+      genMode?: $Enums.MessageBlockGenMode;
     }>();
 
     let roundInput = Array.of<Interactions.Step>(...params.input);
@@ -1127,6 +1128,20 @@ export class GeminiInteractionsSseService extends GeminiInteractionsVideoService
         size: audioBuffer.byteLength,
         audio: audioFinal
       } as const satisfies AIChatResponseAudioGenFields;
+
+      // the track joins the block system the way an image does: one closed
+      // AUDIO_GEN block after the lyric sheet. It carries no url here; the
+      // persist reads the track's url from audioGenFields and ties the track
+      // to the block
+      roundTrack.push({
+        type: "AUDIO_GEN",
+        genMode: "JOB",
+        content: "",
+        durationMs: 0,
+        ordinal: nextOrdinal,
+        conversationId
+      });
+      nextOrdinal += 1;
 
       ws.send(
         JSON.stringify({

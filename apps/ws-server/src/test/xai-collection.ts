@@ -3,7 +3,7 @@ import { join, resolve } from "path";
 import type { ExtractService } from "@/extract/index.ts";
 import type { PrismaService } from "@/prisma/index.ts";
 import { Fs } from "@d0paminedriven/fs";
-import { Extract } from "@d0paminedriven/metadata";
+import { Extract } from "@d0paminedriven/fs";
 import * as dotenv from "dotenv";
 import { python } from "pythonia";
 import type { $Enums } from "@slipstream/db/node/generated/client";
@@ -33,12 +33,6 @@ interface XAIReturnedDocMetadata {
 export class GrokFileCollectionService {
   protected fs: Fs;
 
-  private assetCache = new Map<
-    string,
-    { fileUri: string; expiresAt: Date; databaseId: string }
-  >();
-  private fileRegistry = new Map<string, XAIReturnedDocMetadata>();
-  private lastRegistrySync: Date | null = null;
   protected extract: ExtractService;
 
   constructor(

@@ -2,8 +2,15 @@ enum MessageBlockType {
   ENCRYPTED_THINKING
   THINKING
   TEXT
-  /// a spontaneous image_generation tool call, no ImageGenJob bound
   IMAGE_GEN
+  AUDIO_GEN
+  VIDEO_GEN
+}
+
+enum MessageBlockGenMode {
+  JOB
+  /// Spontaneous
+  INLINE
 }
 
 model MessageBlock {
@@ -16,10 +23,11 @@ model MessageBlock {
   durationMs     Float              @default(0)
 
   /// type="IMAGE_GEN" only where InlineImageGenOutput.kind="FINAL"
-  cdnUrl String?
-  width  Float?
-  height Float?
-
+  cdnUrl    String?
+  posterCdnUrl String?
+  width     Float?
+  height    Float?
+  genMode   MessageBlockGenMode?
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
   message   Message  @relation("MessageBlocks", fields: [messageId], references: [id], onDelete: Cascade)
