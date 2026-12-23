@@ -1,4 +1,4 @@
-import { FileErrorRT, UploadFileRT } from "@/xai/types.ts";
+import type { FileErrorRT, UploadFileRT } from "@/xai/types.ts";
 import { Fs } from "@d0paminedriven/fs";
 import * as dotenv from "dotenv";
 

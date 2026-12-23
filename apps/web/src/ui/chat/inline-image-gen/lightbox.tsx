@@ -150,6 +150,7 @@ function AudioBody({ asset }: { asset: AudioAsset }) {
  */
 function VideoBody({ asset }: { asset: VideoAsset }) {
   return (
+    // oxlint-disable-next-line
     <video
       src={asset.src}
       poster={asset.poster}

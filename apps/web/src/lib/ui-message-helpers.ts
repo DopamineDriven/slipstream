@@ -31,8 +31,10 @@ export function toMessageBlocks(
       type: block.type,
       durationMs: block.durationMs,
       cdnUrl: block.inlineImageData?.cdnUrl ?? null,
+      posterCdnUrl: null,
       width: block.inlineImageData?.width ?? null,
       height: block.inlineImageData?.height ?? null,
+      genMode: block.genMode ?? null,
       createdAt: now,
       updatedAt: now
     } satisfies MessageBlockSingleton<true>;

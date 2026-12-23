@@ -49,8 +49,10 @@ export type MessageBlockMinAggregateOutputType = {
   type: $Enums.MessageBlockType | null
   durationMs: number | null
   cdnUrl: string | null
+  posterCdnUrl: string | null
   width: number | null
   height: number | null
+  genMode: $Enums.MessageBlockGenMode | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -64,8 +66,10 @@ export type MessageBlockMaxAggregateOutputType = {
   type: $Enums.MessageBlockType | null
   durationMs: number | null
   cdnUrl: string | null
+  posterCdnUrl: string | null
   width: number | null
   height: number | null
+  genMode: $Enums.MessageBlockGenMode | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -79,8 +83,10 @@ export type MessageBlockCountAggregateOutputType = {
   type: number
   durationMs: number
   cdnUrl: number
+  posterCdnUrl: number
   width: number
   height: number
+  genMode: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -110,8 +116,10 @@ export type MessageBlockMinAggregateInputType = {
   type?: true
   durationMs?: true
   cdnUrl?: true
+  posterCdnUrl?: true
   width?: true
   height?: true
+  genMode?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -125,8 +133,10 @@ export type MessageBlockMaxAggregateInputType = {
   type?: true
   durationMs?: true
   cdnUrl?: true
+  posterCdnUrl?: true
   width?: true
   height?: true
+  genMode?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -140,8 +150,10 @@ export type MessageBlockCountAggregateInputType = {
   type?: true
   durationMs?: true
   cdnUrl?: true
+  posterCdnUrl?: true
   width?: true
   height?: true
+  genMode?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -242,8 +254,10 @@ export type MessageBlockGroupByOutputType = {
   type: $Enums.MessageBlockType
   durationMs: number
   cdnUrl: string | null
+  posterCdnUrl: string | null
   width: number | null
   height: number | null
+  genMode: $Enums.MessageBlockGenMode | null
   createdAt: Date
   updatedAt: Date
   _count: MessageBlockCountAggregateOutputType | null
@@ -280,8 +294,10 @@ export type MessageBlockWhereInput = {
   type?: Prisma.EnumMessageBlockTypeFilter<"MessageBlock"> | $Enums.MessageBlockType
   durationMs?: Prisma.FloatFilter<"MessageBlock"> | number
   cdnUrl?: Prisma.StringNullableFilter<"MessageBlock"> | string | null
+  posterCdnUrl?: Prisma.StringNullableFilter<"MessageBlock"> | string | null
   width?: Prisma.FloatNullableFilter<"MessageBlock"> | number | null
   height?: Prisma.FloatNullableFilter<"MessageBlock"> | number | null
+  genMode?: Prisma.EnumMessageBlockGenModeNullableFilter<"MessageBlock"> | $Enums.MessageBlockGenMode | null
   createdAt?: Prisma.DateTimeFilter<"MessageBlock"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"MessageBlock"> | Date | string
   message?: Prisma.XOR<Prisma.MessageScalarRelationFilter, Prisma.MessageWhereInput>
@@ -297,8 +313,10 @@ export type MessageBlockOrderByWithRelationInput = {
   type?: Prisma.SortOrder
   durationMs?: Prisma.SortOrder
   cdnUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  posterCdnUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   width?: Prisma.SortOrderInput | Prisma.SortOrder
   height?: Prisma.SortOrderInput | Prisma.SortOrder
+  genMode?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   message?: Prisma.MessageOrderByWithRelationInput
@@ -318,8 +336,10 @@ export type MessageBlockWhereUniqueInput = Prisma.AtLeast<{
   type?: Prisma.EnumMessageBlockTypeFilter<"MessageBlock"> | $Enums.MessageBlockType
   durationMs?: Prisma.FloatFilter<"MessageBlock"> | number
   cdnUrl?: Prisma.StringNullableFilter<"MessageBlock"> | string | null
+  posterCdnUrl?: Prisma.StringNullableFilter<"MessageBlock"> | string | null
   width?: Prisma.FloatNullableFilter<"MessageBlock"> | number | null
   height?: Prisma.FloatNullableFilter<"MessageBlock"> | number | null
+  genMode?: Prisma.EnumMessageBlockGenModeNullableFilter<"MessageBlock"> | $Enums.MessageBlockGenMode | null
   createdAt?: Prisma.DateTimeFilter<"MessageBlock"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"MessageBlock"> | Date | string
   message?: Prisma.XOR<Prisma.MessageScalarRelationFilter, Prisma.MessageWhereInput>
@@ -335,8 +355,10 @@ export type MessageBlockOrderByWithAggregationInput = {
   type?: Prisma.SortOrder
   durationMs?: Prisma.SortOrder
   cdnUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  posterCdnUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   width?: Prisma.SortOrderInput | Prisma.SortOrder
   height?: Prisma.SortOrderInput | Prisma.SortOrder
+  genMode?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.MessageBlockCountOrderByAggregateInput
@@ -358,8 +380,10 @@ export type MessageBlockScalarWhereWithAggregatesInput = {
   type?: Prisma.EnumMessageBlockTypeWithAggregatesFilter<"MessageBlock"> | $Enums.MessageBlockType
   durationMs?: Prisma.FloatWithAggregatesFilter<"MessageBlock"> | number
   cdnUrl?: Prisma.StringNullableWithAggregatesFilter<"MessageBlock"> | string | null
+  posterCdnUrl?: Prisma.StringNullableWithAggregatesFilter<"MessageBlock"> | string | null
   width?: Prisma.FloatNullableWithAggregatesFilter<"MessageBlock"> | number | null
   height?: Prisma.FloatNullableWithAggregatesFilter<"MessageBlock"> | number | null
+  genMode?: Prisma.EnumMessageBlockGenModeNullableWithAggregatesFilter<"MessageBlock"> | $Enums.MessageBlockGenMode | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"MessageBlock"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"MessageBlock"> | Date | string
 }
@@ -372,8 +396,10 @@ export type MessageBlockCreateInput = {
   type: $Enums.MessageBlockType
   durationMs?: number
   cdnUrl?: string | null
+  posterCdnUrl?: string | null
   width?: number | null
   height?: number | null
+  genMode?: $Enums.MessageBlockGenMode | null
   createdAt?: Date | string
   updatedAt?: Date | string
   message: Prisma.MessageCreateNestedOneWithoutMessageBlocksInput
@@ -389,8 +415,10 @@ export type MessageBlockUncheckedCreateInput = {
   type: $Enums.MessageBlockType
   durationMs?: number
   cdnUrl?: string | null
+  posterCdnUrl?: string | null
   width?: number | null
   height?: number | null
+  genMode?: $Enums.MessageBlockGenMode | null
   createdAt?: Date | string
   updatedAt?: Date | string
   attachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutMessageBlockInput
@@ -404,8 +432,10 @@ export type MessageBlockUpdateInput = {
   type?: Prisma.EnumMessageBlockTypeFieldUpdateOperationsInput | $Enums.MessageBlockType
   durationMs?: Prisma.FloatFieldUpdateOperationsInput | number
   cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  posterCdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   width?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   height?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  genMode?: Prisma.NullableEnumMessageBlockGenModeFieldUpdateOperationsInput | $Enums.MessageBlockGenMode | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   message?: Prisma.MessageUpdateOneRequiredWithoutMessageBlocksNestedInput
@@ -421,8 +451,10 @@ export type MessageBlockUncheckedUpdateInput = {
   type?: Prisma.EnumMessageBlockTypeFieldUpdateOperationsInput | $Enums.MessageBlockType
   durationMs?: Prisma.FloatFieldUpdateOperationsInput | number
   cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  posterCdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   width?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   height?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  genMode?: Prisma.NullableEnumMessageBlockGenModeFieldUpdateOperationsInput | $Enums.MessageBlockGenMode | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   attachments?: Prisma.AttachmentUncheckedUpdateManyWithoutMessageBlockNestedInput
@@ -437,8 +469,10 @@ export type MessageBlockCreateManyInput = {
   type: $Enums.MessageBlockType
   durationMs?: number
   cdnUrl?: string | null
+  posterCdnUrl?: string | null
   width?: number | null
   height?: number | null
+  genMode?: $Enums.MessageBlockGenMode | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -451,8 +485,10 @@ export type MessageBlockUpdateManyMutationInput = {
   type?: Prisma.EnumMessageBlockTypeFieldUpdateOperationsInput | $Enums.MessageBlockType
   durationMs?: Prisma.FloatFieldUpdateOperationsInput | number
   cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  posterCdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   width?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   height?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  genMode?: Prisma.NullableEnumMessageBlockGenModeFieldUpdateOperationsInput | $Enums.MessageBlockGenMode | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -466,8 +502,10 @@ export type MessageBlockUncheckedUpdateManyInput = {
   type?: Prisma.EnumMessageBlockTypeFieldUpdateOperationsInput | $Enums.MessageBlockType
   durationMs?: Prisma.FloatFieldUpdateOperationsInput | number
   cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  posterCdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   width?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   height?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  genMode?: Prisma.NullableEnumMessageBlockGenModeFieldUpdateOperationsInput | $Enums.MessageBlockGenMode | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -501,8 +539,10 @@ export type MessageBlockCountOrderByAggregateInput = {
   type?: Prisma.SortOrder
   durationMs?: Prisma.SortOrder
   cdnUrl?: Prisma.SortOrder
+  posterCdnUrl?: Prisma.SortOrder
   width?: Prisma.SortOrder
   height?: Prisma.SortOrder
+  genMode?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -523,8 +563,10 @@ export type MessageBlockMaxOrderByAggregateInput = {
   type?: Prisma.SortOrder
   durationMs?: Prisma.SortOrder
   cdnUrl?: Prisma.SortOrder
+  posterCdnUrl?: Prisma.SortOrder
   width?: Prisma.SortOrder
   height?: Prisma.SortOrder
+  genMode?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -538,8 +580,10 @@ export type MessageBlockMinOrderByAggregateInput = {
   type?: Prisma.SortOrder
   durationMs?: Prisma.SortOrder
   cdnUrl?: Prisma.SortOrder
+  posterCdnUrl?: Prisma.SortOrder
   width?: Prisma.SortOrder
   height?: Prisma.SortOrder
+  genMode?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -613,6 +657,10 @@ export type EnumMessageBlockTypeFieldUpdateOperationsInput = {
   set?: $Enums.MessageBlockType
 }
 
+export type NullableEnumMessageBlockGenModeFieldUpdateOperationsInput = {
+  set?: $Enums.MessageBlockGenMode | null
+}
+
 export type MessageBlockCreateWithoutAttachmentsInput = {
   id?: string
   conversationId: string
@@ -621,8 +669,10 @@ export type MessageBlockCreateWithoutAttachmentsInput = {
   type: $Enums.MessageBlockType
   durationMs?: number
   cdnUrl?: string | null
+  posterCdnUrl?: string | null
   width?: number | null
   height?: number | null
+  genMode?: $Enums.MessageBlockGenMode | null
   createdAt?: Date | string
   updatedAt?: Date | string
   message: Prisma.MessageCreateNestedOneWithoutMessageBlocksInput
@@ -637,8 +687,10 @@ export type MessageBlockUncheckedCreateWithoutAttachmentsInput = {
   type: $Enums.MessageBlockType
   durationMs?: number
   cdnUrl?: string | null
+  posterCdnUrl?: string | null
   width?: number | null
   height?: number | null
+  genMode?: $Enums.MessageBlockGenMode | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -667,8 +719,10 @@ export type MessageBlockUpdateWithoutAttachmentsInput = {
   type?: Prisma.EnumMessageBlockTypeFieldUpdateOperationsInput | $Enums.MessageBlockType
   durationMs?: Prisma.FloatFieldUpdateOperationsInput | number
   cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  posterCdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   width?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   height?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  genMode?: Prisma.NullableEnumMessageBlockGenModeFieldUpdateOperationsInput | $Enums.MessageBlockGenMode | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   message?: Prisma.MessageUpdateOneRequiredWithoutMessageBlocksNestedInput
@@ -683,8 +737,10 @@ export type MessageBlockUncheckedUpdateWithoutAttachmentsInput = {
   type?: Prisma.EnumMessageBlockTypeFieldUpdateOperationsInput | $Enums.MessageBlockType
   durationMs?: Prisma.FloatFieldUpdateOperationsInput | number
   cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  posterCdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   width?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   height?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  genMode?: Prisma.NullableEnumMessageBlockGenModeFieldUpdateOperationsInput | $Enums.MessageBlockGenMode | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -697,8 +753,10 @@ export type MessageBlockCreateWithoutMessageInput = {
   type: $Enums.MessageBlockType
   durationMs?: number
   cdnUrl?: string | null
+  posterCdnUrl?: string | null
   width?: number | null
   height?: number | null
+  genMode?: $Enums.MessageBlockGenMode | null
   createdAt?: Date | string
   updatedAt?: Date | string
   attachments?: Prisma.AttachmentCreateNestedManyWithoutMessageBlockInput
@@ -712,8 +770,10 @@ export type MessageBlockUncheckedCreateWithoutMessageInput = {
   type: $Enums.MessageBlockType
   durationMs?: number
   cdnUrl?: string | null
+  posterCdnUrl?: string | null
   width?: number | null
   height?: number | null
+  genMode?: $Enums.MessageBlockGenMode | null
   createdAt?: Date | string
   updatedAt?: Date | string
   attachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutMessageBlockInput
@@ -757,8 +817,10 @@ export type MessageBlockScalarWhereInput = {
   type?: Prisma.EnumMessageBlockTypeFilter<"MessageBlock"> | $Enums.MessageBlockType
   durationMs?: Prisma.FloatFilter<"MessageBlock"> | number
   cdnUrl?: Prisma.StringNullableFilter<"MessageBlock"> | string | null
+  posterCdnUrl?: Prisma.StringNullableFilter<"MessageBlock"> | string | null
   width?: Prisma.FloatNullableFilter<"MessageBlock"> | number | null
   height?: Prisma.FloatNullableFilter<"MessageBlock"> | number | null
+  genMode?: Prisma.EnumMessageBlockGenModeNullableFilter<"MessageBlock"> | $Enums.MessageBlockGenMode | null
   createdAt?: Prisma.DateTimeFilter<"MessageBlock"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"MessageBlock"> | Date | string
 }
@@ -771,8 +833,10 @@ export type MessageBlockCreateManyMessageInput = {
   type: $Enums.MessageBlockType
   durationMs?: number
   cdnUrl?: string | null
+  posterCdnUrl?: string | null
   width?: number | null
   height?: number | null
+  genMode?: $Enums.MessageBlockGenMode | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -785,8 +849,10 @@ export type MessageBlockUpdateWithoutMessageInput = {
   type?: Prisma.EnumMessageBlockTypeFieldUpdateOperationsInput | $Enums.MessageBlockType
   durationMs?: Prisma.FloatFieldUpdateOperationsInput | number
   cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  posterCdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   width?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   height?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  genMode?: Prisma.NullableEnumMessageBlockGenModeFieldUpdateOperationsInput | $Enums.MessageBlockGenMode | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   attachments?: Prisma.AttachmentUpdateManyWithoutMessageBlockNestedInput
@@ -800,8 +866,10 @@ export type MessageBlockUncheckedUpdateWithoutMessageInput = {
   type?: Prisma.EnumMessageBlockTypeFieldUpdateOperationsInput | $Enums.MessageBlockType
   durationMs?: Prisma.FloatFieldUpdateOperationsInput | number
   cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  posterCdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   width?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   height?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  genMode?: Prisma.NullableEnumMessageBlockGenModeFieldUpdateOperationsInput | $Enums.MessageBlockGenMode | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   attachments?: Prisma.AttachmentUncheckedUpdateManyWithoutMessageBlockNestedInput
@@ -815,8 +883,10 @@ export type MessageBlockUncheckedUpdateManyWithoutMessageInput = {
   type?: Prisma.EnumMessageBlockTypeFieldUpdateOperationsInput | $Enums.MessageBlockType
   durationMs?: Prisma.FloatFieldUpdateOperationsInput | number
   cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  posterCdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   width?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   height?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  genMode?: Prisma.NullableEnumMessageBlockGenModeFieldUpdateOperationsInput | $Enums.MessageBlockGenMode | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -861,8 +931,10 @@ export type MessageBlockSelect<ExtArgs extends runtime.Types.Extensions.Internal
   type?: boolean
   durationMs?: boolean
   cdnUrl?: boolean
+  posterCdnUrl?: boolean
   width?: boolean
   height?: boolean
+  genMode?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   message?: boolean | Prisma.MessageDefaultArgs<ExtArgs>
@@ -879,8 +951,10 @@ export type MessageBlockSelectCreateManyAndReturn<ExtArgs extends runtime.Types.
   type?: boolean
   durationMs?: boolean
   cdnUrl?: boolean
+  posterCdnUrl?: boolean
   width?: boolean
   height?: boolean
+  genMode?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   message?: boolean | Prisma.MessageDefaultArgs<ExtArgs>
@@ -895,8 +969,10 @@ export type MessageBlockSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.
   type?: boolean
   durationMs?: boolean
   cdnUrl?: boolean
+  posterCdnUrl?: boolean
   width?: boolean
   height?: boolean
+  genMode?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   message?: boolean | Prisma.MessageDefaultArgs<ExtArgs>
@@ -911,13 +987,15 @@ export type MessageBlockSelectScalar = {
   type?: boolean
   durationMs?: boolean
   cdnUrl?: boolean
+  posterCdnUrl?: boolean
   width?: boolean
   height?: boolean
+  genMode?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type MessageBlockOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "conversationId" | "messageId" | "ordinal" | "content" | "type" | "durationMs" | "cdnUrl" | "width" | "height" | "createdAt" | "updatedAt", ExtArgs["result"]["messageBlock"]>
+export type MessageBlockOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "conversationId" | "messageId" | "ordinal" | "content" | "type" | "durationMs" | "cdnUrl" | "posterCdnUrl" | "width" | "height" | "genMode" | "createdAt" | "updatedAt", ExtArgs["result"]["messageBlock"]>
 export type MessageBlockInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   message?: boolean | Prisma.MessageDefaultArgs<ExtArgs>
   attachments?: boolean | Prisma.MessageBlock$attachmentsArgs<ExtArgs>
@@ -948,8 +1026,10 @@ export type $MessageBlockPayload<ExtArgs extends runtime.Types.Extensions.Intern
      * type="IMAGE_GEN" only where InlineImageGenOutput.kind="FINAL"
      */
     cdnUrl: string | null
+    posterCdnUrl: string | null
     width: number | null
     height: number | null
+    genMode: $Enums.MessageBlockGenMode | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["messageBlock"]>
@@ -1385,8 +1465,10 @@ export interface MessageBlockFieldRefs {
   readonly type: Prisma.FieldRef<"MessageBlock", 'MessageBlockType'>
   readonly durationMs: Prisma.FieldRef<"MessageBlock", 'Float'>
   readonly cdnUrl: Prisma.FieldRef<"MessageBlock", 'String'>
+  readonly posterCdnUrl: Prisma.FieldRef<"MessageBlock", 'String'>
   readonly width: Prisma.FieldRef<"MessageBlock", 'Float'>
   readonly height: Prisma.FieldRef<"MessageBlock", 'Float'>
+  readonly genMode: Prisma.FieldRef<"MessageBlock", 'MessageBlockGenMode'>
   readonly createdAt: Prisma.FieldRef<"MessageBlock", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"MessageBlock", 'DateTime'>
 }

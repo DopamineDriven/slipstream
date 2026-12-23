@@ -126,7 +126,9 @@ export class PrismaChatResponseService extends PrismaChatRequestService {
     // durations are stored exactly as the lane measured them, to the decimal:
     // both columns are Float and nothing here rounds
     const persistedThinkingDuration = data.thinkingDuration;
-    const persistedMessageBlocks = data.messageBlocks?.map(block => ({
+    const laneBlocks = data.messageBlocks ?? [];
+    const clipPosterAttBlock = data.videoGenFields?.poster?.attBlock;
+    const persistedMessageBlocks = laneBlocks.map(block => ({
       content: block.content,
       conversationId: data.conversationId,
       durationMs: block.durationMs,
@@ -134,9 +136,84 @@ export class PrismaChatResponseService extends PrismaChatRequestService {
       type: block.type,
       // IMAGE_GEN only — the FINAL frame's paint facts, copied onto the row
       cdnUrl: block.inlineImageData?.cdnUrl,
+      // VIDEO_GEN only — the poster cut from the clip; it has the clip's size
+      posterCdnUrl:
+        block.type === "VIDEO_GEN" ? clipPosterAttBlock?.cdnUrl : undefined,
       width: block.inlineImageData?.width,
-      height: block.inlineImageData?.height
+      height: block.inlineImageData?.height,
+      genMode: block.genMode
     }));
+
+    // a VIDEO_GEN or AUDIO_GEN block arrives bare from its lane: its row
+    // takes the url, and the clip's size, from the clip or track this same
+    // call carries. The url is the clip's, never the poster's
+    const clipAttBlock = data.videoGenFields?.video?.attBlock;
+    const trackAttBlock = data.audioGenFields?.audio?.attBlock;
+    for (const row of persistedMessageBlocks) {
+      if (row.type === "VIDEO_GEN" && clipAttBlock) {
+        row.cdnUrl = clipAttBlock.cdnUrl;
+        row.width = clipAttBlock.width ?? undefined;
+        row.height = clipAttBlock.height ?? undefined;
+      } else if (row.type === "AUDIO_GEN" && trackAttBlock) {
+        row.cdnUrl = trackAttBlock.cdnUrl;
+      }
+    }
+
+    // every final job image has one IMAGE_GEN block, whichever lane made it.
+    // A lane that brought the block keeps it; the rest are written here, one
+    // ordinal past the message's last block. The url is the final's, never a
+    // partial's. The attachments are tied to these blocks inside the
+    // transaction, where the image job is closed
+    const jobImageBlocks = Array.of<{ ordinal: number; cdnUrl: string }>();
+    for (const block of laneBlocks) {
+      if (
+        block.type === "IMAGE_GEN" &&
+        block.genMode === "JOB" &&
+        block.inlineImageData
+      ) {
+        jobImageBlocks.push({
+          ordinal: block.ordinal,
+          cdnUrl: block.inlineImageData.cdnUrl
+        });
+      }
+    }
+    if (data.imgGenEnabled === true && data.imgGenFields?.images) {
+      let nextBlockOrdinal = laneBlocks.reduce(
+        (max, block) => (block.ordinal >= max ? block.ordinal + 1 : max),
+        0
+      );
+      // a lane that already sends the revised prompt as text does not get it
+      // a second time as the image's caption
+      const revisedPrompt = data.imgGenFields.revisedPrompt ?? "";
+      const promptIsText = laneBlocks.some(
+        block => block.type === "TEXT" && block.content === revisedPrompt
+      );
+      for (const img of data.imgGenFields.images) {
+        if (img.kind !== "FINAL" || !img.cdnUrl) continue;
+        const cdnUrl = img.cdnUrl;
+        if (jobImageBlocks.some(block => block.cdnUrl === cdnUrl)) continue;
+        const width = img.image?.width ?? img.width;
+        const height = img.image?.height ?? img.height;
+        // history formatters send an image block only when it has both
+        // dimensions, and skip the attachment once it is tied to a block: an
+        // image with neither stays a plain attachment
+        if (!width || !height) continue;
+        persistedMessageBlocks.push({
+          content: promptIsText ? "" : revisedPrompt,
+          conversationId: data.conversationId,
+          durationMs: 0,
+          ordinal: nextBlockOrdinal,
+          type: "IMAGE_GEN",
+          cdnUrl,
+          posterCdnUrl: undefined,
+          width,
+          height,
+          genMode: "JOB"
+        });
+        jobImageBlocks.push({ ordinal: nextBlockOrdinal, cdnUrl });
+        nextBlockOrdinal += 1;
+      }
+    }
 
     const imgs = data.imgGenFields?.images?.concat(
       data.imgGenFields?.partialImages ?? []
@@ -299,11 +376,14 @@ export class PrismaChatResponseService extends PrismaChatRequestService {
     let mapPoster: AttachmentUncheckedCreateWithoutMessageInput | undefined;
     let mapVideo: AttachmentUncheckedCreateWithoutMessageInput | undefined;
     // read again inside the transaction, to tie the poster to its message
+    // and both rows to the clip's VIDEO_GEN block
     let posterAttachmentId: string | undefined = undefined;
+    let clipAttachmentId: string | undefined = undefined;
     if (clip?.attBlock && clip.video && clip.videoGenOutput && clipPoster) {
       posterAttachmentId = createId();
       const posterRowId = createId();
       const videoAttachmentId = createId();
+      clipAttachmentId = videoAttachmentId;
       const videoRowId = createId();
       mapPoster = {
         id: posterAttachmentId,
@@ -410,7 +490,7 @@ export class PrismaChatResponseService extends PrismaChatRequestService {
                       : undefined,
               ordinal,
               messageBlocks:
-                persistedMessageBlocks && persistedMessageBlocks.length > 0
+                persistedMessageBlocks.length > 0
                   ? {
                       create: persistedMessageBlocks
                     }
@@ -494,6 +574,15 @@ export class PrismaChatResponseService extends PrismaChatRequestService {
         const audioGenAttachmentId = msg?.attachments.find(
           t => t.audioGenOutput != null
         )?.id;
+        // the track is tied to the AUDIO_GEN block its lane pushed. The convo
+        // returned below was read before the tie
+        const audioBlock = msg.messageBlocks.find(v => v.type === "AUDIO_GEN");
+        if (audioBlock && audioGenAttachmentId) {
+          await t.attachment.update({
+            where: { id: audioGenAttachmentId },
+            data: { messageBlockId: audioBlock.id }
+          });
+        }
         if (jobId) {
           await t.audioGenJob.update({
             where: { id: jobId },
@@ -543,10 +632,19 @@ export class PrismaChatResponseService extends PrismaChatRequestService {
         // the poster was created before the message existed: tie it now. The
         // read above ran first, so the response lists the clip alone, which
         // is what hydration shows too (attWhere hides an image with no output)
+        // the same write ties the poster to the clip's VIDEO_GEN block, and
+        // the clip follows: one block owns both
+        const videoBlock = msg.messageBlocks.find(v => v.type === "VIDEO_GEN");
         if (posterAttachmentId) {
           await t.attachment.update({
             where: { id: posterAttachmentId },
-            data: { messageId: msg.id }
+            data: { messageId: msg.id, messageBlockId: videoBlock?.id }
+          });
+        }
+        if (videoBlock && clipAttachmentId) {
+          await t.attachment.update({
+            where: { id: clipAttachmentId },
+            data: { messageBlockId: videoBlock.id }
           });
         }
         if (jobId) {
@@ -614,6 +712,39 @@ export class PrismaChatResponseService extends PrismaChatRequestService {
             outputs
           }
         });
+
+        // each job image block takes its final by url, then that final's
+        // partials by series, so one block owns every frame of its image.
+        // A frame is tied once: where two finals share a series, its
+        // partials go to the first. The convo returned below was read before
+        // these ties
+        const tiedAttachmentIds = new Set<string>();
+        for (const jobBlock of jobImageBlocks) {
+          const savedBlock = msg.messageBlocks.find(
+            v => v.ordinal === jobBlock.ordinal
+          );
+          const finalAtt = msg.attachments.find(a =>
+            a.attBlocks.some(b => b.cdnUrl === jobBlock.cdnUrl)
+          );
+          if (!savedBlock || !finalAtt) continue;
+          const seriesId = finalAtt.imageGenOutput?.seriesId;
+          const frameIds = Array.of<string>();
+          for (const att of msg.attachments) {
+            if (tiedAttachmentIds.has(att.id)) continue;
+            if (
+              att.id === finalAtt.id ||
+              (att.imageGenOutput?.kind === "PARTIAL" &&
+                att.imageGenOutput.seriesId === seriesId)
+            ) {
+              frameIds.push(att.id);
+              tiedAttachmentIds.add(att.id);
+            }
+          }
+          await t.attachment.updateMany({
+            where: { id: { in: frameIds } },
+            data: { messageBlockId: savedBlock.id }
+          });
+        }
 
         const { messages, ...e } = persist;
         const msgs = messages.map(t => {

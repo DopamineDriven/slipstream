@@ -513,6 +513,15 @@ export class AnthropicVectorStoreWorkup extends AnthropicWorkup {
                 `![[${msg.provider}/${msg.model}]-${block.width}x${block.height}](${block.cdnUrl})\n\n${block.content}`
               );
             }
+            // a clip or track goes out through its block, the way an image does
+            if (
+              (block.type === "VIDEO_GEN" || block.type === "AUDIO_GEN") &&
+              block.cdnUrl
+            ) {
+              blockAgg.push(
+                `[[${msg.provider}/${msg.model}]-${block.type === "VIDEO_GEN" ? "video" : "audio"}](${block.cdnUrl})`
+              );
+            }
           }
         }
         if (blockAgg.length > 0) {

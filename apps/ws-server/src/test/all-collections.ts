@@ -1,4 +1,4 @@
-import { ListCollectionsResponse } from "@/xai/types.ts";
+import type { ListCollectionsResponse } from "@/xai/types.ts";
 import * as dotenv from "dotenv";
 
 dotenv.config({ quiet: true });

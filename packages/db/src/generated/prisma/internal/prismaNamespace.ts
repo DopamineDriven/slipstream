@@ -4481,8 +4481,10 @@ export const MessageBlockScalarFieldEnum = {
   type: 'type',
   durationMs: 'durationMs',
   cdnUrl: 'cdnUrl',
+  posterCdnUrl: 'posterCdnUrl',
   width: 'width',
   height: 'height',
+  genMode: 'genMode',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -5555,6 +5557,20 @@ export type EnumMessageBlockTypeFieldRefInput<$PrismaModel> = FieldRefInputType<
  * Reference to a field of type 'MessageBlockType[]'
  */
 export type ListEnumMessageBlockTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MessageBlockType[]'>
+    
+
+
+/**
+ * Reference to a field of type 'MessageBlockGenMode'
+ */
+export type EnumMessageBlockGenModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MessageBlockGenMode'>
+    
+
+
+/**
+ * Reference to a field of type 'MessageBlockGenMode[]'
+ */
+export type ListEnumMessageBlockGenModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MessageBlockGenMode[]'>
     
 
 

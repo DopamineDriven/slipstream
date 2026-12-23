@@ -149,7 +149,8 @@ export class CliRendererService extends ModelPickerService {
       (a, b) => a.ordinal - b.ordinal
     )) {
       if (block.type === "ENCRYPTED_THINKING") continue;
-      this.renderBlock(block);
+      // a saved row holds null where the wire block leaves the field out
+      this.renderBlock({ ...block, genMode: block.genMode ?? undefined });
     }
     // anything the stream never linked — the shared set makes it once each
     if (aiMsg) {

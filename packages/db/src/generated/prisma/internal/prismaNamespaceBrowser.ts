@@ -761,8 +761,10 @@ export const MessageBlockScalarFieldEnum = {
   type: 'type',
   durationMs: 'durationMs',
   cdnUrl: 'cdnUrl',
+  posterCdnUrl: 'posterCdnUrl',
   width: 'width',
   height: 'height',
+  genMode: 'genMode',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const

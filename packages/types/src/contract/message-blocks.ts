@@ -10,6 +10,7 @@ export type ChatChunkAndResMsgBlock<
   conversationId: string;
   durationMs: number;
   inlineImageData?: ChatChunkAndResInlineImageData;
+  genMode?: $Enums.MessageBlockGenMode;
 };
 
 export type ChatChunkAndResBlock<

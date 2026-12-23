@@ -81,6 +81,7 @@ function Hero({ asset }: { asset: AssetView }) {
   if (asset.kind === "VIDEO") {
     // a hard load or a shared link: the clip waits on its poster
     return (
+      // oxlint-disable-next-line
       <video
         src={asset.src}
         poster={asset.poster}

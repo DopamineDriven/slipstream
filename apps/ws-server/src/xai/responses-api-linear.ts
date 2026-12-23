@@ -452,6 +452,7 @@ export class GrokResponsesApiLinearService extends GrokImgGenService {
               durationMs: 0,
               ordinal: trackedBlocks.length,
               type: "IMAGE_GEN",
+              genMode: "INLINE",
               inlineImageData: {
                 width: img.width,
                 height: img.height,

@@ -268,6 +268,15 @@ export class CohereService {
                   `![[${msg.provider}/${msg.model}]-${x.width}x${x.height}](${x.cdnUrl})\n\n${x.content}`
                 );
               }
+              // a clip or track goes out through its block, the way an image does
+              if (
+                (x.type === "VIDEO_GEN" || x.type === "AUDIO_GEN") &&
+                x.cdnUrl
+              ) {
+                textBlocks.push(
+                  `[[${msg.provider}/${msg.model}]-${x.type === "VIDEO_GEN" ? "video" : "audio"}](${x.cdnUrl})`
+                );
+              }
             }
             textParts.push(textBlocks.join(`\n\n`));
           } else {

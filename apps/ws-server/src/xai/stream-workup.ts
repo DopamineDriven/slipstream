@@ -61,6 +61,15 @@ export class GrokStreamWorkupService extends GrokUserStoreService {
             `![[${msg.provider}/${msg.model}]-${block.width}x${block.height}](${block.cdnUrl})\n\n${block.content}`
           );
         }
+        // a clip or track goes out through its block, the way an image does
+        if (
+          (block.type === "VIDEO_GEN" || block.type === "AUDIO_GEN") &&
+          block.cdnUrl
+        ) {
+          textBlocks.push(
+            `[[${msg.provider}/${msg.model}]-${block.type === "VIDEO_GEN" ? "video" : "audio"}](${block.cdnUrl})`
+          );
+        }
       }
     }
     if (textBlocks.length > 0) {
