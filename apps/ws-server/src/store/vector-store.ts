@@ -18,11 +18,10 @@ import type {
   UserStoreSearchParams,
   UserStoreSearchResult
 } from "@/store/types.ts";
-import type { VoyageEmbeddingService } from "@/voyage/index.ts";
-import type { Voyage } from "@/voyage/types.ts";
 import { UserStoreWorkupService } from "@/store/workup.ts";
 import type { $Enums } from "@slipstream/db/node/generated/client";
 import type { AttachmentSingleton, MessageSingleton } from "@slipstream/types";
+import type { Voyage, VoyageEmbeddingService } from "@slipstream/voyage";
 
 export class UserStoreVectorService extends UserStoreWorkupService {
   constructor(

@@ -1,5 +1,4 @@
 import { tmpdir } from "node:os";
-import { resolve } from "node:path";
 import type { ExtractService } from "@/extract/index.ts";
 import type { LoggerService } from "@/logger/index.ts";
 import type {
@@ -266,7 +265,7 @@ export class PrismaUtilsService extends ModelService {
       usefulName = urlObj.pathname.replace(/\//gim, "-");
     }
     const safeFilename = usefulName;
-    const absTmpPath = resolve(tmpdir(), tmpName);
+    const absTmpPath = this.extractor.absPath([(tmpdir(), tmpName)]);
     return {
       tmpFilenamePrefix: tmpPrefix,
       tmpUniquename: tmpName,
@@ -323,7 +322,7 @@ export class PrismaUtilsService extends ModelService {
       usefulName = urlObj.pathname.replace(/\//gim, "-");
     }
     const safeFilename = usefulName;
-    const absTmpPath = resolve(tmpdir(), tmpName);
+    const absTmpPath = this.extractor.absPath([(tmpdir(), tmpName)]);
     return {
       tmpFilenamePrefix: tmpPrefix,
       tmpUniquename: tmpName,
@@ -654,7 +653,7 @@ export class PrismaUtilsService extends ModelService {
     } as const satisfies MessageInclude;
   }
 
-    public get attachmentSelectForRemoval() {
+  public get attachmentSelectForRemoval() {
     return {
       id: true,
       userId: true,
@@ -678,7 +677,6 @@ export class PrismaUtilsService extends ModelService {
       }
     } as const satisfies AttachmentSelect;
   }
-
 
   public get messageIncludeImgGen() {
     return {
@@ -755,6 +753,24 @@ export class PrismaUtilsService extends ModelService {
       }
     } as const satisfies ConversationInclude;
   }
+
+  // public get chessMatchInclude() {
+  //   return {
+  //     analyses: { include: { engineConfig: true, hintTurns: true } },
+  //     conversation: { include: this.convoInclude },
+  //     turns: { include: { hintAnalysis: { include: { hintTurns: true } } } },
+  //     players: {
+  //       include: {
+  //         engineConfig: { include: { analyses: true, searches: true } },
+  //         turns: {
+  //           include: {
+  //             attempts: { include: { blocks: { include: { attempt: true } } } }
+  //           }
+  //         }
+  //       }
+  //     }
+  //   } as const satisfies ChessMatchInclude;
+  // }
   public get attWhere() {
     return {
       OR: [

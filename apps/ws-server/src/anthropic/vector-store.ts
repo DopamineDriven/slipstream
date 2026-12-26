@@ -64,10 +64,10 @@ export class AnthropicVectorStoreWorkup extends AnthropicWorkup {
     });
   }
 
-  protected fileSearchTool(): Anthropic.Beta.BetaToolUnion {
+  protected fileSearchTool() {
     return {
       name: "file_search",
-      allowed_callers: ["direct", "code_execution_20250825"],
+      allowed_callers: ["direct", "code_execution_20260521"],
       description:
         "This tool utilizes a 'Partitioned Foraging' approach which recognizes that for the 200,000+ years that humans have existed " +
         "95%+ of it has been as foragers. Agents are trained exclusively on data aggregated/curated by humans; " +
@@ -107,13 +107,13 @@ export class AnthropicVectorStoreWorkup extends AnthropicWorkup {
         },
         required: ["query"]
       }
-    } satisfies Anthropic.Beta.BetaToolUnion;
+    } satisfies Anthropic.Beta.BetaTool;
   }
 
-  protected conversationMemorySearchTool(): Anthropic.Beta.BetaToolUnion {
+  protected conversationMemorySearchTool() {
     return {
       name: "conversation_memory_search",
-      allowed_callers: ["direct", "code_execution_20250825"],
+      allowed_callers: ["direct", "code_execution_20260521"],
       description:
         "Search the user's indexed conversation history — the same 'Partitioned Foraging' contract as file_search, " +
         "but the territory is past conversation sections instead of uploaded documents. " +
@@ -164,13 +164,13 @@ export class AnthropicVectorStoreWorkup extends AnthropicWorkup {
         },
         required: ["query"]
       }
-    } satisfies Anthropic.Beta.BetaToolUnion;
+    } satisfies Anthropic.Beta.BetaTool;
   }
 
-  protected conversationMemoryGetChunkTool(): Anthropic.Beta.BetaToolUnion {
+  protected conversationMemoryGetChunkTool() {
     return {
       name: "conversation_memory_get_chunk",
-      allowed_callers: ["direct", "code_execution_20250825"],
+      allowed_callers: ["direct", "code_execution_20260521"],
       description:
         "Fetch one indexed conversation-memory section in full: by chunk_id (from a conversation_memory_search hit), " +
         "or by conversation_id + ordinal (the section covering that 0-based message ordinal). " +
@@ -201,23 +201,23 @@ export class AnthropicVectorStoreWorkup extends AnthropicWorkup {
           }
         }
       }
-    } satisfies Anthropic.Beta.BetaToolUnion;
+    } satisfies Anthropic.Beta.BetaTool;
   }
 
-  protected termOriginTool(): Anthropic.Beta.BetaToolUnion {
+  protected termOriginTool() {
     // the canonical definition (models/tool-defs.ts) in the anthropic dialect
     const { name, description, parameters } =
       this.prisma.findTermOrigin().function;
     return {
       name,
-      allowed_callers: ["direct", "code_execution_20250825"],
+      allowed_callers: ["direct", "code_execution_20260521"],
       description,
       input_schema: {
         type: "object" as const,
         properties: parameters.properties,
         required: [...parameters.required]
       }
-    } satisfies Anthropic.Beta.BetaToolUnion;
+    } satisfies Anthropic.Beta.BetaTool;
   }
 
   protected async executeConversationMemorySearch(
@@ -249,13 +249,13 @@ export class AnthropicVectorStoreWorkup extends AnthropicWorkup {
   protected toolCatalogTool() {
     return {
       name: "tool_catalog",
-      allowed_callers: ["direct", "code_execution_20250825"],
+      allowed_callers: ["direct", "code_execution_20260521"],
       description:
         "Relational guidance for the in-house toolkit shipped with THIS request — what each tool is, " +
         "what it's best for, and how the tools pair. No input required. " +
         "Useful for orienting when tools are unfamiliar.",
       input_schema: { type: "object" as const, properties: {} }
-    } satisfies Anthropic.Beta.BetaToolUnion;
+    } satisfies Anthropic.Beta.BetaTool;
   }
 
   private webSearchTool(
@@ -266,7 +266,7 @@ export class AnthropicVectorStoreWorkup extends AnthropicWorkup {
       type: "web_search_20250305",
       name: "web_search",
       user_location
-    } as const satisfies Anthropic.Beta.BetaWebSearchTool20250305;
+    } as const satisfies Anthropic.Beta.BetaToolUnion;
   }
 
   private webFetchTool() {
@@ -279,7 +279,7 @@ export class AnthropicVectorStoreWorkup extends AnthropicWorkup {
 
   private codeExecutionTool() {
     return {
-      type: "code_execution_20250825",
+      type: "code_execution_20260521",
       name: "code_execution"
     } as const satisfies Anthropic.Beta.BetaToolUnion;
   }
@@ -287,8 +287,7 @@ export class AnthropicVectorStoreWorkup extends AnthropicWorkup {
   protected isAdvancedToolCapable(m: string) {
     return (
       this.prisma.isAnthropicAdaptiveModel(m) ||
-      m === "claude-opus-4-5-20251101" ||
-      m === "claude-sonnet-4-5-20250929"
+      m === "claude-opus-4-5-20251101"
     );
   }
 
@@ -385,6 +384,7 @@ export class AnthropicVectorStoreWorkup extends AnthropicWorkup {
     const messages = Array.of<Anthropic.Beta.BetaMessageParam>();
 
     for (const [msgIndex, msg] of msgs.entries()) {
+
       const claim = memoryView?.claim(msg.ordinal);
       if (claim) {
         if (claim.emit != null) {

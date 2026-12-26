@@ -1,10 +1,7 @@
 # syntax=docker/dockerfile:1.4
 FROM node:26-trixie-slim AS base
 
-# Python 3.13 via apt — pythonia spawns `python3` from PATH
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    python3 \
-    python3-pip \
     ca-certificates \
     openssl \
     && rm -rf /var/lib/apt/lists/*
@@ -13,8 +10,9 @@ WORKDIR /app
 
 # --- Builder ---
 FROM base AS builder
-# toolchain for node-gyp fallback if a native addon lacks a Node 26 prebuild
-RUN apt-get update && apt-get install -y --no-install-recommends build-essential \
+# toolchain for node-gyp fallback if a native addon lacks a Node 26 prebuild; node-gyp
+# runs on python3, which is in this stage only and not in the image that ships
+RUN apt-get update && apt-get install -y --no-install-recommends build-essential python3 \
     && rm -rf /var/lib/apt/lists/*
 RUN npm install -g turbo@2.11.14 pnpm@12.28.0
 COPY turbo.json pnpm-workspace.yaml package.json pnpm-lock.yaml .npmrc ./
@@ -72,15 +70,11 @@ COPY apps/ws-server/private/fonts/ /usr/local/share/fonts/private/
 RUN groupadd --system --gid 1001 wsserver && \
     useradd --system --uid 1001 --gid wsserver --create-home wsserver
 
-# install Python packages (--break-system-packages: trixie's apt Python is PEP 668 externally-managed)
-RUN python3 -m pip install --no-cache-dir --break-system-packages xai-sdk==1.4.0 voyageai==0.3.7
-
 WORKDIR /app
 COPY --from=installer --chown=1001:1001 /app .
 
 USER wsserver
 EXPOSE 4000
 ENV NODE_ENV=production
-ENV PYTHONUNBUFFERED=1
 
 CMD ["node", "apps/ws-server/dist/index.js"]

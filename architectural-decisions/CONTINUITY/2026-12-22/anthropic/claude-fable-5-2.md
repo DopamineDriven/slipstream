@@ -177,3 +177,16 @@ blocks.
     tracks and clips tied, 3 posters tied, nothing left over. Dev `exe` not run.
 - Not done: `posterCdnUrl String?` on `MessageBlock` (his migration, undecided). The include is
   unchanged by his decision: `messageBlocks` does not include its attachments.
+
+## 9. Addendum, 2026-12-23 early: audio and video blocks backfilled
+
+- `posterCdnUrl String?` is on `MessageBlock` (his migration `20261223005843_added_poster_cdn_url`,
+  applied to dev and prod by him). The save fills it for `VIDEO_GEN` blocks; the backfill's video
+  pass fills it for existing clips; the web's `toMessageBlocks` sets it to null for wire-built rows.
+- Dev `exe` ran (his word): 5 audio and 3 video blocks, 8 tracks and clips tied, 3 posters tied.
+  Verified by separate read-only queries.
+- Prod: he ran the backfill himself and reported "all done". I ran nothing against prod and did not
+  see the output.
+- Still not exercised when written: a real image, lyria or omni turn through the new save path.
+- Next in his order: chess. `architectural-decisions/chess/implementation.md` has open points that
+  need his word first.

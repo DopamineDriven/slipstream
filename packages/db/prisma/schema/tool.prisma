@@ -1,0 +1,86 @@
+enum ToolKind {
+  HMEM_SEARCH
+  HMEM_GET_CHUNK
+  USER_STORE
+  LOCAL_TOOLING
+  TERM_ORIGIN
+  WEB
+  IMAGE_GEN
+  X_SEARCH
+  CODE_EXECUTION
+}
+
+enum ToolIO {
+  INPUT
+  OUTPUT
+}
+
+enum ToolStatus {
+  IN_PROGRESS
+  COMPLETED
+  FAILED
+}
+
+enum ToolCaller {
+  DIRECT
+  PROGRAMMATIC
+}
+
+enum SearchStrategy {
+  FULLTEXT
+  SEMANTIC
+  DUAL
+}
+
+model ToolUse {
+  id               String     @id @default(cuid(2))
+  /// The TOOL_USE block it hangs from. Several uses can share one block.
+  messageBlockId   String
+  /// Zero-based place among the uses of its block.
+  ordinal          Int        @default(0)
+  /// The call, or its result.
+  side             ToolIO
+  /// Which typed table holds the call's detail. Null for a tool that has none yet.
+  toolKind         ToolKind?
+  /// The provider's id for the call: `call_id`, or the item's id for a tool the provider runs.
+  /// The INPUT row and the OUTPUT row of one call share it.
+  toolCallId       String?
+  /// Minted per provider turn attempt by the local-tool contract; the same across its rounds.
+  turnId           String?
+  round            Int
+  /// The name the model called, as it wrote it.
+  name             String
+  /// Who made the call: the model itself, or code running under code execution.
+  caller           ToolCaller @default(DIRECT)
+  /// For a programmatic call: the call id of the code execution use that made it, as the
+  /// provider gave it. A plain string, not a relation.
+  callerToolCallId String?
+  /// The code execution container this use ran in, or was called from.
+  containerId      String?
+  status           ToolStatus @default(IN_PROGRESS)
+  /// INPUT: as the model produced it. OUTPUT: as the tool returned it. Never parsed here.
+  payload          String
+  outputBytes      Int?
+  errorCode        String?
+  errorMessage     String?
+  durationMs       Float      @default(0)
+  createdAt        DateTime   @default(now())
+  updatedAt        DateTime   @updatedAt
+  messageBlock MessageBlock      @relation("ToolUseToMessageBlock", fields: [messageBlockId], references: [id], onDelete: Cascade)
+  citations    MessageCitation[] @relation("MessageCitationToToolUse")
+  hmemSearch   HmemSearchTool?
+  hmemGetChunk HmemGetChunkTool?
+  userStore    UserStoreTool?
+  local        LocalTooling?
+  termOrigin   TermOriginTool?
+  // web           WebTool?
+  // imageGen      ImageGenTool?
+  // xSearch       XSearchTool?
+  // codeExecution CodeExecutionTool?
+
+  @@unique([messageBlockId, ordinal])
+  @@index([toolCallId, side])
+  @@index([toolKind, createdAt])
+  @@index([turnId, round])
+  @@index([containerId])
+}

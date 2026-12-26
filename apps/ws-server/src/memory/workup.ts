@@ -14,7 +14,7 @@ import type {
   RenderedMemoryMessage
 } from "@/memory/types.ts";
 import type { PrismaService } from "@/prisma/index.ts";
-import type { VoyageEmbeddingService } from "@/voyage/index.ts";
+import type { VoyageEmbeddingService } from "@slipstream/voyage";
 import type { Logger as PinoLogger } from "pino";
 import type { $Enums } from "@slipstream/db/node/generated/client";
 

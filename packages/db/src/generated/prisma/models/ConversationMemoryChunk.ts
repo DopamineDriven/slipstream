@@ -578,6 +578,8 @@ export type ConversationMemoryChunkWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"ConversationMemoryChunk"> | Date | string
   messages?: Prisma.MessageListRelationFilter
   context?: Prisma.XOR<Prisma.ConversationMemoryContextScalarRelationFilter, Prisma.ConversationMemoryContextWhereInput>
+  hmemSearchResults?: Prisma.HmemSearchToolResultListRelationFilter
+  hmemGetChunks?: Prisma.HmemGetChunkToolListRelationFilter
 }
 
 export type ConversationMemoryChunkOrderByWithRelationInput = {
@@ -628,6 +630,8 @@ export type ConversationMemoryChunkOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   messages?: Prisma.MessageOrderByRelationAggregateInput
   context?: Prisma.ConversationMemoryContextOrderByWithRelationInput
+  hmemSearchResults?: Prisma.HmemSearchToolResultOrderByRelationAggregateInput
+  hmemGetChunks?: Prisma.HmemGetChunkToolOrderByRelationAggregateInput
 }
 
 export type ConversationMemoryChunkWhereUniqueInput = Prisma.AtLeast<{
@@ -683,6 +687,8 @@ export type ConversationMemoryChunkWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"ConversationMemoryChunk"> | Date | string
   messages?: Prisma.MessageListRelationFilter
   context?: Prisma.XOR<Prisma.ConversationMemoryContextScalarRelationFilter, Prisma.ConversationMemoryContextWhereInput>
+  hmemSearchResults?: Prisma.HmemSearchToolResultListRelationFilter
+  hmemGetChunks?: Prisma.HmemGetChunkToolListRelationFilter
 }, "id" | "provenanceId" | "conversationId_ordinalStart_ordinalEndExclusive_schemaVersion" | "contextId_chunkIndex_schemaVersion">
 
 export type ConversationMemoryChunkOrderByWithAggregationInput = {
@@ -836,6 +842,8 @@ export type ConversationMemoryChunkCreateInput = {
   updatedAt?: Date | string
   messages?: Prisma.MessageCreateNestedManyWithoutConversationMemoryChunkInput
   context: Prisma.ConversationMemoryContextCreateNestedOneWithoutMemoryChunksInput
+  hmemSearchResults?: Prisma.HmemSearchToolResultCreateNestedManyWithoutChunkInput
+  hmemGetChunks?: Prisma.HmemGetChunkToolCreateNestedManyWithoutChunkInput
 }
 
 export type ConversationMemoryChunkUncheckedCreateInput = {
@@ -885,6 +893,8 @@ export type ConversationMemoryChunkUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   messages?: Prisma.MessageUncheckedCreateNestedManyWithoutConversationMemoryChunkInput
+  hmemSearchResults?: Prisma.HmemSearchToolResultUncheckedCreateNestedManyWithoutChunkInput
+  hmemGetChunks?: Prisma.HmemGetChunkToolUncheckedCreateNestedManyWithoutChunkInput
 }
 
 export type ConversationMemoryChunkUpdateInput = {
@@ -934,6 +944,8 @@ export type ConversationMemoryChunkUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   messages?: Prisma.MessageUpdateManyWithoutConversationMemoryChunkNestedInput
   context?: Prisma.ConversationMemoryContextUpdateOneRequiredWithoutMemoryChunksNestedInput
+  hmemSearchResults?: Prisma.HmemSearchToolResultUpdateManyWithoutChunkNestedInput
+  hmemGetChunks?: Prisma.HmemGetChunkToolUpdateManyWithoutChunkNestedInput
 }
 
 export type ConversationMemoryChunkUncheckedUpdateInput = {
@@ -983,6 +995,8 @@ export type ConversationMemoryChunkUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   messages?: Prisma.MessageUncheckedUpdateManyWithoutConversationMemoryChunkNestedInput
+  hmemSearchResults?: Prisma.HmemSearchToolResultUncheckedUpdateManyWithoutChunkNestedInput
+  hmemGetChunks?: Prisma.HmemGetChunkToolUncheckedUpdateManyWithoutChunkNestedInput
 }
 
 export type ConversationMemoryChunkCreateManyInput = {
@@ -1126,6 +1140,11 @@ export type ConversationMemoryChunkUncheckedUpdateManyInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type ConversationMemoryChunkNullableScalarRelationFilter = {
+  is?: Prisma.ConversationMemoryChunkWhereInput | null
+  isNot?: Prisma.ConversationMemoryChunkWhereInput | null
 }
 
 export type ConversationMemoryChunkListRelationFilter = {
@@ -1323,9 +1342,36 @@ export type ConversationMemoryChunkSumOrderByAggregateInput = {
   summaryRetryCount?: Prisma.SortOrder
 }
 
-export type ConversationMemoryChunkNullableScalarRelationFilter = {
-  is?: Prisma.ConversationMemoryChunkWhereInput | null
-  isNot?: Prisma.ConversationMemoryChunkWhereInput | null
+export type ConversationMemoryChunkCreateNestedOneWithoutHmemSearchResultsInput = {
+  create?: Prisma.XOR<Prisma.ConversationMemoryChunkCreateWithoutHmemSearchResultsInput, Prisma.ConversationMemoryChunkUncheckedCreateWithoutHmemSearchResultsInput>
+  connectOrCreate?: Prisma.ConversationMemoryChunkCreateOrConnectWithoutHmemSearchResultsInput
+  connect?: Prisma.ConversationMemoryChunkWhereUniqueInput
+}
+
+export type ConversationMemoryChunkUpdateOneWithoutHmemSearchResultsNestedInput = {
+  create?: Prisma.XOR<Prisma.ConversationMemoryChunkCreateWithoutHmemSearchResultsInput, Prisma.ConversationMemoryChunkUncheckedCreateWithoutHmemSearchResultsInput>
+  connectOrCreate?: Prisma.ConversationMemoryChunkCreateOrConnectWithoutHmemSearchResultsInput
+  upsert?: Prisma.ConversationMemoryChunkUpsertWithoutHmemSearchResultsInput
+  disconnect?: Prisma.ConversationMemoryChunkWhereInput | boolean
+  delete?: Prisma.ConversationMemoryChunkWhereInput | boolean
+  connect?: Prisma.ConversationMemoryChunkWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ConversationMemoryChunkUpdateToOneWithWhereWithoutHmemSearchResultsInput, Prisma.ConversationMemoryChunkUpdateWithoutHmemSearchResultsInput>, Prisma.ConversationMemoryChunkUncheckedUpdateWithoutHmemSearchResultsInput>
+}
+
+export type ConversationMemoryChunkCreateNestedOneWithoutHmemGetChunksInput = {
+  create?: Prisma.XOR<Prisma.ConversationMemoryChunkCreateWithoutHmemGetChunksInput, Prisma.ConversationMemoryChunkUncheckedCreateWithoutHmemGetChunksInput>
+  connectOrCreate?: Prisma.ConversationMemoryChunkCreateOrConnectWithoutHmemGetChunksInput
+  connect?: Prisma.ConversationMemoryChunkWhereUniqueInput
+}
+
+export type ConversationMemoryChunkUpdateOneWithoutHmemGetChunksNestedInput = {
+  create?: Prisma.XOR<Prisma.ConversationMemoryChunkCreateWithoutHmemGetChunksInput, Prisma.ConversationMemoryChunkUncheckedCreateWithoutHmemGetChunksInput>
+  connectOrCreate?: Prisma.ConversationMemoryChunkCreateOrConnectWithoutHmemGetChunksInput
+  upsert?: Prisma.ConversationMemoryChunkUpsertWithoutHmemGetChunksInput
+  disconnect?: Prisma.ConversationMemoryChunkWhereInput | boolean
+  delete?: Prisma.ConversationMemoryChunkWhereInput | boolean
+  connect?: Prisma.ConversationMemoryChunkWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ConversationMemoryChunkUpdateToOneWithWhereWithoutHmemGetChunksInput, Prisma.ConversationMemoryChunkUpdateWithoutHmemGetChunksInput>, Prisma.ConversationMemoryChunkUncheckedUpdateWithoutHmemGetChunksInput>
 }
 
 export type ConversationMemoryChunkCreateNestedManyWithoutContextInput = {
@@ -1402,6 +1448,438 @@ export type ConversationMemoryChunkUpdateOneWithoutMessagesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ConversationMemoryChunkUpdateToOneWithWhereWithoutMessagesInput, Prisma.ConversationMemoryChunkUpdateWithoutMessagesInput>, Prisma.ConversationMemoryChunkUncheckedUpdateWithoutMessagesInput>
 }
 
+export type ConversationMemoryChunkCreateWithoutHmemSearchResultsInput = {
+  id?: string
+  provenanceId: string
+  storeId: string
+  conversationId: string
+  chunkIndex: number
+  ordinalStart: number
+  ordinalEndExclusive: number
+  messageIdStart: string
+  messageIdEnd: string
+  messageTimestampStart: Date | string
+  messageTimestampEnd: Date | string
+  transcriptMarkdown: string
+  rendererVersion?: $Enums.MemoryTranscriptRendererVersion
+  transcriptIncludesThinking?: boolean
+  contentHash: string
+  chunkedMessagesCount?: number
+  tokenCount?: number
+  providerModelsRaw: string
+  hasAttachments?: boolean
+  chunkedAttachmentsCount?: number | null
+  attachmentProvenanceIdsRaw?: string | null
+  embeddingModel?: string
+  embeddingDim?: number
+  embeddedAt?: Date | string | null
+  schemaVersion?: $Enums.MemorySchemaVersion
+  boundaryReason?: $Enums.MemoryChunkBoundaryReason | null
+  chunkingState?: $Enums.MemoryChunkingState
+  chunkingError?: string | null
+  retryCount?: number
+  summary?: string | null
+  summaryState?: $Enums.MemorySummaryState
+  summaryModel?: string | null
+  summaryReasoningDuration?: number
+  summaryReasoningText?: string | null
+  summaryToolUseRaw?: string | null
+  summaryProvider?: $Enums.Provider | null
+  summaryPromptVersion?: $Enums.MemoryChunkSummaryPromptVersion
+  summaryTokens?: number
+  summaryError?: string | null
+  summaryRetryCount?: number
+  summaryGeneratedAt?: Date | string | null
+  deletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  messages?: Prisma.MessageCreateNestedManyWithoutConversationMemoryChunkInput
+  context: Prisma.ConversationMemoryContextCreateNestedOneWithoutMemoryChunksInput
+  hmemGetChunks?: Prisma.HmemGetChunkToolCreateNestedManyWithoutChunkInput
+}
+
+export type ConversationMemoryChunkUncheckedCreateWithoutHmemSearchResultsInput = {
+  id?: string
+  provenanceId: string
+  contextId: string
+  storeId: string
+  conversationId: string
+  chunkIndex: number
+  ordinalStart: number
+  ordinalEndExclusive: number
+  messageIdStart: string
+  messageIdEnd: string
+  messageTimestampStart: Date | string
+  messageTimestampEnd: Date | string
+  transcriptMarkdown: string
+  rendererVersion?: $Enums.MemoryTranscriptRendererVersion
+  transcriptIncludesThinking?: boolean
+  contentHash: string
+  chunkedMessagesCount?: number
+  tokenCount?: number
+  providerModelsRaw: string
+  hasAttachments?: boolean
+  chunkedAttachmentsCount?: number | null
+  attachmentProvenanceIdsRaw?: string | null
+  embeddingModel?: string
+  embeddingDim?: number
+  embeddedAt?: Date | string | null
+  schemaVersion?: $Enums.MemorySchemaVersion
+  boundaryReason?: $Enums.MemoryChunkBoundaryReason | null
+  chunkingState?: $Enums.MemoryChunkingState
+  chunkingError?: string | null
+  retryCount?: number
+  summary?: string | null
+  summaryState?: $Enums.MemorySummaryState
+  summaryModel?: string | null
+  summaryReasoningDuration?: number
+  summaryReasoningText?: string | null
+  summaryToolUseRaw?: string | null
+  summaryProvider?: $Enums.Provider | null
+  summaryPromptVersion?: $Enums.MemoryChunkSummaryPromptVersion
+  summaryTokens?: number
+  summaryError?: string | null
+  summaryRetryCount?: number
+  summaryGeneratedAt?: Date | string | null
+  deletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  messages?: Prisma.MessageUncheckedCreateNestedManyWithoutConversationMemoryChunkInput
+  hmemGetChunks?: Prisma.HmemGetChunkToolUncheckedCreateNestedManyWithoutChunkInput
+}
+
+export type ConversationMemoryChunkCreateOrConnectWithoutHmemSearchResultsInput = {
+  where: Prisma.ConversationMemoryChunkWhereUniqueInput
+  create: Prisma.XOR<Prisma.ConversationMemoryChunkCreateWithoutHmemSearchResultsInput, Prisma.ConversationMemoryChunkUncheckedCreateWithoutHmemSearchResultsInput>
+}
+
+export type ConversationMemoryChunkUpsertWithoutHmemSearchResultsInput = {
+  update: Prisma.XOR<Prisma.ConversationMemoryChunkUpdateWithoutHmemSearchResultsInput, Prisma.ConversationMemoryChunkUncheckedUpdateWithoutHmemSearchResultsInput>
+  create: Prisma.XOR<Prisma.ConversationMemoryChunkCreateWithoutHmemSearchResultsInput, Prisma.ConversationMemoryChunkUncheckedCreateWithoutHmemSearchResultsInput>
+  where?: Prisma.ConversationMemoryChunkWhereInput
+}
+
+export type ConversationMemoryChunkUpdateToOneWithWhereWithoutHmemSearchResultsInput = {
+  where?: Prisma.ConversationMemoryChunkWhereInput
+  data: Prisma.XOR<Prisma.ConversationMemoryChunkUpdateWithoutHmemSearchResultsInput, Prisma.ConversationMemoryChunkUncheckedUpdateWithoutHmemSearchResultsInput>
+}
+
+export type ConversationMemoryChunkUpdateWithoutHmemSearchResultsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  provenanceId?: Prisma.StringFieldUpdateOperationsInput | string
+  storeId?: Prisma.StringFieldUpdateOperationsInput | string
+  conversationId?: Prisma.StringFieldUpdateOperationsInput | string
+  chunkIndex?: Prisma.IntFieldUpdateOperationsInput | number
+  ordinalStart?: Prisma.IntFieldUpdateOperationsInput | number
+  ordinalEndExclusive?: Prisma.IntFieldUpdateOperationsInput | number
+  messageIdStart?: Prisma.StringFieldUpdateOperationsInput | string
+  messageIdEnd?: Prisma.StringFieldUpdateOperationsInput | string
+  messageTimestampStart?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  messageTimestampEnd?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  transcriptMarkdown?: Prisma.StringFieldUpdateOperationsInput | string
+  rendererVersion?: Prisma.EnumMemoryTranscriptRendererVersionFieldUpdateOperationsInput | $Enums.MemoryTranscriptRendererVersion
+  transcriptIncludesThinking?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  contentHash?: Prisma.StringFieldUpdateOperationsInput | string
+  chunkedMessagesCount?: Prisma.IntFieldUpdateOperationsInput | number
+  tokenCount?: Prisma.IntFieldUpdateOperationsInput | number
+  providerModelsRaw?: Prisma.StringFieldUpdateOperationsInput | string
+  hasAttachments?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  chunkedAttachmentsCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  attachmentProvenanceIdsRaw?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  embeddingModel?: Prisma.StringFieldUpdateOperationsInput | string
+  embeddingDim?: Prisma.IntFieldUpdateOperationsInput | number
+  embeddedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  schemaVersion?: Prisma.EnumMemorySchemaVersionFieldUpdateOperationsInput | $Enums.MemorySchemaVersion
+  boundaryReason?: Prisma.NullableEnumMemoryChunkBoundaryReasonFieldUpdateOperationsInput | $Enums.MemoryChunkBoundaryReason | null
+  chunkingState?: Prisma.EnumMemoryChunkingStateFieldUpdateOperationsInput | $Enums.MemoryChunkingState
+  chunkingError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  retryCount?: Prisma.IntFieldUpdateOperationsInput | number
+  summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  summaryState?: Prisma.EnumMemorySummaryStateFieldUpdateOperationsInput | $Enums.MemorySummaryState
+  summaryModel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  summaryReasoningDuration?: Prisma.FloatFieldUpdateOperationsInput | number
+  summaryReasoningText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  summaryToolUseRaw?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  summaryProvider?: Prisma.NullableEnumProviderFieldUpdateOperationsInput | $Enums.Provider | null
+  summaryPromptVersion?: Prisma.EnumMemoryChunkSummaryPromptVersionFieldUpdateOperationsInput | $Enums.MemoryChunkSummaryPromptVersion
+  summaryTokens?: Prisma.IntFieldUpdateOperationsInput | number
+  summaryError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  summaryRetryCount?: Prisma.IntFieldUpdateOperationsInput | number
+  summaryGeneratedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  messages?: Prisma.MessageUpdateManyWithoutConversationMemoryChunkNestedInput
+  context?: Prisma.ConversationMemoryContextUpdateOneRequiredWithoutMemoryChunksNestedInput
+  hmemGetChunks?: Prisma.HmemGetChunkToolUpdateManyWithoutChunkNestedInput
+}
+
+export type ConversationMemoryChunkUncheckedUpdateWithoutHmemSearchResultsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  provenanceId?: Prisma.StringFieldUpdateOperationsInput | string
+  contextId?: Prisma.StringFieldUpdateOperationsInput | string
+  storeId?: Prisma.StringFieldUpdateOperationsInput | string
+  conversationId?: Prisma.StringFieldUpdateOperationsInput | string
+  chunkIndex?: Prisma.IntFieldUpdateOperationsInput | number
+  ordinalStart?: Prisma.IntFieldUpdateOperationsInput | number
+  ordinalEndExclusive?: Prisma.IntFieldUpdateOperationsInput | number
+  messageIdStart?: Prisma.StringFieldUpdateOperationsInput | string
+  messageIdEnd?: Prisma.StringFieldUpdateOperationsInput | string
+  messageTimestampStart?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  messageTimestampEnd?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  transcriptMarkdown?: Prisma.StringFieldUpdateOperationsInput | string
+  rendererVersion?: Prisma.EnumMemoryTranscriptRendererVersionFieldUpdateOperationsInput | $Enums.MemoryTranscriptRendererVersion
+  transcriptIncludesThinking?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  contentHash?: Prisma.StringFieldUpdateOperationsInput | string
+  chunkedMessagesCount?: Prisma.IntFieldUpdateOperationsInput | number
+  tokenCount?: Prisma.IntFieldUpdateOperationsInput | number
+  providerModelsRaw?: Prisma.StringFieldUpdateOperationsInput | string
+  hasAttachments?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  chunkedAttachmentsCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  attachmentProvenanceIdsRaw?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  embeddingModel?: Prisma.StringFieldUpdateOperationsInput | string
+  embeddingDim?: Prisma.IntFieldUpdateOperationsInput | number
+  embeddedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  schemaVersion?: Prisma.EnumMemorySchemaVersionFieldUpdateOperationsInput | $Enums.MemorySchemaVersion
+  boundaryReason?: Prisma.NullableEnumMemoryChunkBoundaryReasonFieldUpdateOperationsInput | $Enums.MemoryChunkBoundaryReason | null
+  chunkingState?: Prisma.EnumMemoryChunkingStateFieldUpdateOperationsInput | $Enums.MemoryChunkingState
+  chunkingError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  retryCount?: Prisma.IntFieldUpdateOperationsInput | number
+  summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  summaryState?: Prisma.EnumMemorySummaryStateFieldUpdateOperationsInput | $Enums.MemorySummaryState
+  summaryModel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  summaryReasoningDuration?: Prisma.FloatFieldUpdateOperationsInput | number
+  summaryReasoningText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  summaryToolUseRaw?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  summaryProvider?: Prisma.NullableEnumProviderFieldUpdateOperationsInput | $Enums.Provider | null
+  summaryPromptVersion?: Prisma.EnumMemoryChunkSummaryPromptVersionFieldUpdateOperationsInput | $Enums.MemoryChunkSummaryPromptVersion
+  summaryTokens?: Prisma.IntFieldUpdateOperationsInput | number
+  summaryError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  summaryRetryCount?: Prisma.IntFieldUpdateOperationsInput | number
+  summaryGeneratedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  messages?: Prisma.MessageUncheckedUpdateManyWithoutConversationMemoryChunkNestedInput
+  hmemGetChunks?: Prisma.HmemGetChunkToolUncheckedUpdateManyWithoutChunkNestedInput
+}
+
+export type ConversationMemoryChunkCreateWithoutHmemGetChunksInput = {
+  id?: string
+  provenanceId: string
+  storeId: string
+  conversationId: string
+  chunkIndex: number
+  ordinalStart: number
+  ordinalEndExclusive: number
+  messageIdStart: string
+  messageIdEnd: string
+  messageTimestampStart: Date | string
+  messageTimestampEnd: Date | string
+  transcriptMarkdown: string
+  rendererVersion?: $Enums.MemoryTranscriptRendererVersion
+  transcriptIncludesThinking?: boolean
+  contentHash: string
+  chunkedMessagesCount?: number
+  tokenCount?: number
+  providerModelsRaw: string
+  hasAttachments?: boolean
+  chunkedAttachmentsCount?: number | null
+  attachmentProvenanceIdsRaw?: string | null
+  embeddingModel?: string
+  embeddingDim?: number
+  embeddedAt?: Date | string | null
+  schemaVersion?: $Enums.MemorySchemaVersion
+  boundaryReason?: $Enums.MemoryChunkBoundaryReason | null
+  chunkingState?: $Enums.MemoryChunkingState
+  chunkingError?: string | null
+  retryCount?: number
+  summary?: string | null
+  summaryState?: $Enums.MemorySummaryState
+  summaryModel?: string | null
+  summaryReasoningDuration?: number
+  summaryReasoningText?: string | null
+  summaryToolUseRaw?: string | null
+  summaryProvider?: $Enums.Provider | null
+  summaryPromptVersion?: $Enums.MemoryChunkSummaryPromptVersion
+  summaryTokens?: number
+  summaryError?: string | null
+  summaryRetryCount?: number
+  summaryGeneratedAt?: Date | string | null
+  deletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  messages?: Prisma.MessageCreateNestedManyWithoutConversationMemoryChunkInput
+  context: Prisma.ConversationMemoryContextCreateNestedOneWithoutMemoryChunksInput
+  hmemSearchResults?: Prisma.HmemSearchToolResultCreateNestedManyWithoutChunkInput
+}
+
+export type ConversationMemoryChunkUncheckedCreateWithoutHmemGetChunksInput = {
+  id?: string
+  provenanceId: string
+  contextId: string
+  storeId: string
+  conversationId: string
+  chunkIndex: number
+  ordinalStart: number
+  ordinalEndExclusive: number
+  messageIdStart: string
+  messageIdEnd: string
+  messageTimestampStart: Date | string
+  messageTimestampEnd: Date | string
+  transcriptMarkdown: string
+  rendererVersion?: $Enums.MemoryTranscriptRendererVersion
+  transcriptIncludesThinking?: boolean
+  contentHash: string
+  chunkedMessagesCount?: number
+  tokenCount?: number
+  providerModelsRaw: string
+  hasAttachments?: boolean
+  chunkedAttachmentsCount?: number | null
+  attachmentProvenanceIdsRaw?: string | null
+  embeddingModel?: string
+  embeddingDim?: number
+  embeddedAt?: Date | string | null
+  schemaVersion?: $Enums.MemorySchemaVersion
+  boundaryReason?: $Enums.MemoryChunkBoundaryReason | null
+  chunkingState?: $Enums.MemoryChunkingState
+  chunkingError?: string | null
+  retryCount?: number
+  summary?: string | null
+  summaryState?: $Enums.MemorySummaryState
+  summaryModel?: string | null
+  summaryReasoningDuration?: number
+  summaryReasoningText?: string | null
+  summaryToolUseRaw?: string | null
+  summaryProvider?: $Enums.Provider | null
+  summaryPromptVersion?: $Enums.MemoryChunkSummaryPromptVersion
+  summaryTokens?: number
+  summaryError?: string | null
+  summaryRetryCount?: number
+  summaryGeneratedAt?: Date | string | null
+  deletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  messages?: Prisma.MessageUncheckedCreateNestedManyWithoutConversationMemoryChunkInput
+  hmemSearchResults?: Prisma.HmemSearchToolResultUncheckedCreateNestedManyWithoutChunkInput
+}
+
+export type ConversationMemoryChunkCreateOrConnectWithoutHmemGetChunksInput = {
+  where: Prisma.ConversationMemoryChunkWhereUniqueInput
+  create: Prisma.XOR<Prisma.ConversationMemoryChunkCreateWithoutHmemGetChunksInput, Prisma.ConversationMemoryChunkUncheckedCreateWithoutHmemGetChunksInput>
+}
+
+export type ConversationMemoryChunkUpsertWithoutHmemGetChunksInput = {
+  update: Prisma.XOR<Prisma.ConversationMemoryChunkUpdateWithoutHmemGetChunksInput, Prisma.ConversationMemoryChunkUncheckedUpdateWithoutHmemGetChunksInput>
+  create: Prisma.XOR<Prisma.ConversationMemoryChunkCreateWithoutHmemGetChunksInput, Prisma.ConversationMemoryChunkUncheckedCreateWithoutHmemGetChunksInput>
+  where?: Prisma.ConversationMemoryChunkWhereInput
+}
+
+export type ConversationMemoryChunkUpdateToOneWithWhereWithoutHmemGetChunksInput = {
+  where?: Prisma.ConversationMemoryChunkWhereInput
+  data: Prisma.XOR<Prisma.ConversationMemoryChunkUpdateWithoutHmemGetChunksInput, Prisma.ConversationMemoryChunkUncheckedUpdateWithoutHmemGetChunksInput>
+}
+
+export type ConversationMemoryChunkUpdateWithoutHmemGetChunksInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  provenanceId?: Prisma.StringFieldUpdateOperationsInput | string
+  storeId?: Prisma.StringFieldUpdateOperationsInput | string
+  conversationId?: Prisma.StringFieldUpdateOperationsInput | string
+  chunkIndex?: Prisma.IntFieldUpdateOperationsInput | number
+  ordinalStart?: Prisma.IntFieldUpdateOperationsInput | number
+  ordinalEndExclusive?: Prisma.IntFieldUpdateOperationsInput | number
+  messageIdStart?: Prisma.StringFieldUpdateOperationsInput | string
+  messageIdEnd?: Prisma.StringFieldUpdateOperationsInput | string
+  messageTimestampStart?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  messageTimestampEnd?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  transcriptMarkdown?: Prisma.StringFieldUpdateOperationsInput | string
+  rendererVersion?: Prisma.EnumMemoryTranscriptRendererVersionFieldUpdateOperationsInput | $Enums.MemoryTranscriptRendererVersion
+  transcriptIncludesThinking?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  contentHash?: Prisma.StringFieldUpdateOperationsInput | string
+  chunkedMessagesCount?: Prisma.IntFieldUpdateOperationsInput | number
+  tokenCount?: Prisma.IntFieldUpdateOperationsInput | number
+  providerModelsRaw?: Prisma.StringFieldUpdateOperationsInput | string
+  hasAttachments?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  chunkedAttachmentsCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  attachmentProvenanceIdsRaw?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  embeddingModel?: Prisma.StringFieldUpdateOperationsInput | string
+  embeddingDim?: Prisma.IntFieldUpdateOperationsInput | number
+  embeddedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  schemaVersion?: Prisma.EnumMemorySchemaVersionFieldUpdateOperationsInput | $Enums.MemorySchemaVersion
+  boundaryReason?: Prisma.NullableEnumMemoryChunkBoundaryReasonFieldUpdateOperationsInput | $Enums.MemoryChunkBoundaryReason | null
+  chunkingState?: Prisma.EnumMemoryChunkingStateFieldUpdateOperationsInput | $Enums.MemoryChunkingState
+  chunkingError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  retryCount?: Prisma.IntFieldUpdateOperationsInput | number
+  summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  summaryState?: Prisma.EnumMemorySummaryStateFieldUpdateOperationsInput | $Enums.MemorySummaryState
+  summaryModel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  summaryReasoningDuration?: Prisma.FloatFieldUpdateOperationsInput | number
+  summaryReasoningText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  summaryToolUseRaw?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  summaryProvider?: Prisma.NullableEnumProviderFieldUpdateOperationsInput | $Enums.Provider | null
+  summaryPromptVersion?: Prisma.EnumMemoryChunkSummaryPromptVersionFieldUpdateOperationsInput | $Enums.MemoryChunkSummaryPromptVersion
+  summaryTokens?: Prisma.IntFieldUpdateOperationsInput | number
+  summaryError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  summaryRetryCount?: Prisma.IntFieldUpdateOperationsInput | number
+  summaryGeneratedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  messages?: Prisma.MessageUpdateManyWithoutConversationMemoryChunkNestedInput
+  context?: Prisma.ConversationMemoryContextUpdateOneRequiredWithoutMemoryChunksNestedInput
+  hmemSearchResults?: Prisma.HmemSearchToolResultUpdateManyWithoutChunkNestedInput
+}
+
+export type ConversationMemoryChunkUncheckedUpdateWithoutHmemGetChunksInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  provenanceId?: Prisma.StringFieldUpdateOperationsInput | string
+  contextId?: Prisma.StringFieldUpdateOperationsInput | string
+  storeId?: Prisma.StringFieldUpdateOperationsInput | string
+  conversationId?: Prisma.StringFieldUpdateOperationsInput | string
+  chunkIndex?: Prisma.IntFieldUpdateOperationsInput | number
+  ordinalStart?: Prisma.IntFieldUpdateOperationsInput | number
+  ordinalEndExclusive?: Prisma.IntFieldUpdateOperationsInput | number
+  messageIdStart?: Prisma.StringFieldUpdateOperationsInput | string
+  messageIdEnd?: Prisma.StringFieldUpdateOperationsInput | string
+  messageTimestampStart?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  messageTimestampEnd?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  transcriptMarkdown?: Prisma.StringFieldUpdateOperationsInput | string
+  rendererVersion?: Prisma.EnumMemoryTranscriptRendererVersionFieldUpdateOperationsInput | $Enums.MemoryTranscriptRendererVersion
+  transcriptIncludesThinking?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  contentHash?: Prisma.StringFieldUpdateOperationsInput | string
+  chunkedMessagesCount?: Prisma.IntFieldUpdateOperationsInput | number
+  tokenCount?: Prisma.IntFieldUpdateOperationsInput | number
+  providerModelsRaw?: Prisma.StringFieldUpdateOperationsInput | string
+  hasAttachments?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  chunkedAttachmentsCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  attachmentProvenanceIdsRaw?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  embeddingModel?: Prisma.StringFieldUpdateOperationsInput | string
+  embeddingDim?: Prisma.IntFieldUpdateOperationsInput | number
+  embeddedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  schemaVersion?: Prisma.EnumMemorySchemaVersionFieldUpdateOperationsInput | $Enums.MemorySchemaVersion
+  boundaryReason?: Prisma.NullableEnumMemoryChunkBoundaryReasonFieldUpdateOperationsInput | $Enums.MemoryChunkBoundaryReason | null
+  chunkingState?: Prisma.EnumMemoryChunkingStateFieldUpdateOperationsInput | $Enums.MemoryChunkingState
+  chunkingError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  retryCount?: Prisma.IntFieldUpdateOperationsInput | number
+  summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  summaryState?: Prisma.EnumMemorySummaryStateFieldUpdateOperationsInput | $Enums.MemorySummaryState
+  summaryModel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  summaryReasoningDuration?: Prisma.FloatFieldUpdateOperationsInput | number
+  summaryReasoningText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  summaryToolUseRaw?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  summaryProvider?: Prisma.NullableEnumProviderFieldUpdateOperationsInput | $Enums.Provider | null
+  summaryPromptVersion?: Prisma.EnumMemoryChunkSummaryPromptVersionFieldUpdateOperationsInput | $Enums.MemoryChunkSummaryPromptVersion
+  summaryTokens?: Prisma.IntFieldUpdateOperationsInput | number
+  summaryError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  summaryRetryCount?: Prisma.IntFieldUpdateOperationsInput | number
+  summaryGeneratedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  messages?: Prisma.MessageUncheckedUpdateManyWithoutConversationMemoryChunkNestedInput
+  hmemSearchResults?: Prisma.HmemSearchToolResultUncheckedUpdateManyWithoutChunkNestedInput
+}
+
 export type ConversationMemoryChunkCreateWithoutContextInput = {
   id?: string
   provenanceId: string
@@ -1448,6 +1926,8 @@ export type ConversationMemoryChunkCreateWithoutContextInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   messages?: Prisma.MessageCreateNestedManyWithoutConversationMemoryChunkInput
+  hmemSearchResults?: Prisma.HmemSearchToolResultCreateNestedManyWithoutChunkInput
+  hmemGetChunks?: Prisma.HmemGetChunkToolCreateNestedManyWithoutChunkInput
 }
 
 export type ConversationMemoryChunkUncheckedCreateWithoutContextInput = {
@@ -1496,6 +1976,8 @@ export type ConversationMemoryChunkUncheckedCreateWithoutContextInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   messages?: Prisma.MessageUncheckedCreateNestedManyWithoutConversationMemoryChunkInput
+  hmemSearchResults?: Prisma.HmemSearchToolResultUncheckedCreateNestedManyWithoutChunkInput
+  hmemGetChunks?: Prisma.HmemGetChunkToolUncheckedCreateNestedManyWithoutChunkInput
 }
 
 export type ConversationMemoryChunkCreateOrConnectWithoutContextInput = {
@@ -1621,6 +2103,8 @@ export type ConversationMemoryChunkCreateWithoutMessagesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   context: Prisma.ConversationMemoryContextCreateNestedOneWithoutMemoryChunksInput
+  hmemSearchResults?: Prisma.HmemSearchToolResultCreateNestedManyWithoutChunkInput
+  hmemGetChunks?: Prisma.HmemGetChunkToolCreateNestedManyWithoutChunkInput
 }
 
 export type ConversationMemoryChunkUncheckedCreateWithoutMessagesInput = {
@@ -1669,6 +2153,8 @@ export type ConversationMemoryChunkUncheckedCreateWithoutMessagesInput = {
   deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  hmemSearchResults?: Prisma.HmemSearchToolResultUncheckedCreateNestedManyWithoutChunkInput
+  hmemGetChunks?: Prisma.HmemGetChunkToolUncheckedCreateNestedManyWithoutChunkInput
 }
 
 export type ConversationMemoryChunkCreateOrConnectWithoutMessagesInput = {
@@ -1733,6 +2219,8 @@ export type ConversationMemoryChunkUpdateWithoutMessagesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   context?: Prisma.ConversationMemoryContextUpdateOneRequiredWithoutMemoryChunksNestedInput
+  hmemSearchResults?: Prisma.HmemSearchToolResultUpdateManyWithoutChunkNestedInput
+  hmemGetChunks?: Prisma.HmemGetChunkToolUpdateManyWithoutChunkNestedInput
 }
 
 export type ConversationMemoryChunkUncheckedUpdateWithoutMessagesInput = {
@@ -1781,6 +2269,8 @@ export type ConversationMemoryChunkUncheckedUpdateWithoutMessagesInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  hmemSearchResults?: Prisma.HmemSearchToolResultUncheckedUpdateManyWithoutChunkNestedInput
+  hmemGetChunks?: Prisma.HmemGetChunkToolUncheckedUpdateManyWithoutChunkNestedInput
 }
 
 export type ConversationMemoryChunkCreateManyContextInput = {
@@ -1876,6 +2366,8 @@ export type ConversationMemoryChunkUpdateWithoutContextInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   messages?: Prisma.MessageUpdateManyWithoutConversationMemoryChunkNestedInput
+  hmemSearchResults?: Prisma.HmemSearchToolResultUpdateManyWithoutChunkNestedInput
+  hmemGetChunks?: Prisma.HmemGetChunkToolUpdateManyWithoutChunkNestedInput
 }
 
 export type ConversationMemoryChunkUncheckedUpdateWithoutContextInput = {
@@ -1924,6 +2416,8 @@ export type ConversationMemoryChunkUncheckedUpdateWithoutContextInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   messages?: Prisma.MessageUncheckedUpdateManyWithoutConversationMemoryChunkNestedInput
+  hmemSearchResults?: Prisma.HmemSearchToolResultUncheckedUpdateManyWithoutChunkNestedInput
+  hmemGetChunks?: Prisma.HmemGetChunkToolUncheckedUpdateManyWithoutChunkNestedInput
 }
 
 export type ConversationMemoryChunkUncheckedUpdateManyWithoutContextInput = {
@@ -1980,10 +2474,14 @@ export type ConversationMemoryChunkUncheckedUpdateManyWithoutContextInput = {
 
 export type ConversationMemoryChunkCountOutputType = {
   messages: number
+  hmemSearchResults: number
+  hmemGetChunks: number
 }
 
 export type ConversationMemoryChunkCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   messages?: boolean | ConversationMemoryChunkCountOutputTypeCountMessagesArgs
+  hmemSearchResults?: boolean | ConversationMemoryChunkCountOutputTypeCountHmemSearchResultsArgs
+  hmemGetChunks?: boolean | ConversationMemoryChunkCountOutputTypeCountHmemGetChunksArgs
 }
 
 /**
@@ -2001,6 +2499,20 @@ export type ConversationMemoryChunkCountOutputTypeDefaultArgs<ExtArgs extends ru
  */
 export type ConversationMemoryChunkCountOutputTypeCountMessagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.MessageWhereInput
+}
+
+/**
+ * ConversationMemoryChunkCountOutputType without action
+ */
+export type ConversationMemoryChunkCountOutputTypeCountHmemSearchResultsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.HmemSearchToolResultWhereInput
+}
+
+/**
+ * ConversationMemoryChunkCountOutputType without action
+ */
+export type ConversationMemoryChunkCountOutputTypeCountHmemGetChunksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.HmemGetChunkToolWhereInput
 }
 
 
@@ -2052,6 +2564,8 @@ export type ConversationMemoryChunkSelect<ExtArgs extends runtime.Types.Extensio
   updatedAt?: boolean
   messages?: boolean | Prisma.ConversationMemoryChunk$messagesArgs<ExtArgs>
   context?: boolean | Prisma.ConversationMemoryContextDefaultArgs<ExtArgs>
+  hmemSearchResults?: boolean | Prisma.ConversationMemoryChunk$hmemSearchResultsArgs<ExtArgs>
+  hmemGetChunks?: boolean | Prisma.ConversationMemoryChunk$hmemGetChunksArgs<ExtArgs>
   _count?: boolean | Prisma.ConversationMemoryChunkCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["conversationMemoryChunk"]>
 
@@ -2205,6 +2719,8 @@ export type ConversationMemoryChunkOmit<ExtArgs extends runtime.Types.Extensions
 export type ConversationMemoryChunkInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   messages?: boolean | Prisma.ConversationMemoryChunk$messagesArgs<ExtArgs>
   context?: boolean | Prisma.ConversationMemoryContextDefaultArgs<ExtArgs>
+  hmemSearchResults?: boolean | Prisma.ConversationMemoryChunk$hmemSearchResultsArgs<ExtArgs>
+  hmemGetChunks?: boolean | Prisma.ConversationMemoryChunk$hmemGetChunksArgs<ExtArgs>
   _count?: boolean | Prisma.ConversationMemoryChunkCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ConversationMemoryChunkIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2219,6 +2735,8 @@ export type $ConversationMemoryChunkPayload<ExtArgs extends runtime.Types.Extens
   objects: {
     messages: Prisma.$MessagePayload<ExtArgs>[]
     context: Prisma.$ConversationMemoryContextPayload<ExtArgs>
+    hmemSearchResults: Prisma.$HmemSearchToolResultPayload<ExtArgs>[]
+    hmemGetChunks: Prisma.$HmemGetChunkToolPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2690,6 +3208,8 @@ export interface Prisma__ConversationMemoryChunkClient<T, Null = never, ExtArgs 
   readonly [Symbol.toStringTag]: "PrismaPromise"
   messages<T extends Prisma.ConversationMemoryChunk$messagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ConversationMemoryChunk$messagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MessagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   context<T extends Prisma.ConversationMemoryContextDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ConversationMemoryContextDefaultArgs<ExtArgs>>): Prisma.Prisma__ConversationMemoryContextClient<runtime.Types.Result.GetResult<Prisma.$ConversationMemoryContextPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  hmemSearchResults<T extends Prisma.ConversationMemoryChunk$hmemSearchResultsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ConversationMemoryChunk$hmemSearchResultsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$HmemSearchToolResultPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  hmemGetChunks<T extends Prisma.ConversationMemoryChunk$hmemGetChunksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ConversationMemoryChunk$hmemGetChunksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$HmemGetChunkToolPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3195,6 +3715,54 @@ export type ConversationMemoryChunk$messagesArgs<ExtArgs extends runtime.Types.E
   take?: number
   skip?: number
   distinct?: Prisma.MessageScalarFieldEnum | Prisma.MessageScalarFieldEnum[]
+}
+
+/**
+ * ConversationMemoryChunk.hmemSearchResults
+ */
+export type ConversationMemoryChunk$hmemSearchResultsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the HmemSearchToolResult
+   */
+  select?: Prisma.HmemSearchToolResultSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the HmemSearchToolResult
+   */
+  omit?: Prisma.HmemSearchToolResultOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.HmemSearchToolResultInclude<ExtArgs> | null
+  where?: Prisma.HmemSearchToolResultWhereInput
+  orderBy?: Prisma.HmemSearchToolResultOrderByWithRelationInput | Prisma.HmemSearchToolResultOrderByWithRelationInput[]
+  cursor?: Prisma.HmemSearchToolResultWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.HmemSearchToolResultScalarFieldEnum | Prisma.HmemSearchToolResultScalarFieldEnum[]
+}
+
+/**
+ * ConversationMemoryChunk.hmemGetChunks
+ */
+export type ConversationMemoryChunk$hmemGetChunksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the HmemGetChunkTool
+   */
+  select?: Prisma.HmemGetChunkToolSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the HmemGetChunkTool
+   */
+  omit?: Prisma.HmemGetChunkToolOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.HmemGetChunkToolInclude<ExtArgs> | null
+  where?: Prisma.HmemGetChunkToolWhereInput
+  orderBy?: Prisma.HmemGetChunkToolOrderByWithRelationInput | Prisma.HmemGetChunkToolOrderByWithRelationInput[]
+  cursor?: Prisma.HmemGetChunkToolWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.HmemGetChunkToolScalarFieldEnum | Prisma.HmemGetChunkToolScalarFieldEnum[]
 }
 
 /**

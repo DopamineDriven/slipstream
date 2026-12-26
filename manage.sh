@@ -133,6 +133,7 @@ build_targeted() {
         "@slipstream/oxlint"
         "@slipstream/prettier-config"
         "@slipstream/vitest-config"
+        "@slipstream/voyage"
         "@slipstream/ui"
         "@slipstream/db"
         "@slipstream/redis-service"

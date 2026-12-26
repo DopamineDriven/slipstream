@@ -9,7 +9,7 @@ import type {
   HandleAiChatRequestRT
 } from "@/types/index.ts";
 import type { WSServer } from "@/ws-server/index.ts";
-import type { Responses } from "openai/resources";
+import type { Anthropic } from "@anthropic-ai/sdk";
 import type { WebSocket } from "ws";
 import { ResolverAssetRemovedPostCompletionService } from "@/resolver/asset-removed-post-completion.ts";
 import type { S3Storage } from "@slipstream/storage-s3";
@@ -115,11 +115,12 @@ export class ResolverChatUtilsService extends ResolverAssetRemovedPostCompletion
       prompt: string;
     }
   ) {
-    const content = Array.of<Responses.ResponseInputContent>();
+    const content = Array.of<Anthropic.Beta.BetaContentBlockParam>();
     const msgs = messages?.[0];
 
-    const openaiSvc = this.providers.getInstance("openai");
-    const openai = openaiSvc.getClient();
+    const anthropic = this.providers.getInstance("anthropic");
+    const system =
+      "Generate a creative & descriptive yet concise title ( **MAX 7-10 words** ) for this user-submitted-prompt and any attachments. Do **not** wrap the generated title in quotes.";
 
     if (msgs?.attachments) {
       for (const t of msgs.attachments) {
@@ -127,17 +128,13 @@ export class ResolverChatUtilsService extends ResolverAssetRemovedPostCompletion
           const { mime, assetType, cdnUrl } =
             this.wsServer.prisma.attBlockConvoHistory(t);
           if (mime != null) {
-            const file_url = cdnUrl;
+            const url = cdnUrl;
             const mimeType = mime;
             if (mimeType === "application/pdf" && assetType === "DOCUMENT") {
-              content.push({ type: "input_file", file_url });
+              content.push({ type: "document", source: { type: "url", url } });
             }
             if (mimeType.startsWith("image") && assetType === "IMAGE") {
-              content.push({
-                type: "input_image",
-                image_url: file_url,
-                detail: "auto"
-              });
+              content.push({ type: "image", source: { type: "url", url } });
             }
           }
         }
@@ -145,24 +142,9 @@ export class ResolverChatUtilsService extends ResolverAssetRemovedPostCompletion
       }
       const text =
         msgs.messageBlocks?.map(t => t.content).join("\n") ?? msgs.content;
-      content.push({ type: "input_text", text });
+      content.push({ type: "text", text });
       try {
-        const res = await openai.responses.create({
-          model: "gpt-5.6-luna",
-          store: false,
-          reasoning: { effort: "medium" },
-          instructions: `Generate a creative & descriptive yet concise title  ( **MAX 7-10 words** ) for this user-submitted-prompt and any attachments. Do **not** wrap the generated title in quotes.`,
-          temperature: 1,
-          input: [
-            {
-              role: "system",
-              content:
-                "Generate a creative & descriptive yet concise title ( **MAX 7-10 words** ) for this user-submitted-prompt and any attachments. Do **not** wrap the generated title in quotes."
-            },
-            { role: "user", content } as const
-          ]
-        });
-        const title = res.output_text;
+        const title = await anthropic.generateTitle(content, system);
         console.log(`1. ` + title);
         return this.wsServer.prisma.sanitizeTitle(title);
       } catch {
@@ -173,25 +155,9 @@ export class ResolverChatUtilsService extends ResolverAssetRemovedPostCompletion
       msgs?.messageBlocks?.map(t => t.content).join("\n") ??
       msgs?.content ??
       prompt;
-    content.push({ type: "input_text", text });
+    content.push({ type: "text", text });
     try {
-      const res = await openai.responses.create({
-        model: "gpt-5.6-luna",
-        store: false,
-        reasoning: { effort: "medium" },
-        instructions:
-          "Generate a creative & descriptive yet concise title ( **MAX 7-10 words** ) for this user-submitted-prompt and any attachments. Do **not** wrap the generated title in quotes.",
-        temperature: 1,
-        input: [
-          {
-            role: "system",
-            content:
-              "Generate a creative & descriptive yet concise title ( **MAX 7-10 words** ) for this user-submitted-prompt and any attachments. Do **not** wrap the generated title in quotes."
-          },
-          { role: "user", content } as const
-        ]
-      });
-      const title = res.output_text;
+      const title = await anthropic.generateTitle(content, system);
       console.log(`2. ` + title);
       return this.wsServer.prisma.sanitizeTitle(title);
     } catch {

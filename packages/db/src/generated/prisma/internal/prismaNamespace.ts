@@ -404,6 +404,16 @@ export const ModelName = {
   Audio: 'Audio',
   AudioGenJob: 'AudioGenJob',
   AudioGenOutput: 'AudioGenOutput',
+  ChessMatchContext: 'ChessMatchContext',
+  ChessMatch: 'ChessMatch',
+  ChessEngineConfig: 'ChessEngineConfig',
+  ChessMatchPlayer: 'ChessMatchPlayer',
+  ChessTurn: 'ChessTurn',
+  ChessTurnAttempt: 'ChessTurnAttempt',
+  ChessTurnRound: 'ChessTurnRound',
+  ChessTurnBlock: 'ChessTurnBlock',
+  ChessEngineSearch: 'ChessEngineSearch',
+  ChessPositionAnalysis: 'ChessPositionAnalysis',
   CliConfig: 'CliConfig',
   CliConversationActivity: 'CliConversationActivity',
   Conversation: 'Conversation',
@@ -411,15 +421,21 @@ export const ModelName = {
   Dictation: 'Dictation',
   DocumentRef: 'DocumentRef',
   Document: 'Document',
+  HmemSearchTool: 'HmemSearchTool',
+  HmemSearchToolResult: 'HmemSearchToolResult',
+  HmemGetChunkTool: 'HmemGetChunkTool',
   ImageRef: 'ImageRef',
   Image: 'Image',
   ImageGenJob: 'ImageGenJob',
   ImageGenOutput: 'ImageGenOutput',
   InlineImageGenOutput: 'InlineImageGenOutput',
   Keyframe: 'Keyframe',
+  LocalTooling: 'LocalTooling',
+  LocalToolingResult: 'LocalToolingResult',
   ConversationMemoryStore: 'ConversationMemoryStore',
   ConversationMemoryContext: 'ConversationMemoryContext',
   ConversationMemoryChunk: 'ConversationMemoryChunk',
+  MessageCitation: 'MessageCitation',
   Message: 'Message',
   MessageBlock: 'MessageBlock',
   Poster: 'Poster',
@@ -429,6 +445,9 @@ export const ModelName = {
   ProviderStoreDocument: 'ProviderStoreDocument',
   User: 'User',
   Session: 'Session',
+  TermOriginTool: 'TermOriginTool',
+  TermOriginToolResult: 'TermOriginToolResult',
+  ToolUse: 'ToolUse',
   TTSJob: 'TTSJob',
   UserKey: 'UserKey',
   Settings: 'Settings',
@@ -436,6 +455,8 @@ export const ModelName = {
   UserStoreDoc: 'UserStoreDoc',
   UserStoreDocAnnot: 'UserStoreDocAnnot',
   UserStoreDocChunk: 'UserStoreDocChunk',
+  UserStoreTool: 'UserStoreTool',
+  UserStoreToolResult: 'UserStoreToolResult',
   Verification: 'Verification',
   VideoRef: 'VideoRef',
   VideoTrim: 'VideoTrim',
@@ -457,7 +478,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "account" | "attachmentBlock" | "attachment" | "audioRef" | "audio" | "audioGenJob" | "audioGenOutput" | "cliConfig" | "cliConversationActivity" | "conversation" | "conversationSettings" | "dictation" | "documentRef" | "document" | "imageRef" | "image" | "imageGenJob" | "imageGenOutput" | "inlineImageGenOutput" | "keyframe" | "conversationMemoryStore" | "conversationMemoryContext" | "conversationMemoryChunk" | "message" | "messageBlock" | "poster" | "profile" | "attachmentProvider" | "providerStore" | "providerStoreDocument" | "user" | "session" | "tTSJob" | "userKey" | "settings" | "userStore" | "userStoreDoc" | "userStoreDocAnnot" | "userStoreDocChunk" | "verification" | "videoRef" | "videoTrim" | "video" | "videoGenJob" | "videoGenOutput"
+    modelProps: "account" | "attachmentBlock" | "attachment" | "audioRef" | "audio" | "audioGenJob" | "audioGenOutput" | "chessMatchContext" | "chessMatch" | "chessEngineConfig" | "chessMatchPlayer" | "chessTurn" | "chessTurnAttempt" | "chessTurnRound" | "chessTurnBlock" | "chessEngineSearch" | "chessPositionAnalysis" | "cliConfig" | "cliConversationActivity" | "conversation" | "conversationSettings" | "dictation" | "documentRef" | "document" | "hmemSearchTool" | "hmemSearchToolResult" | "hmemGetChunkTool" | "imageRef" | "image" | "imageGenJob" | "imageGenOutput" | "inlineImageGenOutput" | "keyframe" | "localTooling" | "localToolingResult" | "conversationMemoryStore" | "conversationMemoryContext" | "conversationMemoryChunk" | "messageCitation" | "message" | "messageBlock" | "poster" | "profile" | "attachmentProvider" | "providerStore" | "providerStoreDocument" | "user" | "session" | "termOriginTool" | "termOriginToolResult" | "toolUse" | "tTSJob" | "userKey" | "settings" | "userStore" | "userStoreDoc" | "userStoreDocAnnot" | "userStoreDocChunk" | "userStoreTool" | "userStoreToolResult" | "verification" | "videoRef" | "videoTrim" | "video" | "videoGenJob" | "videoGenOutput"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -979,6 +1000,746 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    ChessMatchContext: {
+      payload: Prisma.$ChessMatchContextPayload<ExtArgs>
+      fields: Prisma.ChessMatchContextFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ChessMatchContextFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessMatchContextPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ChessMatchContextFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessMatchContextPayload>
+        }
+        findFirst: {
+          args: Prisma.ChessMatchContextFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessMatchContextPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ChessMatchContextFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessMatchContextPayload>
+        }
+        findMany: {
+          args: Prisma.ChessMatchContextFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessMatchContextPayload>[]
+        }
+        create: {
+          args: Prisma.ChessMatchContextCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessMatchContextPayload>
+        }
+        createMany: {
+          args: Prisma.ChessMatchContextCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ChessMatchContextCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessMatchContextPayload>[]
+        }
+        delete: {
+          args: Prisma.ChessMatchContextDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessMatchContextPayload>
+        }
+        update: {
+          args: Prisma.ChessMatchContextUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessMatchContextPayload>
+        }
+        deleteMany: {
+          args: Prisma.ChessMatchContextDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ChessMatchContextUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ChessMatchContextUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessMatchContextPayload>[]
+        }
+        upsert: {
+          args: Prisma.ChessMatchContextUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessMatchContextPayload>
+        }
+        aggregate: {
+          args: Prisma.ChessMatchContextAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateChessMatchContext>
+        }
+        groupBy: {
+          args: Prisma.ChessMatchContextGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ChessMatchContextGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ChessMatchContextCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ChessMatchContextCountAggregateOutputType> | number
+        }
+      }
+    }
+    ChessMatch: {
+      payload: Prisma.$ChessMatchPayload<ExtArgs>
+      fields: Prisma.ChessMatchFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ChessMatchFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessMatchPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ChessMatchFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessMatchPayload>
+        }
+        findFirst: {
+          args: Prisma.ChessMatchFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessMatchPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ChessMatchFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessMatchPayload>
+        }
+        findMany: {
+          args: Prisma.ChessMatchFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessMatchPayload>[]
+        }
+        create: {
+          args: Prisma.ChessMatchCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessMatchPayload>
+        }
+        createMany: {
+          args: Prisma.ChessMatchCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ChessMatchCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessMatchPayload>[]
+        }
+        delete: {
+          args: Prisma.ChessMatchDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessMatchPayload>
+        }
+        update: {
+          args: Prisma.ChessMatchUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessMatchPayload>
+        }
+        deleteMany: {
+          args: Prisma.ChessMatchDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ChessMatchUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ChessMatchUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessMatchPayload>[]
+        }
+        upsert: {
+          args: Prisma.ChessMatchUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessMatchPayload>
+        }
+        aggregate: {
+          args: Prisma.ChessMatchAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateChessMatch>
+        }
+        groupBy: {
+          args: Prisma.ChessMatchGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ChessMatchGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ChessMatchCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ChessMatchCountAggregateOutputType> | number
+        }
+      }
+    }
+    ChessEngineConfig: {
+      payload: Prisma.$ChessEngineConfigPayload<ExtArgs>
+      fields: Prisma.ChessEngineConfigFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ChessEngineConfigFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessEngineConfigPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ChessEngineConfigFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessEngineConfigPayload>
+        }
+        findFirst: {
+          args: Prisma.ChessEngineConfigFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessEngineConfigPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ChessEngineConfigFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessEngineConfigPayload>
+        }
+        findMany: {
+          args: Prisma.ChessEngineConfigFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessEngineConfigPayload>[]
+        }
+        create: {
+          args: Prisma.ChessEngineConfigCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessEngineConfigPayload>
+        }
+        createMany: {
+          args: Prisma.ChessEngineConfigCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ChessEngineConfigCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessEngineConfigPayload>[]
+        }
+        delete: {
+          args: Prisma.ChessEngineConfigDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessEngineConfigPayload>
+        }
+        update: {
+          args: Prisma.ChessEngineConfigUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessEngineConfigPayload>
+        }
+        deleteMany: {
+          args: Prisma.ChessEngineConfigDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ChessEngineConfigUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ChessEngineConfigUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessEngineConfigPayload>[]
+        }
+        upsert: {
+          args: Prisma.ChessEngineConfigUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessEngineConfigPayload>
+        }
+        aggregate: {
+          args: Prisma.ChessEngineConfigAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateChessEngineConfig>
+        }
+        groupBy: {
+          args: Prisma.ChessEngineConfigGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ChessEngineConfigGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ChessEngineConfigCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ChessEngineConfigCountAggregateOutputType> | number
+        }
+      }
+    }
+    ChessMatchPlayer: {
+      payload: Prisma.$ChessMatchPlayerPayload<ExtArgs>
+      fields: Prisma.ChessMatchPlayerFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ChessMatchPlayerFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessMatchPlayerPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ChessMatchPlayerFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessMatchPlayerPayload>
+        }
+        findFirst: {
+          args: Prisma.ChessMatchPlayerFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessMatchPlayerPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ChessMatchPlayerFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessMatchPlayerPayload>
+        }
+        findMany: {
+          args: Prisma.ChessMatchPlayerFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessMatchPlayerPayload>[]
+        }
+        create: {
+          args: Prisma.ChessMatchPlayerCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessMatchPlayerPayload>
+        }
+        createMany: {
+          args: Prisma.ChessMatchPlayerCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ChessMatchPlayerCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessMatchPlayerPayload>[]
+        }
+        delete: {
+          args: Prisma.ChessMatchPlayerDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessMatchPlayerPayload>
+        }
+        update: {
+          args: Prisma.ChessMatchPlayerUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessMatchPlayerPayload>
+        }
+        deleteMany: {
+          args: Prisma.ChessMatchPlayerDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ChessMatchPlayerUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ChessMatchPlayerUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessMatchPlayerPayload>[]
+        }
+        upsert: {
+          args: Prisma.ChessMatchPlayerUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessMatchPlayerPayload>
+        }
+        aggregate: {
+          args: Prisma.ChessMatchPlayerAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateChessMatchPlayer>
+        }
+        groupBy: {
+          args: Prisma.ChessMatchPlayerGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ChessMatchPlayerGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ChessMatchPlayerCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ChessMatchPlayerCountAggregateOutputType> | number
+        }
+      }
+    }
+    ChessTurn: {
+      payload: Prisma.$ChessTurnPayload<ExtArgs>
+      fields: Prisma.ChessTurnFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ChessTurnFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessTurnPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ChessTurnFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessTurnPayload>
+        }
+        findFirst: {
+          args: Prisma.ChessTurnFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessTurnPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ChessTurnFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessTurnPayload>
+        }
+        findMany: {
+          args: Prisma.ChessTurnFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessTurnPayload>[]
+        }
+        create: {
+          args: Prisma.ChessTurnCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessTurnPayload>
+        }
+        createMany: {
+          args: Prisma.ChessTurnCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ChessTurnCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessTurnPayload>[]
+        }
+        delete: {
+          args: Prisma.ChessTurnDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessTurnPayload>
+        }
+        update: {
+          args: Prisma.ChessTurnUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessTurnPayload>
+        }
+        deleteMany: {
+          args: Prisma.ChessTurnDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ChessTurnUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ChessTurnUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessTurnPayload>[]
+        }
+        upsert: {
+          args: Prisma.ChessTurnUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessTurnPayload>
+        }
+        aggregate: {
+          args: Prisma.ChessTurnAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateChessTurn>
+        }
+        groupBy: {
+          args: Prisma.ChessTurnGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ChessTurnGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ChessTurnCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ChessTurnCountAggregateOutputType> | number
+        }
+      }
+    }
+    ChessTurnAttempt: {
+      payload: Prisma.$ChessTurnAttemptPayload<ExtArgs>
+      fields: Prisma.ChessTurnAttemptFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ChessTurnAttemptFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessTurnAttemptPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ChessTurnAttemptFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessTurnAttemptPayload>
+        }
+        findFirst: {
+          args: Prisma.ChessTurnAttemptFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessTurnAttemptPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ChessTurnAttemptFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessTurnAttemptPayload>
+        }
+        findMany: {
+          args: Prisma.ChessTurnAttemptFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessTurnAttemptPayload>[]
+        }
+        create: {
+          args: Prisma.ChessTurnAttemptCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessTurnAttemptPayload>
+        }
+        createMany: {
+          args: Prisma.ChessTurnAttemptCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ChessTurnAttemptCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessTurnAttemptPayload>[]
+        }
+        delete: {
+          args: Prisma.ChessTurnAttemptDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessTurnAttemptPayload>
+        }
+        update: {
+          args: Prisma.ChessTurnAttemptUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessTurnAttemptPayload>
+        }
+        deleteMany: {
+          args: Prisma.ChessTurnAttemptDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ChessTurnAttemptUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ChessTurnAttemptUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessTurnAttemptPayload>[]
+        }
+        upsert: {
+          args: Prisma.ChessTurnAttemptUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessTurnAttemptPayload>
+        }
+        aggregate: {
+          args: Prisma.ChessTurnAttemptAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateChessTurnAttempt>
+        }
+        groupBy: {
+          args: Prisma.ChessTurnAttemptGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ChessTurnAttemptGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ChessTurnAttemptCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ChessTurnAttemptCountAggregateOutputType> | number
+        }
+      }
+    }
+    ChessTurnRound: {
+      payload: Prisma.$ChessTurnRoundPayload<ExtArgs>
+      fields: Prisma.ChessTurnRoundFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ChessTurnRoundFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessTurnRoundPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ChessTurnRoundFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessTurnRoundPayload>
+        }
+        findFirst: {
+          args: Prisma.ChessTurnRoundFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessTurnRoundPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ChessTurnRoundFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessTurnRoundPayload>
+        }
+        findMany: {
+          args: Prisma.ChessTurnRoundFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessTurnRoundPayload>[]
+        }
+        create: {
+          args: Prisma.ChessTurnRoundCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessTurnRoundPayload>
+        }
+        createMany: {
+          args: Prisma.ChessTurnRoundCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ChessTurnRoundCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessTurnRoundPayload>[]
+        }
+        delete: {
+          args: Prisma.ChessTurnRoundDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessTurnRoundPayload>
+        }
+        update: {
+          args: Prisma.ChessTurnRoundUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessTurnRoundPayload>
+        }
+        deleteMany: {
+          args: Prisma.ChessTurnRoundDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ChessTurnRoundUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ChessTurnRoundUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessTurnRoundPayload>[]
+        }
+        upsert: {
+          args: Prisma.ChessTurnRoundUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessTurnRoundPayload>
+        }
+        aggregate: {
+          args: Prisma.ChessTurnRoundAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateChessTurnRound>
+        }
+        groupBy: {
+          args: Prisma.ChessTurnRoundGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ChessTurnRoundGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ChessTurnRoundCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ChessTurnRoundCountAggregateOutputType> | number
+        }
+      }
+    }
+    ChessTurnBlock: {
+      payload: Prisma.$ChessTurnBlockPayload<ExtArgs>
+      fields: Prisma.ChessTurnBlockFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ChessTurnBlockFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessTurnBlockPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ChessTurnBlockFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessTurnBlockPayload>
+        }
+        findFirst: {
+          args: Prisma.ChessTurnBlockFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessTurnBlockPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ChessTurnBlockFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessTurnBlockPayload>
+        }
+        findMany: {
+          args: Prisma.ChessTurnBlockFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessTurnBlockPayload>[]
+        }
+        create: {
+          args: Prisma.ChessTurnBlockCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessTurnBlockPayload>
+        }
+        createMany: {
+          args: Prisma.ChessTurnBlockCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ChessTurnBlockCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessTurnBlockPayload>[]
+        }
+        delete: {
+          args: Prisma.ChessTurnBlockDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessTurnBlockPayload>
+        }
+        update: {
+          args: Prisma.ChessTurnBlockUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessTurnBlockPayload>
+        }
+        deleteMany: {
+          args: Prisma.ChessTurnBlockDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ChessTurnBlockUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ChessTurnBlockUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessTurnBlockPayload>[]
+        }
+        upsert: {
+          args: Prisma.ChessTurnBlockUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessTurnBlockPayload>
+        }
+        aggregate: {
+          args: Prisma.ChessTurnBlockAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateChessTurnBlock>
+        }
+        groupBy: {
+          args: Prisma.ChessTurnBlockGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ChessTurnBlockGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ChessTurnBlockCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ChessTurnBlockCountAggregateOutputType> | number
+        }
+      }
+    }
+    ChessEngineSearch: {
+      payload: Prisma.$ChessEngineSearchPayload<ExtArgs>
+      fields: Prisma.ChessEngineSearchFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ChessEngineSearchFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessEngineSearchPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ChessEngineSearchFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessEngineSearchPayload>
+        }
+        findFirst: {
+          args: Prisma.ChessEngineSearchFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessEngineSearchPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ChessEngineSearchFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessEngineSearchPayload>
+        }
+        findMany: {
+          args: Prisma.ChessEngineSearchFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessEngineSearchPayload>[]
+        }
+        create: {
+          args: Prisma.ChessEngineSearchCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessEngineSearchPayload>
+        }
+        createMany: {
+          args: Prisma.ChessEngineSearchCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ChessEngineSearchCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessEngineSearchPayload>[]
+        }
+        delete: {
+          args: Prisma.ChessEngineSearchDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessEngineSearchPayload>
+        }
+        update: {
+          args: Prisma.ChessEngineSearchUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessEngineSearchPayload>
+        }
+        deleteMany: {
+          args: Prisma.ChessEngineSearchDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ChessEngineSearchUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ChessEngineSearchUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessEngineSearchPayload>[]
+        }
+        upsert: {
+          args: Prisma.ChessEngineSearchUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessEngineSearchPayload>
+        }
+        aggregate: {
+          args: Prisma.ChessEngineSearchAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateChessEngineSearch>
+        }
+        groupBy: {
+          args: Prisma.ChessEngineSearchGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ChessEngineSearchGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ChessEngineSearchCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ChessEngineSearchCountAggregateOutputType> | number
+        }
+      }
+    }
+    ChessPositionAnalysis: {
+      payload: Prisma.$ChessPositionAnalysisPayload<ExtArgs>
+      fields: Prisma.ChessPositionAnalysisFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ChessPositionAnalysisFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessPositionAnalysisPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ChessPositionAnalysisFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessPositionAnalysisPayload>
+        }
+        findFirst: {
+          args: Prisma.ChessPositionAnalysisFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessPositionAnalysisPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ChessPositionAnalysisFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessPositionAnalysisPayload>
+        }
+        findMany: {
+          args: Prisma.ChessPositionAnalysisFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessPositionAnalysisPayload>[]
+        }
+        create: {
+          args: Prisma.ChessPositionAnalysisCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessPositionAnalysisPayload>
+        }
+        createMany: {
+          args: Prisma.ChessPositionAnalysisCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ChessPositionAnalysisCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessPositionAnalysisPayload>[]
+        }
+        delete: {
+          args: Prisma.ChessPositionAnalysisDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessPositionAnalysisPayload>
+        }
+        update: {
+          args: Prisma.ChessPositionAnalysisUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessPositionAnalysisPayload>
+        }
+        deleteMany: {
+          args: Prisma.ChessPositionAnalysisDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ChessPositionAnalysisUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ChessPositionAnalysisUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessPositionAnalysisPayload>[]
+        }
+        upsert: {
+          args: Prisma.ChessPositionAnalysisUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessPositionAnalysisPayload>
+        }
+        aggregate: {
+          args: Prisma.ChessPositionAnalysisAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateChessPositionAnalysis>
+        }
+        groupBy: {
+          args: Prisma.ChessPositionAnalysisGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ChessPositionAnalysisGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ChessPositionAnalysisCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ChessPositionAnalysisCountAggregateOutputType> | number
+        }
+      }
+    }
     CliConfig: {
       payload: Prisma.$CliConfigPayload<ExtArgs>
       fields: Prisma.CliConfigFieldRefs
@@ -1497,6 +2258,228 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    HmemSearchTool: {
+      payload: Prisma.$HmemSearchToolPayload<ExtArgs>
+      fields: Prisma.HmemSearchToolFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.HmemSearchToolFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HmemSearchToolPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.HmemSearchToolFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HmemSearchToolPayload>
+        }
+        findFirst: {
+          args: Prisma.HmemSearchToolFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HmemSearchToolPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.HmemSearchToolFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HmemSearchToolPayload>
+        }
+        findMany: {
+          args: Prisma.HmemSearchToolFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HmemSearchToolPayload>[]
+        }
+        create: {
+          args: Prisma.HmemSearchToolCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HmemSearchToolPayload>
+        }
+        createMany: {
+          args: Prisma.HmemSearchToolCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.HmemSearchToolCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HmemSearchToolPayload>[]
+        }
+        delete: {
+          args: Prisma.HmemSearchToolDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HmemSearchToolPayload>
+        }
+        update: {
+          args: Prisma.HmemSearchToolUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HmemSearchToolPayload>
+        }
+        deleteMany: {
+          args: Prisma.HmemSearchToolDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.HmemSearchToolUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.HmemSearchToolUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HmemSearchToolPayload>[]
+        }
+        upsert: {
+          args: Prisma.HmemSearchToolUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HmemSearchToolPayload>
+        }
+        aggregate: {
+          args: Prisma.HmemSearchToolAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateHmemSearchTool>
+        }
+        groupBy: {
+          args: Prisma.HmemSearchToolGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.HmemSearchToolGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.HmemSearchToolCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.HmemSearchToolCountAggregateOutputType> | number
+        }
+      }
+    }
+    HmemSearchToolResult: {
+      payload: Prisma.$HmemSearchToolResultPayload<ExtArgs>
+      fields: Prisma.HmemSearchToolResultFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.HmemSearchToolResultFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HmemSearchToolResultPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.HmemSearchToolResultFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HmemSearchToolResultPayload>
+        }
+        findFirst: {
+          args: Prisma.HmemSearchToolResultFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HmemSearchToolResultPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.HmemSearchToolResultFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HmemSearchToolResultPayload>
+        }
+        findMany: {
+          args: Prisma.HmemSearchToolResultFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HmemSearchToolResultPayload>[]
+        }
+        create: {
+          args: Prisma.HmemSearchToolResultCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HmemSearchToolResultPayload>
+        }
+        createMany: {
+          args: Prisma.HmemSearchToolResultCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.HmemSearchToolResultCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HmemSearchToolResultPayload>[]
+        }
+        delete: {
+          args: Prisma.HmemSearchToolResultDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HmemSearchToolResultPayload>
+        }
+        update: {
+          args: Prisma.HmemSearchToolResultUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HmemSearchToolResultPayload>
+        }
+        deleteMany: {
+          args: Prisma.HmemSearchToolResultDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.HmemSearchToolResultUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.HmemSearchToolResultUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HmemSearchToolResultPayload>[]
+        }
+        upsert: {
+          args: Prisma.HmemSearchToolResultUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HmemSearchToolResultPayload>
+        }
+        aggregate: {
+          args: Prisma.HmemSearchToolResultAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateHmemSearchToolResult>
+        }
+        groupBy: {
+          args: Prisma.HmemSearchToolResultGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.HmemSearchToolResultGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.HmemSearchToolResultCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.HmemSearchToolResultCountAggregateOutputType> | number
+        }
+      }
+    }
+    HmemGetChunkTool: {
+      payload: Prisma.$HmemGetChunkToolPayload<ExtArgs>
+      fields: Prisma.HmemGetChunkToolFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.HmemGetChunkToolFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HmemGetChunkToolPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.HmemGetChunkToolFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HmemGetChunkToolPayload>
+        }
+        findFirst: {
+          args: Prisma.HmemGetChunkToolFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HmemGetChunkToolPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.HmemGetChunkToolFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HmemGetChunkToolPayload>
+        }
+        findMany: {
+          args: Prisma.HmemGetChunkToolFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HmemGetChunkToolPayload>[]
+        }
+        create: {
+          args: Prisma.HmemGetChunkToolCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HmemGetChunkToolPayload>
+        }
+        createMany: {
+          args: Prisma.HmemGetChunkToolCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.HmemGetChunkToolCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HmemGetChunkToolPayload>[]
+        }
+        delete: {
+          args: Prisma.HmemGetChunkToolDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HmemGetChunkToolPayload>
+        }
+        update: {
+          args: Prisma.HmemGetChunkToolUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HmemGetChunkToolPayload>
+        }
+        deleteMany: {
+          args: Prisma.HmemGetChunkToolDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.HmemGetChunkToolUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.HmemGetChunkToolUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HmemGetChunkToolPayload>[]
+        }
+        upsert: {
+          args: Prisma.HmemGetChunkToolUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HmemGetChunkToolPayload>
+        }
+        aggregate: {
+          args: Prisma.HmemGetChunkToolAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateHmemGetChunkTool>
+        }
+        groupBy: {
+          args: Prisma.HmemGetChunkToolGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.HmemGetChunkToolGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.HmemGetChunkToolCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.HmemGetChunkToolCountAggregateOutputType> | number
+        }
+      }
+    }
     ImageRef: {
       payload: Prisma.$ImageRefPayload<ExtArgs>
       fields: Prisma.ImageRefFieldRefs
@@ -1941,6 +2924,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    LocalTooling: {
+      payload: Prisma.$LocalToolingPayload<ExtArgs>
+      fields: Prisma.LocalToolingFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.LocalToolingFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LocalToolingPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.LocalToolingFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LocalToolingPayload>
+        }
+        findFirst: {
+          args: Prisma.LocalToolingFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LocalToolingPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.LocalToolingFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LocalToolingPayload>
+        }
+        findMany: {
+          args: Prisma.LocalToolingFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LocalToolingPayload>[]
+        }
+        create: {
+          args: Prisma.LocalToolingCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LocalToolingPayload>
+        }
+        createMany: {
+          args: Prisma.LocalToolingCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.LocalToolingCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LocalToolingPayload>[]
+        }
+        delete: {
+          args: Prisma.LocalToolingDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LocalToolingPayload>
+        }
+        update: {
+          args: Prisma.LocalToolingUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LocalToolingPayload>
+        }
+        deleteMany: {
+          args: Prisma.LocalToolingDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.LocalToolingUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.LocalToolingUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LocalToolingPayload>[]
+        }
+        upsert: {
+          args: Prisma.LocalToolingUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LocalToolingPayload>
+        }
+        aggregate: {
+          args: Prisma.LocalToolingAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateLocalTooling>
+        }
+        groupBy: {
+          args: Prisma.LocalToolingGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LocalToolingGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.LocalToolingCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LocalToolingCountAggregateOutputType> | number
+        }
+      }
+    }
+    LocalToolingResult: {
+      payload: Prisma.$LocalToolingResultPayload<ExtArgs>
+      fields: Prisma.LocalToolingResultFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.LocalToolingResultFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LocalToolingResultPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.LocalToolingResultFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LocalToolingResultPayload>
+        }
+        findFirst: {
+          args: Prisma.LocalToolingResultFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LocalToolingResultPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.LocalToolingResultFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LocalToolingResultPayload>
+        }
+        findMany: {
+          args: Prisma.LocalToolingResultFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LocalToolingResultPayload>[]
+        }
+        create: {
+          args: Prisma.LocalToolingResultCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LocalToolingResultPayload>
+        }
+        createMany: {
+          args: Prisma.LocalToolingResultCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.LocalToolingResultCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LocalToolingResultPayload>[]
+        }
+        delete: {
+          args: Prisma.LocalToolingResultDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LocalToolingResultPayload>
+        }
+        update: {
+          args: Prisma.LocalToolingResultUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LocalToolingResultPayload>
+        }
+        deleteMany: {
+          args: Prisma.LocalToolingResultDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.LocalToolingResultUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.LocalToolingResultUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LocalToolingResultPayload>[]
+        }
+        upsert: {
+          args: Prisma.LocalToolingResultUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LocalToolingResultPayload>
+        }
+        aggregate: {
+          args: Prisma.LocalToolingResultAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateLocalToolingResult>
+        }
+        groupBy: {
+          args: Prisma.LocalToolingResultGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LocalToolingResultGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.LocalToolingResultCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LocalToolingResultCountAggregateOutputType> | number
+        }
+      }
+    }
     ConversationMemoryStore: {
       payload: Prisma.$ConversationMemoryStorePayload<ExtArgs>
       fields: Prisma.ConversationMemoryStoreFieldRefs
@@ -2160,6 +3291,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.ConversationMemoryChunkCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.ConversationMemoryChunkCountAggregateOutputType> | number
+        }
+      }
+    }
+    MessageCitation: {
+      payload: Prisma.$MessageCitationPayload<ExtArgs>
+      fields: Prisma.MessageCitationFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.MessageCitationFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MessageCitationPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.MessageCitationFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MessageCitationPayload>
+        }
+        findFirst: {
+          args: Prisma.MessageCitationFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MessageCitationPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.MessageCitationFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MessageCitationPayload>
+        }
+        findMany: {
+          args: Prisma.MessageCitationFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MessageCitationPayload>[]
+        }
+        create: {
+          args: Prisma.MessageCitationCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MessageCitationPayload>
+        }
+        createMany: {
+          args: Prisma.MessageCitationCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.MessageCitationCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MessageCitationPayload>[]
+        }
+        delete: {
+          args: Prisma.MessageCitationDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MessageCitationPayload>
+        }
+        update: {
+          args: Prisma.MessageCitationUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MessageCitationPayload>
+        }
+        deleteMany: {
+          args: Prisma.MessageCitationDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.MessageCitationUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.MessageCitationUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MessageCitationPayload>[]
+        }
+        upsert: {
+          args: Prisma.MessageCitationUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MessageCitationPayload>
+        }
+        aggregate: {
+          args: Prisma.MessageCitationAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMessageCitation>
+        }
+        groupBy: {
+          args: Prisma.MessageCitationGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MessageCitationGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.MessageCitationCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MessageCitationCountAggregateOutputType> | number
         }
       }
     }
@@ -2829,6 +4034,228 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    TermOriginTool: {
+      payload: Prisma.$TermOriginToolPayload<ExtArgs>
+      fields: Prisma.TermOriginToolFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.TermOriginToolFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TermOriginToolPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.TermOriginToolFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TermOriginToolPayload>
+        }
+        findFirst: {
+          args: Prisma.TermOriginToolFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TermOriginToolPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.TermOriginToolFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TermOriginToolPayload>
+        }
+        findMany: {
+          args: Prisma.TermOriginToolFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TermOriginToolPayload>[]
+        }
+        create: {
+          args: Prisma.TermOriginToolCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TermOriginToolPayload>
+        }
+        createMany: {
+          args: Prisma.TermOriginToolCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.TermOriginToolCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TermOriginToolPayload>[]
+        }
+        delete: {
+          args: Prisma.TermOriginToolDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TermOriginToolPayload>
+        }
+        update: {
+          args: Prisma.TermOriginToolUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TermOriginToolPayload>
+        }
+        deleteMany: {
+          args: Prisma.TermOriginToolDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.TermOriginToolUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.TermOriginToolUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TermOriginToolPayload>[]
+        }
+        upsert: {
+          args: Prisma.TermOriginToolUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TermOriginToolPayload>
+        }
+        aggregate: {
+          args: Prisma.TermOriginToolAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTermOriginTool>
+        }
+        groupBy: {
+          args: Prisma.TermOriginToolGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TermOriginToolGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.TermOriginToolCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TermOriginToolCountAggregateOutputType> | number
+        }
+      }
+    }
+    TermOriginToolResult: {
+      payload: Prisma.$TermOriginToolResultPayload<ExtArgs>
+      fields: Prisma.TermOriginToolResultFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.TermOriginToolResultFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TermOriginToolResultPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.TermOriginToolResultFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TermOriginToolResultPayload>
+        }
+        findFirst: {
+          args: Prisma.TermOriginToolResultFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TermOriginToolResultPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.TermOriginToolResultFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TermOriginToolResultPayload>
+        }
+        findMany: {
+          args: Prisma.TermOriginToolResultFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TermOriginToolResultPayload>[]
+        }
+        create: {
+          args: Prisma.TermOriginToolResultCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TermOriginToolResultPayload>
+        }
+        createMany: {
+          args: Prisma.TermOriginToolResultCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.TermOriginToolResultCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TermOriginToolResultPayload>[]
+        }
+        delete: {
+          args: Prisma.TermOriginToolResultDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TermOriginToolResultPayload>
+        }
+        update: {
+          args: Prisma.TermOriginToolResultUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TermOriginToolResultPayload>
+        }
+        deleteMany: {
+          args: Prisma.TermOriginToolResultDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.TermOriginToolResultUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.TermOriginToolResultUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TermOriginToolResultPayload>[]
+        }
+        upsert: {
+          args: Prisma.TermOriginToolResultUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TermOriginToolResultPayload>
+        }
+        aggregate: {
+          args: Prisma.TermOriginToolResultAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTermOriginToolResult>
+        }
+        groupBy: {
+          args: Prisma.TermOriginToolResultGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TermOriginToolResultGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.TermOriginToolResultCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TermOriginToolResultCountAggregateOutputType> | number
+        }
+      }
+    }
+    ToolUse: {
+      payload: Prisma.$ToolUsePayload<ExtArgs>
+      fields: Prisma.ToolUseFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ToolUseFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ToolUsePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ToolUseFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ToolUsePayload>
+        }
+        findFirst: {
+          args: Prisma.ToolUseFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ToolUsePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ToolUseFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ToolUsePayload>
+        }
+        findMany: {
+          args: Prisma.ToolUseFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ToolUsePayload>[]
+        }
+        create: {
+          args: Prisma.ToolUseCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ToolUsePayload>
+        }
+        createMany: {
+          args: Prisma.ToolUseCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ToolUseCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ToolUsePayload>[]
+        }
+        delete: {
+          args: Prisma.ToolUseDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ToolUsePayload>
+        }
+        update: {
+          args: Prisma.ToolUseUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ToolUsePayload>
+        }
+        deleteMany: {
+          args: Prisma.ToolUseDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ToolUseUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ToolUseUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ToolUsePayload>[]
+        }
+        upsert: {
+          args: Prisma.ToolUseUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ToolUsePayload>
+        }
+        aggregate: {
+          args: Prisma.ToolUseAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateToolUse>
+        }
+        groupBy: {
+          args: Prisma.ToolUseGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ToolUseGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ToolUseCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ToolUseCountAggregateOutputType> | number
+        }
+      }
+    }
     TTSJob: {
       payload: Prisma.$TTSJobPayload<ExtArgs>
       fields: Prisma.TTSJobFieldRefs
@@ -3344,6 +4771,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.UserStoreDocChunkCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.UserStoreDocChunkCountAggregateOutputType> | number
+        }
+      }
+    }
+    UserStoreTool: {
+      payload: Prisma.$UserStoreToolPayload<ExtArgs>
+      fields: Prisma.UserStoreToolFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.UserStoreToolFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserStoreToolPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.UserStoreToolFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserStoreToolPayload>
+        }
+        findFirst: {
+          args: Prisma.UserStoreToolFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserStoreToolPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.UserStoreToolFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserStoreToolPayload>
+        }
+        findMany: {
+          args: Prisma.UserStoreToolFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserStoreToolPayload>[]
+        }
+        create: {
+          args: Prisma.UserStoreToolCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserStoreToolPayload>
+        }
+        createMany: {
+          args: Prisma.UserStoreToolCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.UserStoreToolCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserStoreToolPayload>[]
+        }
+        delete: {
+          args: Prisma.UserStoreToolDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserStoreToolPayload>
+        }
+        update: {
+          args: Prisma.UserStoreToolUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserStoreToolPayload>
+        }
+        deleteMany: {
+          args: Prisma.UserStoreToolDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.UserStoreToolUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.UserStoreToolUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserStoreToolPayload>[]
+        }
+        upsert: {
+          args: Prisma.UserStoreToolUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserStoreToolPayload>
+        }
+        aggregate: {
+          args: Prisma.UserStoreToolAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateUserStoreTool>
+        }
+        groupBy: {
+          args: Prisma.UserStoreToolGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.UserStoreToolGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.UserStoreToolCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.UserStoreToolCountAggregateOutputType> | number
+        }
+      }
+    }
+    UserStoreToolResult: {
+      payload: Prisma.$UserStoreToolResultPayload<ExtArgs>
+      fields: Prisma.UserStoreToolResultFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.UserStoreToolResultFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserStoreToolResultPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.UserStoreToolResultFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserStoreToolResultPayload>
+        }
+        findFirst: {
+          args: Prisma.UserStoreToolResultFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserStoreToolResultPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.UserStoreToolResultFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserStoreToolResultPayload>
+        }
+        findMany: {
+          args: Prisma.UserStoreToolResultFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserStoreToolResultPayload>[]
+        }
+        create: {
+          args: Prisma.UserStoreToolResultCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserStoreToolResultPayload>
+        }
+        createMany: {
+          args: Prisma.UserStoreToolResultCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.UserStoreToolResultCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserStoreToolResultPayload>[]
+        }
+        delete: {
+          args: Prisma.UserStoreToolResultDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserStoreToolResultPayload>
+        }
+        update: {
+          args: Prisma.UserStoreToolResultUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserStoreToolResultPayload>
+        }
+        deleteMany: {
+          args: Prisma.UserStoreToolResultDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.UserStoreToolResultUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.UserStoreToolResultUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserStoreToolResultPayload>[]
+        }
+        upsert: {
+          args: Prisma.UserStoreToolResultUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserStoreToolResultPayload>
+        }
+        aggregate: {
+          args: Prisma.UserStoreToolResultAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateUserStoreToolResult>
+        }
+        groupBy: {
+          args: Prisma.UserStoreToolResultGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.UserStoreToolResultGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.UserStoreToolResultCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.UserStoreToolResultCountAggregateOutputType> | number
         }
       }
     }
@@ -4017,6 +5592,224 @@ export const AudioGenOutputScalarFieldEnum = {
 export type AudioGenOutputScalarFieldEnum = (typeof AudioGenOutputScalarFieldEnum)[keyof typeof AudioGenOutputScalarFieldEnum]
 
 
+export const ChessMatchContextScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  matchCount: 'matchCount',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ChessMatchContextScalarFieldEnum = (typeof ChessMatchContextScalarFieldEnum)[keyof typeof ChessMatchContextScalarFieldEnum]
+
+
+export const ChessMatchScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  contextId: 'contextId',
+  conversationId: 'conversationId',
+  ordinal: 'ordinal',
+  status: 'status',
+  composition: 'composition',
+  startId: 'startId',
+  startFen: 'startFen',
+  currentFen: 'currentFen',
+  ply: 'ply',
+  ending: 'ending',
+  winner: 'winner',
+  pgn: 'pgn',
+  pausedReason: 'pausedReason',
+  pausedAt: 'pausedAt',
+  startedAt: 'startedAt',
+  endedAt: 'endedAt',
+  deletedAt: 'deletedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ChessMatchScalarFieldEnum = (typeof ChessMatchScalarFieldEnum)[keyof typeof ChessMatchScalarFieldEnum]
+
+
+export const ChessEngineConfigScalarFieldEnum = {
+  id: 'id',
+  engine: 'engine',
+  engineVersion: 'engineVersion',
+  threads: 'threads',
+  hashMb: 'hashMb',
+  multiPv: 'multiPv',
+  uciChess960: 'uciChess960',
+  uciShowWdl: 'uciShowWdl',
+  syzygyEnabled: 'syzygyEnabled',
+  skillLevel: 'skillLevel',
+  uciElo: 'uciElo',
+  maxDepth: 'maxDepth',
+  maxNodes: 'maxNodes',
+  moveTimeMs: 'moveTimeMs',
+  createdAt: 'createdAt'
+} as const
+
+export type ChessEngineConfigScalarFieldEnum = (typeof ChessEngineConfigScalarFieldEnum)[keyof typeof ChessEngineConfigScalarFieldEnum]
+
+
+export const ChessMatchPlayerScalarFieldEnum = {
+  id: 'id',
+  matchId: 'matchId',
+  color: 'color',
+  type: 'type',
+  userId: 'userId',
+  hintsAllowed: 'hintsAllowed',
+  provider: 'provider',
+  model: 'model',
+  effort: 'effort',
+  difficulty: 'difficulty',
+  engineConfigId: 'engineConfigId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ChessMatchPlayerScalarFieldEnum = (typeof ChessMatchPlayerScalarFieldEnum)[keyof typeof ChessMatchPlayerScalarFieldEnum]
+
+
+export const ChessTurnScalarFieldEnum = {
+  id: 'id',
+  matchId: 'matchId',
+  playerId: 'playerId',
+  ordinal: 'ordinal',
+  ply: 'ply',
+  color: 'color',
+  fenBefore: 'fenBefore',
+  fenAfter: 'fenAfter',
+  uci: 'uci',
+  san: 'san',
+  elapsedMs: 'elapsedMs',
+  activeMs: 'activeMs',
+  hintUsedAt: 'hintUsedAt',
+  hintElapsedMs: 'hintElapsedMs',
+  hintUci: 'hintUci',
+  hintSan: 'hintSan',
+  hintDepth: 'hintDepth',
+  hintAnalysisId: 'hintAnalysisId',
+  startedAt: 'startedAt',
+  settledAt: 'settledAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ChessTurnScalarFieldEnum = (typeof ChessTurnScalarFieldEnum)[keyof typeof ChessTurnScalarFieldEnum]
+
+
+export const ChessTurnAttemptScalarFieldEnum = {
+  id: 'id',
+  turnId: 'turnId',
+  attempt: 'attempt',
+  outcome: 'outcome',
+  rejection: 'rejection',
+  reason: 'reason',
+  submittedMove: 'submittedMove',
+  elapsedMs: 'elapsedMs',
+  inputTokens: 'inputTokens',
+  outputTokens: 'outputTokens',
+  reasoningTokens: 'reasoningTokens',
+  cachedTokens: 'cachedTokens',
+  totalTokens: 'totalTokens',
+  startedAt: 'startedAt',
+  settledAt: 'settledAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ChessTurnAttemptScalarFieldEnum = (typeof ChessTurnAttemptScalarFieldEnum)[keyof typeof ChessTurnAttemptScalarFieldEnum]
+
+
+export const ChessTurnRoundScalarFieldEnum = {
+  id: 'id',
+  attemptId: 'attemptId',
+  round: 'round',
+  requestId: 'requestId',
+  containerId: 'containerId',
+  record: 'record',
+  elapsedMs: 'elapsedMs',
+  inputTokens: 'inputTokens',
+  outputTokens: 'outputTokens',
+  reasoningTokens: 'reasoningTokens',
+  cachedTokens: 'cachedTokens',
+  totalTokens: 'totalTokens',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ChessTurnRoundScalarFieldEnum = (typeof ChessTurnRoundScalarFieldEnum)[keyof typeof ChessTurnRoundScalarFieldEnum]
+
+
+export const ChessTurnBlockScalarFieldEnum = {
+  id: 'id',
+  attemptId: 'attemptId',
+  roundId: 'roundId',
+  ordinal: 'ordinal',
+  type: 'type',
+  content: 'content',
+  name: 'name',
+  callId: 'callId',
+  durationMs: 'durationMs',
+  startedAt: 'startedAt',
+  endedAt: 'endedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ChessTurnBlockScalarFieldEnum = (typeof ChessTurnBlockScalarFieldEnum)[keyof typeof ChessTurnBlockScalarFieldEnum]
+
+
+export const ChessEngineSearchScalarFieldEnum = {
+  id: 'id',
+  attemptId: 'attemptId',
+  engineConfigId: 'engineConfigId',
+  depth: 'depth',
+  selDepth: 'selDepth',
+  nodes: 'nodes',
+  nodesPerSec: 'nodesPerSec',
+  hashFull: 'hashFull',
+  tbHits: 'tbHits',
+  scoreCp: 'scoreCp',
+  scoreMate: 'scoreMate',
+  wdlWin: 'wdlWin',
+  wdlDraw: 'wdlDraw',
+  wdlLoss: 'wdlLoss',
+  principalVarUci: 'principalVarUci',
+  elapsedMs: 'elapsedMs',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ChessEngineSearchScalarFieldEnum = (typeof ChessEngineSearchScalarFieldEnum)[keyof typeof ChessEngineSearchScalarFieldEnum]
+
+
+export const ChessPositionAnalysisScalarFieldEnum = {
+  id: 'id',
+  matchId: 'matchId',
+  ply: 'ply',
+  fen: 'fen',
+  purpose: 'purpose',
+  engineConfigId: 'engineConfigId',
+  depth: 'depth',
+  selDepth: 'selDepth',
+  nodes: 'nodes',
+  elapsedMs: 'elapsedMs',
+  scoreCp: 'scoreCp',
+  scoreMate: 'scoreMate',
+  wdlWin: 'wdlWin',
+  wdlDraw: 'wdlDraw',
+  wdlLoss: 'wdlLoss',
+  bestMoveUci: 'bestMoveUci',
+  bestMoveSan: 'bestMoveSan',
+  principalVarUci: 'principalVarUci',
+  principalVarSan: 'principalVarSan',
+  createdAt: 'createdAt'
+} as const
+
+export type ChessPositionAnalysisScalarFieldEnum = (typeof ChessPositionAnalysisScalarFieldEnum)[keyof typeof ChessPositionAnalysisScalarFieldEnum]
+
+
 export const CliConfigScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
@@ -4172,6 +5965,96 @@ export const DocumentScalarFieldEnum = {
 } as const
 
 export type DocumentScalarFieldEnum = (typeof DocumentScalarFieldEnum)[keyof typeof DocumentScalarFieldEnum]
+
+
+export const HmemSearchToolScalarFieldEnum = {
+  id: 'id',
+  toolUseId: 'toolUseId',
+  query: 'query',
+  searchTerms: 'searchTerms',
+  scope: 'scope',
+  conversationTitle: 'conversationTitle',
+  maxResults: 'maxResults',
+  threshold: 'threshold',
+  semanticCount: 'semanticCount',
+  fulltextCount: 'fulltextCount',
+  overlapCount: 'overlapCount',
+  jaccardSimilarity: 'jaccardSimilarity',
+  note: 'note',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type HmemSearchToolScalarFieldEnum = (typeof HmemSearchToolScalarFieldEnum)[keyof typeof HmemSearchToolScalarFieldEnum]
+
+
+export const HmemSearchToolResultScalarFieldEnum = {
+  id: 'id',
+  hmemSearchToolId: 'hmemSearchToolId',
+  ordinal: 'ordinal',
+  strategy: 'strategy',
+  semanticScore: 'semanticScore',
+  semanticRank: 'semanticRank',
+  fulltextScore: 'fulltextScore',
+  fulltextRank: 'fulltextRank',
+  chunkId: 'chunkId',
+  provenanceId: 'provenanceId',
+  conversationId: 'conversationId',
+  messageIdStart: 'messageIdStart',
+  messageIdEnd: 'messageIdEnd',
+  chunkIndex: 'chunkIndex',
+  ordinalStart: 'ordinalStart',
+  ordinalEndExclusive: 'ordinalEndExclusive',
+  conversationTitle: 'conversationTitle',
+  excerpt: 'excerpt',
+  tokenCount: 'tokenCount',
+  messageTimestampStart: 'messageTimestampStart',
+  messageTimestampEnd: 'messageTimestampEnd',
+  providerModelsRaw: 'providerModelsRaw',
+  hasAttachments: 'hasAttachments',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type HmemSearchToolResultScalarFieldEnum = (typeof HmemSearchToolResultScalarFieldEnum)[keyof typeof HmemSearchToolResultScalarFieldEnum]
+
+
+export const HmemGetChunkToolScalarFieldEnum = {
+  id: 'id',
+  toolUseId: 'toolUseId',
+  mode: 'mode',
+  requestedChunkId: 'requestedChunkId',
+  conversationId: 'conversationId',
+  ordinal: 'ordinal',
+  direction: 'direction',
+  found: 'found',
+  reason: 'reason',
+  chunkId: 'chunkId',
+  chunkConversationId: 'chunkConversationId',
+  conversationTitle: 'conversationTitle',
+  chunkIndex: 'chunkIndex',
+  ordinalStart: 'ordinalStart',
+  ordinalEndExclusive: 'ordinalEndExclusive',
+  chunkedMessagesCount: 'chunkedMessagesCount',
+  tokenCount: 'tokenCount',
+  chunkingState: 'chunkingState',
+  providerModelsRaw: 'providerModelsRaw',
+  hasAttachments: 'hasAttachments',
+  attachmentProvenanceIdsRaw: 'attachmentProvenanceIdsRaw',
+  messageTimestampStart: 'messageTimestampStart',
+  messageTimestampEnd: 'messageTimestampEnd',
+  transcript: 'transcript',
+  previousChunkId: 'previousChunkId',
+  previousOrdinalStart: 'previousOrdinalStart',
+  previousOrdinalEndExclusive: 'previousOrdinalEndExclusive',
+  nextChunkId: 'nextChunkId',
+  nextOrdinalStart: 'nextOrdinalStart',
+  nextOrdinalEndExclusive: 'nextOrdinalEndExclusive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type HmemGetChunkToolScalarFieldEnum = (typeof HmemGetChunkToolScalarFieldEnum)[keyof typeof HmemGetChunkToolScalarFieldEnum]
 
 
 export const ImageRefScalarFieldEnum = {
@@ -4345,6 +6228,49 @@ export const KeyframeScalarFieldEnum = {
 export type KeyframeScalarFieldEnum = (typeof KeyframeScalarFieldEnum)[keyof typeof KeyframeScalarFieldEnum]
 
 
+export const LocalToolingScalarFieldEnum = {
+  id: 'id',
+  toolUseId: 'toolUseId',
+  type: 'type',
+  path: 'path',
+  query: 'query',
+  literal: 'literal',
+  maxResults: 'maxResults',
+  startLine: 'startLine',
+  endLine: 'endLine',
+  maxDepth: 'maxDepth',
+  resolvedPath: 'resolvedPath',
+  content: 'content',
+  truncated: 'truncated',
+  readStartLine: 'readStartLine',
+  readEndLine: 'readEndLine',
+  totalLines: 'totalLines',
+  matchCount: 'matchCount',
+  entryCount: 'entryCount',
+  retryable: 'retryable',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type LocalToolingScalarFieldEnum = (typeof LocalToolingScalarFieldEnum)[keyof typeof LocalToolingScalarFieldEnum]
+
+
+export const LocalToolingResultScalarFieldEnum = {
+  id: 'id',
+  localToolingId: 'localToolingId',
+  ordinal: 'ordinal',
+  path: 'path',
+  line: 'line',
+  column: 'column',
+  text: 'text',
+  kind: 'kind',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type LocalToolingResultScalarFieldEnum = (typeof LocalToolingResultScalarFieldEnum)[keyof typeof LocalToolingResultScalarFieldEnum]
+
+
 export const ConversationMemoryStoreScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
@@ -4444,6 +6370,32 @@ export const ConversationMemoryChunkScalarFieldEnum = {
 } as const
 
 export type ConversationMemoryChunkScalarFieldEnum = (typeof ConversationMemoryChunkScalarFieldEnum)[keyof typeof ConversationMemoryChunkScalarFieldEnum]
+
+
+export const MessageCitationScalarFieldEnum = {
+  id: 'id',
+  messageId: 'messageId',
+  messageBlockId: 'messageBlockId',
+  toolUseId: 'toolUseId',
+  ordinal: 'ordinal',
+  kind: 'kind',
+  offsetStart: 'offsetStart',
+  offsetEndExclusive: 'offsetEndExclusive',
+  citedText: 'citedText',
+  title: 'title',
+  url: 'url',
+  attachmentId: 'attachmentId',
+  sourceStart: 'sourceStart',
+  sourceEndExclusive: 'sourceEndExclusive',
+  sourceIndex: 'sourceIndex',
+  providerFileId: 'providerFileId',
+  source: 'source',
+  encryptedIndex: 'encryptedIndex',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MessageCitationScalarFieldEnum = (typeof MessageCitationScalarFieldEnum)[keyof typeof MessageCitationScalarFieldEnum]
 
 
 export const MessageScalarFieldEnum = {
@@ -4622,6 +6574,66 @@ export const SessionScalarFieldEnum = {
 export type SessionScalarFieldEnum = (typeof SessionScalarFieldEnum)[keyof typeof SessionScalarFieldEnum]
 
 
+export const TermOriginToolScalarFieldEnum = {
+  id: 'id',
+  toolUseId: 'toolUseId',
+  term: 'term',
+  caseSensitive: 'caseSensitive',
+  wholeWord: 'wholeWord',
+  maxResults: 'maxResults',
+  matchCount: 'matchCount',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TermOriginToolScalarFieldEnum = (typeof TermOriginToolScalarFieldEnum)[keyof typeof TermOriginToolScalarFieldEnum]
+
+
+export const TermOriginToolResultScalarFieldEnum = {
+  id: 'id',
+  termOriginToolId: 'termOriginToolId',
+  ordinal: 'ordinal',
+  firstUsedAt: 'firstUsedAt',
+  senderType: 'senderType',
+  speaker: 'speaker',
+  model: 'model',
+  conversationId: 'conversationId',
+  messageOrdinal: 'messageOrdinal',
+  messageId: 'messageId',
+  messageText: 'messageText',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TermOriginToolResultScalarFieldEnum = (typeof TermOriginToolResultScalarFieldEnum)[keyof typeof TermOriginToolResultScalarFieldEnum]
+
+
+export const ToolUseScalarFieldEnum = {
+  id: 'id',
+  messageBlockId: 'messageBlockId',
+  ordinal: 'ordinal',
+  side: 'side',
+  toolKind: 'toolKind',
+  toolCallId: 'toolCallId',
+  turnId: 'turnId',
+  round: 'round',
+  name: 'name',
+  caller: 'caller',
+  callerToolCallId: 'callerToolCallId',
+  containerId: 'containerId',
+  status: 'status',
+  payload: 'payload',
+  outputBytes: 'outputBytes',
+  errorCode: 'errorCode',
+  errorMessage: 'errorMessage',
+  durationMs: 'durationMs',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ToolUseScalarFieldEnum = (typeof ToolUseScalarFieldEnum)[keyof typeof ToolUseScalarFieldEnum]
+
+
 export const TTSJobScalarFieldEnum = {
   id: 'id',
   conversationId: 'conversationId',
@@ -4781,6 +6793,65 @@ export const UserStoreDocChunkScalarFieldEnum = {
 } as const
 
 export type UserStoreDocChunkScalarFieldEnum = (typeof UserStoreDocChunkScalarFieldEnum)[keyof typeof UserStoreDocChunkScalarFieldEnum]
+
+
+export const UserStoreToolScalarFieldEnum = {
+  id: 'id',
+  toolUseId: 'toolUseId',
+  query: 'query',
+  maxResults: 'maxResults',
+  filename: 'filename',
+  searchTerms: 'searchTerms',
+  semanticThreshold: 'semanticThreshold',
+  semanticCount: 'semanticCount',
+  fulltextCount: 'fulltextCount',
+  overlapCount: 'overlapCount',
+  jaccardSimilarity: 'jaccardSimilarity',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type UserStoreToolScalarFieldEnum = (typeof UserStoreToolScalarFieldEnum)[keyof typeof UserStoreToolScalarFieldEnum]
+
+
+export const UserStoreToolResultScalarFieldEnum = {
+  id: 'id',
+  userStoreToolId: 'userStoreToolId',
+  ordinal: 'ordinal',
+  strategy: 'strategy',
+  semanticScore: 'semanticScore',
+  semanticRank: 'semanticRank',
+  fulltextScore: 'fulltextScore',
+  fulltextRank: 'fulltextRank',
+  matchedTerms: 'matchedTerms',
+  matchedSpans: 'matchedSpans',
+  chunkId: 'chunkId',
+  docId: 'docId',
+  chunkProvenanceId: 'chunkProvenanceId',
+  provenanceId: 'provenanceId',
+  chunkIndex: 'chunkIndex',
+  content: 'content',
+  tokenCount: 'tokenCount',
+  startOffset: 'startOffset',
+  endOffset: 'endOffset',
+  pageStartOffset: 'pageStartOffset',
+  pageEndOffset: 'pageEndOffset',
+  hasImages: 'hasImages',
+  hasAnnots: 'hasAnnots',
+  embeddingModel: 'embeddingModel',
+  attachmentId: 'attachmentId',
+  conversationId: 'conversationId',
+  messageId: 'messageId',
+  filename: 'filename',
+  mimeType: 'mimeType',
+  docEmbeddingModel: 'docEmbeddingModel',
+  originatingModel: 'originatingModel',
+  originatingProvider: 'originatingProvider',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type UserStoreToolResultScalarFieldEnum = (typeof UserStoreToolResultScalarFieldEnum)[keyof typeof UserStoreToolResultScalarFieldEnum]
 
 
 export const VerificationScalarFieldEnum = {
@@ -5204,9 +7275,163 @@ export type ListEnumAudioGenOutputKindFieldRefInput<$PrismaModel> = FieldRefInpu
 
 
 /**
+ * Reference to a field of type 'ChessMatchStatus'
+ */
+export type EnumChessMatchStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ChessMatchStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'ChessMatchStatus[]'
+ */
+export type ListEnumChessMatchStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ChessMatchStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'ChessMatchComposition'
+ */
+export type EnumChessMatchCompositionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ChessMatchComposition'>
+    
+
+
+/**
+ * Reference to a field of type 'ChessMatchComposition[]'
+ */
+export type ListEnumChessMatchCompositionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ChessMatchComposition[]'>
+    
+
+
+/**
+ * Reference to a field of type 'ChessEnding'
+ */
+export type EnumChessEndingFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ChessEnding'>
+    
+
+
+/**
+ * Reference to a field of type 'ChessEnding[]'
+ */
+export type ListEnumChessEndingFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ChessEnding[]'>
+    
+
+
+/**
+ * Reference to a field of type 'ChessColor'
+ */
+export type EnumChessColorFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ChessColor'>
+    
+
+
+/**
+ * Reference to a field of type 'ChessColor[]'
+ */
+export type ListEnumChessColorFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ChessColor[]'>
+    
+
+
+/**
+ * Reference to a field of type 'ChessPausedReason'
+ */
+export type EnumChessPausedReasonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ChessPausedReason'>
+    
+
+
+/**
+ * Reference to a field of type 'ChessPausedReason[]'
+ */
+export type ListEnumChessPausedReasonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ChessPausedReason[]'>
+    
+
+
+/**
+ * Reference to a field of type 'ChessEngine'
+ */
+export type EnumChessEngineFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ChessEngine'>
+    
+
+
+/**
+ * Reference to a field of type 'ChessEngine[]'
+ */
+export type ListEnumChessEngineFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ChessEngine[]'>
+    
+
+
+/**
  * Reference to a field of type 'Boolean'
  */
 export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
+    
+
+
+/**
+ * Reference to a field of type 'ChessPlayerType'
+ */
+export type EnumChessPlayerTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ChessPlayerType'>
+    
+
+
+/**
+ * Reference to a field of type 'ChessPlayerType[]'
+ */
+export type ListEnumChessPlayerTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ChessPlayerType[]'>
+    
+
+
+/**
+ * Reference to a field of type 'ChessAttemptOutcome'
+ */
+export type EnumChessAttemptOutcomeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ChessAttemptOutcome'>
+    
+
+
+/**
+ * Reference to a field of type 'ChessAttemptOutcome[]'
+ */
+export type ListEnumChessAttemptOutcomeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ChessAttemptOutcome[]'>
+    
+
+
+/**
+ * Reference to a field of type 'ChessRejection'
+ */
+export type EnumChessRejectionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ChessRejection'>
+    
+
+
+/**
+ * Reference to a field of type 'ChessRejection[]'
+ */
+export type ListEnumChessRejectionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ChessRejection[]'>
+    
+
+
+/**
+ * Reference to a field of type 'ChessBlockType'
+ */
+export type EnumChessBlockTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ChessBlockType'>
+    
+
+
+/**
+ * Reference to a field of type 'ChessBlockType[]'
+ */
+export type ListEnumChessBlockTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ChessBlockType[]'>
+    
+
+
+/**
+ * Reference to a field of type 'ChessAnalysisPurpose'
+ */
+export type EnumChessAnalysisPurposeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ChessAnalysisPurpose'>
+    
+
+
+/**
+ * Reference to a field of type 'ChessAnalysisPurpose[]'
+ */
+export type ListEnumChessAnalysisPurposeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ChessAnalysisPurpose[]'>
     
 
 
@@ -5351,6 +7576,76 @@ export type ListEnumDocumentPaperSizeFieldRefInput<$PrismaModel> = FieldRefInput
 
 
 /**
+ * Reference to a field of type 'HmemSearchScope'
+ */
+export type EnumHmemSearchScopeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'HmemSearchScope'>
+    
+
+
+/**
+ * Reference to a field of type 'HmemSearchScope[]'
+ */
+export type ListEnumHmemSearchScopeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'HmemSearchScope[]'>
+    
+
+
+/**
+ * Reference to a field of type 'SearchStrategy'
+ */
+export type EnumSearchStrategyFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SearchStrategy'>
+    
+
+
+/**
+ * Reference to a field of type 'SearchStrategy[]'
+ */
+export type ListEnumSearchStrategyFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SearchStrategy[]'>
+    
+
+
+/**
+ * Reference to a field of type 'HmemGetChunkMode'
+ */
+export type EnumHmemGetChunkModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'HmemGetChunkMode'>
+    
+
+
+/**
+ * Reference to a field of type 'HmemGetChunkMode[]'
+ */
+export type ListEnumHmemGetChunkModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'HmemGetChunkMode[]'>
+    
+
+
+/**
+ * Reference to a field of type 'HmemGetChunkDirection'
+ */
+export type EnumHmemGetChunkDirectionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'HmemGetChunkDirection'>
+    
+
+
+/**
+ * Reference to a field of type 'HmemGetChunkDirection[]'
+ */
+export type ListEnumHmemGetChunkDirectionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'HmemGetChunkDirection[]'>
+    
+
+
+/**
+ * Reference to a field of type 'MemoryChunkingState'
+ */
+export type EnumMemoryChunkingStateFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MemoryChunkingState'>
+    
+
+
+/**
+ * Reference to a field of type 'MemoryChunkingState[]'
+ */
+export type ListEnumMemoryChunkingStateFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MemoryChunkingState[]'>
+    
+
+
+/**
  * Reference to a field of type 'ImageRefDesignation'
  */
 export type EnumImageRefDesignationFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ImageRefDesignation'>
@@ -5417,6 +7712,34 @@ export type EnumImageGenOutputKindFieldRefInput<$PrismaModel> = FieldRefInputTyp
  * Reference to a field of type 'ImageGenOutputKind[]'
  */
 export type ListEnumImageGenOutputKindFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ImageGenOutputKind[]'>
+    
+
+
+/**
+ * Reference to a field of type 'LocalToolingType'
+ */
+export type EnumLocalToolingTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LocalToolingType'>
+    
+
+
+/**
+ * Reference to a field of type 'LocalToolingType[]'
+ */
+export type ListEnumLocalToolingTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LocalToolingType[]'>
+    
+
+
+/**
+ * Reference to a field of type 'LocalToolingEntryKind'
+ */
+export type EnumLocalToolingEntryKindFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LocalToolingEntryKind'>
+    
+
+
+/**
+ * Reference to a field of type 'LocalToolingEntryKind[]'
+ */
+export type ListEnumLocalToolingEntryKindFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LocalToolingEntryKind[]'>
     
 
 
@@ -5491,20 +7814,6 @@ export type ListEnumMemoryChunkBoundaryReasonFieldRefInput<$PrismaModel> = Field
 
 
 /**
- * Reference to a field of type 'MemoryChunkingState'
- */
-export type EnumMemoryChunkingStateFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MemoryChunkingState'>
-    
-
-
-/**
- * Reference to a field of type 'MemoryChunkingState[]'
- */
-export type ListEnumMemoryChunkingStateFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MemoryChunkingState[]'>
-    
-
-
-/**
  * Reference to a field of type 'MemoryChunkSummaryPromptVersion'
  */
 export type EnumMemoryChunkSummaryPromptVersionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MemoryChunkSummaryPromptVersion'>
@@ -5515,6 +7824,20 @@ export type EnumMemoryChunkSummaryPromptVersionFieldRefInput<$PrismaModel> = Fie
  * Reference to a field of type 'MemoryChunkSummaryPromptVersion[]'
  */
 export type ListEnumMemoryChunkSummaryPromptVersionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MemoryChunkSummaryPromptVersion[]'>
+    
+
+
+/**
+ * Reference to a field of type 'MessageCitationKind'
+ */
+export type EnumMessageCitationKindFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MessageCitationKind'>
+    
+
+
+/**
+ * Reference to a field of type 'MessageCitationKind[]'
+ */
+export type ListEnumMessageCitationKindFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MessageCitationKind[]'>
     
 
 
@@ -5641,6 +7964,62 @@ export type EnumProviderDocStateFieldRefInput<$PrismaModel> = FieldRefInputType<
  * Reference to a field of type 'ProviderDocState[]'
  */
 export type ListEnumProviderDocStateFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ProviderDocState[]'>
+    
+
+
+/**
+ * Reference to a field of type 'ToolIO'
+ */
+export type EnumToolIOFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ToolIO'>
+    
+
+
+/**
+ * Reference to a field of type 'ToolIO[]'
+ */
+export type ListEnumToolIOFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ToolIO[]'>
+    
+
+
+/**
+ * Reference to a field of type 'ToolKind'
+ */
+export type EnumToolKindFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ToolKind'>
+    
+
+
+/**
+ * Reference to a field of type 'ToolKind[]'
+ */
+export type ListEnumToolKindFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ToolKind[]'>
+    
+
+
+/**
+ * Reference to a field of type 'ToolCaller'
+ */
+export type EnumToolCallerFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ToolCaller'>
+    
+
+
+/**
+ * Reference to a field of type 'ToolCaller[]'
+ */
+export type ListEnumToolCallerFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ToolCaller[]'>
+    
+
+
+/**
+ * Reference to a field of type 'ToolStatus'
+ */
+export type EnumToolStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ToolStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'ToolStatus[]'
+ */
+export type ListEnumToolStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ToolStatus[]'>
     
 
 
@@ -5969,6 +8348,16 @@ export type GlobalOmitConfig = {
   audio?: Prisma.AudioOmit
   audioGenJob?: Prisma.AudioGenJobOmit
   audioGenOutput?: Prisma.AudioGenOutputOmit
+  chessMatchContext?: Prisma.ChessMatchContextOmit
+  chessMatch?: Prisma.ChessMatchOmit
+  chessEngineConfig?: Prisma.ChessEngineConfigOmit
+  chessMatchPlayer?: Prisma.ChessMatchPlayerOmit
+  chessTurn?: Prisma.ChessTurnOmit
+  chessTurnAttempt?: Prisma.ChessTurnAttemptOmit
+  chessTurnRound?: Prisma.ChessTurnRoundOmit
+  chessTurnBlock?: Prisma.ChessTurnBlockOmit
+  chessEngineSearch?: Prisma.ChessEngineSearchOmit
+  chessPositionAnalysis?: Prisma.ChessPositionAnalysisOmit
   cliConfig?: Prisma.CliConfigOmit
   cliConversationActivity?: Prisma.CliConversationActivityOmit
   conversation?: Prisma.ConversationOmit
@@ -5976,15 +8365,21 @@ export type GlobalOmitConfig = {
   dictation?: Prisma.DictationOmit
   documentRef?: Prisma.DocumentRefOmit
   document?: Prisma.DocumentOmit
+  hmemSearchTool?: Prisma.HmemSearchToolOmit
+  hmemSearchToolResult?: Prisma.HmemSearchToolResultOmit
+  hmemGetChunkTool?: Prisma.HmemGetChunkToolOmit
   imageRef?: Prisma.ImageRefOmit
   image?: Prisma.ImageOmit
   imageGenJob?: Prisma.ImageGenJobOmit
   imageGenOutput?: Prisma.ImageGenOutputOmit
   inlineImageGenOutput?: Prisma.InlineImageGenOutputOmit
   keyframe?: Prisma.KeyframeOmit
+  localTooling?: Prisma.LocalToolingOmit
+  localToolingResult?: Prisma.LocalToolingResultOmit
   conversationMemoryStore?: Prisma.ConversationMemoryStoreOmit
   conversationMemoryContext?: Prisma.ConversationMemoryContextOmit
   conversationMemoryChunk?: Prisma.ConversationMemoryChunkOmit
+  messageCitation?: Prisma.MessageCitationOmit
   message?: Prisma.MessageOmit
   messageBlock?: Prisma.MessageBlockOmit
   poster?: Prisma.PosterOmit
@@ -5994,6 +8389,9 @@ export type GlobalOmitConfig = {
   providerStoreDocument?: Prisma.ProviderStoreDocumentOmit
   user?: Prisma.UserOmit
   session?: Prisma.SessionOmit
+  termOriginTool?: Prisma.TermOriginToolOmit
+  termOriginToolResult?: Prisma.TermOriginToolResultOmit
+  toolUse?: Prisma.ToolUseOmit
   tTSJob?: Prisma.TTSJobOmit
   userKey?: Prisma.UserKeyOmit
   settings?: Prisma.SettingsOmit
@@ -6001,6 +8399,8 @@ export type GlobalOmitConfig = {
   userStoreDoc?: Prisma.UserStoreDocOmit
   userStoreDocAnnot?: Prisma.UserStoreDocAnnotOmit
   userStoreDocChunk?: Prisma.UserStoreDocChunkOmit
+  userStoreTool?: Prisma.UserStoreToolOmit
+  userStoreToolResult?: Prisma.UserStoreToolResultOmit
   verification?: Prisma.VerificationOmit
   videoRef?: Prisma.VideoRefOmit
   videoTrim?: Prisma.VideoTrimOmit

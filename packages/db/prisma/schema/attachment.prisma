@@ -102,6 +102,7 @@ model Attachment {
   imageRefs            ImageRef[]                @relation("ImageRefAttachment")
   documentRefs         DocumentRef[]             @relation("DocumentRefAttachment")
   keyframes            Keyframe[]                @relation("KeyframeAttachment")
+  citations            MessageCitation[]         @relation("MessageCitationToAttachment")
 
   @@index([assetType, createdAt])
   @@index([conversationId, createdAt])

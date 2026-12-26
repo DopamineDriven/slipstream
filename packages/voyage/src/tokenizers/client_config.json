@@ -1,0 +1,8 @@
+{
+  "multimodal_image_pixels_min": 50000,
+  "multimodal_image_pixels_max": 2000000,
+  "multimodal_image_to_tokens_ratio": 560,
+  "multimodal_video_pixels_min": 50000,
+  "multimodal_video_pixels_max": 2000000,
+  "multimodal_video_to_tokens_ratio": 1120
+}

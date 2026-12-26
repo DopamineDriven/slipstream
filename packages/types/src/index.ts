@@ -145,6 +145,28 @@ export type {
 } from "@/contract/asset-events.ts";
 
 export type {
+  ChessAttemptOutcome,
+  ChessEffortOrReasoning,
+  ChessGameStatus,
+  ChessMatchCancel,
+  ChessMatchPause,
+  ChessMatchPauseAck,
+  ChessMatchRequest,
+  ChessMatchRequestAck,
+  ChessMatchResult,
+  ChessMatchResume,
+  ChessMatchResumeAck,
+  ChessMatchState,
+  ChessMatchStatus,
+  ChessPausedReason,
+  ChessSeat,
+  ChessTurnBlock,
+  ChessTurnChunk,
+  ChessTurnSettled,
+  ChessUsage
+} from "@/contract/chess.ts";
+
+export type {
   CliConfigDTO,
   CliEventRecord,
   CliEventUnion,
@@ -656,6 +678,16 @@ export type {
   AudioGenOutputSingleton,
   AudioRefSingleton,
   AudioSingleton,
+  ChessEngineConfigSingleton,
+  ChessEngineSearchSingleton,
+  ChessMatchContextSingleton,
+  ChessMatchPlayerSingleton,
+  ChessMatchSingleton,
+  ChessPositionAnalysisSingleton,
+  ChessTurnAttemptSingleton,
+  ChessTurnBlockSingleton,
+  ChessTurnRoundSingleton,
+  ChessTurnSingleton,
   CliConfigSingleton,
   CliConversationActivitySingleton,
   ConversationMemoryChunkSingleton,

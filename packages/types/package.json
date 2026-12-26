@@ -113,6 +113,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@d0paminedriven/chessdown": "catalog:dd",
     "@d0paminedriven/fs": "catalog:dd",
     "@slipstream/db": "workspace:*",
     "@types/ws": "catalog:ws",

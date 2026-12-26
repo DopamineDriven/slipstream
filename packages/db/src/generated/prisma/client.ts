@@ -77,6 +77,56 @@ export type AudioGenJob = Prisma.AudioGenJobModel
  */
 export type AudioGenOutput = Prisma.AudioGenOutputModel
 /**
+ * Model ChessMatchContext
+ * 
+ */
+export type ChessMatchContext = Prisma.ChessMatchContextModel
+/**
+ * Model ChessMatch
+ * 
+ */
+export type ChessMatch = Prisma.ChessMatchModel
+/**
+ * Model ChessEngineConfig
+ * 
+ */
+export type ChessEngineConfig = Prisma.ChessEngineConfigModel
+/**
+ * Model ChessMatchPlayer
+ * 
+ */
+export type ChessMatchPlayer = Prisma.ChessMatchPlayerModel
+/**
+ * Model ChessTurn
+ * 
+ */
+export type ChessTurn = Prisma.ChessTurnModel
+/**
+ * Model ChessTurnAttempt
+ * One user submission, one model attempt (possibly multiple rounds), or one engine search.
+ */
+export type ChessTurnAttempt = Prisma.ChessTurnAttemptModel
+/**
+ * Model ChessTurnRound
+ * 
+ */
+export type ChessTurnRound = Prisma.ChessTurnRoundModel
+/**
+ * Model ChessTurnBlock
+ * 
+ */
+export type ChessTurnBlock = Prisma.ChessTurnBlockModel
+/**
+ * Model ChessEngineSearch
+ * 
+ */
+export type ChessEngineSearch = Prisma.ChessEngineSearchModel
+/**
+ * Model ChessPositionAnalysis
+ * 
+ */
+export type ChessPositionAnalysis = Prisma.ChessPositionAnalysisModel
+/**
  * Model CliConfig
  * 
  */
@@ -112,6 +162,21 @@ export type DocumentRef = Prisma.DocumentRefModel
  */
 export type Document = Prisma.DocumentModel
 /**
+ * Model HmemSearchTool
+ * 
+ */
+export type HmemSearchTool = Prisma.HmemSearchToolModel
+/**
+ * Model HmemSearchToolResult
+ * One distinct section a memory search returned.
+ */
+export type HmemSearchToolResult = Prisma.HmemSearchToolResultModel
+/**
+ * Model HmemGetChunkTool
+ * 
+ */
+export type HmemGetChunkTool = Prisma.HmemGetChunkToolModel
+/**
  * Model ImageRef
  * 
  */
@@ -142,6 +207,16 @@ export type InlineImageGenOutput = Prisma.InlineImageGenOutputModel
  */
 export type Keyframe = Prisma.KeyframeModel
 /**
+ * Model LocalTooling
+ * 
+ */
+export type LocalTooling = Prisma.LocalToolingModel
+/**
+ * Model LocalToolingResult
+ * One repo_search match or one list_directory entry. A read_file call has none.
+ */
+export type LocalToolingResult = Prisma.LocalToolingResultModel
+/**
  * Model ConversationMemoryStore
  * 
  */
@@ -156,6 +231,11 @@ export type ConversationMemoryContext = Prisma.ConversationMemoryContextModel
  * 
  */
 export type ConversationMemoryChunk = Prisma.ConversationMemoryChunkModel
+/**
+ * Model MessageCitation
+ * One place a chat answer cited a source, as the provider reported it.
+ */
+export type MessageCitation = Prisma.MessageCitationModel
 /**
  * Model Message
  * 
@@ -202,6 +282,21 @@ export type User = Prisma.UserModel
  */
 export type Session = Prisma.SessionModel
 /**
+ * Model TermOriginTool
+ * 
+ */
+export type TermOriginTool = Prisma.TermOriginToolModel
+/**
+ * Model TermOriginToolResult
+ * One message the term was found in, as `findTermOrigin` returns it, earliest first.
+ */
+export type TermOriginToolResult = Prisma.TermOriginToolResultModel
+/**
+ * Model ToolUse
+ * 
+ */
+export type ToolUse = Prisma.ToolUseModel
+/**
  * Model TTSJob
  * 
  */
@@ -236,6 +331,16 @@ export type UserStoreDocAnnot = Prisma.UserStoreDocAnnotModel
  * 
  */
 export type UserStoreDocChunk = Prisma.UserStoreDocChunkModel
+/**
+ * Model UserStoreTool
+ * 
+ */
+export type UserStoreTool = Prisma.UserStoreToolModel
+/**
+ * Model UserStoreToolResult
+ * 
+ */
+export type UserStoreToolResult = Prisma.UserStoreToolResultModel
 /**
  * Model Verification
  * 

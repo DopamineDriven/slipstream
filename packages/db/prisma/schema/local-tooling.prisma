@@ -1,0 +1,63 @@
+enum LocalToolingType {
+  REPO_SEARCH
+  READ_FILE
+  LIST_DIRECTORY
+}
+
+model LocalTooling {
+  id            String           @id @default(cuid(2))
+  toolUseId     String           @unique
+  type          LocalToolingType
+  // input
+  path          String?
+  query         String?
+  literal       Boolean?
+  maxResults    Int?
+  startLine     Int?
+  endLine       Int?
+  maxDepth      Int?
+  // output
+  resolvedPath  String?
+  /// read_file: the lines read.
+  content       String?
+  truncated     Boolean?
+  readStartLine Int?
+  readEndLine   Int?
+  totalLines    Int?
+  matchCount    Int?
+  entryCount    Int?
+  retryable     Boolean?
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
+
+  toolUse ToolUse              @relation(fields: [toolUseId], references: [id], onDelete: Cascade)
+  results LocalToolingResult[] @relation("LocalToolingResultToLocalTooling")
+}
+
+enum LocalToolingEntryKind {
+  FILE
+  DIRECTORY
+  SYMLINK
+  OTHER
+}
+
+/// One repo_search match or one list_directory entry. A read_file call has none.
+model LocalToolingResult {
+  id             String                 @id @default(cuid(2))
+  localToolingId String
+  /// Zero-based place among this call's results, as returned.
+  ordinal        Int
+  path           String
+  // a repo_search match, from its `path:line:column:text` line
+  line           Int?
+  column         Int?
+  text           String?
+  // a list_directory entry
+  kind           LocalToolingEntryKind?
+  createdAt      DateTime               @default(now())
+  updatedAt      DateTime               @updatedAt
+
+  localTooling LocalTooling @relation("LocalToolingResultToLocalTooling", fields: [localToolingId], references: [id], onDelete: Cascade)
+
+  @@unique([localToolingId, ordinal])
+}
