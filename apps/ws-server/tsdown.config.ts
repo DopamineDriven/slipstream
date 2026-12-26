@@ -149,8 +149,6 @@ export default defineConfig(
         "src/vercel/index.ts",
         "src/vercel/sse.ts",
         "src/vercel/types.ts",
-        "src/voyage/index.ts",
-        "src/voyage/types.ts",
         "src/ws-server/index.ts",
         "src/xai/api-methods.ts",
         "src/xai/api-workup.ts",

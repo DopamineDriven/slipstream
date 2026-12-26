@@ -302,6 +302,8 @@ export type MessageBlockWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"MessageBlock"> | Date | string
   message?: Prisma.XOR<Prisma.MessageScalarRelationFilter, Prisma.MessageWhereInput>
   attachments?: Prisma.AttachmentListRelationFilter
+  toolUses?: Prisma.ToolUseListRelationFilter
+  citations?: Prisma.MessageCitationListRelationFilter
 }
 
 export type MessageBlockOrderByWithRelationInput = {
@@ -321,6 +323,8 @@ export type MessageBlockOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   message?: Prisma.MessageOrderByWithRelationInput
   attachments?: Prisma.AttachmentOrderByRelationAggregateInput
+  toolUses?: Prisma.ToolUseOrderByRelationAggregateInput
+  citations?: Prisma.MessageCitationOrderByRelationAggregateInput
 }
 
 export type MessageBlockWhereUniqueInput = Prisma.AtLeast<{
@@ -344,6 +348,8 @@ export type MessageBlockWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"MessageBlock"> | Date | string
   message?: Prisma.XOR<Prisma.MessageScalarRelationFilter, Prisma.MessageWhereInput>
   attachments?: Prisma.AttachmentListRelationFilter
+  toolUses?: Prisma.ToolUseListRelationFilter
+  citations?: Prisma.MessageCitationListRelationFilter
 }, "id" | "messageId_ordinal">
 
 export type MessageBlockOrderByWithAggregationInput = {
@@ -404,6 +410,8 @@ export type MessageBlockCreateInput = {
   updatedAt?: Date | string
   message: Prisma.MessageCreateNestedOneWithoutMessageBlocksInput
   attachments?: Prisma.AttachmentCreateNestedManyWithoutMessageBlockInput
+  toolUses?: Prisma.ToolUseCreateNestedManyWithoutMessageBlockInput
+  citations?: Prisma.MessageCitationCreateNestedManyWithoutMessageBlockInput
 }
 
 export type MessageBlockUncheckedCreateInput = {
@@ -422,6 +430,8 @@ export type MessageBlockUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   attachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutMessageBlockInput
+  toolUses?: Prisma.ToolUseUncheckedCreateNestedManyWithoutMessageBlockInput
+  citations?: Prisma.MessageCitationUncheckedCreateNestedManyWithoutMessageBlockInput
 }
 
 export type MessageBlockUpdateInput = {
@@ -440,6 +450,8 @@ export type MessageBlockUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   message?: Prisma.MessageUpdateOneRequiredWithoutMessageBlocksNestedInput
   attachments?: Prisma.AttachmentUpdateManyWithoutMessageBlockNestedInput
+  toolUses?: Prisma.ToolUseUpdateManyWithoutMessageBlockNestedInput
+  citations?: Prisma.MessageCitationUpdateManyWithoutMessageBlockNestedInput
 }
 
 export type MessageBlockUncheckedUpdateInput = {
@@ -458,6 +470,8 @@ export type MessageBlockUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   attachments?: Prisma.AttachmentUncheckedUpdateManyWithoutMessageBlockNestedInput
+  toolUses?: Prisma.ToolUseUncheckedUpdateManyWithoutMessageBlockNestedInput
+  citations?: Prisma.MessageCitationUncheckedUpdateManyWithoutMessageBlockNestedInput
 }
 
 export type MessageBlockCreateManyInput = {
@@ -513,6 +527,11 @@ export type MessageBlockUncheckedUpdateManyInput = {
 export type MessageBlockNullableScalarRelationFilter = {
   is?: Prisma.MessageBlockWhereInput | null
   isNot?: Prisma.MessageBlockWhereInput | null
+}
+
+export type MessageBlockScalarRelationFilter = {
+  is?: Prisma.MessageBlockWhereInput
+  isNot?: Prisma.MessageBlockWhereInput
 }
 
 export type MessageBlockListRelationFilter = {
@@ -611,6 +630,20 @@ export type MessageBlockUpdateOneWithoutAttachmentsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.MessageBlockUpdateToOneWithWhereWithoutAttachmentsInput, Prisma.MessageBlockUpdateWithoutAttachmentsInput>, Prisma.MessageBlockUncheckedUpdateWithoutAttachmentsInput>
 }
 
+export type MessageBlockCreateNestedOneWithoutCitationsInput = {
+  create?: Prisma.XOR<Prisma.MessageBlockCreateWithoutCitationsInput, Prisma.MessageBlockUncheckedCreateWithoutCitationsInput>
+  connectOrCreate?: Prisma.MessageBlockCreateOrConnectWithoutCitationsInput
+  connect?: Prisma.MessageBlockWhereUniqueInput
+}
+
+export type MessageBlockUpdateOneRequiredWithoutCitationsNestedInput = {
+  create?: Prisma.XOR<Prisma.MessageBlockCreateWithoutCitationsInput, Prisma.MessageBlockUncheckedCreateWithoutCitationsInput>
+  connectOrCreate?: Prisma.MessageBlockCreateOrConnectWithoutCitationsInput
+  upsert?: Prisma.MessageBlockUpsertWithoutCitationsInput
+  connect?: Prisma.MessageBlockWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.MessageBlockUpdateToOneWithWhereWithoutCitationsInput, Prisma.MessageBlockUpdateWithoutCitationsInput>, Prisma.MessageBlockUncheckedUpdateWithoutCitationsInput>
+}
+
 export type MessageBlockCreateNestedManyWithoutMessageInput = {
   create?: Prisma.XOR<Prisma.MessageBlockCreateWithoutMessageInput, Prisma.MessageBlockUncheckedCreateWithoutMessageInput> | Prisma.MessageBlockCreateWithoutMessageInput[] | Prisma.MessageBlockUncheckedCreateWithoutMessageInput[]
   connectOrCreate?: Prisma.MessageBlockCreateOrConnectWithoutMessageInput | Prisma.MessageBlockCreateOrConnectWithoutMessageInput[]
@@ -661,6 +694,20 @@ export type NullableEnumMessageBlockGenModeFieldUpdateOperationsInput = {
   set?: $Enums.MessageBlockGenMode | null
 }
 
+export type MessageBlockCreateNestedOneWithoutToolUsesInput = {
+  create?: Prisma.XOR<Prisma.MessageBlockCreateWithoutToolUsesInput, Prisma.MessageBlockUncheckedCreateWithoutToolUsesInput>
+  connectOrCreate?: Prisma.MessageBlockCreateOrConnectWithoutToolUsesInput
+  connect?: Prisma.MessageBlockWhereUniqueInput
+}
+
+export type MessageBlockUpdateOneRequiredWithoutToolUsesNestedInput = {
+  create?: Prisma.XOR<Prisma.MessageBlockCreateWithoutToolUsesInput, Prisma.MessageBlockUncheckedCreateWithoutToolUsesInput>
+  connectOrCreate?: Prisma.MessageBlockCreateOrConnectWithoutToolUsesInput
+  upsert?: Prisma.MessageBlockUpsertWithoutToolUsesInput
+  connect?: Prisma.MessageBlockWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.MessageBlockUpdateToOneWithWhereWithoutToolUsesInput, Prisma.MessageBlockUpdateWithoutToolUsesInput>, Prisma.MessageBlockUncheckedUpdateWithoutToolUsesInput>
+}
+
 export type MessageBlockCreateWithoutAttachmentsInput = {
   id?: string
   conversationId: string
@@ -676,6 +723,8 @@ export type MessageBlockCreateWithoutAttachmentsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   message: Prisma.MessageCreateNestedOneWithoutMessageBlocksInput
+  toolUses?: Prisma.ToolUseCreateNestedManyWithoutMessageBlockInput
+  citations?: Prisma.MessageCitationCreateNestedManyWithoutMessageBlockInput
 }
 
 export type MessageBlockUncheckedCreateWithoutAttachmentsInput = {
@@ -693,6 +742,8 @@ export type MessageBlockUncheckedCreateWithoutAttachmentsInput = {
   genMode?: $Enums.MessageBlockGenMode | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  toolUses?: Prisma.ToolUseUncheckedCreateNestedManyWithoutMessageBlockInput
+  citations?: Prisma.MessageCitationUncheckedCreateNestedManyWithoutMessageBlockInput
 }
 
 export type MessageBlockCreateOrConnectWithoutAttachmentsInput = {
@@ -726,6 +777,8 @@ export type MessageBlockUpdateWithoutAttachmentsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   message?: Prisma.MessageUpdateOneRequiredWithoutMessageBlocksNestedInput
+  toolUses?: Prisma.ToolUseUpdateManyWithoutMessageBlockNestedInput
+  citations?: Prisma.MessageCitationUpdateManyWithoutMessageBlockNestedInput
 }
 
 export type MessageBlockUncheckedUpdateWithoutAttachmentsInput = {
@@ -743,6 +796,100 @@ export type MessageBlockUncheckedUpdateWithoutAttachmentsInput = {
   genMode?: Prisma.NullableEnumMessageBlockGenModeFieldUpdateOperationsInput | $Enums.MessageBlockGenMode | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  toolUses?: Prisma.ToolUseUncheckedUpdateManyWithoutMessageBlockNestedInput
+  citations?: Prisma.MessageCitationUncheckedUpdateManyWithoutMessageBlockNestedInput
+}
+
+export type MessageBlockCreateWithoutCitationsInput = {
+  id?: string
+  conversationId: string
+  ordinal: number
+  content: string
+  type: $Enums.MessageBlockType
+  durationMs?: number
+  cdnUrl?: string | null
+  posterCdnUrl?: string | null
+  width?: number | null
+  height?: number | null
+  genMode?: $Enums.MessageBlockGenMode | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  message: Prisma.MessageCreateNestedOneWithoutMessageBlocksInput
+  attachments?: Prisma.AttachmentCreateNestedManyWithoutMessageBlockInput
+  toolUses?: Prisma.ToolUseCreateNestedManyWithoutMessageBlockInput
+}
+
+export type MessageBlockUncheckedCreateWithoutCitationsInput = {
+  id?: string
+  conversationId: string
+  messageId: string
+  ordinal: number
+  content: string
+  type: $Enums.MessageBlockType
+  durationMs?: number
+  cdnUrl?: string | null
+  posterCdnUrl?: string | null
+  width?: number | null
+  height?: number | null
+  genMode?: $Enums.MessageBlockGenMode | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  attachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutMessageBlockInput
+  toolUses?: Prisma.ToolUseUncheckedCreateNestedManyWithoutMessageBlockInput
+}
+
+export type MessageBlockCreateOrConnectWithoutCitationsInput = {
+  where: Prisma.MessageBlockWhereUniqueInput
+  create: Prisma.XOR<Prisma.MessageBlockCreateWithoutCitationsInput, Prisma.MessageBlockUncheckedCreateWithoutCitationsInput>
+}
+
+export type MessageBlockUpsertWithoutCitationsInput = {
+  update: Prisma.XOR<Prisma.MessageBlockUpdateWithoutCitationsInput, Prisma.MessageBlockUncheckedUpdateWithoutCitationsInput>
+  create: Prisma.XOR<Prisma.MessageBlockCreateWithoutCitationsInput, Prisma.MessageBlockUncheckedCreateWithoutCitationsInput>
+  where?: Prisma.MessageBlockWhereInput
+}
+
+export type MessageBlockUpdateToOneWithWhereWithoutCitationsInput = {
+  where?: Prisma.MessageBlockWhereInput
+  data: Prisma.XOR<Prisma.MessageBlockUpdateWithoutCitationsInput, Prisma.MessageBlockUncheckedUpdateWithoutCitationsInput>
+}
+
+export type MessageBlockUpdateWithoutCitationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  conversationId?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
+  content?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumMessageBlockTypeFieldUpdateOperationsInput | $Enums.MessageBlockType
+  durationMs?: Prisma.FloatFieldUpdateOperationsInput | number
+  cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  posterCdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  width?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  height?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  genMode?: Prisma.NullableEnumMessageBlockGenModeFieldUpdateOperationsInput | $Enums.MessageBlockGenMode | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  message?: Prisma.MessageUpdateOneRequiredWithoutMessageBlocksNestedInput
+  attachments?: Prisma.AttachmentUpdateManyWithoutMessageBlockNestedInput
+  toolUses?: Prisma.ToolUseUpdateManyWithoutMessageBlockNestedInput
+}
+
+export type MessageBlockUncheckedUpdateWithoutCitationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  conversationId?: Prisma.StringFieldUpdateOperationsInput | string
+  messageId?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
+  content?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumMessageBlockTypeFieldUpdateOperationsInput | $Enums.MessageBlockType
+  durationMs?: Prisma.FloatFieldUpdateOperationsInput | number
+  cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  posterCdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  width?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  height?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  genMode?: Prisma.NullableEnumMessageBlockGenModeFieldUpdateOperationsInput | $Enums.MessageBlockGenMode | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  attachments?: Prisma.AttachmentUncheckedUpdateManyWithoutMessageBlockNestedInput
+  toolUses?: Prisma.ToolUseUncheckedUpdateManyWithoutMessageBlockNestedInput
 }
 
 export type MessageBlockCreateWithoutMessageInput = {
@@ -760,6 +907,8 @@ export type MessageBlockCreateWithoutMessageInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   attachments?: Prisma.AttachmentCreateNestedManyWithoutMessageBlockInput
+  toolUses?: Prisma.ToolUseCreateNestedManyWithoutMessageBlockInput
+  citations?: Prisma.MessageCitationCreateNestedManyWithoutMessageBlockInput
 }
 
 export type MessageBlockUncheckedCreateWithoutMessageInput = {
@@ -777,6 +926,8 @@ export type MessageBlockUncheckedCreateWithoutMessageInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   attachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutMessageBlockInput
+  toolUses?: Prisma.ToolUseUncheckedCreateNestedManyWithoutMessageBlockInput
+  citations?: Prisma.MessageCitationUncheckedCreateNestedManyWithoutMessageBlockInput
 }
 
 export type MessageBlockCreateOrConnectWithoutMessageInput = {
@@ -825,6 +976,98 @@ export type MessageBlockScalarWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"MessageBlock"> | Date | string
 }
 
+export type MessageBlockCreateWithoutToolUsesInput = {
+  id?: string
+  conversationId: string
+  ordinal: number
+  content: string
+  type: $Enums.MessageBlockType
+  durationMs?: number
+  cdnUrl?: string | null
+  posterCdnUrl?: string | null
+  width?: number | null
+  height?: number | null
+  genMode?: $Enums.MessageBlockGenMode | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  message: Prisma.MessageCreateNestedOneWithoutMessageBlocksInput
+  attachments?: Prisma.AttachmentCreateNestedManyWithoutMessageBlockInput
+  citations?: Prisma.MessageCitationCreateNestedManyWithoutMessageBlockInput
+}
+
+export type MessageBlockUncheckedCreateWithoutToolUsesInput = {
+  id?: string
+  conversationId: string
+  messageId: string
+  ordinal: number
+  content: string
+  type: $Enums.MessageBlockType
+  durationMs?: number
+  cdnUrl?: string | null
+  posterCdnUrl?: string | null
+  width?: number | null
+  height?: number | null
+  genMode?: $Enums.MessageBlockGenMode | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  attachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutMessageBlockInput
+  citations?: Prisma.MessageCitationUncheckedCreateNestedManyWithoutMessageBlockInput
+}
+
+export type MessageBlockCreateOrConnectWithoutToolUsesInput = {
+  where: Prisma.MessageBlockWhereUniqueInput
+  create: Prisma.XOR<Prisma.MessageBlockCreateWithoutToolUsesInput, Prisma.MessageBlockUncheckedCreateWithoutToolUsesInput>
+}
+
+export type MessageBlockUpsertWithoutToolUsesInput = {
+  update: Prisma.XOR<Prisma.MessageBlockUpdateWithoutToolUsesInput, Prisma.MessageBlockUncheckedUpdateWithoutToolUsesInput>
+  create: Prisma.XOR<Prisma.MessageBlockCreateWithoutToolUsesInput, Prisma.MessageBlockUncheckedCreateWithoutToolUsesInput>
+  where?: Prisma.MessageBlockWhereInput
+}
+
+export type MessageBlockUpdateToOneWithWhereWithoutToolUsesInput = {
+  where?: Prisma.MessageBlockWhereInput
+  data: Prisma.XOR<Prisma.MessageBlockUpdateWithoutToolUsesInput, Prisma.MessageBlockUncheckedUpdateWithoutToolUsesInput>
+}
+
+export type MessageBlockUpdateWithoutToolUsesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  conversationId?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
+  content?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumMessageBlockTypeFieldUpdateOperationsInput | $Enums.MessageBlockType
+  durationMs?: Prisma.FloatFieldUpdateOperationsInput | number
+  cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  posterCdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  width?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  height?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  genMode?: Prisma.NullableEnumMessageBlockGenModeFieldUpdateOperationsInput | $Enums.MessageBlockGenMode | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  message?: Prisma.MessageUpdateOneRequiredWithoutMessageBlocksNestedInput
+  attachments?: Prisma.AttachmentUpdateManyWithoutMessageBlockNestedInput
+  citations?: Prisma.MessageCitationUpdateManyWithoutMessageBlockNestedInput
+}
+
+export type MessageBlockUncheckedUpdateWithoutToolUsesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  conversationId?: Prisma.StringFieldUpdateOperationsInput | string
+  messageId?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
+  content?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumMessageBlockTypeFieldUpdateOperationsInput | $Enums.MessageBlockType
+  durationMs?: Prisma.FloatFieldUpdateOperationsInput | number
+  cdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  posterCdnUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  width?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  height?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  genMode?: Prisma.NullableEnumMessageBlockGenModeFieldUpdateOperationsInput | $Enums.MessageBlockGenMode | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  attachments?: Prisma.AttachmentUncheckedUpdateManyWithoutMessageBlockNestedInput
+  citations?: Prisma.MessageCitationUncheckedUpdateManyWithoutMessageBlockNestedInput
+}
+
 export type MessageBlockCreateManyMessageInput = {
   id?: string
   conversationId: string
@@ -856,6 +1099,8 @@ export type MessageBlockUpdateWithoutMessageInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   attachments?: Prisma.AttachmentUpdateManyWithoutMessageBlockNestedInput
+  toolUses?: Prisma.ToolUseUpdateManyWithoutMessageBlockNestedInput
+  citations?: Prisma.MessageCitationUpdateManyWithoutMessageBlockNestedInput
 }
 
 export type MessageBlockUncheckedUpdateWithoutMessageInput = {
@@ -873,6 +1118,8 @@ export type MessageBlockUncheckedUpdateWithoutMessageInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   attachments?: Prisma.AttachmentUncheckedUpdateManyWithoutMessageBlockNestedInput
+  toolUses?: Prisma.ToolUseUncheckedUpdateManyWithoutMessageBlockNestedInput
+  citations?: Prisma.MessageCitationUncheckedUpdateManyWithoutMessageBlockNestedInput
 }
 
 export type MessageBlockUncheckedUpdateManyWithoutMessageInput = {
@@ -898,10 +1145,14 @@ export type MessageBlockUncheckedUpdateManyWithoutMessageInput = {
 
 export type MessageBlockCountOutputType = {
   attachments: number
+  toolUses: number
+  citations: number
 }
 
 export type MessageBlockCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   attachments?: boolean | MessageBlockCountOutputTypeCountAttachmentsArgs
+  toolUses?: boolean | MessageBlockCountOutputTypeCountToolUsesArgs
+  citations?: boolean | MessageBlockCountOutputTypeCountCitationsArgs
 }
 
 /**
@@ -919,6 +1170,20 @@ export type MessageBlockCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types
  */
 export type MessageBlockCountOutputTypeCountAttachmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.AttachmentWhereInput
+}
+
+/**
+ * MessageBlockCountOutputType without action
+ */
+export type MessageBlockCountOutputTypeCountToolUsesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ToolUseWhereInput
+}
+
+/**
+ * MessageBlockCountOutputType without action
+ */
+export type MessageBlockCountOutputTypeCountCitationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.MessageCitationWhereInput
 }
 
 
@@ -939,6 +1204,8 @@ export type MessageBlockSelect<ExtArgs extends runtime.Types.Extensions.Internal
   updatedAt?: boolean
   message?: boolean | Prisma.MessageDefaultArgs<ExtArgs>
   attachments?: boolean | Prisma.MessageBlock$attachmentsArgs<ExtArgs>
+  toolUses?: boolean | Prisma.MessageBlock$toolUsesArgs<ExtArgs>
+  citations?: boolean | Prisma.MessageBlock$citationsArgs<ExtArgs>
   _count?: boolean | Prisma.MessageBlockCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["messageBlock"]>
 
@@ -999,6 +1266,8 @@ export type MessageBlockOmit<ExtArgs extends runtime.Types.Extensions.InternalAr
 export type MessageBlockInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   message?: boolean | Prisma.MessageDefaultArgs<ExtArgs>
   attachments?: boolean | Prisma.MessageBlock$attachmentsArgs<ExtArgs>
+  toolUses?: boolean | Prisma.MessageBlock$toolUsesArgs<ExtArgs>
+  citations?: boolean | Prisma.MessageBlock$citationsArgs<ExtArgs>
   _count?: boolean | Prisma.MessageBlockCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type MessageBlockIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1013,6 +1282,8 @@ export type $MessageBlockPayload<ExtArgs extends runtime.Types.Extensions.Intern
   objects: {
     message: Prisma.$MessagePayload<ExtArgs>
     attachments: Prisma.$AttachmentPayload<ExtArgs>[]
+    toolUses: Prisma.$ToolUsePayload<ExtArgs>[]
+    citations: Prisma.$MessageCitationPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1022,9 +1293,6 @@ export type $MessageBlockPayload<ExtArgs extends runtime.Types.Extensions.Intern
     content: string
     type: $Enums.MessageBlockType
     durationMs: number
-    /**
-     * type="IMAGE_GEN" only where InlineImageGenOutput.kind="FINAL"
-     */
     cdnUrl: string | null
     posterCdnUrl: string | null
     width: number | null
@@ -1428,6 +1696,8 @@ export interface Prisma__MessageBlockClient<T, Null = never, ExtArgs extends run
   readonly [Symbol.toStringTag]: "PrismaPromise"
   message<T extends Prisma.MessageDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MessageDefaultArgs<ExtArgs>>): Prisma.Prisma__MessageClient<runtime.Types.Result.GetResult<Prisma.$MessagePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   attachments<T extends Prisma.MessageBlock$attachmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MessageBlock$attachmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AttachmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  toolUses<T extends Prisma.MessageBlock$toolUsesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MessageBlock$toolUsesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ToolUsePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  citations<T extends Prisma.MessageBlock$citationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MessageBlock$citationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MessageCitationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1902,6 +2172,54 @@ export type MessageBlock$attachmentsArgs<ExtArgs extends runtime.Types.Extension
   take?: number
   skip?: number
   distinct?: Prisma.AttachmentScalarFieldEnum | Prisma.AttachmentScalarFieldEnum[]
+}
+
+/**
+ * MessageBlock.toolUses
+ */
+export type MessageBlock$toolUsesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ToolUse
+   */
+  select?: Prisma.ToolUseSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ToolUse
+   */
+  omit?: Prisma.ToolUseOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ToolUseInclude<ExtArgs> | null
+  where?: Prisma.ToolUseWhereInput
+  orderBy?: Prisma.ToolUseOrderByWithRelationInput | Prisma.ToolUseOrderByWithRelationInput[]
+  cursor?: Prisma.ToolUseWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ToolUseScalarFieldEnum | Prisma.ToolUseScalarFieldEnum[]
+}
+
+/**
+ * MessageBlock.citations
+ */
+export type MessageBlock$citationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the MessageCitation
+   */
+  select?: Prisma.MessageCitationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the MessageCitation
+   */
+  omit?: Prisma.MessageCitationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MessageCitationInclude<ExtArgs> | null
+  where?: Prisma.MessageCitationWhereInput
+  orderBy?: Prisma.MessageCitationOrderByWithRelationInput | Prisma.MessageCitationOrderByWithRelationInput[]
+  cursor?: Prisma.MessageCitationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.MessageCitationScalarFieldEnum | Prisma.MessageCitationScalarFieldEnum[]
 }
 
 /**

@@ -21,6 +21,35 @@ export class AnthropicWorkup extends AnthropicBaseService {
   constructor(logger: LoggerService, prisma: PrismaService, apiKey: string) {
     super(logger, prisma, apiKey);
   }
+
+  /** One-shot conversation title on the default key, in the chat path's call shape. */
+  public async generateTitle(
+    content: Anthropic.Beta.BetaContentBlockParam[],
+    system: string
+  ) {
+    const model = "claude-sonnet-5-6" satisfies AnthropicModelIdUnion;
+    const { thinking, max_tokens } = this.handleMaxTokensAndThinking(model);
+    const stream = this.getClient().beta.messages.stream({
+      model,
+      max_tokens,
+      thinking,
+      output_config: { effort: "low" },
+      system,
+      messages: [{ role: "user", content }],
+      betas: this.handleBetaHeaders(model, false)
+    });
+    const deadline = setTimeout(() => stream.abort(), 60_000);
+    try {
+      const message = await stream.finalMessage();
+      return message.content
+        .filter(block => block.type === "text")
+        .map(block => block.text)
+        .join("");
+    } finally {
+      clearTimeout(deadline);
+    }
+  }
+
   private async *getAllAnthropicFiles(apiKey?: string, limit = 50) {
     let count = 0;
 

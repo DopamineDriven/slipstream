@@ -16,4 +16,5 @@ model Conversation {
   conversationContextState ConversationMemoryContext?
   cliConversationActivity  CliConversationActivity[]
   dictationJobs            Dictation[]
+  chessMatches             ChessMatch[]               @relation("ChessMatchToConversation")
 }

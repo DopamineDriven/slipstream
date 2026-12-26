@@ -8,7 +8,7 @@ import { ExtractService } from "@/extract/index.ts";
 import { LoggerService } from "@/logger/index.ts";
 import { ConversationMemoryWorkupService } from "@/memory/workup.ts";
 import { PrismaService } from "@/prisma/index.ts";
-import { VoyageEmbeddingService } from "@/voyage/index.ts";
+import { VoyageEmbeddingService } from "@slipstream/voyage";
 
 dotenv.config({ quiet: true });
 
@@ -196,7 +196,6 @@ async function dryRun(
     );
   } finally {
     console.log(`completed in ${(performance.now() - t0).toFixed(0)} ms`);
-    await voyage.exitPython();
   }
 }
 

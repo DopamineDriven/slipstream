@@ -26,13 +26,13 @@ catalogs:
   anthropic:
     "@anthropic-ai/sdk": ^1.25.0
   auth:
-    better-auth: ^1.7.31
+    better-auth: ^1.7.32
   aws:
-    "@aws-sdk/client-s3": ^3.1196.0
-    "@aws-sdk/client-secrets-manager": ^3.1196.0
-    "@aws-sdk/credential-providers": ^3.1196.0
-    "@aws-sdk/lib-storage": ^3.1196.0
-    "@aws-sdk/s3-request-presigner": ^3.1196.0
+    "@aws-sdk/client-s3": ^3.1197.0
+    "@aws-sdk/client-secrets-manager": ^3.1197.0
+    "@aws-sdk/credential-providers": ^3.1197.0
+    "@aws-sdk/lib-storage": ^3.1197.0
+    "@aws-sdk/s3-request-presigner": ^3.1197.0
     "@aws-sdk/types": ^3.975.2
   babel:
     babel-plugin-react-compiler: ^1.0.0
@@ -57,18 +57,19 @@ catalogs:
     class-variance-authority: ^0.7.1
   dd:
     "@d0paminedriven/audiodown": ^0.3.0
-    "@d0paminedriven/chessdown": ^0.1.0
-    "@d0paminedriven/chessdown-wasm": ^0.1.0
+    "@d0paminedriven/chessdown": ^0.2.0
+    "@d0paminedriven/chessdown-stocked": ^0.2.0
+    "@d0paminedriven/chessdown-wasm": ^0.2.0
     "@d0paminedriven/docdown": ^0.6.0
     "@d0paminedriven/docdown-wasm": ^0.6.0
-    "@d0paminedriven/docx2pdf": ^0.2.0
+    "@d0paminedriven/docx2pdf": ^0.4.0
     "@d0paminedriven/docxdown": ^0.8.0
     "@d0paminedriven/docxdown-wasm": ^0.8.0
-    "@d0paminedriven/fs": ^12.19.0
+    "@d0paminedriven/fs": ^12.20.0
     "@d0paminedriven/icons": ^1.2.0
     "@d0paminedriven/iso-3166-1": ^1.4.0
     "@d0paminedriven/jpegdown-ocr": ^0.7.0
-    "@d0paminedriven/mimedown": ^0.18.0
+    "@d0paminedriven/mimedown": ^0.19.0
     "@d0paminedriven/mimedown-wasm": ^0.19.0
     "@d0paminedriven/pdfdown": ^0.27.0
     "@d0paminedriven/pdfdown-ocr": ^0.27.0
@@ -79,6 +80,7 @@ catalogs:
     "@d0paminedriven/tiffdown-ocr": ^0.7.0
     "@d0paminedriven/type-utils": ^1.3.0
     "@d0paminedriven/videodown": ^0.4.0
+    "@d0paminedriven/voyagedown": ^0.2.0
     "@d0paminedriven/world-map": ^1.0.0
     "@d0paminedriven/xlsdown": ^0.11.0
     "@d0paminedriven/xlsdown-wasm": ^0.11.0
@@ -95,7 +97,7 @@ catalogs:
   geist:
     geist: ^1.10.0
   glob:
-    glob: ^15.0.10
+    glob: ^15.0.15
   google:
     "@google/genai": ^3.12.0
   gtag:
@@ -109,7 +111,7 @@ catalogs:
     jsdom: ^31.3.0
   katex:
     "@types/katex": ^0.16.8
-    katex: ^0.19.1
+    katex: ^0.19.2
   lightningcss:
     unplugin-lightningcss: ^0.5.0
   mcp:
@@ -132,12 +134,12 @@ catalogs:
     next-themes: ^0.4.6
   node:
     "@types/node": ^26.6.12
-    node-html-parser: ^9.0.22
+    node-html-parser: ^9.0.23
     nodemon: ^3.1.14
   nyc:
     nyc: ^18.0.0
   openai:
-    openai: ^7.81.0
+    openai: ^7.82.1
   ox:
     oxfmt: ^0.84.0
     oxlint: ^1.99.0
@@ -165,39 +167,37 @@ catalogs:
     "@prisma/extension-accelerate": ^3.0.1
     prisma: ^7.10.1
     prisma-erd-generator: ^3.4.0
-  py:
-    pythonia: ^1.2.6
   radix:
-    "@radix-ui/react-accordion": ^1.3.6
-    "@radix-ui/react-alert-dialog": ^1.2.6
-    "@radix-ui/react-aspect-ratio": ^1.2.4
-    "@radix-ui/react-avatar": ^1.3.5
-    "@radix-ui/react-checkbox": ^1.4.6
-    "@radix-ui/react-dialog": ^1.3.6
-    "@radix-ui/react-dropdown-menu": ^2.3.1
-    "@radix-ui/react-label": ^2.1.21
-    "@radix-ui/react-menubar": ^1.3.1
-    "@radix-ui/react-popover": ^1.4.1
-    "@radix-ui/react-primitive": ^2.2.4
-    "@radix-ui/react-progress": ^1.2.5
-    "@radix-ui/react-radio-group": ^1.5.6
-    "@radix-ui/react-scroll-area": ^1.4.5
-    "@radix-ui/react-select": ^2.5.1
-    "@radix-ui/react-separator": ^1.2.4
-    "@radix-ui/react-slider": ^1.7.1
-    "@radix-ui/react-slot": ^1.5.4
-    "@radix-ui/react-switch": ^1.4.6
-    "@radix-ui/react-tabs": ^1.2.6
-    "@radix-ui/react-toggle": ^1.2.5
-    "@radix-ui/react-toggle-group": ^1.2.6
-    "@radix-ui/react-tooltip": ^1.5.1
+    "@radix-ui/react-accordion": ^1.3.7
+    "@radix-ui/react-alert-dialog": ^1.2.7
+    "@radix-ui/react-aspect-ratio": ^1.2.5
+    "@radix-ui/react-avatar": ^1.3.6
+    "@radix-ui/react-checkbox": ^1.4.7
+    "@radix-ui/react-dialog": ^1.3.7
+    "@radix-ui/react-dropdown-menu": ^2.3.2
+    "@radix-ui/react-label": ^2.1.22
+    "@radix-ui/react-menubar": ^1.3.2
+    "@radix-ui/react-popover": ^1.5.0
+    "@radix-ui/react-primitive": ^2.2.5
+    "@radix-ui/react-progress": ^1.2.6
+    "@radix-ui/react-radio-group": ^1.5.7
+    "@radix-ui/react-scroll-area": ^1.4.6
+    "@radix-ui/react-select": ^2.5.2
+    "@radix-ui/react-separator": ^1.2.5
+    "@radix-ui/react-slider": ^1.7.2
+    "@radix-ui/react-slot": ^1.5.5
+    "@radix-ui/react-switch": ^1.4.7
+    "@radix-ui/react-tabs": ^1.2.7
+    "@radix-ui/react-toggle": ^1.2.6
+    "@radix-ui/react-toggle-group": ^1.2.7
+    "@radix-ui/react-tooltip": ^1.5.2
   react:
     "@testing-library/react": ^16.3.3
     "@types/react": ^19.3.4
     "@types/react-dom": ^19.3.0
     react: ^19.3.1
     react-dom: ^19.3.1
-    react-resizable-panels: ^4.28.0
+    react-resizable-panels: ^4.28.1
     vaul: ^1.1.2
   redis:
     redis: ^6.4.0
@@ -214,7 +214,7 @@ catalogs:
     remark-parse: ^11.0.0
     remark-rehype: ^11.1.2
   rolldown:
-    rolldown: ^1.5.1
+    rolldown: ^1.6.0
     rolldown-plugin-dts: ^0.31.3
     rolldown-plugin-wasm: ^0.3.3
   sharp:
@@ -238,15 +238,13 @@ catalogs:
     "@tanstack/react-virtual": ^3.15.4
   test:
     "@playwright/test": ^1.66.1
-  tiktoken:
-    tiktoken: ^1.0.22
   ts:
     typescript: ^7.1.2
   tsrs:
     tsrs: ^7.1.0
   tsdown:
-    tsdown: ^0.23.11
-    "@tsdown/css": ^0.23.11
+    tsdown: ^0.23.13
+    "@tsdown/css": ^0.23.13
   tslib:
     tslib: ^2.9.1
   tsx:
@@ -274,12 +272,12 @@ catalogs:
     wait-on: ^9.5.1
   vercel:
     "@vercel/analytics": ^2.0.1
-    "@vercel/functions": ^4.0.7
+    "@vercel/functions": ^4.0.8
   vfile:
     vfile: ^6.0.3
   vite:
     "@vitejs/plugin-react": ^6.4.0
-    vite: ^8.4.5
+    vite: ^8.4.6
   vitest:
     "@vitest/coverage-istanbul": ^5.1.2
     "@vitest/ui": ^5.1.2

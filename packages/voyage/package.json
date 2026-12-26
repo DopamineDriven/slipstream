@@ -1,0 +1,69 @@
+{
+  "name": "@slipstream/voyage",
+  "version": "1.0.0",
+  "description": "convenient voyage integration",
+  "publishConfig": {
+    "access": "public",
+    "typesVersions": {
+      "*": {
+        "*": [
+          "dist/index.d.ts"
+        ],
+        "voyage": [
+          "dist/voyage/*.d.ts"
+        ]
+      }
+    }
+  },
+  "license": "BUSL-1.1",
+  "source": "src/index.ts",
+  "typesVersions": {
+    "*": {
+      "*": [
+        "dist/index.d.ts"
+      ],
+      "voyage": [
+        "dist/voyage/*.d.ts"
+      ]
+    }
+  },
+  "type": "module",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "sideEffects": false,
+  "files": [
+    "dist/**/*.{js,cjs,mjs,d.ts,d.cts,d.mts}"
+  ],
+  "exports": {
+    ".": "./dist/index.js",
+    "./voyage/*": "./dist/voyage/*.js"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "postbuild": "cp -r ./src/tokenizers ./dist/tokenizers",
+    "dev": "pnpm build",
+    "lint": "oxlint",
+    "format": "prettier --write \"src/**/*.{ts,cts,mts,js,mjs,cjs,json,yaml,yml}\" --ignore-unknown --cache",
+    "clean": "git clean -xdf .turbo dist node_modules",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+        "@d0paminedriven/fs": "catalog:dd",
+    "@d0paminedriven/mimedown": "catalog:dd",
+    "@d0paminedriven/voyagedown": "catalog:dd"
+  },
+  "devDependencies": {
+    "@slipstream/oxlint": "workspace:*",
+    "@slipstream/prettier-config": "workspace:*",
+    "@slipstream/tsconfig": "workspace:*",
+    "@types/node": "catalog:node",
+    "oxlint": "catalog:ox",
+    "prettier": "catalog:prettier",
+    "tsdown": "catalog:tsdown",
+    "tslib": "catalog:tslib",
+    "tsrs": "catalog:tsrs",
+    "tsx": "catalog:tsx",
+    "typescript": "catalog:ts"
+  },
+  "prettier": "@slipstream/prettier-config"
+}

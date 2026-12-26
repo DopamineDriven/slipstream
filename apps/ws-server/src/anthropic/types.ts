@@ -75,7 +75,7 @@ export interface ToolUseAccumulator {
   id: string;
   name: string;
   inputJson: string;
-  callerType: "code_execution_20250825";
+  callerType: "code_execution_20260120";
   callerToolId: string;
 }
 
@@ -88,7 +88,7 @@ export interface BlockBuilder {
   inputJson?: string;
   input?: Record<string, any>;
   signature?: string;
-  caller?: Anthropic.Beta.BetaServerToolCaller;
+  caller?: Anthropic.Beta.BetaServerToolCaller20260120;
   tool_use_id?: string;
   codeExecutionContent?: Anthropic.Beta.BetaCodeExecutionToolResultBlockParam["content"];
 }

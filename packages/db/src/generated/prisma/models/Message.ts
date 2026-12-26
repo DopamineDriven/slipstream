@@ -350,6 +350,8 @@ export type MessageWhereInput = {
   conversation?: Prisma.XOR<Prisma.ConversationScalarRelationFilter, Prisma.ConversationWhereInput>
   conversationMemoryChunk?: Prisma.XOR<Prisma.ConversationMemoryChunkNullableScalarRelationFilter, Prisma.ConversationMemoryChunkWhereInput> | null
   dictationJobs?: Prisma.DictationListRelationFilter
+  termOriginResults?: Prisma.TermOriginToolResultListRelationFilter
+  citations?: Prisma.MessageCitationListRelationFilter
 }
 
 export type MessageOrderByWithRelationInput = {
@@ -383,6 +385,8 @@ export type MessageOrderByWithRelationInput = {
   conversation?: Prisma.ConversationOrderByWithRelationInput
   conversationMemoryChunk?: Prisma.ConversationMemoryChunkOrderByWithRelationInput
   dictationJobs?: Prisma.DictationOrderByRelationAggregateInput
+  termOriginResults?: Prisma.TermOriginToolResultOrderByRelationAggregateInput
+  citations?: Prisma.MessageCitationOrderByRelationAggregateInput
 }
 
 export type MessageWhereUniqueInput = Prisma.AtLeast<{
@@ -420,6 +424,8 @@ export type MessageWhereUniqueInput = Prisma.AtLeast<{
   conversation?: Prisma.XOR<Prisma.ConversationScalarRelationFilter, Prisma.ConversationWhereInput>
   conversationMemoryChunk?: Prisma.XOR<Prisma.ConversationMemoryChunkNullableScalarRelationFilter, Prisma.ConversationMemoryChunkWhereInput> | null
   dictationJobs?: Prisma.DictationListRelationFilter
+  termOriginResults?: Prisma.TermOriginToolResultListRelationFilter
+  citations?: Prisma.MessageCitationListRelationFilter
 }, "id" | "conversationId_ordinal">
 
 export type MessageOrderByWithAggregationInput = {
@@ -504,6 +510,8 @@ export type MessageCreateInput = {
   conversation: Prisma.ConversationCreateNestedOneWithoutMessagesInput
   conversationMemoryChunk?: Prisma.ConversationMemoryChunkCreateNestedOneWithoutMessagesInput
   dictationJobs?: Prisma.DictationCreateNestedManyWithoutMessageInput
+  termOriginResults?: Prisma.TermOriginToolResultCreateNestedManyWithoutMessageInput
+  citations?: Prisma.MessageCitationCreateNestedManyWithoutMessageInput
 }
 
 export type MessageUncheckedCreateInput = {
@@ -534,6 +542,8 @@ export type MessageUncheckedCreateInput = {
   audioGenJob?: Prisma.AudioGenJobUncheckedCreateNestedOneWithoutRequestMessageInput
   videoGenJob?: Prisma.VideoGenJobUncheckedCreateNestedOneWithoutRequestMessageInput
   dictationJobs?: Prisma.DictationUncheckedCreateNestedManyWithoutMessageInput
+  termOriginResults?: Prisma.TermOriginToolResultUncheckedCreateNestedManyWithoutMessageInput
+  citations?: Prisma.MessageCitationUncheckedCreateNestedManyWithoutMessageInput
 }
 
 export type MessageUpdateInput = {
@@ -564,6 +574,8 @@ export type MessageUpdateInput = {
   conversation?: Prisma.ConversationUpdateOneRequiredWithoutMessagesNestedInput
   conversationMemoryChunk?: Prisma.ConversationMemoryChunkUpdateOneWithoutMessagesNestedInput
   dictationJobs?: Prisma.DictationUpdateManyWithoutMessageNestedInput
+  termOriginResults?: Prisma.TermOriginToolResultUpdateManyWithoutMessageNestedInput
+  citations?: Prisma.MessageCitationUpdateManyWithoutMessageNestedInput
 }
 
 export type MessageUncheckedUpdateInput = {
@@ -594,6 +606,8 @@ export type MessageUncheckedUpdateInput = {
   audioGenJob?: Prisma.AudioGenJobUncheckedUpdateOneWithoutRequestMessageNestedInput
   videoGenJob?: Prisma.VideoGenJobUncheckedUpdateOneWithoutRequestMessageNestedInput
   dictationJobs?: Prisma.DictationUncheckedUpdateManyWithoutMessageNestedInput
+  termOriginResults?: Prisma.TermOriginToolResultUncheckedUpdateManyWithoutMessageNestedInput
+  citations?: Prisma.MessageCitationUncheckedUpdateManyWithoutMessageNestedInput
 }
 
 export type MessageCreateManyInput = {
@@ -910,6 +924,20 @@ export type MessageUncheckedUpdateManyWithoutConversationMemoryChunkNestedInput 
   deleteMany?: Prisma.MessageScalarWhereInput | Prisma.MessageScalarWhereInput[]
 }
 
+export type MessageCreateNestedOneWithoutCitationsInput = {
+  create?: Prisma.XOR<Prisma.MessageCreateWithoutCitationsInput, Prisma.MessageUncheckedCreateWithoutCitationsInput>
+  connectOrCreate?: Prisma.MessageCreateOrConnectWithoutCitationsInput
+  connect?: Prisma.MessageWhereUniqueInput
+}
+
+export type MessageUpdateOneRequiredWithoutCitationsNestedInput = {
+  create?: Prisma.XOR<Prisma.MessageCreateWithoutCitationsInput, Prisma.MessageUncheckedCreateWithoutCitationsInput>
+  connectOrCreate?: Prisma.MessageCreateOrConnectWithoutCitationsInput
+  upsert?: Prisma.MessageUpsertWithoutCitationsInput
+  connect?: Prisma.MessageWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.MessageUpdateToOneWithWhereWithoutCitationsInput, Prisma.MessageUpdateWithoutCitationsInput>, Prisma.MessageUncheckedUpdateWithoutCitationsInput>
+}
+
 export type EnumSenderTypeFieldUpdateOperationsInput = {
   set?: $Enums.SenderType
 }
@@ -930,6 +958,22 @@ export type MessageUpdateOneRequiredWithoutMessageBlocksNestedInput = {
   upsert?: Prisma.MessageUpsertWithoutMessageBlocksInput
   connect?: Prisma.MessageWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.MessageUpdateToOneWithWhereWithoutMessageBlocksInput, Prisma.MessageUpdateWithoutMessageBlocksInput>, Prisma.MessageUncheckedUpdateWithoutMessageBlocksInput>
+}
+
+export type MessageCreateNestedOneWithoutTermOriginResultsInput = {
+  create?: Prisma.XOR<Prisma.MessageCreateWithoutTermOriginResultsInput, Prisma.MessageUncheckedCreateWithoutTermOriginResultsInput>
+  connectOrCreate?: Prisma.MessageCreateOrConnectWithoutTermOriginResultsInput
+  connect?: Prisma.MessageWhereUniqueInput
+}
+
+export type MessageUpdateOneWithoutTermOriginResultsNestedInput = {
+  create?: Prisma.XOR<Prisma.MessageCreateWithoutTermOriginResultsInput, Prisma.MessageUncheckedCreateWithoutTermOriginResultsInput>
+  connectOrCreate?: Prisma.MessageCreateOrConnectWithoutTermOriginResultsInput
+  upsert?: Prisma.MessageUpsertWithoutTermOriginResultsInput
+  disconnect?: Prisma.MessageWhereInput | boolean
+  delete?: Prisma.MessageWhereInput | boolean
+  connect?: Prisma.MessageWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.MessageUpdateToOneWithWhereWithoutTermOriginResultsInput, Prisma.MessageUpdateWithoutTermOriginResultsInput>, Prisma.MessageUncheckedUpdateWithoutTermOriginResultsInput>
 }
 
 export type MessageCreateNestedOneWithoutTtsJobInput = {
@@ -1029,6 +1073,8 @@ export type MessageCreateWithoutAttachmentsInput = {
   conversation: Prisma.ConversationCreateNestedOneWithoutMessagesInput
   conversationMemoryChunk?: Prisma.ConversationMemoryChunkCreateNestedOneWithoutMessagesInput
   dictationJobs?: Prisma.DictationCreateNestedManyWithoutMessageInput
+  termOriginResults?: Prisma.TermOriginToolResultCreateNestedManyWithoutMessageInput
+  citations?: Prisma.MessageCitationCreateNestedManyWithoutMessageInput
 }
 
 export type MessageUncheckedCreateWithoutAttachmentsInput = {
@@ -1058,6 +1104,8 @@ export type MessageUncheckedCreateWithoutAttachmentsInput = {
   audioGenJob?: Prisma.AudioGenJobUncheckedCreateNestedOneWithoutRequestMessageInput
   videoGenJob?: Prisma.VideoGenJobUncheckedCreateNestedOneWithoutRequestMessageInput
   dictationJobs?: Prisma.DictationUncheckedCreateNestedManyWithoutMessageInput
+  termOriginResults?: Prisma.TermOriginToolResultUncheckedCreateNestedManyWithoutMessageInput
+  citations?: Prisma.MessageCitationUncheckedCreateNestedManyWithoutMessageInput
 }
 
 export type MessageCreateOrConnectWithoutAttachmentsInput = {
@@ -1103,6 +1151,8 @@ export type MessageUpdateWithoutAttachmentsInput = {
   conversation?: Prisma.ConversationUpdateOneRequiredWithoutMessagesNestedInput
   conversationMemoryChunk?: Prisma.ConversationMemoryChunkUpdateOneWithoutMessagesNestedInput
   dictationJobs?: Prisma.DictationUpdateManyWithoutMessageNestedInput
+  termOriginResults?: Prisma.TermOriginToolResultUpdateManyWithoutMessageNestedInput
+  citations?: Prisma.MessageCitationUpdateManyWithoutMessageNestedInput
 }
 
 export type MessageUncheckedUpdateWithoutAttachmentsInput = {
@@ -1132,6 +1182,8 @@ export type MessageUncheckedUpdateWithoutAttachmentsInput = {
   audioGenJob?: Prisma.AudioGenJobUncheckedUpdateOneWithoutRequestMessageNestedInput
   videoGenJob?: Prisma.VideoGenJobUncheckedUpdateOneWithoutRequestMessageNestedInput
   dictationJobs?: Prisma.DictationUncheckedUpdateManyWithoutMessageNestedInput
+  termOriginResults?: Prisma.TermOriginToolResultUncheckedUpdateManyWithoutMessageNestedInput
+  citations?: Prisma.MessageCitationUncheckedUpdateManyWithoutMessageNestedInput
 }
 
 export type MessageCreateWithoutAudioGenJobInput = {
@@ -1161,6 +1213,8 @@ export type MessageCreateWithoutAudioGenJobInput = {
   conversation: Prisma.ConversationCreateNestedOneWithoutMessagesInput
   conversationMemoryChunk?: Prisma.ConversationMemoryChunkCreateNestedOneWithoutMessagesInput
   dictationJobs?: Prisma.DictationCreateNestedManyWithoutMessageInput
+  termOriginResults?: Prisma.TermOriginToolResultCreateNestedManyWithoutMessageInput
+  citations?: Prisma.MessageCitationCreateNestedManyWithoutMessageInput
 }
 
 export type MessageUncheckedCreateWithoutAudioGenJobInput = {
@@ -1190,6 +1244,8 @@ export type MessageUncheckedCreateWithoutAudioGenJobInput = {
   imageGenJob?: Prisma.ImageGenJobUncheckedCreateNestedOneWithoutRequestMessageInput
   videoGenJob?: Prisma.VideoGenJobUncheckedCreateNestedOneWithoutRequestMessageInput
   dictationJobs?: Prisma.DictationUncheckedCreateNestedManyWithoutMessageInput
+  termOriginResults?: Prisma.TermOriginToolResultUncheckedCreateNestedManyWithoutMessageInput
+  citations?: Prisma.MessageCitationUncheckedCreateNestedManyWithoutMessageInput
 }
 
 export type MessageCreateOrConnectWithoutAudioGenJobInput = {
@@ -1235,6 +1291,8 @@ export type MessageUpdateWithoutAudioGenJobInput = {
   conversation?: Prisma.ConversationUpdateOneRequiredWithoutMessagesNestedInput
   conversationMemoryChunk?: Prisma.ConversationMemoryChunkUpdateOneWithoutMessagesNestedInput
   dictationJobs?: Prisma.DictationUpdateManyWithoutMessageNestedInput
+  termOriginResults?: Prisma.TermOriginToolResultUpdateManyWithoutMessageNestedInput
+  citations?: Prisma.MessageCitationUpdateManyWithoutMessageNestedInput
 }
 
 export type MessageUncheckedUpdateWithoutAudioGenJobInput = {
@@ -1264,6 +1322,8 @@ export type MessageUncheckedUpdateWithoutAudioGenJobInput = {
   imageGenJob?: Prisma.ImageGenJobUncheckedUpdateOneWithoutRequestMessageNestedInput
   videoGenJob?: Prisma.VideoGenJobUncheckedUpdateOneWithoutRequestMessageNestedInput
   dictationJobs?: Prisma.DictationUncheckedUpdateManyWithoutMessageNestedInput
+  termOriginResults?: Prisma.TermOriginToolResultUncheckedUpdateManyWithoutMessageNestedInput
+  citations?: Prisma.MessageCitationUncheckedUpdateManyWithoutMessageNestedInput
 }
 
 export type MessageCreateWithoutConversationInput = {
@@ -1293,6 +1353,8 @@ export type MessageCreateWithoutConversationInput = {
   videoGenJob?: Prisma.VideoGenJobCreateNestedOneWithoutRequestMessageInput
   conversationMemoryChunk?: Prisma.ConversationMemoryChunkCreateNestedOneWithoutMessagesInput
   dictationJobs?: Prisma.DictationCreateNestedManyWithoutMessageInput
+  termOriginResults?: Prisma.TermOriginToolResultCreateNestedManyWithoutMessageInput
+  citations?: Prisma.MessageCitationCreateNestedManyWithoutMessageInput
 }
 
 export type MessageUncheckedCreateWithoutConversationInput = {
@@ -1322,6 +1384,8 @@ export type MessageUncheckedCreateWithoutConversationInput = {
   audioGenJob?: Prisma.AudioGenJobUncheckedCreateNestedOneWithoutRequestMessageInput
   videoGenJob?: Prisma.VideoGenJobUncheckedCreateNestedOneWithoutRequestMessageInput
   dictationJobs?: Prisma.DictationUncheckedCreateNestedManyWithoutMessageInput
+  termOriginResults?: Prisma.TermOriginToolResultUncheckedCreateNestedManyWithoutMessageInput
+  citations?: Prisma.MessageCitationUncheckedCreateNestedManyWithoutMessageInput
 }
 
 export type MessageCreateOrConnectWithoutConversationInput = {
@@ -1403,6 +1467,8 @@ export type MessageCreateWithoutDictationJobsInput = {
   videoGenJob?: Prisma.VideoGenJobCreateNestedOneWithoutRequestMessageInput
   conversation: Prisma.ConversationCreateNestedOneWithoutMessagesInput
   conversationMemoryChunk?: Prisma.ConversationMemoryChunkCreateNestedOneWithoutMessagesInput
+  termOriginResults?: Prisma.TermOriginToolResultCreateNestedManyWithoutMessageInput
+  citations?: Prisma.MessageCitationCreateNestedManyWithoutMessageInput
 }
 
 export type MessageUncheckedCreateWithoutDictationJobsInput = {
@@ -1432,6 +1498,8 @@ export type MessageUncheckedCreateWithoutDictationJobsInput = {
   imageGenJob?: Prisma.ImageGenJobUncheckedCreateNestedOneWithoutRequestMessageInput
   audioGenJob?: Prisma.AudioGenJobUncheckedCreateNestedOneWithoutRequestMessageInput
   videoGenJob?: Prisma.VideoGenJobUncheckedCreateNestedOneWithoutRequestMessageInput
+  termOriginResults?: Prisma.TermOriginToolResultUncheckedCreateNestedManyWithoutMessageInput
+  citations?: Prisma.MessageCitationUncheckedCreateNestedManyWithoutMessageInput
 }
 
 export type MessageCreateOrConnectWithoutDictationJobsInput = {
@@ -1477,6 +1545,8 @@ export type MessageUpdateWithoutDictationJobsInput = {
   videoGenJob?: Prisma.VideoGenJobUpdateOneWithoutRequestMessageNestedInput
   conversation?: Prisma.ConversationUpdateOneRequiredWithoutMessagesNestedInput
   conversationMemoryChunk?: Prisma.ConversationMemoryChunkUpdateOneWithoutMessagesNestedInput
+  termOriginResults?: Prisma.TermOriginToolResultUpdateManyWithoutMessageNestedInput
+  citations?: Prisma.MessageCitationUpdateManyWithoutMessageNestedInput
 }
 
 export type MessageUncheckedUpdateWithoutDictationJobsInput = {
@@ -1506,6 +1576,8 @@ export type MessageUncheckedUpdateWithoutDictationJobsInput = {
   imageGenJob?: Prisma.ImageGenJobUncheckedUpdateOneWithoutRequestMessageNestedInput
   audioGenJob?: Prisma.AudioGenJobUncheckedUpdateOneWithoutRequestMessageNestedInput
   videoGenJob?: Prisma.VideoGenJobUncheckedUpdateOneWithoutRequestMessageNestedInput
+  termOriginResults?: Prisma.TermOriginToolResultUncheckedUpdateManyWithoutMessageNestedInput
+  citations?: Prisma.MessageCitationUncheckedUpdateManyWithoutMessageNestedInput
 }
 
 export type MessageCreateWithoutImageGenJobInput = {
@@ -1535,6 +1607,8 @@ export type MessageCreateWithoutImageGenJobInput = {
   conversation: Prisma.ConversationCreateNestedOneWithoutMessagesInput
   conversationMemoryChunk?: Prisma.ConversationMemoryChunkCreateNestedOneWithoutMessagesInput
   dictationJobs?: Prisma.DictationCreateNestedManyWithoutMessageInput
+  termOriginResults?: Prisma.TermOriginToolResultCreateNestedManyWithoutMessageInput
+  citations?: Prisma.MessageCitationCreateNestedManyWithoutMessageInput
 }
 
 export type MessageUncheckedCreateWithoutImageGenJobInput = {
@@ -1564,6 +1638,8 @@ export type MessageUncheckedCreateWithoutImageGenJobInput = {
   audioGenJob?: Prisma.AudioGenJobUncheckedCreateNestedOneWithoutRequestMessageInput
   videoGenJob?: Prisma.VideoGenJobUncheckedCreateNestedOneWithoutRequestMessageInput
   dictationJobs?: Prisma.DictationUncheckedCreateNestedManyWithoutMessageInput
+  termOriginResults?: Prisma.TermOriginToolResultUncheckedCreateNestedManyWithoutMessageInput
+  citations?: Prisma.MessageCitationUncheckedCreateNestedManyWithoutMessageInput
 }
 
 export type MessageCreateOrConnectWithoutImageGenJobInput = {
@@ -1609,6 +1685,8 @@ export type MessageUpdateWithoutImageGenJobInput = {
   conversation?: Prisma.ConversationUpdateOneRequiredWithoutMessagesNestedInput
   conversationMemoryChunk?: Prisma.ConversationMemoryChunkUpdateOneWithoutMessagesNestedInput
   dictationJobs?: Prisma.DictationUpdateManyWithoutMessageNestedInput
+  termOriginResults?: Prisma.TermOriginToolResultUpdateManyWithoutMessageNestedInput
+  citations?: Prisma.MessageCitationUpdateManyWithoutMessageNestedInput
 }
 
 export type MessageUncheckedUpdateWithoutImageGenJobInput = {
@@ -1638,6 +1716,8 @@ export type MessageUncheckedUpdateWithoutImageGenJobInput = {
   audioGenJob?: Prisma.AudioGenJobUncheckedUpdateOneWithoutRequestMessageNestedInput
   videoGenJob?: Prisma.VideoGenJobUncheckedUpdateOneWithoutRequestMessageNestedInput
   dictationJobs?: Prisma.DictationUncheckedUpdateManyWithoutMessageNestedInput
+  termOriginResults?: Prisma.TermOriginToolResultUncheckedUpdateManyWithoutMessageNestedInput
+  citations?: Prisma.MessageCitationUncheckedUpdateManyWithoutMessageNestedInput
 }
 
 export type MessageCreateWithoutConversationMemoryChunkInput = {
@@ -1667,6 +1747,8 @@ export type MessageCreateWithoutConversationMemoryChunkInput = {
   videoGenJob?: Prisma.VideoGenJobCreateNestedOneWithoutRequestMessageInput
   conversation: Prisma.ConversationCreateNestedOneWithoutMessagesInput
   dictationJobs?: Prisma.DictationCreateNestedManyWithoutMessageInput
+  termOriginResults?: Prisma.TermOriginToolResultCreateNestedManyWithoutMessageInput
+  citations?: Prisma.MessageCitationCreateNestedManyWithoutMessageInput
 }
 
 export type MessageUncheckedCreateWithoutConversationMemoryChunkInput = {
@@ -1696,6 +1778,8 @@ export type MessageUncheckedCreateWithoutConversationMemoryChunkInput = {
   audioGenJob?: Prisma.AudioGenJobUncheckedCreateNestedOneWithoutRequestMessageInput
   videoGenJob?: Prisma.VideoGenJobUncheckedCreateNestedOneWithoutRequestMessageInput
   dictationJobs?: Prisma.DictationUncheckedCreateNestedManyWithoutMessageInput
+  termOriginResults?: Prisma.TermOriginToolResultUncheckedCreateNestedManyWithoutMessageInput
+  citations?: Prisma.MessageCitationUncheckedCreateNestedManyWithoutMessageInput
 }
 
 export type MessageCreateOrConnectWithoutConversationMemoryChunkInput = {
@@ -1722,6 +1806,146 @@ export type MessageUpdateWithWhereUniqueWithoutConversationMemoryChunkInput = {
 export type MessageUpdateManyWithWhereWithoutConversationMemoryChunkInput = {
   where: Prisma.MessageScalarWhereInput
   data: Prisma.XOR<Prisma.MessageUpdateManyMutationInput, Prisma.MessageUncheckedUpdateManyWithoutConversationMemoryChunkInput>
+}
+
+export type MessageCreateWithoutCitationsInput = {
+  id?: string
+  ordinal: number
+  userId?: string | null
+  senderType?: $Enums.SenderType
+  provider: $Enums.Provider
+  model?: string | null
+  content: string
+  thinkingText?: string | null
+  thinkingDuration?: number | null
+  responseOutput?: string | null
+  isImageGen?: boolean
+  messageType?: $Enums.MessageType
+  liked?: boolean | null
+  disliked?: boolean | null
+  tryAgain?: boolean | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  messageBlocks?: Prisma.MessageBlockCreateNestedManyWithoutMessageInput
+  ttsJob?: Prisma.TTSJobCreateNestedOneWithoutSourceMessageInput
+  userKey?: Prisma.UserKeyCreateNestedOneWithoutMessagesInput
+  attachments?: Prisma.AttachmentCreateNestedManyWithoutMessageInput
+  imageGenJob?: Prisma.ImageGenJobCreateNestedOneWithoutRequestMessageInput
+  audioGenJob?: Prisma.AudioGenJobCreateNestedOneWithoutRequestMessageInput
+  videoGenJob?: Prisma.VideoGenJobCreateNestedOneWithoutRequestMessageInput
+  conversation: Prisma.ConversationCreateNestedOneWithoutMessagesInput
+  conversationMemoryChunk?: Prisma.ConversationMemoryChunkCreateNestedOneWithoutMessagesInput
+  dictationJobs?: Prisma.DictationCreateNestedManyWithoutMessageInput
+  termOriginResults?: Prisma.TermOriginToolResultCreateNestedManyWithoutMessageInput
+}
+
+export type MessageUncheckedCreateWithoutCitationsInput = {
+  id?: string
+  ordinal: number
+  conversationId: string
+  userId?: string | null
+  senderType?: $Enums.SenderType
+  provider: $Enums.Provider
+  model?: string | null
+  userKeyId?: string | null
+  content: string
+  conversationMemoryChunkId?: string | null
+  thinkingText?: string | null
+  thinkingDuration?: number | null
+  responseOutput?: string | null
+  isImageGen?: boolean
+  messageType?: $Enums.MessageType
+  liked?: boolean | null
+  disliked?: boolean | null
+  tryAgain?: boolean | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  messageBlocks?: Prisma.MessageBlockUncheckedCreateNestedManyWithoutMessageInput
+  ttsJob?: Prisma.TTSJobUncheckedCreateNestedOneWithoutSourceMessageInput
+  attachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutMessageInput
+  imageGenJob?: Prisma.ImageGenJobUncheckedCreateNestedOneWithoutRequestMessageInput
+  audioGenJob?: Prisma.AudioGenJobUncheckedCreateNestedOneWithoutRequestMessageInput
+  videoGenJob?: Prisma.VideoGenJobUncheckedCreateNestedOneWithoutRequestMessageInput
+  dictationJobs?: Prisma.DictationUncheckedCreateNestedManyWithoutMessageInput
+  termOriginResults?: Prisma.TermOriginToolResultUncheckedCreateNestedManyWithoutMessageInput
+}
+
+export type MessageCreateOrConnectWithoutCitationsInput = {
+  where: Prisma.MessageWhereUniqueInput
+  create: Prisma.XOR<Prisma.MessageCreateWithoutCitationsInput, Prisma.MessageUncheckedCreateWithoutCitationsInput>
+}
+
+export type MessageUpsertWithoutCitationsInput = {
+  update: Prisma.XOR<Prisma.MessageUpdateWithoutCitationsInput, Prisma.MessageUncheckedUpdateWithoutCitationsInput>
+  create: Prisma.XOR<Prisma.MessageCreateWithoutCitationsInput, Prisma.MessageUncheckedCreateWithoutCitationsInput>
+  where?: Prisma.MessageWhereInput
+}
+
+export type MessageUpdateToOneWithWhereWithoutCitationsInput = {
+  where?: Prisma.MessageWhereInput
+  data: Prisma.XOR<Prisma.MessageUpdateWithoutCitationsInput, Prisma.MessageUncheckedUpdateWithoutCitationsInput>
+}
+
+export type MessageUpdateWithoutCitationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
+  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  senderType?: Prisma.EnumSenderTypeFieldUpdateOperationsInput | $Enums.SenderType
+  provider?: Prisma.EnumProviderFieldUpdateOperationsInput | $Enums.Provider
+  model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  content?: Prisma.StringFieldUpdateOperationsInput | string
+  thinkingText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  thinkingDuration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  responseOutput?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isImageGen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  messageType?: Prisma.EnumMessageTypeFieldUpdateOperationsInput | $Enums.MessageType
+  liked?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  disliked?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  tryAgain?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  messageBlocks?: Prisma.MessageBlockUpdateManyWithoutMessageNestedInput
+  ttsJob?: Prisma.TTSJobUpdateOneWithoutSourceMessageNestedInput
+  userKey?: Prisma.UserKeyUpdateOneWithoutMessagesNestedInput
+  attachments?: Prisma.AttachmentUpdateManyWithoutMessageNestedInput
+  imageGenJob?: Prisma.ImageGenJobUpdateOneWithoutRequestMessageNestedInput
+  audioGenJob?: Prisma.AudioGenJobUpdateOneWithoutRequestMessageNestedInput
+  videoGenJob?: Prisma.VideoGenJobUpdateOneWithoutRequestMessageNestedInput
+  conversation?: Prisma.ConversationUpdateOneRequiredWithoutMessagesNestedInput
+  conversationMemoryChunk?: Prisma.ConversationMemoryChunkUpdateOneWithoutMessagesNestedInput
+  dictationJobs?: Prisma.DictationUpdateManyWithoutMessageNestedInput
+  termOriginResults?: Prisma.TermOriginToolResultUpdateManyWithoutMessageNestedInput
+}
+
+export type MessageUncheckedUpdateWithoutCitationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
+  conversationId?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  senderType?: Prisma.EnumSenderTypeFieldUpdateOperationsInput | $Enums.SenderType
+  provider?: Prisma.EnumProviderFieldUpdateOperationsInput | $Enums.Provider
+  model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  content?: Prisma.StringFieldUpdateOperationsInput | string
+  conversationMemoryChunkId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  thinkingText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  thinkingDuration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  responseOutput?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isImageGen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  messageType?: Prisma.EnumMessageTypeFieldUpdateOperationsInput | $Enums.MessageType
+  liked?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  disliked?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  tryAgain?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  messageBlocks?: Prisma.MessageBlockUncheckedUpdateManyWithoutMessageNestedInput
+  ttsJob?: Prisma.TTSJobUncheckedUpdateOneWithoutSourceMessageNestedInput
+  attachments?: Prisma.AttachmentUncheckedUpdateManyWithoutMessageNestedInput
+  imageGenJob?: Prisma.ImageGenJobUncheckedUpdateOneWithoutRequestMessageNestedInput
+  audioGenJob?: Prisma.AudioGenJobUncheckedUpdateOneWithoutRequestMessageNestedInput
+  videoGenJob?: Prisma.VideoGenJobUncheckedUpdateOneWithoutRequestMessageNestedInput
+  dictationJobs?: Prisma.DictationUncheckedUpdateManyWithoutMessageNestedInput
+  termOriginResults?: Prisma.TermOriginToolResultUncheckedUpdateManyWithoutMessageNestedInput
 }
 
 export type MessageCreateWithoutMessageBlocksInput = {
@@ -1751,6 +1975,8 @@ export type MessageCreateWithoutMessageBlocksInput = {
   conversation: Prisma.ConversationCreateNestedOneWithoutMessagesInput
   conversationMemoryChunk?: Prisma.ConversationMemoryChunkCreateNestedOneWithoutMessagesInput
   dictationJobs?: Prisma.DictationCreateNestedManyWithoutMessageInput
+  termOriginResults?: Prisma.TermOriginToolResultCreateNestedManyWithoutMessageInput
+  citations?: Prisma.MessageCitationCreateNestedManyWithoutMessageInput
 }
 
 export type MessageUncheckedCreateWithoutMessageBlocksInput = {
@@ -1780,6 +2006,8 @@ export type MessageUncheckedCreateWithoutMessageBlocksInput = {
   audioGenJob?: Prisma.AudioGenJobUncheckedCreateNestedOneWithoutRequestMessageInput
   videoGenJob?: Prisma.VideoGenJobUncheckedCreateNestedOneWithoutRequestMessageInput
   dictationJobs?: Prisma.DictationUncheckedCreateNestedManyWithoutMessageInput
+  termOriginResults?: Prisma.TermOriginToolResultUncheckedCreateNestedManyWithoutMessageInput
+  citations?: Prisma.MessageCitationUncheckedCreateNestedManyWithoutMessageInput
 }
 
 export type MessageCreateOrConnectWithoutMessageBlocksInput = {
@@ -1825,6 +2053,8 @@ export type MessageUpdateWithoutMessageBlocksInput = {
   conversation?: Prisma.ConversationUpdateOneRequiredWithoutMessagesNestedInput
   conversationMemoryChunk?: Prisma.ConversationMemoryChunkUpdateOneWithoutMessagesNestedInput
   dictationJobs?: Prisma.DictationUpdateManyWithoutMessageNestedInput
+  termOriginResults?: Prisma.TermOriginToolResultUpdateManyWithoutMessageNestedInput
+  citations?: Prisma.MessageCitationUpdateManyWithoutMessageNestedInput
 }
 
 export type MessageUncheckedUpdateWithoutMessageBlocksInput = {
@@ -1854,6 +2084,148 @@ export type MessageUncheckedUpdateWithoutMessageBlocksInput = {
   audioGenJob?: Prisma.AudioGenJobUncheckedUpdateOneWithoutRequestMessageNestedInput
   videoGenJob?: Prisma.VideoGenJobUncheckedUpdateOneWithoutRequestMessageNestedInput
   dictationJobs?: Prisma.DictationUncheckedUpdateManyWithoutMessageNestedInput
+  termOriginResults?: Prisma.TermOriginToolResultUncheckedUpdateManyWithoutMessageNestedInput
+  citations?: Prisma.MessageCitationUncheckedUpdateManyWithoutMessageNestedInput
+}
+
+export type MessageCreateWithoutTermOriginResultsInput = {
+  id?: string
+  ordinal: number
+  userId?: string | null
+  senderType?: $Enums.SenderType
+  provider: $Enums.Provider
+  model?: string | null
+  content: string
+  thinkingText?: string | null
+  thinkingDuration?: number | null
+  responseOutput?: string | null
+  isImageGen?: boolean
+  messageType?: $Enums.MessageType
+  liked?: boolean | null
+  disliked?: boolean | null
+  tryAgain?: boolean | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  messageBlocks?: Prisma.MessageBlockCreateNestedManyWithoutMessageInput
+  ttsJob?: Prisma.TTSJobCreateNestedOneWithoutSourceMessageInput
+  userKey?: Prisma.UserKeyCreateNestedOneWithoutMessagesInput
+  attachments?: Prisma.AttachmentCreateNestedManyWithoutMessageInput
+  imageGenJob?: Prisma.ImageGenJobCreateNestedOneWithoutRequestMessageInput
+  audioGenJob?: Prisma.AudioGenJobCreateNestedOneWithoutRequestMessageInput
+  videoGenJob?: Prisma.VideoGenJobCreateNestedOneWithoutRequestMessageInput
+  conversation: Prisma.ConversationCreateNestedOneWithoutMessagesInput
+  conversationMemoryChunk?: Prisma.ConversationMemoryChunkCreateNestedOneWithoutMessagesInput
+  dictationJobs?: Prisma.DictationCreateNestedManyWithoutMessageInput
+  citations?: Prisma.MessageCitationCreateNestedManyWithoutMessageInput
+}
+
+export type MessageUncheckedCreateWithoutTermOriginResultsInput = {
+  id?: string
+  ordinal: number
+  conversationId: string
+  userId?: string | null
+  senderType?: $Enums.SenderType
+  provider: $Enums.Provider
+  model?: string | null
+  userKeyId?: string | null
+  content: string
+  conversationMemoryChunkId?: string | null
+  thinkingText?: string | null
+  thinkingDuration?: number | null
+  responseOutput?: string | null
+  isImageGen?: boolean
+  messageType?: $Enums.MessageType
+  liked?: boolean | null
+  disliked?: boolean | null
+  tryAgain?: boolean | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  messageBlocks?: Prisma.MessageBlockUncheckedCreateNestedManyWithoutMessageInput
+  ttsJob?: Prisma.TTSJobUncheckedCreateNestedOneWithoutSourceMessageInput
+  attachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutMessageInput
+  imageGenJob?: Prisma.ImageGenJobUncheckedCreateNestedOneWithoutRequestMessageInput
+  audioGenJob?: Prisma.AudioGenJobUncheckedCreateNestedOneWithoutRequestMessageInput
+  videoGenJob?: Prisma.VideoGenJobUncheckedCreateNestedOneWithoutRequestMessageInput
+  dictationJobs?: Prisma.DictationUncheckedCreateNestedManyWithoutMessageInput
+  citations?: Prisma.MessageCitationUncheckedCreateNestedManyWithoutMessageInput
+}
+
+export type MessageCreateOrConnectWithoutTermOriginResultsInput = {
+  where: Prisma.MessageWhereUniqueInput
+  create: Prisma.XOR<Prisma.MessageCreateWithoutTermOriginResultsInput, Prisma.MessageUncheckedCreateWithoutTermOriginResultsInput>
+}
+
+export type MessageUpsertWithoutTermOriginResultsInput = {
+  update: Prisma.XOR<Prisma.MessageUpdateWithoutTermOriginResultsInput, Prisma.MessageUncheckedUpdateWithoutTermOriginResultsInput>
+  create: Prisma.XOR<Prisma.MessageCreateWithoutTermOriginResultsInput, Prisma.MessageUncheckedCreateWithoutTermOriginResultsInput>
+  where?: Prisma.MessageWhereInput
+}
+
+export type MessageUpdateToOneWithWhereWithoutTermOriginResultsInput = {
+  where?: Prisma.MessageWhereInput
+  data: Prisma.XOR<Prisma.MessageUpdateWithoutTermOriginResultsInput, Prisma.MessageUncheckedUpdateWithoutTermOriginResultsInput>
+}
+
+export type MessageUpdateWithoutTermOriginResultsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
+  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  senderType?: Prisma.EnumSenderTypeFieldUpdateOperationsInput | $Enums.SenderType
+  provider?: Prisma.EnumProviderFieldUpdateOperationsInput | $Enums.Provider
+  model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  content?: Prisma.StringFieldUpdateOperationsInput | string
+  thinkingText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  thinkingDuration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  responseOutput?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isImageGen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  messageType?: Prisma.EnumMessageTypeFieldUpdateOperationsInput | $Enums.MessageType
+  liked?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  disliked?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  tryAgain?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  messageBlocks?: Prisma.MessageBlockUpdateManyWithoutMessageNestedInput
+  ttsJob?: Prisma.TTSJobUpdateOneWithoutSourceMessageNestedInput
+  userKey?: Prisma.UserKeyUpdateOneWithoutMessagesNestedInput
+  attachments?: Prisma.AttachmentUpdateManyWithoutMessageNestedInput
+  imageGenJob?: Prisma.ImageGenJobUpdateOneWithoutRequestMessageNestedInput
+  audioGenJob?: Prisma.AudioGenJobUpdateOneWithoutRequestMessageNestedInput
+  videoGenJob?: Prisma.VideoGenJobUpdateOneWithoutRequestMessageNestedInput
+  conversation?: Prisma.ConversationUpdateOneRequiredWithoutMessagesNestedInput
+  conversationMemoryChunk?: Prisma.ConversationMemoryChunkUpdateOneWithoutMessagesNestedInput
+  dictationJobs?: Prisma.DictationUpdateManyWithoutMessageNestedInput
+  citations?: Prisma.MessageCitationUpdateManyWithoutMessageNestedInput
+}
+
+export type MessageUncheckedUpdateWithoutTermOriginResultsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
+  conversationId?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  senderType?: Prisma.EnumSenderTypeFieldUpdateOperationsInput | $Enums.SenderType
+  provider?: Prisma.EnumProviderFieldUpdateOperationsInput | $Enums.Provider
+  model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  content?: Prisma.StringFieldUpdateOperationsInput | string
+  conversationMemoryChunkId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  thinkingText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  thinkingDuration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  responseOutput?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isImageGen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  messageType?: Prisma.EnumMessageTypeFieldUpdateOperationsInput | $Enums.MessageType
+  liked?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  disliked?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  tryAgain?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  messageBlocks?: Prisma.MessageBlockUncheckedUpdateManyWithoutMessageNestedInput
+  ttsJob?: Prisma.TTSJobUncheckedUpdateOneWithoutSourceMessageNestedInput
+  attachments?: Prisma.AttachmentUncheckedUpdateManyWithoutMessageNestedInput
+  imageGenJob?: Prisma.ImageGenJobUncheckedUpdateOneWithoutRequestMessageNestedInput
+  audioGenJob?: Prisma.AudioGenJobUncheckedUpdateOneWithoutRequestMessageNestedInput
+  videoGenJob?: Prisma.VideoGenJobUncheckedUpdateOneWithoutRequestMessageNestedInput
+  dictationJobs?: Prisma.DictationUncheckedUpdateManyWithoutMessageNestedInput
+  citations?: Prisma.MessageCitationUncheckedUpdateManyWithoutMessageNestedInput
 }
 
 export type MessageCreateWithoutTtsJobInput = {
@@ -1883,6 +2255,8 @@ export type MessageCreateWithoutTtsJobInput = {
   conversation: Prisma.ConversationCreateNestedOneWithoutMessagesInput
   conversationMemoryChunk?: Prisma.ConversationMemoryChunkCreateNestedOneWithoutMessagesInput
   dictationJobs?: Prisma.DictationCreateNestedManyWithoutMessageInput
+  termOriginResults?: Prisma.TermOriginToolResultCreateNestedManyWithoutMessageInput
+  citations?: Prisma.MessageCitationCreateNestedManyWithoutMessageInput
 }
 
 export type MessageUncheckedCreateWithoutTtsJobInput = {
@@ -1912,6 +2286,8 @@ export type MessageUncheckedCreateWithoutTtsJobInput = {
   audioGenJob?: Prisma.AudioGenJobUncheckedCreateNestedOneWithoutRequestMessageInput
   videoGenJob?: Prisma.VideoGenJobUncheckedCreateNestedOneWithoutRequestMessageInput
   dictationJobs?: Prisma.DictationUncheckedCreateNestedManyWithoutMessageInput
+  termOriginResults?: Prisma.TermOriginToolResultUncheckedCreateNestedManyWithoutMessageInput
+  citations?: Prisma.MessageCitationUncheckedCreateNestedManyWithoutMessageInput
 }
 
 export type MessageCreateOrConnectWithoutTtsJobInput = {
@@ -1957,6 +2333,8 @@ export type MessageUpdateWithoutTtsJobInput = {
   conversation?: Prisma.ConversationUpdateOneRequiredWithoutMessagesNestedInput
   conversationMemoryChunk?: Prisma.ConversationMemoryChunkUpdateOneWithoutMessagesNestedInput
   dictationJobs?: Prisma.DictationUpdateManyWithoutMessageNestedInput
+  termOriginResults?: Prisma.TermOriginToolResultUpdateManyWithoutMessageNestedInput
+  citations?: Prisma.MessageCitationUpdateManyWithoutMessageNestedInput
 }
 
 export type MessageUncheckedUpdateWithoutTtsJobInput = {
@@ -1986,6 +2364,8 @@ export type MessageUncheckedUpdateWithoutTtsJobInput = {
   audioGenJob?: Prisma.AudioGenJobUncheckedUpdateOneWithoutRequestMessageNestedInput
   videoGenJob?: Prisma.VideoGenJobUncheckedUpdateOneWithoutRequestMessageNestedInput
   dictationJobs?: Prisma.DictationUncheckedUpdateManyWithoutMessageNestedInput
+  termOriginResults?: Prisma.TermOriginToolResultUncheckedUpdateManyWithoutMessageNestedInput
+  citations?: Prisma.MessageCitationUncheckedUpdateManyWithoutMessageNestedInput
 }
 
 export type MessageCreateWithoutUserKeyInput = {
@@ -2015,6 +2395,8 @@ export type MessageCreateWithoutUserKeyInput = {
   conversation: Prisma.ConversationCreateNestedOneWithoutMessagesInput
   conversationMemoryChunk?: Prisma.ConversationMemoryChunkCreateNestedOneWithoutMessagesInput
   dictationJobs?: Prisma.DictationCreateNestedManyWithoutMessageInput
+  termOriginResults?: Prisma.TermOriginToolResultCreateNestedManyWithoutMessageInput
+  citations?: Prisma.MessageCitationCreateNestedManyWithoutMessageInput
 }
 
 export type MessageUncheckedCreateWithoutUserKeyInput = {
@@ -2044,6 +2426,8 @@ export type MessageUncheckedCreateWithoutUserKeyInput = {
   audioGenJob?: Prisma.AudioGenJobUncheckedCreateNestedOneWithoutRequestMessageInput
   videoGenJob?: Prisma.VideoGenJobUncheckedCreateNestedOneWithoutRequestMessageInput
   dictationJobs?: Prisma.DictationUncheckedCreateNestedManyWithoutMessageInput
+  termOriginResults?: Prisma.TermOriginToolResultUncheckedCreateNestedManyWithoutMessageInput
+  citations?: Prisma.MessageCitationUncheckedCreateNestedManyWithoutMessageInput
 }
 
 export type MessageCreateOrConnectWithoutUserKeyInput = {
@@ -2099,6 +2483,8 @@ export type MessageCreateWithoutVideoGenJobInput = {
   conversation: Prisma.ConversationCreateNestedOneWithoutMessagesInput
   conversationMemoryChunk?: Prisma.ConversationMemoryChunkCreateNestedOneWithoutMessagesInput
   dictationJobs?: Prisma.DictationCreateNestedManyWithoutMessageInput
+  termOriginResults?: Prisma.TermOriginToolResultCreateNestedManyWithoutMessageInput
+  citations?: Prisma.MessageCitationCreateNestedManyWithoutMessageInput
 }
 
 export type MessageUncheckedCreateWithoutVideoGenJobInput = {
@@ -2128,6 +2514,8 @@ export type MessageUncheckedCreateWithoutVideoGenJobInput = {
   imageGenJob?: Prisma.ImageGenJobUncheckedCreateNestedOneWithoutRequestMessageInput
   audioGenJob?: Prisma.AudioGenJobUncheckedCreateNestedOneWithoutRequestMessageInput
   dictationJobs?: Prisma.DictationUncheckedCreateNestedManyWithoutMessageInput
+  termOriginResults?: Prisma.TermOriginToolResultUncheckedCreateNestedManyWithoutMessageInput
+  citations?: Prisma.MessageCitationUncheckedCreateNestedManyWithoutMessageInput
 }
 
 export type MessageCreateOrConnectWithoutVideoGenJobInput = {
@@ -2173,6 +2561,8 @@ export type MessageUpdateWithoutVideoGenJobInput = {
   conversation?: Prisma.ConversationUpdateOneRequiredWithoutMessagesNestedInput
   conversationMemoryChunk?: Prisma.ConversationMemoryChunkUpdateOneWithoutMessagesNestedInput
   dictationJobs?: Prisma.DictationUpdateManyWithoutMessageNestedInput
+  termOriginResults?: Prisma.TermOriginToolResultUpdateManyWithoutMessageNestedInput
+  citations?: Prisma.MessageCitationUpdateManyWithoutMessageNestedInput
 }
 
 export type MessageUncheckedUpdateWithoutVideoGenJobInput = {
@@ -2202,6 +2592,8 @@ export type MessageUncheckedUpdateWithoutVideoGenJobInput = {
   imageGenJob?: Prisma.ImageGenJobUncheckedUpdateOneWithoutRequestMessageNestedInput
   audioGenJob?: Prisma.AudioGenJobUncheckedUpdateOneWithoutRequestMessageNestedInput
   dictationJobs?: Prisma.DictationUncheckedUpdateManyWithoutMessageNestedInput
+  termOriginResults?: Prisma.TermOriginToolResultUncheckedUpdateManyWithoutMessageNestedInput
+  citations?: Prisma.MessageCitationUncheckedUpdateManyWithoutMessageNestedInput
 }
 
 export type MessageCreateManyConversationInput = {
@@ -2253,6 +2645,8 @@ export type MessageUpdateWithoutConversationInput = {
   videoGenJob?: Prisma.VideoGenJobUpdateOneWithoutRequestMessageNestedInput
   conversationMemoryChunk?: Prisma.ConversationMemoryChunkUpdateOneWithoutMessagesNestedInput
   dictationJobs?: Prisma.DictationUpdateManyWithoutMessageNestedInput
+  termOriginResults?: Prisma.TermOriginToolResultUpdateManyWithoutMessageNestedInput
+  citations?: Prisma.MessageCitationUpdateManyWithoutMessageNestedInput
 }
 
 export type MessageUncheckedUpdateWithoutConversationInput = {
@@ -2282,6 +2676,8 @@ export type MessageUncheckedUpdateWithoutConversationInput = {
   audioGenJob?: Prisma.AudioGenJobUncheckedUpdateOneWithoutRequestMessageNestedInput
   videoGenJob?: Prisma.VideoGenJobUncheckedUpdateOneWithoutRequestMessageNestedInput
   dictationJobs?: Prisma.DictationUncheckedUpdateManyWithoutMessageNestedInput
+  termOriginResults?: Prisma.TermOriginToolResultUncheckedUpdateManyWithoutMessageNestedInput
+  citations?: Prisma.MessageCitationUncheckedUpdateManyWithoutMessageNestedInput
 }
 
 export type MessageUncheckedUpdateManyWithoutConversationInput = {
@@ -2355,6 +2751,8 @@ export type MessageUpdateWithoutConversationMemoryChunkInput = {
   videoGenJob?: Prisma.VideoGenJobUpdateOneWithoutRequestMessageNestedInput
   conversation?: Prisma.ConversationUpdateOneRequiredWithoutMessagesNestedInput
   dictationJobs?: Prisma.DictationUpdateManyWithoutMessageNestedInput
+  termOriginResults?: Prisma.TermOriginToolResultUpdateManyWithoutMessageNestedInput
+  citations?: Prisma.MessageCitationUpdateManyWithoutMessageNestedInput
 }
 
 export type MessageUncheckedUpdateWithoutConversationMemoryChunkInput = {
@@ -2384,6 +2782,8 @@ export type MessageUncheckedUpdateWithoutConversationMemoryChunkInput = {
   audioGenJob?: Prisma.AudioGenJobUncheckedUpdateOneWithoutRequestMessageNestedInput
   videoGenJob?: Prisma.VideoGenJobUncheckedUpdateOneWithoutRequestMessageNestedInput
   dictationJobs?: Prisma.DictationUncheckedUpdateManyWithoutMessageNestedInput
+  termOriginResults?: Prisma.TermOriginToolResultUncheckedUpdateManyWithoutMessageNestedInput
+  citations?: Prisma.MessageCitationUncheckedUpdateManyWithoutMessageNestedInput
 }
 
 export type MessageUncheckedUpdateManyWithoutConversationMemoryChunkInput = {
@@ -2457,6 +2857,8 @@ export type MessageUpdateWithoutUserKeyInput = {
   conversation?: Prisma.ConversationUpdateOneRequiredWithoutMessagesNestedInput
   conversationMemoryChunk?: Prisma.ConversationMemoryChunkUpdateOneWithoutMessagesNestedInput
   dictationJobs?: Prisma.DictationUpdateManyWithoutMessageNestedInput
+  termOriginResults?: Prisma.TermOriginToolResultUpdateManyWithoutMessageNestedInput
+  citations?: Prisma.MessageCitationUpdateManyWithoutMessageNestedInput
 }
 
 export type MessageUncheckedUpdateWithoutUserKeyInput = {
@@ -2486,6 +2888,8 @@ export type MessageUncheckedUpdateWithoutUserKeyInput = {
   audioGenJob?: Prisma.AudioGenJobUncheckedUpdateOneWithoutRequestMessageNestedInput
   videoGenJob?: Prisma.VideoGenJobUncheckedUpdateOneWithoutRequestMessageNestedInput
   dictationJobs?: Prisma.DictationUncheckedUpdateManyWithoutMessageNestedInput
+  termOriginResults?: Prisma.TermOriginToolResultUncheckedUpdateManyWithoutMessageNestedInput
+  citations?: Prisma.MessageCitationUncheckedUpdateManyWithoutMessageNestedInput
 }
 
 export type MessageUncheckedUpdateManyWithoutUserKeyInput = {
@@ -2519,12 +2923,16 @@ export type MessageCountOutputType = {
   messageBlocks: number
   attachments: number
   dictationJobs: number
+  termOriginResults: number
+  citations: number
 }
 
 export type MessageCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   messageBlocks?: boolean | MessageCountOutputTypeCountMessageBlocksArgs
   attachments?: boolean | MessageCountOutputTypeCountAttachmentsArgs
   dictationJobs?: boolean | MessageCountOutputTypeCountDictationJobsArgs
+  termOriginResults?: boolean | MessageCountOutputTypeCountTermOriginResultsArgs
+  citations?: boolean | MessageCountOutputTypeCountCitationsArgs
 }
 
 /**
@@ -2556,6 +2964,20 @@ export type MessageCountOutputTypeCountAttachmentsArgs<ExtArgs extends runtime.T
  */
 export type MessageCountOutputTypeCountDictationJobsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.DictationWhereInput
+}
+
+/**
+ * MessageCountOutputType without action
+ */
+export type MessageCountOutputTypeCountTermOriginResultsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TermOriginToolResultWhereInput
+}
+
+/**
+ * MessageCountOutputType without action
+ */
+export type MessageCountOutputTypeCountCitationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.MessageCitationWhereInput
 }
 
 
@@ -2590,6 +3012,8 @@ export type MessageSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   conversation?: boolean | Prisma.ConversationDefaultArgs<ExtArgs>
   conversationMemoryChunk?: boolean | Prisma.Message$conversationMemoryChunkArgs<ExtArgs>
   dictationJobs?: boolean | Prisma.Message$dictationJobsArgs<ExtArgs>
+  termOriginResults?: boolean | Prisma.Message$termOriginResultsArgs<ExtArgs>
+  citations?: boolean | Prisma.Message$citationsArgs<ExtArgs>
   _count?: boolean | Prisma.MessageCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["message"]>
 
@@ -2680,6 +3104,8 @@ export type MessageInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
   conversation?: boolean | Prisma.ConversationDefaultArgs<ExtArgs>
   conversationMemoryChunk?: boolean | Prisma.Message$conversationMemoryChunkArgs<ExtArgs>
   dictationJobs?: boolean | Prisma.Message$dictationJobsArgs<ExtArgs>
+  termOriginResults?: boolean | Prisma.Message$termOriginResultsArgs<ExtArgs>
+  citations?: boolean | Prisma.Message$citationsArgs<ExtArgs>
   _count?: boolean | Prisma.MessageCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type MessageIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2706,6 +3132,8 @@ export type $MessagePayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     conversation: Prisma.$ConversationPayload<ExtArgs>
     conversationMemoryChunk: Prisma.$ConversationMemoryChunkPayload<ExtArgs> | null
     dictationJobs: Prisma.$DictationPayload<ExtArgs>[]
+    termOriginResults: Prisma.$TermOriginToolResultPayload<ExtArgs>[]
+    citations: Prisma.$MessageCitationPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -3141,6 +3569,8 @@ export interface Prisma__MessageClient<T, Null = never, ExtArgs extends runtime.
   conversation<T extends Prisma.ConversationDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ConversationDefaultArgs<ExtArgs>>): Prisma.Prisma__ConversationClient<runtime.Types.Result.GetResult<Prisma.$ConversationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   conversationMemoryChunk<T extends Prisma.Message$conversationMemoryChunkArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Message$conversationMemoryChunkArgs<ExtArgs>>): Prisma.Prisma__ConversationMemoryChunkClient<runtime.Types.Result.GetResult<Prisma.$ConversationMemoryChunkPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   dictationJobs<T extends Prisma.Message$dictationJobsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Message$dictationJobsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DictationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  termOriginResults<T extends Prisma.Message$termOriginResultsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Message$termOriginResultsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TermOriginToolResultPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  citations<T extends Prisma.Message$citationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Message$citationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MessageCitationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3783,6 +4213,54 @@ export type Message$dictationJobsArgs<ExtArgs extends runtime.Types.Extensions.I
   take?: number
   skip?: number
   distinct?: Prisma.DictationScalarFieldEnum | Prisma.DictationScalarFieldEnum[]
+}
+
+/**
+ * Message.termOriginResults
+ */
+export type Message$termOriginResultsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TermOriginToolResult
+   */
+  select?: Prisma.TermOriginToolResultSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TermOriginToolResult
+   */
+  omit?: Prisma.TermOriginToolResultOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TermOriginToolResultInclude<ExtArgs> | null
+  where?: Prisma.TermOriginToolResultWhereInput
+  orderBy?: Prisma.TermOriginToolResultOrderByWithRelationInput | Prisma.TermOriginToolResultOrderByWithRelationInput[]
+  cursor?: Prisma.TermOriginToolResultWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TermOriginToolResultScalarFieldEnum | Prisma.TermOriginToolResultScalarFieldEnum[]
+}
+
+/**
+ * Message.citations
+ */
+export type Message$citationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the MessageCitation
+   */
+  select?: Prisma.MessageCitationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the MessageCitation
+   */
+  omit?: Prisma.MessageCitationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MessageCitationInclude<ExtArgs> | null
+  where?: Prisma.MessageCitationWhereInput
+  orderBy?: Prisma.MessageCitationOrderByWithRelationInput | Prisma.MessageCitationOrderByWithRelationInput[]
+  cursor?: Prisma.MessageCitationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.MessageCitationScalarFieldEnum | Prisma.MessageCitationScalarFieldEnum[]
 }
 
 /**

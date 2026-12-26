@@ -5,6 +5,7 @@ enum MessageBlockType {
   IMAGE_GEN
   AUDIO_GEN
   VIDEO_GEN
+  TOOL_USE
 }
 
 enum MessageBlockGenMode {
@@ -14,25 +15,24 @@ enum MessageBlockGenMode {
 }
 
 model MessageBlock {
-  id             String           @id @default(cuid(2))
+  id             String               @id @default(cuid(2))
   conversationId String
   messageId      String
   ordinal        Int
   content        String
   type           MessageBlockType
-  durationMs     Float              @default(0)
-
-  /// type="IMAGE_GEN" only where InlineImageGenOutput.kind="FINAL"
-  cdnUrl    String?
-  posterCdnUrl String?
-  width     Float?
-  height    Float?
-  genMode   MessageBlockGenMode?
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-  message   Message  @relation("MessageBlocks", fields: [messageId], references: [id], onDelete: Cascade)
-
-  attachments Attachment[] @relation("MessageBlockAttachments")
+  durationMs     Float                @default(0)
+  cdnUrl         String?
+  posterCdnUrl   String?
+  width          Float?
+  height         Float?
+  genMode        MessageBlockGenMode?
+  createdAt      DateTime             @default(now())
+  updatedAt      DateTime             @updatedAt
+  message        Message              @relation("MessageBlocks", fields: [messageId], references: [id], onDelete: Cascade)
+  attachments    Attachment[]         @relation("MessageBlockAttachments")
+  toolUses       ToolUse[]            @relation("ToolUseToMessageBlock")
+  citations      MessageCitation[]    @relation("MessageCitationToMessageBlock")
 
   @@unique([messageId, ordinal])
   @@index([messageId, ordinal])

@@ -1,0 +1,1018 @@
+# Tool tables and message citations
+
+**2026-12-24 · claude-fable-5-2 · A plan. Nothing here is applied except the chess value checks.**
+
+Starting point: Andrew's day-job tables in [./reference/](./reference/)
+(`ToolBlock`, `ToolHit`, `MessageCitation`), reshaped for Slipstream. Related:
+[../chess/implementation.md](../chess/implementation.md), and Astra's review of an earlier shape,
+[plan-review.md](./plan-review.md).
+
+Scope of this piece: the schema and its types. Writing rows from the lanes comes after, chess first.
+
+This is the eighth shape, and the simplest. Andrew collapsed the tool block into the use on
+2026-12-24. A call is a `ToolUse` row and its result is another, each in the block where it
+appeared, sharing the provider's tool id. Everything about the call is on one typed row, and a
+search's results are rows of their own.
+
+## The model
+
+```
+chat                                       chess
+MessageBlock (TOOL_USE)                    ChessTurnBlock (TOOL_USE)
+  └─ ToolUse[]   side INPUT or OUTPUT        └─ ChessToolUse[]   side INPUT or OUTPUT
+       └─ one typed row, by toolKind              └─ ChessTool
+            └─ result rows, for a search
+```
+
+One file search, as it is stored:
+
+```
+block 3 (TOOL_USE)   ToolUse  INPUT   toolCallId call_abc   payload '{"query": …}'
+                       └─ UserStoreTool         query, maxResults, … then counts and jaccard
+                            └─ UserStoreToolResult × N
+block 5 (TOOL_USE)   ToolUse  OUTPUT  toolCallId call_abc   payload '{ …the result… }'
+```
+
+- **A tool use is a block-level event** (Andrew), as reasoning is, and as a document, image, video
+  or audio is. It hangs from a `TOOL_USE` transcript block the way an `Attachment` hangs from a
+  `MessageBlock`.
+- **One block can hold several uses.** With parallel tool calls more than one tool is started at
+  once, so the relation is `MessageBlock -> ToolUse[]`. `ordinal` orders the uses of a block.
+- **A row for the call and a row for the result** (Andrew, modelling what happens): "we can use
+  the toolids to correlate them, but they will appear in separate message blocks more often than
+  not. in SSE they stream in that way and they share the same id". `side` says which, and
+  `toolCallId` pairs them. There is no separate tool block table.
+- **One typed row per call, with everything on it.** "There's really no reason to keep result
+  separate from all the other data on specific tool tables" (Andrew). The typed row hangs from the
+  `INPUT` row. It is made with the call's input fields, and gets its output fields and its result
+  rows when the result arrives. The `OUTPUT` row marks where the result appeared and carries the
+  raw result.
+- **Everything a tool returns has a designated column on the tool's own tables** (Andrew,
+  2026-12-26): "there should be designated columns appropriate to each tool for said output",
+  "not just a catch all". The typed row and its result rows hold all of the returned data. A
+  tool is not finished until every field of its real payload has a column. No typed table has
+  a raw-output column.
+- **The rows follow the wire: input, then output.** In Andrew's hand-written Grok contract
+  (`apps/ws-server/src/xai/event-types.ts`) a tool use is one item with one id, arriving as
+  `in_progress` with its input side and finishing as `completed` or `failed` with its output
+  side.
+- **Chess stays in its own domain** (Andrew). A match can exist with no conversation, so its tool
+  rows do not share tables with chat's. The two sets have the same shape and no foreign key runs
+  between them.
+
+## The kinds of tool
+
+`ToolKind`, one member per typed table (Andrew's list):
+
+- `HMEM_SEARCH`: `conversation_memory_search`.
+- `HMEM_GET_CHUNK`: `conversation_memory_get_chunk`.
+- `USER_STORE`: `file_search`, which OpenAI and Gemini know as `user_store_search`.
+- `LOCAL_TOOLING`: `repo_search`, `read_file` and `list_directory`.
+- `TERM_ORIGIN`.
+- `WEB`: web search and web fetch, whichever provider runs them.
+- `IMAGE_GEN`.
+- `X_SEARCH`: keyword, semantic and user search.
+- `CODE_EXECUTION`. Andrew listed it with a question mark. It is kept, because a programmatic
+  call is made from a code execution use.
+
+A table that covers more than one tool says which with an enum of its own, so each tool's name
+lives in one place. Chess is not a kind; its tools have their own tables, below.
+
+A tool with no typed table is still stored: a `ToolUse` with its raw name, input and output, and
+a null `toolKind`. That is how `tool_catalog` and an MCP call are held, and how a tool a provider
+adds tomorrow is held before any migration.
+
+## The tool use
+
+```prisma
+enum ToolKind {
+  HMEM_SEARCH
+  HMEM_GET_CHUNK
+  USER_STORE
+  LOCAL_TOOLING
+  TERM_ORIGIN
+  WEB
+  IMAGE_GEN
+  X_SEARCH
+  CODE_EXECUTION
+}
+
+enum ToolIO { 
+  INPUT 
+  OUTPUT
+}
+
+enum ToolStatus { 
+  IN_PROGRESS 
+  COMPLETED 
+  FAILED 
+}
+
+enum ToolCaller { 
+  DIRECT 
+  PROGRAMMATIC 
+}
+
+enum SearchStrategy {
+ FULLTEXT
+ SEMANTIC
+ DUAL
+}
+
+model ToolUse {
+  id               String        @id @default(cuid(2))
+  /// The TOOL_USE block it hangs from. Several uses can share one block.
+  messageBlockId   String
+  /// Zero-based place among the uses of its block.
+  ordinal          Int           @default(0)
+  /// The call, or its result.
+  side             ToolIO
+  /// Which typed table holds the call's detail. Null for a tool that has none yet.
+  toolKind         ToolKind?
+  /// The provider's id for the call: `call_id`, or the item's id for a tool the provider runs.
+  /// The INPUT row and the OUTPUT row of one call share it.
+  toolCallId       String?
+  /// Minted per provider turn attempt by the local-tool contract; the same across its rounds.
+  turnId           String?
+  round            Int
+  /// The name the model called, as it wrote it.
+  name             String
+  /// Who made the call: the model itself, or code running under code execution.
+  caller           ToolCaller    @default(DIRECT)
+  /// For a programmatic call: the call id of the code execution use that made it, as the
+  /// provider gave it. A plain string, not a relation.
+  callerToolCallId String?
+  /// The code execution container this use ran in, or was called from.
+  containerId      String?
+  status           ToolStatus @default(IN_PROGRESS)
+  /// INPUT: as the model produced it. OUTPUT: as the tool returned it. Never parsed here.
+  payload          String
+  outputBytes      Int?
+  errorCode        String?
+  errorMessage     String?
+  durationMs       Float         @default(0)
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+
+  messageBlock MessageBlock      @relation("ToolUseToMessageBlock", fields: [messageBlockId], references: [id], onDelete: Cascade)
+  citations    MessageCitation[] @relation("MessageCitationToToolUse")
+
+  hmem          HmemTool?
+  userStore     UserStoreTool?
+  local         LocalTooling?
+  termOrigin    TermOriginTool?
+  web           WebTool?
+  imageGen      ImageGenTool?
+  xSearch       XSearchTool?
+  codeExecution CodeExecutionTool?
+
+  @@unique([messageBlockId, ordinal])
+  @@index([toolCallId, side])
+  @@index([toolKind, createdAt])
+  @@index([turnId, round])
+  @@index([containerId])
+}
+```
+
+- **Status is the wire's:** in progress, completed, failed, each row's own. An interrupted call has
+  its `INPUT` row and no `OUTPUT` row.
+- **Columns are filled on the side they belong to.** The name, caller and container are known at
+  the call. The error, duration and output size are known at the result.
+- **The provider's tool id is indexed, not unique.** The writer pairs a result with its call
+  inside the turn it is running.
+- **Both direct and programmatic calls are supported** (Andrew; OpenAI and Anthropic both make
+  programmatic calls). `caller` takes the two values the tool definitions already use in
+  `allowed_callers`.
+- **No parent and children relation** (Andrew). What is kept is the one thing the wire says: on
+  Anthropic a programmatic call arrives with `caller.tool_id`, the call id of the code execution
+  use that made it, and the handler already reads it (`anthropic/index.ts`). It is stored as a
+  plain string, `callerToolCallId`.
+- **The container is tracked** (Andrew): `containerId`, for a code execution use and for every
+  call made from its code. The Anthropic handler holds the id today in an in-memory map, one per
+  conversation (`ptcContainerRegistry` in `anthropic/index.ts`). One container can serve many
+  program runs, so it says which sandbox, and `callerToolCallId` says which run.
+- **Deleting works through the block.** A message is never deleted on its own. The one delete is
+  a whole conversation, which takes its messages and their blocks, and with a block its uses,
+  their typed rows and their result rows.
+- **`turnId` and `outputBytes` are from Slipstream's own local-tool contract**
+  (`packages/types/src/contract/local-tool-events.ts`). That contract counts `round` from 1; the
+  column counts from 0, and the writer converts.
+- **`payload` is filled on every row,** typed table or not, so every tool is stored the same way.
+  For a typed tool the two payloads repeat what its typed row and result rows hold.
+
+## The typed tables
+
+Each has its own `id` and a unique `toolUseId`, the id of the call's `INPUT` row: id fields, then
+input fields, then output fields (Andrew). An input column holds the value the tool ran with, and its default is the tool's own
+default, as Andrew set `TermOriginTool`. A value a model chose from a list, such as a scope or a
+direction, is a string, because a model can send one the list does not have.
+
+Drafted from the code: `apps/ws-server/src/models/tool-defs.ts`, `store/types.ts`,
+`local-tool-events.ts` and the queries in `packages/db/prisma/sql`.
+
+```prisma
+model UserStoreTool {
+  id          String @id @default(cuid(2))
+  toolUseId   String @unique
+  // input
+  query       String
+  /// 1 to 10
+  maxResults  Int    @default(5)
+  filename    String?
+  searchTerms String?
+  // output
+  semanticThreshold Float?
+  semanticCount     Int?
+  fulltextCount     Int?
+  overlapCount      Int?
+  jaccardSimilarity Float?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  toolUse ToolUse               @relation(fields: [toolUseId], references: [id], onDelete: Cascade)
+  results UserStoreToolResult[] @relation("UserStoreToolResultToUserStoreTool")
+}
+
+/// One distinct chunk a user store search returned.
+model UserStoreToolResult {
+  id              String         @id @default(cuid(2))
+  userStoreToolId String
+  /// Zero-based place among this search's results, in the order the model was shown them.
+  ordinal         Int
+  /// SEMANTIC: found only by meaning. FULLTEXT: only by exact words. DUAL: by both.
+  strategy        SearchStrategy
+  /// Set when the semantic search found it. A rank is within one embedding model's run.
+  semanticScore   Float?
+  semanticRank    Int?
+  /// Set when the fulltext search found it.
+  fulltextScore   Float?
+  fulltextRank    Int?
+  /// The search terms found in the chunk, joined with `::`.
+  matchedTerms    String?
+  /// Where they were found in `content`: `start-end` pairs joined with `::`.
+  matchedSpans    String?
+  // the chunk
+  chunkId           String?
+  docId             String?
+  /// `${conversationId}-${messageId}-${attachmentId}-${hexFilename}.${ext}#${chunkIndex}`. It
+  /// stands in for separate conversation, message, attachment and doc provenance columns.
+  chunkProvenanceId String?
+  chunkIndex        Int?
+  content           String?
+  tokenCount        Int?
+  startOffset       Int?
+  endOffset         Int?
+  pageStartOffset   Int?
+  pageEndOffset     Int?
+  hasImages         Boolean?
+  hasAnnots         Boolean?
+  embeddingModel    String?
+  // its doc
+  filename            String
+  mimeType            String
+  docEmbeddingModel   String
+  originatingModel    String?
+  originatingProvider String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  userStoreTool UserStoreTool      @relation("UserStoreToolResultToUserStoreTool", fields: [userStoreToolId], references: [id], onDelete: Cascade)
+  chunk         UserStoreDocChunk? @relation("UserStoreToolResultToUserStoreDocChunk", fields: [chunkId], references: [id], onDelete: SetNull)
+  doc           UserStoreDoc?      @relation("UserStoreToolResultToUserStoreDoc", fields: [docId], references: [id], onDelete: SetNull)
+
+  @@unique([userStoreToolId, ordinal])
+  @@index([chunkId])
+  @@index([docId])
+}
+```
+
+- **A search's results are rows** (Andrew): "it's an array of them (up to 5 or 10 total each) …
+  there's a lot of data that could be useful to have not stringified". The unique is his,
+  `[userStoreToolId, ordinal]`.
+- **A row is a distinct chunk** (Andrew), not an entry in one of the lists. `strategy` is his
+  enum: `SEMANTIC`, `FULLTEXT`, or `DUAL` when both searches found it. A dual row has both
+  scores and both ranks, which is the `overlap_results` shape applied to every chunk.
+- **The search's own numbers follow from the rows.** In the example in
+  [reference/example.md](./reference/example.md): 10 semantic hits and 4 fulltext hits with 3 in
+  both are 11 rows, 3 of them `DUAL`, and 3 over 11 is the 0.2727 its metadata reports.
+- **A rank does not identify a row.** The query runs once per embedding model and the runs are
+  merged, so the semantic list has two hits at each rank. `ordinal` is the key.
+- **`DUAL` comes from the chunk being in both lists,** not from a hit's own flag. The flag is
+  wrong on the fulltext side. In the example, chunk 13 of `Wowhole-Part-VI.pdf` is `both` in
+  `semantic_results`, `both` in `overlap_results`, and `fulltext` in `fulltext_results`. The cause
+  is in the code today: the hybrid query runs once per embedding model, its fulltext part is the
+  same in both runs, and the flag on a fulltext row is true only in the run whose semantic list
+  holds that chunk. `partitionHybridRows` then keeps one of the two copies, and it can be the one
+  flagged false. The overlap list is worked out afterwards from the two lists, so it is right.
+  Nothing in the code has been changed for this.
+- **`matchedTerms` and `matchedSpans` are computed by the server** for fulltext and hybrid hits
+  (`store/vector-store.ts`), not returned by the query.
+- **The row holds what the search found, which is more than the model is shown.** The model gets
+  eight fields per hit (filename, score, content, the two offsets, chunk index, rank, match
+  type), with scores rounded to four places. The chunk's own id is in the query's row and is
+  dropped before the model sees the result. The writer has the full row, so the id is stored.
+- **`chunkId` and `docId` are real foreign keys that clear if the chunk or doc is deleted.** The
+  copied columns stay, so the row still reads the same after a document is re-chunked.
+- **`docId` stays beside `chunkId`** (Andrew). It is part of the chunk's own compound unique,
+  `[docId, chunkIndex, schemaVersion]`, so with `chunkIndex` the row holds a chunk's natural key
+  as well as its row id. The third part, `schemaVersion`, is not on the row, because
+  `searchUserStoreChunksHybrid` does not return it. There is one version today, `v1_0`. Holding
+  the whole key means a `schemaVersion` column here and one more column in that query's select.
+- **Both links are many result rows to one.** A chunk or a doc can be returned by many searches,
+  so the field on `UserStoreDocChunk` and on `UserStoreDoc` is a list.
+- **The provenance id replaces four columns** (Andrew): `attachmentId`, `conversationId`,
+  `messageId` and the doc's `provenanceId` are all inside `chunkProvenanceId`, so the row does
+  not repeat them. Checked on dev, read-only: all 2,196 chunks' ids follow the pattern, and none
+  is used twice. They are read back with the parser that already exists,
+  `parseVectorStoreChunkProvenanceId` in `apps/ws-server/src/prisma/utils.ts`, behind its
+  `canParseVectorStoreChunkProvenanceId` guard. It splits on `-` and returns the conversation,
+  message and attachment ids, the decoded filename, the extension and the chunk number.
+- **`filename` and `chunkIndex` stay as plain columns** although that parser returns them too, so
+  a row can be read and sorted in SQL without decoding hex.
+
+```prisma
+model TermOriginTool {
+  id          String @id @default(cuid(2))
+  toolUseId   String @unique
+  // input
+  term          String
+  caseSensitive Boolean @default(true)
+  wholeWord     Boolean @default(true)
+  /// max 3
+  maxResults    Int @default(1)
+  // output
+  matchCount Int?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+enum LocalToolingType { 
+  REPO_SEARCH 
+  READ_FILE 
+  LIST_DIRECTORY 
+}
+
+model LocalTooling {
+  id            String           @id @default(cuid(2))
+  toolUseId     String           @unique
+  type          LocalToolingType
+  // input
+  path          String?
+  query         String?
+  literal       Boolean?
+  maxResults    Int?
+  startLine     Int?
+  endLine       Int?
+  maxDepth      Int?
+  // output
+  resolvedPath  String?
+  /// read_file: the lines read.
+  content       String?
+  truncated     Boolean?
+  readStartLine Int?
+  readEndLine   Int?
+  totalLines    Int?
+  matchCount    Int?
+  entryCount    Int?
+  retryable     Boolean?
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
+
+  toolUse ToolUse              @relation(fields: [toolUseId], references: [id], onDelete: Cascade)
+  results LocalToolingResult[] @relation("LocalToolingResultToLocalTooling")
+}
+```
+
+- **The memory tools have their own section below,** written up on 2026-12-26.
+- **`TermOriginTool`'s inputs are Andrew's lines,** unchanged.
+- **Local tooling is one table** (Andrew): the three tools share `path` and `truncated` and have
+  one to three fields each of their own.
+
+Result tables for the other two searches follow the same pattern, each shaped by its own query:
+
+- `TermOriginToolResult`, unique on `[termOriginToolId, ordinal]`, from `findTermOrigin`:
+  `firstUsedAt`, `senderType`, `speaker`, `model`, `conversationId`, `messageOrdinal`, the
+  message's id as a foreign key to `Message`, and `messageText`.
+
+Outlined only, to settle when each is written. The fields come from the wire contract:
+
+- `WebTool`: `type` (`SEARCH`, `FETCH`); input `query` or `url`; output a title for a fetch and a
+  source count, with the pages found as result rows.
+- `XSearchTool`: `type` (`KEYWORD`, `SEMANTIC`, `USER`); input `query`, `limit`, `mode`.
+- `ImageGenTool`: input `prompt`; output a link to the attachment it made. To be set against the
+  image generation tables that exist.
+- `CodeExecutionTool`: input the code; output stdout, stderr and the return code. The container's
+  id is on the use.
+
+## HMEM: memory search and get-chunk (second tool, proposed 2026-12-26)
+
+Read from the input types in `apps/ws-server/src/memory/types.ts`, the two builders
+(`formatMemoryResults` in `memory/workup.ts`, `getMemoryChunkForTool` in
+`memory/vector-store.ts`), the query's row (`MemoryHybridRow`), and a real logged round
+([reference/hmem-ref.md](./reference/hmem-ref.md)). Neither payload has a named type, because both
+builders return a string. The shapes below were written out and the compiler required each to be
+identical to what its builder makes.
+
+**What the search returns.** Always one shape, even when empty: `query`, `search_terms`, `scope`,
+`semantic_results`, `fulltext_results`, `overlap_results` (chunk ids only) and `metadata` with
+the three counts, the Jaccard figure and the threshold. `metadata.note` is the one field that
+comes and goes. A hit has `chunk_id`, `conversation_id`, `conversation_title`, `chunk_index`,
+`ordinal_start`, `ordinal_end_exclusive`, `excerpt`, `token_count`, the two timestamps,
+`provider_models`, `has_attachments`, `score` and `match_type`.
+
+**What get-chunk returns.** A union on `found`. Not found: `found` and a `reason`, one of four.
+Found: the section's ids, title, index, ordinal range, counts, state, models, attachments,
+timestamps and whole `transcript`, plus `previous` and `next` as refs to its neighbours.
+
+**Two tables, not one.** Search and get-chunk share no input and no output. Folded into one
+table every column would be nullable and none could carry a default. Apart, each is exact.
+
+```prisma
+enum HmemSearchScope { 
+  CURRENT_CONVERSATION 
+  ALL_CONVERSATIONS 
+}
+
+model HmemSearchTool {
+  id        String @id @default(cuid(2))
+  toolUseId String @unique
+  // input, as the tool ran with it
+  query             String
+  searchTerms       String?
+  scope             HmemSearchScope @default(CURRENT_CONVERSATION)
+  conversationTitle String?
+  /// 1 to 25
+  maxResults        Int             @default(5)
+  /// 0 to 0.99
+  threshold         Float           @default(0)
+  // output
+  semanticCount     Int?
+  fulltextCount     Int?
+  overlapCount      Int?
+  jaccardSimilarity Float?
+  /// Set only when nothing was searched.
+  note              String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  toolUse ToolUse                @relation(fields: [toolUseId], references: [id], onDelete: Cascade)
+  results HmemSearchToolResult[] @relation("HmemSearchToolResultToHmemSearchTool")
+}
+
+/// One distinct section a memory search returned.
+model HmemSearchToolResult {
+  id               String         @id @default(cuid(2))
+  hmemSearchToolId String
+  /// Zero-based place among this search's results, in the order the model was shown them.
+  ordinal          Int
+  strategy         SearchStrategy
+  semanticScore    Float?
+  semanticRank     Int?
+  fulltextScore    Float?
+  fulltextRank     Int?
+  // the section
+  chunkId             String?
+  /// `${conversationId}-${ordinalStart}-${ordinalEndExclusive}-${schemaVersion}`
+  provenanceId        String
+  conversationId      String
+  /// The first and last message the section covers.
+  messageIdStart      String?
+  messageIdEnd        String?
+  chunkIndex          Int
+  /// Messages covered: ordinalStart <= ordinal < ordinalEndExclusive.
+  ordinalStart        Int
+  ordinalEndExclusive Int
+  /// The conversation's title when the search ran.
+  conversationTitle   String?
+  /// What the model was shown of the transcript: its first 1,200 characters.
+  excerpt             String
+  tokenCount          Int
+  messageTimestampStart DateTime
+  messageTimestampEnd   DateTime
+  providerModelsRaw   String
+  hasAttachments      Boolean
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  hmemSearchTool HmemSearchTool           @relation("HmemSearchToolResultToHmemSearchTool", fields: [hmemSearchToolId], references: [id], onDelete: Cascade)
+  chunk          ConversationMemoryChunk? @relation("HmemSearchToolResultToConversationMemoryChunk", fields: [chunkId], references: [id], onDelete: SetNull)
+
+  @@unique([hmemSearchToolId, ordinal])
+  @@index([chunkId])
+}
+
+enum HmemGetChunkMode { 
+  BY_ID 
+  BY_ORDINAL 
+}
+enum HmemGetChunkDirection { 
+  PREVIOUS 
+  NEXT 
+}
+
+model HmemGetChunkTool {
+  id        String @id @default(cuid(2))
+  toolUseId String @unique
+  // input
+  mode             HmemGetChunkMode
+  /// BY_ID: the id the model asked for. A plain string, since a model can ask for one that
+  /// does not exist.
+  requestedChunkId String?
+  /// BY_ORDINAL: the conversation and the message ordinal asked for.
+  conversationId   String?
+  ordinal          Int?
+  direction        HmemGetChunkDirection?
+  // output
+  found            Boolean?
+  /// Why not, when found is false.
+  reason           String?
+  /// The section returned. With a direction it is a neighbour of the one asked for.
+  chunkId          String?
+  // the section returned, as the tool gave it
+  chunkConversationId        String?
+  conversationTitle          String?
+  chunkIndex                 Int?
+  /// Messages covered: ordinalStart <= ordinal < ordinalEndExclusive.
+  ordinalStart               Int?
+  ordinalEndExclusive        Int?
+  chunkedMessagesCount       Int?
+  tokenCount                 Int?
+  chunkingState              MemoryChunkingState?
+  providerModelsRaw          String?
+  hasAttachments             Boolean?
+  attachmentProvenanceIdsRaw String?
+  messageTimestampStart      DateTime?
+  messageTimestampEnd        DateTime?
+  transcript                 String?
+  // its neighbours, as refs
+  previousChunkId             String?
+  previousOrdinalStart        Int?
+  previousOrdinalEndExclusive Int?
+  nextChunkId                 String?
+  nextOrdinalStart            Int?
+  nextOrdinalEndExclusive     Int?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  toolUse ToolUse                  @relation(fields: [toolUseId], references: [id], onDelete: Cascade)
+  chunk   ConversationMemoryChunk? @relation("HmemGetChunkToolToConversationMemoryChunk", fields: [chunkId], references: [id], onDelete: SetNull)
+
+  @@index([chunkId])
+}
+```
+
+- **Input columns hold what the tool ran with,** after the code's own defaults and limits:
+  `scope` falls back to the current conversation and a title forces all conversations,
+  `maxResults` is cut to 1 to 25, `threshold` to 0 to 0.99. The tool description says 1 to 10 for
+  `max_results`; the code allows 25. The two enums are safe because the parser has already
+  reduced whatever the model sent to one of their values.
+- **A result row is one distinct section,** with Andrew's `SearchStrategy` and both scores and
+  ranks, as for the user store search.
+- **A result row holds the hit as the model was shown it, and the section's text is not
+  copied.** A memory section runs to about 8,000 tokens, and the model is shown an excerpt of
+  1,200 characters. The whole transcript and the summary stay on `ConversationMemoryChunk`, one
+  join away. That table's history is append-only by its own comment, so the text does not change
+  under the row.
+- **Nullability follows the chunk table, not the query's generated type.** That type marks every
+  column nullable. `chunkIndex`, `tokenCount`, `providerModelsRaw` and both timestamps are
+  required on the chunk.
+- **`provenanceId` stands in for `conversationId` and `contextId`,** as on the user store result.
+  For a memory section it is unique in the database. The ordinal range is kept as two integer
+  columns as well, to sort and filter on.
+- **Get-chunk stores the section it returned, field by field** (Andrew, 2026-12-26). Every field
+  of the payload has a column on `HmemGetChunkTool`: the section's conversation, title, index,
+  range, counts, state, models, attachments, timestamps and transcript, and the previous and
+  next refs. `chunkId` still links the live chunk row, and is set null if that row goes.
+- **`threshold` is stored once.** The payload's `semantic_threshold` is the same number the input
+  column holds.
+
+Taken (Andrew, 2026-12-26), and in the schema files: `ToolKind` has `HMEM_SEARCH` and
+`HMEM_GET_CHUNK` in place of `HMEM`, so there is still one member per typed table; `ToolUse` has
+`hmemSearch` and `hmemGetChunk`; and `ConversationMemoryChunk` has two list fields for the other
+side of the relations.
+
+What the logged round shows beside the shapes: one round with two calls made at once, a memory
+search and a file search. Two `tool_use` blocks, then two `tool_result` blocks, each pair sharing
+its `toolu_…` id. That is two `INPUT` rows and two `OUTPUT` rows paired by `toolCallId`.
+
+## Web: search and fetch (proposed 2026-12-26)
+
+Andrew: the web tool gets its input and output too. Every provider has one, and the location the
+server holds for the user goes in with the query.
+
+Six lanes turn web search on in the code today: Anthropic, OpenAI, xAI, Gemini, Meta and Sakana.
+The shapes below are from the SDK types those lanes compile against, the Grok contract, and real
+xAI items in `apps/ws-server/src/test/xai/`.
+
+**What the server supplies.** The user's context (`UserData` in `apps/ws-server/src/types`) has
+`city`, `region`, `country`, `tz`, `latlng` as one `lat,lng` string, and `postalCode`. It reaches
+the tools in two forms:
+
+- Anthropic, OpenAI, Meta and Sakana take `user_location`: `type: "approximate"` with `city`,
+  `region`, `country` and `timezone`. OpenAI and Meta also take `search_context_size`.
+- Gemini takes `latLng`, a latitude and a longitude. The older chat path sends it. The
+  Interactions path works the pair out and does not send it.
+- xAI takes no location, only `filters`.
+
+**What the model asks.**
+
+- Anthropic: `server_tool_use` named `web_search` with `{ query }`, or `web_fetch` with `{ url }`.
+- OpenAI and xAI: one `web_search_call` item whose `action` is `search` (`query`, and on OpenAI
+  `queries`), `open_page` (`url`) or `find_in_page` (`url`, `pattern`).
+- Gemini: `google_search_call` with `queries` and a `search_type`, or `url_context_call` with
+  `urls`.
+
+**What comes back.**
+
+- Anthropic search: a list of `{ url, title, page_age, encrypted_content }`, or an error code.
+  Fetch: `{ url, retrieved_at, content }` where the content is a document, or an error code.
+- OpenAI: the same item, finished, with `action.sources` as urls and optional `results` of
+  `{ url, title, snippet }`.
+- xAI: the same item, finished. `sources` is empty in every captured item; what it found arrives
+  as `url_citation` annotations on the answer.
+- Gemini search: `search_suggestions` only. Url context: `{ url, status }` for each url, the
+  status being success, error, paywall or unsafe.
+
+```prisma
+enum WebToolType { SEARCH FETCH }
+
+model WebTool {
+  id        String      @id @default(cuid(2))
+  toolUseId String      @unique
+  type      WebToolType
+  // input: what was asked
+  query     String?
+  /// More than one query in one call, joined with `::` (OpenAI, Gemini).
+  queries   String?
+  url       String?
+  /// OpenAI find_in_page only.
+  pattern   String?
+  // input: what the server supplied for the user
+  city      String?
+  region    String?
+  country   String?
+  timezone  String?
+  latitude  Float?
+  longitude Float?
+  /// OpenAI and Meta: low, medium or high.
+  searchContextSize String?
+  // output
+  resultCount Int?
+  /// A fetch: when the page was retrieved.
+  retrievedAt DateTime?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  toolUse ToolUse         @relation(fields: [toolUseId], references: [id], onDelete: Cascade)
+  results WebToolResult[] @relation("WebToolResultToWebTool")
+}
+
+/// One page a web search returned, or one url a fetch was asked for.
+model WebToolResult {
+  id        String  @id @default(cuid(2))
+  webToolId String
+  ordinal   Int
+  url       String
+  title     String?
+  /// Anthropic: how old the page is, as the provider words it.
+  pageAge   String?
+  /// OpenAI: the result's snippet.
+  snippet   String?
+  /// Gemini url context: success, error, paywall or unsafe.
+  status    String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  webTool WebTool @relation("WebToolResultToWebTool", fields: [webToolId], references: [id], onDelete: Cascade)
+
+  @@unique([webToolId, ordinal])
+  @@index([url])
+}
+```
+
+- **Two types, `SEARCH` and `FETCH`.** OpenAI's `open_page` and `find_in_page` are fetches of one
+  url; `pattern` is the one field that sets a find apart.
+- **The location columns hold what the provider was sent for that turn.** One provider takes a
+  city and a timezone, another a latitude and a longitude, so both forms have columns and the
+  unused ones stay null. `postalCode` is in the user's context and is sent to no provider, so it
+  has no column.
+- **A provider's error code goes on `ToolUse`,** in `errorCode`, with the status `FAILED`.
+- **Anthropic's `encrypted_content` is not a column.** It is an opaque copy of the page, large,
+  and it stays in the result row's raw payload.
+- **xAI and Gemini give a search no result rows.** Their sources reach the answer as citations,
+  which is what `MessageCitation` holds.
+
+## Citations (written 2026-12-26, in `message-citation.prisma`)
+
+Built from what the providers send, not from the day-job draft. Two lanes produce citations
+today, and nothing stores them: the Anthropic handler logs each one and drops it.
+
+- **Anthropic**, as `citations_delta` on a text block, five types. Three cite a document sent
+  with the request: `char_location`, `page_location`, `content_block_location`, each with
+  `cited_text`, `document_index`, `document_title`, `file_id` and a start and end in characters,
+  pages or blocks. `web_search_result_location` has `cited_text`, `title`, `url` and an opaque
+  `encrypted_index`. `search_result_location` has `cited_text`, `title`, `source`,
+  `search_result_index` and a block range.
+- **xAI and OpenAI Responses**, as `url_citation` annotations on the output text. The full form
+  has `url`, `title`, `start_index` and `end_index`. The short form has `url` alone. The url is
+  not always a web address: xAI cites a collection file as `collections://collection_…/files/file_…`.
+
+```prisma
+enum MessageCitationKind {
+  URL_CITATION
+  WEB_SEARCH_RESULT_LOCATION
+  CHAR_LOCATION
+  PAGE_LOCATION
+  CONTENT_BLOCK_LOCATION
+  SEARCH_RESULT_LOCATION
+}
+
+model MessageCitation {
+  id                 String              @id @default(cuid(2))
+  messageId          String
+  messageBlockId     String              // the TEXT block the citation is in
+  toolUseId          String?             // the OUTPUT row of the tool use it cites, when known
+  ordinal            Int
+  kind               MessageCitationKind
+  offsetStart        Int?                // where in the answer
+  offsetEndExclusive Int?
+  citedText          String?             // what was cited
+  title              String?
+  url                String?
+  attachmentId       String?
+  sourceStart        Int?                // where in the source: characters, pages or blocks
+  sourceEndExclusive Int?
+  sourceIndex        Int?
+  providerFileId     String?
+  source             String?
+  encryptedIndex     String?
+
+  @@unique([messageId, ordinal])
+}
+```
+
+- **`kind` is the provider's own citation type,** so the source range can be read: characters,
+  pages or content blocks.
+- **A citation is a child of the tool use it came from** (Andrew), through `toolUseId`. That is
+  null for a document the user attached, where no tool ran, and for a bare url in a turn with more
+  than one search, where the writer cannot say which.
+- **It says where the answer used it:** the text block, and offsets into that block's stored
+  `content`. xAI and OpenAI give offsets. Anthropic gives none: there the cited span is the text
+  block the citation arrives on, and the writer works the offsets out.
+- **`attachmentId` is the one link to our own rows.** A document citation's `document_index` is
+  the document's place among those sent, which the handler that built the request can turn back
+  into an attachment.
+- **Left out, against the earlier draft:** links to a memory chunk, a user store doc or chunk,
+  and a source message, and the `sourceKind` column that went with them. Nothing produces a
+  citation of those today. Our own tools return JSON text, and no provider cites into it. Each
+  is a nullable column if that changes. The `SourceKind` enum is deleted from
+  `tool.prisma` (Andrew, 2026-12-26): the chess tools get tables of their own.
+
+## The chess tables
+
+In `chess.prisma`, named the way that file names things, and referring to nothing in
+`tool.prisma`:
+
+```prisma
+enum ChessToolUseSide { INPUT OUTPUT }
+enum ChessToolUseStatus { IN_PROGRESS COMPLETED FAILED }
+enum ChessToolCaller { DIRECT PROGRAMMATIC }
+enum ChessToolType { SUBMIT_ACTION INSPECT_POSITION EXPLORE_LINE HINT }
+
+model ChessToolUse {
+  id               String             @id @default(cuid(2))
+  attemptId        String
+  /// The TOOL_USE block it hangs from. Null only for a user's click, which has no block.
+  turnBlockId      String?
+  /// Zero-based place among the uses of its block.
+  ordinal          Int                @default(0)
+  side             ChessToolUseSide
+  /// The provider's id for the call, shared by its INPUT and OUTPUT rows. One of each within an
+  /// attempt; a retry is a new attempt.
+  toolCallId       String?
+  /// The name the model called, as it wrote it.
+  name             String
+  caller           ChessToolCaller    @default(DIRECT)
+  callerToolCallId String?
+  containerId      String?
+  status           ChessToolUseStatus @default(IN_PROGRESS)
+  payload          String
+  errorCode        String?
+  errorMessage     String?
+  durationMs       Float              @default(0)
+  createdAt        DateTime           @default(now())
+  updatedAt        DateTime           @updatedAt
+
+  attempt   ChessTurnAttempt @relation("ChessToolUseToChessTurnAttempt", fields: [attemptId], references: [id], onDelete: Cascade)
+  turnBlock ChessTurnBlock?  @relation("ChessToolUseToChessTurnBlock", fields: [turnBlockId], references: [id], onDelete: Cascade)
+  tool      ChessTool?
+
+  @@unique([attemptId, toolCallId, side])
+  @@unique([turnBlockId, ordinal])
+  @@index([containerId])
+}
+```
+
+- **A chess use has two links:** its attempt, always, and its turn block when it has one. The
+  attempt is what a user's click belongs to, and it is where a provider's call id is unique.
+- **The small enums are repeated with a `Chess` prefix,** as `ChessBlockType` already repeats
+  `MessageBlockType`.
+- **`ChessTool` hangs from the call's `INPUT` row** through a unique `toolUseId`, with `type` and then the input
+  and output fields of the four chess tools, which settle when those tools are defined. A hint's
+  row has the requested depth and the link to the exact `ChessPositionAnalysis` row shown. The
+  depth the engine reached stays on the analysis row.
+- **A program a model writes during its turn is a chess use too.** It is stored as `ChessToolUse`
+  rows with its raw name and payloads and no `ChessTool` row. The hint it calls has rows of its
+  own, whose `callerToolCallId` is the program's call id.
+- **A user's hint is stored like a model's,** with a null `turnBlockId`. User and model hints are
+  then the same rows, counted the same way: count `INPUT` rows for requests. Two requests can
+  point at the same cached analysis, and each is still counted.
+
+## The chess tools
+
+Four values of `ChessToolType`, in two groups:
+
+- **Always offered.** `SUBMIT_ACTION` plays a move or resigns and ends the turn.
+  `INSPECT_POSITION` looks at an earlier position, since history is navigable for a model as it
+  is for a person.
+- **Offered only to a player given the capability, and measured.** `EXPLORE_LINE` tries a line of
+  moves without playing it, through ChessDown. `HINT` returns the engine's best move for the
+  current position. Both are help a player would not have over the board, which is the point:
+  each is its own value so that reaching for it is its own row. Which models use them, how often,
+  after how much reasoning, and whether they follow the advice are then reads of `ChessTool` by
+  `type`, joined to the turn's player.
+
+A hint is the engine's opinion at one depth, not the answer. Depth 12 and depth 20 can name
+different moves, so a model still has to judge what it is given. The depth is recorded with every
+hint, on the turn (`hintDepth`) and on the analysis row it came from.
+
+**The depth is the player's to choose, user and model alike** (Andrew). A user sets it with a
+control on the page; a model passes it as an optional input to the hint tool. With none given,
+the player's `hintDepth` is used, and `hintMaxDepth` is the deepest the player may ask for.
+
+The turn's hint columns record the first hint of a turn. A second request in the same turn is a
+second use.
+
+## Player capabilities (decision 5, proposed)
+
+Andrew: a player's capabilities are a first-class type with a table of their own, the way
+`ConversationSettings` is a table of its own. So: one row per player, with a typed column for
+each capability.
+
+```prisma
+model ChessPlayerCapabilities {
+  id           String   @id @default(cuid(2))
+  playerId     String   @unique
+  /// The explore-line tool is offered to this player.
+  exploreLine  Boolean  @default(false)
+  /// The hint is offered: a tool for a model, a button for a user.
+  hint         Boolean  @default(false)
+  /// The depth a hint is searched to when the player names none. Set when hint is true.
+  hintDepth    Int?
+  /// The deepest this player may ask for. Set when hint is true.
+  hintMaxDepth Int?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  player ChessMatchPlayer @relation("ChessPlayerCapabilitiesToChessMatchPlayer", fields: [playerId], references: [id], onDelete: Cascade)
+}
+```
+
+- **Who has a row:** every `USER` and `MODEL` player, created with the player in one transaction.
+  An `ENGINE` player has none; its engine config already describes it.
+- **`hintsAllowed` on `ChessMatchPlayer` goes.** `hint` here replaces it.
+- **A new capability is a new column,** an additive migration.
+
+Not decided, each one a column if wanted:
+
+- A limit on how many hints or explored lines a player gets in a match.
+- Whether a player is shown the engine's evaluation of the position.
+- Switches for the general tools a model seat has, such as code execution and web search.
+
+## Changes to what exists
+
+- `MessageBlockType` gains `TOOL_USE`.
+- `ChessBlockType`: `FUNCTION_CALLED` and `FUNCTION_OUTPUT` are replaced by one `TOOL_USE`. No
+  code writes chess rows yet, so Prisma's new type and cast works.
+- `ChessTurnBlock` loses `name`, `callId` and `@@index([attemptId, callId])`. They live on
+  `ChessToolUse` as `name` and `toolCallId`.
+- `ChessMatchPlayer` loses `hintsAllowed` and gains the back-relation to its capabilities.
+- Back-relations in chat: on `MessageBlock` (its uses); on `UserStoreDocChunk`, `UserStoreDoc`,
+  `ConversationMemoryChunk` and `Message` for result rows; and on `Message`, `Attachment`,
+  `ConversationMemoryChunk`, `UserStoreDoc` and `UserStoreDocChunk` for citations.
+- Back-relations in chess: on `ChessTurnBlock` and `ChessTurnAttempt` (their uses), and on
+  `ChessPositionAnalysis`.
+- A singleton in `types.ts` for each new table, without `user`. The new optional fields go on the
+  block and player singletons.
+
+No chat lane writes tool rows in this piece, so the history formatters and the page see no new
+block type until a lane is changed to write it.
+
+## Rules Prisma cannot express (decision 3, settled)
+
+A `CHECK` constraint is a rule on a table that Postgres tests on every insert and update. A write
+that breaks it is refused with error `23514`, whoever makes it. Settled (Andrew): checks are added
+by hand to a migration made with `--create-only`.
+
+The tool tables need none. The citation table has one, at the end of the migration that creates
+it. The second check of the earlier draft compared `sourceKind`, which is gone:
+
+```sql
+ALTER TABLE "MessageCitation" ADD CONSTRAINT "MessageCitation_span_check" CHECK (
+  ("offsetStart" IS NULL) = ("offsetEndExclusive" IS NULL)
+  AND ("offsetStart" IS NULL OR ("offsetStart" >= 0 AND "offsetStart" <= "offsetEndExclusive"))
+);
+```
+
+How it sits with Prisma:
+
+- **Prisma does not see a check afterwards.** It reports no drift, and `pnpm db:diff` never shows
+  it. A `///` comment on the model is the only trace in the schema.
+- **Dropping a column that a check names drops the check too,** without a word from Postgres. A
+  later migration that drops one of these columns has to add the check back.
+- **A check that compares an enum column to a value gets in the way of removing or renaming a
+  value of that enum.** Comparing through text, as the second check does, avoids it. This is
+  from how Postgres rebuilds a column's constraints, not from a run against this database.
+- **Four rules span tables, which a check cannot.** A typed row hangs from an `INPUT` row, never
+  an `OUTPUT` one. A call has only the typed row its `toolKind` names: each unique `toolUseId`
+  allows one row within its table, and nothing stops a row in two of the eight. A chess use's
+  turn block belongs to the same attempt as the use. And in chess only a user's use has no turn
+  block. The writer keeps all four.
+
+## Value checks on the chess tables (applied on dev)
+
+**Applied on dev 2026-12-24:** 13 checks across the seven tables, in
+`20261224204016_chess_checks`. Prod gets them when that migration is deployed.
+
+They are Astra's, written for an earlier iteration of the chess schema as an upgrade script. Every
+`ADD CONSTRAINT` was taken. The lock, the precision guard, the column type changes and the two
+`DROP CONSTRAINT` lines were left out, because they upgrade a schema this one never was. Two rules
+were tightened: her checks on the engine's move time and on the turn's three durations said only
+`< 'Infinity'`, which lets negative numbers and negative infinity through, so both gained the
+`>= 0` bound her other duration checks have. The names follow `AudioRef_type_arm_check`.
+
+Her script assumes an earlier file, `chess-typed-constraints.sql`, was already installed, and
+names `chess-complete-constraints.sql` for a fresh install. Neither is in the repo, so any rule
+that lived only there is not applied.
+
+Checked read-only on dev before it was applied: all 19 columns are `double precision`, every
+expression parsed against its table, and the seven tables held no rows.
+
+## Decisions
+
+1. **Settled: strings, always.** JSON is stored as text and read with `JSON.parse<T>`. Prisma's `Json` type is never used.
+2. **Settled: a search's results are rows of their own,** under the tool's typed row. The figures
+   the search reported, such as `jaccardSimilarity`, are columns on the typed row.
+3. **Settled: `CHECK` constraints by hand, in a migration made with `--create-only`.**
+4. **Settled: a `ToolUse` row for the call and one for the result, each hanging from the
+   `TOOL_USE` block it appeared in, several to a block, paired by the provider's tool id; one
+   typed row per call, by `toolKind`. Chat and chess each have their own tables.**
+5. **Proposed: `ChessPlayerCapabilities`,** one row per player.
+6. **Settled: the hint is its own tool,** `HINT` in `ChessToolType`.
+7. **Settled: the hint's depth is configurable by the player,** user and model alike.
+
+## Open
+
+1. **Where the typed row hangs.** Here it hangs from the call's `INPUT` row and is filled in when
+   the result arrives. Andrew has not said so in as many words.
+2. **What a `TOOL_USE` block holds in `content`.** The pick here is an empty string, as the
+   generation blocks have, so the text has one home. The comment on `ChessTurnBlock.content`,
+   which puts the tool's JSON there, would change.
+3. **Table names.** Andrew's two, `LocalTooling` and `UserStoreTool`, end differently. The rest
+   are named `…Tool` here.
+4. **Decision 5.**
+
+## The first test, when rows are written
+
+Astra's. A program requests a hint, receives it, and then fails. The owner sees the program's
+input, the hint's input and output, all surfaced reasoning, and the program's failure, in order.
+On a retry, provider call ids are resolved within the new attempt, and a late output from the
+original program never attaches to the retry. The OpenAI handler
+(`apps/ws-server/src/openai/responses-chat.ts`) shows why this matters: a provider response can
+complete before Slipstream starts running the function it asked for.
+
+## Not in this piece
+
+- The wire fields that carry tool rows to the page.
+- Writing any of these rows.
+
+## Order of work
+
+One tool at a time (Andrew, 2026-12-24), so each write-up is small enough to check:
+
+- First: `ToolUse` itself and the user store search, `UserStoreTool` with `UserStoreToolResult`.
+  Both are written out in full above.
+- Then, one per pass: `HmemTool`, `TermOriginTool`, `LocalTooling`, `WebTool`, `XSearchTool`,
+  `ImageGenTool`, `CodeExecutionTool`.
+- Chess last, in its own file: `ChessToolUse` and `ChessTool`.
+
+Each pass ends with Andrew's yes on that tool before the next is written up. The steps below then
+run once for whatever has been agreed.
+
+1. Done on dev: the `chess_checks` migration.
+2. You settle the open points.
+3. I write `tool.prisma` and the edits to the existing schema files. The hook validates each edit, and `pnpm db:diff` shows the SQL.
+4. You make that migration with `--create-only`, the citation span check goes at its end, then you
+   apply, generate and build.
+5. The singletons in `types.ts`.
+6. `chess.ts` and `implementation.md` brought in line.

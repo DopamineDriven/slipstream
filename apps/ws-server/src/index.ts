@@ -1,8 +1,8 @@
 /// <reference types="@google/genai" />
 import type { Socket } from "net";
+import * as dotenv from "dotenv";
 import type { Signals } from "@slipstream/types";
 import { Credentials } from "@slipstream/credentials";
-import * as dotenv from "dotenv";
 
 dotenv.config({ quiet: true });
 
@@ -96,7 +96,7 @@ async function exe() {
 
     const { Resolver } = await import("@/resolver/index.ts");
 
-    const { VoyageEmbeddingService } = await import("@/voyage/index.ts");
+    const { VoyageEmbeddingService } = await import("@slipstream/voyage");
 
     const voyage = new VoyageEmbeddingService(cfg.VOYAGE_API_KEY);
 
@@ -502,7 +502,7 @@ async function exe() {
     const sweepDictations = () => {
       void prisma
         .dictationSweep()
-        .then((count) => {
+        .then(count => {
           if (count > 0)
             log.info({ count }, "dictation sweep tombstoned expired rows");
         })
@@ -604,11 +604,5 @@ declare global {
           ? `${K}`
           : never
       : never)[];
-  }
-}
-
-declare module "pythonia" {
-  export interface Python {
-    <T = unknown>(fileName: string): Promise<T>;
   }
 }

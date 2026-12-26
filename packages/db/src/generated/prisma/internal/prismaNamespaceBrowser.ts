@@ -58,6 +58,16 @@ export const ModelName = {
   Audio: 'Audio',
   AudioGenJob: 'AudioGenJob',
   AudioGenOutput: 'AudioGenOutput',
+  ChessMatchContext: 'ChessMatchContext',
+  ChessMatch: 'ChessMatch',
+  ChessEngineConfig: 'ChessEngineConfig',
+  ChessMatchPlayer: 'ChessMatchPlayer',
+  ChessTurn: 'ChessTurn',
+  ChessTurnAttempt: 'ChessTurnAttempt',
+  ChessTurnRound: 'ChessTurnRound',
+  ChessTurnBlock: 'ChessTurnBlock',
+  ChessEngineSearch: 'ChessEngineSearch',
+  ChessPositionAnalysis: 'ChessPositionAnalysis',
   CliConfig: 'CliConfig',
   CliConversationActivity: 'CliConversationActivity',
   Conversation: 'Conversation',
@@ -65,15 +75,21 @@ export const ModelName = {
   Dictation: 'Dictation',
   DocumentRef: 'DocumentRef',
   Document: 'Document',
+  HmemSearchTool: 'HmemSearchTool',
+  HmemSearchToolResult: 'HmemSearchToolResult',
+  HmemGetChunkTool: 'HmemGetChunkTool',
   ImageRef: 'ImageRef',
   Image: 'Image',
   ImageGenJob: 'ImageGenJob',
   ImageGenOutput: 'ImageGenOutput',
   InlineImageGenOutput: 'InlineImageGenOutput',
   Keyframe: 'Keyframe',
+  LocalTooling: 'LocalTooling',
+  LocalToolingResult: 'LocalToolingResult',
   ConversationMemoryStore: 'ConversationMemoryStore',
   ConversationMemoryContext: 'ConversationMemoryContext',
   ConversationMemoryChunk: 'ConversationMemoryChunk',
+  MessageCitation: 'MessageCitation',
   Message: 'Message',
   MessageBlock: 'MessageBlock',
   Poster: 'Poster',
@@ -83,6 +99,9 @@ export const ModelName = {
   ProviderStoreDocument: 'ProviderStoreDocument',
   User: 'User',
   Session: 'Session',
+  TermOriginTool: 'TermOriginTool',
+  TermOriginToolResult: 'TermOriginToolResult',
+  ToolUse: 'ToolUse',
   TTSJob: 'TTSJob',
   UserKey: 'UserKey',
   Settings: 'Settings',
@@ -90,6 +109,8 @@ export const ModelName = {
   UserStoreDoc: 'UserStoreDoc',
   UserStoreDocAnnot: 'UserStoreDocAnnot',
   UserStoreDocChunk: 'UserStoreDocChunk',
+  UserStoreTool: 'UserStoreTool',
+  UserStoreToolResult: 'UserStoreToolResult',
   Verification: 'Verification',
   VideoRef: 'VideoRef',
   VideoTrim: 'VideoTrim',
@@ -297,6 +318,224 @@ export const AudioGenOutputScalarFieldEnum = {
 export type AudioGenOutputScalarFieldEnum = (typeof AudioGenOutputScalarFieldEnum)[keyof typeof AudioGenOutputScalarFieldEnum]
 
 
+export const ChessMatchContextScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  matchCount: 'matchCount',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ChessMatchContextScalarFieldEnum = (typeof ChessMatchContextScalarFieldEnum)[keyof typeof ChessMatchContextScalarFieldEnum]
+
+
+export const ChessMatchScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  contextId: 'contextId',
+  conversationId: 'conversationId',
+  ordinal: 'ordinal',
+  status: 'status',
+  composition: 'composition',
+  startId: 'startId',
+  startFen: 'startFen',
+  currentFen: 'currentFen',
+  ply: 'ply',
+  ending: 'ending',
+  winner: 'winner',
+  pgn: 'pgn',
+  pausedReason: 'pausedReason',
+  pausedAt: 'pausedAt',
+  startedAt: 'startedAt',
+  endedAt: 'endedAt',
+  deletedAt: 'deletedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ChessMatchScalarFieldEnum = (typeof ChessMatchScalarFieldEnum)[keyof typeof ChessMatchScalarFieldEnum]
+
+
+export const ChessEngineConfigScalarFieldEnum = {
+  id: 'id',
+  engine: 'engine',
+  engineVersion: 'engineVersion',
+  threads: 'threads',
+  hashMb: 'hashMb',
+  multiPv: 'multiPv',
+  uciChess960: 'uciChess960',
+  uciShowWdl: 'uciShowWdl',
+  syzygyEnabled: 'syzygyEnabled',
+  skillLevel: 'skillLevel',
+  uciElo: 'uciElo',
+  maxDepth: 'maxDepth',
+  maxNodes: 'maxNodes',
+  moveTimeMs: 'moveTimeMs',
+  createdAt: 'createdAt'
+} as const
+
+export type ChessEngineConfigScalarFieldEnum = (typeof ChessEngineConfigScalarFieldEnum)[keyof typeof ChessEngineConfigScalarFieldEnum]
+
+
+export const ChessMatchPlayerScalarFieldEnum = {
+  id: 'id',
+  matchId: 'matchId',
+  color: 'color',
+  type: 'type',
+  userId: 'userId',
+  hintsAllowed: 'hintsAllowed',
+  provider: 'provider',
+  model: 'model',
+  effort: 'effort',
+  difficulty: 'difficulty',
+  engineConfigId: 'engineConfigId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ChessMatchPlayerScalarFieldEnum = (typeof ChessMatchPlayerScalarFieldEnum)[keyof typeof ChessMatchPlayerScalarFieldEnum]
+
+
+export const ChessTurnScalarFieldEnum = {
+  id: 'id',
+  matchId: 'matchId',
+  playerId: 'playerId',
+  ordinal: 'ordinal',
+  ply: 'ply',
+  color: 'color',
+  fenBefore: 'fenBefore',
+  fenAfter: 'fenAfter',
+  uci: 'uci',
+  san: 'san',
+  elapsedMs: 'elapsedMs',
+  activeMs: 'activeMs',
+  hintUsedAt: 'hintUsedAt',
+  hintElapsedMs: 'hintElapsedMs',
+  hintUci: 'hintUci',
+  hintSan: 'hintSan',
+  hintDepth: 'hintDepth',
+  hintAnalysisId: 'hintAnalysisId',
+  startedAt: 'startedAt',
+  settledAt: 'settledAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ChessTurnScalarFieldEnum = (typeof ChessTurnScalarFieldEnum)[keyof typeof ChessTurnScalarFieldEnum]
+
+
+export const ChessTurnAttemptScalarFieldEnum = {
+  id: 'id',
+  turnId: 'turnId',
+  attempt: 'attempt',
+  outcome: 'outcome',
+  rejection: 'rejection',
+  reason: 'reason',
+  submittedMove: 'submittedMove',
+  elapsedMs: 'elapsedMs',
+  inputTokens: 'inputTokens',
+  outputTokens: 'outputTokens',
+  reasoningTokens: 'reasoningTokens',
+  cachedTokens: 'cachedTokens',
+  totalTokens: 'totalTokens',
+  startedAt: 'startedAt',
+  settledAt: 'settledAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ChessTurnAttemptScalarFieldEnum = (typeof ChessTurnAttemptScalarFieldEnum)[keyof typeof ChessTurnAttemptScalarFieldEnum]
+
+
+export const ChessTurnRoundScalarFieldEnum = {
+  id: 'id',
+  attemptId: 'attemptId',
+  round: 'round',
+  requestId: 'requestId',
+  containerId: 'containerId',
+  record: 'record',
+  elapsedMs: 'elapsedMs',
+  inputTokens: 'inputTokens',
+  outputTokens: 'outputTokens',
+  reasoningTokens: 'reasoningTokens',
+  cachedTokens: 'cachedTokens',
+  totalTokens: 'totalTokens',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ChessTurnRoundScalarFieldEnum = (typeof ChessTurnRoundScalarFieldEnum)[keyof typeof ChessTurnRoundScalarFieldEnum]
+
+
+export const ChessTurnBlockScalarFieldEnum = {
+  id: 'id',
+  attemptId: 'attemptId',
+  roundId: 'roundId',
+  ordinal: 'ordinal',
+  type: 'type',
+  content: 'content',
+  name: 'name',
+  callId: 'callId',
+  durationMs: 'durationMs',
+  startedAt: 'startedAt',
+  endedAt: 'endedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ChessTurnBlockScalarFieldEnum = (typeof ChessTurnBlockScalarFieldEnum)[keyof typeof ChessTurnBlockScalarFieldEnum]
+
+
+export const ChessEngineSearchScalarFieldEnum = {
+  id: 'id',
+  attemptId: 'attemptId',
+  engineConfigId: 'engineConfigId',
+  depth: 'depth',
+  selDepth: 'selDepth',
+  nodes: 'nodes',
+  nodesPerSec: 'nodesPerSec',
+  hashFull: 'hashFull',
+  tbHits: 'tbHits',
+  scoreCp: 'scoreCp',
+  scoreMate: 'scoreMate',
+  wdlWin: 'wdlWin',
+  wdlDraw: 'wdlDraw',
+  wdlLoss: 'wdlLoss',
+  principalVarUci: 'principalVarUci',
+  elapsedMs: 'elapsedMs',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ChessEngineSearchScalarFieldEnum = (typeof ChessEngineSearchScalarFieldEnum)[keyof typeof ChessEngineSearchScalarFieldEnum]
+
+
+export const ChessPositionAnalysisScalarFieldEnum = {
+  id: 'id',
+  matchId: 'matchId',
+  ply: 'ply',
+  fen: 'fen',
+  purpose: 'purpose',
+  engineConfigId: 'engineConfigId',
+  depth: 'depth',
+  selDepth: 'selDepth',
+  nodes: 'nodes',
+  elapsedMs: 'elapsedMs',
+  scoreCp: 'scoreCp',
+  scoreMate: 'scoreMate',
+  wdlWin: 'wdlWin',
+  wdlDraw: 'wdlDraw',
+  wdlLoss: 'wdlLoss',
+  bestMoveUci: 'bestMoveUci',
+  bestMoveSan: 'bestMoveSan',
+  principalVarUci: 'principalVarUci',
+  principalVarSan: 'principalVarSan',
+  createdAt: 'createdAt'
+} as const
+
+export type ChessPositionAnalysisScalarFieldEnum = (typeof ChessPositionAnalysisScalarFieldEnum)[keyof typeof ChessPositionAnalysisScalarFieldEnum]
+
+
 export const CliConfigScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
@@ -452,6 +691,96 @@ export const DocumentScalarFieldEnum = {
 } as const
 
 export type DocumentScalarFieldEnum = (typeof DocumentScalarFieldEnum)[keyof typeof DocumentScalarFieldEnum]
+
+
+export const HmemSearchToolScalarFieldEnum = {
+  id: 'id',
+  toolUseId: 'toolUseId',
+  query: 'query',
+  searchTerms: 'searchTerms',
+  scope: 'scope',
+  conversationTitle: 'conversationTitle',
+  maxResults: 'maxResults',
+  threshold: 'threshold',
+  semanticCount: 'semanticCount',
+  fulltextCount: 'fulltextCount',
+  overlapCount: 'overlapCount',
+  jaccardSimilarity: 'jaccardSimilarity',
+  note: 'note',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type HmemSearchToolScalarFieldEnum = (typeof HmemSearchToolScalarFieldEnum)[keyof typeof HmemSearchToolScalarFieldEnum]
+
+
+export const HmemSearchToolResultScalarFieldEnum = {
+  id: 'id',
+  hmemSearchToolId: 'hmemSearchToolId',
+  ordinal: 'ordinal',
+  strategy: 'strategy',
+  semanticScore: 'semanticScore',
+  semanticRank: 'semanticRank',
+  fulltextScore: 'fulltextScore',
+  fulltextRank: 'fulltextRank',
+  chunkId: 'chunkId',
+  provenanceId: 'provenanceId',
+  conversationId: 'conversationId',
+  messageIdStart: 'messageIdStart',
+  messageIdEnd: 'messageIdEnd',
+  chunkIndex: 'chunkIndex',
+  ordinalStart: 'ordinalStart',
+  ordinalEndExclusive: 'ordinalEndExclusive',
+  conversationTitle: 'conversationTitle',
+  excerpt: 'excerpt',
+  tokenCount: 'tokenCount',
+  messageTimestampStart: 'messageTimestampStart',
+  messageTimestampEnd: 'messageTimestampEnd',
+  providerModelsRaw: 'providerModelsRaw',
+  hasAttachments: 'hasAttachments',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type HmemSearchToolResultScalarFieldEnum = (typeof HmemSearchToolResultScalarFieldEnum)[keyof typeof HmemSearchToolResultScalarFieldEnum]
+
+
+export const HmemGetChunkToolScalarFieldEnum = {
+  id: 'id',
+  toolUseId: 'toolUseId',
+  mode: 'mode',
+  requestedChunkId: 'requestedChunkId',
+  conversationId: 'conversationId',
+  ordinal: 'ordinal',
+  direction: 'direction',
+  found: 'found',
+  reason: 'reason',
+  chunkId: 'chunkId',
+  chunkConversationId: 'chunkConversationId',
+  conversationTitle: 'conversationTitle',
+  chunkIndex: 'chunkIndex',
+  ordinalStart: 'ordinalStart',
+  ordinalEndExclusive: 'ordinalEndExclusive',
+  chunkedMessagesCount: 'chunkedMessagesCount',
+  tokenCount: 'tokenCount',
+  chunkingState: 'chunkingState',
+  providerModelsRaw: 'providerModelsRaw',
+  hasAttachments: 'hasAttachments',
+  attachmentProvenanceIdsRaw: 'attachmentProvenanceIdsRaw',
+  messageTimestampStart: 'messageTimestampStart',
+  messageTimestampEnd: 'messageTimestampEnd',
+  transcript: 'transcript',
+  previousChunkId: 'previousChunkId',
+  previousOrdinalStart: 'previousOrdinalStart',
+  previousOrdinalEndExclusive: 'previousOrdinalEndExclusive',
+  nextChunkId: 'nextChunkId',
+  nextOrdinalStart: 'nextOrdinalStart',
+  nextOrdinalEndExclusive: 'nextOrdinalEndExclusive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type HmemGetChunkToolScalarFieldEnum = (typeof HmemGetChunkToolScalarFieldEnum)[keyof typeof HmemGetChunkToolScalarFieldEnum]
 
 
 export const ImageRefScalarFieldEnum = {
@@ -625,6 +954,49 @@ export const KeyframeScalarFieldEnum = {
 export type KeyframeScalarFieldEnum = (typeof KeyframeScalarFieldEnum)[keyof typeof KeyframeScalarFieldEnum]
 
 
+export const LocalToolingScalarFieldEnum = {
+  id: 'id',
+  toolUseId: 'toolUseId',
+  type: 'type',
+  path: 'path',
+  query: 'query',
+  literal: 'literal',
+  maxResults: 'maxResults',
+  startLine: 'startLine',
+  endLine: 'endLine',
+  maxDepth: 'maxDepth',
+  resolvedPath: 'resolvedPath',
+  content: 'content',
+  truncated: 'truncated',
+  readStartLine: 'readStartLine',
+  readEndLine: 'readEndLine',
+  totalLines: 'totalLines',
+  matchCount: 'matchCount',
+  entryCount: 'entryCount',
+  retryable: 'retryable',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type LocalToolingScalarFieldEnum = (typeof LocalToolingScalarFieldEnum)[keyof typeof LocalToolingScalarFieldEnum]
+
+
+export const LocalToolingResultScalarFieldEnum = {
+  id: 'id',
+  localToolingId: 'localToolingId',
+  ordinal: 'ordinal',
+  path: 'path',
+  line: 'line',
+  column: 'column',
+  text: 'text',
+  kind: 'kind',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type LocalToolingResultScalarFieldEnum = (typeof LocalToolingResultScalarFieldEnum)[keyof typeof LocalToolingResultScalarFieldEnum]
+
+
 export const ConversationMemoryStoreScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
@@ -724,6 +1096,32 @@ export const ConversationMemoryChunkScalarFieldEnum = {
 } as const
 
 export type ConversationMemoryChunkScalarFieldEnum = (typeof ConversationMemoryChunkScalarFieldEnum)[keyof typeof ConversationMemoryChunkScalarFieldEnum]
+
+
+export const MessageCitationScalarFieldEnum = {
+  id: 'id',
+  messageId: 'messageId',
+  messageBlockId: 'messageBlockId',
+  toolUseId: 'toolUseId',
+  ordinal: 'ordinal',
+  kind: 'kind',
+  offsetStart: 'offsetStart',
+  offsetEndExclusive: 'offsetEndExclusive',
+  citedText: 'citedText',
+  title: 'title',
+  url: 'url',
+  attachmentId: 'attachmentId',
+  sourceStart: 'sourceStart',
+  sourceEndExclusive: 'sourceEndExclusive',
+  sourceIndex: 'sourceIndex',
+  providerFileId: 'providerFileId',
+  source: 'source',
+  encryptedIndex: 'encryptedIndex',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MessageCitationScalarFieldEnum = (typeof MessageCitationScalarFieldEnum)[keyof typeof MessageCitationScalarFieldEnum]
 
 
 export const MessageScalarFieldEnum = {
@@ -902,6 +1300,66 @@ export const SessionScalarFieldEnum = {
 export type SessionScalarFieldEnum = (typeof SessionScalarFieldEnum)[keyof typeof SessionScalarFieldEnum]
 
 
+export const TermOriginToolScalarFieldEnum = {
+  id: 'id',
+  toolUseId: 'toolUseId',
+  term: 'term',
+  caseSensitive: 'caseSensitive',
+  wholeWord: 'wholeWord',
+  maxResults: 'maxResults',
+  matchCount: 'matchCount',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TermOriginToolScalarFieldEnum = (typeof TermOriginToolScalarFieldEnum)[keyof typeof TermOriginToolScalarFieldEnum]
+
+
+export const TermOriginToolResultScalarFieldEnum = {
+  id: 'id',
+  termOriginToolId: 'termOriginToolId',
+  ordinal: 'ordinal',
+  firstUsedAt: 'firstUsedAt',
+  senderType: 'senderType',
+  speaker: 'speaker',
+  model: 'model',
+  conversationId: 'conversationId',
+  messageOrdinal: 'messageOrdinal',
+  messageId: 'messageId',
+  messageText: 'messageText',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TermOriginToolResultScalarFieldEnum = (typeof TermOriginToolResultScalarFieldEnum)[keyof typeof TermOriginToolResultScalarFieldEnum]
+
+
+export const ToolUseScalarFieldEnum = {
+  id: 'id',
+  messageBlockId: 'messageBlockId',
+  ordinal: 'ordinal',
+  side: 'side',
+  toolKind: 'toolKind',
+  toolCallId: 'toolCallId',
+  turnId: 'turnId',
+  round: 'round',
+  name: 'name',
+  caller: 'caller',
+  callerToolCallId: 'callerToolCallId',
+  containerId: 'containerId',
+  status: 'status',
+  payload: 'payload',
+  outputBytes: 'outputBytes',
+  errorCode: 'errorCode',
+  errorMessage: 'errorMessage',
+  durationMs: 'durationMs',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ToolUseScalarFieldEnum = (typeof ToolUseScalarFieldEnum)[keyof typeof ToolUseScalarFieldEnum]
+
+
 export const TTSJobScalarFieldEnum = {
   id: 'id',
   conversationId: 'conversationId',
@@ -1061,6 +1519,65 @@ export const UserStoreDocChunkScalarFieldEnum = {
 } as const
 
 export type UserStoreDocChunkScalarFieldEnum = (typeof UserStoreDocChunkScalarFieldEnum)[keyof typeof UserStoreDocChunkScalarFieldEnum]
+
+
+export const UserStoreToolScalarFieldEnum = {
+  id: 'id',
+  toolUseId: 'toolUseId',
+  query: 'query',
+  maxResults: 'maxResults',
+  filename: 'filename',
+  searchTerms: 'searchTerms',
+  semanticThreshold: 'semanticThreshold',
+  semanticCount: 'semanticCount',
+  fulltextCount: 'fulltextCount',
+  overlapCount: 'overlapCount',
+  jaccardSimilarity: 'jaccardSimilarity',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type UserStoreToolScalarFieldEnum = (typeof UserStoreToolScalarFieldEnum)[keyof typeof UserStoreToolScalarFieldEnum]
+
+
+export const UserStoreToolResultScalarFieldEnum = {
+  id: 'id',
+  userStoreToolId: 'userStoreToolId',
+  ordinal: 'ordinal',
+  strategy: 'strategy',
+  semanticScore: 'semanticScore',
+  semanticRank: 'semanticRank',
+  fulltextScore: 'fulltextScore',
+  fulltextRank: 'fulltextRank',
+  matchedTerms: 'matchedTerms',
+  matchedSpans: 'matchedSpans',
+  chunkId: 'chunkId',
+  docId: 'docId',
+  chunkProvenanceId: 'chunkProvenanceId',
+  provenanceId: 'provenanceId',
+  chunkIndex: 'chunkIndex',
+  content: 'content',
+  tokenCount: 'tokenCount',
+  startOffset: 'startOffset',
+  endOffset: 'endOffset',
+  pageStartOffset: 'pageStartOffset',
+  pageEndOffset: 'pageEndOffset',
+  hasImages: 'hasImages',
+  hasAnnots: 'hasAnnots',
+  embeddingModel: 'embeddingModel',
+  attachmentId: 'attachmentId',
+  conversationId: 'conversationId',
+  messageId: 'messageId',
+  filename: 'filename',
+  mimeType: 'mimeType',
+  docEmbeddingModel: 'docEmbeddingModel',
+  originatingModel: 'originatingModel',
+  originatingProvider: 'originatingProvider',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type UserStoreToolResultScalarFieldEnum = (typeof UserStoreToolResultScalarFieldEnum)[keyof typeof UserStoreToolResultScalarFieldEnum]
 
 
 export const VerificationScalarFieldEnum = {

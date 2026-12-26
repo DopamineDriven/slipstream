@@ -3,7 +3,7 @@ import type { DeepSeekSummarizerService } from "@/deepseek/summarizer.ts";
 import type { KimiSummarizerService } from "@/kimi/summarizer.ts";
 import type { MiniMaxSummarizerService } from "@/minimax/summarizer.ts";
 import type { PrismaConversationMemoryService } from "@/prisma/convo-memory-service.ts";
-import type { Voyage } from "@/voyage/types.ts";
+import type { Voyage } from "@slipstream/voyage";
 import type { ZaiSummarizerService } from "@/zai/summarizer.ts";
 import type { ReasoningEffort } from "openai/resources/shared.mjs";
 import type { $Enums } from "@slipstream/db/node/generated/client";

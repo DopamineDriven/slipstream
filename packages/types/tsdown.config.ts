@@ -32,6 +32,7 @@ export default defineConfig(
         "src/contract/ai-chat-events.ts",
         "src/contract/asset-events.ts",
         "src/contract/audio.ts",
+        "src/contract/chess.ts",
         "src/contract/cli-events.ts",
         "src/contract/conversation-list-events.ts",
         "src/contract/hydrate-attachments.ts",

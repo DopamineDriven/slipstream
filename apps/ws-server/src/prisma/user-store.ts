@@ -5,7 +5,7 @@ import type {
   CreateUserStoreParams,
   CreateUserStoreRT
 } from "@/prisma/types.ts";
-import type { Voyage } from "@/voyage/types.ts";
+import type { Voyage } from "@slipstream/voyage";
 import { PrismaSTTService } from "@/prisma/stt.ts";
 import type { PrismaDbService } from "@slipstream/db/factory";
 import type { $Enums } from "@slipstream/db/node/generated/client";

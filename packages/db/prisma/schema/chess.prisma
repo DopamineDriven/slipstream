@@ -1,0 +1,378 @@
+enum ChessMatchStatus {
+  QUEUED
+  IN_PROGRESS
+  PAUSED
+  FINISHED
+  STOPPED
+}
+
+enum ChessPausedReason {
+  USER_DRIVEN
+  SESSION_ENDED
+  ERROR
+}
+
+enum ChessColor {
+  WHITE
+  BLACK
+}
+
+enum ChessPlayerType {
+  USER
+  MODEL
+  ENGINE
+}
+
+enum ChessEngine {
+  STOCKFISH
+}
+
+enum ChessEnding {
+  CHECKMATE
+  STALEMATE
+  INSUFFICIENT_MATERIAL
+  FIVEFOLD_REPETITION
+  SEVENTY_FIVE_MOVES
+  RESIGNATION
+}
+
+enum ChessAttemptOutcome {
+  MOVE
+  RESIGN
+  NO_ACTION
+  MULTIPLE_ACTIONS
+  REJECTED
+  REFUSED
+  INTERRUPTED
+  CANCELLED
+}
+
+enum ChessRejection {
+  MALFORMED
+  ILLEGAL
+  GAME_OVER
+}
+
+enum ChessBlockType {
+  ENCRYPTED_THINKING
+  THINKING
+  TEXT
+  FUNCTION_CALLED
+  FUNCTION_OUTPUT
+}
+
+enum ChessAnalysisPurpose {
+  EVALUATION
+  HINT
+  POST_GAME
+}
+
+enum ChessMatchComposition {
+  MODEL_USER
+  MODEL_MODEL
+  MODEL_ENGINE
+  USER_ENGINE
+  /// future-proofing
+  USER_USER
+}
+
+model ChessMatchContext {
+  id         String   @id @default(cuid(2))
+  userId     String   @unique
+  /// The number of matches this owner has. A match is never deleted, so the count only
+  /// grows. The row is created with the owner's first match, at 1. A new match's ordinal
+  /// is the count before it is incremented, so the first match is ordinal 0 and the count
+  /// is always the last ordinal plus one. The increment and the match are one transaction.
+  matchCount Int
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  user    User         @relation("ChessMatchContextToUser", fields: [userId], references: [id], onDelete: Cascade)
+  matches ChessMatch[] @relation("ChessMatchToChessMatchContext")
+}
+
+model ChessMatch {
+  id             String                  @id @default(cuid(2))
+  userId         String
+  contextId      String
+  conversationId String?
+  ordinal        Int
+  status         ChessMatchStatus        @default(QUEUED)
+  composition    ChessMatchComposition
+  startId        Int
+  startFen       String
+  currentFen     String
+  /// Number of accepted half-moves. The initial position has ply 0.
+  ply            Int                     @default(0)
+  ending         ChessEnding?
+  winner         ChessColor?
+  pgn            String?
+  pausedReason   ChessPausedReason?
+  pausedAt       DateTime?
+  startedAt      DateTime?
+  endedAt        DateTime?
+  /// Soft delete. The row, its ordinal and the owner's matchCount all stay.
+  deletedAt      DateTime?
+  createdAt      DateTime                @default(now())
+  updatedAt      DateTime                @updatedAt
+  user           User                    @relation("ChessMatchToUser", fields: [userId], references: [id], onDelete: Cascade)
+  context        ChessMatchContext       @relation("ChessMatchToChessMatchContext", fields: [contextId], references: [id], onDelete: Cascade)
+  conversation   Conversation?           @relation("ChessMatchToConversation", fields: [conversationId], references: [id], onDelete: SetNull)
+  players        ChessMatchPlayer[]      @relation("ChessMatchPlayerToChessMatch")
+  turns          ChessTurn[]             @relation("ChessTurnToChessMatch")
+  analyses       ChessPositionAnalysis[] @relation("ChessPositionAnalysisToChessMatch")
+
+  @@unique([contextId, ordinal])
+  @@unique([userId, ordinal])
+  @@index([userId, status, ordinal])
+  @@index([userId, composition, ordinal])
+  @@index([conversationId, ordinal])
+  @@index([status, createdAt])
+}
+
+model ChessEngineConfig {
+  id            String                  @id @default(cuid(2))
+  engine        ChessEngine
+  engineVersion String
+  threads       Int
+  hashMb        Int
+  multiPv       Int                     @default(1)
+  uciChess960   Boolean                 @default(true)
+  uciShowWdl    Boolean                 @default(false)
+  syzygyEnabled Boolean                 @default(false)
+  /// Use either a skill level (including 0) or a target Elo. Leave both null for
+  /// full strength. Set UCI_LimitStrength from uciElo != null on worker reuse.
+  skillLevel    Int?
+  uciElo        Int?
+  maxDepth      Int?
+  maxNodes      BigInt?
+  /// Requested budget in fractional milliseconds before UCI serialization.
+  moveTimeMs    Float?
+  createdAt     DateTime                @default(now())
+  players       ChessMatchPlayer[]      @relation("ChessPlayerEngineConfig")
+  searches      ChessEngineSearch[]     @relation("ChessSearchEngineConfig")
+  analyses      ChessPositionAnalysis[] @relation("ChessAnalysisEngineConfig")
+
+  @@index([engine, engineVersion])
+}
+
+model ChessMatchPlayer {
+  id      String          @id @default(cuid(2))
+  matchId String
+  color   ChessColor
+  type    ChessPlayerType
+
+  // USER
+  userId       String?
+  hintsAllowed Boolean?
+
+  // MODEL
+  provider Provider?
+  model    String?
+  effort   String?
+
+  // ENGINE
+  difficulty     Int?
+  engineConfigId String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  match        ChessMatch         @relation("ChessMatchPlayerToChessMatch", fields: [matchId], references: [id], onDelete: Cascade)
+  user         User?              @relation("ChessMatchPlayerToUser", fields: [userId], references: [id], onDelete: NoAction)
+  engineConfig ChessEngineConfig? @relation("ChessPlayerEngineConfig", fields: [engineConfigId], references: [id], onDelete: Restrict)
+  turns        ChessTurn[]        @relation("ChessTurnToChessMatchPlayer")
+
+  @@unique([matchId, color])
+  @@index([userId, color, createdAt])
+  @@index([provider, model, color, createdAt])
+  @@index([provider, model, effort, createdAt])
+  @@index([engineConfigId, color, createdAt])
+}
+
+model ChessTurn {
+  id             String                 @id @default(cuid(2))
+  matchId        String
+  playerId       String
+  /// Zero-based place of this turn among the match's turns, in the order they were taken.
+  ordinal        Int
+  /// Zero-based index of the position BEFORE the move. Matches ChessPositionAnalysis.ply.
+  /// Equal to ordinal unless a move is ever taken back and the position played again.
+  ply            Int
+  color          ChessColor
+  fenBefore      String
+  fenAfter       String?
+  uci            String?
+  san            String?
+  /// Wall time including pauses.
+  elapsedMs      Float?
+  /// Time excluding explicit pauses, including deliberation and retries.
+  activeMs       Float?
+  hintUsedAt     DateTime?
+  /// Active time from the start of this turn to the first activation.
+  hintElapsedMs  Float?
+  hintUci        String?
+  hintSan        String?
+  hintDepth      Int?
+  /// Optional link to the exact analysis shown. A cached evaluation can serve as the hint.
+  hintAnalysisId String?
+  startedAt      DateTime               @default(now())
+  settledAt      DateTime?
+  createdAt      DateTime               @default(now())
+  updatedAt      DateTime               @updatedAt
+  match          ChessMatch             @relation("ChessTurnToChessMatch", fields: [matchId], references: [id], onDelete: Cascade)
+  player         ChessMatchPlayer       @relation("ChessTurnToChessMatchPlayer", fields: [playerId], references: [id], onDelete: Cascade)
+  attempts       ChessTurnAttempt[]     @relation("ChessTurnAttemptToChessTurn")
+  hintAnalysis   ChessPositionAnalysis? @relation("ChessTurnHintAnalysis", fields: [hintAnalysisId], references: [id], onDelete: SetNull)
+
+  @@unique([matchId, ordinal])
+  @@index([matchId, color, ordinal])
+  @@index([matchId, ply])
+  @@index([playerId, ordinal])
+  @@index([hintAnalysisId])
+}
+
+/// One user submission, one model attempt (possibly multiple rounds), or one engine search.
+model ChessTurnAttempt {
+  id              String               @id @default(cuid(2))
+  turnId          String
+  attempt         Int                  @default(0)
+  outcome         ChessAttemptOutcome?
+  rejection       ChessRejection?
+  reason          String?
+  submittedMove   String?
+  elapsedMs       Float?
+  inputTokens     Int?
+  outputTokens    Int?
+  reasoningTokens Int?
+  cachedTokens    Int?
+  totalTokens     Int?
+  startedAt       DateTime             @default(now())
+  settledAt       DateTime?
+  createdAt       DateTime             @default(now())
+  updatedAt       DateTime             @updatedAt
+  turn            ChessTurn            @relation("ChessTurnAttemptToChessTurn", fields: [turnId], references: [id], onDelete: Cascade)
+  rounds          ChessTurnRound[]     @relation("ChessTurnRoundToChessTurnAttempt")
+  blocks          ChessTurnBlock[]     @relation("ChessTurnBlockToChessTurnAttempt")
+  engineSearch    ChessEngineSearch?   @relation("ChessEngineSearchToChessTurnAttempt")
+  // toolUses ToolUse[] @relation("ToolUseToChessTurnAttempt")
+  @@unique([turnId, attempt])
+}
+
+model ChessTurnRound {
+  id              String           @id @default(cuid(2))
+  attemptId       String
+  round           Int
+  requestId       String?
+  containerId     String?
+  record          String?
+  elapsedMs       Float?
+  inputTokens     Int?
+  outputTokens    Int?
+  reasoningTokens Int?
+  cachedTokens    Int?
+  totalTokens     Int?
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+  attempt         ChessTurnAttempt @relation("ChessTurnRoundToChessTurnAttempt", fields: [attemptId], references: [id], onDelete: Cascade)
+  blocks          ChessTurnBlock[] @relation("ChessTurnBlockToChessTurnRound")
+
+  @@unique([attemptId, round])
+}
+
+model ChessTurnBlock {
+  id         String         @id @default(cuid(2))
+  attemptId  String
+  roundId    String
+  ordinal    Int
+  type       ChessBlockType
+  /// A plain string for THINKING, TEXT and ENCRYPTED_THINKING. For the two FUNCTION
+  /// types, a JSON-stringified object that always has `content: string`, plus fields
+  /// particular to the player's provider.
+  content    String
+  /// FUNCTION_CALLED and FUNCTION_OUTPUT only: the function's name, and the provider's
+  /// call id that pairs an output with its call.
+  name       String?
+  callId     String?
+  durationMs Float?
+  startedAt  DateTime?
+  endedAt    DateTime?
+  createdAt  DateTime       @default(now())
+  updatedAt  DateTime       @updatedAt
+
+  attempt   ChessTurnAttempt @relation("ChessTurnBlockToChessTurnAttempt", fields: [attemptId], references: [id], onDelete: Cascade)
+  turnRound ChessTurnRound   @relation("ChessTurnBlockToChessTurnRound", fields: [roundId], references: [id], onDelete: Cascade)
+
+  @@unique([attemptId, ordinal])
+  @@index([roundId])
+  @@index([attemptId, callId])
+}
+
+model ChessEngineSearch {
+  id              String            @id @default(cuid(2))
+  attemptId       String            @unique
+  engineConfigId  String
+  depth           Int?
+  selDepth        Int?
+  nodes           BigInt?
+  /// Measured or reported nodes per second. The underlying node count stays exact.
+  nodesPerSec     Float?
+  /// Hash table occupancy in parts per thousand (0–1000).
+  hashFull        Float?
+  tbHits          BigInt?
+  /// Signed centipawns, including fractional estimates. Positive favors White.
+  scoreCp         Float?
+  scoreMate       Int?
+  /// White-perspective WDL in parts per thousand. All null or a total of 1000.
+  wdlWin          Float?
+  wdlDraw         Float?
+  wdlLoss         Float?
+  /// The principal variation as UCI moves in play order, joined with `::`
+  /// (`e2e4::e7e5::g1f3`). Null when the search reported no line.
+  principalVarUci String?
+  elapsedMs       Float?
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+  engineConfig    ChessEngineConfig @relation("ChessSearchEngineConfig", fields: [engineConfigId], references: [id], onDelete: Restrict)
+  attempt         ChessTurnAttempt  @relation("ChessEngineSearchToChessTurnAttempt", fields: [attemptId], references: [id], onDelete: Cascade)
+
+  @@index([engineConfigId])
+}
+
+model ChessPositionAnalysis {
+  id              String               @id @default(cuid(2))
+  matchId         String
+  /// Position after this many accepted half-moves. Zero is startFen.
+  ply             Int
+  fen             String
+  purpose         ChessAnalysisPurpose
+  // The evaluator's own configuration can differ from the opponent's.
+  engineConfigId  String
+  depth           Int?
+  selDepth        Int?
+  nodes           BigInt?
+  elapsedMs       Float?
+  /// Signed centipawns, including fractional estimates. Positive favors White.
+  scoreCp         Float?
+  /// Signed mate distance in moves, positive for a White mating line.
+  scoreMate       Int?
+  /// White-perspective WDL in parts per thousand. All null or a total of 1000.
+  wdlWin          Float?
+  wdlDraw         Float?
+  wdlLoss         Float?
+  bestMoveUci     String?
+  bestMoveSan     String?
+  /// The principal variation as UCI moves in play order, joined with `::`
+  /// (`e2e4::e7e5::g1f3`). Null when the analysis reported no line.
+  principalVarUci String?
+  /// The same line in SAN, joined with `::` (`e4::e5::Nf3`), move for move with
+  /// principalVarUci. Null when the analysis reported no line.
+  principalVarSan String?
+  createdAt       DateTime             @default(now())
+  engineConfig    ChessEngineConfig    @relation("ChessAnalysisEngineConfig", fields: [engineConfigId], references: [id], onDelete: Restrict)
+  match           ChessMatch           @relation("ChessPositionAnalysisToChessMatch", fields: [matchId], references: [id], onDelete: Cascade)
+  hintTurns       ChessTurn[]          @relation("ChessTurnHintAnalysis")
+
+  @@index([matchId, ply, purpose])
+  @@index([engineConfigId, depth])
+}

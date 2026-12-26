@@ -1,0 +1,42 @@
+model TermOriginTool {
+  id            String   @id @default(cuid(2))
+  toolUseId     String   @unique
+  // input
+  term          String
+  caseSensitive Boolean  @default(true)
+  wholeWord     Boolean  @default(true)
+  /// max 3
+  maxResults    Int      @default(1)
+  // output
+  matchCount    Int?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  toolUse ToolUse                @relation(fields: [toolUseId], references: [id], onDelete: Cascade)
+  results TermOriginToolResult[] @relation("TermOriginToolResultToTermOriginTool")
+}
+
+/// One message the term was found in, as `findTermOrigin` returns it, earliest first.
+model TermOriginToolResult {
+  id               String     @id @default(cuid(2))
+  termOriginToolId String
+  /// Zero-based place among this call's results.
+  ordinal          Int
+  firstUsedAt      DateTime
+  senderType       SenderType
+  /// The user's name, or the model id.
+  speaker          String
+  model            String?
+  conversationId   String
+  messageOrdinal   Int
+  messageId        String?
+  messageText      String?
+  createdAt        DateTime   @default(now())
+  updatedAt        DateTime   @updatedAt
+
+  termOriginTool TermOriginTool @relation("TermOriginToolResultToTermOriginTool", fields: [termOriginToolId], references: [id], onDelete: Cascade)
+  message        Message?       @relation("TermOriginToolResultToMessage", fields: [messageId], references: [id], onDelete: SetNull)
+
+  @@unique([termOriginToolId, ordinal])
+  @@index([messageId])
+}

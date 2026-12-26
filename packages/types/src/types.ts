@@ -8,6 +8,16 @@ import type {
   AudioGenJob,
   AudioGenOutput,
   AudioRef,
+  ChessEngineConfig,
+  ChessEngineSearch,
+  ChessMatch,
+  ChessMatchContext,
+  ChessMatchPlayer,
+  ChessPositionAnalysis,
+  ChessTurn,
+  ChessTurnAttempt,
+  ChessTurnBlock,
+  ChessTurnRound,
   CliConfig,
   CliConversationActivity,
   Conversation,
@@ -60,6 +70,9 @@ export interface UserSingleton<T extends boolean = false> extends User {
   cliConfig?: CliConfigSingleton<T>;
   cliConversationActivity?: CliConversationActivitySingleton<T>[];
   dictationJobs?: DictationSingleton<T>[];
+  chessMatchContext?: ChessMatchContextSingleton<T>;
+  chessMatches?: ChessMatchSingleton<T>[];
+  chessMatchPlayers?: ChessMatchPlayerSingleton<T>[];
 }
 
 export interface AttachmentBlockSingleton<
@@ -386,10 +399,91 @@ export interface ConversationSingleton<
   conversationContextState?: ConversationMemoryContextSingleton<T>;
   cliConversationActivity?: CliConversationActivitySingleton<T>[];
   dictationJobs?: DictationSingleton<T>[];
+  chessMatches?: ChessMatchSingleton<T>[];
 }
 
 export interface ConversationSingletonOneOff<
   T extends boolean = false
 > extends ConversationSingleton<T> {
   apiKey?: string | null;
+}
+
+export interface ChessMatchContextSingleton<
+  T extends boolean = false
+> extends ChessMatchContext {
+  user?: UserSingleton<T>;
+  matches?: ChessMatchSingleton<T>[];
+}
+
+export interface ChessMatchSingleton<
+  T extends boolean = false
+> extends ChessMatch {
+  context?: ChessMatchContextSingleton<T>;
+  conversation?: ConversationSingleton<T>;
+  players?: ChessMatchPlayerSingleton<T>[];
+  analyses?: ChessPositionAnalysisSingleton<T>[];
+  turns?: ChessTurnSingleton<T>[];
+}
+
+export interface ChessEngineConfigSingleton<
+  T extends boolean = false
+> extends SerializeBigInt<ChessEngineConfig, T> {
+  players?: ChessMatchPlayerSingleton<T>[];
+  searches?: ChessEngineSearchSingleton<T>[];
+  analyses?: ChessPositionAnalysisSingleton<T>[];
+}
+
+export interface ChessPositionAnalysisSingleton<
+  T extends boolean = false
+> extends SerializeBigInt<ChessPositionAnalysis, T> {
+  engineConfig?: ChessEngineConfigSingleton<T>;
+  match?: ChessMatchSingleton<T>;
+  hintTurns?: ChessTurnSingleton<T>[];
+}
+
+export interface ChessEngineSearchSingleton<
+  T extends boolean = false
+> extends SerializeBigInt<ChessEngineSearch, T> {
+  engineConfig?: ChessEngineConfigSingleton<T>;
+  attempt?: ChessTurnAttemptSingleton<T>;
+}
+
+export interface ChessMatchPlayerSingleton<
+  T extends boolean = false
+> extends ChessMatchPlayer {
+  engineConfig?: ChessEngineConfigSingleton<T>;
+  match?: ChessMatchSingleton<T>;
+  turns?: ChessTurnSingleton<T>[];
+}
+
+export interface ChessTurnSingleton<
+  T extends boolean = false
+> extends ChessTurn {
+  match?: ChessMatchSingleton<T>;
+  player?: ChessMatchPlayerSingleton<T>;
+  attempts?: ChessTurnAttemptSingleton<T>[];
+  hintAnalysis?: ChessPositionAnalysisSingleton<T>;
+}
+
+export interface ChessTurnAttemptSingleton<
+  T extends boolean = false
+> extends ChessTurnAttempt {
+  turn?: ChessTurnSingleton<T>;
+  engineSearch?: ChessEngineSearchSingleton<T>;
+  blocks?: ChessTurnBlockSingleton<T>[];
+  rounds?: ChessTurnRoundSingleton<T>[];
+}
+
+export interface ChessTurnRoundSingleton<
+  T extends boolean = false
+> extends ChessTurnRound {
+  attempt?: ChessTurnAttemptSingleton<T>;
+  blocks?: ChessTurnBlockSingleton<T>[];
+}
+
+export interface ChessTurnBlockSingleton<
+  T extends boolean = false
+> extends ChessTurnBlock {
+  attempt?: ChessTurnAttemptSingleton<T>;
+  turnRound?: ChessTurnRoundSingleton<T>;
 }

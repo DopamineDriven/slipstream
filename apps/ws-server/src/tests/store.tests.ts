@@ -14,7 +14,7 @@ import { PrismaService } from "@/prisma/index.ts";
 import { SharpService } from "@/sharp/index.ts";
 import { UserStoreVectorService } from "@/store/vector-store.ts";
 import { UserStoreWorkupService } from "@/store/workup.ts";
-import { VoyageEmbeddingService } from "@/voyage/index.ts";
+import { VoyageEmbeddingService } from "@slipstream/voyage";
 import { AudioService } from "@d0paminedriven/audiodown";
 import { Fs } from "@d0paminedriven/fs";
 import { VideoService } from "@d0paminedriven/videodown";
@@ -206,11 +206,6 @@ after(async () => {
     } catch {
       // best-effort cleanup
     }
-  }
-  try {
-    await voyage.exitPython();
-  } catch {
-    // no-op: Python bridge may already be shut down
   }
   await db.p(false).$disconnect();
   await LoggerService.resetInstance();

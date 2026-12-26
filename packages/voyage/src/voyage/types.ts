@@ -1,6 +1,6 @@
-import type { Include } from "@/types/index.ts";
-
 export namespace Voyage {
+
+  export type Include<T, U extends T> = Exclude<T, Exclude<T, U>>;
   export type EndpointUnion =
     | "embeddings"
     | "contextualizedembeddings"
@@ -14,21 +14,7 @@ export namespace Voyage {
    */
   export type EmbeddingDims = 256 | 512 | 1024 | 2048;
   export type PromiseConditional<T> = Promise<T> | PromiseLike<T>;
-  export namespace PyBuiltIns {
-    export type Exec = <const V = unknown>(
-      script: string,
-      globals: object
-    ) => Promise<V>;
-    export type BuiltIns = Promise<{
-      tokenize_result: Promise<Tokenize.PyReturnedJson>;
-      raw_usage: Promise<CountUsage.Result>;
-      count_usage_result: Promise<string>;
-    }>;
-  }
-  export interface PyBuiltIns {
-    exec: PromiseConditional<PyBuiltIns.Exec>;
-    globals: Promise<() => PyBuiltIns.BuiltIns>;
-  }
+
   export type ModelUnion =
     | "rerank-1"
     | "rerank-2"
@@ -66,13 +52,13 @@ export namespace Voyage {
     | "voyage-multimodal-3";
 
   export namespace Tokenize {
+    export type Model = Contextual.Model | CountUsage.Model;
+
     export interface Result {
       counts: number[];
       total: number;
       model: ModelUnion;
     }
-
-    export type PyReturnedJson = string;
 
     export interface Error {
       error: string;
@@ -82,6 +68,28 @@ export namespace Voyage {
   }
 
   export namespace CountUsage {
+    export type Model = "voyage-multimodal-3.5";
+
+    export interface ClientConfig {
+      multimodal_image_pixels_min: number;
+      multimodal_image_pixels_max: number;
+      multimodal_image_to_tokens_ratio: number;
+      multimodal_video_pixels_min: number;
+      multimodal_video_pixels_max: number;
+      multimodal_video_to_tokens_ratio: number;
+    }
+
+    export interface Text {
+      t: string;
+    }
+
+    export interface Image {
+      w: number;
+      h: number;
+    }
+
+    export type Segment = Text | Image;
+
     export interface InputUsage {
       text_tokens: number;
       image_pixels: number;

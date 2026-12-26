@@ -82,6 +82,7 @@ export interface CredentialEntity {
   SAKANA_API_KEY?: string;
   SLIPSTREAM_LOGIN_URL?: string;
   SLIPSTREAM_WS_URL?: string;
+  HF_TOKEN?: string;
 }
 export type CredentialsResult<T extends "success" | "failure" = "success"> =
   T extends "success"

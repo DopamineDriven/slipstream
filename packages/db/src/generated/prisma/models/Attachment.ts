@@ -360,6 +360,7 @@ export type AttachmentWhereInput = {
   imageRefs?: Prisma.ImageRefListRelationFilter
   documentRefs?: Prisma.DocumentRefListRelationFilter
   keyframes?: Prisma.KeyframeListRelationFilter
+  citations?: Prisma.MessageCitationListRelationFilter
 }
 
 export type AttachmentOrderByWithRelationInput = {
@@ -407,6 +408,7 @@ export type AttachmentOrderByWithRelationInput = {
   imageRefs?: Prisma.ImageRefOrderByRelationAggregateInput
   documentRefs?: Prisma.DocumentRefOrderByRelationAggregateInput
   keyframes?: Prisma.KeyframeOrderByRelationAggregateInput
+  citations?: Prisma.MessageCitationOrderByRelationAggregateInput
 }
 
 export type AttachmentWhereUniqueInput = Prisma.AtLeast<{
@@ -459,6 +461,7 @@ export type AttachmentWhereUniqueInput = Prisma.AtLeast<{
   imageRefs?: Prisma.ImageRefListRelationFilter
   documentRefs?: Prisma.DocumentRefListRelationFilter
   keyframes?: Prisma.KeyframeListRelationFilter
+  citations?: Prisma.MessageCitationListRelationFilter
 }, "id" | "batchId_ordinal" | "seriesId_ordinal">
 
 export type AttachmentOrderByWithAggregationInput = {
@@ -554,6 +557,7 @@ export type AttachmentCreateInput = {
   imageRefs?: Prisma.ImageRefCreateNestedManyWithoutAttachmentInput
   documentRefs?: Prisma.DocumentRefCreateNestedManyWithoutAttachmentInput
   keyframes?: Prisma.KeyframeCreateNestedManyWithoutAttachmentInput
+  citations?: Prisma.MessageCitationCreateNestedManyWithoutAttachmentInput
 }
 
 export type AttachmentUncheckedCreateInput = {
@@ -595,6 +599,7 @@ export type AttachmentUncheckedCreateInput = {
   imageRefs?: Prisma.ImageRefUncheckedCreateNestedManyWithoutAttachmentInput
   documentRefs?: Prisma.DocumentRefUncheckedCreateNestedManyWithoutAttachmentInput
   keyframes?: Prisma.KeyframeUncheckedCreateNestedManyWithoutAttachmentInput
+  citations?: Prisma.MessageCitationUncheckedCreateNestedManyWithoutAttachmentInput
 }
 
 export type AttachmentUpdateInput = {
@@ -636,6 +641,7 @@ export type AttachmentUpdateInput = {
   imageRefs?: Prisma.ImageRefUpdateManyWithoutAttachmentNestedInput
   documentRefs?: Prisma.DocumentRefUpdateManyWithoutAttachmentNestedInput
   keyframes?: Prisma.KeyframeUpdateManyWithoutAttachmentNestedInput
+  citations?: Prisma.MessageCitationUpdateManyWithoutAttachmentNestedInput
 }
 
 export type AttachmentUncheckedUpdateInput = {
@@ -677,6 +683,7 @@ export type AttachmentUncheckedUpdateInput = {
   imageRefs?: Prisma.ImageRefUncheckedUpdateManyWithoutAttachmentNestedInput
   documentRefs?: Prisma.DocumentRefUncheckedUpdateManyWithoutAttachmentNestedInput
   keyframes?: Prisma.KeyframeUncheckedUpdateManyWithoutAttachmentNestedInput
+  citations?: Prisma.MessageCitationUncheckedUpdateManyWithoutAttachmentNestedInput
 }
 
 export type AttachmentCreateManyInput = {
@@ -1155,6 +1162,22 @@ export type AttachmentUpdateOneWithoutKeyframesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.AttachmentUpdateToOneWithWhereWithoutKeyframesInput, Prisma.AttachmentUpdateWithoutKeyframesInput>, Prisma.AttachmentUncheckedUpdateWithoutKeyframesInput>
 }
 
+export type AttachmentCreateNestedOneWithoutCitationsInput = {
+  create?: Prisma.XOR<Prisma.AttachmentCreateWithoutCitationsInput, Prisma.AttachmentUncheckedCreateWithoutCitationsInput>
+  connectOrCreate?: Prisma.AttachmentCreateOrConnectWithoutCitationsInput
+  connect?: Prisma.AttachmentWhereUniqueInput
+}
+
+export type AttachmentUpdateOneWithoutCitationsNestedInput = {
+  create?: Prisma.XOR<Prisma.AttachmentCreateWithoutCitationsInput, Prisma.AttachmentUncheckedCreateWithoutCitationsInput>
+  connectOrCreate?: Prisma.AttachmentCreateOrConnectWithoutCitationsInput
+  upsert?: Prisma.AttachmentUpsertWithoutCitationsInput
+  disconnect?: Prisma.AttachmentWhereInput | boolean
+  delete?: Prisma.AttachmentWhereInput | boolean
+  connect?: Prisma.AttachmentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AttachmentUpdateToOneWithWhereWithoutCitationsInput, Prisma.AttachmentUpdateWithoutCitationsInput>, Prisma.AttachmentUncheckedUpdateWithoutCitationsInput>
+}
+
 export type AttachmentCreateNestedManyWithoutMessageInput = {
   create?: Prisma.XOR<Prisma.AttachmentCreateWithoutMessageInput, Prisma.AttachmentUncheckedCreateWithoutMessageInput> | Prisma.AttachmentCreateWithoutMessageInput[] | Prisma.AttachmentUncheckedCreateWithoutMessageInput[]
   connectOrCreate?: Prisma.AttachmentCreateOrConnectWithoutMessageInput | Prisma.AttachmentCreateOrConnectWithoutMessageInput[]
@@ -1435,6 +1458,7 @@ export type AttachmentCreateWithoutAttBlocksInput = {
   imageRefs?: Prisma.ImageRefCreateNestedManyWithoutAttachmentInput
   documentRefs?: Prisma.DocumentRefCreateNestedManyWithoutAttachmentInput
   keyframes?: Prisma.KeyframeCreateNestedManyWithoutAttachmentInput
+  citations?: Prisma.MessageCitationCreateNestedManyWithoutAttachmentInput
 }
 
 export type AttachmentUncheckedCreateWithoutAttBlocksInput = {
@@ -1475,6 +1499,7 @@ export type AttachmentUncheckedCreateWithoutAttBlocksInput = {
   imageRefs?: Prisma.ImageRefUncheckedCreateNestedManyWithoutAttachmentInput
   documentRefs?: Prisma.DocumentRefUncheckedCreateNestedManyWithoutAttachmentInput
   keyframes?: Prisma.KeyframeUncheckedCreateNestedManyWithoutAttachmentInput
+  citations?: Prisma.MessageCitationUncheckedCreateNestedManyWithoutAttachmentInput
 }
 
 export type AttachmentCreateOrConnectWithoutAttBlocksInput = {
@@ -1531,6 +1556,7 @@ export type AttachmentUpdateWithoutAttBlocksInput = {
   imageRefs?: Prisma.ImageRefUpdateManyWithoutAttachmentNestedInput
   documentRefs?: Prisma.DocumentRefUpdateManyWithoutAttachmentNestedInput
   keyframes?: Prisma.KeyframeUpdateManyWithoutAttachmentNestedInput
+  citations?: Prisma.MessageCitationUpdateManyWithoutAttachmentNestedInput
 }
 
 export type AttachmentUncheckedUpdateWithoutAttBlocksInput = {
@@ -1571,6 +1597,7 @@ export type AttachmentUncheckedUpdateWithoutAttBlocksInput = {
   imageRefs?: Prisma.ImageRefUncheckedUpdateManyWithoutAttachmentNestedInput
   documentRefs?: Prisma.DocumentRefUncheckedUpdateManyWithoutAttachmentNestedInput
   keyframes?: Prisma.KeyframeUncheckedUpdateManyWithoutAttachmentNestedInput
+  citations?: Prisma.MessageCitationUncheckedUpdateManyWithoutAttachmentNestedInput
 }
 
 export type AttachmentCreateWithoutChildAttachmentsInput = {
@@ -1611,6 +1638,7 @@ export type AttachmentCreateWithoutChildAttachmentsInput = {
   imageRefs?: Prisma.ImageRefCreateNestedManyWithoutAttachmentInput
   documentRefs?: Prisma.DocumentRefCreateNestedManyWithoutAttachmentInput
   keyframes?: Prisma.KeyframeCreateNestedManyWithoutAttachmentInput
+  citations?: Prisma.MessageCitationCreateNestedManyWithoutAttachmentInput
 }
 
 export type AttachmentUncheckedCreateWithoutChildAttachmentsInput = {
@@ -1651,6 +1679,7 @@ export type AttachmentUncheckedCreateWithoutChildAttachmentsInput = {
   imageRefs?: Prisma.ImageRefUncheckedCreateNestedManyWithoutAttachmentInput
   documentRefs?: Prisma.DocumentRefUncheckedCreateNestedManyWithoutAttachmentInput
   keyframes?: Prisma.KeyframeUncheckedCreateNestedManyWithoutAttachmentInput
+  citations?: Prisma.MessageCitationUncheckedCreateNestedManyWithoutAttachmentInput
 }
 
 export type AttachmentCreateOrConnectWithoutChildAttachmentsInput = {
@@ -1696,6 +1725,7 @@ export type AttachmentCreateWithoutParentAttachmentInput = {
   imageRefs?: Prisma.ImageRefCreateNestedManyWithoutAttachmentInput
   documentRefs?: Prisma.DocumentRefCreateNestedManyWithoutAttachmentInput
   keyframes?: Prisma.KeyframeCreateNestedManyWithoutAttachmentInput
+  citations?: Prisma.MessageCitationCreateNestedManyWithoutAttachmentInput
 }
 
 export type AttachmentUncheckedCreateWithoutParentAttachmentInput = {
@@ -1736,6 +1766,7 @@ export type AttachmentUncheckedCreateWithoutParentAttachmentInput = {
   imageRefs?: Prisma.ImageRefUncheckedCreateNestedManyWithoutAttachmentInput
   documentRefs?: Prisma.DocumentRefUncheckedCreateNestedManyWithoutAttachmentInput
   keyframes?: Prisma.KeyframeUncheckedCreateNestedManyWithoutAttachmentInput
+  citations?: Prisma.MessageCitationUncheckedCreateNestedManyWithoutAttachmentInput
 }
 
 export type AttachmentCreateOrConnectWithoutParentAttachmentInput = {
@@ -1786,6 +1817,7 @@ export type AttachmentCreateWithoutDerivedAttachmentsInput = {
   imageRefs?: Prisma.ImageRefCreateNestedManyWithoutAttachmentInput
   documentRefs?: Prisma.DocumentRefCreateNestedManyWithoutAttachmentInput
   keyframes?: Prisma.KeyframeCreateNestedManyWithoutAttachmentInput
+  citations?: Prisma.MessageCitationCreateNestedManyWithoutAttachmentInput
 }
 
 export type AttachmentUncheckedCreateWithoutDerivedAttachmentsInput = {
@@ -1826,6 +1858,7 @@ export type AttachmentUncheckedCreateWithoutDerivedAttachmentsInput = {
   imageRefs?: Prisma.ImageRefUncheckedCreateNestedManyWithoutAttachmentInput
   documentRefs?: Prisma.DocumentRefUncheckedCreateNestedManyWithoutAttachmentInput
   keyframes?: Prisma.KeyframeUncheckedCreateNestedManyWithoutAttachmentInput
+  citations?: Prisma.MessageCitationUncheckedCreateNestedManyWithoutAttachmentInput
 }
 
 export type AttachmentCreateOrConnectWithoutDerivedAttachmentsInput = {
@@ -1871,6 +1904,7 @@ export type AttachmentCreateWithoutRootAttachmentInput = {
   imageRefs?: Prisma.ImageRefCreateNestedManyWithoutAttachmentInput
   documentRefs?: Prisma.DocumentRefCreateNestedManyWithoutAttachmentInput
   keyframes?: Prisma.KeyframeCreateNestedManyWithoutAttachmentInput
+  citations?: Prisma.MessageCitationCreateNestedManyWithoutAttachmentInput
 }
 
 export type AttachmentUncheckedCreateWithoutRootAttachmentInput = {
@@ -1911,6 +1945,7 @@ export type AttachmentUncheckedCreateWithoutRootAttachmentInput = {
   imageRefs?: Prisma.ImageRefUncheckedCreateNestedManyWithoutAttachmentInput
   documentRefs?: Prisma.DocumentRefUncheckedCreateNestedManyWithoutAttachmentInput
   keyframes?: Prisma.KeyframeUncheckedCreateNestedManyWithoutAttachmentInput
+  citations?: Prisma.MessageCitationUncheckedCreateNestedManyWithoutAttachmentInput
 }
 
 export type AttachmentCreateOrConnectWithoutRootAttachmentInput = {
@@ -1972,6 +2007,7 @@ export type AttachmentUpdateWithoutChildAttachmentsInput = {
   imageRefs?: Prisma.ImageRefUpdateManyWithoutAttachmentNestedInput
   documentRefs?: Prisma.DocumentRefUpdateManyWithoutAttachmentNestedInput
   keyframes?: Prisma.KeyframeUpdateManyWithoutAttachmentNestedInput
+  citations?: Prisma.MessageCitationUpdateManyWithoutAttachmentNestedInput
 }
 
 export type AttachmentUncheckedUpdateWithoutChildAttachmentsInput = {
@@ -2012,6 +2048,7 @@ export type AttachmentUncheckedUpdateWithoutChildAttachmentsInput = {
   imageRefs?: Prisma.ImageRefUncheckedUpdateManyWithoutAttachmentNestedInput
   documentRefs?: Prisma.DocumentRefUncheckedUpdateManyWithoutAttachmentNestedInput
   keyframes?: Prisma.KeyframeUncheckedUpdateManyWithoutAttachmentNestedInput
+  citations?: Prisma.MessageCitationUncheckedUpdateManyWithoutAttachmentNestedInput
 }
 
 export type AttachmentUpsertWithWhereUniqueWithoutParentAttachmentInput = {
@@ -2105,6 +2142,7 @@ export type AttachmentUpdateWithoutDerivedAttachmentsInput = {
   imageRefs?: Prisma.ImageRefUpdateManyWithoutAttachmentNestedInput
   documentRefs?: Prisma.DocumentRefUpdateManyWithoutAttachmentNestedInput
   keyframes?: Prisma.KeyframeUpdateManyWithoutAttachmentNestedInput
+  citations?: Prisma.MessageCitationUpdateManyWithoutAttachmentNestedInput
 }
 
 export type AttachmentUncheckedUpdateWithoutDerivedAttachmentsInput = {
@@ -2145,6 +2183,7 @@ export type AttachmentUncheckedUpdateWithoutDerivedAttachmentsInput = {
   imageRefs?: Prisma.ImageRefUncheckedUpdateManyWithoutAttachmentNestedInput
   documentRefs?: Prisma.DocumentRefUncheckedUpdateManyWithoutAttachmentNestedInput
   keyframes?: Prisma.KeyframeUncheckedUpdateManyWithoutAttachmentNestedInput
+  citations?: Prisma.MessageCitationUncheckedUpdateManyWithoutAttachmentNestedInput
 }
 
 export type AttachmentUpsertWithWhereUniqueWithoutRootAttachmentInput = {
@@ -2201,6 +2240,7 @@ export type AttachmentCreateWithoutAudioRefsInput = {
   imageRefs?: Prisma.ImageRefCreateNestedManyWithoutAttachmentInput
   documentRefs?: Prisma.DocumentRefCreateNestedManyWithoutAttachmentInput
   keyframes?: Prisma.KeyframeCreateNestedManyWithoutAttachmentInput
+  citations?: Prisma.MessageCitationCreateNestedManyWithoutAttachmentInput
 }
 
 export type AttachmentUncheckedCreateWithoutAudioRefsInput = {
@@ -2241,6 +2281,7 @@ export type AttachmentUncheckedCreateWithoutAudioRefsInput = {
   imageRefs?: Prisma.ImageRefUncheckedCreateNestedManyWithoutAttachmentInput
   documentRefs?: Prisma.DocumentRefUncheckedCreateNestedManyWithoutAttachmentInput
   keyframes?: Prisma.KeyframeUncheckedCreateNestedManyWithoutAttachmentInput
+  citations?: Prisma.MessageCitationUncheckedCreateNestedManyWithoutAttachmentInput
 }
 
 export type AttachmentCreateOrConnectWithoutAudioRefsInput = {
@@ -2297,6 +2338,7 @@ export type AttachmentUpdateWithoutAudioRefsInput = {
   imageRefs?: Prisma.ImageRefUpdateManyWithoutAttachmentNestedInput
   documentRefs?: Prisma.DocumentRefUpdateManyWithoutAttachmentNestedInput
   keyframes?: Prisma.KeyframeUpdateManyWithoutAttachmentNestedInput
+  citations?: Prisma.MessageCitationUpdateManyWithoutAttachmentNestedInput
 }
 
 export type AttachmentUncheckedUpdateWithoutAudioRefsInput = {
@@ -2337,6 +2379,7 @@ export type AttachmentUncheckedUpdateWithoutAudioRefsInput = {
   imageRefs?: Prisma.ImageRefUncheckedUpdateManyWithoutAttachmentNestedInput
   documentRefs?: Prisma.DocumentRefUncheckedUpdateManyWithoutAttachmentNestedInput
   keyframes?: Prisma.KeyframeUncheckedUpdateManyWithoutAttachmentNestedInput
+  citations?: Prisma.MessageCitationUncheckedUpdateManyWithoutAttachmentNestedInput
 }
 
 export type AttachmentCreateWithoutAudioGenOutputInput = {
@@ -2377,6 +2420,7 @@ export type AttachmentCreateWithoutAudioGenOutputInput = {
   imageRefs?: Prisma.ImageRefCreateNestedManyWithoutAttachmentInput
   documentRefs?: Prisma.DocumentRefCreateNestedManyWithoutAttachmentInput
   keyframes?: Prisma.KeyframeCreateNestedManyWithoutAttachmentInput
+  citations?: Prisma.MessageCitationCreateNestedManyWithoutAttachmentInput
 }
 
 export type AttachmentUncheckedCreateWithoutAudioGenOutputInput = {
@@ -2417,6 +2461,7 @@ export type AttachmentUncheckedCreateWithoutAudioGenOutputInput = {
   imageRefs?: Prisma.ImageRefUncheckedCreateNestedManyWithoutAttachmentInput
   documentRefs?: Prisma.DocumentRefUncheckedCreateNestedManyWithoutAttachmentInput
   keyframes?: Prisma.KeyframeUncheckedCreateNestedManyWithoutAttachmentInput
+  citations?: Prisma.MessageCitationUncheckedCreateNestedManyWithoutAttachmentInput
 }
 
 export type AttachmentCreateOrConnectWithoutAudioGenOutputInput = {
@@ -2473,6 +2518,7 @@ export type AttachmentUpdateWithoutAudioGenOutputInput = {
   imageRefs?: Prisma.ImageRefUpdateManyWithoutAttachmentNestedInput
   documentRefs?: Prisma.DocumentRefUpdateManyWithoutAttachmentNestedInput
   keyframes?: Prisma.KeyframeUpdateManyWithoutAttachmentNestedInput
+  citations?: Prisma.MessageCitationUpdateManyWithoutAttachmentNestedInput
 }
 
 export type AttachmentUncheckedUpdateWithoutAudioGenOutputInput = {
@@ -2513,6 +2559,7 @@ export type AttachmentUncheckedUpdateWithoutAudioGenOutputInput = {
   imageRefs?: Prisma.ImageRefUncheckedUpdateManyWithoutAttachmentNestedInput
   documentRefs?: Prisma.DocumentRefUncheckedUpdateManyWithoutAttachmentNestedInput
   keyframes?: Prisma.KeyframeUncheckedUpdateManyWithoutAttachmentNestedInput
+  citations?: Prisma.MessageCitationUncheckedUpdateManyWithoutAttachmentNestedInput
 }
 
 export type AttachmentCreateWithoutConversationInput = {
@@ -2553,6 +2600,7 @@ export type AttachmentCreateWithoutConversationInput = {
   imageRefs?: Prisma.ImageRefCreateNestedManyWithoutAttachmentInput
   documentRefs?: Prisma.DocumentRefCreateNestedManyWithoutAttachmentInput
   keyframes?: Prisma.KeyframeCreateNestedManyWithoutAttachmentInput
+  citations?: Prisma.MessageCitationCreateNestedManyWithoutAttachmentInput
 }
 
 export type AttachmentUncheckedCreateWithoutConversationInput = {
@@ -2593,6 +2641,7 @@ export type AttachmentUncheckedCreateWithoutConversationInput = {
   imageRefs?: Prisma.ImageRefUncheckedCreateNestedManyWithoutAttachmentInput
   documentRefs?: Prisma.DocumentRefUncheckedCreateNestedManyWithoutAttachmentInput
   keyframes?: Prisma.KeyframeUncheckedCreateNestedManyWithoutAttachmentInput
+  citations?: Prisma.MessageCitationUncheckedCreateNestedManyWithoutAttachmentInput
 }
 
 export type AttachmentCreateOrConnectWithoutConversationInput = {
@@ -2659,6 +2708,7 @@ export type AttachmentCreateWithoutDocumentRefsInput = {
   videoRefs?: Prisma.VideoRefCreateNestedManyWithoutAttachmentInput
   imageRefs?: Prisma.ImageRefCreateNestedManyWithoutAttachmentInput
   keyframes?: Prisma.KeyframeCreateNestedManyWithoutAttachmentInput
+  citations?: Prisma.MessageCitationCreateNestedManyWithoutAttachmentInput
 }
 
 export type AttachmentUncheckedCreateWithoutDocumentRefsInput = {
@@ -2699,6 +2749,7 @@ export type AttachmentUncheckedCreateWithoutDocumentRefsInput = {
   videoRefs?: Prisma.VideoRefUncheckedCreateNestedManyWithoutAttachmentInput
   imageRefs?: Prisma.ImageRefUncheckedCreateNestedManyWithoutAttachmentInput
   keyframes?: Prisma.KeyframeUncheckedCreateNestedManyWithoutAttachmentInput
+  citations?: Prisma.MessageCitationUncheckedCreateNestedManyWithoutAttachmentInput
 }
 
 export type AttachmentCreateOrConnectWithoutDocumentRefsInput = {
@@ -2755,6 +2806,7 @@ export type AttachmentUpdateWithoutDocumentRefsInput = {
   videoRefs?: Prisma.VideoRefUpdateManyWithoutAttachmentNestedInput
   imageRefs?: Prisma.ImageRefUpdateManyWithoutAttachmentNestedInput
   keyframes?: Prisma.KeyframeUpdateManyWithoutAttachmentNestedInput
+  citations?: Prisma.MessageCitationUpdateManyWithoutAttachmentNestedInput
 }
 
 export type AttachmentUncheckedUpdateWithoutDocumentRefsInput = {
@@ -2795,6 +2847,7 @@ export type AttachmentUncheckedUpdateWithoutDocumentRefsInput = {
   videoRefs?: Prisma.VideoRefUncheckedUpdateManyWithoutAttachmentNestedInput
   imageRefs?: Prisma.ImageRefUncheckedUpdateManyWithoutAttachmentNestedInput
   keyframes?: Prisma.KeyframeUncheckedUpdateManyWithoutAttachmentNestedInput
+  citations?: Prisma.MessageCitationUncheckedUpdateManyWithoutAttachmentNestedInput
 }
 
 export type AttachmentCreateWithoutImageRefsInput = {
@@ -2835,6 +2888,7 @@ export type AttachmentCreateWithoutImageRefsInput = {
   videoRefs?: Prisma.VideoRefCreateNestedManyWithoutAttachmentInput
   documentRefs?: Prisma.DocumentRefCreateNestedManyWithoutAttachmentInput
   keyframes?: Prisma.KeyframeCreateNestedManyWithoutAttachmentInput
+  citations?: Prisma.MessageCitationCreateNestedManyWithoutAttachmentInput
 }
 
 export type AttachmentUncheckedCreateWithoutImageRefsInput = {
@@ -2875,6 +2929,7 @@ export type AttachmentUncheckedCreateWithoutImageRefsInput = {
   videoRefs?: Prisma.VideoRefUncheckedCreateNestedManyWithoutAttachmentInput
   documentRefs?: Prisma.DocumentRefUncheckedCreateNestedManyWithoutAttachmentInput
   keyframes?: Prisma.KeyframeUncheckedCreateNestedManyWithoutAttachmentInput
+  citations?: Prisma.MessageCitationUncheckedCreateNestedManyWithoutAttachmentInput
 }
 
 export type AttachmentCreateOrConnectWithoutImageRefsInput = {
@@ -2931,6 +2986,7 @@ export type AttachmentUpdateWithoutImageRefsInput = {
   videoRefs?: Prisma.VideoRefUpdateManyWithoutAttachmentNestedInput
   documentRefs?: Prisma.DocumentRefUpdateManyWithoutAttachmentNestedInput
   keyframes?: Prisma.KeyframeUpdateManyWithoutAttachmentNestedInput
+  citations?: Prisma.MessageCitationUpdateManyWithoutAttachmentNestedInput
 }
 
 export type AttachmentUncheckedUpdateWithoutImageRefsInput = {
@@ -2971,6 +3027,7 @@ export type AttachmentUncheckedUpdateWithoutImageRefsInput = {
   videoRefs?: Prisma.VideoRefUncheckedUpdateManyWithoutAttachmentNestedInput
   documentRefs?: Prisma.DocumentRefUncheckedUpdateManyWithoutAttachmentNestedInput
   keyframes?: Prisma.KeyframeUncheckedUpdateManyWithoutAttachmentNestedInput
+  citations?: Prisma.MessageCitationUncheckedUpdateManyWithoutAttachmentNestedInput
 }
 
 export type AttachmentCreateWithoutImageGenOutputInput = {
@@ -3011,6 +3068,7 @@ export type AttachmentCreateWithoutImageGenOutputInput = {
   imageRefs?: Prisma.ImageRefCreateNestedManyWithoutAttachmentInput
   documentRefs?: Prisma.DocumentRefCreateNestedManyWithoutAttachmentInput
   keyframes?: Prisma.KeyframeCreateNestedManyWithoutAttachmentInput
+  citations?: Prisma.MessageCitationCreateNestedManyWithoutAttachmentInput
 }
 
 export type AttachmentUncheckedCreateWithoutImageGenOutputInput = {
@@ -3051,6 +3109,7 @@ export type AttachmentUncheckedCreateWithoutImageGenOutputInput = {
   imageRefs?: Prisma.ImageRefUncheckedCreateNestedManyWithoutAttachmentInput
   documentRefs?: Prisma.DocumentRefUncheckedCreateNestedManyWithoutAttachmentInput
   keyframes?: Prisma.KeyframeUncheckedCreateNestedManyWithoutAttachmentInput
+  citations?: Prisma.MessageCitationUncheckedCreateNestedManyWithoutAttachmentInput
 }
 
 export type AttachmentCreateOrConnectWithoutImageGenOutputInput = {
@@ -3107,6 +3166,7 @@ export type AttachmentUpdateWithoutImageGenOutputInput = {
   imageRefs?: Prisma.ImageRefUpdateManyWithoutAttachmentNestedInput
   documentRefs?: Prisma.DocumentRefUpdateManyWithoutAttachmentNestedInput
   keyframes?: Prisma.KeyframeUpdateManyWithoutAttachmentNestedInput
+  citations?: Prisma.MessageCitationUpdateManyWithoutAttachmentNestedInput
 }
 
 export type AttachmentUncheckedUpdateWithoutImageGenOutputInput = {
@@ -3147,6 +3207,7 @@ export type AttachmentUncheckedUpdateWithoutImageGenOutputInput = {
   imageRefs?: Prisma.ImageRefUncheckedUpdateManyWithoutAttachmentNestedInput
   documentRefs?: Prisma.DocumentRefUncheckedUpdateManyWithoutAttachmentNestedInput
   keyframes?: Prisma.KeyframeUncheckedUpdateManyWithoutAttachmentNestedInput
+  citations?: Prisma.MessageCitationUncheckedUpdateManyWithoutAttachmentNestedInput
 }
 
 export type AttachmentCreateWithoutInlineImageGenOutputInput = {
@@ -3187,6 +3248,7 @@ export type AttachmentCreateWithoutInlineImageGenOutputInput = {
   imageRefs?: Prisma.ImageRefCreateNestedManyWithoutAttachmentInput
   documentRefs?: Prisma.DocumentRefCreateNestedManyWithoutAttachmentInput
   keyframes?: Prisma.KeyframeCreateNestedManyWithoutAttachmentInput
+  citations?: Prisma.MessageCitationCreateNestedManyWithoutAttachmentInput
 }
 
 export type AttachmentUncheckedCreateWithoutInlineImageGenOutputInput = {
@@ -3227,6 +3289,7 @@ export type AttachmentUncheckedCreateWithoutInlineImageGenOutputInput = {
   imageRefs?: Prisma.ImageRefUncheckedCreateNestedManyWithoutAttachmentInput
   documentRefs?: Prisma.DocumentRefUncheckedCreateNestedManyWithoutAttachmentInput
   keyframes?: Prisma.KeyframeUncheckedCreateNestedManyWithoutAttachmentInput
+  citations?: Prisma.MessageCitationUncheckedCreateNestedManyWithoutAttachmentInput
 }
 
 export type AttachmentCreateOrConnectWithoutInlineImageGenOutputInput = {
@@ -3283,6 +3346,7 @@ export type AttachmentUpdateWithoutInlineImageGenOutputInput = {
   imageRefs?: Prisma.ImageRefUpdateManyWithoutAttachmentNestedInput
   documentRefs?: Prisma.DocumentRefUpdateManyWithoutAttachmentNestedInput
   keyframes?: Prisma.KeyframeUpdateManyWithoutAttachmentNestedInput
+  citations?: Prisma.MessageCitationUpdateManyWithoutAttachmentNestedInput
 }
 
 export type AttachmentUncheckedUpdateWithoutInlineImageGenOutputInput = {
@@ -3323,6 +3387,7 @@ export type AttachmentUncheckedUpdateWithoutInlineImageGenOutputInput = {
   imageRefs?: Prisma.ImageRefUncheckedUpdateManyWithoutAttachmentNestedInput
   documentRefs?: Prisma.DocumentRefUncheckedUpdateManyWithoutAttachmentNestedInput
   keyframes?: Prisma.KeyframeUncheckedUpdateManyWithoutAttachmentNestedInput
+  citations?: Prisma.MessageCitationUncheckedUpdateManyWithoutAttachmentNestedInput
 }
 
 export type AttachmentCreateWithoutKeyframesInput = {
@@ -3363,6 +3428,7 @@ export type AttachmentCreateWithoutKeyframesInput = {
   videoRefs?: Prisma.VideoRefCreateNestedManyWithoutAttachmentInput
   imageRefs?: Prisma.ImageRefCreateNestedManyWithoutAttachmentInput
   documentRefs?: Prisma.DocumentRefCreateNestedManyWithoutAttachmentInput
+  citations?: Prisma.MessageCitationCreateNestedManyWithoutAttachmentInput
 }
 
 export type AttachmentUncheckedCreateWithoutKeyframesInput = {
@@ -3403,6 +3469,7 @@ export type AttachmentUncheckedCreateWithoutKeyframesInput = {
   videoRefs?: Prisma.VideoRefUncheckedCreateNestedManyWithoutAttachmentInput
   imageRefs?: Prisma.ImageRefUncheckedCreateNestedManyWithoutAttachmentInput
   documentRefs?: Prisma.DocumentRefUncheckedCreateNestedManyWithoutAttachmentInput
+  citations?: Prisma.MessageCitationUncheckedCreateNestedManyWithoutAttachmentInput
 }
 
 export type AttachmentCreateOrConnectWithoutKeyframesInput = {
@@ -3459,6 +3526,7 @@ export type AttachmentUpdateWithoutKeyframesInput = {
   videoRefs?: Prisma.VideoRefUpdateManyWithoutAttachmentNestedInput
   imageRefs?: Prisma.ImageRefUpdateManyWithoutAttachmentNestedInput
   documentRefs?: Prisma.DocumentRefUpdateManyWithoutAttachmentNestedInput
+  citations?: Prisma.MessageCitationUpdateManyWithoutAttachmentNestedInput
 }
 
 export type AttachmentUncheckedUpdateWithoutKeyframesInput = {
@@ -3499,6 +3567,187 @@ export type AttachmentUncheckedUpdateWithoutKeyframesInput = {
   videoRefs?: Prisma.VideoRefUncheckedUpdateManyWithoutAttachmentNestedInput
   imageRefs?: Prisma.ImageRefUncheckedUpdateManyWithoutAttachmentNestedInput
   documentRefs?: Prisma.DocumentRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  citations?: Prisma.MessageCitationUncheckedUpdateManyWithoutAttachmentNestedInput
+}
+
+export type AttachmentCreateWithoutCitationsInput = {
+  id?: string
+  ordinal?: number
+  draftId?: string | null
+  batchId?: string | null
+  generationGroupId?: string | null
+  seriesId?: string | null
+  origin?: $Enums.AssetOrigin
+  status?: $Enums.AssetStatus
+  uploadMethod?: $Enums.UploadMethod
+  assetType?: $Enums.AssetType
+  compatStatus?: $Enums.CompatStatus | null
+  allBlocksDeletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  parentAttachment?: Prisma.AttachmentCreateNestedOneWithoutChildAttachmentsInput
+  childAttachments?: Prisma.AttachmentCreateNestedManyWithoutParentAttachmentInput
+  rootAttachment?: Prisma.AttachmentCreateNestedOneWithoutDerivedAttachmentsInput
+  derivedAttachments?: Prisma.AttachmentCreateNestedManyWithoutRootAttachmentInput
+  videoTrim?: Prisma.VideoTrimCreateNestedOneWithoutAttachmentInput
+  ttsJob?: Prisma.TTSJobCreateNestedOneWithoutAttachmentInput
+  conversation?: Prisma.ConversationCreateNestedOneWithoutAttachmentsInput
+  message?: Prisma.MessageCreateNestedOneWithoutAttachmentsInput
+  providerLinks?: Prisma.AttachmentProviderCreateNestedManyWithoutAttachmentInput
+  providerStoreDocs?: Prisma.ProviderStoreDocumentCreateNestedManyWithoutAttachmentInput
+  userStoreDoc?: Prisma.UserStoreDocCreateNestedOneWithoutAttachmentInput
+  user: Prisma.UserCreateNestedOneWithoutAttachmentsInput
+  imageGenOutput?: Prisma.ImageGenOutputCreateNestedOneWithoutAttachmentInput
+  audioGenOutput?: Prisma.AudioGenOutputCreateNestedOneWithoutAttachmentInput
+  videoGenOutput?: Prisma.VideoGenOutputCreateNestedOneWithoutAttachmentInput
+  messageBlock?: Prisma.MessageBlockCreateNestedOneWithoutAttachmentsInput
+  inlineImageGenOutput?: Prisma.InlineImageGenOutputCreateNestedOneWithoutAttachmentInput
+  poster?: Prisma.PosterCreateNestedOneWithoutAttachmentInput
+  attBlocks?: Prisma.AttachmentBlockCreateNestedManyWithoutAttachmentInput
+  audioRefs?: Prisma.AudioRefCreateNestedManyWithoutAttachmentInput
+  videoRefs?: Prisma.VideoRefCreateNestedManyWithoutAttachmentInput
+  imageRefs?: Prisma.ImageRefCreateNestedManyWithoutAttachmentInput
+  documentRefs?: Prisma.DocumentRefCreateNestedManyWithoutAttachmentInput
+  keyframes?: Prisma.KeyframeCreateNestedManyWithoutAttachmentInput
+}
+
+export type AttachmentUncheckedCreateWithoutCitationsInput = {
+  id?: string
+  ordinal?: number
+  conversationId?: string | null
+  draftId?: string | null
+  batchId?: string | null
+  generationGroupId?: string | null
+  seriesId?: string | null
+  userId: string
+  messageId?: string | null
+  origin?: $Enums.AssetOrigin
+  status?: $Enums.AssetStatus
+  uploadMethod?: $Enums.UploadMethod
+  assetType?: $Enums.AssetType
+  compatStatus?: $Enums.CompatStatus | null
+  allBlocksDeletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  messageBlockId?: string | null
+  parentAttachmentId?: string | null
+  rootAttachmentId?: string | null
+  childAttachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutParentAttachmentInput
+  derivedAttachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutRootAttachmentInput
+  videoTrim?: Prisma.VideoTrimUncheckedCreateNestedOneWithoutAttachmentInput
+  ttsJob?: Prisma.TTSJobUncheckedCreateNestedOneWithoutAttachmentInput
+  providerLinks?: Prisma.AttachmentProviderUncheckedCreateNestedManyWithoutAttachmentInput
+  providerStoreDocs?: Prisma.ProviderStoreDocumentUncheckedCreateNestedManyWithoutAttachmentInput
+  userStoreDoc?: Prisma.UserStoreDocUncheckedCreateNestedOneWithoutAttachmentInput
+  imageGenOutput?: Prisma.ImageGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  audioGenOutput?: Prisma.AudioGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  videoGenOutput?: Prisma.VideoGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  inlineImageGenOutput?: Prisma.InlineImageGenOutputUncheckedCreateNestedOneWithoutAttachmentInput
+  poster?: Prisma.PosterUncheckedCreateNestedOneWithoutAttachmentInput
+  attBlocks?: Prisma.AttachmentBlockUncheckedCreateNestedManyWithoutAttachmentInput
+  audioRefs?: Prisma.AudioRefUncheckedCreateNestedManyWithoutAttachmentInput
+  videoRefs?: Prisma.VideoRefUncheckedCreateNestedManyWithoutAttachmentInput
+  imageRefs?: Prisma.ImageRefUncheckedCreateNestedManyWithoutAttachmentInput
+  documentRefs?: Prisma.DocumentRefUncheckedCreateNestedManyWithoutAttachmentInput
+  keyframes?: Prisma.KeyframeUncheckedCreateNestedManyWithoutAttachmentInput
+}
+
+export type AttachmentCreateOrConnectWithoutCitationsInput = {
+  where: Prisma.AttachmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.AttachmentCreateWithoutCitationsInput, Prisma.AttachmentUncheckedCreateWithoutCitationsInput>
+}
+
+export type AttachmentUpsertWithoutCitationsInput = {
+  update: Prisma.XOR<Prisma.AttachmentUpdateWithoutCitationsInput, Prisma.AttachmentUncheckedUpdateWithoutCitationsInput>
+  create: Prisma.XOR<Prisma.AttachmentCreateWithoutCitationsInput, Prisma.AttachmentUncheckedCreateWithoutCitationsInput>
+  where?: Prisma.AttachmentWhereInput
+}
+
+export type AttachmentUpdateToOneWithWhereWithoutCitationsInput = {
+  where?: Prisma.AttachmentWhereInput
+  data: Prisma.XOR<Prisma.AttachmentUpdateWithoutCitationsInput, Prisma.AttachmentUncheckedUpdateWithoutCitationsInput>
+}
+
+export type AttachmentUpdateWithoutCitationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
+  draftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  generationGroupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seriesId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  origin?: Prisma.EnumAssetOriginFieldUpdateOperationsInput | $Enums.AssetOrigin
+  status?: Prisma.EnumAssetStatusFieldUpdateOperationsInput | $Enums.AssetStatus
+  uploadMethod?: Prisma.EnumUploadMethodFieldUpdateOperationsInput | $Enums.UploadMethod
+  assetType?: Prisma.EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
+  compatStatus?: Prisma.NullableEnumCompatStatusFieldUpdateOperationsInput | $Enums.CompatStatus | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  parentAttachment?: Prisma.AttachmentUpdateOneWithoutChildAttachmentsNestedInput
+  childAttachments?: Prisma.AttachmentUpdateManyWithoutParentAttachmentNestedInput
+  rootAttachment?: Prisma.AttachmentUpdateOneWithoutDerivedAttachmentsNestedInput
+  derivedAttachments?: Prisma.AttachmentUpdateManyWithoutRootAttachmentNestedInput
+  videoTrim?: Prisma.VideoTrimUpdateOneWithoutAttachmentNestedInput
+  ttsJob?: Prisma.TTSJobUpdateOneWithoutAttachmentNestedInput
+  conversation?: Prisma.ConversationUpdateOneWithoutAttachmentsNestedInput
+  message?: Prisma.MessageUpdateOneWithoutAttachmentsNestedInput
+  providerLinks?: Prisma.AttachmentProviderUpdateManyWithoutAttachmentNestedInput
+  providerStoreDocs?: Prisma.ProviderStoreDocumentUpdateManyWithoutAttachmentNestedInput
+  userStoreDoc?: Prisma.UserStoreDocUpdateOneWithoutAttachmentNestedInput
+  user?: Prisma.UserUpdateOneRequiredWithoutAttachmentsNestedInput
+  imageGenOutput?: Prisma.ImageGenOutputUpdateOneWithoutAttachmentNestedInput
+  audioGenOutput?: Prisma.AudioGenOutputUpdateOneWithoutAttachmentNestedInput
+  videoGenOutput?: Prisma.VideoGenOutputUpdateOneWithoutAttachmentNestedInput
+  messageBlock?: Prisma.MessageBlockUpdateOneWithoutAttachmentsNestedInput
+  inlineImageGenOutput?: Prisma.InlineImageGenOutputUpdateOneWithoutAttachmentNestedInput
+  poster?: Prisma.PosterUpdateOneWithoutAttachmentNestedInput
+  attBlocks?: Prisma.AttachmentBlockUpdateManyWithoutAttachmentNestedInput
+  audioRefs?: Prisma.AudioRefUpdateManyWithoutAttachmentNestedInput
+  videoRefs?: Prisma.VideoRefUpdateManyWithoutAttachmentNestedInput
+  imageRefs?: Prisma.ImageRefUpdateManyWithoutAttachmentNestedInput
+  documentRefs?: Prisma.DocumentRefUpdateManyWithoutAttachmentNestedInput
+  keyframes?: Prisma.KeyframeUpdateManyWithoutAttachmentNestedInput
+}
+
+export type AttachmentUncheckedUpdateWithoutCitationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
+  conversationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  draftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  generationGroupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seriesId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  messageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  origin?: Prisma.EnumAssetOriginFieldUpdateOperationsInput | $Enums.AssetOrigin
+  status?: Prisma.EnumAssetStatusFieldUpdateOperationsInput | $Enums.AssetStatus
+  uploadMethod?: Prisma.EnumUploadMethodFieldUpdateOperationsInput | $Enums.UploadMethod
+  assetType?: Prisma.EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
+  compatStatus?: Prisma.NullableEnumCompatStatusFieldUpdateOperationsInput | $Enums.CompatStatus | null
+  allBlocksDeletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  messageBlockId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentAttachmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rootAttachmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  childAttachments?: Prisma.AttachmentUncheckedUpdateManyWithoutParentAttachmentNestedInput
+  derivedAttachments?: Prisma.AttachmentUncheckedUpdateManyWithoutRootAttachmentNestedInput
+  videoTrim?: Prisma.VideoTrimUncheckedUpdateOneWithoutAttachmentNestedInput
+  ttsJob?: Prisma.TTSJobUncheckedUpdateOneWithoutAttachmentNestedInput
+  providerLinks?: Prisma.AttachmentProviderUncheckedUpdateManyWithoutAttachmentNestedInput
+  providerStoreDocs?: Prisma.ProviderStoreDocumentUncheckedUpdateManyWithoutAttachmentNestedInput
+  userStoreDoc?: Prisma.UserStoreDocUncheckedUpdateOneWithoutAttachmentNestedInput
+  imageGenOutput?: Prisma.ImageGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  audioGenOutput?: Prisma.AudioGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  videoGenOutput?: Prisma.VideoGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  inlineImageGenOutput?: Prisma.InlineImageGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput
+  poster?: Prisma.PosterUncheckedUpdateOneWithoutAttachmentNestedInput
+  attBlocks?: Prisma.AttachmentBlockUncheckedUpdateManyWithoutAttachmentNestedInput
+  audioRefs?: Prisma.AudioRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  videoRefs?: Prisma.VideoRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  imageRefs?: Prisma.ImageRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  documentRefs?: Prisma.DocumentRefUncheckedUpdateManyWithoutAttachmentNestedInput
+  keyframes?: Prisma.KeyframeUncheckedUpdateManyWithoutAttachmentNestedInput
 }
 
 export type AttachmentCreateWithoutMessageInput = {
@@ -3539,6 +3788,7 @@ export type AttachmentCreateWithoutMessageInput = {
   imageRefs?: Prisma.ImageRefCreateNestedManyWithoutAttachmentInput
   documentRefs?: Prisma.DocumentRefCreateNestedManyWithoutAttachmentInput
   keyframes?: Prisma.KeyframeCreateNestedManyWithoutAttachmentInput
+  citations?: Prisma.MessageCitationCreateNestedManyWithoutAttachmentInput
 }
 
 export type AttachmentUncheckedCreateWithoutMessageInput = {
@@ -3579,6 +3829,7 @@ export type AttachmentUncheckedCreateWithoutMessageInput = {
   imageRefs?: Prisma.ImageRefUncheckedCreateNestedManyWithoutAttachmentInput
   documentRefs?: Prisma.DocumentRefUncheckedCreateNestedManyWithoutAttachmentInput
   keyframes?: Prisma.KeyframeUncheckedCreateNestedManyWithoutAttachmentInput
+  citations?: Prisma.MessageCitationUncheckedCreateNestedManyWithoutAttachmentInput
 }
 
 export type AttachmentCreateOrConnectWithoutMessageInput = {
@@ -3645,6 +3896,7 @@ export type AttachmentCreateWithoutMessageBlockInput = {
   imageRefs?: Prisma.ImageRefCreateNestedManyWithoutAttachmentInput
   documentRefs?: Prisma.DocumentRefCreateNestedManyWithoutAttachmentInput
   keyframes?: Prisma.KeyframeCreateNestedManyWithoutAttachmentInput
+  citations?: Prisma.MessageCitationCreateNestedManyWithoutAttachmentInput
 }
 
 export type AttachmentUncheckedCreateWithoutMessageBlockInput = {
@@ -3685,6 +3937,7 @@ export type AttachmentUncheckedCreateWithoutMessageBlockInput = {
   imageRefs?: Prisma.ImageRefUncheckedCreateNestedManyWithoutAttachmentInput
   documentRefs?: Prisma.DocumentRefUncheckedCreateNestedManyWithoutAttachmentInput
   keyframes?: Prisma.KeyframeUncheckedCreateNestedManyWithoutAttachmentInput
+  citations?: Prisma.MessageCitationUncheckedCreateNestedManyWithoutAttachmentInput
 }
 
 export type AttachmentCreateOrConnectWithoutMessageBlockInput = {
@@ -3751,6 +4004,7 @@ export type AttachmentCreateWithoutPosterInput = {
   imageRefs?: Prisma.ImageRefCreateNestedManyWithoutAttachmentInput
   documentRefs?: Prisma.DocumentRefCreateNestedManyWithoutAttachmentInput
   keyframes?: Prisma.KeyframeCreateNestedManyWithoutAttachmentInput
+  citations?: Prisma.MessageCitationCreateNestedManyWithoutAttachmentInput
 }
 
 export type AttachmentUncheckedCreateWithoutPosterInput = {
@@ -3791,6 +4045,7 @@ export type AttachmentUncheckedCreateWithoutPosterInput = {
   imageRefs?: Prisma.ImageRefUncheckedCreateNestedManyWithoutAttachmentInput
   documentRefs?: Prisma.DocumentRefUncheckedCreateNestedManyWithoutAttachmentInput
   keyframes?: Prisma.KeyframeUncheckedCreateNestedManyWithoutAttachmentInput
+  citations?: Prisma.MessageCitationUncheckedCreateNestedManyWithoutAttachmentInput
 }
 
 export type AttachmentCreateOrConnectWithoutPosterInput = {
@@ -3847,6 +4102,7 @@ export type AttachmentUpdateWithoutPosterInput = {
   imageRefs?: Prisma.ImageRefUpdateManyWithoutAttachmentNestedInput
   documentRefs?: Prisma.DocumentRefUpdateManyWithoutAttachmentNestedInput
   keyframes?: Prisma.KeyframeUpdateManyWithoutAttachmentNestedInput
+  citations?: Prisma.MessageCitationUpdateManyWithoutAttachmentNestedInput
 }
 
 export type AttachmentUncheckedUpdateWithoutPosterInput = {
@@ -3887,6 +4143,7 @@ export type AttachmentUncheckedUpdateWithoutPosterInput = {
   imageRefs?: Prisma.ImageRefUncheckedUpdateManyWithoutAttachmentNestedInput
   documentRefs?: Prisma.DocumentRefUncheckedUpdateManyWithoutAttachmentNestedInput
   keyframes?: Prisma.KeyframeUncheckedUpdateManyWithoutAttachmentNestedInput
+  citations?: Prisma.MessageCitationUncheckedUpdateManyWithoutAttachmentNestedInput
 }
 
 export type AttachmentCreateWithoutProviderLinksInput = {
@@ -3927,6 +4184,7 @@ export type AttachmentCreateWithoutProviderLinksInput = {
   imageRefs?: Prisma.ImageRefCreateNestedManyWithoutAttachmentInput
   documentRefs?: Prisma.DocumentRefCreateNestedManyWithoutAttachmentInput
   keyframes?: Prisma.KeyframeCreateNestedManyWithoutAttachmentInput
+  citations?: Prisma.MessageCitationCreateNestedManyWithoutAttachmentInput
 }
 
 export type AttachmentUncheckedCreateWithoutProviderLinksInput = {
@@ -3967,6 +4225,7 @@ export type AttachmentUncheckedCreateWithoutProviderLinksInput = {
   imageRefs?: Prisma.ImageRefUncheckedCreateNestedManyWithoutAttachmentInput
   documentRefs?: Prisma.DocumentRefUncheckedCreateNestedManyWithoutAttachmentInput
   keyframes?: Prisma.KeyframeUncheckedCreateNestedManyWithoutAttachmentInput
+  citations?: Prisma.MessageCitationUncheckedCreateNestedManyWithoutAttachmentInput
 }
 
 export type AttachmentCreateOrConnectWithoutProviderLinksInput = {
@@ -4023,6 +4282,7 @@ export type AttachmentUpdateWithoutProviderLinksInput = {
   imageRefs?: Prisma.ImageRefUpdateManyWithoutAttachmentNestedInput
   documentRefs?: Prisma.DocumentRefUpdateManyWithoutAttachmentNestedInput
   keyframes?: Prisma.KeyframeUpdateManyWithoutAttachmentNestedInput
+  citations?: Prisma.MessageCitationUpdateManyWithoutAttachmentNestedInput
 }
 
 export type AttachmentUncheckedUpdateWithoutProviderLinksInput = {
@@ -4063,6 +4323,7 @@ export type AttachmentUncheckedUpdateWithoutProviderLinksInput = {
   imageRefs?: Prisma.ImageRefUncheckedUpdateManyWithoutAttachmentNestedInput
   documentRefs?: Prisma.DocumentRefUncheckedUpdateManyWithoutAttachmentNestedInput
   keyframes?: Prisma.KeyframeUncheckedUpdateManyWithoutAttachmentNestedInput
+  citations?: Prisma.MessageCitationUncheckedUpdateManyWithoutAttachmentNestedInput
 }
 
 export type AttachmentCreateWithoutProviderStoreDocsInput = {
@@ -4103,6 +4364,7 @@ export type AttachmentCreateWithoutProviderStoreDocsInput = {
   imageRefs?: Prisma.ImageRefCreateNestedManyWithoutAttachmentInput
   documentRefs?: Prisma.DocumentRefCreateNestedManyWithoutAttachmentInput
   keyframes?: Prisma.KeyframeCreateNestedManyWithoutAttachmentInput
+  citations?: Prisma.MessageCitationCreateNestedManyWithoutAttachmentInput
 }
 
 export type AttachmentUncheckedCreateWithoutProviderStoreDocsInput = {
@@ -4143,6 +4405,7 @@ export type AttachmentUncheckedCreateWithoutProviderStoreDocsInput = {
   imageRefs?: Prisma.ImageRefUncheckedCreateNestedManyWithoutAttachmentInput
   documentRefs?: Prisma.DocumentRefUncheckedCreateNestedManyWithoutAttachmentInput
   keyframes?: Prisma.KeyframeUncheckedCreateNestedManyWithoutAttachmentInput
+  citations?: Prisma.MessageCitationUncheckedCreateNestedManyWithoutAttachmentInput
 }
 
 export type AttachmentCreateOrConnectWithoutProviderStoreDocsInput = {
@@ -4199,6 +4462,7 @@ export type AttachmentUpdateWithoutProviderStoreDocsInput = {
   imageRefs?: Prisma.ImageRefUpdateManyWithoutAttachmentNestedInput
   documentRefs?: Prisma.DocumentRefUpdateManyWithoutAttachmentNestedInput
   keyframes?: Prisma.KeyframeUpdateManyWithoutAttachmentNestedInput
+  citations?: Prisma.MessageCitationUpdateManyWithoutAttachmentNestedInput
 }
 
 export type AttachmentUncheckedUpdateWithoutProviderStoreDocsInput = {
@@ -4239,6 +4503,7 @@ export type AttachmentUncheckedUpdateWithoutProviderStoreDocsInput = {
   imageRefs?: Prisma.ImageRefUncheckedUpdateManyWithoutAttachmentNestedInput
   documentRefs?: Prisma.DocumentRefUncheckedUpdateManyWithoutAttachmentNestedInput
   keyframes?: Prisma.KeyframeUncheckedUpdateManyWithoutAttachmentNestedInput
+  citations?: Prisma.MessageCitationUncheckedUpdateManyWithoutAttachmentNestedInput
 }
 
 export type AttachmentCreateWithoutUserInput = {
@@ -4279,6 +4544,7 @@ export type AttachmentCreateWithoutUserInput = {
   imageRefs?: Prisma.ImageRefCreateNestedManyWithoutAttachmentInput
   documentRefs?: Prisma.DocumentRefCreateNestedManyWithoutAttachmentInput
   keyframes?: Prisma.KeyframeCreateNestedManyWithoutAttachmentInput
+  citations?: Prisma.MessageCitationCreateNestedManyWithoutAttachmentInput
 }
 
 export type AttachmentUncheckedCreateWithoutUserInput = {
@@ -4319,6 +4585,7 @@ export type AttachmentUncheckedCreateWithoutUserInput = {
   imageRefs?: Prisma.ImageRefUncheckedCreateNestedManyWithoutAttachmentInput
   documentRefs?: Prisma.DocumentRefUncheckedCreateNestedManyWithoutAttachmentInput
   keyframes?: Prisma.KeyframeUncheckedCreateNestedManyWithoutAttachmentInput
+  citations?: Prisma.MessageCitationUncheckedCreateNestedManyWithoutAttachmentInput
 }
 
 export type AttachmentCreateOrConnectWithoutUserInput = {
@@ -4385,6 +4652,7 @@ export type AttachmentCreateWithoutTtsJobInput = {
   imageRefs?: Prisma.ImageRefCreateNestedManyWithoutAttachmentInput
   documentRefs?: Prisma.DocumentRefCreateNestedManyWithoutAttachmentInput
   keyframes?: Prisma.KeyframeCreateNestedManyWithoutAttachmentInput
+  citations?: Prisma.MessageCitationCreateNestedManyWithoutAttachmentInput
 }
 
 export type AttachmentUncheckedCreateWithoutTtsJobInput = {
@@ -4425,6 +4693,7 @@ export type AttachmentUncheckedCreateWithoutTtsJobInput = {
   imageRefs?: Prisma.ImageRefUncheckedCreateNestedManyWithoutAttachmentInput
   documentRefs?: Prisma.DocumentRefUncheckedCreateNestedManyWithoutAttachmentInput
   keyframes?: Prisma.KeyframeUncheckedCreateNestedManyWithoutAttachmentInput
+  citations?: Prisma.MessageCitationUncheckedCreateNestedManyWithoutAttachmentInput
 }
 
 export type AttachmentCreateOrConnectWithoutTtsJobInput = {
@@ -4481,6 +4750,7 @@ export type AttachmentUpdateWithoutTtsJobInput = {
   imageRefs?: Prisma.ImageRefUpdateManyWithoutAttachmentNestedInput
   documentRefs?: Prisma.DocumentRefUpdateManyWithoutAttachmentNestedInput
   keyframes?: Prisma.KeyframeUpdateManyWithoutAttachmentNestedInput
+  citations?: Prisma.MessageCitationUpdateManyWithoutAttachmentNestedInput
 }
 
 export type AttachmentUncheckedUpdateWithoutTtsJobInput = {
@@ -4521,6 +4791,7 @@ export type AttachmentUncheckedUpdateWithoutTtsJobInput = {
   imageRefs?: Prisma.ImageRefUncheckedUpdateManyWithoutAttachmentNestedInput
   documentRefs?: Prisma.DocumentRefUncheckedUpdateManyWithoutAttachmentNestedInput
   keyframes?: Prisma.KeyframeUncheckedUpdateManyWithoutAttachmentNestedInput
+  citations?: Prisma.MessageCitationUncheckedUpdateManyWithoutAttachmentNestedInput
 }
 
 export type AttachmentCreateWithoutUserStoreDocInput = {
@@ -4561,6 +4832,7 @@ export type AttachmentCreateWithoutUserStoreDocInput = {
   imageRefs?: Prisma.ImageRefCreateNestedManyWithoutAttachmentInput
   documentRefs?: Prisma.DocumentRefCreateNestedManyWithoutAttachmentInput
   keyframes?: Prisma.KeyframeCreateNestedManyWithoutAttachmentInput
+  citations?: Prisma.MessageCitationCreateNestedManyWithoutAttachmentInput
 }
 
 export type AttachmentUncheckedCreateWithoutUserStoreDocInput = {
@@ -4601,6 +4873,7 @@ export type AttachmentUncheckedCreateWithoutUserStoreDocInput = {
   imageRefs?: Prisma.ImageRefUncheckedCreateNestedManyWithoutAttachmentInput
   documentRefs?: Prisma.DocumentRefUncheckedCreateNestedManyWithoutAttachmentInput
   keyframes?: Prisma.KeyframeUncheckedCreateNestedManyWithoutAttachmentInput
+  citations?: Prisma.MessageCitationUncheckedCreateNestedManyWithoutAttachmentInput
 }
 
 export type AttachmentCreateOrConnectWithoutUserStoreDocInput = {
@@ -4657,6 +4930,7 @@ export type AttachmentUpdateWithoutUserStoreDocInput = {
   imageRefs?: Prisma.ImageRefUpdateManyWithoutAttachmentNestedInput
   documentRefs?: Prisma.DocumentRefUpdateManyWithoutAttachmentNestedInput
   keyframes?: Prisma.KeyframeUpdateManyWithoutAttachmentNestedInput
+  citations?: Prisma.MessageCitationUpdateManyWithoutAttachmentNestedInput
 }
 
 export type AttachmentUncheckedUpdateWithoutUserStoreDocInput = {
@@ -4697,6 +4971,7 @@ export type AttachmentUncheckedUpdateWithoutUserStoreDocInput = {
   imageRefs?: Prisma.ImageRefUncheckedUpdateManyWithoutAttachmentNestedInput
   documentRefs?: Prisma.DocumentRefUncheckedUpdateManyWithoutAttachmentNestedInput
   keyframes?: Prisma.KeyframeUncheckedUpdateManyWithoutAttachmentNestedInput
+  citations?: Prisma.MessageCitationUncheckedUpdateManyWithoutAttachmentNestedInput
 }
 
 export type AttachmentCreateWithoutVideoRefsInput = {
@@ -4737,6 +5012,7 @@ export type AttachmentCreateWithoutVideoRefsInput = {
   imageRefs?: Prisma.ImageRefCreateNestedManyWithoutAttachmentInput
   documentRefs?: Prisma.DocumentRefCreateNestedManyWithoutAttachmentInput
   keyframes?: Prisma.KeyframeCreateNestedManyWithoutAttachmentInput
+  citations?: Prisma.MessageCitationCreateNestedManyWithoutAttachmentInput
 }
 
 export type AttachmentUncheckedCreateWithoutVideoRefsInput = {
@@ -4777,6 +5053,7 @@ export type AttachmentUncheckedCreateWithoutVideoRefsInput = {
   imageRefs?: Prisma.ImageRefUncheckedCreateNestedManyWithoutAttachmentInput
   documentRefs?: Prisma.DocumentRefUncheckedCreateNestedManyWithoutAttachmentInput
   keyframes?: Prisma.KeyframeUncheckedCreateNestedManyWithoutAttachmentInput
+  citations?: Prisma.MessageCitationUncheckedCreateNestedManyWithoutAttachmentInput
 }
 
 export type AttachmentCreateOrConnectWithoutVideoRefsInput = {
@@ -4833,6 +5110,7 @@ export type AttachmentUpdateWithoutVideoRefsInput = {
   imageRefs?: Prisma.ImageRefUpdateManyWithoutAttachmentNestedInput
   documentRefs?: Prisma.DocumentRefUpdateManyWithoutAttachmentNestedInput
   keyframes?: Prisma.KeyframeUpdateManyWithoutAttachmentNestedInput
+  citations?: Prisma.MessageCitationUpdateManyWithoutAttachmentNestedInput
 }
 
 export type AttachmentUncheckedUpdateWithoutVideoRefsInput = {
@@ -4873,6 +5151,7 @@ export type AttachmentUncheckedUpdateWithoutVideoRefsInput = {
   imageRefs?: Prisma.ImageRefUncheckedUpdateManyWithoutAttachmentNestedInput
   documentRefs?: Prisma.DocumentRefUncheckedUpdateManyWithoutAttachmentNestedInput
   keyframes?: Prisma.KeyframeUncheckedUpdateManyWithoutAttachmentNestedInput
+  citations?: Prisma.MessageCitationUncheckedUpdateManyWithoutAttachmentNestedInput
 }
 
 export type AttachmentCreateWithoutVideoTrimInput = {
@@ -4913,6 +5192,7 @@ export type AttachmentCreateWithoutVideoTrimInput = {
   imageRefs?: Prisma.ImageRefCreateNestedManyWithoutAttachmentInput
   documentRefs?: Prisma.DocumentRefCreateNestedManyWithoutAttachmentInput
   keyframes?: Prisma.KeyframeCreateNestedManyWithoutAttachmentInput
+  citations?: Prisma.MessageCitationCreateNestedManyWithoutAttachmentInput
 }
 
 export type AttachmentUncheckedCreateWithoutVideoTrimInput = {
@@ -4953,6 +5233,7 @@ export type AttachmentUncheckedCreateWithoutVideoTrimInput = {
   imageRefs?: Prisma.ImageRefUncheckedCreateNestedManyWithoutAttachmentInput
   documentRefs?: Prisma.DocumentRefUncheckedCreateNestedManyWithoutAttachmentInput
   keyframes?: Prisma.KeyframeUncheckedCreateNestedManyWithoutAttachmentInput
+  citations?: Prisma.MessageCitationUncheckedCreateNestedManyWithoutAttachmentInput
 }
 
 export type AttachmentCreateOrConnectWithoutVideoTrimInput = {
@@ -5009,6 +5290,7 @@ export type AttachmentUpdateWithoutVideoTrimInput = {
   imageRefs?: Prisma.ImageRefUpdateManyWithoutAttachmentNestedInput
   documentRefs?: Prisma.DocumentRefUpdateManyWithoutAttachmentNestedInput
   keyframes?: Prisma.KeyframeUpdateManyWithoutAttachmentNestedInput
+  citations?: Prisma.MessageCitationUpdateManyWithoutAttachmentNestedInput
 }
 
 export type AttachmentUncheckedUpdateWithoutVideoTrimInput = {
@@ -5049,6 +5331,7 @@ export type AttachmentUncheckedUpdateWithoutVideoTrimInput = {
   imageRefs?: Prisma.ImageRefUncheckedUpdateManyWithoutAttachmentNestedInput
   documentRefs?: Prisma.DocumentRefUncheckedUpdateManyWithoutAttachmentNestedInput
   keyframes?: Prisma.KeyframeUncheckedUpdateManyWithoutAttachmentNestedInput
+  citations?: Prisma.MessageCitationUncheckedUpdateManyWithoutAttachmentNestedInput
 }
 
 export type AttachmentCreateWithoutVideoGenOutputInput = {
@@ -5089,6 +5372,7 @@ export type AttachmentCreateWithoutVideoGenOutputInput = {
   imageRefs?: Prisma.ImageRefCreateNestedManyWithoutAttachmentInput
   documentRefs?: Prisma.DocumentRefCreateNestedManyWithoutAttachmentInput
   keyframes?: Prisma.KeyframeCreateNestedManyWithoutAttachmentInput
+  citations?: Prisma.MessageCitationCreateNestedManyWithoutAttachmentInput
 }
 
 export type AttachmentUncheckedCreateWithoutVideoGenOutputInput = {
@@ -5129,6 +5413,7 @@ export type AttachmentUncheckedCreateWithoutVideoGenOutputInput = {
   imageRefs?: Prisma.ImageRefUncheckedCreateNestedManyWithoutAttachmentInput
   documentRefs?: Prisma.DocumentRefUncheckedCreateNestedManyWithoutAttachmentInput
   keyframes?: Prisma.KeyframeUncheckedCreateNestedManyWithoutAttachmentInput
+  citations?: Prisma.MessageCitationUncheckedCreateNestedManyWithoutAttachmentInput
 }
 
 export type AttachmentCreateOrConnectWithoutVideoGenOutputInput = {
@@ -5185,6 +5470,7 @@ export type AttachmentUpdateWithoutVideoGenOutputInput = {
   imageRefs?: Prisma.ImageRefUpdateManyWithoutAttachmentNestedInput
   documentRefs?: Prisma.DocumentRefUpdateManyWithoutAttachmentNestedInput
   keyframes?: Prisma.KeyframeUpdateManyWithoutAttachmentNestedInput
+  citations?: Prisma.MessageCitationUpdateManyWithoutAttachmentNestedInput
 }
 
 export type AttachmentUncheckedUpdateWithoutVideoGenOutputInput = {
@@ -5225,6 +5511,7 @@ export type AttachmentUncheckedUpdateWithoutVideoGenOutputInput = {
   imageRefs?: Prisma.ImageRefUncheckedUpdateManyWithoutAttachmentNestedInput
   documentRefs?: Prisma.DocumentRefUncheckedUpdateManyWithoutAttachmentNestedInput
   keyframes?: Prisma.KeyframeUncheckedUpdateManyWithoutAttachmentNestedInput
+  citations?: Prisma.MessageCitationUncheckedUpdateManyWithoutAttachmentNestedInput
 }
 
 export type AttachmentCreateManyParentAttachmentInput = {
@@ -5309,6 +5596,7 @@ export type AttachmentUpdateWithoutParentAttachmentInput = {
   imageRefs?: Prisma.ImageRefUpdateManyWithoutAttachmentNestedInput
   documentRefs?: Prisma.DocumentRefUpdateManyWithoutAttachmentNestedInput
   keyframes?: Prisma.KeyframeUpdateManyWithoutAttachmentNestedInput
+  citations?: Prisma.MessageCitationUpdateManyWithoutAttachmentNestedInput
 }
 
 export type AttachmentUncheckedUpdateWithoutParentAttachmentInput = {
@@ -5349,6 +5637,7 @@ export type AttachmentUncheckedUpdateWithoutParentAttachmentInput = {
   imageRefs?: Prisma.ImageRefUncheckedUpdateManyWithoutAttachmentNestedInput
   documentRefs?: Prisma.DocumentRefUncheckedUpdateManyWithoutAttachmentNestedInput
   keyframes?: Prisma.KeyframeUncheckedUpdateManyWithoutAttachmentNestedInput
+  citations?: Prisma.MessageCitationUncheckedUpdateManyWithoutAttachmentNestedInput
 }
 
 export type AttachmentUncheckedUpdateManyWithoutParentAttachmentInput = {
@@ -5411,6 +5700,7 @@ export type AttachmentUpdateWithoutRootAttachmentInput = {
   imageRefs?: Prisma.ImageRefUpdateManyWithoutAttachmentNestedInput
   documentRefs?: Prisma.DocumentRefUpdateManyWithoutAttachmentNestedInput
   keyframes?: Prisma.KeyframeUpdateManyWithoutAttachmentNestedInput
+  citations?: Prisma.MessageCitationUpdateManyWithoutAttachmentNestedInput
 }
 
 export type AttachmentUncheckedUpdateWithoutRootAttachmentInput = {
@@ -5451,6 +5741,7 @@ export type AttachmentUncheckedUpdateWithoutRootAttachmentInput = {
   imageRefs?: Prisma.ImageRefUncheckedUpdateManyWithoutAttachmentNestedInput
   documentRefs?: Prisma.DocumentRefUncheckedUpdateManyWithoutAttachmentNestedInput
   keyframes?: Prisma.KeyframeUncheckedUpdateManyWithoutAttachmentNestedInput
+  citations?: Prisma.MessageCitationUncheckedUpdateManyWithoutAttachmentNestedInput
 }
 
 export type AttachmentUncheckedUpdateManyWithoutRootAttachmentInput = {
@@ -5535,6 +5826,7 @@ export type AttachmentUpdateWithoutConversationInput = {
   imageRefs?: Prisma.ImageRefUpdateManyWithoutAttachmentNestedInput
   documentRefs?: Prisma.DocumentRefUpdateManyWithoutAttachmentNestedInput
   keyframes?: Prisma.KeyframeUpdateManyWithoutAttachmentNestedInput
+  citations?: Prisma.MessageCitationUpdateManyWithoutAttachmentNestedInput
 }
 
 export type AttachmentUncheckedUpdateWithoutConversationInput = {
@@ -5575,6 +5867,7 @@ export type AttachmentUncheckedUpdateWithoutConversationInput = {
   imageRefs?: Prisma.ImageRefUncheckedUpdateManyWithoutAttachmentNestedInput
   documentRefs?: Prisma.DocumentRefUncheckedUpdateManyWithoutAttachmentNestedInput
   keyframes?: Prisma.KeyframeUncheckedUpdateManyWithoutAttachmentNestedInput
+  citations?: Prisma.MessageCitationUncheckedUpdateManyWithoutAttachmentNestedInput
 }
 
 export type AttachmentUncheckedUpdateManyWithoutConversationInput = {
@@ -5659,6 +5952,7 @@ export type AttachmentUpdateWithoutMessageInput = {
   imageRefs?: Prisma.ImageRefUpdateManyWithoutAttachmentNestedInput
   documentRefs?: Prisma.DocumentRefUpdateManyWithoutAttachmentNestedInput
   keyframes?: Prisma.KeyframeUpdateManyWithoutAttachmentNestedInput
+  citations?: Prisma.MessageCitationUpdateManyWithoutAttachmentNestedInput
 }
 
 export type AttachmentUncheckedUpdateWithoutMessageInput = {
@@ -5699,6 +5993,7 @@ export type AttachmentUncheckedUpdateWithoutMessageInput = {
   imageRefs?: Prisma.ImageRefUncheckedUpdateManyWithoutAttachmentNestedInput
   documentRefs?: Prisma.DocumentRefUncheckedUpdateManyWithoutAttachmentNestedInput
   keyframes?: Prisma.KeyframeUncheckedUpdateManyWithoutAttachmentNestedInput
+  citations?: Prisma.MessageCitationUncheckedUpdateManyWithoutAttachmentNestedInput
 }
 
 export type AttachmentUncheckedUpdateManyWithoutMessageInput = {
@@ -5783,6 +6078,7 @@ export type AttachmentUpdateWithoutMessageBlockInput = {
   imageRefs?: Prisma.ImageRefUpdateManyWithoutAttachmentNestedInput
   documentRefs?: Prisma.DocumentRefUpdateManyWithoutAttachmentNestedInput
   keyframes?: Prisma.KeyframeUpdateManyWithoutAttachmentNestedInput
+  citations?: Prisma.MessageCitationUpdateManyWithoutAttachmentNestedInput
 }
 
 export type AttachmentUncheckedUpdateWithoutMessageBlockInput = {
@@ -5823,6 +6119,7 @@ export type AttachmentUncheckedUpdateWithoutMessageBlockInput = {
   imageRefs?: Prisma.ImageRefUncheckedUpdateManyWithoutAttachmentNestedInput
   documentRefs?: Prisma.DocumentRefUncheckedUpdateManyWithoutAttachmentNestedInput
   keyframes?: Prisma.KeyframeUncheckedUpdateManyWithoutAttachmentNestedInput
+  citations?: Prisma.MessageCitationUncheckedUpdateManyWithoutAttachmentNestedInput
 }
 
 export type AttachmentUncheckedUpdateManyWithoutMessageBlockInput = {
@@ -5907,6 +6204,7 @@ export type AttachmentUpdateWithoutUserInput = {
   imageRefs?: Prisma.ImageRefUpdateManyWithoutAttachmentNestedInput
   documentRefs?: Prisma.DocumentRefUpdateManyWithoutAttachmentNestedInput
   keyframes?: Prisma.KeyframeUpdateManyWithoutAttachmentNestedInput
+  citations?: Prisma.MessageCitationUpdateManyWithoutAttachmentNestedInput
 }
 
 export type AttachmentUncheckedUpdateWithoutUserInput = {
@@ -5947,6 +6245,7 @@ export type AttachmentUncheckedUpdateWithoutUserInput = {
   imageRefs?: Prisma.ImageRefUncheckedUpdateManyWithoutAttachmentNestedInput
   documentRefs?: Prisma.DocumentRefUncheckedUpdateManyWithoutAttachmentNestedInput
   keyframes?: Prisma.KeyframeUncheckedUpdateManyWithoutAttachmentNestedInput
+  citations?: Prisma.MessageCitationUncheckedUpdateManyWithoutAttachmentNestedInput
 }
 
 export type AttachmentUncheckedUpdateManyWithoutUserInput = {
@@ -5987,6 +6286,7 @@ export type AttachmentCountOutputType = {
   imageRefs: number
   documentRefs: number
   keyframes: number
+  citations: number
 }
 
 export type AttachmentCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -6000,6 +6300,7 @@ export type AttachmentCountOutputTypeSelect<ExtArgs extends runtime.Types.Extens
   imageRefs?: boolean | AttachmentCountOutputTypeCountImageRefsArgs
   documentRefs?: boolean | AttachmentCountOutputTypeCountDocumentRefsArgs
   keyframes?: boolean | AttachmentCountOutputTypeCountKeyframesArgs
+  citations?: boolean | AttachmentCountOutputTypeCountCitationsArgs
 }
 
 /**
@@ -6082,6 +6383,13 @@ export type AttachmentCountOutputTypeCountKeyframesArgs<ExtArgs extends runtime.
   where?: Prisma.KeyframeWhereInput
 }
 
+/**
+ * AttachmentCountOutputType without action
+ */
+export type AttachmentCountOutputTypeCountCitationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.MessageCitationWhereInput
+}
+
 
 export type AttachmentSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -6128,6 +6436,7 @@ export type AttachmentSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   imageRefs?: boolean | Prisma.Attachment$imageRefsArgs<ExtArgs>
   documentRefs?: boolean | Prisma.Attachment$documentRefsArgs<ExtArgs>
   keyframes?: boolean | Prisma.Attachment$keyframesArgs<ExtArgs>
+  citations?: boolean | Prisma.Attachment$citationsArgs<ExtArgs>
   _count?: boolean | Prisma.AttachmentCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["attachment"]>
 
@@ -6238,6 +6547,7 @@ export type AttachmentInclude<ExtArgs extends runtime.Types.Extensions.InternalA
   imageRefs?: boolean | Prisma.Attachment$imageRefsArgs<ExtArgs>
   documentRefs?: boolean | Prisma.Attachment$documentRefsArgs<ExtArgs>
   keyframes?: boolean | Prisma.Attachment$keyframesArgs<ExtArgs>
+  citations?: boolean | Prisma.Attachment$citationsArgs<ExtArgs>
   _count?: boolean | Prisma.AttachmentCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type AttachmentIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -6284,6 +6594,7 @@ export type $AttachmentPayload<ExtArgs extends runtime.Types.Extensions.Internal
     imageRefs: Prisma.$ImageRefPayload<ExtArgs>[]
     documentRefs: Prisma.$DocumentRefPayload<ExtArgs>[]
     keyframes: Prisma.$KeyframePayload<ExtArgs>[]
+    citations: Prisma.$MessageCitationPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -6739,6 +7050,7 @@ export interface Prisma__AttachmentClient<T, Null = never, ExtArgs extends runti
   imageRefs<T extends Prisma.Attachment$imageRefsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Attachment$imageRefsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ImageRefPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   documentRefs<T extends Prisma.Attachment$documentRefsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Attachment$documentRefsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DocumentRefPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   keyframes<T extends Prisma.Attachment$keyframesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Attachment$keyframesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$KeyframePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  citations<T extends Prisma.Attachment$citationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Attachment$citationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MessageCitationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -7682,6 +7994,30 @@ export type Attachment$keyframesArgs<ExtArgs extends runtime.Types.Extensions.In
   take?: number
   skip?: number
   distinct?: Prisma.KeyframeScalarFieldEnum | Prisma.KeyframeScalarFieldEnum[]
+}
+
+/**
+ * Attachment.citations
+ */
+export type Attachment$citationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the MessageCitation
+   */
+  select?: Prisma.MessageCitationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the MessageCitation
+   */
+  omit?: Prisma.MessageCitationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MessageCitationInclude<ExtArgs> | null
+  where?: Prisma.MessageCitationWhereInput
+  orderBy?: Prisma.MessageCitationOrderByWithRelationInput | Prisma.MessageCitationOrderByWithRelationInput[]
+  cursor?: Prisma.MessageCitationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.MessageCitationScalarFieldEnum | Prisma.MessageCitationScalarFieldEnum[]
 }
 
 /**

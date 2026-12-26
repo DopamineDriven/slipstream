@@ -1,6 +1,6 @@
 import type { PrismaUtilsService } from "@/prisma/utils.ts";
 import type { AiChatRequestType } from "@/types/index.ts";
-import type { Voyage } from "@/voyage/types.ts";
+import type { Voyage } from "@slipstream/voyage";
 import type { PrismaClient } from "@slipstream/db/factory";
 import type { $Enums, Prisma } from "@slipstream/db/node/generated/client";
 import type { AttachmentUncheckedCreateWithoutMessageInput } from "@slipstream/db/node/generated/models";

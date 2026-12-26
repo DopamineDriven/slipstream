@@ -1,0 +1,54 @@
+/// The provider's own citation type.
+enum MessageCitationKind {
+  URL_CITATION
+  WEB_SEARCH_RESULT_LOCATION
+  CHAR_LOCATION
+  PAGE_LOCATION
+  CONTENT_BLOCK_LOCATION
+  SEARCH_RESULT_LOCATION
+}
+
+/// One place a chat answer cited a source, as the provider reported it.
+model MessageCitation {
+  id                 String              @id @default(cuid(2))
+  messageId          String
+  /// The TEXT block the citation is in.
+  messageBlockId     String
+  /// The OUTPUT row of the tool use whose result it cites, when there was one and it is known.
+  toolUseId          String?
+  /// Zero-based place among the message's citations, in order of appearance.
+  ordinal            Int
+  kind               MessageCitationKind
+  // where in the answer: JavaScript string positions into the block's stored content
+  offsetStart        Int?
+  offsetEndExclusive Int?
+  // what was cited
+  citedText          String?
+  title              String?
+  url                String?
+  /// The attachment cited, when the source is a document the user attached.
+  attachmentId       String?
+  // where in the source: characters, pages or content blocks, by kind
+  sourceStart        Int?
+  sourceEndExclusive Int?
+  /// The document's place among the documents sent, or the search result's among its results.
+  sourceIndex        Int?
+  /// The provider's file id on a document citation.
+  providerFileId     String?
+  /// SEARCH_RESULT_LOCATION only: the result's source.
+  source             String?
+  /// WEB_SEARCH_RESULT_LOCATION only: opaque, as returned.
+  encryptedIndex     String?
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+
+  message      Message      @relation("MessageCitationToMessage", fields: [messageId], references: [id], onDelete: Cascade)
+  messageBlock MessageBlock @relation("MessageCitationToMessageBlock", fields: [messageBlockId], references: [id], onDelete: Cascade)
+  toolUse      ToolUse?     @relation("MessageCitationToToolUse", fields: [toolUseId], references: [id], onDelete: SetNull)
+  attachment   Attachment?  @relation("MessageCitationToAttachment", fields: [attachmentId], references: [id], onDelete: SetNull)
+
+  @@unique([messageId, ordinal])
+  @@index([messageBlockId, ordinal])
+  @@index([toolUseId])
+  @@index([attachmentId])
+}

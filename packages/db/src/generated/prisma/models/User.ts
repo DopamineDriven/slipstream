@@ -235,6 +235,9 @@ export type UserWhereInput = {
   cliConversationActivity?: Prisma.CliConversationActivityListRelationFilter
   dictationJobs?: Prisma.DictationListRelationFilter
   userStores?: Prisma.UserStoreListRelationFilter
+  chessMatchContext?: Prisma.XOR<Prisma.ChessMatchContextNullableScalarRelationFilter, Prisma.ChessMatchContextWhereInput> | null
+  chessMatches?: Prisma.ChessMatchListRelationFilter
+  chessMatchPlayers?: Prisma.ChessMatchPlayerListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -261,6 +264,9 @@ export type UserOrderByWithRelationInput = {
   cliConversationActivity?: Prisma.CliConversationActivityOrderByRelationAggregateInput
   dictationJobs?: Prisma.DictationOrderByRelationAggregateInput
   userStores?: Prisma.UserStoreOrderByRelationAggregateInput
+  chessMatchContext?: Prisma.ChessMatchContextOrderByWithRelationInput
+  chessMatches?: Prisma.ChessMatchOrderByRelationAggregateInput
+  chessMatchPlayers?: Prisma.ChessMatchPlayerOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -290,6 +296,9 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   cliConversationActivity?: Prisma.CliConversationActivityListRelationFilter
   dictationJobs?: Prisma.DictationListRelationFilter
   userStores?: Prisma.UserStoreListRelationFilter
+  chessMatchContext?: Prisma.XOR<Prisma.ChessMatchContextNullableScalarRelationFilter, Prisma.ChessMatchContextWhereInput> | null
+  chessMatches?: Prisma.ChessMatchListRelationFilter
+  chessMatchPlayers?: Prisma.ChessMatchPlayerListRelationFilter
 }, "id" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -348,6 +357,9 @@ export type UserCreateInput = {
   cliConversationActivity?: Prisma.CliConversationActivityCreateNestedManyWithoutUserInput
   dictationJobs?: Prisma.DictationCreateNestedManyWithoutUserInput
   userStores?: Prisma.UserStoreCreateNestedManyWithoutUserInput
+  chessMatchContext?: Prisma.ChessMatchContextCreateNestedOneWithoutUserInput
+  chessMatches?: Prisma.ChessMatchCreateNestedManyWithoutUserInput
+  chessMatchPlayers?: Prisma.ChessMatchPlayerCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -374,6 +386,9 @@ export type UserUncheckedCreateInput = {
   cliConversationActivity?: Prisma.CliConversationActivityUncheckedCreateNestedManyWithoutUserInput
   dictationJobs?: Prisma.DictationUncheckedCreateNestedManyWithoutUserInput
   userStores?: Prisma.UserStoreUncheckedCreateNestedManyWithoutUserInput
+  chessMatchContext?: Prisma.ChessMatchContextUncheckedCreateNestedOneWithoutUserInput
+  chessMatches?: Prisma.ChessMatchUncheckedCreateNestedManyWithoutUserInput
+  chessMatchPlayers?: Prisma.ChessMatchPlayerUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserUpdateInput = {
@@ -400,6 +415,9 @@ export type UserUpdateInput = {
   cliConversationActivity?: Prisma.CliConversationActivityUpdateManyWithoutUserNestedInput
   dictationJobs?: Prisma.DictationUpdateManyWithoutUserNestedInput
   userStores?: Prisma.UserStoreUpdateManyWithoutUserNestedInput
+  chessMatchContext?: Prisma.ChessMatchContextUpdateOneWithoutUserNestedInput
+  chessMatches?: Prisma.ChessMatchUpdateManyWithoutUserNestedInput
+  chessMatchPlayers?: Prisma.ChessMatchPlayerUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -426,6 +444,9 @@ export type UserUncheckedUpdateInput = {
   cliConversationActivity?: Prisma.CliConversationActivityUncheckedUpdateManyWithoutUserNestedInput
   dictationJobs?: Prisma.DictationUncheckedUpdateManyWithoutUserNestedInput
   userStores?: Prisma.UserStoreUncheckedUpdateManyWithoutUserNestedInput
+  chessMatchContext?: Prisma.ChessMatchContextUncheckedUpdateOneWithoutUserNestedInput
+  chessMatches?: Prisma.ChessMatchUncheckedUpdateManyWithoutUserNestedInput
+  chessMatchPlayers?: Prisma.ChessMatchPlayerUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -470,6 +491,11 @@ export type UserUncheckedUpdateManyInput = {
 export type UserScalarRelationFilter = {
   is?: Prisma.UserWhereInput
   isNot?: Prisma.UserWhereInput
+}
+
+export type UserNullableScalarRelationFilter = {
+  is?: Prisma.UserWhereInput | null
+  isNot?: Prisma.UserWhereInput | null
 }
 
 export type UserCountOrderByAggregateInput = {
@@ -537,6 +563,50 @@ export type UserUpdateOneRequiredWithoutAttachmentsNestedInput = {
   upsert?: Prisma.UserUpsertWithoutAttachmentsInput
   connect?: Prisma.UserWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAttachmentsInput, Prisma.UserUpdateWithoutAttachmentsInput>, Prisma.UserUncheckedUpdateWithoutAttachmentsInput>
+}
+
+export type UserCreateNestedOneWithoutChessMatchContextInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutChessMatchContextInput, Prisma.UserUncheckedCreateWithoutChessMatchContextInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutChessMatchContextInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutChessMatchContextNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutChessMatchContextInput, Prisma.UserUncheckedCreateWithoutChessMatchContextInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutChessMatchContextInput
+  upsert?: Prisma.UserUpsertWithoutChessMatchContextInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutChessMatchContextInput, Prisma.UserUpdateWithoutChessMatchContextInput>, Prisma.UserUncheckedUpdateWithoutChessMatchContextInput>
+}
+
+export type UserCreateNestedOneWithoutChessMatchesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutChessMatchesInput, Prisma.UserUncheckedCreateWithoutChessMatchesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutChessMatchesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutChessMatchesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutChessMatchesInput, Prisma.UserUncheckedCreateWithoutChessMatchesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutChessMatchesInput
+  upsert?: Prisma.UserUpsertWithoutChessMatchesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutChessMatchesInput, Prisma.UserUpdateWithoutChessMatchesInput>, Prisma.UserUncheckedUpdateWithoutChessMatchesInput>
+}
+
+export type UserCreateNestedOneWithoutChessMatchPlayersInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutChessMatchPlayersInput, Prisma.UserUncheckedCreateWithoutChessMatchPlayersInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutChessMatchPlayersInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutChessMatchPlayersNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutChessMatchPlayersInput, Prisma.UserUncheckedCreateWithoutChessMatchPlayersInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutChessMatchPlayersInput
+  upsert?: Prisma.UserUpsertWithoutChessMatchPlayersInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutChessMatchPlayersInput, Prisma.UserUpdateWithoutChessMatchPlayersInput>, Prisma.UserUncheckedUpdateWithoutChessMatchPlayersInput>
 }
 
 export type UserCreateNestedOneWithoutCliConfigInput = {
@@ -716,6 +786,9 @@ export type UserCreateWithoutAccountsInput = {
   cliConversationActivity?: Prisma.CliConversationActivityCreateNestedManyWithoutUserInput
   dictationJobs?: Prisma.DictationCreateNestedManyWithoutUserInput
   userStores?: Prisma.UserStoreCreateNestedManyWithoutUserInput
+  chessMatchContext?: Prisma.ChessMatchContextCreateNestedOneWithoutUserInput
+  chessMatches?: Prisma.ChessMatchCreateNestedManyWithoutUserInput
+  chessMatchPlayers?: Prisma.ChessMatchPlayerCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAccountsInput = {
@@ -741,6 +814,9 @@ export type UserUncheckedCreateWithoutAccountsInput = {
   cliConversationActivity?: Prisma.CliConversationActivityUncheckedCreateNestedManyWithoutUserInput
   dictationJobs?: Prisma.DictationUncheckedCreateNestedManyWithoutUserInput
   userStores?: Prisma.UserStoreUncheckedCreateNestedManyWithoutUserInput
+  chessMatchContext?: Prisma.ChessMatchContextUncheckedCreateNestedOneWithoutUserInput
+  chessMatches?: Prisma.ChessMatchUncheckedCreateNestedManyWithoutUserInput
+  chessMatchPlayers?: Prisma.ChessMatchPlayerUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAccountsInput = {
@@ -782,6 +858,9 @@ export type UserUpdateWithoutAccountsInput = {
   cliConversationActivity?: Prisma.CliConversationActivityUpdateManyWithoutUserNestedInput
   dictationJobs?: Prisma.DictationUpdateManyWithoutUserNestedInput
   userStores?: Prisma.UserStoreUpdateManyWithoutUserNestedInput
+  chessMatchContext?: Prisma.ChessMatchContextUpdateOneWithoutUserNestedInput
+  chessMatches?: Prisma.ChessMatchUpdateManyWithoutUserNestedInput
+  chessMatchPlayers?: Prisma.ChessMatchPlayerUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAccountsInput = {
@@ -807,6 +886,9 @@ export type UserUncheckedUpdateWithoutAccountsInput = {
   cliConversationActivity?: Prisma.CliConversationActivityUncheckedUpdateManyWithoutUserNestedInput
   dictationJobs?: Prisma.DictationUncheckedUpdateManyWithoutUserNestedInput
   userStores?: Prisma.UserStoreUncheckedUpdateManyWithoutUserNestedInput
+  chessMatchContext?: Prisma.ChessMatchContextUncheckedUpdateOneWithoutUserNestedInput
+  chessMatches?: Prisma.ChessMatchUncheckedUpdateManyWithoutUserNestedInput
+  chessMatchPlayers?: Prisma.ChessMatchPlayerUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutAttachmentsInput = {
@@ -832,6 +914,9 @@ export type UserCreateWithoutAttachmentsInput = {
   cliConversationActivity?: Prisma.CliConversationActivityCreateNestedManyWithoutUserInput
   dictationJobs?: Prisma.DictationCreateNestedManyWithoutUserInput
   userStores?: Prisma.UserStoreCreateNestedManyWithoutUserInput
+  chessMatchContext?: Prisma.ChessMatchContextCreateNestedOneWithoutUserInput
+  chessMatches?: Prisma.ChessMatchCreateNestedManyWithoutUserInput
+  chessMatchPlayers?: Prisma.ChessMatchPlayerCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAttachmentsInput = {
@@ -857,6 +942,9 @@ export type UserUncheckedCreateWithoutAttachmentsInput = {
   cliConversationActivity?: Prisma.CliConversationActivityUncheckedCreateNestedManyWithoutUserInput
   dictationJobs?: Prisma.DictationUncheckedCreateNestedManyWithoutUserInput
   userStores?: Prisma.UserStoreUncheckedCreateNestedManyWithoutUserInput
+  chessMatchContext?: Prisma.ChessMatchContextUncheckedCreateNestedOneWithoutUserInput
+  chessMatches?: Prisma.ChessMatchUncheckedCreateNestedManyWithoutUserInput
+  chessMatchPlayers?: Prisma.ChessMatchPlayerUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAttachmentsInput = {
@@ -898,6 +986,9 @@ export type UserUpdateWithoutAttachmentsInput = {
   cliConversationActivity?: Prisma.CliConversationActivityUpdateManyWithoutUserNestedInput
   dictationJobs?: Prisma.DictationUpdateManyWithoutUserNestedInput
   userStores?: Prisma.UserStoreUpdateManyWithoutUserNestedInput
+  chessMatchContext?: Prisma.ChessMatchContextUpdateOneWithoutUserNestedInput
+  chessMatches?: Prisma.ChessMatchUpdateManyWithoutUserNestedInput
+  chessMatchPlayers?: Prisma.ChessMatchPlayerUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAttachmentsInput = {
@@ -923,6 +1014,393 @@ export type UserUncheckedUpdateWithoutAttachmentsInput = {
   cliConversationActivity?: Prisma.CliConversationActivityUncheckedUpdateManyWithoutUserNestedInput
   dictationJobs?: Prisma.DictationUncheckedUpdateManyWithoutUserNestedInput
   userStores?: Prisma.UserStoreUncheckedUpdateManyWithoutUserNestedInput
+  chessMatchContext?: Prisma.ChessMatchContextUncheckedUpdateOneWithoutUserNestedInput
+  chessMatches?: Prisma.ChessMatchUncheckedUpdateManyWithoutUserNestedInput
+  chessMatchPlayers?: Prisma.ChessMatchPlayerUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutChessMatchContextInput = {
+  id?: string
+  name?: string | null
+  email: string
+  emailVerified?: Date | string | null
+  email_verified?: boolean | null
+  image?: string | null
+  isAnonymous?: boolean | null
+  lastLoginMethod?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  profile?: Prisma.ProfileCreateNestedOneWithoutUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  keys?: Prisma.UserKeyCreateNestedManyWithoutUserInput
+  attachments?: Prisma.AttachmentCreateNestedManyWithoutUserInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutUserInput
+  conversationMemoryStore?: Prisma.ConversationMemoryStoreCreateNestedOneWithoutUserInput
+  providerStores?: Prisma.ProviderStoreCreateNestedManyWithoutUserInput
+  settings?: Prisma.SettingsCreateNestedOneWithoutUserInput
+  cliConfig?: Prisma.CliConfigCreateNestedOneWithoutUserInput
+  cliConversationActivity?: Prisma.CliConversationActivityCreateNestedManyWithoutUserInput
+  dictationJobs?: Prisma.DictationCreateNestedManyWithoutUserInput
+  userStores?: Prisma.UserStoreCreateNestedManyWithoutUserInput
+  chessMatches?: Prisma.ChessMatchCreateNestedManyWithoutUserInput
+  chessMatchPlayers?: Prisma.ChessMatchPlayerCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutChessMatchContextInput = {
+  id?: string
+  name?: string | null
+  email: string
+  emailVerified?: Date | string | null
+  email_verified?: boolean | null
+  image?: string | null
+  isAnonymous?: boolean | null
+  lastLoginMethod?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  profile?: Prisma.ProfileUncheckedCreateNestedOneWithoutUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  keys?: Prisma.UserKeyUncheckedCreateNestedManyWithoutUserInput
+  attachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutUserInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutUserInput
+  conversationMemoryStore?: Prisma.ConversationMemoryStoreUncheckedCreateNestedOneWithoutUserInput
+  providerStores?: Prisma.ProviderStoreUncheckedCreateNestedManyWithoutUserInput
+  settings?: Prisma.SettingsUncheckedCreateNestedOneWithoutUserInput
+  cliConfig?: Prisma.CliConfigUncheckedCreateNestedOneWithoutUserInput
+  cliConversationActivity?: Prisma.CliConversationActivityUncheckedCreateNestedManyWithoutUserInput
+  dictationJobs?: Prisma.DictationUncheckedCreateNestedManyWithoutUserInput
+  userStores?: Prisma.UserStoreUncheckedCreateNestedManyWithoutUserInput
+  chessMatches?: Prisma.ChessMatchUncheckedCreateNestedManyWithoutUserInput
+  chessMatchPlayers?: Prisma.ChessMatchPlayerUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutChessMatchContextInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutChessMatchContextInput, Prisma.UserUncheckedCreateWithoutChessMatchContextInput>
+}
+
+export type UserUpsertWithoutChessMatchContextInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutChessMatchContextInput, Prisma.UserUncheckedUpdateWithoutChessMatchContextInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutChessMatchContextInput, Prisma.UserUncheckedCreateWithoutChessMatchContextInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutChessMatchContextInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutChessMatchContextInput, Prisma.UserUncheckedUpdateWithoutChessMatchContextInput>
+}
+
+export type UserUpdateWithoutChessMatchContextInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  email_verified?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isAnonymous?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  lastLoginMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile?: Prisma.ProfileUpdateOneWithoutUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  keys?: Prisma.UserKeyUpdateManyWithoutUserNestedInput
+  attachments?: Prisma.AttachmentUpdateManyWithoutUserNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutUserNestedInput
+  conversationMemoryStore?: Prisma.ConversationMemoryStoreUpdateOneWithoutUserNestedInput
+  providerStores?: Prisma.ProviderStoreUpdateManyWithoutUserNestedInput
+  settings?: Prisma.SettingsUpdateOneWithoutUserNestedInput
+  cliConfig?: Prisma.CliConfigUpdateOneWithoutUserNestedInput
+  cliConversationActivity?: Prisma.CliConversationActivityUpdateManyWithoutUserNestedInput
+  dictationJobs?: Prisma.DictationUpdateManyWithoutUserNestedInput
+  userStores?: Prisma.UserStoreUpdateManyWithoutUserNestedInput
+  chessMatches?: Prisma.ChessMatchUpdateManyWithoutUserNestedInput
+  chessMatchPlayers?: Prisma.ChessMatchPlayerUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutChessMatchContextInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  email_verified?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isAnonymous?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  lastLoginMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile?: Prisma.ProfileUncheckedUpdateOneWithoutUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  keys?: Prisma.UserKeyUncheckedUpdateManyWithoutUserNestedInput
+  attachments?: Prisma.AttachmentUncheckedUpdateManyWithoutUserNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutUserNestedInput
+  conversationMemoryStore?: Prisma.ConversationMemoryStoreUncheckedUpdateOneWithoutUserNestedInput
+  providerStores?: Prisma.ProviderStoreUncheckedUpdateManyWithoutUserNestedInput
+  settings?: Prisma.SettingsUncheckedUpdateOneWithoutUserNestedInput
+  cliConfig?: Prisma.CliConfigUncheckedUpdateOneWithoutUserNestedInput
+  cliConversationActivity?: Prisma.CliConversationActivityUncheckedUpdateManyWithoutUserNestedInput
+  dictationJobs?: Prisma.DictationUncheckedUpdateManyWithoutUserNestedInput
+  userStores?: Prisma.UserStoreUncheckedUpdateManyWithoutUserNestedInput
+  chessMatches?: Prisma.ChessMatchUncheckedUpdateManyWithoutUserNestedInput
+  chessMatchPlayers?: Prisma.ChessMatchPlayerUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutChessMatchesInput = {
+  id?: string
+  name?: string | null
+  email: string
+  emailVerified?: Date | string | null
+  email_verified?: boolean | null
+  image?: string | null
+  isAnonymous?: boolean | null
+  lastLoginMethod?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  profile?: Prisma.ProfileCreateNestedOneWithoutUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  keys?: Prisma.UserKeyCreateNestedManyWithoutUserInput
+  attachments?: Prisma.AttachmentCreateNestedManyWithoutUserInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutUserInput
+  conversationMemoryStore?: Prisma.ConversationMemoryStoreCreateNestedOneWithoutUserInput
+  providerStores?: Prisma.ProviderStoreCreateNestedManyWithoutUserInput
+  settings?: Prisma.SettingsCreateNestedOneWithoutUserInput
+  cliConfig?: Prisma.CliConfigCreateNestedOneWithoutUserInput
+  cliConversationActivity?: Prisma.CliConversationActivityCreateNestedManyWithoutUserInput
+  dictationJobs?: Prisma.DictationCreateNestedManyWithoutUserInput
+  userStores?: Prisma.UserStoreCreateNestedManyWithoutUserInput
+  chessMatchContext?: Prisma.ChessMatchContextCreateNestedOneWithoutUserInput
+  chessMatchPlayers?: Prisma.ChessMatchPlayerCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutChessMatchesInput = {
+  id?: string
+  name?: string | null
+  email: string
+  emailVerified?: Date | string | null
+  email_verified?: boolean | null
+  image?: string | null
+  isAnonymous?: boolean | null
+  lastLoginMethod?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  profile?: Prisma.ProfileUncheckedCreateNestedOneWithoutUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  keys?: Prisma.UserKeyUncheckedCreateNestedManyWithoutUserInput
+  attachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutUserInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutUserInput
+  conversationMemoryStore?: Prisma.ConversationMemoryStoreUncheckedCreateNestedOneWithoutUserInput
+  providerStores?: Prisma.ProviderStoreUncheckedCreateNestedManyWithoutUserInput
+  settings?: Prisma.SettingsUncheckedCreateNestedOneWithoutUserInput
+  cliConfig?: Prisma.CliConfigUncheckedCreateNestedOneWithoutUserInput
+  cliConversationActivity?: Prisma.CliConversationActivityUncheckedCreateNestedManyWithoutUserInput
+  dictationJobs?: Prisma.DictationUncheckedCreateNestedManyWithoutUserInput
+  userStores?: Prisma.UserStoreUncheckedCreateNestedManyWithoutUserInput
+  chessMatchContext?: Prisma.ChessMatchContextUncheckedCreateNestedOneWithoutUserInput
+  chessMatchPlayers?: Prisma.ChessMatchPlayerUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutChessMatchesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutChessMatchesInput, Prisma.UserUncheckedCreateWithoutChessMatchesInput>
+}
+
+export type UserUpsertWithoutChessMatchesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutChessMatchesInput, Prisma.UserUncheckedUpdateWithoutChessMatchesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutChessMatchesInput, Prisma.UserUncheckedCreateWithoutChessMatchesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutChessMatchesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutChessMatchesInput, Prisma.UserUncheckedUpdateWithoutChessMatchesInput>
+}
+
+export type UserUpdateWithoutChessMatchesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  email_verified?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isAnonymous?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  lastLoginMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile?: Prisma.ProfileUpdateOneWithoutUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  keys?: Prisma.UserKeyUpdateManyWithoutUserNestedInput
+  attachments?: Prisma.AttachmentUpdateManyWithoutUserNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutUserNestedInput
+  conversationMemoryStore?: Prisma.ConversationMemoryStoreUpdateOneWithoutUserNestedInput
+  providerStores?: Prisma.ProviderStoreUpdateManyWithoutUserNestedInput
+  settings?: Prisma.SettingsUpdateOneWithoutUserNestedInput
+  cliConfig?: Prisma.CliConfigUpdateOneWithoutUserNestedInput
+  cliConversationActivity?: Prisma.CliConversationActivityUpdateManyWithoutUserNestedInput
+  dictationJobs?: Prisma.DictationUpdateManyWithoutUserNestedInput
+  userStores?: Prisma.UserStoreUpdateManyWithoutUserNestedInput
+  chessMatchContext?: Prisma.ChessMatchContextUpdateOneWithoutUserNestedInput
+  chessMatchPlayers?: Prisma.ChessMatchPlayerUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutChessMatchesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  email_verified?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isAnonymous?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  lastLoginMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile?: Prisma.ProfileUncheckedUpdateOneWithoutUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  keys?: Prisma.UserKeyUncheckedUpdateManyWithoutUserNestedInput
+  attachments?: Prisma.AttachmentUncheckedUpdateManyWithoutUserNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutUserNestedInput
+  conversationMemoryStore?: Prisma.ConversationMemoryStoreUncheckedUpdateOneWithoutUserNestedInput
+  providerStores?: Prisma.ProviderStoreUncheckedUpdateManyWithoutUserNestedInput
+  settings?: Prisma.SettingsUncheckedUpdateOneWithoutUserNestedInput
+  cliConfig?: Prisma.CliConfigUncheckedUpdateOneWithoutUserNestedInput
+  cliConversationActivity?: Prisma.CliConversationActivityUncheckedUpdateManyWithoutUserNestedInput
+  dictationJobs?: Prisma.DictationUncheckedUpdateManyWithoutUserNestedInput
+  userStores?: Prisma.UserStoreUncheckedUpdateManyWithoutUserNestedInput
+  chessMatchContext?: Prisma.ChessMatchContextUncheckedUpdateOneWithoutUserNestedInput
+  chessMatchPlayers?: Prisma.ChessMatchPlayerUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutChessMatchPlayersInput = {
+  id?: string
+  name?: string | null
+  email: string
+  emailVerified?: Date | string | null
+  email_verified?: boolean | null
+  image?: string | null
+  isAnonymous?: boolean | null
+  lastLoginMethod?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  profile?: Prisma.ProfileCreateNestedOneWithoutUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  keys?: Prisma.UserKeyCreateNestedManyWithoutUserInput
+  attachments?: Prisma.AttachmentCreateNestedManyWithoutUserInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutUserInput
+  conversationMemoryStore?: Prisma.ConversationMemoryStoreCreateNestedOneWithoutUserInput
+  providerStores?: Prisma.ProviderStoreCreateNestedManyWithoutUserInput
+  settings?: Prisma.SettingsCreateNestedOneWithoutUserInput
+  cliConfig?: Prisma.CliConfigCreateNestedOneWithoutUserInput
+  cliConversationActivity?: Prisma.CliConversationActivityCreateNestedManyWithoutUserInput
+  dictationJobs?: Prisma.DictationCreateNestedManyWithoutUserInput
+  userStores?: Prisma.UserStoreCreateNestedManyWithoutUserInput
+  chessMatchContext?: Prisma.ChessMatchContextCreateNestedOneWithoutUserInput
+  chessMatches?: Prisma.ChessMatchCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutChessMatchPlayersInput = {
+  id?: string
+  name?: string | null
+  email: string
+  emailVerified?: Date | string | null
+  email_verified?: boolean | null
+  image?: string | null
+  isAnonymous?: boolean | null
+  lastLoginMethod?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  profile?: Prisma.ProfileUncheckedCreateNestedOneWithoutUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  keys?: Prisma.UserKeyUncheckedCreateNestedManyWithoutUserInput
+  attachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutUserInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutUserInput
+  conversationMemoryStore?: Prisma.ConversationMemoryStoreUncheckedCreateNestedOneWithoutUserInput
+  providerStores?: Prisma.ProviderStoreUncheckedCreateNestedManyWithoutUserInput
+  settings?: Prisma.SettingsUncheckedCreateNestedOneWithoutUserInput
+  cliConfig?: Prisma.CliConfigUncheckedCreateNestedOneWithoutUserInput
+  cliConversationActivity?: Prisma.CliConversationActivityUncheckedCreateNestedManyWithoutUserInput
+  dictationJobs?: Prisma.DictationUncheckedCreateNestedManyWithoutUserInput
+  userStores?: Prisma.UserStoreUncheckedCreateNestedManyWithoutUserInput
+  chessMatchContext?: Prisma.ChessMatchContextUncheckedCreateNestedOneWithoutUserInput
+  chessMatches?: Prisma.ChessMatchUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutChessMatchPlayersInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutChessMatchPlayersInput, Prisma.UserUncheckedCreateWithoutChessMatchPlayersInput>
+}
+
+export type UserUpsertWithoutChessMatchPlayersInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutChessMatchPlayersInput, Prisma.UserUncheckedUpdateWithoutChessMatchPlayersInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutChessMatchPlayersInput, Prisma.UserUncheckedCreateWithoutChessMatchPlayersInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutChessMatchPlayersInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutChessMatchPlayersInput, Prisma.UserUncheckedUpdateWithoutChessMatchPlayersInput>
+}
+
+export type UserUpdateWithoutChessMatchPlayersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  email_verified?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isAnonymous?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  lastLoginMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile?: Prisma.ProfileUpdateOneWithoutUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  keys?: Prisma.UserKeyUpdateManyWithoutUserNestedInput
+  attachments?: Prisma.AttachmentUpdateManyWithoutUserNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutUserNestedInput
+  conversationMemoryStore?: Prisma.ConversationMemoryStoreUpdateOneWithoutUserNestedInput
+  providerStores?: Prisma.ProviderStoreUpdateManyWithoutUserNestedInput
+  settings?: Prisma.SettingsUpdateOneWithoutUserNestedInput
+  cliConfig?: Prisma.CliConfigUpdateOneWithoutUserNestedInput
+  cliConversationActivity?: Prisma.CliConversationActivityUpdateManyWithoutUserNestedInput
+  dictationJobs?: Prisma.DictationUpdateManyWithoutUserNestedInput
+  userStores?: Prisma.UserStoreUpdateManyWithoutUserNestedInput
+  chessMatchContext?: Prisma.ChessMatchContextUpdateOneWithoutUserNestedInput
+  chessMatches?: Prisma.ChessMatchUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutChessMatchPlayersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  email_verified?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isAnonymous?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  lastLoginMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile?: Prisma.ProfileUncheckedUpdateOneWithoutUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  keys?: Prisma.UserKeyUncheckedUpdateManyWithoutUserNestedInput
+  attachments?: Prisma.AttachmentUncheckedUpdateManyWithoutUserNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutUserNestedInput
+  conversationMemoryStore?: Prisma.ConversationMemoryStoreUncheckedUpdateOneWithoutUserNestedInput
+  providerStores?: Prisma.ProviderStoreUncheckedUpdateManyWithoutUserNestedInput
+  settings?: Prisma.SettingsUncheckedUpdateOneWithoutUserNestedInput
+  cliConfig?: Prisma.CliConfigUncheckedUpdateOneWithoutUserNestedInput
+  cliConversationActivity?: Prisma.CliConversationActivityUncheckedUpdateManyWithoutUserNestedInput
+  dictationJobs?: Prisma.DictationUncheckedUpdateManyWithoutUserNestedInput
+  userStores?: Prisma.UserStoreUncheckedUpdateManyWithoutUserNestedInput
+  chessMatchContext?: Prisma.ChessMatchContextUncheckedUpdateOneWithoutUserNestedInput
+  chessMatches?: Prisma.ChessMatchUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutCliConfigInput = {
@@ -948,6 +1426,9 @@ export type UserCreateWithoutCliConfigInput = {
   cliConversationActivity?: Prisma.CliConversationActivityCreateNestedManyWithoutUserInput
   dictationJobs?: Prisma.DictationCreateNestedManyWithoutUserInput
   userStores?: Prisma.UserStoreCreateNestedManyWithoutUserInput
+  chessMatchContext?: Prisma.ChessMatchContextCreateNestedOneWithoutUserInput
+  chessMatches?: Prisma.ChessMatchCreateNestedManyWithoutUserInput
+  chessMatchPlayers?: Prisma.ChessMatchPlayerCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutCliConfigInput = {
@@ -973,6 +1454,9 @@ export type UserUncheckedCreateWithoutCliConfigInput = {
   cliConversationActivity?: Prisma.CliConversationActivityUncheckedCreateNestedManyWithoutUserInput
   dictationJobs?: Prisma.DictationUncheckedCreateNestedManyWithoutUserInput
   userStores?: Prisma.UserStoreUncheckedCreateNestedManyWithoutUserInput
+  chessMatchContext?: Prisma.ChessMatchContextUncheckedCreateNestedOneWithoutUserInput
+  chessMatches?: Prisma.ChessMatchUncheckedCreateNestedManyWithoutUserInput
+  chessMatchPlayers?: Prisma.ChessMatchPlayerUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutCliConfigInput = {
@@ -1014,6 +1498,9 @@ export type UserUpdateWithoutCliConfigInput = {
   cliConversationActivity?: Prisma.CliConversationActivityUpdateManyWithoutUserNestedInput
   dictationJobs?: Prisma.DictationUpdateManyWithoutUserNestedInput
   userStores?: Prisma.UserStoreUpdateManyWithoutUserNestedInput
+  chessMatchContext?: Prisma.ChessMatchContextUpdateOneWithoutUserNestedInput
+  chessMatches?: Prisma.ChessMatchUpdateManyWithoutUserNestedInput
+  chessMatchPlayers?: Prisma.ChessMatchPlayerUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCliConfigInput = {
@@ -1039,6 +1526,9 @@ export type UserUncheckedUpdateWithoutCliConfigInput = {
   cliConversationActivity?: Prisma.CliConversationActivityUncheckedUpdateManyWithoutUserNestedInput
   dictationJobs?: Prisma.DictationUncheckedUpdateManyWithoutUserNestedInput
   userStores?: Prisma.UserStoreUncheckedUpdateManyWithoutUserNestedInput
+  chessMatchContext?: Prisma.ChessMatchContextUncheckedUpdateOneWithoutUserNestedInput
+  chessMatches?: Prisma.ChessMatchUncheckedUpdateManyWithoutUserNestedInput
+  chessMatchPlayers?: Prisma.ChessMatchPlayerUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutCliConversationActivityInput = {
@@ -1064,6 +1554,9 @@ export type UserCreateWithoutCliConversationActivityInput = {
   cliConfig?: Prisma.CliConfigCreateNestedOneWithoutUserInput
   dictationJobs?: Prisma.DictationCreateNestedManyWithoutUserInput
   userStores?: Prisma.UserStoreCreateNestedManyWithoutUserInput
+  chessMatchContext?: Prisma.ChessMatchContextCreateNestedOneWithoutUserInput
+  chessMatches?: Prisma.ChessMatchCreateNestedManyWithoutUserInput
+  chessMatchPlayers?: Prisma.ChessMatchPlayerCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutCliConversationActivityInput = {
@@ -1089,6 +1582,9 @@ export type UserUncheckedCreateWithoutCliConversationActivityInput = {
   cliConfig?: Prisma.CliConfigUncheckedCreateNestedOneWithoutUserInput
   dictationJobs?: Prisma.DictationUncheckedCreateNestedManyWithoutUserInput
   userStores?: Prisma.UserStoreUncheckedCreateNestedManyWithoutUserInput
+  chessMatchContext?: Prisma.ChessMatchContextUncheckedCreateNestedOneWithoutUserInput
+  chessMatches?: Prisma.ChessMatchUncheckedCreateNestedManyWithoutUserInput
+  chessMatchPlayers?: Prisma.ChessMatchPlayerUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutCliConversationActivityInput = {
@@ -1130,6 +1626,9 @@ export type UserUpdateWithoutCliConversationActivityInput = {
   cliConfig?: Prisma.CliConfigUpdateOneWithoutUserNestedInput
   dictationJobs?: Prisma.DictationUpdateManyWithoutUserNestedInput
   userStores?: Prisma.UserStoreUpdateManyWithoutUserNestedInput
+  chessMatchContext?: Prisma.ChessMatchContextUpdateOneWithoutUserNestedInput
+  chessMatches?: Prisma.ChessMatchUpdateManyWithoutUserNestedInput
+  chessMatchPlayers?: Prisma.ChessMatchPlayerUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCliConversationActivityInput = {
@@ -1155,6 +1654,9 @@ export type UserUncheckedUpdateWithoutCliConversationActivityInput = {
   cliConfig?: Prisma.CliConfigUncheckedUpdateOneWithoutUserNestedInput
   dictationJobs?: Prisma.DictationUncheckedUpdateManyWithoutUserNestedInput
   userStores?: Prisma.UserStoreUncheckedUpdateManyWithoutUserNestedInput
+  chessMatchContext?: Prisma.ChessMatchContextUncheckedUpdateOneWithoutUserNestedInput
+  chessMatches?: Prisma.ChessMatchUncheckedUpdateManyWithoutUserNestedInput
+  chessMatchPlayers?: Prisma.ChessMatchPlayerUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutConversationsInput = {
@@ -1180,6 +1682,9 @@ export type UserCreateWithoutConversationsInput = {
   cliConversationActivity?: Prisma.CliConversationActivityCreateNestedManyWithoutUserInput
   dictationJobs?: Prisma.DictationCreateNestedManyWithoutUserInput
   userStores?: Prisma.UserStoreCreateNestedManyWithoutUserInput
+  chessMatchContext?: Prisma.ChessMatchContextCreateNestedOneWithoutUserInput
+  chessMatches?: Prisma.ChessMatchCreateNestedManyWithoutUserInput
+  chessMatchPlayers?: Prisma.ChessMatchPlayerCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutConversationsInput = {
@@ -1205,6 +1710,9 @@ export type UserUncheckedCreateWithoutConversationsInput = {
   cliConversationActivity?: Prisma.CliConversationActivityUncheckedCreateNestedManyWithoutUserInput
   dictationJobs?: Prisma.DictationUncheckedCreateNestedManyWithoutUserInput
   userStores?: Prisma.UserStoreUncheckedCreateNestedManyWithoutUserInput
+  chessMatchContext?: Prisma.ChessMatchContextUncheckedCreateNestedOneWithoutUserInput
+  chessMatches?: Prisma.ChessMatchUncheckedCreateNestedManyWithoutUserInput
+  chessMatchPlayers?: Prisma.ChessMatchPlayerUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutConversationsInput = {
@@ -1246,6 +1754,9 @@ export type UserUpdateWithoutConversationsInput = {
   cliConversationActivity?: Prisma.CliConversationActivityUpdateManyWithoutUserNestedInput
   dictationJobs?: Prisma.DictationUpdateManyWithoutUserNestedInput
   userStores?: Prisma.UserStoreUpdateManyWithoutUserNestedInput
+  chessMatchContext?: Prisma.ChessMatchContextUpdateOneWithoutUserNestedInput
+  chessMatches?: Prisma.ChessMatchUpdateManyWithoutUserNestedInput
+  chessMatchPlayers?: Prisma.ChessMatchPlayerUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutConversationsInput = {
@@ -1271,6 +1782,9 @@ export type UserUncheckedUpdateWithoutConversationsInput = {
   cliConversationActivity?: Prisma.CliConversationActivityUncheckedUpdateManyWithoutUserNestedInput
   dictationJobs?: Prisma.DictationUncheckedUpdateManyWithoutUserNestedInput
   userStores?: Prisma.UserStoreUncheckedUpdateManyWithoutUserNestedInput
+  chessMatchContext?: Prisma.ChessMatchContextUncheckedUpdateOneWithoutUserNestedInput
+  chessMatches?: Prisma.ChessMatchUncheckedUpdateManyWithoutUserNestedInput
+  chessMatchPlayers?: Prisma.ChessMatchPlayerUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutDictationJobsInput = {
@@ -1296,6 +1810,9 @@ export type UserCreateWithoutDictationJobsInput = {
   cliConfig?: Prisma.CliConfigCreateNestedOneWithoutUserInput
   cliConversationActivity?: Prisma.CliConversationActivityCreateNestedManyWithoutUserInput
   userStores?: Prisma.UserStoreCreateNestedManyWithoutUserInput
+  chessMatchContext?: Prisma.ChessMatchContextCreateNestedOneWithoutUserInput
+  chessMatches?: Prisma.ChessMatchCreateNestedManyWithoutUserInput
+  chessMatchPlayers?: Prisma.ChessMatchPlayerCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutDictationJobsInput = {
@@ -1321,6 +1838,9 @@ export type UserUncheckedCreateWithoutDictationJobsInput = {
   cliConfig?: Prisma.CliConfigUncheckedCreateNestedOneWithoutUserInput
   cliConversationActivity?: Prisma.CliConversationActivityUncheckedCreateNestedManyWithoutUserInput
   userStores?: Prisma.UserStoreUncheckedCreateNestedManyWithoutUserInput
+  chessMatchContext?: Prisma.ChessMatchContextUncheckedCreateNestedOneWithoutUserInput
+  chessMatches?: Prisma.ChessMatchUncheckedCreateNestedManyWithoutUserInput
+  chessMatchPlayers?: Prisma.ChessMatchPlayerUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutDictationJobsInput = {
@@ -1362,6 +1882,9 @@ export type UserUpdateWithoutDictationJobsInput = {
   cliConfig?: Prisma.CliConfigUpdateOneWithoutUserNestedInput
   cliConversationActivity?: Prisma.CliConversationActivityUpdateManyWithoutUserNestedInput
   userStores?: Prisma.UserStoreUpdateManyWithoutUserNestedInput
+  chessMatchContext?: Prisma.ChessMatchContextUpdateOneWithoutUserNestedInput
+  chessMatches?: Prisma.ChessMatchUpdateManyWithoutUserNestedInput
+  chessMatchPlayers?: Prisma.ChessMatchPlayerUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutDictationJobsInput = {
@@ -1387,6 +1910,9 @@ export type UserUncheckedUpdateWithoutDictationJobsInput = {
   cliConfig?: Prisma.CliConfigUncheckedUpdateOneWithoutUserNestedInput
   cliConversationActivity?: Prisma.CliConversationActivityUncheckedUpdateManyWithoutUserNestedInput
   userStores?: Prisma.UserStoreUncheckedUpdateManyWithoutUserNestedInput
+  chessMatchContext?: Prisma.ChessMatchContextUncheckedUpdateOneWithoutUserNestedInput
+  chessMatches?: Prisma.ChessMatchUncheckedUpdateManyWithoutUserNestedInput
+  chessMatchPlayers?: Prisma.ChessMatchPlayerUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutConversationMemoryStoreInput = {
@@ -1412,6 +1938,9 @@ export type UserCreateWithoutConversationMemoryStoreInput = {
   cliConversationActivity?: Prisma.CliConversationActivityCreateNestedManyWithoutUserInput
   dictationJobs?: Prisma.DictationCreateNestedManyWithoutUserInput
   userStores?: Prisma.UserStoreCreateNestedManyWithoutUserInput
+  chessMatchContext?: Prisma.ChessMatchContextCreateNestedOneWithoutUserInput
+  chessMatches?: Prisma.ChessMatchCreateNestedManyWithoutUserInput
+  chessMatchPlayers?: Prisma.ChessMatchPlayerCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutConversationMemoryStoreInput = {
@@ -1437,6 +1966,9 @@ export type UserUncheckedCreateWithoutConversationMemoryStoreInput = {
   cliConversationActivity?: Prisma.CliConversationActivityUncheckedCreateNestedManyWithoutUserInput
   dictationJobs?: Prisma.DictationUncheckedCreateNestedManyWithoutUserInput
   userStores?: Prisma.UserStoreUncheckedCreateNestedManyWithoutUserInput
+  chessMatchContext?: Prisma.ChessMatchContextUncheckedCreateNestedOneWithoutUserInput
+  chessMatches?: Prisma.ChessMatchUncheckedCreateNestedManyWithoutUserInput
+  chessMatchPlayers?: Prisma.ChessMatchPlayerUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutConversationMemoryStoreInput = {
@@ -1478,6 +2010,9 @@ export type UserUpdateWithoutConversationMemoryStoreInput = {
   cliConversationActivity?: Prisma.CliConversationActivityUpdateManyWithoutUserNestedInput
   dictationJobs?: Prisma.DictationUpdateManyWithoutUserNestedInput
   userStores?: Prisma.UserStoreUpdateManyWithoutUserNestedInput
+  chessMatchContext?: Prisma.ChessMatchContextUpdateOneWithoutUserNestedInput
+  chessMatches?: Prisma.ChessMatchUpdateManyWithoutUserNestedInput
+  chessMatchPlayers?: Prisma.ChessMatchPlayerUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutConversationMemoryStoreInput = {
@@ -1503,6 +2038,9 @@ export type UserUncheckedUpdateWithoutConversationMemoryStoreInput = {
   cliConversationActivity?: Prisma.CliConversationActivityUncheckedUpdateManyWithoutUserNestedInput
   dictationJobs?: Prisma.DictationUncheckedUpdateManyWithoutUserNestedInput
   userStores?: Prisma.UserStoreUncheckedUpdateManyWithoutUserNestedInput
+  chessMatchContext?: Prisma.ChessMatchContextUncheckedUpdateOneWithoutUserNestedInput
+  chessMatches?: Prisma.ChessMatchUncheckedUpdateManyWithoutUserNestedInput
+  chessMatchPlayers?: Prisma.ChessMatchPlayerUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutProfileInput = {
@@ -1528,6 +2066,9 @@ export type UserCreateWithoutProfileInput = {
   cliConversationActivity?: Prisma.CliConversationActivityCreateNestedManyWithoutUserInput
   dictationJobs?: Prisma.DictationCreateNestedManyWithoutUserInput
   userStores?: Prisma.UserStoreCreateNestedManyWithoutUserInput
+  chessMatchContext?: Prisma.ChessMatchContextCreateNestedOneWithoutUserInput
+  chessMatches?: Prisma.ChessMatchCreateNestedManyWithoutUserInput
+  chessMatchPlayers?: Prisma.ChessMatchPlayerCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutProfileInput = {
@@ -1553,6 +2094,9 @@ export type UserUncheckedCreateWithoutProfileInput = {
   cliConversationActivity?: Prisma.CliConversationActivityUncheckedCreateNestedManyWithoutUserInput
   dictationJobs?: Prisma.DictationUncheckedCreateNestedManyWithoutUserInput
   userStores?: Prisma.UserStoreUncheckedCreateNestedManyWithoutUserInput
+  chessMatchContext?: Prisma.ChessMatchContextUncheckedCreateNestedOneWithoutUserInput
+  chessMatches?: Prisma.ChessMatchUncheckedCreateNestedManyWithoutUserInput
+  chessMatchPlayers?: Prisma.ChessMatchPlayerUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutProfileInput = {
@@ -1594,6 +2138,9 @@ export type UserUpdateWithoutProfileInput = {
   cliConversationActivity?: Prisma.CliConversationActivityUpdateManyWithoutUserNestedInput
   dictationJobs?: Prisma.DictationUpdateManyWithoutUserNestedInput
   userStores?: Prisma.UserStoreUpdateManyWithoutUserNestedInput
+  chessMatchContext?: Prisma.ChessMatchContextUpdateOneWithoutUserNestedInput
+  chessMatches?: Prisma.ChessMatchUpdateManyWithoutUserNestedInput
+  chessMatchPlayers?: Prisma.ChessMatchPlayerUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutProfileInput = {
@@ -1619,6 +2166,9 @@ export type UserUncheckedUpdateWithoutProfileInput = {
   cliConversationActivity?: Prisma.CliConversationActivityUncheckedUpdateManyWithoutUserNestedInput
   dictationJobs?: Prisma.DictationUncheckedUpdateManyWithoutUserNestedInput
   userStores?: Prisma.UserStoreUncheckedUpdateManyWithoutUserNestedInput
+  chessMatchContext?: Prisma.ChessMatchContextUncheckedUpdateOneWithoutUserNestedInput
+  chessMatches?: Prisma.ChessMatchUncheckedUpdateManyWithoutUserNestedInput
+  chessMatchPlayers?: Prisma.ChessMatchPlayerUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutProviderStoresInput = {
@@ -1644,6 +2194,9 @@ export type UserCreateWithoutProviderStoresInput = {
   cliConversationActivity?: Prisma.CliConversationActivityCreateNestedManyWithoutUserInput
   dictationJobs?: Prisma.DictationCreateNestedManyWithoutUserInput
   userStores?: Prisma.UserStoreCreateNestedManyWithoutUserInput
+  chessMatchContext?: Prisma.ChessMatchContextCreateNestedOneWithoutUserInput
+  chessMatches?: Prisma.ChessMatchCreateNestedManyWithoutUserInput
+  chessMatchPlayers?: Prisma.ChessMatchPlayerCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutProviderStoresInput = {
@@ -1669,6 +2222,9 @@ export type UserUncheckedCreateWithoutProviderStoresInput = {
   cliConversationActivity?: Prisma.CliConversationActivityUncheckedCreateNestedManyWithoutUserInput
   dictationJobs?: Prisma.DictationUncheckedCreateNestedManyWithoutUserInput
   userStores?: Prisma.UserStoreUncheckedCreateNestedManyWithoutUserInput
+  chessMatchContext?: Prisma.ChessMatchContextUncheckedCreateNestedOneWithoutUserInput
+  chessMatches?: Prisma.ChessMatchUncheckedCreateNestedManyWithoutUserInput
+  chessMatchPlayers?: Prisma.ChessMatchPlayerUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutProviderStoresInput = {
@@ -1710,6 +2266,9 @@ export type UserUpdateWithoutProviderStoresInput = {
   cliConversationActivity?: Prisma.CliConversationActivityUpdateManyWithoutUserNestedInput
   dictationJobs?: Prisma.DictationUpdateManyWithoutUserNestedInput
   userStores?: Prisma.UserStoreUpdateManyWithoutUserNestedInput
+  chessMatchContext?: Prisma.ChessMatchContextUpdateOneWithoutUserNestedInput
+  chessMatches?: Prisma.ChessMatchUpdateManyWithoutUserNestedInput
+  chessMatchPlayers?: Prisma.ChessMatchPlayerUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutProviderStoresInput = {
@@ -1735,6 +2294,9 @@ export type UserUncheckedUpdateWithoutProviderStoresInput = {
   cliConversationActivity?: Prisma.CliConversationActivityUncheckedUpdateManyWithoutUserNestedInput
   dictationJobs?: Prisma.DictationUncheckedUpdateManyWithoutUserNestedInput
   userStores?: Prisma.UserStoreUncheckedUpdateManyWithoutUserNestedInput
+  chessMatchContext?: Prisma.ChessMatchContextUncheckedUpdateOneWithoutUserNestedInput
+  chessMatches?: Prisma.ChessMatchUncheckedUpdateManyWithoutUserNestedInput
+  chessMatchPlayers?: Prisma.ChessMatchPlayerUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutSessionsInput = {
@@ -1760,6 +2322,9 @@ export type UserCreateWithoutSessionsInput = {
   cliConversationActivity?: Prisma.CliConversationActivityCreateNestedManyWithoutUserInput
   dictationJobs?: Prisma.DictationCreateNestedManyWithoutUserInput
   userStores?: Prisma.UserStoreCreateNestedManyWithoutUserInput
+  chessMatchContext?: Prisma.ChessMatchContextCreateNestedOneWithoutUserInput
+  chessMatches?: Prisma.ChessMatchCreateNestedManyWithoutUserInput
+  chessMatchPlayers?: Prisma.ChessMatchPlayerCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutSessionsInput = {
@@ -1785,6 +2350,9 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   cliConversationActivity?: Prisma.CliConversationActivityUncheckedCreateNestedManyWithoutUserInput
   dictationJobs?: Prisma.DictationUncheckedCreateNestedManyWithoutUserInput
   userStores?: Prisma.UserStoreUncheckedCreateNestedManyWithoutUserInput
+  chessMatchContext?: Prisma.ChessMatchContextUncheckedCreateNestedOneWithoutUserInput
+  chessMatches?: Prisma.ChessMatchUncheckedCreateNestedManyWithoutUserInput
+  chessMatchPlayers?: Prisma.ChessMatchPlayerUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutSessionsInput = {
@@ -1826,6 +2394,9 @@ export type UserUpdateWithoutSessionsInput = {
   cliConversationActivity?: Prisma.CliConversationActivityUpdateManyWithoutUserNestedInput
   dictationJobs?: Prisma.DictationUpdateManyWithoutUserNestedInput
   userStores?: Prisma.UserStoreUpdateManyWithoutUserNestedInput
+  chessMatchContext?: Prisma.ChessMatchContextUpdateOneWithoutUserNestedInput
+  chessMatches?: Prisma.ChessMatchUpdateManyWithoutUserNestedInput
+  chessMatchPlayers?: Prisma.ChessMatchPlayerUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSessionsInput = {
@@ -1851,6 +2422,9 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   cliConversationActivity?: Prisma.CliConversationActivityUncheckedUpdateManyWithoutUserNestedInput
   dictationJobs?: Prisma.DictationUncheckedUpdateManyWithoutUserNestedInput
   userStores?: Prisma.UserStoreUncheckedUpdateManyWithoutUserNestedInput
+  chessMatchContext?: Prisma.ChessMatchContextUncheckedUpdateOneWithoutUserNestedInput
+  chessMatches?: Prisma.ChessMatchUncheckedUpdateManyWithoutUserNestedInput
+  chessMatchPlayers?: Prisma.ChessMatchPlayerUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutKeysInput = {
@@ -1876,6 +2450,9 @@ export type UserCreateWithoutKeysInput = {
   cliConversationActivity?: Prisma.CliConversationActivityCreateNestedManyWithoutUserInput
   dictationJobs?: Prisma.DictationCreateNestedManyWithoutUserInput
   userStores?: Prisma.UserStoreCreateNestedManyWithoutUserInput
+  chessMatchContext?: Prisma.ChessMatchContextCreateNestedOneWithoutUserInput
+  chessMatches?: Prisma.ChessMatchCreateNestedManyWithoutUserInput
+  chessMatchPlayers?: Prisma.ChessMatchPlayerCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutKeysInput = {
@@ -1901,6 +2478,9 @@ export type UserUncheckedCreateWithoutKeysInput = {
   cliConversationActivity?: Prisma.CliConversationActivityUncheckedCreateNestedManyWithoutUserInput
   dictationJobs?: Prisma.DictationUncheckedCreateNestedManyWithoutUserInput
   userStores?: Prisma.UserStoreUncheckedCreateNestedManyWithoutUserInput
+  chessMatchContext?: Prisma.ChessMatchContextUncheckedCreateNestedOneWithoutUserInput
+  chessMatches?: Prisma.ChessMatchUncheckedCreateNestedManyWithoutUserInput
+  chessMatchPlayers?: Prisma.ChessMatchPlayerUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutKeysInput = {
@@ -1942,6 +2522,9 @@ export type UserUpdateWithoutKeysInput = {
   cliConversationActivity?: Prisma.CliConversationActivityUpdateManyWithoutUserNestedInput
   dictationJobs?: Prisma.DictationUpdateManyWithoutUserNestedInput
   userStores?: Prisma.UserStoreUpdateManyWithoutUserNestedInput
+  chessMatchContext?: Prisma.ChessMatchContextUpdateOneWithoutUserNestedInput
+  chessMatches?: Prisma.ChessMatchUpdateManyWithoutUserNestedInput
+  chessMatchPlayers?: Prisma.ChessMatchPlayerUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutKeysInput = {
@@ -1967,6 +2550,9 @@ export type UserUncheckedUpdateWithoutKeysInput = {
   cliConversationActivity?: Prisma.CliConversationActivityUncheckedUpdateManyWithoutUserNestedInput
   dictationJobs?: Prisma.DictationUncheckedUpdateManyWithoutUserNestedInput
   userStores?: Prisma.UserStoreUncheckedUpdateManyWithoutUserNestedInput
+  chessMatchContext?: Prisma.ChessMatchContextUncheckedUpdateOneWithoutUserNestedInput
+  chessMatches?: Prisma.ChessMatchUncheckedUpdateManyWithoutUserNestedInput
+  chessMatchPlayers?: Prisma.ChessMatchPlayerUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutSettingsInput = {
@@ -1992,6 +2578,9 @@ export type UserCreateWithoutSettingsInput = {
   cliConversationActivity?: Prisma.CliConversationActivityCreateNestedManyWithoutUserInput
   dictationJobs?: Prisma.DictationCreateNestedManyWithoutUserInput
   userStores?: Prisma.UserStoreCreateNestedManyWithoutUserInput
+  chessMatchContext?: Prisma.ChessMatchContextCreateNestedOneWithoutUserInput
+  chessMatches?: Prisma.ChessMatchCreateNestedManyWithoutUserInput
+  chessMatchPlayers?: Prisma.ChessMatchPlayerCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutSettingsInput = {
@@ -2017,6 +2606,9 @@ export type UserUncheckedCreateWithoutSettingsInput = {
   cliConversationActivity?: Prisma.CliConversationActivityUncheckedCreateNestedManyWithoutUserInput
   dictationJobs?: Prisma.DictationUncheckedCreateNestedManyWithoutUserInput
   userStores?: Prisma.UserStoreUncheckedCreateNestedManyWithoutUserInput
+  chessMatchContext?: Prisma.ChessMatchContextUncheckedCreateNestedOneWithoutUserInput
+  chessMatches?: Prisma.ChessMatchUncheckedCreateNestedManyWithoutUserInput
+  chessMatchPlayers?: Prisma.ChessMatchPlayerUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutSettingsInput = {
@@ -2058,6 +2650,9 @@ export type UserUpdateWithoutSettingsInput = {
   cliConversationActivity?: Prisma.CliConversationActivityUpdateManyWithoutUserNestedInput
   dictationJobs?: Prisma.DictationUpdateManyWithoutUserNestedInput
   userStores?: Prisma.UserStoreUpdateManyWithoutUserNestedInput
+  chessMatchContext?: Prisma.ChessMatchContextUpdateOneWithoutUserNestedInput
+  chessMatches?: Prisma.ChessMatchUpdateManyWithoutUserNestedInput
+  chessMatchPlayers?: Prisma.ChessMatchPlayerUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSettingsInput = {
@@ -2083,6 +2678,9 @@ export type UserUncheckedUpdateWithoutSettingsInput = {
   cliConversationActivity?: Prisma.CliConversationActivityUncheckedUpdateManyWithoutUserNestedInput
   dictationJobs?: Prisma.DictationUncheckedUpdateManyWithoutUserNestedInput
   userStores?: Prisma.UserStoreUncheckedUpdateManyWithoutUserNestedInput
+  chessMatchContext?: Prisma.ChessMatchContextUncheckedUpdateOneWithoutUserNestedInput
+  chessMatches?: Prisma.ChessMatchUncheckedUpdateManyWithoutUserNestedInput
+  chessMatchPlayers?: Prisma.ChessMatchPlayerUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutUserStoresInput = {
@@ -2108,6 +2706,9 @@ export type UserCreateWithoutUserStoresInput = {
   cliConfig?: Prisma.CliConfigCreateNestedOneWithoutUserInput
   cliConversationActivity?: Prisma.CliConversationActivityCreateNestedManyWithoutUserInput
   dictationJobs?: Prisma.DictationCreateNestedManyWithoutUserInput
+  chessMatchContext?: Prisma.ChessMatchContextCreateNestedOneWithoutUserInput
+  chessMatches?: Prisma.ChessMatchCreateNestedManyWithoutUserInput
+  chessMatchPlayers?: Prisma.ChessMatchPlayerCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutUserStoresInput = {
@@ -2133,6 +2734,9 @@ export type UserUncheckedCreateWithoutUserStoresInput = {
   cliConfig?: Prisma.CliConfigUncheckedCreateNestedOneWithoutUserInput
   cliConversationActivity?: Prisma.CliConversationActivityUncheckedCreateNestedManyWithoutUserInput
   dictationJobs?: Prisma.DictationUncheckedCreateNestedManyWithoutUserInput
+  chessMatchContext?: Prisma.ChessMatchContextUncheckedCreateNestedOneWithoutUserInput
+  chessMatches?: Prisma.ChessMatchUncheckedCreateNestedManyWithoutUserInput
+  chessMatchPlayers?: Prisma.ChessMatchPlayerUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutUserStoresInput = {
@@ -2174,6 +2778,9 @@ export type UserUpdateWithoutUserStoresInput = {
   cliConfig?: Prisma.CliConfigUpdateOneWithoutUserNestedInput
   cliConversationActivity?: Prisma.CliConversationActivityUpdateManyWithoutUserNestedInput
   dictationJobs?: Prisma.DictationUpdateManyWithoutUserNestedInput
+  chessMatchContext?: Prisma.ChessMatchContextUpdateOneWithoutUserNestedInput
+  chessMatches?: Prisma.ChessMatchUpdateManyWithoutUserNestedInput
+  chessMatchPlayers?: Prisma.ChessMatchPlayerUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutUserStoresInput = {
@@ -2199,6 +2806,9 @@ export type UserUncheckedUpdateWithoutUserStoresInput = {
   cliConfig?: Prisma.CliConfigUncheckedUpdateOneWithoutUserNestedInput
   cliConversationActivity?: Prisma.CliConversationActivityUncheckedUpdateManyWithoutUserNestedInput
   dictationJobs?: Prisma.DictationUncheckedUpdateManyWithoutUserNestedInput
+  chessMatchContext?: Prisma.ChessMatchContextUncheckedUpdateOneWithoutUserNestedInput
+  chessMatches?: Prisma.ChessMatchUncheckedUpdateManyWithoutUserNestedInput
+  chessMatchPlayers?: Prisma.ChessMatchPlayerUncheckedUpdateManyWithoutUserNestedInput
 }
 
 
@@ -2216,6 +2826,8 @@ export type UserCountOutputType = {
   cliConversationActivity: number
   dictationJobs: number
   userStores: number
+  chessMatches: number
+  chessMatchPlayers: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2228,6 +2840,8 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   cliConversationActivity?: boolean | UserCountOutputTypeCountCliConversationActivityArgs
   dictationJobs?: boolean | UserCountOutputTypeCountDictationJobsArgs
   userStores?: boolean | UserCountOutputTypeCountUserStoresArgs
+  chessMatches?: boolean | UserCountOutputTypeCountChessMatchesArgs
+  chessMatchPlayers?: boolean | UserCountOutputTypeCountChessMatchPlayersArgs
 }
 
 /**
@@ -2303,6 +2917,20 @@ export type UserCountOutputTypeCountUserStoresArgs<ExtArgs extends runtime.Types
   where?: Prisma.UserStoreWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountChessMatchesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ChessMatchWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountChessMatchPlayersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ChessMatchPlayerWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -2328,6 +2956,9 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   cliConversationActivity?: boolean | Prisma.User$cliConversationActivityArgs<ExtArgs>
   dictationJobs?: boolean | Prisma.User$dictationJobsArgs<ExtArgs>
   userStores?: boolean | Prisma.User$userStoresArgs<ExtArgs>
+  chessMatchContext?: boolean | Prisma.User$chessMatchContextArgs<ExtArgs>
+  chessMatches?: boolean | Prisma.User$chessMatchesArgs<ExtArgs>
+  chessMatchPlayers?: boolean | Prisma.User$chessMatchPlayersArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -2385,6 +3016,9 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   cliConversationActivity?: boolean | Prisma.User$cliConversationActivityArgs<ExtArgs>
   dictationJobs?: boolean | Prisma.User$dictationJobsArgs<ExtArgs>
   userStores?: boolean | Prisma.User$userStoresArgs<ExtArgs>
+  chessMatchContext?: boolean | Prisma.User$chessMatchContextArgs<ExtArgs>
+  chessMatches?: boolean | Prisma.User$chessMatchesArgs<ExtArgs>
+  chessMatchPlayers?: boolean | Prisma.User$chessMatchPlayersArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -2406,6 +3040,9 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     cliConversationActivity: Prisma.$CliConversationActivityPayload<ExtArgs>[]
     dictationJobs: Prisma.$DictationPayload<ExtArgs>[]
     userStores: Prisma.$UserStorePayload<ExtArgs>[]
+    chessMatchContext: Prisma.$ChessMatchContextPayload<ExtArgs> | null
+    chessMatches: Prisma.$ChessMatchPayload<ExtArgs>[]
+    chessMatchPlayers: Prisma.$ChessMatchPlayerPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2825,6 +3462,9 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   cliConversationActivity<T extends Prisma.User$cliConversationActivityArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$cliConversationActivityArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CliConversationActivityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   dictationJobs<T extends Prisma.User$dictationJobsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$dictationJobsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DictationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   userStores<T extends Prisma.User$userStoresArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$userStoresArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserStorePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  chessMatchContext<T extends Prisma.User$chessMatchContextArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$chessMatchContextArgs<ExtArgs>>): Prisma.Prisma__ChessMatchContextClient<runtime.Types.Result.GetResult<Prisma.$ChessMatchContextPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  chessMatches<T extends Prisma.User$chessMatchesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$chessMatchesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ChessMatchPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  chessMatchPlayers<T extends Prisma.User$chessMatchPlayersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$chessMatchPlayersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ChessMatchPlayerPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3555,6 +4195,73 @@ export type User$userStoresArgs<ExtArgs extends runtime.Types.Extensions.Interna
   take?: number
   skip?: number
   distinct?: Prisma.UserStoreScalarFieldEnum | Prisma.UserStoreScalarFieldEnum[]
+}
+
+/**
+ * User.chessMatchContext
+ */
+export type User$chessMatchContextArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ChessMatchContext
+   */
+  select?: Prisma.ChessMatchContextSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ChessMatchContext
+   */
+  omit?: Prisma.ChessMatchContextOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ChessMatchContextInclude<ExtArgs> | null
+  where?: Prisma.ChessMatchContextWhereInput
+}
+
+/**
+ * User.chessMatches
+ */
+export type User$chessMatchesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ChessMatch
+   */
+  select?: Prisma.ChessMatchSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ChessMatch
+   */
+  omit?: Prisma.ChessMatchOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ChessMatchInclude<ExtArgs> | null
+  where?: Prisma.ChessMatchWhereInput
+  orderBy?: Prisma.ChessMatchOrderByWithRelationInput | Prisma.ChessMatchOrderByWithRelationInput[]
+  cursor?: Prisma.ChessMatchWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ChessMatchScalarFieldEnum | Prisma.ChessMatchScalarFieldEnum[]
+}
+
+/**
+ * User.chessMatchPlayers
+ */
+export type User$chessMatchPlayersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ChessMatchPlayer
+   */
+  select?: Prisma.ChessMatchPlayerSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ChessMatchPlayer
+   */
+  omit?: Prisma.ChessMatchPlayerOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ChessMatchPlayerInclude<ExtArgs> | null
+  where?: Prisma.ChessMatchPlayerWhereInput
+  orderBy?: Prisma.ChessMatchPlayerOrderByWithRelationInput | Prisma.ChessMatchPlayerOrderByWithRelationInput[]
+  cursor?: Prisma.ChessMatchPlayerWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ChessMatchPlayerScalarFieldEnum | Prisma.ChessMatchPlayerScalarFieldEnum[]
 }
 
 /**

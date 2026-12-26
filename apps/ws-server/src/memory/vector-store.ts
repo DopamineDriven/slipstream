@@ -19,7 +19,7 @@ import type {
 import type { OpenAISummarizerService } from "@/openai/summarizer.ts";
 import type { PrismaService } from "@/prisma/index.ts";
 import type { UserStoreVectorService } from "@/store/vector-store.ts";
-import type { VoyageEmbeddingService } from "@/voyage/index.ts";
+import type { VoyageEmbeddingService } from "@slipstream/voyage";
 import type { Anthropic } from "@anthropic-ai/sdk";
 import { SummaryJobSemaphore } from "@/memory/semaphore.ts";
 import { ConversationMemoryWorkupService } from "@/memory/workup.ts";
@@ -803,7 +803,7 @@ export class ConversationMemoryVectorService extends ConversationMemoryWorkupSer
           key: "sonnet",
           enabled: false,
           provider: "ANTHROPIC",
-          model: "claude-sonnet-5",
+          model: "claude-sonnet-5-6",
           effort: "xhigh",
           maxOutputTokens: 120_000
         },
@@ -811,7 +811,7 @@ export class ConversationMemoryVectorService extends ConversationMemoryWorkupSer
           key: "sol",
           enabled: true,
           provider: "OPENAI",
-          model: "gpt-6-sol",
+          model: "gpt-6.2-sol",
           effort: "xhigh",
           maxOutputTokens: 128_000
         },

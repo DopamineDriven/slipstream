@@ -194,6 +194,8 @@ model ConversationMemoryChunk {
 
   messages Message[]
   context  ConversationMemoryContext @relation(fields: [contextId], references: [id], onDelete: Cascade)
+  hmemSearchResults HmemSearchToolResult[] @relation("HmemSearchToolResultToConversationMemoryChunk")
+  hmemGetChunks     HmemGetChunkTool[]     @relation("HmemGetChunkToolToConversationMemoryChunk")
 
   @@unique([conversationId, ordinalStart, ordinalEndExclusive, schemaVersion])
   @@unique([contextId, chunkIndex, schemaVersion])

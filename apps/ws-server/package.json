@@ -106,9 +106,6 @@
       "vercel": [
         "dist/vercel/*.d.ts"
       ],
-      "voyage": [
-        "dist/voyage/*.d.ts"
-      ],
       "ws-server": [
         "dist/ws-server/*.d.ts"
       ],
@@ -148,7 +145,7 @@
     "@aws-sdk/s3-request-presigner": "catalog:aws",
     "@aws-sdk/types": "catalog:aws",
     "@d0paminedriven/audiodown": "catalog:dd",
-    "@d0paminedriven/chessdown": "catalog:dd",
+    "@d0paminedriven/chessdown-stocked": "catalog:dd",
     "@d0paminedriven/docdown": "catalog:dd",
     "@d0paminedriven/docx2pdf": "catalog:dd",
     "@d0paminedriven/docxdown": "catalog:dd",
@@ -175,6 +172,7 @@
     "@slipstream/storage-s3": "workspace:*",
     "@slipstream/types": "workspace:*",
     "@slipstream/video-gen": "workspace:*",
+    "@slipstream/voyage": "workspace:*",
     "@types/node": "catalog:node",
     "@types/pg": "catalog:pg",
     "@types/ws": "catalog:ws",
@@ -191,10 +189,8 @@
     "pino": "catalog:pino",
     "pino-abstract-transport": "catalog:pino",
     "pino-pretty": "catalog:pino",
-    "pythonia": "catalog:py",
     "redis": "catalog:redis",
     "sharp": "catalog:sharp",
-    "tiktoken": "catalog:tiktoken",
     "tslib": "catalog:tslib",
     "typescript": "catalog:ts",
     "ws": "catalog:ws"

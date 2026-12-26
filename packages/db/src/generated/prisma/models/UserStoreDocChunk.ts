@@ -409,6 +409,7 @@ export type UserStoreDocChunkWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"UserStoreDocChunk"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"UserStoreDocChunk"> | Date | string
   doc?: Prisma.XOR<Prisma.UserStoreDocScalarRelationFilter, Prisma.UserStoreDocWhereInput>
+  toolResults?: Prisma.UserStoreToolResultListRelationFilter
 }
 
 export type UserStoreDocChunkOrderByWithRelationInput = {
@@ -439,6 +440,7 @@ export type UserStoreDocChunkOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   doc?: Prisma.UserStoreDocOrderByWithRelationInput
+  toolResults?: Prisma.UserStoreToolResultOrderByRelationAggregateInput
 }
 
 export type UserStoreDocChunkWhereUniqueInput = Prisma.AtLeast<{
@@ -473,6 +475,7 @@ export type UserStoreDocChunkWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"UserStoreDocChunk"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"UserStoreDocChunk"> | Date | string
   doc?: Prisma.XOR<Prisma.UserStoreDocScalarRelationFilter, Prisma.UserStoreDocWhereInput>
+  toolResults?: Prisma.UserStoreToolResultListRelationFilter
 }, "id" | "docId_chunkIndex_schemaVersion">
 
 export type UserStoreDocChunkOrderByWithAggregationInput = {
@@ -568,6 +571,7 @@ export type UserStoreDocChunkCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   doc: Prisma.UserStoreDocCreateNestedOneWithoutChunksInput
+  toolResults?: Prisma.UserStoreToolResultCreateNestedManyWithoutChunkInput
 }
 
 export type UserStoreDocChunkUncheckedCreateInput = {
@@ -597,6 +601,7 @@ export type UserStoreDocChunkUncheckedCreateInput = {
   deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  toolResults?: Prisma.UserStoreToolResultUncheckedCreateNestedManyWithoutChunkInput
 }
 
 export type UserStoreDocChunkUpdateInput = {
@@ -626,6 +631,7 @@ export type UserStoreDocChunkUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   doc?: Prisma.UserStoreDocUpdateOneRequiredWithoutChunksNestedInput
+  toolResults?: Prisma.UserStoreToolResultUpdateManyWithoutChunkNestedInput
 }
 
 export type UserStoreDocChunkUncheckedUpdateInput = {
@@ -655,6 +661,7 @@ export type UserStoreDocChunkUncheckedUpdateInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  toolResults?: Prisma.UserStoreToolResultUncheckedUpdateManyWithoutChunkNestedInput
 }
 
 export type UserStoreDocChunkCreateManyInput = {
@@ -866,6 +873,11 @@ export type UserStoreDocChunkSumOrderByAggregateInput = {
   retryCount?: Prisma.SortOrder
 }
 
+export type UserStoreDocChunkNullableScalarRelationFilter = {
+  is?: Prisma.UserStoreDocChunkWhereInput | null
+  isNot?: Prisma.UserStoreDocChunkWhereInput | null
+}
+
 export type UserStoreDocChunkCreateNestedManyWithoutDocInput = {
   create?: Prisma.XOR<Prisma.UserStoreDocChunkCreateWithoutDocInput, Prisma.UserStoreDocChunkUncheckedCreateWithoutDocInput> | Prisma.UserStoreDocChunkCreateWithoutDocInput[] | Prisma.UserStoreDocChunkUncheckedCreateWithoutDocInput[]
   connectOrCreate?: Prisma.UserStoreDocChunkCreateOrConnectWithoutDocInput | Prisma.UserStoreDocChunkCreateOrConnectWithoutDocInput[]
@@ -912,6 +924,22 @@ export type EnumUserStoreChunkStateFieldUpdateOperationsInput = {
   set?: $Enums.UserStoreChunkState
 }
 
+export type UserStoreDocChunkCreateNestedOneWithoutToolResultsInput = {
+  create?: Prisma.XOR<Prisma.UserStoreDocChunkCreateWithoutToolResultsInput, Prisma.UserStoreDocChunkUncheckedCreateWithoutToolResultsInput>
+  connectOrCreate?: Prisma.UserStoreDocChunkCreateOrConnectWithoutToolResultsInput
+  connect?: Prisma.UserStoreDocChunkWhereUniqueInput
+}
+
+export type UserStoreDocChunkUpdateOneWithoutToolResultsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserStoreDocChunkCreateWithoutToolResultsInput, Prisma.UserStoreDocChunkUncheckedCreateWithoutToolResultsInput>
+  connectOrCreate?: Prisma.UserStoreDocChunkCreateOrConnectWithoutToolResultsInput
+  upsert?: Prisma.UserStoreDocChunkUpsertWithoutToolResultsInput
+  disconnect?: Prisma.UserStoreDocChunkWhereInput | boolean
+  delete?: Prisma.UserStoreDocChunkWhereInput | boolean
+  connect?: Prisma.UserStoreDocChunkWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserStoreDocChunkUpdateToOneWithWhereWithoutToolResultsInput, Prisma.UserStoreDocChunkUpdateWithoutToolResultsInput>, Prisma.UserStoreDocChunkUncheckedUpdateWithoutToolResultsInput>
+}
+
 export type UserStoreDocChunkCreateWithoutDocInput = {
   id?: string
   storeId: string
@@ -938,6 +966,7 @@ export type UserStoreDocChunkCreateWithoutDocInput = {
   deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  toolResults?: Prisma.UserStoreToolResultCreateNestedManyWithoutChunkInput
 }
 
 export type UserStoreDocChunkUncheckedCreateWithoutDocInput = {
@@ -966,6 +995,7 @@ export type UserStoreDocChunkUncheckedCreateWithoutDocInput = {
   deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  toolResults?: Prisma.UserStoreToolResultUncheckedCreateNestedManyWithoutChunkInput
 }
 
 export type UserStoreDocChunkCreateOrConnectWithoutDocInput = {
@@ -1026,6 +1056,138 @@ export type UserStoreDocChunkScalarWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"UserStoreDocChunk"> | Date | string
 }
 
+export type UserStoreDocChunkCreateWithoutToolResultsInput = {
+  id?: string
+  storeId: string
+  chunkProvenanceId: string
+  provenanceId: string
+  attachmentId: string
+  conversationId: string
+  messageId: string
+  chunkIndex: number
+  content: string
+  contentHash: string
+  tokenCount: number
+  startOffset: number
+  endOffset: number
+  pageStartOffset?: number | null
+  pageEndOffset?: number | null
+  embeddingModel?: string
+  hasImages: boolean
+  hasAnnots: boolean
+  state?: $Enums.UserStoreChunkState
+  errorMessage?: string | null
+  retryCount?: number
+  schemaVersion?: $Enums.UserStoreSchemaVersion
+  deletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  doc: Prisma.UserStoreDocCreateNestedOneWithoutChunksInput
+}
+
+export type UserStoreDocChunkUncheckedCreateWithoutToolResultsInput = {
+  id?: string
+  docId: string
+  storeId: string
+  chunkProvenanceId: string
+  provenanceId: string
+  attachmentId: string
+  conversationId: string
+  messageId: string
+  chunkIndex: number
+  content: string
+  contentHash: string
+  tokenCount: number
+  startOffset: number
+  endOffset: number
+  pageStartOffset?: number | null
+  pageEndOffset?: number | null
+  embeddingModel?: string
+  hasImages: boolean
+  hasAnnots: boolean
+  state?: $Enums.UserStoreChunkState
+  errorMessage?: string | null
+  retryCount?: number
+  schemaVersion?: $Enums.UserStoreSchemaVersion
+  deletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type UserStoreDocChunkCreateOrConnectWithoutToolResultsInput = {
+  where: Prisma.UserStoreDocChunkWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserStoreDocChunkCreateWithoutToolResultsInput, Prisma.UserStoreDocChunkUncheckedCreateWithoutToolResultsInput>
+}
+
+export type UserStoreDocChunkUpsertWithoutToolResultsInput = {
+  update: Prisma.XOR<Prisma.UserStoreDocChunkUpdateWithoutToolResultsInput, Prisma.UserStoreDocChunkUncheckedUpdateWithoutToolResultsInput>
+  create: Prisma.XOR<Prisma.UserStoreDocChunkCreateWithoutToolResultsInput, Prisma.UserStoreDocChunkUncheckedCreateWithoutToolResultsInput>
+  where?: Prisma.UserStoreDocChunkWhereInput
+}
+
+export type UserStoreDocChunkUpdateToOneWithWhereWithoutToolResultsInput = {
+  where?: Prisma.UserStoreDocChunkWhereInput
+  data: Prisma.XOR<Prisma.UserStoreDocChunkUpdateWithoutToolResultsInput, Prisma.UserStoreDocChunkUncheckedUpdateWithoutToolResultsInput>
+}
+
+export type UserStoreDocChunkUpdateWithoutToolResultsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  storeId?: Prisma.StringFieldUpdateOperationsInput | string
+  chunkProvenanceId?: Prisma.StringFieldUpdateOperationsInput | string
+  provenanceId?: Prisma.StringFieldUpdateOperationsInput | string
+  attachmentId?: Prisma.StringFieldUpdateOperationsInput | string
+  conversationId?: Prisma.StringFieldUpdateOperationsInput | string
+  messageId?: Prisma.StringFieldUpdateOperationsInput | string
+  chunkIndex?: Prisma.IntFieldUpdateOperationsInput | number
+  content?: Prisma.StringFieldUpdateOperationsInput | string
+  contentHash?: Prisma.StringFieldUpdateOperationsInput | string
+  tokenCount?: Prisma.IntFieldUpdateOperationsInput | number
+  startOffset?: Prisma.IntFieldUpdateOperationsInput | number
+  endOffset?: Prisma.IntFieldUpdateOperationsInput | number
+  pageStartOffset?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  pageEndOffset?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  embeddingModel?: Prisma.StringFieldUpdateOperationsInput | string
+  hasImages?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  hasAnnots?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  state?: Prisma.EnumUserStoreChunkStateFieldUpdateOperationsInput | $Enums.UserStoreChunkState
+  errorMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  retryCount?: Prisma.IntFieldUpdateOperationsInput | number
+  schemaVersion?: Prisma.EnumUserStoreSchemaVersionFieldUpdateOperationsInput | $Enums.UserStoreSchemaVersion
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  doc?: Prisma.UserStoreDocUpdateOneRequiredWithoutChunksNestedInput
+}
+
+export type UserStoreDocChunkUncheckedUpdateWithoutToolResultsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  docId?: Prisma.StringFieldUpdateOperationsInput | string
+  storeId?: Prisma.StringFieldUpdateOperationsInput | string
+  chunkProvenanceId?: Prisma.StringFieldUpdateOperationsInput | string
+  provenanceId?: Prisma.StringFieldUpdateOperationsInput | string
+  attachmentId?: Prisma.StringFieldUpdateOperationsInput | string
+  conversationId?: Prisma.StringFieldUpdateOperationsInput | string
+  messageId?: Prisma.StringFieldUpdateOperationsInput | string
+  chunkIndex?: Prisma.IntFieldUpdateOperationsInput | number
+  content?: Prisma.StringFieldUpdateOperationsInput | string
+  contentHash?: Prisma.StringFieldUpdateOperationsInput | string
+  tokenCount?: Prisma.IntFieldUpdateOperationsInput | number
+  startOffset?: Prisma.IntFieldUpdateOperationsInput | number
+  endOffset?: Prisma.IntFieldUpdateOperationsInput | number
+  pageStartOffset?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  pageEndOffset?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  embeddingModel?: Prisma.StringFieldUpdateOperationsInput | string
+  hasImages?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  hasAnnots?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  state?: Prisma.EnumUserStoreChunkStateFieldUpdateOperationsInput | $Enums.UserStoreChunkState
+  errorMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  retryCount?: Prisma.IntFieldUpdateOperationsInput | number
+  schemaVersion?: Prisma.EnumUserStoreSchemaVersionFieldUpdateOperationsInput | $Enums.UserStoreSchemaVersion
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
 export type UserStoreDocChunkCreateManyDocInput = {
   id?: string
   storeId: string
@@ -1080,6 +1242,7 @@ export type UserStoreDocChunkUpdateWithoutDocInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  toolResults?: Prisma.UserStoreToolResultUpdateManyWithoutChunkNestedInput
 }
 
 export type UserStoreDocChunkUncheckedUpdateWithoutDocInput = {
@@ -1108,6 +1271,7 @@ export type UserStoreDocChunkUncheckedUpdateWithoutDocInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  toolResults?: Prisma.UserStoreToolResultUncheckedUpdateManyWithoutChunkNestedInput
 }
 
 export type UserStoreDocChunkUncheckedUpdateManyWithoutDocInput = {
@@ -1139,6 +1303,35 @@ export type UserStoreDocChunkUncheckedUpdateManyWithoutDocInput = {
 }
 
 
+/**
+ * Count Type UserStoreDocChunkCountOutputType
+ */
+
+export type UserStoreDocChunkCountOutputType = {
+  toolResults: number
+}
+
+export type UserStoreDocChunkCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  toolResults?: boolean | UserStoreDocChunkCountOutputTypeCountToolResultsArgs
+}
+
+/**
+ * UserStoreDocChunkCountOutputType without action
+ */
+export type UserStoreDocChunkCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the UserStoreDocChunkCountOutputType
+   */
+  select?: Prisma.UserStoreDocChunkCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * UserStoreDocChunkCountOutputType without action
+ */
+export type UserStoreDocChunkCountOutputTypeCountToolResultsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.UserStoreToolResultWhereInput
+}
+
 
 export type UserStoreDocChunkSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1168,6 +1361,8 @@ export type UserStoreDocChunkSelect<ExtArgs extends runtime.Types.Extensions.Int
   createdAt?: boolean
   updatedAt?: boolean
   doc?: boolean | Prisma.UserStoreDocDefaultArgs<ExtArgs>
+  toolResults?: boolean | Prisma.UserStoreDocChunk$toolResultsArgs<ExtArgs>
+  _count?: boolean | Prisma.UserStoreDocChunkCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["userStoreDocChunk"]>
 
 export type UserStoreDocChunkSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1262,6 +1457,8 @@ export type UserStoreDocChunkSelectScalar = {
 export type UserStoreDocChunkOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "docId" | "storeId" | "chunkProvenanceId" | "provenanceId" | "attachmentId" | "conversationId" | "messageId" | "chunkIndex" | "content" | "contentHash" | "tokenCount" | "startOffset" | "endOffset" | "pageStartOffset" | "pageEndOffset" | "embeddingModel" | "hasImages" | "hasAnnots" | "state" | "errorMessage" | "retryCount" | "schemaVersion" | "deletedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["userStoreDocChunk"]>
 export type UserStoreDocChunkInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   doc?: boolean | Prisma.UserStoreDocDefaultArgs<ExtArgs>
+  toolResults?: boolean | Prisma.UserStoreDocChunk$toolResultsArgs<ExtArgs>
+  _count?: boolean | Prisma.UserStoreDocChunkCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserStoreDocChunkIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   doc?: boolean | Prisma.UserStoreDocDefaultArgs<ExtArgs>
@@ -1274,6 +1471,7 @@ export type $UserStoreDocChunkPayload<ExtArgs extends runtime.Types.Extensions.I
   name: "UserStoreDocChunk"
   objects: {
     doc: Prisma.$UserStoreDocPayload<ExtArgs>
+    toolResults: Prisma.$UserStoreToolResultPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1715,6 +1913,7 @@ readonly fields: UserStoreDocChunkFieldRefs;
 export interface Prisma__UserStoreDocChunkClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   doc<T extends Prisma.UserStoreDocDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserStoreDocDefaultArgs<ExtArgs>>): Prisma.Prisma__UserStoreDocClient<runtime.Types.Result.GetResult<Prisma.$UserStoreDocPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  toolResults<T extends Prisma.UserStoreDocChunk$toolResultsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserStoreDocChunk$toolResultsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserStoreToolResultPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2177,6 +2376,30 @@ export type UserStoreDocChunkDeleteManyArgs<ExtArgs extends runtime.Types.Extens
    * Limit how many UserStoreDocChunks to delete.
    */
   limit?: number
+}
+
+/**
+ * UserStoreDocChunk.toolResults
+ */
+export type UserStoreDocChunk$toolResultsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the UserStoreToolResult
+   */
+  select?: Prisma.UserStoreToolResultSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the UserStoreToolResult
+   */
+  omit?: Prisma.UserStoreToolResultOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserStoreToolResultInclude<ExtArgs> | null
+  where?: Prisma.UserStoreToolResultWhereInput
+  orderBy?: Prisma.UserStoreToolResultOrderByWithRelationInput | Prisma.UserStoreToolResultOrderByWithRelationInput[]
+  cursor?: Prisma.UserStoreToolResultWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.UserStoreToolResultScalarFieldEnum | Prisma.UserStoreToolResultScalarFieldEnum[]
 }
 
 /**

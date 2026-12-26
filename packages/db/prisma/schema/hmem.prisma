@@ -1,0 +1,131 @@
+enum HmemSearchScope {
+  CURRENT_CONVERSATION
+  ALL_CONVERSATIONS
+}
+
+model HmemSearchTool {
+  id        String @id @default(cuid(2))
+  toolUseId String @unique
+  // input, as the tool ran with it
+  query             String
+  searchTerms       String?
+  scope             HmemSearchScope @default(CURRENT_CONVERSATION)
+  conversationTitle String?
+  /// 1 to 25
+  maxResults        Int             @default(5)
+  /// 0 to 0.99
+  threshold         Float           @default(0)
+  // output
+  semanticCount     Int?
+  fulltextCount     Int?
+  overlapCount      Int?
+  jaccardSimilarity Float?
+  /// Set only when nothing was searched.
+  note              String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  toolUse ToolUse                @relation(fields: [toolUseId], references: [id], onDelete: Cascade)
+  results HmemSearchToolResult[] @relation("HmemSearchToolResultToHmemSearchTool")
+}
+
+/// One distinct section a memory search returned.
+model HmemSearchToolResult {
+  id               String         @id @default(cuid(2))
+  hmemSearchToolId String
+  /// Zero-based place among this search's results, in the order the model was shown them.
+  ordinal          Int
+  strategy         SearchStrategy
+  semanticScore    Float?
+  semanticRank     Int?
+  fulltextScore    Float?
+  fulltextRank     Int?
+  // the section
+  chunkId             String?
+  /// `${conversationId}-${ordinalStart}-${ordinalEndExclusive}-${schemaVersion}`
+  provenanceId        String
+  conversationId      String
+  /// The first and last message the section covers.
+  messageIdStart      String?
+  messageIdEnd        String?
+  chunkIndex          Int
+  /// Messages covered: ordinalStart <= ordinal < ordinalEndExclusive.
+  ordinalStart        Int
+  ordinalEndExclusive Int
+  /// The conversation's title when the search ran.
+  conversationTitle   String?
+  /// What the model was shown of the transcript: its first 1,200 characters.
+  excerpt             String
+  tokenCount          Int
+  messageTimestampStart DateTime
+  messageTimestampEnd   DateTime
+  providerModelsRaw   String
+  hasAttachments      Boolean
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  hmemSearchTool HmemSearchTool           @relation("HmemSearchToolResultToHmemSearchTool", fields: [hmemSearchToolId], references: [id], onDelete: Cascade)
+  chunk          ConversationMemoryChunk? @relation("HmemSearchToolResultToConversationMemoryChunk", fields: [chunkId], references: [id], onDelete: SetNull)
+
+  @@unique([hmemSearchToolId, ordinal])
+  @@index([chunkId])
+}
+
+enum HmemGetChunkMode {
+  BY_ID
+  BY_ORDINAL
+}
+enum HmemGetChunkDirection {
+  PREVIOUS
+  NEXT
+}
+
+model HmemGetChunkTool {
+  id        String @id @default(cuid(2))
+  toolUseId String @unique
+  // input
+  mode             HmemGetChunkMode
+  /// BY_ID: the id the model asked for. A plain string, since a model can ask for one that
+  /// does not exist.
+  requestedChunkId String?
+  /// BY_ORDINAL: the conversation and the message ordinal asked for.
+  conversationId   String?
+  ordinal          Int?
+  direction        HmemGetChunkDirection?
+  // output
+  found            Boolean?
+  /// Why not, when found is false.
+  reason           String?
+  /// The section returned. With a direction it is a neighbour of the one asked for.
+  chunkId          String?
+  // the section returned, as the tool gave it
+  chunkConversationId        String?
+  conversationTitle          String?
+  chunkIndex                 Int?
+  /// Messages covered: ordinalStart <= ordinal < ordinalEndExclusive.
+  ordinalStart               Int?
+  ordinalEndExclusive        Int?
+  chunkedMessagesCount       Int?
+  tokenCount                 Int?
+  chunkingState              MemoryChunkingState?
+  providerModelsRaw          String?
+  hasAttachments             Boolean?
+  attachmentProvenanceIdsRaw String?
+  messageTimestampStart      DateTime?
+  messageTimestampEnd        DateTime?
+  transcript                 String?
+  // its neighbours, as refs
+  previousChunkId             String?
+  previousOrdinalStart        Int?
+  previousOrdinalEndExclusive Int?
+  nextChunkId                 String?
+  nextOrdinalStart            Int?
+  nextOrdinalEndExclusive     Int?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  toolUse ToolUse                  @relation(fields: [toolUseId], references: [id], onDelete: Cascade)
+  chunk   ConversationMemoryChunk? @relation("HmemGetChunkToolToConversationMemoryChunk", fields: [chunkId], references: [id], onDelete: SetNull)
+
+  @@index([chunkId])
+}

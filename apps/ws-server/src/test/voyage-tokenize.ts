@@ -1,4 +1,4 @@
-import { VoyageEmbeddingService } from "@/voyage/index.ts";
+import { VoyageEmbeddingService } from "@slipstream/voyage";
 import { Fs } from "@d0paminedriven/fs";
 import * as dotenv from "dotenv";
 
@@ -90,7 +90,6 @@ async function countBulkMultimodal() {
       }
     }
     console.log(`Cleaned up ${tmpFiles.length} tmp files`);
-    await voyage.exitPython();
   }
 }
 if (process.argv[3] === "multimodal") {
@@ -125,19 +124,15 @@ async function countBulkTextTokens() {
     `Collected ${texts.length} text chunks from ${paths.length} PDFs`
   );
 
-  try {
-    const result = await voyage.countTokens(texts, "voyage-context-3");
+  const result = await voyage.countTokens(texts, "voyage-context-4");
 
-    fs.withWs(
-      "src/test/voyage/__out__/text-tokens.json",
-      JSON.stringify(result, null, 2)
-    );
-    console.log(result);
-    console.log("countTokens result:", JSON.stringify(result, null, 2));
-    return result;
-  } finally {
-    await voyage.exitPython();
-  }
+  fs.withWs(
+    "src/test/voyage/__out__/text-tokens.json",
+    JSON.stringify(result, null, 2)
+  );
+  console.log(result);
+  console.log("countTokens result:", JSON.stringify(result, null, 2));
+  return result;
 }
 
 if (process.argv[3] === "contextual") {
@@ -281,7 +276,6 @@ async function probeContextualLimits() {
     JSON.stringify(results, null, 2)
   );
   console.log("wrote src/test/voyage/__out__/context-limits.json");
-  await voyage.exitPython();
 }
 
 if (process.argv[3] === "limits") {

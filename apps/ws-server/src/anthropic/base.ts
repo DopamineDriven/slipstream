@@ -68,15 +68,13 @@ export class AnthropicBaseService {
             "fallback-credit-2026-06-01",
             "files-api-2025-04-14",
             "extended-cache-ttl-2025-04-11",
-            "web-fetch-2025-09-10",
-            "code-execution-2025-08-25"
+            "web-fetch-2025-09-10"
           ] satisfies Anthropic.Beta.AnthropicBeta[];
         } else {
           return [
             "files-api-2025-04-14",
             "fallback-credit-2026-06-01",
-            "extended-cache-ttl-2025-04-11",
-            "code-execution-2025-08-25"
+            "extended-cache-ttl-2025-04-11"
           ] satisfies Anthropic.Beta.AnthropicBeta[];
         }
       }
@@ -87,16 +85,14 @@ export class AnthropicBaseService {
             "effort-2025-11-24",
             "files-api-2025-04-14",
             "web-fetch-2025-09-10",
-            "extended-cache-ttl-2025-04-11",
-            "code-execution-2025-08-25"
+            "extended-cache-ttl-2025-04-11"
           ] satisfies Anthropic.Beta.AnthropicBeta[];
         } else {
           return [
             "effort-2025-11-24",
             "files-api-2025-04-14",
             "extended-cache-ttl-2025-04-11",
-            "web-fetch-2025-09-10",
-            "code-execution-2025-08-25"
+            "web-fetch-2025-09-10"
           ] satisfies Anthropic.Beta.AnthropicBeta[];
         }
       }

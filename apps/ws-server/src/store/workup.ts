@@ -22,7 +22,7 @@ import type {
 import type { Logger as PinoLogger } from "pino";
 import type { LoggerService } from "@/logger/index.ts";
 import type { PrismaService } from "@/prisma/index.ts";
-import type { VoyageEmbeddingService } from "@/voyage/index.ts";
+import type { VoyageEmbeddingService } from "@slipstream/voyage";
 import type { $Enums } from "@slipstream/db/node/generated/client";
 import type { AttachmentSingleton } from "@slipstream/types";
 

@@ -136,7 +136,7 @@ export class AnthropicService extends AnthropicVectorStoreWorkup {
         // continuation assistant message so the API can associate the
         // tool_use with its parent server_tool_use (code_execution).
         const toolUseBlock: Anthropic.Beta.BetaToolUseBlockParam & {
-          caller?: Anthropic.Beta.BetaServerToolCaller;
+          caller?: Anthropic.Beta.BetaServerToolCaller20260120;
         } = {
           type: "tool_use",
           id: bb.id,
@@ -448,7 +448,7 @@ export class AnthropicService extends AnthropicVectorStoreWorkup {
             bb.input = hasStartInput ? startInput : undefined;
 
             const caller = chunk.content_block.caller;
-            if (caller?.type === "code_execution_20250825") {
+            if (caller?.type === "code_execution_20260120") {
               bb.caller = caller;
             }
 
@@ -460,7 +460,7 @@ export class AnthropicService extends AnthropicVectorStoreWorkup {
                 hasCaller: !!caller,
                 callerType: caller?.type,
                 callerToolId:
-                  caller?.type === "code_execution_20250825"
+                  caller?.type === "code_execution_20260120"
                     ? caller.tool_id
                     : undefined,
                 hasStartInput
@@ -472,9 +472,9 @@ export class AnthropicService extends AnthropicVectorStoreWorkup {
               id: chunk.content_block.id,
               name: chunk.content_block.name,
               inputJson: hasStartInput ? JSON.stringify(startInput) : "",
-              callerType: "code_execution_20250825",
+              callerType: "code_execution_20260120",
               callerToolId:
-                caller?.type === "code_execution_20250825" ? caller.tool_id : ""
+                caller?.type === "code_execution_20260120" ? caller.tool_id : ""
             });
           }
 
@@ -624,9 +624,9 @@ export class AnthropicService extends AnthropicVectorStoreWorkup {
                 const caller =
                   "caller" in block
                     ? (block.caller as
-                        Anthropic.Beta.BetaServerToolCaller | undefined)
+                        Anthropic.Beta.BetaServerToolCaller20260120 | undefined)
                     : undefined;
-                if (caller?.type === "code_execution_20250825") {
+                if (caller?.type === "code_execution_20260120") {
                   bb.caller = caller;
                 }
 
@@ -634,9 +634,9 @@ export class AnthropicService extends AnthropicVectorStoreWorkup {
                   id: block.id,
                   name: block.name,
                   inputJson: hasStartInput ? JSON.stringify(startInput) : "",
-                  callerType: "code_execution_20250825",
+                  callerType: "code_execution_20260120",
                   callerToolId:
-                    caller?.type === "code_execution_20250825"
+                    caller?.type === "code_execution_20260120"
                       ? caller.tool_id
                       : ""
                 });
