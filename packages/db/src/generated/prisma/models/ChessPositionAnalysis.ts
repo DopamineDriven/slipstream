@@ -375,6 +375,7 @@ export type ChessPositionAnalysisWhereInput = {
   engineConfig?: Prisma.XOR<Prisma.ChessEngineConfigScalarRelationFilter, Prisma.ChessEngineConfigWhereInput>
   match?: Prisma.XOR<Prisma.ChessMatchScalarRelationFilter, Prisma.ChessMatchWhereInput>
   hintTurns?: Prisma.ChessTurnListRelationFilter
+  hintTools?: Prisma.ChessToolListRelationFilter
 }
 
 export type ChessPositionAnalysisOrderByWithRelationInput = {
@@ -401,6 +402,7 @@ export type ChessPositionAnalysisOrderByWithRelationInput = {
   engineConfig?: Prisma.ChessEngineConfigOrderByWithRelationInput
   match?: Prisma.ChessMatchOrderByWithRelationInput
   hintTurns?: Prisma.ChessTurnOrderByRelationAggregateInput
+  hintTools?: Prisma.ChessToolOrderByRelationAggregateInput
 }
 
 export type ChessPositionAnalysisWhereUniqueInput = Prisma.AtLeast<{
@@ -430,6 +432,7 @@ export type ChessPositionAnalysisWhereUniqueInput = Prisma.AtLeast<{
   engineConfig?: Prisma.XOR<Prisma.ChessEngineConfigScalarRelationFilter, Prisma.ChessEngineConfigWhereInput>
   match?: Prisma.XOR<Prisma.ChessMatchScalarRelationFilter, Prisma.ChessMatchWhereInput>
   hintTurns?: Prisma.ChessTurnListRelationFilter
+  hintTools?: Prisma.ChessToolListRelationFilter
 }, "id">
 
 export type ChessPositionAnalysisOrderByWithAggregationInput = {
@@ -508,6 +511,7 @@ export type ChessPositionAnalysisCreateInput = {
   engineConfig: Prisma.ChessEngineConfigCreateNestedOneWithoutAnalysesInput
   match: Prisma.ChessMatchCreateNestedOneWithoutAnalysesInput
   hintTurns?: Prisma.ChessTurnCreateNestedManyWithoutHintAnalysisInput
+  hintTools?: Prisma.ChessToolCreateNestedManyWithoutAnalysisInput
 }
 
 export type ChessPositionAnalysisUncheckedCreateInput = {
@@ -532,6 +536,7 @@ export type ChessPositionAnalysisUncheckedCreateInput = {
   principalVarSan?: string | null
   createdAt?: Date | string
   hintTurns?: Prisma.ChessTurnUncheckedCreateNestedManyWithoutHintAnalysisInput
+  hintTools?: Prisma.ChessToolUncheckedCreateNestedManyWithoutAnalysisInput
 }
 
 export type ChessPositionAnalysisUpdateInput = {
@@ -556,6 +561,7 @@ export type ChessPositionAnalysisUpdateInput = {
   engineConfig?: Prisma.ChessEngineConfigUpdateOneRequiredWithoutAnalysesNestedInput
   match?: Prisma.ChessMatchUpdateOneRequiredWithoutAnalysesNestedInput
   hintTurns?: Prisma.ChessTurnUpdateManyWithoutHintAnalysisNestedInput
+  hintTools?: Prisma.ChessToolUpdateManyWithoutAnalysisNestedInput
 }
 
 export type ChessPositionAnalysisUncheckedUpdateInput = {
@@ -580,6 +586,7 @@ export type ChessPositionAnalysisUncheckedUpdateInput = {
   principalVarSan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   hintTurns?: Prisma.ChessTurnUncheckedUpdateManyWithoutHintAnalysisNestedInput
+  hintTools?: Prisma.ChessToolUncheckedUpdateManyWithoutAnalysisNestedInput
 }
 
 export type ChessPositionAnalysisCreateManyInput = {
@@ -657,11 +664,6 @@ export type ChessPositionAnalysisListRelationFilter = {
 
 export type ChessPositionAnalysisOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
-}
-
-export type ChessPositionAnalysisNullableScalarRelationFilter = {
-  is?: Prisma.ChessPositionAnalysisWhereInput | null
-  isNot?: Prisma.ChessPositionAnalysisWhereInput | null
 }
 
 export type ChessPositionAnalysisCountOrderByAggregateInput = {
@@ -759,46 +761,9 @@ export type ChessPositionAnalysisSumOrderByAggregateInput = {
   wdlLoss?: Prisma.SortOrder
 }
 
-export type ChessPositionAnalysisCreateNestedManyWithoutMatchInput = {
-  create?: Prisma.XOR<Prisma.ChessPositionAnalysisCreateWithoutMatchInput, Prisma.ChessPositionAnalysisUncheckedCreateWithoutMatchInput> | Prisma.ChessPositionAnalysisCreateWithoutMatchInput[] | Prisma.ChessPositionAnalysisUncheckedCreateWithoutMatchInput[]
-  connectOrCreate?: Prisma.ChessPositionAnalysisCreateOrConnectWithoutMatchInput | Prisma.ChessPositionAnalysisCreateOrConnectWithoutMatchInput[]
-  createMany?: Prisma.ChessPositionAnalysisCreateManyMatchInputEnvelope
-  connect?: Prisma.ChessPositionAnalysisWhereUniqueInput | Prisma.ChessPositionAnalysisWhereUniqueInput[]
-}
-
-export type ChessPositionAnalysisUncheckedCreateNestedManyWithoutMatchInput = {
-  create?: Prisma.XOR<Prisma.ChessPositionAnalysisCreateWithoutMatchInput, Prisma.ChessPositionAnalysisUncheckedCreateWithoutMatchInput> | Prisma.ChessPositionAnalysisCreateWithoutMatchInput[] | Prisma.ChessPositionAnalysisUncheckedCreateWithoutMatchInput[]
-  connectOrCreate?: Prisma.ChessPositionAnalysisCreateOrConnectWithoutMatchInput | Prisma.ChessPositionAnalysisCreateOrConnectWithoutMatchInput[]
-  createMany?: Prisma.ChessPositionAnalysisCreateManyMatchInputEnvelope
-  connect?: Prisma.ChessPositionAnalysisWhereUniqueInput | Prisma.ChessPositionAnalysisWhereUniqueInput[]
-}
-
-export type ChessPositionAnalysisUpdateManyWithoutMatchNestedInput = {
-  create?: Prisma.XOR<Prisma.ChessPositionAnalysisCreateWithoutMatchInput, Prisma.ChessPositionAnalysisUncheckedCreateWithoutMatchInput> | Prisma.ChessPositionAnalysisCreateWithoutMatchInput[] | Prisma.ChessPositionAnalysisUncheckedCreateWithoutMatchInput[]
-  connectOrCreate?: Prisma.ChessPositionAnalysisCreateOrConnectWithoutMatchInput | Prisma.ChessPositionAnalysisCreateOrConnectWithoutMatchInput[]
-  upsert?: Prisma.ChessPositionAnalysisUpsertWithWhereUniqueWithoutMatchInput | Prisma.ChessPositionAnalysisUpsertWithWhereUniqueWithoutMatchInput[]
-  createMany?: Prisma.ChessPositionAnalysisCreateManyMatchInputEnvelope
-  set?: Prisma.ChessPositionAnalysisWhereUniqueInput | Prisma.ChessPositionAnalysisWhereUniqueInput[]
-  disconnect?: Prisma.ChessPositionAnalysisWhereUniqueInput | Prisma.ChessPositionAnalysisWhereUniqueInput[]
-  delete?: Prisma.ChessPositionAnalysisWhereUniqueInput | Prisma.ChessPositionAnalysisWhereUniqueInput[]
-  connect?: Prisma.ChessPositionAnalysisWhereUniqueInput | Prisma.ChessPositionAnalysisWhereUniqueInput[]
-  update?: Prisma.ChessPositionAnalysisUpdateWithWhereUniqueWithoutMatchInput | Prisma.ChessPositionAnalysisUpdateWithWhereUniqueWithoutMatchInput[]
-  updateMany?: Prisma.ChessPositionAnalysisUpdateManyWithWhereWithoutMatchInput | Prisma.ChessPositionAnalysisUpdateManyWithWhereWithoutMatchInput[]
-  deleteMany?: Prisma.ChessPositionAnalysisScalarWhereInput | Prisma.ChessPositionAnalysisScalarWhereInput[]
-}
-
-export type ChessPositionAnalysisUncheckedUpdateManyWithoutMatchNestedInput = {
-  create?: Prisma.XOR<Prisma.ChessPositionAnalysisCreateWithoutMatchInput, Prisma.ChessPositionAnalysisUncheckedCreateWithoutMatchInput> | Prisma.ChessPositionAnalysisCreateWithoutMatchInput[] | Prisma.ChessPositionAnalysisUncheckedCreateWithoutMatchInput[]
-  connectOrCreate?: Prisma.ChessPositionAnalysisCreateOrConnectWithoutMatchInput | Prisma.ChessPositionAnalysisCreateOrConnectWithoutMatchInput[]
-  upsert?: Prisma.ChessPositionAnalysisUpsertWithWhereUniqueWithoutMatchInput | Prisma.ChessPositionAnalysisUpsertWithWhereUniqueWithoutMatchInput[]
-  createMany?: Prisma.ChessPositionAnalysisCreateManyMatchInputEnvelope
-  set?: Prisma.ChessPositionAnalysisWhereUniqueInput | Prisma.ChessPositionAnalysisWhereUniqueInput[]
-  disconnect?: Prisma.ChessPositionAnalysisWhereUniqueInput | Prisma.ChessPositionAnalysisWhereUniqueInput[]
-  delete?: Prisma.ChessPositionAnalysisWhereUniqueInput | Prisma.ChessPositionAnalysisWhereUniqueInput[]
-  connect?: Prisma.ChessPositionAnalysisWhereUniqueInput | Prisma.ChessPositionAnalysisWhereUniqueInput[]
-  update?: Prisma.ChessPositionAnalysisUpdateWithWhereUniqueWithoutMatchInput | Prisma.ChessPositionAnalysisUpdateWithWhereUniqueWithoutMatchInput[]
-  updateMany?: Prisma.ChessPositionAnalysisUpdateManyWithWhereWithoutMatchInput | Prisma.ChessPositionAnalysisUpdateManyWithWhereWithoutMatchInput[]
-  deleteMany?: Prisma.ChessPositionAnalysisScalarWhereInput | Prisma.ChessPositionAnalysisScalarWhereInput[]
+export type ChessPositionAnalysisNullableScalarRelationFilter = {
+  is?: Prisma.ChessPositionAnalysisWhereInput | null
+  isNot?: Prisma.ChessPositionAnalysisWhereInput | null
 }
 
 export type ChessPositionAnalysisCreateNestedManyWithoutEngineConfigInput = {
@@ -843,6 +808,68 @@ export type ChessPositionAnalysisUncheckedUpdateManyWithoutEngineConfigNestedInp
   deleteMany?: Prisma.ChessPositionAnalysisScalarWhereInput | Prisma.ChessPositionAnalysisScalarWhereInput[]
 }
 
+export type ChessPositionAnalysisCreateNestedManyWithoutMatchInput = {
+  create?: Prisma.XOR<Prisma.ChessPositionAnalysisCreateWithoutMatchInput, Prisma.ChessPositionAnalysisUncheckedCreateWithoutMatchInput> | Prisma.ChessPositionAnalysisCreateWithoutMatchInput[] | Prisma.ChessPositionAnalysisUncheckedCreateWithoutMatchInput[]
+  connectOrCreate?: Prisma.ChessPositionAnalysisCreateOrConnectWithoutMatchInput | Prisma.ChessPositionAnalysisCreateOrConnectWithoutMatchInput[]
+  createMany?: Prisma.ChessPositionAnalysisCreateManyMatchInputEnvelope
+  connect?: Prisma.ChessPositionAnalysisWhereUniqueInput | Prisma.ChessPositionAnalysisWhereUniqueInput[]
+}
+
+export type ChessPositionAnalysisUncheckedCreateNestedManyWithoutMatchInput = {
+  create?: Prisma.XOR<Prisma.ChessPositionAnalysisCreateWithoutMatchInput, Prisma.ChessPositionAnalysisUncheckedCreateWithoutMatchInput> | Prisma.ChessPositionAnalysisCreateWithoutMatchInput[] | Prisma.ChessPositionAnalysisUncheckedCreateWithoutMatchInput[]
+  connectOrCreate?: Prisma.ChessPositionAnalysisCreateOrConnectWithoutMatchInput | Prisma.ChessPositionAnalysisCreateOrConnectWithoutMatchInput[]
+  createMany?: Prisma.ChessPositionAnalysisCreateManyMatchInputEnvelope
+  connect?: Prisma.ChessPositionAnalysisWhereUniqueInput | Prisma.ChessPositionAnalysisWhereUniqueInput[]
+}
+
+export type ChessPositionAnalysisUpdateManyWithoutMatchNestedInput = {
+  create?: Prisma.XOR<Prisma.ChessPositionAnalysisCreateWithoutMatchInput, Prisma.ChessPositionAnalysisUncheckedCreateWithoutMatchInput> | Prisma.ChessPositionAnalysisCreateWithoutMatchInput[] | Prisma.ChessPositionAnalysisUncheckedCreateWithoutMatchInput[]
+  connectOrCreate?: Prisma.ChessPositionAnalysisCreateOrConnectWithoutMatchInput | Prisma.ChessPositionAnalysisCreateOrConnectWithoutMatchInput[]
+  upsert?: Prisma.ChessPositionAnalysisUpsertWithWhereUniqueWithoutMatchInput | Prisma.ChessPositionAnalysisUpsertWithWhereUniqueWithoutMatchInput[]
+  createMany?: Prisma.ChessPositionAnalysisCreateManyMatchInputEnvelope
+  set?: Prisma.ChessPositionAnalysisWhereUniqueInput | Prisma.ChessPositionAnalysisWhereUniqueInput[]
+  disconnect?: Prisma.ChessPositionAnalysisWhereUniqueInput | Prisma.ChessPositionAnalysisWhereUniqueInput[]
+  delete?: Prisma.ChessPositionAnalysisWhereUniqueInput | Prisma.ChessPositionAnalysisWhereUniqueInput[]
+  connect?: Prisma.ChessPositionAnalysisWhereUniqueInput | Prisma.ChessPositionAnalysisWhereUniqueInput[]
+  update?: Prisma.ChessPositionAnalysisUpdateWithWhereUniqueWithoutMatchInput | Prisma.ChessPositionAnalysisUpdateWithWhereUniqueWithoutMatchInput[]
+  updateMany?: Prisma.ChessPositionAnalysisUpdateManyWithWhereWithoutMatchInput | Prisma.ChessPositionAnalysisUpdateManyWithWhereWithoutMatchInput[]
+  deleteMany?: Prisma.ChessPositionAnalysisScalarWhereInput | Prisma.ChessPositionAnalysisScalarWhereInput[]
+}
+
+export type ChessPositionAnalysisUncheckedUpdateManyWithoutMatchNestedInput = {
+  create?: Prisma.XOR<Prisma.ChessPositionAnalysisCreateWithoutMatchInput, Prisma.ChessPositionAnalysisUncheckedCreateWithoutMatchInput> | Prisma.ChessPositionAnalysisCreateWithoutMatchInput[] | Prisma.ChessPositionAnalysisUncheckedCreateWithoutMatchInput[]
+  connectOrCreate?: Prisma.ChessPositionAnalysisCreateOrConnectWithoutMatchInput | Prisma.ChessPositionAnalysisCreateOrConnectWithoutMatchInput[]
+  upsert?: Prisma.ChessPositionAnalysisUpsertWithWhereUniqueWithoutMatchInput | Prisma.ChessPositionAnalysisUpsertWithWhereUniqueWithoutMatchInput[]
+  createMany?: Prisma.ChessPositionAnalysisCreateManyMatchInputEnvelope
+  set?: Prisma.ChessPositionAnalysisWhereUniqueInput | Prisma.ChessPositionAnalysisWhereUniqueInput[]
+  disconnect?: Prisma.ChessPositionAnalysisWhereUniqueInput | Prisma.ChessPositionAnalysisWhereUniqueInput[]
+  delete?: Prisma.ChessPositionAnalysisWhereUniqueInput | Prisma.ChessPositionAnalysisWhereUniqueInput[]
+  connect?: Prisma.ChessPositionAnalysisWhereUniqueInput | Prisma.ChessPositionAnalysisWhereUniqueInput[]
+  update?: Prisma.ChessPositionAnalysisUpdateWithWhereUniqueWithoutMatchInput | Prisma.ChessPositionAnalysisUpdateWithWhereUniqueWithoutMatchInput[]
+  updateMany?: Prisma.ChessPositionAnalysisUpdateManyWithWhereWithoutMatchInput | Prisma.ChessPositionAnalysisUpdateManyWithWhereWithoutMatchInput[]
+  deleteMany?: Prisma.ChessPositionAnalysisScalarWhereInput | Prisma.ChessPositionAnalysisScalarWhereInput[]
+}
+
+export type EnumChessAnalysisPurposeFieldUpdateOperationsInput = {
+  set?: $Enums.ChessAnalysisPurpose
+}
+
+export type ChessPositionAnalysisCreateNestedOneWithoutHintToolsInput = {
+  create?: Prisma.XOR<Prisma.ChessPositionAnalysisCreateWithoutHintToolsInput, Prisma.ChessPositionAnalysisUncheckedCreateWithoutHintToolsInput>
+  connectOrCreate?: Prisma.ChessPositionAnalysisCreateOrConnectWithoutHintToolsInput
+  connect?: Prisma.ChessPositionAnalysisWhereUniqueInput
+}
+
+export type ChessPositionAnalysisUpdateOneWithoutHintToolsNestedInput = {
+  create?: Prisma.XOR<Prisma.ChessPositionAnalysisCreateWithoutHintToolsInput, Prisma.ChessPositionAnalysisUncheckedCreateWithoutHintToolsInput>
+  connectOrCreate?: Prisma.ChessPositionAnalysisCreateOrConnectWithoutHintToolsInput
+  upsert?: Prisma.ChessPositionAnalysisUpsertWithoutHintToolsInput
+  disconnect?: Prisma.ChessPositionAnalysisWhereInput | boolean
+  delete?: Prisma.ChessPositionAnalysisWhereInput | boolean
+  connect?: Prisma.ChessPositionAnalysisWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ChessPositionAnalysisUpdateToOneWithWhereWithoutHintToolsInput, Prisma.ChessPositionAnalysisUpdateWithoutHintToolsInput>, Prisma.ChessPositionAnalysisUncheckedUpdateWithoutHintToolsInput>
+}
+
 export type ChessPositionAnalysisCreateNestedOneWithoutHintTurnsInput = {
   create?: Prisma.XOR<Prisma.ChessPositionAnalysisCreateWithoutHintTurnsInput, Prisma.ChessPositionAnalysisUncheckedCreateWithoutHintTurnsInput>
   connectOrCreate?: Prisma.ChessPositionAnalysisCreateOrConnectWithoutHintTurnsInput
@@ -857,108 +884,6 @@ export type ChessPositionAnalysisUpdateOneWithoutHintTurnsNestedInput = {
   delete?: Prisma.ChessPositionAnalysisWhereInput | boolean
   connect?: Prisma.ChessPositionAnalysisWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.ChessPositionAnalysisUpdateToOneWithWhereWithoutHintTurnsInput, Prisma.ChessPositionAnalysisUpdateWithoutHintTurnsInput>, Prisma.ChessPositionAnalysisUncheckedUpdateWithoutHintTurnsInput>
-}
-
-export type EnumChessAnalysisPurposeFieldUpdateOperationsInput = {
-  set?: $Enums.ChessAnalysisPurpose
-}
-
-export type ChessPositionAnalysisCreateWithoutMatchInput = {
-  id?: string
-  ply: number
-  fen: string
-  purpose: $Enums.ChessAnalysisPurpose
-  depth?: number | null
-  selDepth?: number | null
-  nodes?: bigint | number | null
-  elapsedMs?: number | null
-  scoreCp?: number | null
-  scoreMate?: number | null
-  wdlWin?: number | null
-  wdlDraw?: number | null
-  wdlLoss?: number | null
-  bestMoveUci?: string | null
-  bestMoveSan?: string | null
-  principalVarUci?: string | null
-  principalVarSan?: string | null
-  createdAt?: Date | string
-  engineConfig: Prisma.ChessEngineConfigCreateNestedOneWithoutAnalysesInput
-  hintTurns?: Prisma.ChessTurnCreateNestedManyWithoutHintAnalysisInput
-}
-
-export type ChessPositionAnalysisUncheckedCreateWithoutMatchInput = {
-  id?: string
-  ply: number
-  fen: string
-  purpose: $Enums.ChessAnalysisPurpose
-  engineConfigId: string
-  depth?: number | null
-  selDepth?: number | null
-  nodes?: bigint | number | null
-  elapsedMs?: number | null
-  scoreCp?: number | null
-  scoreMate?: number | null
-  wdlWin?: number | null
-  wdlDraw?: number | null
-  wdlLoss?: number | null
-  bestMoveUci?: string | null
-  bestMoveSan?: string | null
-  principalVarUci?: string | null
-  principalVarSan?: string | null
-  createdAt?: Date | string
-  hintTurns?: Prisma.ChessTurnUncheckedCreateNestedManyWithoutHintAnalysisInput
-}
-
-export type ChessPositionAnalysisCreateOrConnectWithoutMatchInput = {
-  where: Prisma.ChessPositionAnalysisWhereUniqueInput
-  create: Prisma.XOR<Prisma.ChessPositionAnalysisCreateWithoutMatchInput, Prisma.ChessPositionAnalysisUncheckedCreateWithoutMatchInput>
-}
-
-export type ChessPositionAnalysisCreateManyMatchInputEnvelope = {
-  data: Prisma.ChessPositionAnalysisCreateManyMatchInput | Prisma.ChessPositionAnalysisCreateManyMatchInput[]
-  skipDuplicates?: boolean
-}
-
-export type ChessPositionAnalysisUpsertWithWhereUniqueWithoutMatchInput = {
-  where: Prisma.ChessPositionAnalysisWhereUniqueInput
-  update: Prisma.XOR<Prisma.ChessPositionAnalysisUpdateWithoutMatchInput, Prisma.ChessPositionAnalysisUncheckedUpdateWithoutMatchInput>
-  create: Prisma.XOR<Prisma.ChessPositionAnalysisCreateWithoutMatchInput, Prisma.ChessPositionAnalysisUncheckedCreateWithoutMatchInput>
-}
-
-export type ChessPositionAnalysisUpdateWithWhereUniqueWithoutMatchInput = {
-  where: Prisma.ChessPositionAnalysisWhereUniqueInput
-  data: Prisma.XOR<Prisma.ChessPositionAnalysisUpdateWithoutMatchInput, Prisma.ChessPositionAnalysisUncheckedUpdateWithoutMatchInput>
-}
-
-export type ChessPositionAnalysisUpdateManyWithWhereWithoutMatchInput = {
-  where: Prisma.ChessPositionAnalysisScalarWhereInput
-  data: Prisma.XOR<Prisma.ChessPositionAnalysisUpdateManyMutationInput, Prisma.ChessPositionAnalysisUncheckedUpdateManyWithoutMatchInput>
-}
-
-export type ChessPositionAnalysisScalarWhereInput = {
-  AND?: Prisma.ChessPositionAnalysisScalarWhereInput | Prisma.ChessPositionAnalysisScalarWhereInput[]
-  OR?: Prisma.ChessPositionAnalysisScalarWhereInput[]
-  NOT?: Prisma.ChessPositionAnalysisScalarWhereInput | Prisma.ChessPositionAnalysisScalarWhereInput[]
-  id?: Prisma.StringFilter<"ChessPositionAnalysis"> | string
-  matchId?: Prisma.StringFilter<"ChessPositionAnalysis"> | string
-  ply?: Prisma.IntFilter<"ChessPositionAnalysis"> | number
-  fen?: Prisma.StringFilter<"ChessPositionAnalysis"> | string
-  purpose?: Prisma.EnumChessAnalysisPurposeFilter<"ChessPositionAnalysis"> | $Enums.ChessAnalysisPurpose
-  engineConfigId?: Prisma.StringFilter<"ChessPositionAnalysis"> | string
-  depth?: Prisma.IntNullableFilter<"ChessPositionAnalysis"> | number | null
-  selDepth?: Prisma.IntNullableFilter<"ChessPositionAnalysis"> | number | null
-  nodes?: Prisma.BigIntNullableFilter<"ChessPositionAnalysis"> | bigint | number | null
-  elapsedMs?: Prisma.FloatNullableFilter<"ChessPositionAnalysis"> | number | null
-  scoreCp?: Prisma.FloatNullableFilter<"ChessPositionAnalysis"> | number | null
-  scoreMate?: Prisma.IntNullableFilter<"ChessPositionAnalysis"> | number | null
-  wdlWin?: Prisma.FloatNullableFilter<"ChessPositionAnalysis"> | number | null
-  wdlDraw?: Prisma.FloatNullableFilter<"ChessPositionAnalysis"> | number | null
-  wdlLoss?: Prisma.FloatNullableFilter<"ChessPositionAnalysis"> | number | null
-  bestMoveUci?: Prisma.StringNullableFilter<"ChessPositionAnalysis"> | string | null
-  bestMoveSan?: Prisma.StringNullableFilter<"ChessPositionAnalysis"> | string | null
-  principalVarUci?: Prisma.StringNullableFilter<"ChessPositionAnalysis"> | string | null
-  principalVarSan?: Prisma.StringNullableFilter<"ChessPositionAnalysis"> | string | null
-  createdAt?: Prisma.DateTimeFilter<"ChessPositionAnalysis"> | Date | string
 }
 
 export type ChessPositionAnalysisCreateWithoutEngineConfigInput = {
@@ -982,6 +907,7 @@ export type ChessPositionAnalysisCreateWithoutEngineConfigInput = {
   createdAt?: Date | string
   match: Prisma.ChessMatchCreateNestedOneWithoutAnalysesInput
   hintTurns?: Prisma.ChessTurnCreateNestedManyWithoutHintAnalysisInput
+  hintTools?: Prisma.ChessToolCreateNestedManyWithoutAnalysisInput
 }
 
 export type ChessPositionAnalysisUncheckedCreateWithoutEngineConfigInput = {
@@ -1005,6 +931,7 @@ export type ChessPositionAnalysisUncheckedCreateWithoutEngineConfigInput = {
   principalVarSan?: string | null
   createdAt?: Date | string
   hintTurns?: Prisma.ChessTurnUncheckedCreateNestedManyWithoutHintAnalysisInput
+  hintTools?: Prisma.ChessToolUncheckedCreateNestedManyWithoutAnalysisInput
 }
 
 export type ChessPositionAnalysisCreateOrConnectWithoutEngineConfigInput = {
@@ -1033,6 +960,218 @@ export type ChessPositionAnalysisUpdateManyWithWhereWithoutEngineConfigInput = {
   data: Prisma.XOR<Prisma.ChessPositionAnalysisUpdateManyMutationInput, Prisma.ChessPositionAnalysisUncheckedUpdateManyWithoutEngineConfigInput>
 }
 
+export type ChessPositionAnalysisScalarWhereInput = {
+  AND?: Prisma.ChessPositionAnalysisScalarWhereInput | Prisma.ChessPositionAnalysisScalarWhereInput[]
+  OR?: Prisma.ChessPositionAnalysisScalarWhereInput[]
+  NOT?: Prisma.ChessPositionAnalysisScalarWhereInput | Prisma.ChessPositionAnalysisScalarWhereInput[]
+  id?: Prisma.StringFilter<"ChessPositionAnalysis"> | string
+  matchId?: Prisma.StringFilter<"ChessPositionAnalysis"> | string
+  ply?: Prisma.IntFilter<"ChessPositionAnalysis"> | number
+  fen?: Prisma.StringFilter<"ChessPositionAnalysis"> | string
+  purpose?: Prisma.EnumChessAnalysisPurposeFilter<"ChessPositionAnalysis"> | $Enums.ChessAnalysisPurpose
+  engineConfigId?: Prisma.StringFilter<"ChessPositionAnalysis"> | string
+  depth?: Prisma.IntNullableFilter<"ChessPositionAnalysis"> | number | null
+  selDepth?: Prisma.IntNullableFilter<"ChessPositionAnalysis"> | number | null
+  nodes?: Prisma.BigIntNullableFilter<"ChessPositionAnalysis"> | bigint | number | null
+  elapsedMs?: Prisma.FloatNullableFilter<"ChessPositionAnalysis"> | number | null
+  scoreCp?: Prisma.FloatNullableFilter<"ChessPositionAnalysis"> | number | null
+  scoreMate?: Prisma.IntNullableFilter<"ChessPositionAnalysis"> | number | null
+  wdlWin?: Prisma.FloatNullableFilter<"ChessPositionAnalysis"> | number | null
+  wdlDraw?: Prisma.FloatNullableFilter<"ChessPositionAnalysis"> | number | null
+  wdlLoss?: Prisma.FloatNullableFilter<"ChessPositionAnalysis"> | number | null
+  bestMoveUci?: Prisma.StringNullableFilter<"ChessPositionAnalysis"> | string | null
+  bestMoveSan?: Prisma.StringNullableFilter<"ChessPositionAnalysis"> | string | null
+  principalVarUci?: Prisma.StringNullableFilter<"ChessPositionAnalysis"> | string | null
+  principalVarSan?: Prisma.StringNullableFilter<"ChessPositionAnalysis"> | string | null
+  createdAt?: Prisma.DateTimeFilter<"ChessPositionAnalysis"> | Date | string
+}
+
+export type ChessPositionAnalysisCreateWithoutMatchInput = {
+  id?: string
+  ply: number
+  fen: string
+  purpose: $Enums.ChessAnalysisPurpose
+  depth?: number | null
+  selDepth?: number | null
+  nodes?: bigint | number | null
+  elapsedMs?: number | null
+  scoreCp?: number | null
+  scoreMate?: number | null
+  wdlWin?: number | null
+  wdlDraw?: number | null
+  wdlLoss?: number | null
+  bestMoveUci?: string | null
+  bestMoveSan?: string | null
+  principalVarUci?: string | null
+  principalVarSan?: string | null
+  createdAt?: Date | string
+  engineConfig: Prisma.ChessEngineConfigCreateNestedOneWithoutAnalysesInput
+  hintTurns?: Prisma.ChessTurnCreateNestedManyWithoutHintAnalysisInput
+  hintTools?: Prisma.ChessToolCreateNestedManyWithoutAnalysisInput
+}
+
+export type ChessPositionAnalysisUncheckedCreateWithoutMatchInput = {
+  id?: string
+  ply: number
+  fen: string
+  purpose: $Enums.ChessAnalysisPurpose
+  engineConfigId: string
+  depth?: number | null
+  selDepth?: number | null
+  nodes?: bigint | number | null
+  elapsedMs?: number | null
+  scoreCp?: number | null
+  scoreMate?: number | null
+  wdlWin?: number | null
+  wdlDraw?: number | null
+  wdlLoss?: number | null
+  bestMoveUci?: string | null
+  bestMoveSan?: string | null
+  principalVarUci?: string | null
+  principalVarSan?: string | null
+  createdAt?: Date | string
+  hintTurns?: Prisma.ChessTurnUncheckedCreateNestedManyWithoutHintAnalysisInput
+  hintTools?: Prisma.ChessToolUncheckedCreateNestedManyWithoutAnalysisInput
+}
+
+export type ChessPositionAnalysisCreateOrConnectWithoutMatchInput = {
+  where: Prisma.ChessPositionAnalysisWhereUniqueInput
+  create: Prisma.XOR<Prisma.ChessPositionAnalysisCreateWithoutMatchInput, Prisma.ChessPositionAnalysisUncheckedCreateWithoutMatchInput>
+}
+
+export type ChessPositionAnalysisCreateManyMatchInputEnvelope = {
+  data: Prisma.ChessPositionAnalysisCreateManyMatchInput | Prisma.ChessPositionAnalysisCreateManyMatchInput[]
+  skipDuplicates?: boolean
+}
+
+export type ChessPositionAnalysisUpsertWithWhereUniqueWithoutMatchInput = {
+  where: Prisma.ChessPositionAnalysisWhereUniqueInput
+  update: Prisma.XOR<Prisma.ChessPositionAnalysisUpdateWithoutMatchInput, Prisma.ChessPositionAnalysisUncheckedUpdateWithoutMatchInput>
+  create: Prisma.XOR<Prisma.ChessPositionAnalysisCreateWithoutMatchInput, Prisma.ChessPositionAnalysisUncheckedCreateWithoutMatchInput>
+}
+
+export type ChessPositionAnalysisUpdateWithWhereUniqueWithoutMatchInput = {
+  where: Prisma.ChessPositionAnalysisWhereUniqueInput
+  data: Prisma.XOR<Prisma.ChessPositionAnalysisUpdateWithoutMatchInput, Prisma.ChessPositionAnalysisUncheckedUpdateWithoutMatchInput>
+}
+
+export type ChessPositionAnalysisUpdateManyWithWhereWithoutMatchInput = {
+  where: Prisma.ChessPositionAnalysisScalarWhereInput
+  data: Prisma.XOR<Prisma.ChessPositionAnalysisUpdateManyMutationInput, Prisma.ChessPositionAnalysisUncheckedUpdateManyWithoutMatchInput>
+}
+
+export type ChessPositionAnalysisCreateWithoutHintToolsInput = {
+  id?: string
+  ply: number
+  fen: string
+  purpose: $Enums.ChessAnalysisPurpose
+  depth?: number | null
+  selDepth?: number | null
+  nodes?: bigint | number | null
+  elapsedMs?: number | null
+  scoreCp?: number | null
+  scoreMate?: number | null
+  wdlWin?: number | null
+  wdlDraw?: number | null
+  wdlLoss?: number | null
+  bestMoveUci?: string | null
+  bestMoveSan?: string | null
+  principalVarUci?: string | null
+  principalVarSan?: string | null
+  createdAt?: Date | string
+  engineConfig: Prisma.ChessEngineConfigCreateNestedOneWithoutAnalysesInput
+  match: Prisma.ChessMatchCreateNestedOneWithoutAnalysesInput
+  hintTurns?: Prisma.ChessTurnCreateNestedManyWithoutHintAnalysisInput
+}
+
+export type ChessPositionAnalysisUncheckedCreateWithoutHintToolsInput = {
+  id?: string
+  matchId: string
+  ply: number
+  fen: string
+  purpose: $Enums.ChessAnalysisPurpose
+  engineConfigId: string
+  depth?: number | null
+  selDepth?: number | null
+  nodes?: bigint | number | null
+  elapsedMs?: number | null
+  scoreCp?: number | null
+  scoreMate?: number | null
+  wdlWin?: number | null
+  wdlDraw?: number | null
+  wdlLoss?: number | null
+  bestMoveUci?: string | null
+  bestMoveSan?: string | null
+  principalVarUci?: string | null
+  principalVarSan?: string | null
+  createdAt?: Date | string
+  hintTurns?: Prisma.ChessTurnUncheckedCreateNestedManyWithoutHintAnalysisInput
+}
+
+export type ChessPositionAnalysisCreateOrConnectWithoutHintToolsInput = {
+  where: Prisma.ChessPositionAnalysisWhereUniqueInput
+  create: Prisma.XOR<Prisma.ChessPositionAnalysisCreateWithoutHintToolsInput, Prisma.ChessPositionAnalysisUncheckedCreateWithoutHintToolsInput>
+}
+
+export type ChessPositionAnalysisUpsertWithoutHintToolsInput = {
+  update: Prisma.XOR<Prisma.ChessPositionAnalysisUpdateWithoutHintToolsInput, Prisma.ChessPositionAnalysisUncheckedUpdateWithoutHintToolsInput>
+  create: Prisma.XOR<Prisma.ChessPositionAnalysisCreateWithoutHintToolsInput, Prisma.ChessPositionAnalysisUncheckedCreateWithoutHintToolsInput>
+  where?: Prisma.ChessPositionAnalysisWhereInput
+}
+
+export type ChessPositionAnalysisUpdateToOneWithWhereWithoutHintToolsInput = {
+  where?: Prisma.ChessPositionAnalysisWhereInput
+  data: Prisma.XOR<Prisma.ChessPositionAnalysisUpdateWithoutHintToolsInput, Prisma.ChessPositionAnalysisUncheckedUpdateWithoutHintToolsInput>
+}
+
+export type ChessPositionAnalysisUpdateWithoutHintToolsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  ply?: Prisma.IntFieldUpdateOperationsInput | number
+  fen?: Prisma.StringFieldUpdateOperationsInput | string
+  purpose?: Prisma.EnumChessAnalysisPurposeFieldUpdateOperationsInput | $Enums.ChessAnalysisPurpose
+  depth?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  selDepth?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  nodes?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  elapsedMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  scoreCp?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  scoreMate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  wdlWin?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  wdlDraw?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  wdlLoss?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  bestMoveUci?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bestMoveSan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  principalVarUci?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  principalVarSan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  engineConfig?: Prisma.ChessEngineConfigUpdateOneRequiredWithoutAnalysesNestedInput
+  match?: Prisma.ChessMatchUpdateOneRequiredWithoutAnalysesNestedInput
+  hintTurns?: Prisma.ChessTurnUpdateManyWithoutHintAnalysisNestedInput
+}
+
+export type ChessPositionAnalysisUncheckedUpdateWithoutHintToolsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  matchId?: Prisma.StringFieldUpdateOperationsInput | string
+  ply?: Prisma.IntFieldUpdateOperationsInput | number
+  fen?: Prisma.StringFieldUpdateOperationsInput | string
+  purpose?: Prisma.EnumChessAnalysisPurposeFieldUpdateOperationsInput | $Enums.ChessAnalysisPurpose
+  engineConfigId?: Prisma.StringFieldUpdateOperationsInput | string
+  depth?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  selDepth?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  nodes?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  elapsedMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  scoreCp?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  scoreMate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  wdlWin?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  wdlDraw?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  wdlLoss?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  bestMoveUci?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bestMoveSan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  principalVarUci?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  principalVarSan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  hintTurns?: Prisma.ChessTurnUncheckedUpdateManyWithoutHintAnalysisNestedInput
+}
+
 export type ChessPositionAnalysisCreateWithoutHintTurnsInput = {
   id?: string
   ply: number
@@ -1054,6 +1193,7 @@ export type ChessPositionAnalysisCreateWithoutHintTurnsInput = {
   createdAt?: Date | string
   engineConfig: Prisma.ChessEngineConfigCreateNestedOneWithoutAnalysesInput
   match: Prisma.ChessMatchCreateNestedOneWithoutAnalysesInput
+  hintTools?: Prisma.ChessToolCreateNestedManyWithoutAnalysisInput
 }
 
 export type ChessPositionAnalysisUncheckedCreateWithoutHintTurnsInput = {
@@ -1077,6 +1217,7 @@ export type ChessPositionAnalysisUncheckedCreateWithoutHintTurnsInput = {
   principalVarUci?: string | null
   principalVarSan?: string | null
   createdAt?: Date | string
+  hintTools?: Prisma.ChessToolUncheckedCreateNestedManyWithoutAnalysisInput
 }
 
 export type ChessPositionAnalysisCreateOrConnectWithoutHintTurnsInput = {
@@ -1116,6 +1257,7 @@ export type ChessPositionAnalysisUpdateWithoutHintTurnsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   engineConfig?: Prisma.ChessEngineConfigUpdateOneRequiredWithoutAnalysesNestedInput
   match?: Prisma.ChessMatchUpdateOneRequiredWithoutAnalysesNestedInput
+  hintTools?: Prisma.ChessToolUpdateManyWithoutAnalysisNestedInput
 }
 
 export type ChessPositionAnalysisUncheckedUpdateWithoutHintTurnsInput = {
@@ -1125,6 +1267,99 @@ export type ChessPositionAnalysisUncheckedUpdateWithoutHintTurnsInput = {
   fen?: Prisma.StringFieldUpdateOperationsInput | string
   purpose?: Prisma.EnumChessAnalysisPurposeFieldUpdateOperationsInput | $Enums.ChessAnalysisPurpose
   engineConfigId?: Prisma.StringFieldUpdateOperationsInput | string
+  depth?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  selDepth?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  nodes?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  elapsedMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  scoreCp?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  scoreMate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  wdlWin?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  wdlDraw?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  wdlLoss?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  bestMoveUci?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bestMoveSan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  principalVarUci?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  principalVarSan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  hintTools?: Prisma.ChessToolUncheckedUpdateManyWithoutAnalysisNestedInput
+}
+
+export type ChessPositionAnalysisCreateManyEngineConfigInput = {
+  id?: string
+  matchId: string
+  ply: number
+  fen: string
+  purpose: $Enums.ChessAnalysisPurpose
+  depth?: number | null
+  selDepth?: number | null
+  nodes?: bigint | number | null
+  elapsedMs?: number | null
+  scoreCp?: number | null
+  scoreMate?: number | null
+  wdlWin?: number | null
+  wdlDraw?: number | null
+  wdlLoss?: number | null
+  bestMoveUci?: string | null
+  bestMoveSan?: string | null
+  principalVarUci?: string | null
+  principalVarSan?: string | null
+  createdAt?: Date | string
+}
+
+export type ChessPositionAnalysisUpdateWithoutEngineConfigInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  ply?: Prisma.IntFieldUpdateOperationsInput | number
+  fen?: Prisma.StringFieldUpdateOperationsInput | string
+  purpose?: Prisma.EnumChessAnalysisPurposeFieldUpdateOperationsInput | $Enums.ChessAnalysisPurpose
+  depth?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  selDepth?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  nodes?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  elapsedMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  scoreCp?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  scoreMate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  wdlWin?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  wdlDraw?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  wdlLoss?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  bestMoveUci?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bestMoveSan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  principalVarUci?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  principalVarSan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  match?: Prisma.ChessMatchUpdateOneRequiredWithoutAnalysesNestedInput
+  hintTurns?: Prisma.ChessTurnUpdateManyWithoutHintAnalysisNestedInput
+  hintTools?: Prisma.ChessToolUpdateManyWithoutAnalysisNestedInput
+}
+
+export type ChessPositionAnalysisUncheckedUpdateWithoutEngineConfigInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  matchId?: Prisma.StringFieldUpdateOperationsInput | string
+  ply?: Prisma.IntFieldUpdateOperationsInput | number
+  fen?: Prisma.StringFieldUpdateOperationsInput | string
+  purpose?: Prisma.EnumChessAnalysisPurposeFieldUpdateOperationsInput | $Enums.ChessAnalysisPurpose
+  depth?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  selDepth?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  nodes?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  elapsedMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  scoreCp?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  scoreMate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  wdlWin?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  wdlDraw?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  wdlLoss?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  bestMoveUci?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bestMoveSan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  principalVarUci?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  principalVarSan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  hintTurns?: Prisma.ChessTurnUncheckedUpdateManyWithoutHintAnalysisNestedInput
+  hintTools?: Prisma.ChessToolUncheckedUpdateManyWithoutAnalysisNestedInput
+}
+
+export type ChessPositionAnalysisUncheckedUpdateManyWithoutEngineConfigInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  matchId?: Prisma.StringFieldUpdateOperationsInput | string
+  ply?: Prisma.IntFieldUpdateOperationsInput | number
+  fen?: Prisma.StringFieldUpdateOperationsInput | string
+  purpose?: Prisma.EnumChessAnalysisPurposeFieldUpdateOperationsInput | $Enums.ChessAnalysisPurpose
   depth?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   selDepth?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   nodes?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
@@ -1184,6 +1419,7 @@ export type ChessPositionAnalysisUpdateWithoutMatchInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   engineConfig?: Prisma.ChessEngineConfigUpdateOneRequiredWithoutAnalysesNestedInput
   hintTurns?: Prisma.ChessTurnUpdateManyWithoutHintAnalysisNestedInput
+  hintTools?: Prisma.ChessToolUpdateManyWithoutAnalysisNestedInput
 }
 
 export type ChessPositionAnalysisUncheckedUpdateWithoutMatchInput = {
@@ -1207,6 +1443,7 @@ export type ChessPositionAnalysisUncheckedUpdateWithoutMatchInput = {
   principalVarSan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   hintTurns?: Prisma.ChessTurnUncheckedUpdateManyWithoutHintAnalysisNestedInput
+  hintTools?: Prisma.ChessToolUncheckedUpdateManyWithoutAnalysisNestedInput
 }
 
 export type ChessPositionAnalysisUncheckedUpdateManyWithoutMatchInput = {
@@ -1231,96 +1468,6 @@ export type ChessPositionAnalysisUncheckedUpdateManyWithoutMatchInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
-export type ChessPositionAnalysisCreateManyEngineConfigInput = {
-  id?: string
-  matchId: string
-  ply: number
-  fen: string
-  purpose: $Enums.ChessAnalysisPurpose
-  depth?: number | null
-  selDepth?: number | null
-  nodes?: bigint | number | null
-  elapsedMs?: number | null
-  scoreCp?: number | null
-  scoreMate?: number | null
-  wdlWin?: number | null
-  wdlDraw?: number | null
-  wdlLoss?: number | null
-  bestMoveUci?: string | null
-  bestMoveSan?: string | null
-  principalVarUci?: string | null
-  principalVarSan?: string | null
-  createdAt?: Date | string
-}
-
-export type ChessPositionAnalysisUpdateWithoutEngineConfigInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  ply?: Prisma.IntFieldUpdateOperationsInput | number
-  fen?: Prisma.StringFieldUpdateOperationsInput | string
-  purpose?: Prisma.EnumChessAnalysisPurposeFieldUpdateOperationsInput | $Enums.ChessAnalysisPurpose
-  depth?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  selDepth?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  nodes?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
-  elapsedMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  scoreCp?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  scoreMate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  wdlWin?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  wdlDraw?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  wdlLoss?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  bestMoveUci?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  bestMoveSan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  principalVarUci?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  principalVarSan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  match?: Prisma.ChessMatchUpdateOneRequiredWithoutAnalysesNestedInput
-  hintTurns?: Prisma.ChessTurnUpdateManyWithoutHintAnalysisNestedInput
-}
-
-export type ChessPositionAnalysisUncheckedUpdateWithoutEngineConfigInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  matchId?: Prisma.StringFieldUpdateOperationsInput | string
-  ply?: Prisma.IntFieldUpdateOperationsInput | number
-  fen?: Prisma.StringFieldUpdateOperationsInput | string
-  purpose?: Prisma.EnumChessAnalysisPurposeFieldUpdateOperationsInput | $Enums.ChessAnalysisPurpose
-  depth?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  selDepth?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  nodes?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
-  elapsedMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  scoreCp?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  scoreMate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  wdlWin?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  wdlDraw?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  wdlLoss?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  bestMoveUci?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  bestMoveSan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  principalVarUci?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  principalVarSan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  hintTurns?: Prisma.ChessTurnUncheckedUpdateManyWithoutHintAnalysisNestedInput
-}
-
-export type ChessPositionAnalysisUncheckedUpdateManyWithoutEngineConfigInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  matchId?: Prisma.StringFieldUpdateOperationsInput | string
-  ply?: Prisma.IntFieldUpdateOperationsInput | number
-  fen?: Prisma.StringFieldUpdateOperationsInput | string
-  purpose?: Prisma.EnumChessAnalysisPurposeFieldUpdateOperationsInput | $Enums.ChessAnalysisPurpose
-  depth?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  selDepth?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  nodes?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
-  elapsedMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  scoreCp?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  scoreMate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  wdlWin?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  wdlDraw?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  wdlLoss?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  bestMoveUci?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  bestMoveSan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  principalVarUci?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  principalVarSan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-}
-
 
 /**
  * Count Type ChessPositionAnalysisCountOutputType
@@ -1328,10 +1475,12 @@ export type ChessPositionAnalysisUncheckedUpdateManyWithoutEngineConfigInput = {
 
 export type ChessPositionAnalysisCountOutputType = {
   hintTurns: number
+  hintTools: number
 }
 
 export type ChessPositionAnalysisCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   hintTurns?: boolean | ChessPositionAnalysisCountOutputTypeCountHintTurnsArgs
+  hintTools?: boolean | ChessPositionAnalysisCountOutputTypeCountHintToolsArgs
 }
 
 /**
@@ -1349,6 +1498,13 @@ export type ChessPositionAnalysisCountOutputTypeDefaultArgs<ExtArgs extends runt
  */
 export type ChessPositionAnalysisCountOutputTypeCountHintTurnsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.ChessTurnWhereInput
+}
+
+/**
+ * ChessPositionAnalysisCountOutputType without action
+ */
+export type ChessPositionAnalysisCountOutputTypeCountHintToolsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ChessToolWhereInput
 }
 
 
@@ -1376,6 +1532,7 @@ export type ChessPositionAnalysisSelect<ExtArgs extends runtime.Types.Extensions
   engineConfig?: boolean | Prisma.ChessEngineConfigDefaultArgs<ExtArgs>
   match?: boolean | Prisma.ChessMatchDefaultArgs<ExtArgs>
   hintTurns?: boolean | Prisma.ChessPositionAnalysis$hintTurnsArgs<ExtArgs>
+  hintTools?: boolean | Prisma.ChessPositionAnalysis$hintToolsArgs<ExtArgs>
   _count?: boolean | Prisma.ChessPositionAnalysisCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["chessPositionAnalysis"]>
 
@@ -1457,6 +1614,7 @@ export type ChessPositionAnalysisInclude<ExtArgs extends runtime.Types.Extension
   engineConfig?: boolean | Prisma.ChessEngineConfigDefaultArgs<ExtArgs>
   match?: boolean | Prisma.ChessMatchDefaultArgs<ExtArgs>
   hintTurns?: boolean | Prisma.ChessPositionAnalysis$hintTurnsArgs<ExtArgs>
+  hintTools?: boolean | Prisma.ChessPositionAnalysis$hintToolsArgs<ExtArgs>
   _count?: boolean | Prisma.ChessPositionAnalysisCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ChessPositionAnalysisIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1474,6 +1632,7 @@ export type $ChessPositionAnalysisPayload<ExtArgs extends runtime.Types.Extensio
     engineConfig: Prisma.$ChessEngineConfigPayload<ExtArgs>
     match: Prisma.$ChessMatchPayload<ExtArgs>
     hintTurns: Prisma.$ChessTurnPayload<ExtArgs>[]
+    hintTools: Prisma.$ChessToolPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1913,6 +2072,7 @@ export interface Prisma__ChessPositionAnalysisClient<T, Null = never, ExtArgs ex
   engineConfig<T extends Prisma.ChessEngineConfigDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ChessEngineConfigDefaultArgs<ExtArgs>>): Prisma.Prisma__ChessEngineConfigClient<runtime.Types.Result.GetResult<Prisma.$ChessEngineConfigPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   match<T extends Prisma.ChessMatchDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ChessMatchDefaultArgs<ExtArgs>>): Prisma.Prisma__ChessMatchClient<runtime.Types.Result.GetResult<Prisma.$ChessMatchPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   hintTurns<T extends Prisma.ChessPositionAnalysis$hintTurnsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ChessPositionAnalysis$hintTurnsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ChessTurnPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  hintTools<T extends Prisma.ChessPositionAnalysis$hintToolsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ChessPositionAnalysis$hintToolsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ChessToolPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2393,6 +2553,30 @@ export type ChessPositionAnalysis$hintTurnsArgs<ExtArgs extends runtime.Types.Ex
   take?: number
   skip?: number
   distinct?: Prisma.ChessTurnScalarFieldEnum | Prisma.ChessTurnScalarFieldEnum[]
+}
+
+/**
+ * ChessPositionAnalysis.hintTools
+ */
+export type ChessPositionAnalysis$hintToolsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ChessTool
+   */
+  select?: Prisma.ChessToolSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ChessTool
+   */
+  omit?: Prisma.ChessToolOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ChessToolInclude<ExtArgs> | null
+  where?: Prisma.ChessToolWhereInput
+  orderBy?: Prisma.ChessToolOrderByWithRelationInput | Prisma.ChessToolOrderByWithRelationInput[]
+  cursor?: Prisma.ChessToolWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ChessToolScalarFieldEnum | Prisma.ChessToolScalarFieldEnum[]
 }
 
 /**

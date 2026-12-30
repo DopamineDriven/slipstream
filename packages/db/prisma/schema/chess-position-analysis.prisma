@@ -1,0 +1,44 @@
+enum ChessAnalysisPurpose {
+  EVALUATION
+  HINT
+  POST_GAME
+}
+
+model ChessPositionAnalysis {
+  id              String               @id @default(cuid(2))
+  matchId         String
+  /// Position after this many accepted half-moves. Zero is startFen.
+  ply             Int
+  fen             String
+  purpose         ChessAnalysisPurpose
+  // The evaluator's own configuration can differ from the opponent's.
+  engineConfigId  String
+  depth           Int?
+  selDepth        Int?
+  nodes           BigInt?
+  elapsedMs       Float?
+  /// Signed centipawns, including fractional estimates. Positive favors White.
+  scoreCp         Float?
+  /// Signed mate distance in moves, positive for a White mating line.
+  scoreMate       Int?
+  /// White-perspective WDL in parts per thousand. All null or a total of 1000.
+  wdlWin          Float?
+  wdlDraw         Float?
+  wdlLoss         Float?
+  bestMoveUci     String?
+  bestMoveSan     String?
+  /// The principal variation as UCI moves in play order, joined with `::`
+  /// (`e2e4::e7e5::g1f3`). Null when the analysis reported no line.
+  principalVarUci String?
+  /// The same line in SAN, joined with `::` (`e4::e5::Nf3`), move for move with
+  /// principalVarUci. Null when the analysis reported no line.
+  principalVarSan String?
+  createdAt       DateTime             @default(now())
+  engineConfig    ChessEngineConfig    @relation("ChessAnalysisEngineConfig", fields: [engineConfigId], references: [id], onDelete: Restrict)
+  match           ChessMatch           @relation("ChessPositionAnalysisToChessMatch", fields: [matchId], references: [id], onDelete: Cascade)
+  hintTurns       ChessTurn[]          @relation("ChessTurnHintAnalysis")
+  hintTools       ChessTool[]          @relation("ChessToolHintAnalysis")
+
+  @@index([matchId, ply, purpose])
+  @@index([engineConfigId, depth])
+}

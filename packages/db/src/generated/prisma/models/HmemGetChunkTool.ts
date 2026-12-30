@@ -870,6 +870,16 @@ export type HmemGetChunkToolUncheckedUpdateManyInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
+export type HmemGetChunkToolListRelationFilter = {
+  every?: Prisma.HmemGetChunkToolWhereInput
+  some?: Prisma.HmemGetChunkToolWhereInput
+  none?: Prisma.HmemGetChunkToolWhereInput
+}
+
+export type HmemGetChunkToolOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
+}
+
 export type HmemGetChunkToolCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   toolUseId?: Prisma.SortOrder
@@ -1001,31 +1011,9 @@ export type HmemGetChunkToolSumOrderByAggregateInput = {
   nextOrdinalEndExclusive?: Prisma.SortOrder
 }
 
-export type HmemGetChunkToolListRelationFilter = {
-  every?: Prisma.HmemGetChunkToolWhereInput
-  some?: Prisma.HmemGetChunkToolWhereInput
-  none?: Prisma.HmemGetChunkToolWhereInput
-}
-
-export type HmemGetChunkToolOrderByRelationAggregateInput = {
-  _count?: Prisma.SortOrder
-}
-
 export type HmemGetChunkToolNullableScalarRelationFilter = {
   is?: Prisma.HmemGetChunkToolWhereInput | null
   isNot?: Prisma.HmemGetChunkToolWhereInput | null
-}
-
-export type EnumHmemGetChunkModeFieldUpdateOperationsInput = {
-  set?: $Enums.HmemGetChunkMode
-}
-
-export type NullableEnumHmemGetChunkDirectionFieldUpdateOperationsInput = {
-  set?: $Enums.HmemGetChunkDirection | null
-}
-
-export type NullableEnumMemoryChunkingStateFieldUpdateOperationsInput = {
-  set?: $Enums.MemoryChunkingState | null
 }
 
 export type HmemGetChunkToolCreateNestedManyWithoutChunkInput = {
@@ -1068,6 +1056,18 @@ export type HmemGetChunkToolUncheckedUpdateManyWithoutChunkNestedInput = {
   update?: Prisma.HmemGetChunkToolUpdateWithWhereUniqueWithoutChunkInput | Prisma.HmemGetChunkToolUpdateWithWhereUniqueWithoutChunkInput[]
   updateMany?: Prisma.HmemGetChunkToolUpdateManyWithWhereWithoutChunkInput | Prisma.HmemGetChunkToolUpdateManyWithWhereWithoutChunkInput[]
   deleteMany?: Prisma.HmemGetChunkToolScalarWhereInput | Prisma.HmemGetChunkToolScalarWhereInput[]
+}
+
+export type EnumHmemGetChunkModeFieldUpdateOperationsInput = {
+  set?: $Enums.HmemGetChunkMode
+}
+
+export type NullableEnumHmemGetChunkDirectionFieldUpdateOperationsInput = {
+  set?: $Enums.HmemGetChunkDirection | null
+}
+
+export type NullableEnumMemoryChunkingStateFieldUpdateOperationsInput = {
+  set?: $Enums.MemoryChunkingState | null
 }
 
 export type HmemGetChunkToolCreateNestedOneWithoutToolUseInput = {

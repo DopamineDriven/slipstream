@@ -14,7 +14,7 @@ import type * as Prisma from "../internal/prismaNamespace.ts"
 
 /**
  * Model MessageCitation
- * One place a chat answer cited a source, as the provider reported it.
+ * 
  */
 export type MessageCitationModel = runtime.Types.Result.DefaultSelection<Prisma.$MessageCitationPayload>
 
@@ -1700,17 +1700,8 @@ export type $MessageCitationPayload<ExtArgs extends runtime.Types.Extensions.Int
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     messageId: string
-    /**
-     * The TEXT block the citation is in.
-     */
     messageBlockId: string
-    /**
-     * The OUTPUT row of the tool use whose result it cites, when there was one and it is known.
-     */
     toolUseId: string | null
-    /**
-     * Zero-based place among the message's citations, in order of appearance.
-     */
     ordinal: number
     kind: $Enums.MessageCitationKind
     offsetStart: number | null
@@ -1718,27 +1709,12 @@ export type $MessageCitationPayload<ExtArgs extends runtime.Types.Extensions.Int
     citedText: string | null
     title: string | null
     url: string | null
-    /**
-     * The attachment cited, when the source is a document the user attached.
-     */
     attachmentId: string | null
     sourceStart: number | null
     sourceEndExclusive: number | null
-    /**
-     * The document's place among the documents sent, or the search result's among its results.
-     */
     sourceIndex: number | null
-    /**
-     * The provider's file id on a document citation.
-     */
     providerFileId: string | null
-    /**
-     * SEARCH_RESULT_LOCATION only: the result's source.
-     */
     source: string | null
-    /**
-     * WEB_SEARCH_RESULT_LOCATION only: opaque, as returned.
-     */
     encryptedIndex: string | null
     createdAt: Date
     updatedAt: Date

@@ -631,6 +631,10 @@ export type ProviderStoreDocumentUncheckedUpdateManyWithoutAttachmentNestedInput
   deleteMany?: Prisma.ProviderStoreDocumentScalarWhereInput | Prisma.ProviderStoreDocumentScalarWhereInput[]
 }
 
+export type EnumProviderDocStateFieldUpdateOperationsInput = {
+  set?: $Enums.ProviderDocState
+}
+
 export type ProviderStoreDocumentCreateNestedManyWithoutStoreInput = {
   create?: Prisma.XOR<Prisma.ProviderStoreDocumentCreateWithoutStoreInput, Prisma.ProviderStoreDocumentUncheckedCreateWithoutStoreInput> | Prisma.ProviderStoreDocumentCreateWithoutStoreInput[] | Prisma.ProviderStoreDocumentUncheckedCreateWithoutStoreInput[]
   connectOrCreate?: Prisma.ProviderStoreDocumentCreateOrConnectWithoutStoreInput | Prisma.ProviderStoreDocumentCreateOrConnectWithoutStoreInput[]
@@ -671,10 +675,6 @@ export type ProviderStoreDocumentUncheckedUpdateManyWithoutStoreNestedInput = {
   update?: Prisma.ProviderStoreDocumentUpdateWithWhereUniqueWithoutStoreInput | Prisma.ProviderStoreDocumentUpdateWithWhereUniqueWithoutStoreInput[]
   updateMany?: Prisma.ProviderStoreDocumentUpdateManyWithWhereWithoutStoreInput | Prisma.ProviderStoreDocumentUpdateManyWithWhereWithoutStoreInput[]
   deleteMany?: Prisma.ProviderStoreDocumentScalarWhereInput | Prisma.ProviderStoreDocumentScalarWhereInput[]
-}
-
-export type EnumProviderDocStateFieldUpdateOperationsInput = {
-  set?: $Enums.ProviderDocState
 }
 
 export type ProviderStoreDocumentCreateWithoutAttachmentInput = {

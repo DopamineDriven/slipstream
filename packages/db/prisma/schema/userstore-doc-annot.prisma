@@ -1,0 +1,40 @@
+enum AnnotSubtype {
+  LINK
+  TEXT
+  HIGHLIGHT
+  WIDGET
+  MARKUP
+  /// markdown [text][ref] style
+  REFERENCE
+  /// bare URLs detected in text
+  AUTOLINK
+}
+
+model UserStoreDocAnnot {
+  id    String       @id @default(cuid(2))
+  docId String
+  doc   UserStoreDoc @relation(fields: [docId], references: [id], onDelete: Cascade)
+
+  subtype     AnnotSubtype
+  uri         String
+  /// [x1, y1, x2, y2] from PDF coordinate space
+  rect        Float[]
+  /// character count start offset
+  startOffset Int
+  /// character count end offset
+  endOffset   Int
+
+  /// only applicable for pdfs
+  pageNumber   Int?
+  /// resolved cross-references (populated async after indexing)
+  isCdnLink    Boolean       @default(false)
+  linkedDocId  String?
+  linkedDoc    UserStoreDoc? @relation("LinkedAnnots", fields: [linkedDocId], references: [id])
+  attachmentId String?
+
+  createdAt DateTime @default(now())
+
+  @@index([docId])
+  @@index([linkedDocId])
+  @@index([isCdnLink])
+}

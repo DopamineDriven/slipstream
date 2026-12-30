@@ -857,52 +857,6 @@ export type HmemSearchToolResultSumOrderByAggregateInput = {
   tokenCount?: Prisma.SortOrder
 }
 
-export type HmemSearchToolResultCreateNestedManyWithoutHmemSearchToolInput = {
-  create?: Prisma.XOR<Prisma.HmemSearchToolResultCreateWithoutHmemSearchToolInput, Prisma.HmemSearchToolResultUncheckedCreateWithoutHmemSearchToolInput> | Prisma.HmemSearchToolResultCreateWithoutHmemSearchToolInput[] | Prisma.HmemSearchToolResultUncheckedCreateWithoutHmemSearchToolInput[]
-  connectOrCreate?: Prisma.HmemSearchToolResultCreateOrConnectWithoutHmemSearchToolInput | Prisma.HmemSearchToolResultCreateOrConnectWithoutHmemSearchToolInput[]
-  createMany?: Prisma.HmemSearchToolResultCreateManyHmemSearchToolInputEnvelope
-  connect?: Prisma.HmemSearchToolResultWhereUniqueInput | Prisma.HmemSearchToolResultWhereUniqueInput[]
-}
-
-export type HmemSearchToolResultUncheckedCreateNestedManyWithoutHmemSearchToolInput = {
-  create?: Prisma.XOR<Prisma.HmemSearchToolResultCreateWithoutHmemSearchToolInput, Prisma.HmemSearchToolResultUncheckedCreateWithoutHmemSearchToolInput> | Prisma.HmemSearchToolResultCreateWithoutHmemSearchToolInput[] | Prisma.HmemSearchToolResultUncheckedCreateWithoutHmemSearchToolInput[]
-  connectOrCreate?: Prisma.HmemSearchToolResultCreateOrConnectWithoutHmemSearchToolInput | Prisma.HmemSearchToolResultCreateOrConnectWithoutHmemSearchToolInput[]
-  createMany?: Prisma.HmemSearchToolResultCreateManyHmemSearchToolInputEnvelope
-  connect?: Prisma.HmemSearchToolResultWhereUniqueInput | Prisma.HmemSearchToolResultWhereUniqueInput[]
-}
-
-export type HmemSearchToolResultUpdateManyWithoutHmemSearchToolNestedInput = {
-  create?: Prisma.XOR<Prisma.HmemSearchToolResultCreateWithoutHmemSearchToolInput, Prisma.HmemSearchToolResultUncheckedCreateWithoutHmemSearchToolInput> | Prisma.HmemSearchToolResultCreateWithoutHmemSearchToolInput[] | Prisma.HmemSearchToolResultUncheckedCreateWithoutHmemSearchToolInput[]
-  connectOrCreate?: Prisma.HmemSearchToolResultCreateOrConnectWithoutHmemSearchToolInput | Prisma.HmemSearchToolResultCreateOrConnectWithoutHmemSearchToolInput[]
-  upsert?: Prisma.HmemSearchToolResultUpsertWithWhereUniqueWithoutHmemSearchToolInput | Prisma.HmemSearchToolResultUpsertWithWhereUniqueWithoutHmemSearchToolInput[]
-  createMany?: Prisma.HmemSearchToolResultCreateManyHmemSearchToolInputEnvelope
-  set?: Prisma.HmemSearchToolResultWhereUniqueInput | Prisma.HmemSearchToolResultWhereUniqueInput[]
-  disconnect?: Prisma.HmemSearchToolResultWhereUniqueInput | Prisma.HmemSearchToolResultWhereUniqueInput[]
-  delete?: Prisma.HmemSearchToolResultWhereUniqueInput | Prisma.HmemSearchToolResultWhereUniqueInput[]
-  connect?: Prisma.HmemSearchToolResultWhereUniqueInput | Prisma.HmemSearchToolResultWhereUniqueInput[]
-  update?: Prisma.HmemSearchToolResultUpdateWithWhereUniqueWithoutHmemSearchToolInput | Prisma.HmemSearchToolResultUpdateWithWhereUniqueWithoutHmemSearchToolInput[]
-  updateMany?: Prisma.HmemSearchToolResultUpdateManyWithWhereWithoutHmemSearchToolInput | Prisma.HmemSearchToolResultUpdateManyWithWhereWithoutHmemSearchToolInput[]
-  deleteMany?: Prisma.HmemSearchToolResultScalarWhereInput | Prisma.HmemSearchToolResultScalarWhereInput[]
-}
-
-export type HmemSearchToolResultUncheckedUpdateManyWithoutHmemSearchToolNestedInput = {
-  create?: Prisma.XOR<Prisma.HmemSearchToolResultCreateWithoutHmemSearchToolInput, Prisma.HmemSearchToolResultUncheckedCreateWithoutHmemSearchToolInput> | Prisma.HmemSearchToolResultCreateWithoutHmemSearchToolInput[] | Prisma.HmemSearchToolResultUncheckedCreateWithoutHmemSearchToolInput[]
-  connectOrCreate?: Prisma.HmemSearchToolResultCreateOrConnectWithoutHmemSearchToolInput | Prisma.HmemSearchToolResultCreateOrConnectWithoutHmemSearchToolInput[]
-  upsert?: Prisma.HmemSearchToolResultUpsertWithWhereUniqueWithoutHmemSearchToolInput | Prisma.HmemSearchToolResultUpsertWithWhereUniqueWithoutHmemSearchToolInput[]
-  createMany?: Prisma.HmemSearchToolResultCreateManyHmemSearchToolInputEnvelope
-  set?: Prisma.HmemSearchToolResultWhereUniqueInput | Prisma.HmemSearchToolResultWhereUniqueInput[]
-  disconnect?: Prisma.HmemSearchToolResultWhereUniqueInput | Prisma.HmemSearchToolResultWhereUniqueInput[]
-  delete?: Prisma.HmemSearchToolResultWhereUniqueInput | Prisma.HmemSearchToolResultWhereUniqueInput[]
-  connect?: Prisma.HmemSearchToolResultWhereUniqueInput | Prisma.HmemSearchToolResultWhereUniqueInput[]
-  update?: Prisma.HmemSearchToolResultUpdateWithWhereUniqueWithoutHmemSearchToolInput | Prisma.HmemSearchToolResultUpdateWithWhereUniqueWithoutHmemSearchToolInput[]
-  updateMany?: Prisma.HmemSearchToolResultUpdateManyWithWhereWithoutHmemSearchToolInput | Prisma.HmemSearchToolResultUpdateManyWithWhereWithoutHmemSearchToolInput[]
-  deleteMany?: Prisma.HmemSearchToolResultScalarWhereInput | Prisma.HmemSearchToolResultScalarWhereInput[]
-}
-
-export type EnumSearchStrategyFieldUpdateOperationsInput = {
-  set?: $Enums.SearchStrategy
-}
-
 export type HmemSearchToolResultCreateNestedManyWithoutChunkInput = {
   create?: Prisma.XOR<Prisma.HmemSearchToolResultCreateWithoutChunkInput, Prisma.HmemSearchToolResultUncheckedCreateWithoutChunkInput> | Prisma.HmemSearchToolResultCreateWithoutChunkInput[] | Prisma.HmemSearchToolResultUncheckedCreateWithoutChunkInput[]
   connectOrCreate?: Prisma.HmemSearchToolResultCreateOrConnectWithoutChunkInput | Prisma.HmemSearchToolResultCreateOrConnectWithoutChunkInput[]
@@ -945,115 +899,50 @@ export type HmemSearchToolResultUncheckedUpdateManyWithoutChunkNestedInput = {
   deleteMany?: Prisma.HmemSearchToolResultScalarWhereInput | Prisma.HmemSearchToolResultScalarWhereInput[]
 }
 
-export type HmemSearchToolResultCreateWithoutHmemSearchToolInput = {
-  id?: string
-  ordinal: number
-  strategy: $Enums.SearchStrategy
-  semanticScore?: number | null
-  semanticRank?: number | null
-  fulltextScore?: number | null
-  fulltextRank?: number | null
-  provenanceId: string
-  conversationId: string
-  messageIdStart?: string | null
-  messageIdEnd?: string | null
-  chunkIndex: number
-  ordinalStart: number
-  ordinalEndExclusive: number
-  conversationTitle?: string | null
-  excerpt: string
-  tokenCount: number
-  messageTimestampStart: Date | string
-  messageTimestampEnd: Date | string
-  providerModelsRaw: string
-  hasAttachments: boolean
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  chunk?: Prisma.ConversationMemoryChunkCreateNestedOneWithoutHmemSearchResultsInput
+export type EnumSearchStrategyFieldUpdateOperationsInput = {
+  set?: $Enums.SearchStrategy
 }
 
-export type HmemSearchToolResultUncheckedCreateWithoutHmemSearchToolInput = {
-  id?: string
-  ordinal: number
-  strategy: $Enums.SearchStrategy
-  semanticScore?: number | null
-  semanticRank?: number | null
-  fulltextScore?: number | null
-  fulltextRank?: number | null
-  chunkId?: string | null
-  provenanceId: string
-  conversationId: string
-  messageIdStart?: string | null
-  messageIdEnd?: string | null
-  chunkIndex: number
-  ordinalStart: number
-  ordinalEndExclusive: number
-  conversationTitle?: string | null
-  excerpt: string
-  tokenCount: number
-  messageTimestampStart: Date | string
-  messageTimestampEnd: Date | string
-  providerModelsRaw: string
-  hasAttachments: boolean
-  createdAt?: Date | string
-  updatedAt?: Date | string
+export type HmemSearchToolResultCreateNestedManyWithoutHmemSearchToolInput = {
+  create?: Prisma.XOR<Prisma.HmemSearchToolResultCreateWithoutHmemSearchToolInput, Prisma.HmemSearchToolResultUncheckedCreateWithoutHmemSearchToolInput> | Prisma.HmemSearchToolResultCreateWithoutHmemSearchToolInput[] | Prisma.HmemSearchToolResultUncheckedCreateWithoutHmemSearchToolInput[]
+  connectOrCreate?: Prisma.HmemSearchToolResultCreateOrConnectWithoutHmemSearchToolInput | Prisma.HmemSearchToolResultCreateOrConnectWithoutHmemSearchToolInput[]
+  createMany?: Prisma.HmemSearchToolResultCreateManyHmemSearchToolInputEnvelope
+  connect?: Prisma.HmemSearchToolResultWhereUniqueInput | Prisma.HmemSearchToolResultWhereUniqueInput[]
 }
 
-export type HmemSearchToolResultCreateOrConnectWithoutHmemSearchToolInput = {
-  where: Prisma.HmemSearchToolResultWhereUniqueInput
-  create: Prisma.XOR<Prisma.HmemSearchToolResultCreateWithoutHmemSearchToolInput, Prisma.HmemSearchToolResultUncheckedCreateWithoutHmemSearchToolInput>
+export type HmemSearchToolResultUncheckedCreateNestedManyWithoutHmemSearchToolInput = {
+  create?: Prisma.XOR<Prisma.HmemSearchToolResultCreateWithoutHmemSearchToolInput, Prisma.HmemSearchToolResultUncheckedCreateWithoutHmemSearchToolInput> | Prisma.HmemSearchToolResultCreateWithoutHmemSearchToolInput[] | Prisma.HmemSearchToolResultUncheckedCreateWithoutHmemSearchToolInput[]
+  connectOrCreate?: Prisma.HmemSearchToolResultCreateOrConnectWithoutHmemSearchToolInput | Prisma.HmemSearchToolResultCreateOrConnectWithoutHmemSearchToolInput[]
+  createMany?: Prisma.HmemSearchToolResultCreateManyHmemSearchToolInputEnvelope
+  connect?: Prisma.HmemSearchToolResultWhereUniqueInput | Prisma.HmemSearchToolResultWhereUniqueInput[]
 }
 
-export type HmemSearchToolResultCreateManyHmemSearchToolInputEnvelope = {
-  data: Prisma.HmemSearchToolResultCreateManyHmemSearchToolInput | Prisma.HmemSearchToolResultCreateManyHmemSearchToolInput[]
-  skipDuplicates?: boolean
+export type HmemSearchToolResultUpdateManyWithoutHmemSearchToolNestedInput = {
+  create?: Prisma.XOR<Prisma.HmemSearchToolResultCreateWithoutHmemSearchToolInput, Prisma.HmemSearchToolResultUncheckedCreateWithoutHmemSearchToolInput> | Prisma.HmemSearchToolResultCreateWithoutHmemSearchToolInput[] | Prisma.HmemSearchToolResultUncheckedCreateWithoutHmemSearchToolInput[]
+  connectOrCreate?: Prisma.HmemSearchToolResultCreateOrConnectWithoutHmemSearchToolInput | Prisma.HmemSearchToolResultCreateOrConnectWithoutHmemSearchToolInput[]
+  upsert?: Prisma.HmemSearchToolResultUpsertWithWhereUniqueWithoutHmemSearchToolInput | Prisma.HmemSearchToolResultUpsertWithWhereUniqueWithoutHmemSearchToolInput[]
+  createMany?: Prisma.HmemSearchToolResultCreateManyHmemSearchToolInputEnvelope
+  set?: Prisma.HmemSearchToolResultWhereUniqueInput | Prisma.HmemSearchToolResultWhereUniqueInput[]
+  disconnect?: Prisma.HmemSearchToolResultWhereUniqueInput | Prisma.HmemSearchToolResultWhereUniqueInput[]
+  delete?: Prisma.HmemSearchToolResultWhereUniqueInput | Prisma.HmemSearchToolResultWhereUniqueInput[]
+  connect?: Prisma.HmemSearchToolResultWhereUniqueInput | Prisma.HmemSearchToolResultWhereUniqueInput[]
+  update?: Prisma.HmemSearchToolResultUpdateWithWhereUniqueWithoutHmemSearchToolInput | Prisma.HmemSearchToolResultUpdateWithWhereUniqueWithoutHmemSearchToolInput[]
+  updateMany?: Prisma.HmemSearchToolResultUpdateManyWithWhereWithoutHmemSearchToolInput | Prisma.HmemSearchToolResultUpdateManyWithWhereWithoutHmemSearchToolInput[]
+  deleteMany?: Prisma.HmemSearchToolResultScalarWhereInput | Prisma.HmemSearchToolResultScalarWhereInput[]
 }
 
-export type HmemSearchToolResultUpsertWithWhereUniqueWithoutHmemSearchToolInput = {
-  where: Prisma.HmemSearchToolResultWhereUniqueInput
-  update: Prisma.XOR<Prisma.HmemSearchToolResultUpdateWithoutHmemSearchToolInput, Prisma.HmemSearchToolResultUncheckedUpdateWithoutHmemSearchToolInput>
-  create: Prisma.XOR<Prisma.HmemSearchToolResultCreateWithoutHmemSearchToolInput, Prisma.HmemSearchToolResultUncheckedCreateWithoutHmemSearchToolInput>
-}
-
-export type HmemSearchToolResultUpdateWithWhereUniqueWithoutHmemSearchToolInput = {
-  where: Prisma.HmemSearchToolResultWhereUniqueInput
-  data: Prisma.XOR<Prisma.HmemSearchToolResultUpdateWithoutHmemSearchToolInput, Prisma.HmemSearchToolResultUncheckedUpdateWithoutHmemSearchToolInput>
-}
-
-export type HmemSearchToolResultUpdateManyWithWhereWithoutHmemSearchToolInput = {
-  where: Prisma.HmemSearchToolResultScalarWhereInput
-  data: Prisma.XOR<Prisma.HmemSearchToolResultUpdateManyMutationInput, Prisma.HmemSearchToolResultUncheckedUpdateManyWithoutHmemSearchToolInput>
-}
-
-export type HmemSearchToolResultScalarWhereInput = {
-  AND?: Prisma.HmemSearchToolResultScalarWhereInput | Prisma.HmemSearchToolResultScalarWhereInput[]
-  OR?: Prisma.HmemSearchToolResultScalarWhereInput[]
-  NOT?: Prisma.HmemSearchToolResultScalarWhereInput | Prisma.HmemSearchToolResultScalarWhereInput[]
-  id?: Prisma.StringFilter<"HmemSearchToolResult"> | string
-  hmemSearchToolId?: Prisma.StringFilter<"HmemSearchToolResult"> | string
-  ordinal?: Prisma.IntFilter<"HmemSearchToolResult"> | number
-  strategy?: Prisma.EnumSearchStrategyFilter<"HmemSearchToolResult"> | $Enums.SearchStrategy
-  semanticScore?: Prisma.FloatNullableFilter<"HmemSearchToolResult"> | number | null
-  semanticRank?: Prisma.IntNullableFilter<"HmemSearchToolResult"> | number | null
-  fulltextScore?: Prisma.FloatNullableFilter<"HmemSearchToolResult"> | number | null
-  fulltextRank?: Prisma.IntNullableFilter<"HmemSearchToolResult"> | number | null
-  chunkId?: Prisma.StringNullableFilter<"HmemSearchToolResult"> | string | null
-  provenanceId?: Prisma.StringFilter<"HmemSearchToolResult"> | string
-  conversationId?: Prisma.StringFilter<"HmemSearchToolResult"> | string
-  messageIdStart?: Prisma.StringNullableFilter<"HmemSearchToolResult"> | string | null
-  messageIdEnd?: Prisma.StringNullableFilter<"HmemSearchToolResult"> | string | null
-  chunkIndex?: Prisma.IntFilter<"HmemSearchToolResult"> | number
-  ordinalStart?: Prisma.IntFilter<"HmemSearchToolResult"> | number
-  ordinalEndExclusive?: Prisma.IntFilter<"HmemSearchToolResult"> | number
-  conversationTitle?: Prisma.StringNullableFilter<"HmemSearchToolResult"> | string | null
-  excerpt?: Prisma.StringFilter<"HmemSearchToolResult"> | string
-  tokenCount?: Prisma.IntFilter<"HmemSearchToolResult"> | number
-  messageTimestampStart?: Prisma.DateTimeFilter<"HmemSearchToolResult"> | Date | string
-  messageTimestampEnd?: Prisma.DateTimeFilter<"HmemSearchToolResult"> | Date | string
-  providerModelsRaw?: Prisma.StringFilter<"HmemSearchToolResult"> | string
-  hasAttachments?: Prisma.BoolFilter<"HmemSearchToolResult"> | boolean
-  createdAt?: Prisma.DateTimeFilter<"HmemSearchToolResult"> | Date | string
-  updatedAt?: Prisma.DateTimeFilter<"HmemSearchToolResult"> | Date | string
+export type HmemSearchToolResultUncheckedUpdateManyWithoutHmemSearchToolNestedInput = {
+  create?: Prisma.XOR<Prisma.HmemSearchToolResultCreateWithoutHmemSearchToolInput, Prisma.HmemSearchToolResultUncheckedCreateWithoutHmemSearchToolInput> | Prisma.HmemSearchToolResultCreateWithoutHmemSearchToolInput[] | Prisma.HmemSearchToolResultUncheckedCreateWithoutHmemSearchToolInput[]
+  connectOrCreate?: Prisma.HmemSearchToolResultCreateOrConnectWithoutHmemSearchToolInput | Prisma.HmemSearchToolResultCreateOrConnectWithoutHmemSearchToolInput[]
+  upsert?: Prisma.HmemSearchToolResultUpsertWithWhereUniqueWithoutHmemSearchToolInput | Prisma.HmemSearchToolResultUpsertWithWhereUniqueWithoutHmemSearchToolInput[]
+  createMany?: Prisma.HmemSearchToolResultCreateManyHmemSearchToolInputEnvelope
+  set?: Prisma.HmemSearchToolResultWhereUniqueInput | Prisma.HmemSearchToolResultWhereUniqueInput[]
+  disconnect?: Prisma.HmemSearchToolResultWhereUniqueInput | Prisma.HmemSearchToolResultWhereUniqueInput[]
+  delete?: Prisma.HmemSearchToolResultWhereUniqueInput | Prisma.HmemSearchToolResultWhereUniqueInput[]
+  connect?: Prisma.HmemSearchToolResultWhereUniqueInput | Prisma.HmemSearchToolResultWhereUniqueInput[]
+  update?: Prisma.HmemSearchToolResultUpdateWithWhereUniqueWithoutHmemSearchToolInput | Prisma.HmemSearchToolResultUpdateWithWhereUniqueWithoutHmemSearchToolInput[]
+  updateMany?: Prisma.HmemSearchToolResultUpdateManyWithWhereWithoutHmemSearchToolInput | Prisma.HmemSearchToolResultUpdateManyWithWhereWithoutHmemSearchToolInput[]
+  deleteMany?: Prisma.HmemSearchToolResultScalarWhereInput | Prisma.HmemSearchToolResultScalarWhereInput[]
 }
 
 export type HmemSearchToolResultCreateWithoutChunkInput = {
@@ -1136,7 +1025,65 @@ export type HmemSearchToolResultUpdateManyWithWhereWithoutChunkInput = {
   data: Prisma.XOR<Prisma.HmemSearchToolResultUpdateManyMutationInput, Prisma.HmemSearchToolResultUncheckedUpdateManyWithoutChunkInput>
 }
 
-export type HmemSearchToolResultCreateManyHmemSearchToolInput = {
+export type HmemSearchToolResultScalarWhereInput = {
+  AND?: Prisma.HmemSearchToolResultScalarWhereInput | Prisma.HmemSearchToolResultScalarWhereInput[]
+  OR?: Prisma.HmemSearchToolResultScalarWhereInput[]
+  NOT?: Prisma.HmemSearchToolResultScalarWhereInput | Prisma.HmemSearchToolResultScalarWhereInput[]
+  id?: Prisma.StringFilter<"HmemSearchToolResult"> | string
+  hmemSearchToolId?: Prisma.StringFilter<"HmemSearchToolResult"> | string
+  ordinal?: Prisma.IntFilter<"HmemSearchToolResult"> | number
+  strategy?: Prisma.EnumSearchStrategyFilter<"HmemSearchToolResult"> | $Enums.SearchStrategy
+  semanticScore?: Prisma.FloatNullableFilter<"HmemSearchToolResult"> | number | null
+  semanticRank?: Prisma.IntNullableFilter<"HmemSearchToolResult"> | number | null
+  fulltextScore?: Prisma.FloatNullableFilter<"HmemSearchToolResult"> | number | null
+  fulltextRank?: Prisma.IntNullableFilter<"HmemSearchToolResult"> | number | null
+  chunkId?: Prisma.StringNullableFilter<"HmemSearchToolResult"> | string | null
+  provenanceId?: Prisma.StringFilter<"HmemSearchToolResult"> | string
+  conversationId?: Prisma.StringFilter<"HmemSearchToolResult"> | string
+  messageIdStart?: Prisma.StringNullableFilter<"HmemSearchToolResult"> | string | null
+  messageIdEnd?: Prisma.StringNullableFilter<"HmemSearchToolResult"> | string | null
+  chunkIndex?: Prisma.IntFilter<"HmemSearchToolResult"> | number
+  ordinalStart?: Prisma.IntFilter<"HmemSearchToolResult"> | number
+  ordinalEndExclusive?: Prisma.IntFilter<"HmemSearchToolResult"> | number
+  conversationTitle?: Prisma.StringNullableFilter<"HmemSearchToolResult"> | string | null
+  excerpt?: Prisma.StringFilter<"HmemSearchToolResult"> | string
+  tokenCount?: Prisma.IntFilter<"HmemSearchToolResult"> | number
+  messageTimestampStart?: Prisma.DateTimeFilter<"HmemSearchToolResult"> | Date | string
+  messageTimestampEnd?: Prisma.DateTimeFilter<"HmemSearchToolResult"> | Date | string
+  providerModelsRaw?: Prisma.StringFilter<"HmemSearchToolResult"> | string
+  hasAttachments?: Prisma.BoolFilter<"HmemSearchToolResult"> | boolean
+  createdAt?: Prisma.DateTimeFilter<"HmemSearchToolResult"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"HmemSearchToolResult"> | Date | string
+}
+
+export type HmemSearchToolResultCreateWithoutHmemSearchToolInput = {
+  id?: string
+  ordinal: number
+  strategy: $Enums.SearchStrategy
+  semanticScore?: number | null
+  semanticRank?: number | null
+  fulltextScore?: number | null
+  fulltextRank?: number | null
+  provenanceId: string
+  conversationId: string
+  messageIdStart?: string | null
+  messageIdEnd?: string | null
+  chunkIndex: number
+  ordinalStart: number
+  ordinalEndExclusive: number
+  conversationTitle?: string | null
+  excerpt: string
+  tokenCount: number
+  messageTimestampStart: Date | string
+  messageTimestampEnd: Date | string
+  providerModelsRaw: string
+  hasAttachments: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  chunk?: Prisma.ConversationMemoryChunkCreateNestedOneWithoutHmemSearchResultsInput
+}
+
+export type HmemSearchToolResultUncheckedCreateWithoutHmemSearchToolInput = {
   id?: string
   ordinal: number
   strategy: $Enums.SearchStrategy
@@ -1163,85 +1110,30 @@ export type HmemSearchToolResultCreateManyHmemSearchToolInput = {
   updatedAt?: Date | string
 }
 
-export type HmemSearchToolResultUpdateWithoutHmemSearchToolInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
-  strategy?: Prisma.EnumSearchStrategyFieldUpdateOperationsInput | $Enums.SearchStrategy
-  semanticScore?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  semanticRank?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  fulltextScore?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  fulltextRank?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  provenanceId?: Prisma.StringFieldUpdateOperationsInput | string
-  conversationId?: Prisma.StringFieldUpdateOperationsInput | string
-  messageIdStart?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  messageIdEnd?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  chunkIndex?: Prisma.IntFieldUpdateOperationsInput | number
-  ordinalStart?: Prisma.IntFieldUpdateOperationsInput | number
-  ordinalEndExclusive?: Prisma.IntFieldUpdateOperationsInput | number
-  conversationTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  excerpt?: Prisma.StringFieldUpdateOperationsInput | string
-  tokenCount?: Prisma.IntFieldUpdateOperationsInput | number
-  messageTimestampStart?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  messageTimestampEnd?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  providerModelsRaw?: Prisma.StringFieldUpdateOperationsInput | string
-  hasAttachments?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  chunk?: Prisma.ConversationMemoryChunkUpdateOneWithoutHmemSearchResultsNestedInput
+export type HmemSearchToolResultCreateOrConnectWithoutHmemSearchToolInput = {
+  where: Prisma.HmemSearchToolResultWhereUniqueInput
+  create: Prisma.XOR<Prisma.HmemSearchToolResultCreateWithoutHmemSearchToolInput, Prisma.HmemSearchToolResultUncheckedCreateWithoutHmemSearchToolInput>
 }
 
-export type HmemSearchToolResultUncheckedUpdateWithoutHmemSearchToolInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
-  strategy?: Prisma.EnumSearchStrategyFieldUpdateOperationsInput | $Enums.SearchStrategy
-  semanticScore?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  semanticRank?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  fulltextScore?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  fulltextRank?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  chunkId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  provenanceId?: Prisma.StringFieldUpdateOperationsInput | string
-  conversationId?: Prisma.StringFieldUpdateOperationsInput | string
-  messageIdStart?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  messageIdEnd?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  chunkIndex?: Prisma.IntFieldUpdateOperationsInput | number
-  ordinalStart?: Prisma.IntFieldUpdateOperationsInput | number
-  ordinalEndExclusive?: Prisma.IntFieldUpdateOperationsInput | number
-  conversationTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  excerpt?: Prisma.StringFieldUpdateOperationsInput | string
-  tokenCount?: Prisma.IntFieldUpdateOperationsInput | number
-  messageTimestampStart?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  messageTimestampEnd?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  providerModelsRaw?: Prisma.StringFieldUpdateOperationsInput | string
-  hasAttachments?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+export type HmemSearchToolResultCreateManyHmemSearchToolInputEnvelope = {
+  data: Prisma.HmemSearchToolResultCreateManyHmemSearchToolInput | Prisma.HmemSearchToolResultCreateManyHmemSearchToolInput[]
+  skipDuplicates?: boolean
 }
 
-export type HmemSearchToolResultUncheckedUpdateManyWithoutHmemSearchToolInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
-  strategy?: Prisma.EnumSearchStrategyFieldUpdateOperationsInput | $Enums.SearchStrategy
-  semanticScore?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  semanticRank?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  fulltextScore?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  fulltextRank?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  chunkId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  provenanceId?: Prisma.StringFieldUpdateOperationsInput | string
-  conversationId?: Prisma.StringFieldUpdateOperationsInput | string
-  messageIdStart?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  messageIdEnd?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  chunkIndex?: Prisma.IntFieldUpdateOperationsInput | number
-  ordinalStart?: Prisma.IntFieldUpdateOperationsInput | number
-  ordinalEndExclusive?: Prisma.IntFieldUpdateOperationsInput | number
-  conversationTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  excerpt?: Prisma.StringFieldUpdateOperationsInput | string
-  tokenCount?: Prisma.IntFieldUpdateOperationsInput | number
-  messageTimestampStart?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  messageTimestampEnd?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  providerModelsRaw?: Prisma.StringFieldUpdateOperationsInput | string
-  hasAttachments?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+export type HmemSearchToolResultUpsertWithWhereUniqueWithoutHmemSearchToolInput = {
+  where: Prisma.HmemSearchToolResultWhereUniqueInput
+  update: Prisma.XOR<Prisma.HmemSearchToolResultUpdateWithoutHmemSearchToolInput, Prisma.HmemSearchToolResultUncheckedUpdateWithoutHmemSearchToolInput>
+  create: Prisma.XOR<Prisma.HmemSearchToolResultCreateWithoutHmemSearchToolInput, Prisma.HmemSearchToolResultUncheckedCreateWithoutHmemSearchToolInput>
+}
+
+export type HmemSearchToolResultUpdateWithWhereUniqueWithoutHmemSearchToolInput = {
+  where: Prisma.HmemSearchToolResultWhereUniqueInput
+  data: Prisma.XOR<Prisma.HmemSearchToolResultUpdateWithoutHmemSearchToolInput, Prisma.HmemSearchToolResultUncheckedUpdateWithoutHmemSearchToolInput>
+}
+
+export type HmemSearchToolResultUpdateManyWithWhereWithoutHmemSearchToolInput = {
+  where: Prisma.HmemSearchToolResultScalarWhereInput
+  data: Prisma.XOR<Prisma.HmemSearchToolResultUpdateManyMutationInput, Prisma.HmemSearchToolResultUncheckedUpdateManyWithoutHmemSearchToolInput>
 }
 
 export type HmemSearchToolResultCreateManyChunkInput = {
@@ -1334,6 +1226,114 @@ export type HmemSearchToolResultUncheckedUpdateManyWithoutChunkInput = {
   semanticRank?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   fulltextScore?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   fulltextRank?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  provenanceId?: Prisma.StringFieldUpdateOperationsInput | string
+  conversationId?: Prisma.StringFieldUpdateOperationsInput | string
+  messageIdStart?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  messageIdEnd?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  chunkIndex?: Prisma.IntFieldUpdateOperationsInput | number
+  ordinalStart?: Prisma.IntFieldUpdateOperationsInput | number
+  ordinalEndExclusive?: Prisma.IntFieldUpdateOperationsInput | number
+  conversationTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  excerpt?: Prisma.StringFieldUpdateOperationsInput | string
+  tokenCount?: Prisma.IntFieldUpdateOperationsInput | number
+  messageTimestampStart?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  messageTimestampEnd?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  providerModelsRaw?: Prisma.StringFieldUpdateOperationsInput | string
+  hasAttachments?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type HmemSearchToolResultCreateManyHmemSearchToolInput = {
+  id?: string
+  ordinal: number
+  strategy: $Enums.SearchStrategy
+  semanticScore?: number | null
+  semanticRank?: number | null
+  fulltextScore?: number | null
+  fulltextRank?: number | null
+  chunkId?: string | null
+  provenanceId: string
+  conversationId: string
+  messageIdStart?: string | null
+  messageIdEnd?: string | null
+  chunkIndex: number
+  ordinalStart: number
+  ordinalEndExclusive: number
+  conversationTitle?: string | null
+  excerpt: string
+  tokenCount: number
+  messageTimestampStart: Date | string
+  messageTimestampEnd: Date | string
+  providerModelsRaw: string
+  hasAttachments: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type HmemSearchToolResultUpdateWithoutHmemSearchToolInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
+  strategy?: Prisma.EnumSearchStrategyFieldUpdateOperationsInput | $Enums.SearchStrategy
+  semanticScore?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  semanticRank?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  fulltextScore?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  fulltextRank?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  provenanceId?: Prisma.StringFieldUpdateOperationsInput | string
+  conversationId?: Prisma.StringFieldUpdateOperationsInput | string
+  messageIdStart?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  messageIdEnd?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  chunkIndex?: Prisma.IntFieldUpdateOperationsInput | number
+  ordinalStart?: Prisma.IntFieldUpdateOperationsInput | number
+  ordinalEndExclusive?: Prisma.IntFieldUpdateOperationsInput | number
+  conversationTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  excerpt?: Prisma.StringFieldUpdateOperationsInput | string
+  tokenCount?: Prisma.IntFieldUpdateOperationsInput | number
+  messageTimestampStart?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  messageTimestampEnd?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  providerModelsRaw?: Prisma.StringFieldUpdateOperationsInput | string
+  hasAttachments?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  chunk?: Prisma.ConversationMemoryChunkUpdateOneWithoutHmemSearchResultsNestedInput
+}
+
+export type HmemSearchToolResultUncheckedUpdateWithoutHmemSearchToolInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
+  strategy?: Prisma.EnumSearchStrategyFieldUpdateOperationsInput | $Enums.SearchStrategy
+  semanticScore?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  semanticRank?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  fulltextScore?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  fulltextRank?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  chunkId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provenanceId?: Prisma.StringFieldUpdateOperationsInput | string
+  conversationId?: Prisma.StringFieldUpdateOperationsInput | string
+  messageIdStart?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  messageIdEnd?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  chunkIndex?: Prisma.IntFieldUpdateOperationsInput | number
+  ordinalStart?: Prisma.IntFieldUpdateOperationsInput | number
+  ordinalEndExclusive?: Prisma.IntFieldUpdateOperationsInput | number
+  conversationTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  excerpt?: Prisma.StringFieldUpdateOperationsInput | string
+  tokenCount?: Prisma.IntFieldUpdateOperationsInput | number
+  messageTimestampStart?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  messageTimestampEnd?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  providerModelsRaw?: Prisma.StringFieldUpdateOperationsInput | string
+  hasAttachments?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type HmemSearchToolResultUncheckedUpdateManyWithoutHmemSearchToolInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
+  strategy?: Prisma.EnumSearchStrategyFieldUpdateOperationsInput | $Enums.SearchStrategy
+  semanticScore?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  semanticRank?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  fulltextScore?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  fulltextRank?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  chunkId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   provenanceId?: Prisma.StringFieldUpdateOperationsInput | string
   conversationId?: Prisma.StringFieldUpdateOperationsInput | string
   messageIdStart?: Prisma.NullableStringFieldUpdateOperationsInput | string | null

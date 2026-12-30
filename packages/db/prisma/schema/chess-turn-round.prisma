@@ -1,0 +1,20 @@
+model ChessTurnRound {
+  id              String           @id @default(cuid(2))
+  attemptId       String
+  round           Int
+  requestId       String?
+  containerId     String?
+  record          String?
+  elapsedMs       Float?
+  inputTokens     Int?
+  outputTokens    Int?
+  reasoningTokens Int?
+  cachedTokens    Int?
+  totalTokens     Int?
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+  attempt         ChessTurnAttempt @relation("ChessTurnRoundToChessTurnAttempt", fields: [attemptId], references: [id], onDelete: Cascade)
+  blocks          ChessTurnBlock[] @relation("ChessTurnBlockToChessTurnRound")
+
+  @@unique([attemptId, round])
+}

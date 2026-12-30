@@ -1,0 +1,18 @@
+model WebSearchTool {
+  id                 String                @id @default(cuid(2))
+  toolUseId          String                @unique
+  /// appended with ::
+  queries            String?
+  searchType         String?
+  city               String?
+  region             String?
+  country            String?
+  timezone           String?
+  searchContextSize  String?
+  imageUnderstanding Boolean?
+  resultCount        Int?
+  createdAt          DateTime              @default(now())
+  updatedAt          DateTime              @updatedAt
+  toolUse            ToolUse               @relation(fields: [toolUseId], references: [id], onDelete: Cascade)
+  results            WebSearchToolResult[] @relation("WebSearchToolResultToWebSearchTool")
+}

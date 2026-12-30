@@ -376,6 +376,7 @@ export type ChessTurnWhereInput = {
   player?: Prisma.XOR<Prisma.ChessMatchPlayerScalarRelationFilter, Prisma.ChessMatchPlayerWhereInput>
   attempts?: Prisma.ChessTurnAttemptListRelationFilter
   hintAnalysis?: Prisma.XOR<Prisma.ChessPositionAnalysisNullableScalarRelationFilter, Prisma.ChessPositionAnalysisWhereInput> | null
+  tools?: Prisma.ChessToolListRelationFilter
 }
 
 export type ChessTurnOrderByWithRelationInput = {
@@ -405,6 +406,7 @@ export type ChessTurnOrderByWithRelationInput = {
   player?: Prisma.ChessMatchPlayerOrderByWithRelationInput
   attempts?: Prisma.ChessTurnAttemptOrderByRelationAggregateInput
   hintAnalysis?: Prisma.ChessPositionAnalysisOrderByWithRelationInput
+  tools?: Prisma.ChessToolOrderByRelationAggregateInput
 }
 
 export type ChessTurnWhereUniqueInput = Prisma.AtLeast<{
@@ -438,6 +440,7 @@ export type ChessTurnWhereUniqueInput = Prisma.AtLeast<{
   player?: Prisma.XOR<Prisma.ChessMatchPlayerScalarRelationFilter, Prisma.ChessMatchPlayerWhereInput>
   attempts?: Prisma.ChessTurnAttemptListRelationFilter
   hintAnalysis?: Prisma.XOR<Prisma.ChessPositionAnalysisNullableScalarRelationFilter, Prisma.ChessPositionAnalysisWhereInput> | null
+  tools?: Prisma.ChessToolListRelationFilter
 }, "id" | "matchId_ordinal">
 
 export type ChessTurnOrderByWithAggregationInput = {
@@ -522,6 +525,7 @@ export type ChessTurnCreateInput = {
   player: Prisma.ChessMatchPlayerCreateNestedOneWithoutTurnsInput
   attempts?: Prisma.ChessTurnAttemptCreateNestedManyWithoutTurnInput
   hintAnalysis?: Prisma.ChessPositionAnalysisCreateNestedOneWithoutHintTurnsInput
+  tools?: Prisma.ChessToolCreateNestedManyWithoutTurnInput
 }
 
 export type ChessTurnUncheckedCreateInput = {
@@ -548,6 +552,7 @@ export type ChessTurnUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   attempts?: Prisma.ChessTurnAttemptUncheckedCreateNestedManyWithoutTurnInput
+  tools?: Prisma.ChessToolUncheckedCreateNestedManyWithoutTurnInput
 }
 
 export type ChessTurnUpdateInput = {
@@ -574,6 +579,7 @@ export type ChessTurnUpdateInput = {
   player?: Prisma.ChessMatchPlayerUpdateOneRequiredWithoutTurnsNestedInput
   attempts?: Prisma.ChessTurnAttemptUpdateManyWithoutTurnNestedInput
   hintAnalysis?: Prisma.ChessPositionAnalysisUpdateOneWithoutHintTurnsNestedInput
+  tools?: Prisma.ChessToolUpdateManyWithoutTurnNestedInput
 }
 
 export type ChessTurnUncheckedUpdateInput = {
@@ -600,6 +606,7 @@ export type ChessTurnUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   attempts?: Prisma.ChessTurnAttemptUncheckedUpdateManyWithoutTurnNestedInput
+  tools?: Prisma.ChessToolUncheckedUpdateManyWithoutTurnNestedInput
 }
 
 export type ChessTurnCreateManyInput = {
@@ -682,6 +689,11 @@ export type ChessTurnListRelationFilter = {
 
 export type ChessTurnOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type ChessTurnScalarRelationFilter = {
+  is?: Prisma.ChessTurnWhereInput
+  isNot?: Prisma.ChessTurnWhereInput
 }
 
 export type ChessTurnMatchIdOrdinalCompoundUniqueInput = {
@@ -782,9 +794,46 @@ export type ChessTurnSumOrderByAggregateInput = {
   hintDepth?: Prisma.SortOrder
 }
 
-export type ChessTurnScalarRelationFilter = {
-  is?: Prisma.ChessTurnWhereInput
-  isNot?: Prisma.ChessTurnWhereInput
+export type ChessTurnCreateNestedManyWithoutPlayerInput = {
+  create?: Prisma.XOR<Prisma.ChessTurnCreateWithoutPlayerInput, Prisma.ChessTurnUncheckedCreateWithoutPlayerInput> | Prisma.ChessTurnCreateWithoutPlayerInput[] | Prisma.ChessTurnUncheckedCreateWithoutPlayerInput[]
+  connectOrCreate?: Prisma.ChessTurnCreateOrConnectWithoutPlayerInput | Prisma.ChessTurnCreateOrConnectWithoutPlayerInput[]
+  createMany?: Prisma.ChessTurnCreateManyPlayerInputEnvelope
+  connect?: Prisma.ChessTurnWhereUniqueInput | Prisma.ChessTurnWhereUniqueInput[]
+}
+
+export type ChessTurnUncheckedCreateNestedManyWithoutPlayerInput = {
+  create?: Prisma.XOR<Prisma.ChessTurnCreateWithoutPlayerInput, Prisma.ChessTurnUncheckedCreateWithoutPlayerInput> | Prisma.ChessTurnCreateWithoutPlayerInput[] | Prisma.ChessTurnUncheckedCreateWithoutPlayerInput[]
+  connectOrCreate?: Prisma.ChessTurnCreateOrConnectWithoutPlayerInput | Prisma.ChessTurnCreateOrConnectWithoutPlayerInput[]
+  createMany?: Prisma.ChessTurnCreateManyPlayerInputEnvelope
+  connect?: Prisma.ChessTurnWhereUniqueInput | Prisma.ChessTurnWhereUniqueInput[]
+}
+
+export type ChessTurnUpdateManyWithoutPlayerNestedInput = {
+  create?: Prisma.XOR<Prisma.ChessTurnCreateWithoutPlayerInput, Prisma.ChessTurnUncheckedCreateWithoutPlayerInput> | Prisma.ChessTurnCreateWithoutPlayerInput[] | Prisma.ChessTurnUncheckedCreateWithoutPlayerInput[]
+  connectOrCreate?: Prisma.ChessTurnCreateOrConnectWithoutPlayerInput | Prisma.ChessTurnCreateOrConnectWithoutPlayerInput[]
+  upsert?: Prisma.ChessTurnUpsertWithWhereUniqueWithoutPlayerInput | Prisma.ChessTurnUpsertWithWhereUniqueWithoutPlayerInput[]
+  createMany?: Prisma.ChessTurnCreateManyPlayerInputEnvelope
+  set?: Prisma.ChessTurnWhereUniqueInput | Prisma.ChessTurnWhereUniqueInput[]
+  disconnect?: Prisma.ChessTurnWhereUniqueInput | Prisma.ChessTurnWhereUniqueInput[]
+  delete?: Prisma.ChessTurnWhereUniqueInput | Prisma.ChessTurnWhereUniqueInput[]
+  connect?: Prisma.ChessTurnWhereUniqueInput | Prisma.ChessTurnWhereUniqueInput[]
+  update?: Prisma.ChessTurnUpdateWithWhereUniqueWithoutPlayerInput | Prisma.ChessTurnUpdateWithWhereUniqueWithoutPlayerInput[]
+  updateMany?: Prisma.ChessTurnUpdateManyWithWhereWithoutPlayerInput | Prisma.ChessTurnUpdateManyWithWhereWithoutPlayerInput[]
+  deleteMany?: Prisma.ChessTurnScalarWhereInput | Prisma.ChessTurnScalarWhereInput[]
+}
+
+export type ChessTurnUncheckedUpdateManyWithoutPlayerNestedInput = {
+  create?: Prisma.XOR<Prisma.ChessTurnCreateWithoutPlayerInput, Prisma.ChessTurnUncheckedCreateWithoutPlayerInput> | Prisma.ChessTurnCreateWithoutPlayerInput[] | Prisma.ChessTurnUncheckedCreateWithoutPlayerInput[]
+  connectOrCreate?: Prisma.ChessTurnCreateOrConnectWithoutPlayerInput | Prisma.ChessTurnCreateOrConnectWithoutPlayerInput[]
+  upsert?: Prisma.ChessTurnUpsertWithWhereUniqueWithoutPlayerInput | Prisma.ChessTurnUpsertWithWhereUniqueWithoutPlayerInput[]
+  createMany?: Prisma.ChessTurnCreateManyPlayerInputEnvelope
+  set?: Prisma.ChessTurnWhereUniqueInput | Prisma.ChessTurnWhereUniqueInput[]
+  disconnect?: Prisma.ChessTurnWhereUniqueInput | Prisma.ChessTurnWhereUniqueInput[]
+  delete?: Prisma.ChessTurnWhereUniqueInput | Prisma.ChessTurnWhereUniqueInput[]
+  connect?: Prisma.ChessTurnWhereUniqueInput | Prisma.ChessTurnWhereUniqueInput[]
+  update?: Prisma.ChessTurnUpdateWithWhereUniqueWithoutPlayerInput | Prisma.ChessTurnUpdateWithWhereUniqueWithoutPlayerInput[]
+  updateMany?: Prisma.ChessTurnUpdateManyWithWhereWithoutPlayerInput | Prisma.ChessTurnUpdateManyWithWhereWithoutPlayerInput[]
+  deleteMany?: Prisma.ChessTurnScalarWhereInput | Prisma.ChessTurnScalarWhereInput[]
 }
 
 export type ChessTurnCreateNestedManyWithoutMatchInput = {
@@ -829,62 +878,6 @@ export type ChessTurnUncheckedUpdateManyWithoutMatchNestedInput = {
   deleteMany?: Prisma.ChessTurnScalarWhereInput | Prisma.ChessTurnScalarWhereInput[]
 }
 
-export type ChessTurnCreateNestedManyWithoutPlayerInput = {
-  create?: Prisma.XOR<Prisma.ChessTurnCreateWithoutPlayerInput, Prisma.ChessTurnUncheckedCreateWithoutPlayerInput> | Prisma.ChessTurnCreateWithoutPlayerInput[] | Prisma.ChessTurnUncheckedCreateWithoutPlayerInput[]
-  connectOrCreate?: Prisma.ChessTurnCreateOrConnectWithoutPlayerInput | Prisma.ChessTurnCreateOrConnectWithoutPlayerInput[]
-  createMany?: Prisma.ChessTurnCreateManyPlayerInputEnvelope
-  connect?: Prisma.ChessTurnWhereUniqueInput | Prisma.ChessTurnWhereUniqueInput[]
-}
-
-export type ChessTurnUncheckedCreateNestedManyWithoutPlayerInput = {
-  create?: Prisma.XOR<Prisma.ChessTurnCreateWithoutPlayerInput, Prisma.ChessTurnUncheckedCreateWithoutPlayerInput> | Prisma.ChessTurnCreateWithoutPlayerInput[] | Prisma.ChessTurnUncheckedCreateWithoutPlayerInput[]
-  connectOrCreate?: Prisma.ChessTurnCreateOrConnectWithoutPlayerInput | Prisma.ChessTurnCreateOrConnectWithoutPlayerInput[]
-  createMany?: Prisma.ChessTurnCreateManyPlayerInputEnvelope
-  connect?: Prisma.ChessTurnWhereUniqueInput | Prisma.ChessTurnWhereUniqueInput[]
-}
-
-export type ChessTurnUpdateManyWithoutPlayerNestedInput = {
-  create?: Prisma.XOR<Prisma.ChessTurnCreateWithoutPlayerInput, Prisma.ChessTurnUncheckedCreateWithoutPlayerInput> | Prisma.ChessTurnCreateWithoutPlayerInput[] | Prisma.ChessTurnUncheckedCreateWithoutPlayerInput[]
-  connectOrCreate?: Prisma.ChessTurnCreateOrConnectWithoutPlayerInput | Prisma.ChessTurnCreateOrConnectWithoutPlayerInput[]
-  upsert?: Prisma.ChessTurnUpsertWithWhereUniqueWithoutPlayerInput | Prisma.ChessTurnUpsertWithWhereUniqueWithoutPlayerInput[]
-  createMany?: Prisma.ChessTurnCreateManyPlayerInputEnvelope
-  set?: Prisma.ChessTurnWhereUniqueInput | Prisma.ChessTurnWhereUniqueInput[]
-  disconnect?: Prisma.ChessTurnWhereUniqueInput | Prisma.ChessTurnWhereUniqueInput[]
-  delete?: Prisma.ChessTurnWhereUniqueInput | Prisma.ChessTurnWhereUniqueInput[]
-  connect?: Prisma.ChessTurnWhereUniqueInput | Prisma.ChessTurnWhereUniqueInput[]
-  update?: Prisma.ChessTurnUpdateWithWhereUniqueWithoutPlayerInput | Prisma.ChessTurnUpdateWithWhereUniqueWithoutPlayerInput[]
-  updateMany?: Prisma.ChessTurnUpdateManyWithWhereWithoutPlayerInput | Prisma.ChessTurnUpdateManyWithWhereWithoutPlayerInput[]
-  deleteMany?: Prisma.ChessTurnScalarWhereInput | Prisma.ChessTurnScalarWhereInput[]
-}
-
-export type ChessTurnUncheckedUpdateManyWithoutPlayerNestedInput = {
-  create?: Prisma.XOR<Prisma.ChessTurnCreateWithoutPlayerInput, Prisma.ChessTurnUncheckedCreateWithoutPlayerInput> | Prisma.ChessTurnCreateWithoutPlayerInput[] | Prisma.ChessTurnUncheckedCreateWithoutPlayerInput[]
-  connectOrCreate?: Prisma.ChessTurnCreateOrConnectWithoutPlayerInput | Prisma.ChessTurnCreateOrConnectWithoutPlayerInput[]
-  upsert?: Prisma.ChessTurnUpsertWithWhereUniqueWithoutPlayerInput | Prisma.ChessTurnUpsertWithWhereUniqueWithoutPlayerInput[]
-  createMany?: Prisma.ChessTurnCreateManyPlayerInputEnvelope
-  set?: Prisma.ChessTurnWhereUniqueInput | Prisma.ChessTurnWhereUniqueInput[]
-  disconnect?: Prisma.ChessTurnWhereUniqueInput | Prisma.ChessTurnWhereUniqueInput[]
-  delete?: Prisma.ChessTurnWhereUniqueInput | Prisma.ChessTurnWhereUniqueInput[]
-  connect?: Prisma.ChessTurnWhereUniqueInput | Prisma.ChessTurnWhereUniqueInput[]
-  update?: Prisma.ChessTurnUpdateWithWhereUniqueWithoutPlayerInput | Prisma.ChessTurnUpdateWithWhereUniqueWithoutPlayerInput[]
-  updateMany?: Prisma.ChessTurnUpdateManyWithWhereWithoutPlayerInput | Prisma.ChessTurnUpdateManyWithWhereWithoutPlayerInput[]
-  deleteMany?: Prisma.ChessTurnScalarWhereInput | Prisma.ChessTurnScalarWhereInput[]
-}
-
-export type ChessTurnCreateNestedOneWithoutAttemptsInput = {
-  create?: Prisma.XOR<Prisma.ChessTurnCreateWithoutAttemptsInput, Prisma.ChessTurnUncheckedCreateWithoutAttemptsInput>
-  connectOrCreate?: Prisma.ChessTurnCreateOrConnectWithoutAttemptsInput
-  connect?: Prisma.ChessTurnWhereUniqueInput
-}
-
-export type ChessTurnUpdateOneRequiredWithoutAttemptsNestedInput = {
-  create?: Prisma.XOR<Prisma.ChessTurnCreateWithoutAttemptsInput, Prisma.ChessTurnUncheckedCreateWithoutAttemptsInput>
-  connectOrCreate?: Prisma.ChessTurnCreateOrConnectWithoutAttemptsInput
-  upsert?: Prisma.ChessTurnUpsertWithoutAttemptsInput
-  connect?: Prisma.ChessTurnWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.ChessTurnUpdateToOneWithWhereWithoutAttemptsInput, Prisma.ChessTurnUpdateWithoutAttemptsInput>, Prisma.ChessTurnUncheckedUpdateWithoutAttemptsInput>
-}
-
 export type ChessTurnCreateNestedManyWithoutHintAnalysisInput = {
   create?: Prisma.XOR<Prisma.ChessTurnCreateWithoutHintAnalysisInput, Prisma.ChessTurnUncheckedCreateWithoutHintAnalysisInput> | Prisma.ChessTurnCreateWithoutHintAnalysisInput[] | Prisma.ChessTurnUncheckedCreateWithoutHintAnalysisInput[]
   connectOrCreate?: Prisma.ChessTurnCreateOrConnectWithoutHintAnalysisInput | Prisma.ChessTurnCreateOrConnectWithoutHintAnalysisInput[]
@@ -927,7 +920,35 @@ export type ChessTurnUncheckedUpdateManyWithoutHintAnalysisNestedInput = {
   deleteMany?: Prisma.ChessTurnScalarWhereInput | Prisma.ChessTurnScalarWhereInput[]
 }
 
-export type ChessTurnCreateWithoutMatchInput = {
+export type ChessTurnCreateNestedOneWithoutToolsInput = {
+  create?: Prisma.XOR<Prisma.ChessTurnCreateWithoutToolsInput, Prisma.ChessTurnUncheckedCreateWithoutToolsInput>
+  connectOrCreate?: Prisma.ChessTurnCreateOrConnectWithoutToolsInput
+  connect?: Prisma.ChessTurnWhereUniqueInput
+}
+
+export type ChessTurnUpdateOneRequiredWithoutToolsNestedInput = {
+  create?: Prisma.XOR<Prisma.ChessTurnCreateWithoutToolsInput, Prisma.ChessTurnUncheckedCreateWithoutToolsInput>
+  connectOrCreate?: Prisma.ChessTurnCreateOrConnectWithoutToolsInput
+  upsert?: Prisma.ChessTurnUpsertWithoutToolsInput
+  connect?: Prisma.ChessTurnWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ChessTurnUpdateToOneWithWhereWithoutToolsInput, Prisma.ChessTurnUpdateWithoutToolsInput>, Prisma.ChessTurnUncheckedUpdateWithoutToolsInput>
+}
+
+export type ChessTurnCreateNestedOneWithoutAttemptsInput = {
+  create?: Prisma.XOR<Prisma.ChessTurnCreateWithoutAttemptsInput, Prisma.ChessTurnUncheckedCreateWithoutAttemptsInput>
+  connectOrCreate?: Prisma.ChessTurnCreateOrConnectWithoutAttemptsInput
+  connect?: Prisma.ChessTurnWhereUniqueInput
+}
+
+export type ChessTurnUpdateOneRequiredWithoutAttemptsNestedInput = {
+  create?: Prisma.XOR<Prisma.ChessTurnCreateWithoutAttemptsInput, Prisma.ChessTurnUncheckedCreateWithoutAttemptsInput>
+  connectOrCreate?: Prisma.ChessTurnCreateOrConnectWithoutAttemptsInput
+  upsert?: Prisma.ChessTurnUpsertWithoutAttemptsInput
+  connect?: Prisma.ChessTurnWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ChessTurnUpdateToOneWithWhereWithoutAttemptsInput, Prisma.ChessTurnUpdateWithoutAttemptsInput>, Prisma.ChessTurnUncheckedUpdateWithoutAttemptsInput>
+}
+
+export type ChessTurnCreateWithoutPlayerInput = {
   id?: string
   ordinal: number
   ply: number
@@ -947,14 +968,15 @@ export type ChessTurnCreateWithoutMatchInput = {
   settledAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  player: Prisma.ChessMatchPlayerCreateNestedOneWithoutTurnsInput
+  match: Prisma.ChessMatchCreateNestedOneWithoutTurnsInput
   attempts?: Prisma.ChessTurnAttemptCreateNestedManyWithoutTurnInput
   hintAnalysis?: Prisma.ChessPositionAnalysisCreateNestedOneWithoutHintTurnsInput
+  tools?: Prisma.ChessToolCreateNestedManyWithoutTurnInput
 }
 
-export type ChessTurnUncheckedCreateWithoutMatchInput = {
+export type ChessTurnUncheckedCreateWithoutPlayerInput = {
   id?: string
-  playerId: string
+  matchId: string
   ordinal: number
   ply: number
   color: $Enums.ChessColor
@@ -975,32 +997,33 @@ export type ChessTurnUncheckedCreateWithoutMatchInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   attempts?: Prisma.ChessTurnAttemptUncheckedCreateNestedManyWithoutTurnInput
+  tools?: Prisma.ChessToolUncheckedCreateNestedManyWithoutTurnInput
 }
 
-export type ChessTurnCreateOrConnectWithoutMatchInput = {
+export type ChessTurnCreateOrConnectWithoutPlayerInput = {
   where: Prisma.ChessTurnWhereUniqueInput
-  create: Prisma.XOR<Prisma.ChessTurnCreateWithoutMatchInput, Prisma.ChessTurnUncheckedCreateWithoutMatchInput>
+  create: Prisma.XOR<Prisma.ChessTurnCreateWithoutPlayerInput, Prisma.ChessTurnUncheckedCreateWithoutPlayerInput>
 }
 
-export type ChessTurnCreateManyMatchInputEnvelope = {
-  data: Prisma.ChessTurnCreateManyMatchInput | Prisma.ChessTurnCreateManyMatchInput[]
+export type ChessTurnCreateManyPlayerInputEnvelope = {
+  data: Prisma.ChessTurnCreateManyPlayerInput | Prisma.ChessTurnCreateManyPlayerInput[]
   skipDuplicates?: boolean
 }
 
-export type ChessTurnUpsertWithWhereUniqueWithoutMatchInput = {
+export type ChessTurnUpsertWithWhereUniqueWithoutPlayerInput = {
   where: Prisma.ChessTurnWhereUniqueInput
-  update: Prisma.XOR<Prisma.ChessTurnUpdateWithoutMatchInput, Prisma.ChessTurnUncheckedUpdateWithoutMatchInput>
-  create: Prisma.XOR<Prisma.ChessTurnCreateWithoutMatchInput, Prisma.ChessTurnUncheckedCreateWithoutMatchInput>
+  update: Prisma.XOR<Prisma.ChessTurnUpdateWithoutPlayerInput, Prisma.ChessTurnUncheckedUpdateWithoutPlayerInput>
+  create: Prisma.XOR<Prisma.ChessTurnCreateWithoutPlayerInput, Prisma.ChessTurnUncheckedCreateWithoutPlayerInput>
 }
 
-export type ChessTurnUpdateWithWhereUniqueWithoutMatchInput = {
+export type ChessTurnUpdateWithWhereUniqueWithoutPlayerInput = {
   where: Prisma.ChessTurnWhereUniqueInput
-  data: Prisma.XOR<Prisma.ChessTurnUpdateWithoutMatchInput, Prisma.ChessTurnUncheckedUpdateWithoutMatchInput>
+  data: Prisma.XOR<Prisma.ChessTurnUpdateWithoutPlayerInput, Prisma.ChessTurnUncheckedUpdateWithoutPlayerInput>
 }
 
-export type ChessTurnUpdateManyWithWhereWithoutMatchInput = {
+export type ChessTurnUpdateManyWithWhereWithoutPlayerInput = {
   where: Prisma.ChessTurnScalarWhereInput
-  data: Prisma.XOR<Prisma.ChessTurnUpdateManyMutationInput, Prisma.ChessTurnUncheckedUpdateManyWithoutMatchInput>
+  data: Prisma.XOR<Prisma.ChessTurnUpdateManyMutationInput, Prisma.ChessTurnUncheckedUpdateManyWithoutPlayerInput>
 }
 
 export type ChessTurnScalarWhereInput = {
@@ -1031,7 +1054,85 @@ export type ChessTurnScalarWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"ChessTurn"> | Date | string
 }
 
-export type ChessTurnCreateWithoutPlayerInput = {
+export type ChessTurnCreateWithoutMatchInput = {
+  id?: string
+  ordinal: number
+  ply: number
+  color: $Enums.ChessColor
+  fenBefore: string
+  fenAfter?: string | null
+  uci?: string | null
+  san?: string | null
+  elapsedMs?: number | null
+  activeMs?: number | null
+  hintUsedAt?: Date | string | null
+  hintElapsedMs?: number | null
+  hintUci?: string | null
+  hintSan?: string | null
+  hintDepth?: number | null
+  startedAt?: Date | string
+  settledAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  player: Prisma.ChessMatchPlayerCreateNestedOneWithoutTurnsInput
+  attempts?: Prisma.ChessTurnAttemptCreateNestedManyWithoutTurnInput
+  hintAnalysis?: Prisma.ChessPositionAnalysisCreateNestedOneWithoutHintTurnsInput
+  tools?: Prisma.ChessToolCreateNestedManyWithoutTurnInput
+}
+
+export type ChessTurnUncheckedCreateWithoutMatchInput = {
+  id?: string
+  playerId: string
+  ordinal: number
+  ply: number
+  color: $Enums.ChessColor
+  fenBefore: string
+  fenAfter?: string | null
+  uci?: string | null
+  san?: string | null
+  elapsedMs?: number | null
+  activeMs?: number | null
+  hintUsedAt?: Date | string | null
+  hintElapsedMs?: number | null
+  hintUci?: string | null
+  hintSan?: string | null
+  hintDepth?: number | null
+  hintAnalysisId?: string | null
+  startedAt?: Date | string
+  settledAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  attempts?: Prisma.ChessTurnAttemptUncheckedCreateNestedManyWithoutTurnInput
+  tools?: Prisma.ChessToolUncheckedCreateNestedManyWithoutTurnInput
+}
+
+export type ChessTurnCreateOrConnectWithoutMatchInput = {
+  where: Prisma.ChessTurnWhereUniqueInput
+  create: Prisma.XOR<Prisma.ChessTurnCreateWithoutMatchInput, Prisma.ChessTurnUncheckedCreateWithoutMatchInput>
+}
+
+export type ChessTurnCreateManyMatchInputEnvelope = {
+  data: Prisma.ChessTurnCreateManyMatchInput | Prisma.ChessTurnCreateManyMatchInput[]
+  skipDuplicates?: boolean
+}
+
+export type ChessTurnUpsertWithWhereUniqueWithoutMatchInput = {
+  where: Prisma.ChessTurnWhereUniqueInput
+  update: Prisma.XOR<Prisma.ChessTurnUpdateWithoutMatchInput, Prisma.ChessTurnUncheckedUpdateWithoutMatchInput>
+  create: Prisma.XOR<Prisma.ChessTurnCreateWithoutMatchInput, Prisma.ChessTurnUncheckedCreateWithoutMatchInput>
+}
+
+export type ChessTurnUpdateWithWhereUniqueWithoutMatchInput = {
+  where: Prisma.ChessTurnWhereUniqueInput
+  data: Prisma.XOR<Prisma.ChessTurnUpdateWithoutMatchInput, Prisma.ChessTurnUncheckedUpdateWithoutMatchInput>
+}
+
+export type ChessTurnUpdateManyWithWhereWithoutMatchInput = {
+  where: Prisma.ChessTurnScalarWhereInput
+  data: Prisma.XOR<Prisma.ChessTurnUpdateManyMutationInput, Prisma.ChessTurnUncheckedUpdateManyWithoutMatchInput>
+}
+
+export type ChessTurnCreateWithoutHintAnalysisInput = {
   id?: string
   ordinal: number
   ply: number
@@ -1052,13 +1153,93 @@ export type ChessTurnCreateWithoutPlayerInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   match: Prisma.ChessMatchCreateNestedOneWithoutTurnsInput
+  player: Prisma.ChessMatchPlayerCreateNestedOneWithoutTurnsInput
+  attempts?: Prisma.ChessTurnAttemptCreateNestedManyWithoutTurnInput
+  tools?: Prisma.ChessToolCreateNestedManyWithoutTurnInput
+}
+
+export type ChessTurnUncheckedCreateWithoutHintAnalysisInput = {
+  id?: string
+  matchId: string
+  playerId: string
+  ordinal: number
+  ply: number
+  color: $Enums.ChessColor
+  fenBefore: string
+  fenAfter?: string | null
+  uci?: string | null
+  san?: string | null
+  elapsedMs?: number | null
+  activeMs?: number | null
+  hintUsedAt?: Date | string | null
+  hintElapsedMs?: number | null
+  hintUci?: string | null
+  hintSan?: string | null
+  hintDepth?: number | null
+  startedAt?: Date | string
+  settledAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  attempts?: Prisma.ChessTurnAttemptUncheckedCreateNestedManyWithoutTurnInput
+  tools?: Prisma.ChessToolUncheckedCreateNestedManyWithoutTurnInput
+}
+
+export type ChessTurnCreateOrConnectWithoutHintAnalysisInput = {
+  where: Prisma.ChessTurnWhereUniqueInput
+  create: Prisma.XOR<Prisma.ChessTurnCreateWithoutHintAnalysisInput, Prisma.ChessTurnUncheckedCreateWithoutHintAnalysisInput>
+}
+
+export type ChessTurnCreateManyHintAnalysisInputEnvelope = {
+  data: Prisma.ChessTurnCreateManyHintAnalysisInput | Prisma.ChessTurnCreateManyHintAnalysisInput[]
+  skipDuplicates?: boolean
+}
+
+export type ChessTurnUpsertWithWhereUniqueWithoutHintAnalysisInput = {
+  where: Prisma.ChessTurnWhereUniqueInput
+  update: Prisma.XOR<Prisma.ChessTurnUpdateWithoutHintAnalysisInput, Prisma.ChessTurnUncheckedUpdateWithoutHintAnalysisInput>
+  create: Prisma.XOR<Prisma.ChessTurnCreateWithoutHintAnalysisInput, Prisma.ChessTurnUncheckedCreateWithoutHintAnalysisInput>
+}
+
+export type ChessTurnUpdateWithWhereUniqueWithoutHintAnalysisInput = {
+  where: Prisma.ChessTurnWhereUniqueInput
+  data: Prisma.XOR<Prisma.ChessTurnUpdateWithoutHintAnalysisInput, Prisma.ChessTurnUncheckedUpdateWithoutHintAnalysisInput>
+}
+
+export type ChessTurnUpdateManyWithWhereWithoutHintAnalysisInput = {
+  where: Prisma.ChessTurnScalarWhereInput
+  data: Prisma.XOR<Prisma.ChessTurnUpdateManyMutationInput, Prisma.ChessTurnUncheckedUpdateManyWithoutHintAnalysisInput>
+}
+
+export type ChessTurnCreateWithoutToolsInput = {
+  id?: string
+  ordinal: number
+  ply: number
+  color: $Enums.ChessColor
+  fenBefore: string
+  fenAfter?: string | null
+  uci?: string | null
+  san?: string | null
+  elapsedMs?: number | null
+  activeMs?: number | null
+  hintUsedAt?: Date | string | null
+  hintElapsedMs?: number | null
+  hintUci?: string | null
+  hintSan?: string | null
+  hintDepth?: number | null
+  startedAt?: Date | string
+  settledAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  match: Prisma.ChessMatchCreateNestedOneWithoutTurnsInput
+  player: Prisma.ChessMatchPlayerCreateNestedOneWithoutTurnsInput
   attempts?: Prisma.ChessTurnAttemptCreateNestedManyWithoutTurnInput
   hintAnalysis?: Prisma.ChessPositionAnalysisCreateNestedOneWithoutHintTurnsInput
 }
 
-export type ChessTurnUncheckedCreateWithoutPlayerInput = {
+export type ChessTurnUncheckedCreateWithoutToolsInput = {
   id?: string
   matchId: string
+  playerId: string
   ordinal: number
   ply: number
   color: $Enums.ChessColor
@@ -1081,30 +1262,72 @@ export type ChessTurnUncheckedCreateWithoutPlayerInput = {
   attempts?: Prisma.ChessTurnAttemptUncheckedCreateNestedManyWithoutTurnInput
 }
 
-export type ChessTurnCreateOrConnectWithoutPlayerInput = {
+export type ChessTurnCreateOrConnectWithoutToolsInput = {
   where: Prisma.ChessTurnWhereUniqueInput
-  create: Prisma.XOR<Prisma.ChessTurnCreateWithoutPlayerInput, Prisma.ChessTurnUncheckedCreateWithoutPlayerInput>
+  create: Prisma.XOR<Prisma.ChessTurnCreateWithoutToolsInput, Prisma.ChessTurnUncheckedCreateWithoutToolsInput>
 }
 
-export type ChessTurnCreateManyPlayerInputEnvelope = {
-  data: Prisma.ChessTurnCreateManyPlayerInput | Prisma.ChessTurnCreateManyPlayerInput[]
-  skipDuplicates?: boolean
+export type ChessTurnUpsertWithoutToolsInput = {
+  update: Prisma.XOR<Prisma.ChessTurnUpdateWithoutToolsInput, Prisma.ChessTurnUncheckedUpdateWithoutToolsInput>
+  create: Prisma.XOR<Prisma.ChessTurnCreateWithoutToolsInput, Prisma.ChessTurnUncheckedCreateWithoutToolsInput>
+  where?: Prisma.ChessTurnWhereInput
 }
 
-export type ChessTurnUpsertWithWhereUniqueWithoutPlayerInput = {
-  where: Prisma.ChessTurnWhereUniqueInput
-  update: Prisma.XOR<Prisma.ChessTurnUpdateWithoutPlayerInput, Prisma.ChessTurnUncheckedUpdateWithoutPlayerInput>
-  create: Prisma.XOR<Prisma.ChessTurnCreateWithoutPlayerInput, Prisma.ChessTurnUncheckedCreateWithoutPlayerInput>
+export type ChessTurnUpdateToOneWithWhereWithoutToolsInput = {
+  where?: Prisma.ChessTurnWhereInput
+  data: Prisma.XOR<Prisma.ChessTurnUpdateWithoutToolsInput, Prisma.ChessTurnUncheckedUpdateWithoutToolsInput>
 }
 
-export type ChessTurnUpdateWithWhereUniqueWithoutPlayerInput = {
-  where: Prisma.ChessTurnWhereUniqueInput
-  data: Prisma.XOR<Prisma.ChessTurnUpdateWithoutPlayerInput, Prisma.ChessTurnUncheckedUpdateWithoutPlayerInput>
+export type ChessTurnUpdateWithoutToolsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
+  ply?: Prisma.IntFieldUpdateOperationsInput | number
+  color?: Prisma.EnumChessColorFieldUpdateOperationsInput | $Enums.ChessColor
+  fenBefore?: Prisma.StringFieldUpdateOperationsInput | string
+  fenAfter?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  uci?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  san?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  elapsedMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  activeMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  hintUsedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  hintElapsedMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  hintUci?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hintSan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hintDepth?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  settledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  match?: Prisma.ChessMatchUpdateOneRequiredWithoutTurnsNestedInput
+  player?: Prisma.ChessMatchPlayerUpdateOneRequiredWithoutTurnsNestedInput
+  attempts?: Prisma.ChessTurnAttemptUpdateManyWithoutTurnNestedInput
+  hintAnalysis?: Prisma.ChessPositionAnalysisUpdateOneWithoutHintTurnsNestedInput
 }
 
-export type ChessTurnUpdateManyWithWhereWithoutPlayerInput = {
-  where: Prisma.ChessTurnScalarWhereInput
-  data: Prisma.XOR<Prisma.ChessTurnUpdateManyMutationInput, Prisma.ChessTurnUncheckedUpdateManyWithoutPlayerInput>
+export type ChessTurnUncheckedUpdateWithoutToolsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  matchId?: Prisma.StringFieldUpdateOperationsInput | string
+  playerId?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
+  ply?: Prisma.IntFieldUpdateOperationsInput | number
+  color?: Prisma.EnumChessColorFieldUpdateOperationsInput | $Enums.ChessColor
+  fenBefore?: Prisma.StringFieldUpdateOperationsInput | string
+  fenAfter?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  uci?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  san?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  elapsedMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  activeMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  hintUsedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  hintElapsedMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  hintUci?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hintSan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hintDepth?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  hintAnalysisId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  settledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  attempts?: Prisma.ChessTurnAttemptUncheckedUpdateManyWithoutTurnNestedInput
 }
 
 export type ChessTurnCreateWithoutAttemptsInput = {
@@ -1130,6 +1353,7 @@ export type ChessTurnCreateWithoutAttemptsInput = {
   match: Prisma.ChessMatchCreateNestedOneWithoutTurnsInput
   player: Prisma.ChessMatchPlayerCreateNestedOneWithoutTurnsInput
   hintAnalysis?: Prisma.ChessPositionAnalysisCreateNestedOneWithoutHintTurnsInput
+  tools?: Prisma.ChessToolCreateNestedManyWithoutTurnInput
 }
 
 export type ChessTurnUncheckedCreateWithoutAttemptsInput = {
@@ -1155,6 +1379,7 @@ export type ChessTurnUncheckedCreateWithoutAttemptsInput = {
   settledAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  tools?: Prisma.ChessToolUncheckedCreateNestedManyWithoutTurnInput
 }
 
 export type ChessTurnCreateOrConnectWithoutAttemptsInput = {
@@ -1196,6 +1421,7 @@ export type ChessTurnUpdateWithoutAttemptsInput = {
   match?: Prisma.ChessMatchUpdateOneRequiredWithoutTurnsNestedInput
   player?: Prisma.ChessMatchPlayerUpdateOneRequiredWithoutTurnsNestedInput
   hintAnalysis?: Prisma.ChessPositionAnalysisUpdateOneWithoutHintTurnsNestedInput
+  tools?: Prisma.ChessToolUpdateManyWithoutTurnNestedInput
 }
 
 export type ChessTurnUncheckedUpdateWithoutAttemptsInput = {
@@ -1221,180 +1447,7 @@ export type ChessTurnUncheckedUpdateWithoutAttemptsInput = {
   settledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-}
-
-export type ChessTurnCreateWithoutHintAnalysisInput = {
-  id?: string
-  ordinal: number
-  ply: number
-  color: $Enums.ChessColor
-  fenBefore: string
-  fenAfter?: string | null
-  uci?: string | null
-  san?: string | null
-  elapsedMs?: number | null
-  activeMs?: number | null
-  hintUsedAt?: Date | string | null
-  hintElapsedMs?: number | null
-  hintUci?: string | null
-  hintSan?: string | null
-  hintDepth?: number | null
-  startedAt?: Date | string
-  settledAt?: Date | string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  match: Prisma.ChessMatchCreateNestedOneWithoutTurnsInput
-  player: Prisma.ChessMatchPlayerCreateNestedOneWithoutTurnsInput
-  attempts?: Prisma.ChessTurnAttemptCreateNestedManyWithoutTurnInput
-}
-
-export type ChessTurnUncheckedCreateWithoutHintAnalysisInput = {
-  id?: string
-  matchId: string
-  playerId: string
-  ordinal: number
-  ply: number
-  color: $Enums.ChessColor
-  fenBefore: string
-  fenAfter?: string | null
-  uci?: string | null
-  san?: string | null
-  elapsedMs?: number | null
-  activeMs?: number | null
-  hintUsedAt?: Date | string | null
-  hintElapsedMs?: number | null
-  hintUci?: string | null
-  hintSan?: string | null
-  hintDepth?: number | null
-  startedAt?: Date | string
-  settledAt?: Date | string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  attempts?: Prisma.ChessTurnAttemptUncheckedCreateNestedManyWithoutTurnInput
-}
-
-export type ChessTurnCreateOrConnectWithoutHintAnalysisInput = {
-  where: Prisma.ChessTurnWhereUniqueInput
-  create: Prisma.XOR<Prisma.ChessTurnCreateWithoutHintAnalysisInput, Prisma.ChessTurnUncheckedCreateWithoutHintAnalysisInput>
-}
-
-export type ChessTurnCreateManyHintAnalysisInputEnvelope = {
-  data: Prisma.ChessTurnCreateManyHintAnalysisInput | Prisma.ChessTurnCreateManyHintAnalysisInput[]
-  skipDuplicates?: boolean
-}
-
-export type ChessTurnUpsertWithWhereUniqueWithoutHintAnalysisInput = {
-  where: Prisma.ChessTurnWhereUniqueInput
-  update: Prisma.XOR<Prisma.ChessTurnUpdateWithoutHintAnalysisInput, Prisma.ChessTurnUncheckedUpdateWithoutHintAnalysisInput>
-  create: Prisma.XOR<Prisma.ChessTurnCreateWithoutHintAnalysisInput, Prisma.ChessTurnUncheckedCreateWithoutHintAnalysisInput>
-}
-
-export type ChessTurnUpdateWithWhereUniqueWithoutHintAnalysisInput = {
-  where: Prisma.ChessTurnWhereUniqueInput
-  data: Prisma.XOR<Prisma.ChessTurnUpdateWithoutHintAnalysisInput, Prisma.ChessTurnUncheckedUpdateWithoutHintAnalysisInput>
-}
-
-export type ChessTurnUpdateManyWithWhereWithoutHintAnalysisInput = {
-  where: Prisma.ChessTurnScalarWhereInput
-  data: Prisma.XOR<Prisma.ChessTurnUpdateManyMutationInput, Prisma.ChessTurnUncheckedUpdateManyWithoutHintAnalysisInput>
-}
-
-export type ChessTurnCreateManyMatchInput = {
-  id?: string
-  playerId: string
-  ordinal: number
-  ply: number
-  color: $Enums.ChessColor
-  fenBefore: string
-  fenAfter?: string | null
-  uci?: string | null
-  san?: string | null
-  elapsedMs?: number | null
-  activeMs?: number | null
-  hintUsedAt?: Date | string | null
-  hintElapsedMs?: number | null
-  hintUci?: string | null
-  hintSan?: string | null
-  hintDepth?: number | null
-  hintAnalysisId?: string | null
-  startedAt?: Date | string
-  settledAt?: Date | string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-}
-
-export type ChessTurnUpdateWithoutMatchInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
-  ply?: Prisma.IntFieldUpdateOperationsInput | number
-  color?: Prisma.EnumChessColorFieldUpdateOperationsInput | $Enums.ChessColor
-  fenBefore?: Prisma.StringFieldUpdateOperationsInput | string
-  fenAfter?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  uci?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  san?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  elapsedMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  activeMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  hintUsedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  hintElapsedMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  hintUci?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  hintSan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  hintDepth?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  settledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  player?: Prisma.ChessMatchPlayerUpdateOneRequiredWithoutTurnsNestedInput
-  attempts?: Prisma.ChessTurnAttemptUpdateManyWithoutTurnNestedInput
-  hintAnalysis?: Prisma.ChessPositionAnalysisUpdateOneWithoutHintTurnsNestedInput
-}
-
-export type ChessTurnUncheckedUpdateWithoutMatchInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  playerId?: Prisma.StringFieldUpdateOperationsInput | string
-  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
-  ply?: Prisma.IntFieldUpdateOperationsInput | number
-  color?: Prisma.EnumChessColorFieldUpdateOperationsInput | $Enums.ChessColor
-  fenBefore?: Prisma.StringFieldUpdateOperationsInput | string
-  fenAfter?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  uci?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  san?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  elapsedMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  activeMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  hintUsedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  hintElapsedMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  hintUci?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  hintSan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  hintDepth?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  hintAnalysisId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  settledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  attempts?: Prisma.ChessTurnAttemptUncheckedUpdateManyWithoutTurnNestedInput
-}
-
-export type ChessTurnUncheckedUpdateManyWithoutMatchInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  playerId?: Prisma.StringFieldUpdateOperationsInput | string
-  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
-  ply?: Prisma.IntFieldUpdateOperationsInput | number
-  color?: Prisma.EnumChessColorFieldUpdateOperationsInput | $Enums.ChessColor
-  fenBefore?: Prisma.StringFieldUpdateOperationsInput | string
-  fenAfter?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  uci?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  san?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  elapsedMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  activeMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  hintUsedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  hintElapsedMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  hintUci?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  hintSan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  hintDepth?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  hintAnalysisId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  settledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  tools?: Prisma.ChessToolUncheckedUpdateManyWithoutTurnNestedInput
 }
 
 export type ChessTurnCreateManyPlayerInput = {
@@ -1444,6 +1497,7 @@ export type ChessTurnUpdateWithoutPlayerInput = {
   match?: Prisma.ChessMatchUpdateOneRequiredWithoutTurnsNestedInput
   attempts?: Prisma.ChessTurnAttemptUpdateManyWithoutTurnNestedInput
   hintAnalysis?: Prisma.ChessPositionAnalysisUpdateOneWithoutHintTurnsNestedInput
+  tools?: Prisma.ChessToolUpdateManyWithoutTurnNestedInput
 }
 
 export type ChessTurnUncheckedUpdateWithoutPlayerInput = {
@@ -1469,11 +1523,112 @@ export type ChessTurnUncheckedUpdateWithoutPlayerInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   attempts?: Prisma.ChessTurnAttemptUncheckedUpdateManyWithoutTurnNestedInput
+  tools?: Prisma.ChessToolUncheckedUpdateManyWithoutTurnNestedInput
 }
 
 export type ChessTurnUncheckedUpdateManyWithoutPlayerInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   matchId?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
+  ply?: Prisma.IntFieldUpdateOperationsInput | number
+  color?: Prisma.EnumChessColorFieldUpdateOperationsInput | $Enums.ChessColor
+  fenBefore?: Prisma.StringFieldUpdateOperationsInput | string
+  fenAfter?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  uci?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  san?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  elapsedMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  activeMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  hintUsedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  hintElapsedMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  hintUci?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hintSan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hintDepth?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  hintAnalysisId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  settledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type ChessTurnCreateManyMatchInput = {
+  id?: string
+  playerId: string
+  ordinal: number
+  ply: number
+  color: $Enums.ChessColor
+  fenBefore: string
+  fenAfter?: string | null
+  uci?: string | null
+  san?: string | null
+  elapsedMs?: number | null
+  activeMs?: number | null
+  hintUsedAt?: Date | string | null
+  hintElapsedMs?: number | null
+  hintUci?: string | null
+  hintSan?: string | null
+  hintDepth?: number | null
+  hintAnalysisId?: string | null
+  startedAt?: Date | string
+  settledAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type ChessTurnUpdateWithoutMatchInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
+  ply?: Prisma.IntFieldUpdateOperationsInput | number
+  color?: Prisma.EnumChessColorFieldUpdateOperationsInput | $Enums.ChessColor
+  fenBefore?: Prisma.StringFieldUpdateOperationsInput | string
+  fenAfter?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  uci?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  san?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  elapsedMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  activeMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  hintUsedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  hintElapsedMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  hintUci?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hintSan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hintDepth?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  settledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  player?: Prisma.ChessMatchPlayerUpdateOneRequiredWithoutTurnsNestedInput
+  attempts?: Prisma.ChessTurnAttemptUpdateManyWithoutTurnNestedInput
+  hintAnalysis?: Prisma.ChessPositionAnalysisUpdateOneWithoutHintTurnsNestedInput
+  tools?: Prisma.ChessToolUpdateManyWithoutTurnNestedInput
+}
+
+export type ChessTurnUncheckedUpdateWithoutMatchInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  playerId?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
+  ply?: Prisma.IntFieldUpdateOperationsInput | number
+  color?: Prisma.EnumChessColorFieldUpdateOperationsInput | $Enums.ChessColor
+  fenBefore?: Prisma.StringFieldUpdateOperationsInput | string
+  fenAfter?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  uci?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  san?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  elapsedMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  activeMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  hintUsedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  hintElapsedMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  hintUci?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hintSan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hintDepth?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  hintAnalysisId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  settledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  attempts?: Prisma.ChessTurnAttemptUncheckedUpdateManyWithoutTurnNestedInput
+  tools?: Prisma.ChessToolUncheckedUpdateManyWithoutTurnNestedInput
+}
+
+export type ChessTurnUncheckedUpdateManyWithoutMatchInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  playerId?: Prisma.StringFieldUpdateOperationsInput | string
   ordinal?: Prisma.IntFieldUpdateOperationsInput | number
   ply?: Prisma.IntFieldUpdateOperationsInput | number
   color?: Prisma.EnumChessColorFieldUpdateOperationsInput | $Enums.ChessColor
@@ -1542,6 +1697,7 @@ export type ChessTurnUpdateWithoutHintAnalysisInput = {
   match?: Prisma.ChessMatchUpdateOneRequiredWithoutTurnsNestedInput
   player?: Prisma.ChessMatchPlayerUpdateOneRequiredWithoutTurnsNestedInput
   attempts?: Prisma.ChessTurnAttemptUpdateManyWithoutTurnNestedInput
+  tools?: Prisma.ChessToolUpdateManyWithoutTurnNestedInput
 }
 
 export type ChessTurnUncheckedUpdateWithoutHintAnalysisInput = {
@@ -1567,6 +1723,7 @@ export type ChessTurnUncheckedUpdateWithoutHintAnalysisInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   attempts?: Prisma.ChessTurnAttemptUncheckedUpdateManyWithoutTurnNestedInput
+  tools?: Prisma.ChessToolUncheckedUpdateManyWithoutTurnNestedInput
 }
 
 export type ChessTurnUncheckedUpdateManyWithoutHintAnalysisInput = {
@@ -1600,10 +1757,12 @@ export type ChessTurnUncheckedUpdateManyWithoutHintAnalysisInput = {
 
 export type ChessTurnCountOutputType = {
   attempts: number
+  tools: number
 }
 
 export type ChessTurnCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   attempts?: boolean | ChessTurnCountOutputTypeCountAttemptsArgs
+  tools?: boolean | ChessTurnCountOutputTypeCountToolsArgs
 }
 
 /**
@@ -1621,6 +1780,13 @@ export type ChessTurnCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Ex
  */
 export type ChessTurnCountOutputTypeCountAttemptsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.ChessTurnAttemptWhereInput
+}
+
+/**
+ * ChessTurnCountOutputType without action
+ */
+export type ChessTurnCountOutputTypeCountToolsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ChessToolWhereInput
 }
 
 
@@ -1651,6 +1817,7 @@ export type ChessTurnSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   player?: boolean | Prisma.ChessMatchPlayerDefaultArgs<ExtArgs>
   attempts?: boolean | Prisma.ChessTurn$attemptsArgs<ExtArgs>
   hintAnalysis?: boolean | Prisma.ChessTurn$hintAnalysisArgs<ExtArgs>
+  tools?: boolean | Prisma.ChessTurn$toolsArgs<ExtArgs>
   _count?: boolean | Prisma.ChessTurnCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["chessTurn"]>
 
@@ -1741,6 +1908,7 @@ export type ChessTurnInclude<ExtArgs extends runtime.Types.Extensions.InternalAr
   player?: boolean | Prisma.ChessMatchPlayerDefaultArgs<ExtArgs>
   attempts?: boolean | Prisma.ChessTurn$attemptsArgs<ExtArgs>
   hintAnalysis?: boolean | Prisma.ChessTurn$hintAnalysisArgs<ExtArgs>
+  tools?: boolean | Prisma.ChessTurn$toolsArgs<ExtArgs>
   _count?: boolean | Prisma.ChessTurnCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ChessTurnIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1761,6 +1929,7 @@ export type $ChessTurnPayload<ExtArgs extends runtime.Types.Extensions.InternalA
     player: Prisma.$ChessMatchPlayerPayload<ExtArgs>
     attempts: Prisma.$ChessTurnAttemptPayload<ExtArgs>[]
     hintAnalysis: Prisma.$ChessPositionAnalysisPayload<ExtArgs> | null
+    tools: Prisma.$ChessToolPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2202,6 +2371,7 @@ export interface Prisma__ChessTurnClient<T, Null = never, ExtArgs extends runtim
   player<T extends Prisma.ChessMatchPlayerDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ChessMatchPlayerDefaultArgs<ExtArgs>>): Prisma.Prisma__ChessMatchPlayerClient<runtime.Types.Result.GetResult<Prisma.$ChessMatchPlayerPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   attempts<T extends Prisma.ChessTurn$attemptsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ChessTurn$attemptsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ChessTurnAttemptPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   hintAnalysis<T extends Prisma.ChessTurn$hintAnalysisArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ChessTurn$hintAnalysisArgs<ExtArgs>>): Prisma.Prisma__ChessPositionAnalysisClient<runtime.Types.Result.GetResult<Prisma.$ChessPositionAnalysisPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  tools<T extends Prisma.ChessTurn$toolsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ChessTurn$toolsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ChessToolPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2703,6 +2873,30 @@ export type ChessTurn$hintAnalysisArgs<ExtArgs extends runtime.Types.Extensions.
    */
   include?: Prisma.ChessPositionAnalysisInclude<ExtArgs> | null
   where?: Prisma.ChessPositionAnalysisWhereInput
+}
+
+/**
+ * ChessTurn.tools
+ */
+export type ChessTurn$toolsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ChessTool
+   */
+  select?: Prisma.ChessToolSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ChessTool
+   */
+  omit?: Prisma.ChessToolOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ChessToolInclude<ExtArgs> | null
+  where?: Prisma.ChessToolWhereInput
+  orderBy?: Prisma.ChessToolOrderByWithRelationInput | Prisma.ChessToolOrderByWithRelationInput[]
+  cursor?: Prisma.ChessToolWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ChessToolScalarFieldEnum | Prisma.ChessToolScalarFieldEnum[]
 }
 
 /**

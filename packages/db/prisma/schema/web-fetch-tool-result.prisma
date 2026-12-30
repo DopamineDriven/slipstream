@@ -1,0 +1,26 @@
+
+model WebFetchToolResult {
+  id               String    @id @default(cuid(2))
+  webFetchToolId   String
+  /// Zero-based position in the returned sequence.
+  ordinal          Int
+  /// Result URL, keeping the original Google URL if resolution fails.
+  url              String?
+  /// Per-URL retrieval status. ToolUse.status covers the whole call.
+  status           String?
+  title            String?
+  /// Text excerpt supplied by the provider.
+  snippet          String?
+  /// Document text, including text extracted from a file.
+  content          String?
+  contentMediaType String?
+  retrievedAt      DateTime?
+  citationsEnabled Boolean?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  webFetchTool WebFetchTool @relation("WebFetchToolResultToWebFetchTool", fields: [webFetchToolId], references: [id], onDelete: Cascade)
+
+  @@unique([webFetchToolId, ordinal])
+  @@index([url])
+}

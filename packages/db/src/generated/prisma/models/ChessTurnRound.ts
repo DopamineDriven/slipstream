@@ -532,6 +532,11 @@ export type ChessTurnRoundOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
+export type ChessTurnRoundScalarRelationFilter = {
+  is?: Prisma.ChessTurnRoundWhereInput
+  isNot?: Prisma.ChessTurnRoundWhereInput
+}
+
 export type ChessTurnRoundAttemptIdRoundCompoundUniqueInput = {
   attemptId: string
   round: number
@@ -606,11 +611,6 @@ export type ChessTurnRoundSumOrderByAggregateInput = {
   reasoningTokens?: Prisma.SortOrder
   cachedTokens?: Prisma.SortOrder
   totalTokens?: Prisma.SortOrder
-}
-
-export type ChessTurnRoundScalarRelationFilter = {
-  is?: Prisma.ChessTurnRoundWhereInput
-  isNot?: Prisma.ChessTurnRoundWhereInput
 }
 
 export type ChessTurnRoundCreateNestedManyWithoutAttemptInput = {

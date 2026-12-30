@@ -1,0 +1,58 @@
+enum HmemGetChunkMode {
+  BY_ID
+  BY_ORDINAL
+}
+enum HmemGetChunkDirection {
+  PREVIOUS
+  NEXT
+}
+
+model HmemGetChunkTool {
+  id        String @id @default(cuid(2))
+  toolUseId String @unique
+  // input
+  mode             HmemGetChunkMode
+  /// BY_ID: the id the model asked for. A plain string, since a model can ask for one that
+  /// does not exist.
+  requestedChunkId String?
+  /// BY_ORDINAL: the conversation and the message ordinal asked for.
+  conversationId   String?
+  ordinal          Int?
+  direction        HmemGetChunkDirection?
+  // output
+  found            Boolean?
+  /// Why not, when found is false.
+  reason           String?
+  /// The section returned. With a direction it is a neighbour of the one asked for.
+  chunkId          String?
+  // the section returned, as the tool gave it
+  chunkConversationId        String?
+  conversationTitle          String?
+  chunkIndex                 Int?
+  /// Messages covered: ordinalStart <= ordinal < ordinalEndExclusive.
+  ordinalStart               Int?
+  ordinalEndExclusive        Int?
+  chunkedMessagesCount       Int?
+  tokenCount                 Int?
+  chunkingState              MemoryChunkingState?
+  providerModelsRaw          String?
+  hasAttachments             Boolean?
+  attachmentProvenanceIdsRaw String?
+  messageTimestampStart      DateTime?
+  messageTimestampEnd        DateTime?
+  transcript                 String?
+  // its neighbours, as refs
+  previousChunkId             String?
+  previousOrdinalStart        Int?
+  previousOrdinalEndExclusive Int?
+  nextChunkId                 String?
+  nextOrdinalStart            Int?
+  nextOrdinalEndExclusive     Int?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  toolUse ToolUse                  @relation(fields: [toolUseId], references: [id], onDelete: Cascade)
+  chunk   ConversationMemoryChunk? @relation("HmemGetChunkToolToConversationMemoryChunk", fields: [chunkId], references: [id], onDelete: SetNull)
+
+  @@index([chunkId])
+}

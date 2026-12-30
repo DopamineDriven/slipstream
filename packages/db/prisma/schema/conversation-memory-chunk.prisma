@@ -6,14 +6,6 @@ enum MemoryChunkingState {
   ERROR
 }
 
-enum MemorySummaryState {
-  QUEUED
-  SUMMARIZING
-  READY
-  ERROR
-  SKIPPED
-}
-
 enum MemoryChunkBoundaryReason {
   MESSAGE_COUNT
   TOKEN_LIMIT
@@ -23,14 +15,6 @@ enum MemoryChunkBoundaryReason {
   OTHER
 }
 
-enum MemorySchemaVersion {
-  v1_0
-}
-
-enum MemoryTranscriptRendererVersion {
-  v1_0
-}
-
 /// Single source of truth for summarizer prompt eras. A version bump NEVER
 /// cascades state changes — READY summaries stay READY; regeneration happens
 /// only via the user-driven per-conversation refresh.
@@ -38,88 +22,6 @@ enum MemoryChunkSummaryPromptVersion {
   v1_0
 }
 
-/// Fold-prompt era for the rolling summary — versioned independently of the
-/// section-summary prompt (the two calls evolve separately). Same no-cascade
-/// policy as MemoryChunkSummaryPromptVersion.
-enum MemoryRollingSummaryReasoningVersion {
-  v1_0
-}
-
-model ConversationMemoryStore {
-  id     String @id @default(cuid(2))
-  userId String @unique
-
-  embeddingModel String @default("voyage-context-4")
-  embeddingDim   Int    @default(1024)
-
-  totalChunks        Int    @default(0)
-  totalTokens        BigInt @default(0)
-  totalConversations Int    @default(0)
-
-  schemaVersion MemorySchemaVersion @default(v1_0)
-  lastSyncedAt  DateTime?
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
-  user     User                        @relation(fields: [userId], references: [id], onDelete: Cascade)
-  contexts ConversationMemoryContext[]
-}
-
-model ConversationMemoryContext {
-  id                String              @id @default(cuid(2))
-  storeId           String
-  conversationId    String              @unique
-  schemaVersion     MemorySchemaVersion @default(v1_0)
-  conversationTitle String?
-
-  // time boundaries for quick range queries
-  firstMessageAt DateTime?
-  lastMessageAt  DateTime?
-
-  rollingSummary          String?   @db.Text
-  rollingSummaryModel     String? // Model that last updated the rolling summary (e.g. "claude-sonnet-4-5")
-  rollingSummaryProvider  Provider? // Provider that last updated the rolling summary (enables model union narrowing)
-  rollingSummaryTokens    Int       @default(0)
-  rollingSummaryUpdatedAt DateTime?
-
-  /// fold-job lifecycle — QUEUED until the first fold; SUMMARIZING during; READY/ERROR after.
-  /// Makes a died-mid-fold process observable and reclaimable, mirroring the chunk side.
-  rollingSummaryState               MemorySummaryState @default(QUEUED)
-  /// fold-prompt era that produced the current rolling summary
-  rollingSummaryReasoningVersion    MemoryRollingSummaryReasoningVersion @default(v1_0)
-  /// wall-clock ms spent inside adaptive-thinking blocks across the fold call (stream-event timed)
-  rollingSummaryReasoningDuration   Float                @default(0)
-  /// captured thinking-block text — visibility into how the fold reaches its conclusions
-  rollingSummaryReasoningText       String?            @db.Text
-  /// JSON trace of in-house tool calls (file_search) during the fold: name, input, output per round
-  rollingSummaryReasoningToolUseRaw String?            @db.Text
-
-  /// Indexing watermark: every ordinal < this value is covered by a chunk row.
-  /// Advanced ONLY via the claim CAS (claimMemorySection.sql). Never cached in-process.
-  lastIndexedOrdinalExclusive Int       @default(0)
-  lastChunkedAt               DateTime?
-
-  // Conversation stats (provider-agnostic aggregates)
-  totalTurns   Int @default(0)
-  chunkedTurns Int @default(0)
-  totalTokens  Int @default(0)
-
-  contributingProviderModelsRaw String? // "ANTHROPIC:claude-opus-4-5-20251101::GROK:grok-4-1-fast-reasoning"
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
-  hasMultipleProviders Boolean @default(false)
-  hasMultipleModels    Boolean @default(false)
-
-  memoryStore  ConversationMemoryStore   @relation(fields: [storeId], references: [id], onDelete: Cascade)
-  conversation Conversation              @relation(fields: [conversationId], references: [id], onDelete: Cascade)
-  memoryChunks ConversationMemoryChunk[]
-
-  @@index([storeId])
-  @@index([lastChunkedAt])
-}
 
 model ConversationMemoryChunk {
   id             String @id @default(cuid(2))
@@ -176,7 +78,7 @@ model ConversationMemoryChunk {
   summaryState             MemorySummaryState              @default(QUEUED)
   summaryModel             String?
   /// wall-clock ms spent inside adaptive-thinking blocks across the summary call (stream-event timed)
-  summaryReasoningDuration Float                             @default(0)
+  summaryReasoningDuration Float                           @default(0)
   /// captured thinking-block text — visibility into how the summarizer reaches its conclusions
   summaryReasoningText     String?                         @db.Text
   /// JSON trace of in-house tool calls (file_search) during summarization: name, input, output per round
@@ -192,10 +94,10 @@ model ConversationMemoryChunk {
   createdAt DateTime  @default(now())
   updatedAt DateTime  @updatedAt
 
-  messages Message[]
-  context  ConversationMemoryContext @relation(fields: [contextId], references: [id], onDelete: Cascade)
-  hmemSearchResults HmemSearchToolResult[] @relation("HmemSearchToolResultToConversationMemoryChunk")
-  hmemGetChunks     HmemGetChunkTool[]     @relation("HmemGetChunkToolToConversationMemoryChunk")
+  messages          Message[]
+  context           ConversationMemoryContext @relation(fields: [contextId], references: [id], onDelete: Cascade)
+  hmemSearchResults HmemSearchToolResult[]    @relation("HmemSearchToolResultToConversationMemoryChunk")
+  hmemGetChunks     HmemGetChunkTool[]        @relation("HmemGetChunkToolToConversationMemoryChunk")
 
   @@unique([conversationId, ordinalStart, ordinalEndExclusive, schemaVersion])
   @@unique([contextId, chunkIndex, schemaVersion])

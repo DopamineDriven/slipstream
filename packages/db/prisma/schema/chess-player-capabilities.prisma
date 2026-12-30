@@ -1,0 +1,16 @@
+model ChessPlayerCapabilities {
+  id           String   @id @default(cuid(2))
+  playerId     String   @unique
+  /// The explore-line tool is offered to this player.
+  exploreLine  Boolean  @default(false)
+  /// The hint is offered: a tool for a model, a button for a user.
+  hint         Boolean  @default(false)
+  /// The depth a hint is searched to when the player names none. Set when hint is true.
+  hintDepth    Int?
+  /// The deepest this player may ask for. Set when hint is true.
+  hintMaxDepth Int?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  player ChessMatchPlayer @relation("ChessPlayerCapabilitiesToChessMatchPlayer", fields: [playerId], references: [id], onDelete: Cascade)
+}

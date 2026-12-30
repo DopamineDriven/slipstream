@@ -3,15 +3,13 @@
   "version": "1.0.0",
   "description": "convenient db helpers",
   "type": "module",
-  "sideEffects": [
-    "**/*.wasm"
-  ],
+  "sideEffects": false,
   "scripts": {
     "build": "tsdown",
     "dev": "tsdown",
     "lint": "oxlint",
     "format": "prettier --write \"src/**/*.{ts,cts,mts,js,mjs,cjs,json,yaml,yml}\" --ignore-unknown --cache",
-    "prisma:format": "prisma format",
+    "db:format": "prisma format",
     "clean": "git clean -xdf .turbo dist node_modules",
     "prebuild": "pnpm db:generate",
     "predev": "pnpm db:generate",

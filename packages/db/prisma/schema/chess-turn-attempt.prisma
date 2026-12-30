@@ -1,0 +1,45 @@
+enum ChessAttemptOutcome {
+  MOVE
+  RESIGN
+  NO_ACTION
+  MULTIPLE_ACTIONS
+  REJECTED
+  REFUSED
+  INTERRUPTED
+  CANCELLED
+}
+
+enum ChessRejection {
+  MALFORMED
+  ILLEGAL
+  GAME_OVER
+}
+
+/// One user submission, one model attempt (possibly multiple rounds), or one engine search.
+model ChessTurnAttempt {
+  id              String               @id @default(cuid(2))
+  turnId          String
+  attempt         Int                  @default(0)
+  outcome         ChessAttemptOutcome?
+  rejection       ChessRejection?
+  reason          String?
+  submittedMove   String?
+  elapsedMs       Float?
+  inputTokens     Int?
+  outputTokens    Int?
+  reasoningTokens Int?
+  cachedTokens    Int?
+  totalTokens     Int?
+  startedAt       DateTime             @default(now())
+  settledAt       DateTime?
+  createdAt       DateTime             @default(now())
+  updatedAt       DateTime             @updatedAt
+  turn            ChessTurn            @relation("ChessTurnAttemptToChessTurn", fields: [turnId], references: [id], onDelete: Cascade)
+  rounds          ChessTurnRound[]     @relation("ChessTurnRoundToChessTurnAttempt")
+  blocks          ChessTurnBlock[]     @relation("ChessTurnBlockToChessTurnAttempt")
+  engineSearch    ChessEngineSearch?   @relation("ChessEngineSearchToChessTurnAttempt")
+  toolUses        ChessToolUse[]       @relation("ChessToolUseToChessTurnAttempt")
+
+  // toolUses ToolUse[] @relation("ToolUseToChessTurnAttempt")
+  @@unique([turnId, attempt])
+}

@@ -462,16 +462,6 @@ export type UserStoreDocAnnotUncheckedUpdateManyInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
-export type UserStoreDocAnnotListRelationFilter = {
-  every?: Prisma.UserStoreDocAnnotWhereInput
-  some?: Prisma.UserStoreDocAnnotWhereInput
-  none?: Prisma.UserStoreDocAnnotWhereInput
-}
-
-export type UserStoreDocAnnotOrderByRelationAggregateInput = {
-  _count?: Prisma.SortOrder
-}
-
 export type UserStoreDocAnnotCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   docId?: Prisma.SortOrder
@@ -527,6 +517,29 @@ export type UserStoreDocAnnotSumOrderByAggregateInput = {
   startOffset?: Prisma.SortOrder
   endOffset?: Prisma.SortOrder
   pageNumber?: Prisma.SortOrder
+}
+
+export type UserStoreDocAnnotListRelationFilter = {
+  every?: Prisma.UserStoreDocAnnotWhereInput
+  some?: Prisma.UserStoreDocAnnotWhereInput
+  none?: Prisma.UserStoreDocAnnotWhereInput
+}
+
+export type UserStoreDocAnnotOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
+}
+
+export type UserStoreDocAnnotCreaterectInput = {
+  set: number[]
+}
+
+export type EnumAnnotSubtypeFieldUpdateOperationsInput = {
+  set?: $Enums.AnnotSubtype
+}
+
+export type UserStoreDocAnnotUpdaterectInput = {
+  set?: number[]
+  push?: number | number[]
 }
 
 export type UserStoreDocAnnotCreateNestedManyWithoutDocInput = {
@@ -611,19 +624,6 @@ export type UserStoreDocAnnotUncheckedUpdateManyWithoutLinkedDocNestedInput = {
   update?: Prisma.UserStoreDocAnnotUpdateWithWhereUniqueWithoutLinkedDocInput | Prisma.UserStoreDocAnnotUpdateWithWhereUniqueWithoutLinkedDocInput[]
   updateMany?: Prisma.UserStoreDocAnnotUpdateManyWithWhereWithoutLinkedDocInput | Prisma.UserStoreDocAnnotUpdateManyWithWhereWithoutLinkedDocInput[]
   deleteMany?: Prisma.UserStoreDocAnnotScalarWhereInput | Prisma.UserStoreDocAnnotScalarWhereInput[]
-}
-
-export type UserStoreDocAnnotCreaterectInput = {
-  set: number[]
-}
-
-export type EnumAnnotSubtypeFieldUpdateOperationsInput = {
-  set?: $Enums.AnnotSubtype
-}
-
-export type UserStoreDocAnnotUpdaterectInput = {
-  set?: number[]
-  push?: number | number[]
 }
 
 export type UserStoreDocAnnotCreateWithoutDocInput = {

@@ -17,6 +17,10 @@ import { PrismaCliConfigService } from "@/prisma/cli-config.ts";
  *
  *  ⬆
  *
+ * `@/prisma/chess.ts`
+ *
+ *  ⬆
+ *
  * `@/prisma/convo-list.ts`
  *
  *  ⬆

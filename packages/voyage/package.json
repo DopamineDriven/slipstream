@@ -48,7 +48,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-        "@d0paminedriven/fs": "catalog:dd",
+    "@d0paminedriven/fs": "catalog:dd",
     "@d0paminedriven/mimedown": "catalog:dd",
     "@d0paminedriven/voyagedown": "catalog:dd"
   },

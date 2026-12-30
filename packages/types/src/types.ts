@@ -13,7 +13,10 @@ import type {
   ChessMatch,
   ChessMatchContext,
   ChessMatchPlayer,
+  ChessPlayerCapabilities,
   ChessPositionAnalysis,
+  ChessTool,
+  ChessToolUse,
   ChessTurn,
   ChessTurnAttempt,
   ChessTurnBlock,
@@ -28,20 +31,29 @@ import type {
   Dictation,
   Document,
   DocumentRef,
+  HmemGetChunkTool,
+  HmemSearchTool,
+  HmemSearchToolResult,
   Image,
   ImageGenJob,
   ImageGenOutput,
   ImageRef,
   InlineImageGenOutput,
   Keyframe,
+  LocalTooling,
+  LocalToolingResult,
   Message,
   MessageBlock,
+  MessageCitation,
   Poster,
   Profile,
   ProviderStore,
   ProviderStoreDocument,
   Session,
   Settings,
+  TermOriginTool,
+  TermOriginToolResult,
+  ToolUse,
   TTSJob,
   User,
   UserKey,
@@ -49,11 +61,17 @@ import type {
   UserStoreDoc,
   UserStoreDocAnnot,
   UserStoreDocChunk,
+  UserStoreTool,
+  UserStoreToolResult,
   Video,
   VideoGenJob,
   VideoGenOutput,
   VideoRef,
-  VideoTrim
+  VideoTrim,
+  WebFetchTool,
+  WebFetchToolResult,
+  WebSearchTool,
+  WebSearchToolResult
 } from "@slipstream/db/node/generated/client";
 
 export interface UserSingleton<T extends boolean = false> extends User {
@@ -255,6 +273,7 @@ export interface UserStoreDocChunkSingleton<
   T extends boolean = false
 > extends UserStoreDocChunk {
   doc?: UserStoreDocSingleton<T>;
+  toolResults?: UserStoreToolResultSingleton<T>[];
 }
 
 export interface AttachmentProviderSingleton<
@@ -268,6 +287,9 @@ export interface MessageBlockSingleton<
 > extends MessageBlock {
   message?: MessageSingleton<T>;
   attachments?: AttachmentSingleton<T>[];
+  toolUses?: ToolUseSingleton<T>[];
+  citations?: MessageCitationSingleton<T>[];
+  termOriginResults?: TermOriginToolResultSingleton<T>[];
 }
 
 export interface ProviderStoreSingleton<
@@ -301,6 +323,8 @@ export interface ConversationMemoryChunkSingleton<
 > extends SerializeBigInt<ConversationMemoryChunk, T> {
   context?: ConversationMemoryContextSingleton<T>;
   messages?: MessageSingleton<T>[];
+  hmemSearchResults?: HmemSearchToolResultSingleton<T>[];
+  hmemGetChunks?: HmemGetChunkToolSingleton<T>[];
 }
 
 export interface ConvoSettingsSingleton<
@@ -367,6 +391,7 @@ export interface AttachmentSingleton<
   derivedAttachments?: AttachmentSingleton<T>[];
   rootAttachment?: AttachmentSingleton<T>;
   attBlocks?: AttachmentBlockSingleton<T>[];
+  citations?: MessageCitationSingleton<T>[];
 }
 
 export interface UserKeySingleton<T extends boolean = false> extends UserKey {
@@ -387,6 +412,7 @@ export interface MessageSingleton<T extends boolean = false> extends Message {
   conversationMemoryChunk?: ConversationMemoryChunkSingleton<T>;
   ttsJob?: TTSJobSingleton<T>;
   messageBlocks?: MessageBlockSingleton<T>[];
+  citations?: MessageCitationSingleton<T>[];
 }
 
 export interface ConversationSingleton<
@@ -439,6 +465,7 @@ export interface ChessPositionAnalysisSingleton<
   engineConfig?: ChessEngineConfigSingleton<T>;
   match?: ChessMatchSingleton<T>;
   hintTurns?: ChessTurnSingleton<T>[];
+  hintTools?: ChessToolSingleton<T>[];
 }
 
 export interface ChessEngineSearchSingleton<
@@ -454,6 +481,7 @@ export interface ChessMatchPlayerSingleton<
   engineConfig?: ChessEngineConfigSingleton<T>;
   match?: ChessMatchSingleton<T>;
   turns?: ChessTurnSingleton<T>[];
+  capabilities?: ChessPlayerCapabilitiesSingleton<T>;
 }
 
 export interface ChessTurnSingleton<
@@ -463,6 +491,7 @@ export interface ChessTurnSingleton<
   player?: ChessMatchPlayerSingleton<T>;
   attempts?: ChessTurnAttemptSingleton<T>[];
   hintAnalysis?: ChessPositionAnalysisSingleton<T>;
+  tools?: ChessToolSingleton<T>[];
 }
 
 export interface ChessTurnAttemptSingleton<
@@ -472,6 +501,7 @@ export interface ChessTurnAttemptSingleton<
   engineSearch?: ChessEngineSearchSingleton<T>;
   blocks?: ChessTurnBlockSingleton<T>[];
   rounds?: ChessTurnRoundSingleton<T>[];
+  toolUses?: ChessToolUseSingleton<T>[];
 }
 
 export interface ChessTurnRoundSingleton<
@@ -486,4 +516,136 @@ export interface ChessTurnBlockSingleton<
 > extends ChessTurnBlock {
   attempt?: ChessTurnAttemptSingleton<T>;
   turnRound?: ChessTurnRoundSingleton<T>;
+  toolUses?: ChessToolUseSingleton<T>[];
+}
+
+export interface ChessPlayerCapabilitiesSingleton<
+  T extends boolean = false
+> extends ChessPlayerCapabilities {
+  player?: ChessMatchPlayerSingleton<T>;
+}
+
+export interface ChessToolSingleton<
+  T extends boolean = false
+> extends ChessTool {
+  toolUse?: ChessToolUseSingleton<T>;
+  turn?: ChessTurnSingleton<T>;
+  analysis?: ChessPositionAnalysisSingleton<T>;
+}
+
+export interface ChessToolUseSingleton<
+  T extends boolean = false
+> extends ChessToolUse {
+  tool?: ChessToolSingleton<T>;
+  attempt?: ChessTurnAttemptSingleton<T>;
+  turnBlock?: ChessTurnBlockSingleton<T>;
+}
+
+export interface ToolUseSingleton<T extends boolean = false> extends ToolUse {
+  citations?: MessageCitationSingleton<T>[];
+  messageBlock?: MessageBlockSingleton<T>;
+  hmemSearch?: HmemSearchToolSingleton<T>;
+  hmemGetChunk?: HmemGetChunkToolSingleton<T>;
+  termOrigin?: TermOriginToolSingleton<T>;
+  local?: LocalToolingSingleton<T>;
+  userStore?: UserStoreToolSingleton<T>;
+  webFetch?: WebFetchToolSingleton<T>;
+  webSearch?: WebSearchToolSingleton<T>;
+}
+
+export interface HmemGetChunkToolSingleton<
+  T extends boolean = false
+> extends HmemGetChunkTool {
+  chunk?: ConversationMemoryChunkSingleton<T>;
+  toolUse?: ToolUseSingleton<T>;
+}
+
+export interface HmemSearchToolSingleton<
+  T extends boolean = false
+> extends HmemSearchTool {
+  results?: HmemSearchToolResultSingleton<T>[];
+  toolUse?: ToolUseSingleton<T>;
+}
+
+export interface HmemSearchToolResultSingleton<
+  T extends boolean = false
+> extends HmemSearchToolResult {
+  hmemSearchTool?: HmemSearchToolSingleton<T>;
+  chunk?: ConversationMemoryChunkSingleton<T>;
+}
+
+export interface LocalToolingSingleton<
+  T extends boolean = false
+> extends LocalTooling {
+  toolUse?: ToolUseSingleton<T>;
+  results?: LocalToolingResultSingleton<T>[];
+}
+
+export interface LocalToolingResultSingleton<
+  T extends boolean = false
+> extends LocalToolingResult {
+  localTooling?: LocalToolingSingleton<T>;
+}
+
+export interface MessageCitationSingleton<
+  T extends boolean = false
+> extends MessageCitation {
+  message?: MessageSingleton<T>;
+  messageBlock?: MessageBlockSingleton<T>;
+  attachment?: AttachmentSingleton<T>;
+  toolUse?: ToolUseSingleton<T>;
+}
+
+export interface UserStoreToolSingleton<
+  T extends boolean = false
+> extends UserStoreTool {
+  toolUse?: ToolUseSingleton<T>;
+  results?: UserStoreToolResultSingleton<T>[];
+}
+
+export interface UserStoreToolResultSingleton<
+  T extends boolean = false
+> extends UserStoreToolResult {
+  chunk?: UserStoreDocChunkSingleton<T>;
+  userStoreTool?: UserStoreToolSingleton<T>;
+}
+
+export interface TermOriginToolSingleton<
+  T extends boolean = false
+> extends TermOriginTool {
+  toolUse?: ToolUseSingleton<T>;
+  results?: TermOriginToolResultSingleton<T>[];
+}
+
+export interface TermOriginToolResultSingleton<
+  T extends boolean = false
+> extends TermOriginToolResult {
+  termOriginTool?: TermOriginToolSingleton<T>;
+  messageBlock?: MessageBlockSingleton<T>;
+}
+
+export interface WebFetchToolSingleton<
+  T extends boolean = false
+> extends WebFetchTool {
+  toolUse?: ToolUseSingleton<T>;
+  results?: WebFetchToolResultSingleton<T>[];
+}
+
+export interface WebFetchToolResultSingleton<
+  T extends boolean = false
+> extends WebFetchToolResult {
+  webFetchTool?: WebFetchToolSingleton<T>;
+}
+
+export interface WebSearchToolSingleton<
+  T extends boolean = false
+> extends WebSearchTool {
+  toolUse?: ToolUseSingleton<T>;
+  results?: WebSearchToolResultSingleton<T>[];
+}
+
+export interface WebSearchToolResultSingleton<
+  T extends boolean = false
+> extends WebSearchToolResult {
+  webSearchTool?: WebSearchToolSingleton<T>;
 }

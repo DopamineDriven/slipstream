@@ -612,21 +612,6 @@ export type ChessEngineSearchUncheckedUpdateManyInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
-export type ChessEngineSearchListRelationFilter = {
-  every?: Prisma.ChessEngineSearchWhereInput
-  some?: Prisma.ChessEngineSearchWhereInput
-  none?: Prisma.ChessEngineSearchWhereInput
-}
-
-export type ChessEngineSearchOrderByRelationAggregateInput = {
-  _count?: Prisma.SortOrder
-}
-
-export type ChessEngineSearchNullableScalarRelationFilter = {
-  is?: Prisma.ChessEngineSearchWhereInput | null
-  isNot?: Prisma.ChessEngineSearchWhereInput | null
-}
-
 export type ChessEngineSearchCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   attemptId?: Prisma.SortOrder
@@ -718,6 +703,21 @@ export type ChessEngineSearchSumOrderByAggregateInput = {
   wdlDraw?: Prisma.SortOrder
   wdlLoss?: Prisma.SortOrder
   elapsedMs?: Prisma.SortOrder
+}
+
+export type ChessEngineSearchListRelationFilter = {
+  every?: Prisma.ChessEngineSearchWhereInput
+  some?: Prisma.ChessEngineSearchWhereInput
+  none?: Prisma.ChessEngineSearchWhereInput
+}
+
+export type ChessEngineSearchOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
+}
+
+export type ChessEngineSearchNullableScalarRelationFilter = {
+  is?: Prisma.ChessEngineSearchWhereInput | null
+  isNot?: Prisma.ChessEngineSearchWhereInput | null
 }
 
 export type ChessEngineSearchCreateNestedManyWithoutEngineConfigInput = {

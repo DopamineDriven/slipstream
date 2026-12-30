@@ -380,7 +380,7 @@ export type Repeat<T, N extends number, Result extends T[] = []> = N extends N
  *
  * (4) is readonly (boolean; defaults to false) &rarr; `RO`
  *
- * `FlexiRepeater<T, RO, Min, Max>`
+ * `FlexiRepeater<T, Min, Max, RO>`
  */
 export type Repeater<
   T,
@@ -390,6 +390,20 @@ export type Repeater<
 > = RO extends true
   ? RepeatRO<T, Exclude<NumUnion<Max> | Max, NumUnion<Min>>>
   : Repeat<T, Exclude<NumUnion<Max> | Max, NumUnion<Min>>>;
+
+export type InclusiveRange<
+  Min extends number,
+  Max extends number
+> = Exclude<NumUnion<Max> | Max, NumUnion<Min>>;
+
+export type RangeUnion<
+  Min extends number,
+  Max extends number,
+  T extends number | string = number
+> = T extends string
+  ? `${InclusiveRange<Min, Max>}`
+  : InclusiveRange<Min, Max>;
+
 
 export type EitherOrientation<S extends string> =
   S extends `${infer W}x${infer H}` ? S | `${H}x${W}` : never;

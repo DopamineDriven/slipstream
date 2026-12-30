@@ -20,9 +20,10 @@ export class ModelToolDefsService extends ModelServiceWorkup {
           "idea was the user's or a model's. For recall by topic or meaning, use conversation_memory_search instead. " +
           "Matching is whole-word by default, so 'omni' does not match 'omnipresent'; set whole_word to false to match inside " +
           "longer words. It is case-sensitive unless case_sensitive is false. Returns an array, earliest first, of " +
-          "{ firstUsedAt, senderType, speaker, model, conversationId, messageOrdinal, messageId, messageText }, where speaker " +
+          "{ firstUsedAt, senderType, speaker, model, conversationId, messageOrdinal, messageId, messageBlockOrdinal, messageText }, where speaker " +
           "is the user's name or the model id and messageText is the full text of that message. conversationId + messageOrdinal " +
-          "(0-based) locate the message in its conversation; expand its surroundings with conversation_memory_get_chunk. " +
+          "(0-based) locate the message in its conversation, and messageBlockOrdinal (0-based) is the block of that message " +
+          "where the term first appears; expand its surroundings with conversation_memory_get_chunk. " +
           "An empty array means the term never appears " +
           "as written: try another spelling or casing, set case_sensitive to false, or set whole_word to false.",
         parameters: {
@@ -70,9 +71,10 @@ export class ModelToolDefsService extends ModelServiceWorkup {
         "idea was the user's or a model's. For recall by topic or meaning, use conversation_memory_search instead. " +
         "Matching is whole-word by default, so 'omni' does not match 'omnipresent'; set whole_word to false to match inside " +
         "longer words. It is case-sensitive unless case_sensitive is false. Returns an array, earliest first, of " +
-        "{ firstUsedAt, senderType, speaker, model, conversationId, messageOrdinal, messageId, messageText }, where speaker " +
+        "{ firstUsedAt, senderType, speaker, model, conversationId, messageOrdinal, messageId, messageBlockOrdinal, messageText }, where speaker " +
         "is the user's name or the model id and messageText is the full text of that message. conversationId + messageOrdinal " +
-        "(0-based) locate the message in its conversation; expand its surroundings with conversation_memory_get_chunk. " +
+        "(0-based) locate the message in its conversation, and messageBlockOrdinal (0-based) is the block of that message " +
+        "where the term first appears; expand its surroundings with conversation_memory_get_chunk. " +
         "An empty array means the term never appears " +
         "as written: try another spelling or casing, set case_sensitive to false, or set whole_word to false.",
       parameters: {
@@ -414,5 +416,172 @@ export class ModelToolDefsService extends ModelServiceWorkup {
       } satisfies OpenAI.Responses.FunctionTool;
     }
     return tool satisfies OpenAI.Responses.FunctionTool;
+  }
+
+  public chessSubmitActionTool() {
+    return {
+      type: "function",
+      function: {
+        name: "chess_submit_action",
+        description:
+          "Submit your one action for this turn. Pass a legal move in UCI form exactly as it " +
+          "appears in the list of legal moves, or the word resign. Call it once. A reply without " +
+          "this call leaves the board unchanged.",
+        parameters: {
+          type: "object",
+          properties: {
+            move: {
+              type: "string",
+              description:
+                "A UCI move from the legal moves, such as g1h1 or e7e8q, or resign."
+            }
+          },
+          required: ["move"],
+          additionalProperties: false
+        }
+      }
+    } as const;
+  }
+
+  public chessSubmitActionToolOpenAI() {
+    return {
+      type: "function",
+      name: "chess_submit_action",
+      description:
+        "Submit your one action for this turn. Pass a legal move in UCI form exactly as it " +
+        "appears in the list of legal moves, or the word resign. Call it once. A reply without " +
+        "this call leaves the board unchanged.",
+      strict: true,
+      parameters: {
+        type: "object",
+        properties: {
+          move: {
+            type: "string",
+            description:
+              "A UCI move from the legal moves, such as g1h1 or e7e8q, or resign."
+          }
+        },
+        required: ["move"],
+        additionalProperties: false
+      }
+    } as const satisfies OpenAI.Responses.FunctionTool;
+  }
+
+  public chessHintTool() {
+    return {
+      type: "function",
+      function: {
+        name: "chess_request_hint",
+        description:
+          "Ask the chess engine what it would play in a position of this game: the current one, or " +
+          "an earlier one. Returns its best move in UCI and SAN, the line it expects to follow, and " +
+          "the depth it searched to. This does not play a move: end your turn with chess_submit_action.",
+        parameters: {
+          type: "object",
+          properties: {
+            depth: {
+              type: "integer",
+              minimum: 1,
+              maximum: 20,
+              description:
+                "Search depth in plies, from 1 to 20. Leave it out to use the default."
+            },
+            ply: {
+              type: "integer",
+              minimum: 0,
+              description:
+                "Which position: how many moves had been played, counting each side's singly. " +
+                "Leave it out for the current position."
+            }
+          },
+          required: [],
+          additionalProperties: false
+        }
+      }
+    } as const;
+  }
+
+  public chessHintToolOpenAI() {
+    return {
+      type: "function",
+      name: "chess_request_hint",
+      description:
+        "Ask the chess engine what it would play in a position of this game: the current one, or " +
+        "an earlier one. Returns its best move in UCI and SAN, the line it expects to follow, and " +
+        "the depth it searched to. This does not play a move: end your turn with chess_submit_action.",
+      strict: false,
+      parameters: {
+        type: "object",
+        properties: {
+          depth: {
+            type: "integer",
+            minimum: 1,
+            maximum: 20,
+            description:
+              "Search depth in plies, from 1 to 20. Leave it out to use the default."
+          },
+          ply: {
+            type: "integer",
+            minimum: 0,
+            description:
+              "Which position: how many moves had been played, counting each side's singly. " +
+              "Leave it out for the current position."
+          }
+        },
+        required: [],
+        additionalProperties: false
+      }
+    } as const satisfies OpenAI.Responses.FunctionTool;
+  }
+
+  public chessInspectPositionTool() {
+    return {
+      type: "function",
+      function: {
+        name: "chess_inspect_position",
+        description:
+          "Look at an earlier position of this game. Returns the position after the given number " +
+          "of moves: its FEN, the side to move, whether that side is in check, the move that led " +
+          "to it, and the evaluation at that point. Nothing on the board is changed.",
+        parameters: {
+          type: "object",
+          properties: {
+            ply: {
+              type: "integer",
+              minimum: 0,
+              description:
+                "How many moves had been played, counting each side's singly. 0 is the starting position."
+            }
+          },
+          required: ["ply"],
+          additionalProperties: false
+        }
+      }
+    } as const;
+  }
+
+  public chessInspectPositionToolOpenAI() {
+    return {
+      type: "function",
+      name: "chess_inspect_position",
+      description:
+        "Look at an earlier position of this game. Returns the position after the given number " +
+        "of moves: its FEN, the side to move, whether that side is in check, the move that led " +
+        "to it, and the evaluation at that point. Nothing on the board is changed.",
+      strict: false,
+      parameters: {
+        type: "object",
+        properties: {
+          ply: {
+            type: "integer",
+            minimum: 0,
+            description:
+              "How many moves had been played, counting each side's singly. 0 is the starting position."
+          }
+        },
+        required: ["ply"],
+        additionalProperties: false
+      }
+    } as const satisfies OpenAI.Responses.FunctionTool;
   }
 }

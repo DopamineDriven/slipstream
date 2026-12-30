@@ -69,7 +69,9 @@ block 5 (TOOL_USE)   ToolUse  OUTPUT  toolCallId call_abc   payload '{ …the re
 - `USER_STORE`: `file_search`, which OpenAI and Gemini know as `user_store_search`.
 - `LOCAL_TOOLING`: `repo_search`, `read_file` and `list_directory`.
 - `TERM_ORIGIN`.
-- `WEB`: web search and web fetch, whichever provider runs them.
+- `WEB_SEARCH` covers web searches across providers.
+- `WEB_FETCH` covers fetching URLs and finding text within a page. See the
+  [web fetch overview](../web-fetch-tool/overview.md).
 - `IMAGE_GEN`.
 - `X_SEARCH`: keyword, semantic and user search.
 - `CODE_EXECUTION`. Andrew listed it with a question mark. It is kept, because a programmatic
@@ -82,6 +84,23 @@ A tool with no typed table is still stored: a `ToolUse` with its raw name, input
 a null `toolKind`. That is how `tool_catalog` and an MCP call are held, and how a tool a provider
 adds tomorrow is held before any migration.
 
+**Provider-hosted vector store search gets no table** (Andrew, 2026-12-27). xAI's collections
+(`file_search_call`), Gemini's file search store and OpenAI's `file_search` still exist in the
+code and are not in use: models are not equipped with them, and the user store took their place.
+For Gemini, `fss.ts` is kept only for the uploads to Google's file store, which every attachment
+needs and which expire after 48 hours. Two paths in the code still attach one:
+
+- `xai/stream-workup.ts` adds xAI's `file_search` for `grok-4.20-multi-agent-0309`. This is
+  deliberate (Andrew, 2026-12-27): that model cannot use function tools, only xAI-provided ones,
+  so it cannot be given the user store tool.
+- `openai/responses-img-gen.ts` still fills an OpenAI vector store when the user has OpenAI
+  assets, where `handleTooling` adds `file_search` for a pure image model. Not traced to live
+  traffic.
+
+As drafted, a call from either is held as a `ToolUse` with a null `toolKind`. Open, for when
+xAI's own tools are drafted: whether the multi-agent model's `file_search_call` gets a typed
+table, since it is the one place a provider's vector store search is still live.
+
 ## The tool use
 
 ```prisma
@@ -91,7 +110,8 @@ enum ToolKind {
   USER_STORE
   LOCAL_TOOLING
   TERM_ORIGIN
-  WEB
+  WEB_SEARCH
+  WEB_FETCH
   IMAGE_GEN
   X_SEARCH
   CODE_EXECUTION
@@ -161,7 +181,8 @@ model ToolUse {
   userStore     UserStoreTool?
   local         LocalTooling?
   termOrigin    TermOriginTool?
-  web           WebTool?
+  webSearch     WebSearchTool?
+  webFetch      WebFetchTool?
   imageGen      ImageGenTool?
   xSearch       XSearchTool?
   codeExecution CodeExecutionTool?
@@ -394,10 +415,43 @@ Result tables for the other two searches follow the same pattern, each shaped by
   `firstUsedAt`, `senderType`, `speaker`, `model`, `conversationId`, `messageOrdinal`, the
   message's id as a foreign key to `Message`, and `messageText`.
 
+  **Applied 2026-12-27, not migrated: the block the term originates in.** Andrew: "tool use
+  happens at the message block level", and of the joined `messageText`, "it still originates
+  there". The query tests each `TEXT` block but returns the message, so the block is lost. The
+  change adds `messageBlockOrdinal Int?` beside `messageId`, and the pair is a compound foreign
+  key to `MessageBlock`'s `@@unique([messageId, ordinal])` (Andrew: "messageId +
+  messageBlockOrdinal as compound unique for messageblock to point at it that way"). The
+  relation to `Message` is gone; the message is reached through the block. Both columns are
+  optional because the key is `ON DELETE SET NULL`, which clears the pair when the block goes. In
+  `packages/db/prisma/sql/findTermOrigin.sql` the `EXISTS` test becomes a lateral join that
+  returns the first matching block's ordinal:
+
+  ```sql
+  JOIN LATERAL (
+    SELECT b.ordinal
+    FROM "MessageBlock" b
+    WHERE b."messageId" = m.id
+      AND b.type = 'TEXT'::"MessageBlockType"
+      AND CASE
+            WHEN $5::boolean THEN b.content ~ (SELECT pattern FROM needle)
+            WHEN $3::boolean THEN strpos(b.content, $2) > 0
+            ELSE strpos(lower(b.content), lower($2)) > 0
+          END
+    ORDER BY b.ordinal
+    LIMIT 1
+  ) hit ON true
+  ```
+
+  with `hit.ordinal AS "messageBlockOrdinal"` in the select list. The tool hands its rows to the model as JSON, so the model sees the
+  new field too. Checked read-only on dev: the new query returns the same messages in the
+  same order as the old one, and over 400 hits its ordinal was the first matching `TEXT` block
+  every time (295 at ordinal 0, 105 at ordinal 1).
+
+The schema also includes `WebSearchTool` and `WebFetchTool`, each with its own result
+table. See [web search](#web-search) and [web fetch](#web-fetch).
+
 Outlined only, to settle when each is written. The fields come from the wire contract:
 
-- `WebTool`: `type` (`SEARCH`, `FETCH`); input `query` or `url`; output a title for a fetch and a
-  source count, with the pages found as result rows.
 - `XSearchTool`: `type` (`KEYWORD`, `SEMANTIC`, `USER`); input `query`, `limit`, `mode`.
 - `ImageGenTool`: input `prompt`; output a link to the attachment it made. To be set against the
   image generation tables that exist.
@@ -595,112 +649,194 @@ What the logged round shows beside the shapes: one round with two calls made at 
 search and a file search. Two `tool_use` blocks, then two `tool_result` blocks, each pair sharing
 its `toolu_…` id. That is two `INPUT` rows and two `OUTPUT` rows paired by `toolCallId`.
 
-## Web: search and fetch (proposed 2026-12-26)
+## Web search and fetch
 
 Andrew: the web tool gets its input and output too. Every provider has one, and the location the
 server holds for the user goes in with the query.
 
-Six lanes turn web search on in the code today: Anthropic, OpenAI, xAI, Gemini, Meta and Sakana.
-The shapes below are from the SDK types those lanes compile against, the Grok contract, and real
-xAI items in `apps/ws-server/src/test/xai/`.
+**Search and fetch are two tools** (Andrew, 2026-12-27: "shouldnt web fetch and web search be two
+separate tools?"). Anthropic has `web_search` and `web_fetch`, and Gemini has `google_search` and
+`url_context`, so each gets its own kind, `WEB_SEARCH` and `WEB_FETCH`, and its own pair of
+tables. OpenAI, xAI, Meta and Sakana have one `web_search_call` item whose `action` says which it
+is: a `search` action goes to the search tables, an `open_page` or `find_in_page` action to the
+fetch tables. The applied `tools` migration still has `ToolKind.WEB`. The pending enum
+rebuild replaces it with `WEB_SEARCH` and `WEB_FETCH`.
 
-**What the server supplies.** The user's context (`UserData` in `apps/ws-server/src/types`) has
-`city`, `region`, `country`, `tz`, `latlng` as one `lat,lng` string, and `postalCode`. It reaches
-the tools in two forms:
+**How this section is worked** (Andrew, 2026-12-27). Each tool goes into the schema after
+Andrew reviews its draft against the captures and calls it ready.
+**For Gemini only the Interactions API is modelled.**
 
-- Anthropic, OpenAI, Meta and Sakana take `user_location`: `type: "approximate"` with `city`,
-  `region`, `country` and `timezone`. OpenAI and Meta also take `search_context_size`.
-- Gemini takes `latLng`, a latitude and a longitude. The older chat path sends it. The
-  Interactions path works the pair out and does not send it.
-- xAI takes no location, only `filters`.
+**Schema status · 2026-12-27**
 
-**What the model asks.**
+- [Web search](../../packages/db/prisma/schema/web-search.prisma) and
+  [web fetch](../../packages/db/prisma/schema/web-fetch.prisma) are in the schema.
+  Both pairs of tables await migration, along with `WebFetchAction`, the `ToolKind` rebuild
+  and `ToolStatus.INCOMPLETE`.
+- X search, image generation, code execution and the chess tool tables remain separate work.
+- `resolveGoogleRedirect` and `handleAnnotationUrls` are on `GeminiInteractionsService` and
+  nothing calls them yet; the Gemini lane still ignores `text_annotation_delta`.
 
-- Anthropic: `server_tool_use` named `web_search` with `{ query }`, or `web_fetch` with `{ url }`.
-- OpenAI and xAI: one `web_search_call` item whose `action` is `search` (`query`, and on OpenAI
-  `queries`), `open_page` (`url`) or `find_in_page` (`url`, `pattern`).
-- Gemini: `google_search_call` with `queries` and a `search_type`, or `url_context_call` with
-  `urls`.
+**Web search payloads.** The search captures were taken on 2026-12-27 with the
+scripts in `apps/ws-server/src/test/web-search/`. The dumps and their readable `-scannable` twins
+are in `__out__/` there, and `web-search-signatures.md` beside this file sets them side by side.
 
-**What comes back.**
+### Web search
 
-- Anthropic search: a list of `{ url, title, page_age, encrypted_content }`, or an error code.
-  Fetch: `{ url, retrieved_at, content }` where the content is a document, or an error code.
-- OpenAI: the same item, finished, with `action.sources` as urls and optional `results` of
-  `{ url, title, snippet }`.
-- xAI: the same item, finished. `sources` is empty in every captured item; what it found arrives
-  as `url_citation` annotations on the answer.
-- Gemini search: `search_suggestions` only. Url context: `{ url, status }` for each url, the
-  status being success, error, paywall or unsafe.
+Six lanes turn it on: Anthropic, OpenAI, xAI, Gemini, Meta and Sakana.
+
+**Andrew's calls, 2026-12-27**, numbered as they were put to him.
+
+- **Call 1.** Gemini's `search_suggestions` is not stored. It is a styled widget whose only
+  content is the queries, which the call already holds.
+- **Call 2.** OpenAI's `image_result` has no columns until one is seen. None appeared, image
+  settings on.
+- **Call 3.** OpenAI's text results keep their columns. The chat lane does not request them
+  today; one `include` turns them on.
+- **Call 4.** Where a provider sends `query` and `queries` together (OpenAI, Meta), `queries` is
+  stored. `query` is its first entry.
+- **Call 5.** xAI's sources are read from `response.completed`, whose list is fuller than the one
+  at `response.output_item.done`. Andrew on xAI's stream: the `added` and `done` events that wrap
+  an item are the data-rich ones and the events between are ceremony; "taking responses.output
+  and filtering for the exact data we need is fine".
+- **Call 7.** xAI's `filters.enable_image_understanding` has a column.
+- **Earlier the same day.** Step signatures are not stored: "they're just massive encrypted
+  blocks. not sure how they'd be analytically significant". They ran from 1 KB to 2.8 MB on a
+  search step. The lane only ever uses the thought step's signature, from memory, between tool
+  rounds. The writer also leaves `signature` out of the `payload` it stores for these steps, the
+  one place `payload` is not the step exactly as returned.
+
+- **Call 6.** No `latitude` or `longitude` on the search table ("drop lat and lng"). The SDK
+  types a latitude in two places only: the `google_maps` tool on Interactions, which is commented
+  out in `getInteractionTools`, and `toolConfig.retrievalConfig.latLng` on the older content
+  generation API, which is not modelled. The Interactions `google_search` tool takes
+  `search_types` alone, so the lane works the pair out and sends it nowhere. If `google_maps` is
+  turned on it gets its own tool tables and the pair goes there.
+- **`queries` is one `::` list for every provider** ("appended like any other array
+  query1::query2::query3"). Anthropic and xAI send one query, held as a one-entry list.
+
+- **No `kind` on a hit** (Andrew, 2026-12-27: "why is this necessary? if we're abstracting this
+  into provider agnostic fields"). A row is a hit: a url and whatever came with it. The columns
+  already show whether it is a bare source or a fuller result.
+- **Every hit column is optional,** `url` included.
+
+- **`snippet` and `pageAge` stay** as optional columns on `WebSearchToolResult`.
+- **Offsets.** Andrew's list also had a start and an end offset. Those are positions in the
+  answer text, and no provider says which search call a citation came from, so they stay on
+  `MessageCitation` (`offsetStart`, `offsetEndExclusive`), which is migrated.
+
+The following block annotates the fields in [web-search.prisma](../../packages/db/prisma/schema/web-search.prisma).
 
 ```prisma
-enum WebToolType { SEARCH FETCH }
-
-model WebTool {
-  id        String      @id @default(cuid(2))
-  toolUseId String      @unique
-  type      WebToolType
-  // input: what was asked
-  query     String?
-  /// More than one query in one call, joined with `::` (OpenAI, Gemini).
-  queries   String?
-  url       String?
-  /// OpenAI find_in_page only.
-  pattern   String?
-  // input: what the server supplied for the user
-  city      String?
-  region    String?
-  country   String?
-  timezone  String?
-  latitude  Float?
-  longitude Float?
-  /// OpenAI and Meta: low, medium or high.
-  searchContextSize String?
+/// Anthropic `web_search`; OpenAI, xAI, Meta, Sakana `web_search_call` with a `search` action;
+/// Gemini `google_search_call`.
+model WebSearchTool {
+  id                 String   @id @default(cuid(2))
+  toolUseId          String   @unique
+  // input: what the model asked
+  /// The call's queries in order, joined with `::`. Null when none comes back.
+  queries            String?
+  /// Gemini: web_search, image_search or enterprise_web_search.
+  searchType         String?
+  // input: what the server supplied
+  city               String?
+  region             String?
+  country            String?
+  timezone           String?
+  /// Meta: low, medium or high.
+  searchContextSize  String?
+  /// xAI `filters.enable_image_understanding`.
+  imageUnderstanding Boolean?
   // output
-  resultCount Int?
-  /// A fetch: when the page was retrieved.
-  retrievedAt DateTime?
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  resultCount        Int?
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
 
-  toolUse ToolUse         @relation(fields: [toolUseId], references: [id], onDelete: Cascade)
-  results WebToolResult[] @relation("WebToolResultToWebTool")
+  toolUse ToolUse               @relation(fields: [toolUseId], references: [id], onDelete: Cascade)
+  results WebSearchToolResult[] @relation("WebSearchToolResultToWebSearchTool")
 }
 
-/// One page a web search returned, or one url a fetch was asked for.
-model WebToolResult {
-  id        String  @id @default(cuid(2))
-  webToolId String
-  ordinal   Int
-  url       String
-  title     String?
+/// One hit a search returned.
+model WebSearchToolResult {
+  id                    String   @id @default(cuid(2))
+  webSearchToolId       String
+  /// Zero-based place among this call's hits, in the order returned.
+  ordinal               Int
+  url                   String?
+  title                 String?
+  /// OpenAI text result.
+  snippet               String?
   /// Anthropic: how old the page is, as the provider words it.
-  pageAge   String?
-  /// OpenAI: the result's snippet.
-  snippet   String?
-  /// Gemini url context: success, error, paywall or unsafe.
-  status    String?
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  pageAge               String?
+  /// Anthropic: the size of the hit's `encrypted_content`, which is not stored.
+  encryptedContentBytes Int?
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
 
-  webTool WebTool @relation("WebToolResultToWebTool", fields: [webToolId], references: [id], onDelete: Cascade)
+  webSearchTool WebSearchTool @relation("WebSearchToolResultToWebSearchTool", fields: [webSearchToolId], references: [id], onDelete: Cascade)
 
-  @@unique([webToolId, ordinal])
+  @@unique([webSearchToolId, ordinal])
   @@index([url])
 }
 ```
 
-- **Two types, `SEARCH` and `FETCH`.** OpenAI's `open_page` and `find_in_page` are fetches of one
-  url; `pattern` is the one field that sets a find apart.
-- **The location columns hold what the provider was sent for that turn.** One provider takes a
-  city and a timezone, another a latitude and a longitude, so both forms have columns and the
-  unused ones stay null. `postalCode` is in the user's context and is sent to no provider, so it
-  has no column.
-- **A provider's error code goes on `ToolUse`,** in `errorCode`, with the status `FAILED`.
-- **Anthropic's `encrypted_content` is not a column.** It is an opaque copy of the page, large,
-  and it stays in the result row's raw payload.
-- **xAI and Gemini give a search no result rows.** Their sources reach the answer as citations,
-  which is what `MessageCitation` holds.
+**Where each column's value comes from, by provider.** A reference for the writer. The two
+database tables are the same for every provider.
+
+| Column | Anthropic | OpenAI | xAI | Gemini | Meta | Sakana |
+|---|---|---|---|---|---|---|
+| `queries` | `[input.query]` | `action.queries` | `[action.query]` | `arguments.queries` | `action.queries` | `action.queries` |
+| `searchType` | | | | `search_type` | | |
+| `city`, `region`, `country`, `timezone` | sent | sent | | | sent | sent |
+| `searchContextSize` | | | | | `"high"` | |
+| `imageUnderstanding` | | | sent | | | |
+| Result rows | from `content[]` | from `action.sources[]`, then `results[]` | from `action.sources[]` | none | none | from `action.sources[]` |
+
+**When the writer has it.**
+
+| Provider | Call | Result |
+|---|---|---|
+| Anthropic | the `server_tool_use` block, once its `input_json_delta`s end | the `web_search_tool_result` block |
+| OpenAI, Meta, Sakana | `response.output_item.done` | the same event |
+| xAI | `response.completed`, filtering `response.output` | the same event |
+| Gemini | the `google_search_call` step | the `google_search_result` step |
+
+OpenAI's `added` event has no `action`, and xAI's has a placeholder (`search`, `query: ""`) even
+for an item that finishes as `open_page`, so neither is read. Gemini varies by model: neon and
+nano banana 3 send `call_<digits>` ids and a signature on each step; nano banana 2.1 sends short
+ids, no signature, the search steps after the output, and `is_error` on the result. Image search
+on nano banana 3 returns no query.
+
+**Rules.**
+
+- **Every returned field has a column** (Andrew's rule, 2026-12-26), with the exceptions he made
+  above. The columns a hit does not have stay null.
+- **The location columns hold what the provider was sent for that turn.** `postalCode` is in the
+  user's context and is sent to no provider, so it has no column. `type: "approximate"` has none
+  either (Andrew, 2026-12-26: "that's implied when working with api derived geolocation").
+- **Two tool settings the server sends have columns:** Meta's `search_context_size` and xAI's
+  `enable_image_understanding`.
+- **A failure goes on `ToolUse`,** as the status `FAILED` with the provider's `errorCode` where
+  it gives one. `ToolStatus` gained `INCOMPLETE` for OpenAI's `incomplete`. Only xAI's failed
+  item has been seen (the same item with `status: "failed"`); Anthropic's error block and
+  Gemini's `is_error: true` are known from the SDK types alone.
+- **Anthropic's `encrypted_content` is not stored** (Andrew, 2026-12-27: "yeah omit it please",
+  reversing his call of the day before). Only its size is kept, in `encryptedContentBytes`. Its
+  one use is being sent back to Anthropic, and no lane replays a search result on a later turn.
+  It ran 1 to 2.4 KB on each of 48 hits in the opus dump. The writer leaves it out of the stored
+  `payload` too, as it does a signature.
+- **A Sakana source is a Google redirect link** and is stored as received. The resolver for those
+  links is on the Gemini class and Sakana's lane cannot reach it.
+- **Citations are not here.** What a search leads the model to cite arrives on the answer text
+  and belongs to `MessageCitation`; for Gemini and Meta the citations are the only record of
+  which pages were used.
+
+### Web fetch
+
+[`WebFetchTool` and `WebFetchToolResult`](../../packages/db/prisma/schema/web-fetch.prisma)
+are in the schema under `ToolKind.WEB_FETCH`. The required `WebFetchTool.action` is
+`FETCH` or `FIND_IN_PAGE`. `ToolUse.name` keeps the provider's tool name.
+The [web fetch overview](../web-fetch-tool/overview.md) records the six providers' return
+types, the captures and the mapping to these tables.
 
 ## Citations (written 2026-12-26, in `message-citation.prisma`)
 
@@ -714,8 +850,9 @@ today, and nothing stores them: the Anthropic handler logs each one and drops it
   `encrypted_index`. `search_result_location` has `cited_text`, `title`, `source`,
   `search_result_index` and a block range.
 - **xAI and OpenAI Responses**, as `url_citation` annotations on the output text. The full form
-  has `url`, `title`, `start_index` and `end_index`. The short form has `url` alone. The url is
-  not always a web address: xAI cites a collection file as `collections://collection_…/files/file_…`.
+  has `url`, `title`, `start_index` and `end_index`. The short form has `url` alone. Old xAI
+  captures cite a collection file as `collections://collection_…/files/file_…`; collections search
+  is decoupled, so a live url is a web address.
 
 ```prisma
 enum MessageCitationKind {
@@ -853,6 +990,114 @@ the player's `hintDepth` is used, and `hintMaxDepth` is the deepest the player m
 The turn's hint columns record the first hint of a turn. A second request in the same turn is a
 second use.
 
+## Hints, read for three questions (drafted 2026-12-28, nothing applied)
+
+Andrew's questions about hints: (a) do models reach for one, (b) when, and (c) do they play the
+move they were given or keep to their own. This section says where each is read from, defines the
+`ChessTool` row that the section above left open, and lists what is still missing. None of
+`ChessToolUse`, `ChessTool` or `ChessPlayerCapabilities` is in `chess.prisma` yet.
+
+### Where each answer comes from
+
+| Question | Read |
+| --- | --- |
+| (a) Was a hint asked for | `ChessTool` rows of type `HINT`. One row is one request |
+| (a) Out of how many chances | Turns taken by players whose `ChessPlayerCapabilities.hint` is true |
+| (a) By whom | The turn's `ChessMatchPlayer`: provider, model, effort |
+| (b) Standing at the time | The `EVALUATION` row for the turn's match and ply, its score turned to the mover's side |
+| (b) How far into the turn | `ChessTool.elapsedMs` against the turn's `activeMs` |
+| (b) After how much thinking | The `THINKING` blocks ordered before the hint's block in the attempt |
+| (b) First try or the retry | The `attempt` number of the use's `ChessTurnAttempt` |
+| (b) How far into the game | The turn's `ply` |
+| (c) Was it played | `ChessTurn.uci` against the shown analysis's `bestMoveUci`, for hints about the turn's own position (`ChessTool.ply = ChessTurn.ply`) |
+| (c) What not playing it cost | The `EVALUATION` at `ply + 1` against the one at `ply`, from the mover's side |
+
+**The control for (c) is already stored.** Every position gets an `EVALUATION` row, so on a turn
+with no hint `ChessTurn.uci` can be set against that row's `bestMoveUci` too. That is how often a
+model finds the engine's move by itself. What a hint changed is the gap between that rate and the
+rate on turns where a hint was shown. Without the control, a model that agrees with the engine
+anyway would be counted as following its hints.
+
+**A hint can be asked about any position the game has reached** (Andrew, 2026-12-29: "players
+should be able to see what the best path hint was for a previous turn"). The best move and line of
+every position are already stored on its `EVALUATION` row, whether or not anyone asked, so a hint
+about an earlier position is a read and runs no search. Such a hint is a `ChessTool` row like any
+other, with `ply` set to the position asked about, but it does not fill the turn's hint columns:
+those record only a hint about the position the turn is being played from, asked before the move.
+That keeps (a) to (c) about help with the move in hand, and leaves looking back countable by
+itself (`ChessTool.ply < ChessTurn.ply`).
+
+### The typed row
+
+```prisma
+model ChessTool {
+  id             String        @id @default(cuid(2))
+  toolUseId      String        @unique
+  type           ChessToolType
+  /// The turn the call was made in. Its player, colour and ply are read through it.
+  turnId         String
+  /// Active time from the start of the turn to this call.
+  elapsedMs      Float?
+
+  // SUBMIT_ACTION
+  /// As submitted: a UCI move, or the word resign.
+  move           String?
+
+  // INSPECT_POSITION, HINT
+  /// Which position was looked at or hinted: the one after so many moves.
+  ply            Int?
+
+  // EXPLORE_LINE
+  /// The moves tried, in order, joined with `::`.
+  lineUci        String?
+
+  // HINT
+  /// The depth asked for. Null when none was given and the player's hintDepth was used.
+  requestedDepth Int?
+  /// The exact analysis shown: the position's EVALUATION, or a HINT search at another depth.
+  analysisId     String?
+
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  toolUse  ChessToolUse           @relation("ChessToolToChessToolUse", fields: [toolUseId], references: [id], onDelete: Cascade)
+  turn     ChessTurn              @relation("ChessToolToChessTurn", fields: [turnId], references: [id], onDelete: Cascade)
+  analysis ChessPositionAnalysis? @relation("ChessToolHintAnalysis", fields: [analysisId], references: [id], onDelete: SetNull)
+
+  @@index([turnId, type])
+  @@index([type, createdAt])
+  @@index([analysisId])
+}
+```
+
+- **`turnId` is on the row although the use's attempt leads to it.** Every read in the table
+  above starts from the turn, and this saves two joins each time.
+- **`elapsedMs` is on every hint.** The turn's `hintElapsedMs` holds only the first of a turn.
+- **Whether the hint was followed is not stored.** It is the turn's `uci` against the analysis's
+  `bestMoveUci`, both of which are kept.
+- **The best move and line shown are not copied here.** They are on the analysis row the hint
+  points at, with the depth the engine reached.
+
+### What a model is told, and what that does to the numbers
+
+- **A hint returns the best move and the line. The score is not part of it, because every model
+  already has the score on every turn** (Andrew, 2026-12-28: relative advantage is synced to the
+  models on each move, as a person playing sees it). So asking for a hint can only mean "what
+  should I play", and for (b) a model that reaches for one while behind knows that it is behind.
+- **The tool's description says nothing about being recorded.** A model told that its use is
+  counted may use it differently.
+- **Unlimited or scarce.** With no limit, "when" shows habit. With a few per match, it shows when
+  a model thinks it most needs one. A limit is one integer on `ChessPlayerCapabilities`. Not
+  decided.
+
+### Still missing from every plan
+
+- **The wording in force.** How the hint tool is described moves all three numbers, so matches
+  played under different wording cannot be pooled. One label column on `ChessMatch` naming the
+  prompt and tool set would do it.
+- **`ChessSeat` in the contract has no capability fields,** so a request cannot yet say that a
+  seat gets hints.
+
 ## Player capabilities (decision 5, proposed)
 
 Andrew: a player's capabilities are a first-class type with a table of their own, the way
@@ -886,14 +1131,35 @@ model ChessPlayerCapabilities {
 Not decided, each one a column if wanted:
 
 - A limit on how many hints or explored lines a player gets in a match.
-- Whether a player is shown the engine's evaluation of the position.
+- ~~Whether a player is shown the engine's evaluation of the position.~~ Decided 2026-12-28: every
+  model is told who is ahead on every turn. It is not a capability.
 - Switches for the general tools a model seat has, such as code execution and web search.
 
 ## Changes to what exists
 
 - `MessageBlockType` gains `TOOL_USE`.
-- `ChessBlockType`: `FUNCTION_CALLED` and `FUNCTION_OUTPUT` are replaced by one `TOOL_USE`. No
-  code writes chess rows yet, so Prisma's new type and cast works.
+- `ChessBlockType`: `FUNCTION_CALLED` and `FUNCTION_OUTPUT` are replaced by two values, `TOOL_USE`
+  and `CHESS_TOOL_USE` (settled 2026-12-29). Andrew: "we want to keep our worlds (domains)
+  separate (conversation bound always vs conditionally associated (chess))", and "since we have
+  Tools and we have ChessTools". A chat tool use is always bound to a conversation. A chess match
+  may or may not be tied to one, so nothing chess stores ever hangs from chat's tables.
+
+  ```prisma
+  enum ChessBlockType {
+    ENCRYPTED_THINKING
+    THINKING
+    TEXT
+    /// One of the provider's own tools ran here, such as code execution.
+    TOOL_USE
+    /// One of chess's tools ran here: submit, hint, inspect, explore line.
+    CHESS_TOOL_USE
+  }
+  ```
+
+  Both kinds of block hold `ChessToolUse` rows. Under a `CHESS_TOOL_USE` block the call's `INPUT`
+  row carries the typed `ChessTool` row. Under a `TOOL_USE` block the rows carry the provider
+  tool's raw name and payloads and no typed row. Rows written before 2026-12-29 used the two
+  `FUNCTION` values, so the dev test matches are cleared before the enum changes.
 - `ChessTurnBlock` loses `name`, `callId` and `@@index([attemptId, callId])`. They live on
   `ChessToolUse` as `name` and `toolCallId`.
 - `ChessMatchPlayer` loses `hintsAllowed` and gains the back-relation to its capabilities.
@@ -1002,8 +1268,9 @@ One tool at a time (Andrew, 2026-12-24), so each write-up is small enough to che
 
 - First: `ToolUse` itself and the user store search, `UserStoreTool` with `UserStoreToolResult`.
   Both are written out in full above.
-- Then, one per pass: `HmemTool`, `TermOriginTool`, `LocalTooling`, `WebTool`, `XSearchTool`,
-  `ImageGenTool`, `CodeExecutionTool`.
+- Then, one per pass: `HmemTool`, `TermOriginTool`, `LocalTooling`, `WebSearchTool`,
+  `WebFetchTool`, `XSearchTool`, `ImageGenTool`, `CodeExecutionTool`. Each is drafted in this
+  file first and goes into the schema only once Andrew calls it ready (his rule, 2026-12-27).
 - Chess last, in its own file: `ChessToolUse` and `ChessTool`.
 
 Each pass ends with Andrew's yes on that tool before the next is written up. The steps below then

@@ -1,14 +1,15 @@
+import type { ChessTurnParams } from "@/chess-engine/types.ts";
 import type { LocalToolBroker } from "@/local-tools/local-tool-broker.ts";
 import type { LoggerService } from "@/logger/index.ts";
 import type { ConversationMemoryVectorService } from "@/memory/vector-store.ts";
 import type { PrismaService } from "@/prisma/index.ts";
 import type { UserStoreVectorService } from "@/store/vector-store.ts";
 import type { ProviderOpenaiRequestEntity } from "@/types/index.ts";
-import { OpenAIResponsesChatService } from "@/openai/responses-chat.ts";
+import { OpenAIResponsesChessService } from "@/openai/responses-chess.ts";
 import type { EnhancedRedisPubSub } from "@slipstream/redis-service";
 import type { S3Storage } from "@slipstream/storage-s3";
 
-export class OpenAIService extends OpenAIResponsesChatService {
+export class OpenAIService extends OpenAIResponsesChessService {
   constructor(
     logger: LoggerService,
     prisma: PrismaService,
@@ -46,5 +47,11 @@ export class OpenAIService extends OpenAIResponsesChatService {
     } else {
       return this.handleOpenaiChatRequest({ model, ...rest });
     }
+  }
+
+  public async routeOpenAIChess({ model, ...rest }: ChessTurnParams<"openai">) {
+    if (!this.prisma.isOpenAIModel(model) || this.prisma.isOpenAIImgModel(model))
+      throw new Error(`model ${model} cannot sit a chess seat on openai`);
+    return this.handleOpenaiChessTurn({ model, ...rest });
   }
 }

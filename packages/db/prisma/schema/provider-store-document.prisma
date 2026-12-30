@@ -5,27 +5,6 @@ enum ProviderDocState {
   FAILED
 }
 
-model ProviderStore {
-  id         String   @id @default(cuid(2))
-  userId     String
-  provider   Provider
-  storeRef   String // The vector_store_id or collection_id
-  storeName  String
-  fileCount  Int      @default(0)
-  totalBytes BigInt?
-
-  providerStoreCreatedAt DateTime?
-  lastSyncedAt           DateTime?
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
-  user User                    @relation(fields: [userId], references: [id], onDelete: Cascade)
-  docs ProviderStoreDocument[]
-
-  @@unique([userId, provider], name: "userId_provider")
-  @@index([storeRef, provider])
-}
 
 model ProviderStoreDocument {
   id           String           @id @default(cuid(2))

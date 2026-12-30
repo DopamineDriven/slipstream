@@ -1,0 +1,22 @@
+enum AudioGenOutputKind {
+  PARTIAL
+  FINAL
+}
+
+model AudioGenOutput {
+  id                String             @id @default(cuid(2))
+  jobId             String             @unique
+  attachmentId      String             @unique
+  mime              String?
+  ext               String?
+  createdAt         DateTime           @default(now())
+  updatedAt         DateTime           @updatedAt
+  kind              AudioGenOutputKind @default(FINAL)
+  content           String?
+  provider          Provider?
+  generatingModel   String?
+  facilitatingModel String?
+
+  job        AudioGenJob @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  attachment Attachment  @relation("AudioGenOutputToAttachment", fields: [attachmentId], references: [id], onDelete: Cascade)
+}

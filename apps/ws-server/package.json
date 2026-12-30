@@ -159,6 +159,7 @@
     "@d0paminedriven/xlsdown": "catalog:dd",
     "@d0paminedriven/xlsxdown": "catalog:dd",
     "@google/genai": "catalog:google",
+    "@grok/sdk": "catalog:grok",
     "@mistralai/mistralai": "catalog:mistral",
     "@modelcontextprotocol/sdk": "catalog:mcp",
     "@napi-rs/canvas": "catalog:napi",
@@ -191,6 +192,7 @@
     "pino-pretty": "catalog:pino",
     "redis": "catalog:redis",
     "sharp": "catalog:sharp",
+    "stockfish": "catalog:stockfish",
     "tslib": "catalog:tslib",
     "typescript": "catalog:ts",
     "ws": "catalog:ws"

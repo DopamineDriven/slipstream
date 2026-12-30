@@ -35,3 +35,4 @@ grok-probe.sh
 
 # never committed; the image build copies private/fonts in
 private/
+src/test/web-search/*

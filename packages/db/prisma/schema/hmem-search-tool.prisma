@@ -1,0 +1,27 @@
+enum HmemSearchScope {
+  CURRENT_CONVERSATION
+  ALL_CONVERSATIONS
+}
+
+model HmemSearchTool {
+  id                String                 @id @default(cuid(2))
+  toolUseId         String                 @unique
+  query             String
+  searchTerms       String?
+  scope             HmemSearchScope        @default(CURRENT_CONVERSATION)
+  conversationTitle String?
+  /// 1 to 25
+  maxResults        Int                    @default(5)
+  /// 0 to 0.99
+  threshold         Float                  @default(0)
+  semanticCount     Int?
+  fulltextCount     Int?
+  overlapCount      Int?
+  jaccardSimilarity Float?
+  /// Set only when nothing was searched.
+  note              String?
+  createdAt         DateTime               @default(now())
+  updatedAt         DateTime               @updatedAt
+  toolUse           ToolUse                @relation(fields: [toolUseId], references: [id], onDelete: Cascade)
+  results           HmemSearchToolResult[] @relation("HmemSearchToolResultToHmemSearchTool")
+}

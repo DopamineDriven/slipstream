@@ -503,6 +503,11 @@ export type UserStoreToolNullableScalarRelationFilter = {
   isNot?: Prisma.UserStoreToolWhereInput | null
 }
 
+export type UserStoreToolScalarRelationFilter = {
+  is?: Prisma.UserStoreToolWhereInput
+  isNot?: Prisma.UserStoreToolWhereInput
+}
+
 export type UserStoreToolCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   toolUseId?: Prisma.SortOrder
@@ -567,11 +572,6 @@ export type UserStoreToolSumOrderByAggregateInput = {
   fulltextCount?: Prisma.SortOrder
   overlapCount?: Prisma.SortOrder
   jaccardSimilarity?: Prisma.SortOrder
-}
-
-export type UserStoreToolScalarRelationFilter = {
-  is?: Prisma.UserStoreToolWhereInput
-  isNot?: Prisma.UserStoreToolWhereInput
 }
 
 export type UserStoreToolCreateNestedOneWithoutToolUseInput = {

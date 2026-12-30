@@ -9,7 +9,7 @@ import type { VideoGenValidation } from "@slipstream/video-gen";
 import { modelIdsByProvider } from "@slipstream/types";
 import type { ExtractService } from "@/extract/index.ts";
 import type { LoggerService } from "@/logger/index.ts";
-import { PrismaConvoListService } from "@/prisma/convo-list.ts";
+import { PrismaChessService } from "@/prisma/chess.ts";
 
 /**
  * identity-plane knobs a client may patch — everything else is
@@ -29,7 +29,7 @@ export interface CliConfigPatch {
  * touched here. The registry is a userId-keyed write-through cache; the
  * DB stays the truth and a miss always falls through to a read.
  */
-export class PrismaCliConfigService extends PrismaConvoListService {
+export class PrismaCliConfigService extends PrismaChessService {
   constructor(
     prisma: PrismaDbService,
     extractor: ExtractService,

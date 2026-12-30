@@ -532,6 +532,20 @@ export type ConversationUpdateOneRequiredWithoutCliConversationActivityNestedInp
   update?: Prisma.XOR<Prisma.XOR<Prisma.ConversationUpdateToOneWithWhereWithoutCliConversationActivityInput, Prisma.ConversationUpdateWithoutCliConversationActivityInput>, Prisma.ConversationUncheckedUpdateWithoutCliConversationActivityInput>
 }
 
+export type ConversationCreateNestedOneWithoutConversationContextStateInput = {
+  create?: Prisma.XOR<Prisma.ConversationCreateWithoutConversationContextStateInput, Prisma.ConversationUncheckedCreateWithoutConversationContextStateInput>
+  connectOrCreate?: Prisma.ConversationCreateOrConnectWithoutConversationContextStateInput
+  connect?: Prisma.ConversationWhereUniqueInput
+}
+
+export type ConversationUpdateOneRequiredWithoutConversationContextStateNestedInput = {
+  create?: Prisma.XOR<Prisma.ConversationCreateWithoutConversationContextStateInput, Prisma.ConversationUncheckedCreateWithoutConversationContextStateInput>
+  connectOrCreate?: Prisma.ConversationCreateOrConnectWithoutConversationContextStateInput
+  upsert?: Prisma.ConversationUpsertWithoutConversationContextStateInput
+  connect?: Prisma.ConversationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ConversationUpdateToOneWithWhereWithoutConversationContextStateInput, Prisma.ConversationUpdateWithoutConversationContextStateInput>, Prisma.ConversationUncheckedUpdateWithoutConversationContextStateInput>
+}
+
 export type ConversationCreateNestedOneWithoutConversationSettingsInput = {
   create?: Prisma.XOR<Prisma.ConversationCreateWithoutConversationSettingsInput, Prisma.ConversationUncheckedCreateWithoutConversationSettingsInput>
   connectOrCreate?: Prisma.ConversationCreateOrConnectWithoutConversationSettingsInput
@@ -560,20 +574,6 @@ export type ConversationUpdateOneWithoutDictationJobsNestedInput = {
   delete?: Prisma.ConversationWhereInput | boolean
   connect?: Prisma.ConversationWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.ConversationUpdateToOneWithWhereWithoutDictationJobsInput, Prisma.ConversationUpdateWithoutDictationJobsInput>, Prisma.ConversationUncheckedUpdateWithoutDictationJobsInput>
-}
-
-export type ConversationCreateNestedOneWithoutConversationContextStateInput = {
-  create?: Prisma.XOR<Prisma.ConversationCreateWithoutConversationContextStateInput, Prisma.ConversationUncheckedCreateWithoutConversationContextStateInput>
-  connectOrCreate?: Prisma.ConversationCreateOrConnectWithoutConversationContextStateInput
-  connect?: Prisma.ConversationWhereUniqueInput
-}
-
-export type ConversationUpdateOneRequiredWithoutConversationContextStateNestedInput = {
-  create?: Prisma.XOR<Prisma.ConversationCreateWithoutConversationContextStateInput, Prisma.ConversationUncheckedCreateWithoutConversationContextStateInput>
-  connectOrCreate?: Prisma.ConversationCreateOrConnectWithoutConversationContextStateInput
-  upsert?: Prisma.ConversationUpsertWithoutConversationContextStateInput
-  connect?: Prisma.ConversationWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.ConversationUpdateToOneWithWhereWithoutConversationContextStateInput, Prisma.ConversationUpdateWithoutConversationContextStateInput>, Prisma.ConversationUncheckedUpdateWithoutConversationContextStateInput>
 }
 
 export type ConversationCreateNestedOneWithoutMessagesInput = {
@@ -908,6 +908,98 @@ export type ConversationUncheckedUpdateWithoutCliConversationActivityInput = {
   chessMatches?: Prisma.ChessMatchUncheckedUpdateManyWithoutConversationNestedInput
 }
 
+export type ConversationCreateWithoutConversationContextStateInput = {
+  id?: string
+  userKeyId?: string | null
+  title?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  branchId?: string | null
+  parentId?: string | null
+  isShared?: boolean
+  shareToken?: string | null
+  user: Prisma.UserCreateNestedOneWithoutConversationsInput
+  messages?: Prisma.MessageCreateNestedManyWithoutConversationInput
+  attachments?: Prisma.AttachmentCreateNestedManyWithoutConversationInput
+  conversationSettings?: Prisma.ConversationSettingsCreateNestedOneWithoutConversationInput
+  cliConversationActivity?: Prisma.CliConversationActivityCreateNestedManyWithoutConversationInput
+  dictationJobs?: Prisma.DictationCreateNestedManyWithoutConversationInput
+  chessMatches?: Prisma.ChessMatchCreateNestedManyWithoutConversationInput
+}
+
+export type ConversationUncheckedCreateWithoutConversationContextStateInput = {
+  id?: string
+  userId: string
+  userKeyId?: string | null
+  title?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  branchId?: string | null
+  parentId?: string | null
+  isShared?: boolean
+  shareToken?: string | null
+  messages?: Prisma.MessageUncheckedCreateNestedManyWithoutConversationInput
+  attachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutConversationInput
+  conversationSettings?: Prisma.ConversationSettingsUncheckedCreateNestedOneWithoutConversationInput
+  cliConversationActivity?: Prisma.CliConversationActivityUncheckedCreateNestedManyWithoutConversationInput
+  dictationJobs?: Prisma.DictationUncheckedCreateNestedManyWithoutConversationInput
+  chessMatches?: Prisma.ChessMatchUncheckedCreateNestedManyWithoutConversationInput
+}
+
+export type ConversationCreateOrConnectWithoutConversationContextStateInput = {
+  where: Prisma.ConversationWhereUniqueInput
+  create: Prisma.XOR<Prisma.ConversationCreateWithoutConversationContextStateInput, Prisma.ConversationUncheckedCreateWithoutConversationContextStateInput>
+}
+
+export type ConversationUpsertWithoutConversationContextStateInput = {
+  update: Prisma.XOR<Prisma.ConversationUpdateWithoutConversationContextStateInput, Prisma.ConversationUncheckedUpdateWithoutConversationContextStateInput>
+  create: Prisma.XOR<Prisma.ConversationCreateWithoutConversationContextStateInput, Prisma.ConversationUncheckedCreateWithoutConversationContextStateInput>
+  where?: Prisma.ConversationWhereInput
+}
+
+export type ConversationUpdateToOneWithWhereWithoutConversationContextStateInput = {
+  where?: Prisma.ConversationWhereInput
+  data: Prisma.XOR<Prisma.ConversationUpdateWithoutConversationContextStateInput, Prisma.ConversationUncheckedUpdateWithoutConversationContextStateInput>
+}
+
+export type ConversationUpdateWithoutConversationContextStateInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isShared?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  shareToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  user?: Prisma.UserUpdateOneRequiredWithoutConversationsNestedInput
+  messages?: Prisma.MessageUpdateManyWithoutConversationNestedInput
+  attachments?: Prisma.AttachmentUpdateManyWithoutConversationNestedInput
+  conversationSettings?: Prisma.ConversationSettingsUpdateOneWithoutConversationNestedInput
+  cliConversationActivity?: Prisma.CliConversationActivityUpdateManyWithoutConversationNestedInput
+  dictationJobs?: Prisma.DictationUpdateManyWithoutConversationNestedInput
+  chessMatches?: Prisma.ChessMatchUpdateManyWithoutConversationNestedInput
+}
+
+export type ConversationUncheckedUpdateWithoutConversationContextStateInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  userKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isShared?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  shareToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  messages?: Prisma.MessageUncheckedUpdateManyWithoutConversationNestedInput
+  attachments?: Prisma.AttachmentUncheckedUpdateManyWithoutConversationNestedInput
+  conversationSettings?: Prisma.ConversationSettingsUncheckedUpdateOneWithoutConversationNestedInput
+  cliConversationActivity?: Prisma.CliConversationActivityUncheckedUpdateManyWithoutConversationNestedInput
+  dictationJobs?: Prisma.DictationUncheckedUpdateManyWithoutConversationNestedInput
+  chessMatches?: Prisma.ChessMatchUncheckedUpdateManyWithoutConversationNestedInput
+}
+
 export type ConversationCreateWithoutConversationSettingsInput = {
   id?: string
   userKeyId?: string | null
@@ -1089,98 +1181,6 @@ export type ConversationUncheckedUpdateWithoutDictationJobsInput = {
   conversationSettings?: Prisma.ConversationSettingsUncheckedUpdateOneWithoutConversationNestedInput
   conversationContextState?: Prisma.ConversationMemoryContextUncheckedUpdateOneWithoutConversationNestedInput
   cliConversationActivity?: Prisma.CliConversationActivityUncheckedUpdateManyWithoutConversationNestedInput
-  chessMatches?: Prisma.ChessMatchUncheckedUpdateManyWithoutConversationNestedInput
-}
-
-export type ConversationCreateWithoutConversationContextStateInput = {
-  id?: string
-  userKeyId?: string | null
-  title?: string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  branchId?: string | null
-  parentId?: string | null
-  isShared?: boolean
-  shareToken?: string | null
-  user: Prisma.UserCreateNestedOneWithoutConversationsInput
-  messages?: Prisma.MessageCreateNestedManyWithoutConversationInput
-  attachments?: Prisma.AttachmentCreateNestedManyWithoutConversationInput
-  conversationSettings?: Prisma.ConversationSettingsCreateNestedOneWithoutConversationInput
-  cliConversationActivity?: Prisma.CliConversationActivityCreateNestedManyWithoutConversationInput
-  dictationJobs?: Prisma.DictationCreateNestedManyWithoutConversationInput
-  chessMatches?: Prisma.ChessMatchCreateNestedManyWithoutConversationInput
-}
-
-export type ConversationUncheckedCreateWithoutConversationContextStateInput = {
-  id?: string
-  userId: string
-  userKeyId?: string | null
-  title?: string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  branchId?: string | null
-  parentId?: string | null
-  isShared?: boolean
-  shareToken?: string | null
-  messages?: Prisma.MessageUncheckedCreateNestedManyWithoutConversationInput
-  attachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutConversationInput
-  conversationSettings?: Prisma.ConversationSettingsUncheckedCreateNestedOneWithoutConversationInput
-  cliConversationActivity?: Prisma.CliConversationActivityUncheckedCreateNestedManyWithoutConversationInput
-  dictationJobs?: Prisma.DictationUncheckedCreateNestedManyWithoutConversationInput
-  chessMatches?: Prisma.ChessMatchUncheckedCreateNestedManyWithoutConversationInput
-}
-
-export type ConversationCreateOrConnectWithoutConversationContextStateInput = {
-  where: Prisma.ConversationWhereUniqueInput
-  create: Prisma.XOR<Prisma.ConversationCreateWithoutConversationContextStateInput, Prisma.ConversationUncheckedCreateWithoutConversationContextStateInput>
-}
-
-export type ConversationUpsertWithoutConversationContextStateInput = {
-  update: Prisma.XOR<Prisma.ConversationUpdateWithoutConversationContextStateInput, Prisma.ConversationUncheckedUpdateWithoutConversationContextStateInput>
-  create: Prisma.XOR<Prisma.ConversationCreateWithoutConversationContextStateInput, Prisma.ConversationUncheckedCreateWithoutConversationContextStateInput>
-  where?: Prisma.ConversationWhereInput
-}
-
-export type ConversationUpdateToOneWithWhereWithoutConversationContextStateInput = {
-  where?: Prisma.ConversationWhereInput
-  data: Prisma.XOR<Prisma.ConversationUpdateWithoutConversationContextStateInput, Prisma.ConversationUncheckedUpdateWithoutConversationContextStateInput>
-}
-
-export type ConversationUpdateWithoutConversationContextStateInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  userKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  parentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isShared?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  shareToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  user?: Prisma.UserUpdateOneRequiredWithoutConversationsNestedInput
-  messages?: Prisma.MessageUpdateManyWithoutConversationNestedInput
-  attachments?: Prisma.AttachmentUpdateManyWithoutConversationNestedInput
-  conversationSettings?: Prisma.ConversationSettingsUpdateOneWithoutConversationNestedInput
-  cliConversationActivity?: Prisma.CliConversationActivityUpdateManyWithoutConversationNestedInput
-  dictationJobs?: Prisma.DictationUpdateManyWithoutConversationNestedInput
-  chessMatches?: Prisma.ChessMatchUpdateManyWithoutConversationNestedInput
-}
-
-export type ConversationUncheckedUpdateWithoutConversationContextStateInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  userId?: Prisma.StringFieldUpdateOperationsInput | string
-  userKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  parentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isShared?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  shareToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  messages?: Prisma.MessageUncheckedUpdateManyWithoutConversationNestedInput
-  attachments?: Prisma.AttachmentUncheckedUpdateManyWithoutConversationNestedInput
-  conversationSettings?: Prisma.ConversationSettingsUncheckedUpdateOneWithoutConversationNestedInput
-  cliConversationActivity?: Prisma.CliConversationActivityUncheckedUpdateManyWithoutConversationNestedInput
-  dictationJobs?: Prisma.DictationUncheckedUpdateManyWithoutConversationNestedInput
   chessMatches?: Prisma.ChessMatchUncheckedUpdateManyWithoutConversationNestedInput
 }
 

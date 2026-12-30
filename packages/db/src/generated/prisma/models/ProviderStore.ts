@@ -14,7 +14,7 @@ import type * as Prisma from "../internal/prismaNamespace.ts"
 
 /**
  * Model ProviderStore
- * 
+ * remote (3rd party) provider store
  */
 export type ProviderStoreModel = runtime.Types.Result.DefaultSelection<Prisma.$ProviderStorePayload>
 
@@ -445,6 +445,11 @@ export type ProviderStoreUncheckedUpdateManyInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
+export type ProviderStoreScalarRelationFilter = {
+  is?: Prisma.ProviderStoreWhereInput
+  isNot?: Prisma.ProviderStoreWhereInput
+}
+
 export type ProviderStoreUserId_providerCompoundUniqueInput = {
   userId: string
   provider: $Enums.Provider
@@ -500,11 +505,6 @@ export type ProviderStoreMinOrderByAggregateInput = {
 export type ProviderStoreSumOrderByAggregateInput = {
   fileCount?: Prisma.SortOrder
   totalBytes?: Prisma.SortOrder
-}
-
-export type ProviderStoreScalarRelationFilter = {
-  is?: Prisma.ProviderStoreWhereInput
-  isNot?: Prisma.ProviderStoreWhereInput
 }
 
 export type ProviderStoreListRelationFilter = {
@@ -885,6 +885,9 @@ export type $ProviderStorePayload<ExtArgs extends runtime.Types.Extensions.Inter
     id: string
     userId: string
     provider: $Enums.Provider
+    /**
+     * The vector_store_id or collection_id
+     */
     storeRef: string
     storeName: string
     fileCount: number

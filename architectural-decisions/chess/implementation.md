@@ -18,8 +18,8 @@ here is applied or compiled.
   Resignation is unconditional: any side, on its own turn.
 - **Nothing a model thought or did on an earlier turn is sent back to it.** Not its reasoning, not
   its tool calls, not their results, not its rounds. Each turn carries only `startId`, `startFen`,
-  `currentFen`, the full `history`, `legalMoves` and `repetitions`. No engine evaluation reaches a
-  model, except through the hint tool when its player has been given it (§9). Rounds are carried back only inside the turn that made them, which is what lets one turn
+  `currentFen`, the full `history`, `legalMoves`, `repetitions` and the engine's standing of the
+  position (who is ahead and by how much). Rounds are carried back only inside the turn that made them, which is what lets one turn
   span several requests. A corrective retry is a new turn and starts as bare as any other, with one
   added line saying why the last attempt failed.
 - **A seat's code container may be reused across its turns** when it used programmatic tool
@@ -28,14 +28,28 @@ here is applied or compiled.
   Andrew's word for it is resourcefulness.
 - **A seat is a foreground lane,** modelled on the chat handlers and written in the linear style of
   `xai/responses-api-linear.ts`. Never on the summarizer arms.
-- **Each provider's workup is used in full:** its tools, its tool rounds, programmatic tool calling
-  where the model has it. A model may compute before it moves.
+- **Each provider's workup is used for computing:** its tool rounds, its code execution and
+  programmatic tool calling where the model has them. A model may compute before it moves.
+- **No web search and no web fetch at the board.** Andrew, 2026-12-29: "we should disallow
+  web_search and web_fetch while playing chess imo. that just opens the door to models possibly
+  trying to search for moves/paths/strategies". Every lane leaves those tools out, and any other
+  tool that reaches the open web. The function tools that read the owner's conversations and
+  documents (memory search, get-chunk, term origin, the user store) are left out too.
 - **A seat is its own class in its provider's chain,** surfaced by the provider's index the way
   `gemini/index.ts` routes.
 - **Effort is at least `high`,** `xhigh` where the model takes it, chosen per seat in the match
   settings and shown only for models that have the control.
 - **The owner's key only.** No fallback to the server's key.
-- **Seats are OpenAI and Anthropic models** for the first version.
+- **Every model is told who is ahead, on every turn.** Andrew, 2026-12-28: "I think relative
+  advantage should be synced live to the models on each move. that's how it is for humans while
+  playing chess. it seems fair to know the relative advantage (who's winning) on every move". The
+  turn carries the position's stored evaluation: the score, never the best move or the line. Those
+  two stay behind the hint tool. This replaces the earlier rule that no evaluation reaches a model.
+- **A seat is any provider's model.** Any model-provider pairing may sit either side. Corrected
+  2026-12-28: this line used to say seats were OpenAI and Anthropic models for the first version.
+  That was never decided; it was read into an example pairing Andrew gave. The OpenAI and Anthropic
+  classes in §3 and the two-way branch in §6 are examples of the pattern, which every provider's
+  chain follows.
 
 ## 1. Database
 
@@ -67,8 +81,9 @@ Rules the schema follows:
   `round` and a block's `ordinal`.
 - **`ply` on a turn is the position before the move,** ChessDown's `live.ply`.
 - **A retry is another attempt of the same turn,** not a new turn.
-- **Analysis is for the owner.** Nothing from `ChessPositionAnalysis` or `ChessEngineSearch`
-  reaches a model.
+- **A model sees the score of the position it is to move in, and nothing else of the analysis.**
+  The best move and the line of a `ChessPositionAnalysis` row reach a model only through the hint
+  tool. Nothing from `ChessEngineSearch` reaches a model.
 - **A block's `content` is read by its type.** THINKING and TEXT: the plain string, as in chat.
   ENCRYPTED_THINKING: the provider's opaque payload, stored and never drawn. FUNCTION_CALLED and
   FUNCTION_OUTPUT: a JSON-stringified object that always has `content: string` (the arguments, the
@@ -415,6 +430,8 @@ model plays, that it must end its turn with one `chess_submit_action` call, and 
 ```ts
 export interface ChessTurnContext {
   color: Color;
+  /** the sentence from `relativeAdvantage`: evaluation, depth, material and who is winning */
+  advantage: string;
   startId: number | null;
   startFen: string;
   currentFen: string;
@@ -438,6 +455,44 @@ public chessTurnContext(snapshot: GameSnapshot) {
 
 `color` is my one addition to the list agreed with Astra: it is in the FEN, but saying it plainly
 costs nothing. The halfmove clock is in the FEN too.
+
+`advantage` was added on 2026-12-28 (§0). It is read from the `EVALUATION` row that was stored
+when the last move was accepted, or at the start, so a turn needs no search of its own. A model is
+shown what a person sees on Andrew's own platform (ChessDown, `portfolio-2025/apps/chess-v2`),
+which has two separate numbers:
+
+- **The evaluation,** the engine's score. `evaluateSearch` in `utils/stockfish-analysis.ts` words
+  it as `+1.28 (White)`, `-0.65 (Black)`, `0.00` or `Black mates in 3`. The number is the engine's
+  centipawns divided by 100; the screen never names a unit.
+- **The material,** a point difference. `readBoard` in `utils/board.ts` adds up the pieces on the
+  board (pawn 1, knight 3, bishop 3, rook 5, queen 9, king 0), White's minus Black's, and the page
+  shows `+7` beside whoever is ahead, with the pieces each side has taken.
+
+Andrew's wording for a model, 2026-12-28: `+10.96 depth 12, White +7. White is winning.` The
+signed number is enough to say who is ahead (negative is Black), so the side is not repeated in
+brackets after it.
+
+Built: `relativeAdvantage(fen, row?)` in `apps/ws-server/src/chess-engine/index.ts` returns that
+sentence as `text`, with the numbers beside it (`scoreCp`, `advantage`, `scoreMate`, `depth`,
+`ahead`, `balance`). Both forms of the score are returned: `scoreCp` in centipawns as stored
+(`cp` is the engine's own notation, `score cp 58`), and `advantage`, which is `scoreCp` divided
+by 100 and rounded to the hundredth, the number the reference app's screen shows. `materialBalance(fen)` is the point difference by itself. Other cases it writes:
+
+| Position | Text |
+| --- | --- |
+| Black ahead | `-0.65 depth 12, Black +9. Black is winning.` |
+| Level | `0.00 depth 12, material even. The position is even.` |
+| A forced mate | `White mates in 3, depth 12, White +7. White is winning.` |
+| No evaluation stored | `White +7.` |
+
+The pieces each side has taken are not listed: a model has the FEN and the move list.
+
+Two more things the reference app shows a person:
+
+- **A hint is the best move, the line that follows it, and the depth,** shown apart from the
+  evaluation: `Hint · c5`, `Depth 12`, then `Ng6 b4 e6 e3 Be7 f4`. That is the hint tool's result.
+- **The evaluation's trend over the game,** as a line under the bar. Every ply's evaluation is
+  stored, so the same could ride with the move history. Not decided.
 
 The tool, beside the others in `models/tool-defs.ts`:
 
@@ -567,7 +622,7 @@ ChessDown writes the board's own result otherwise.
 
 Four, in the resolver.
 
-- **`chess_match_request`:** check both seats (provider is one of the two, the model belongs to
+- **`chess_match_request`:** check both seats (the provider is a roster provider, the model belongs to
   that provider, the effort is one the model takes), look up the owner's key for each provider with
   `handleApiKeyLookup`, answer with `chess_match_request_ack`, create the match row, send the first
   state frame and start the loop. A repeat of the same request for a match that is already running
@@ -583,7 +638,7 @@ to approve.
 
 ## 8. The page
 
-Its own route. Two seat pickers from the model registry, filtered to the two providers, each with
+Its own route. Two seat pickers from the model registry, across every provider, each with
 an effort control shown only when the model has one. A start number for the Chess960 position.
 Start and Stop.
 

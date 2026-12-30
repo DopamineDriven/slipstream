@@ -1,0 +1,46 @@
+enum ChessToolType {
+  SUBMIT_ACTION
+  INSPECT_POSITION
+  EXPLORE_LINE
+  HINT
+}
+
+
+model ChessTool {
+  id             String        @id @default(cuid(2))
+  toolUseId      String        @unique
+  type           ChessToolType
+  /// The turn the call was made in. Its player, colour and ply are read through it.
+  turnId         String
+  /// Active time from the start of the turn to this call.
+  elapsedMs      Float?
+
+  // SUBMIT_ACTION
+  /// As submitted: a UCI move, or the word resign.
+  move           String?
+
+  // INSPECT_POSITION
+  /// Which position was looked at: the one after so many moves.
+  ply            Int?
+
+  // EXPLORE_LINE
+  /// The moves tried, in order, joined with `::`.
+  lineUci        String?
+
+  // HINT
+  /// The depth asked for. Null when none was given and the player's hintDepth was used.
+  requestedDepth Int?
+  /// The exact analysis shown: the position's EVALUATION, or a HINT search at another depth.
+  analysisId     String?
+
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  toolUse  ChessToolUse           @relation("ChessToolToChessToolUse", fields: [toolUseId], references: [id], onDelete: Cascade)
+  turn     ChessTurn              @relation("ChessToolToChessTurn", fields: [turnId], references: [id], onDelete: Cascade)
+  analysis ChessPositionAnalysis? @relation("ChessToolHintAnalysis", fields: [analysisId], references: [id], onDelete: SetNull)
+
+  @@index([turnId, type])
+  @@index([type, createdAt])
+  @@index([analysisId])
+}

@@ -1,0 +1,65 @@
+enum UserStoreChunkState {
+  /// created, awaiting embedding
+  QUEUED
+  /// embedding request in-flight
+  EMBEDDING
+  /// successfully embedded, searchable
+  READY
+  /// failed, retry eligible
+  ERROR
+  /// reprocessing attempt in-flight
+  RETRYING
+  /// exceeded max retries, permanent failure
+  ABANDONED
+}
+
+model UserStoreDocChunk {
+  id                String                       @id @default(cuid(2))
+  docId             String
+  storeId           String
+  /// ${provenanceId}#${chunkIndex}
+  chunkProvenanceId String
+  provenanceId      String
+  attachmentId      String
+  conversationId    String
+  messageId         String
+  chunkIndex        Int
+  content           String                       @db.Text
+  /// sha256(content + offsets + schemaVersion)
+  contentHash       String
+  tokenCount        Int
+  /// character count start offset
+  startOffset       Int
+  /// character count end offset
+  endOffset         Int
+  /// only applicable for pdfs
+  pageStartOffset   Int?
+  /// only applicable for pdfs
+  pageEndOffset     Int?
+  /// `voyage-context-4` (if no media detected or a txt based file) | `voyage-multimodal-3.5` (for preservation of all media in embedded context)
+  embeddingModel    String                       @default("voyage-multimodal-3.5")
+  hasImages         Boolean
+  hasAnnots         Boolean
+  state             UserStoreChunkState          @default(QUEUED)
+  errorMessage      String?
+  retryCount        Int                          @default(0)
+  embedding         Unsupported("vector(1024)")?
+  contentTsv        Unsupported("tsvector")?
+  schemaVersion     UserStoreSchemaVersion       @default(v1_0)
+  deletedAt         DateTime?
+  createdAt         DateTime                     @default(now())
+  updatedAt         DateTime                     @updatedAt
+  doc               UserStoreDoc                 @relation(fields: [docId], references: [id], onDelete: Cascade)
+  toolResults       UserStoreToolResult[]        @relation("UserStoreToolResultToUserStoreDocChunk")
+
+  @@unique([docId, chunkIndex, schemaVersion])
+  @@index([docId])
+  @@index([attachmentId])
+  @@index([conversationId, messageId])
+  @@index([contentHash])
+  @@index([state])
+  @@index([docId, state])
+  @@index([embedding], map: "idx_user_store_doc_chunk_embedding_hnsw")
+  @@index([storeId], map: "idx_user_store_doc_chunk_store_active")
+  @@index([contentTsv], map: "idx_user_store_doc_chunk_content_tsv", type: Gin)
+}

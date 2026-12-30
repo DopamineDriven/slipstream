@@ -452,6 +452,11 @@ export type ConversationMemoryStoreUncheckedUpdateManyInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
+export type ConversationMemoryStoreScalarRelationFilter = {
+  is?: Prisma.ConversationMemoryStoreWhereInput
+  isNot?: Prisma.ConversationMemoryStoreWhereInput
+}
+
 export type ConversationMemoryStoreCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
@@ -508,26 +513,9 @@ export type ConversationMemoryStoreSumOrderByAggregateInput = {
   totalConversations?: Prisma.SortOrder
 }
 
-export type ConversationMemoryStoreScalarRelationFilter = {
-  is?: Prisma.ConversationMemoryStoreWhereInput
-  isNot?: Prisma.ConversationMemoryStoreWhereInput
-}
-
 export type ConversationMemoryStoreNullableScalarRelationFilter = {
   is?: Prisma.ConversationMemoryStoreWhereInput | null
   isNot?: Prisma.ConversationMemoryStoreWhereInput | null
-}
-
-export type BigIntFieldUpdateOperationsInput = {
-  set?: bigint | number
-  increment?: bigint | number
-  decrement?: bigint | number
-  multiply?: bigint | number
-  divide?: bigint | number
-}
-
-export type EnumMemorySchemaVersionFieldUpdateOperationsInput = {
-  set?: $Enums.MemorySchemaVersion
 }
 
 export type ConversationMemoryStoreCreateNestedOneWithoutContextsInput = {
@@ -542,6 +530,14 @@ export type ConversationMemoryStoreUpdateOneRequiredWithoutContextsNestedInput =
   upsert?: Prisma.ConversationMemoryStoreUpsertWithoutContextsInput
   connect?: Prisma.ConversationMemoryStoreWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.ConversationMemoryStoreUpdateToOneWithWhereWithoutContextsInput, Prisma.ConversationMemoryStoreUpdateWithoutContextsInput>, Prisma.ConversationMemoryStoreUncheckedUpdateWithoutContextsInput>
+}
+
+export type BigIntFieldUpdateOperationsInput = {
+  set?: bigint | number
+  increment?: bigint | number
+  decrement?: bigint | number
+  multiply?: bigint | number
+  divide?: bigint | number
 }
 
 export type ConversationMemoryStoreCreateNestedOneWithoutUserInput = {

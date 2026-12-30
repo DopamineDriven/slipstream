@@ -160,14 +160,25 @@ class ScriptGen extends Fs {
         `
     SELECT
       a.*,
-      row_to_json(img.*) AS "image",
-      row_to_json(audio.*) AS "audio",
-      row_to_json(doc.*) AS "document",
+      COALESCE(
+        (SELECT json_agg(
+           to_jsonb(ab) || jsonb_build_object(
+             'image', (SELECT to_jsonb(img) FROM "Image" img WHERE img."attBlockId" = ab."id"),
+             'video', (SELECT to_jsonb(vid) || jsonb_build_object(
+                 'poster', (SELECT to_jsonb(vp) FROM "Poster" vp WHERE vp."id" = vid."posterId"))
+               FROM "Video" vid WHERE vid."attBlockId" = ab."id"),
+             'audio', (SELECT to_jsonb(aud) || jsonb_build_object(
+                 'poster', (SELECT to_jsonb(ap) FROM "Poster" ap WHERE ap."id" = aud."posterId"))
+               FROM "Audio" aud WHERE aud."attBlockId" = ab."id"),
+             'document', (SELECT to_jsonb(doc) FROM "Document" doc WHERE doc."attBlockId" = ab."id")
+           )
+           ORDER BY ab."kind" ASC)
+         FROM "AttachmentBlock" ab
+         WHERE ab."attachmentId" = a."id"),
+        '[]'::json
+      ) AS "attBlocks",
       row_to_json(igo.*) AS "imageGenOutput"
     FROM "Attachment" a
-    LEFT JOIN "Image" img ON img."attachmentId" = a."id"
-    LEFT JOIN "Audio" audio ON audio."attachmentId" = a."id"
-    LEFT JOIN "Document" doc ON doc."attachmentId" = a."id"
     LEFT JOIN "ImageGenOutput"  igo ON igo."attachmentId" = a."id"
     WHERE a."messageId" = ANY($1::text[])
       AND (
@@ -243,8 +254,8 @@ class ScriptGen extends Fs {
         conversationSettings: null,
         messages
       } satisfies ConversationSingleton<true>;
-    } catch {
-      //
+    } catch (err) {
+      console.error(this.safeErrMsg(err));
     } finally {
       await client.end();
     }
@@ -429,8 +440,8 @@ class ScriptGen extends Fs {
                 } else {
                   pp = s[0];
                 }
-                if (t.assetType === "DOCUMENT" && t) {
-                  attObj.filename = `duration: ${pp.audio?.duration ? pp.audio?.duration / 1000 / 60 : 0} min`;
+                if (t.assetType === "DOCUMENT" && t && pp.filename) {
+                  attObj.filename = pp.filename;
                 } else {
                   attObj.filename = name;
                 }

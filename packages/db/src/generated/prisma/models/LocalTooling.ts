@@ -662,6 +662,11 @@ export type LocalToolingUncheckedUpdateManyInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
+export type LocalToolingScalarRelationFilter = {
+  is?: Prisma.LocalToolingWhereInput
+  isNot?: Prisma.LocalToolingWhereInput
+}
+
 export type LocalToolingCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   toolUseId?: Prisma.SortOrder
@@ -758,18 +763,9 @@ export type LocalToolingSumOrderByAggregateInput = {
   entryCount?: Prisma.SortOrder
 }
 
-export type LocalToolingScalarRelationFilter = {
-  is?: Prisma.LocalToolingWhereInput
-  isNot?: Prisma.LocalToolingWhereInput
-}
-
 export type LocalToolingNullableScalarRelationFilter = {
   is?: Prisma.LocalToolingWhereInput | null
   isNot?: Prisma.LocalToolingWhereInput | null
-}
-
-export type EnumLocalToolingTypeFieldUpdateOperationsInput = {
-  set?: $Enums.LocalToolingType
 }
 
 export type LocalToolingCreateNestedOneWithoutResultsInput = {
@@ -784,6 +780,10 @@ export type LocalToolingUpdateOneRequiredWithoutResultsNestedInput = {
   upsert?: Prisma.LocalToolingUpsertWithoutResultsInput
   connect?: Prisma.LocalToolingWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.LocalToolingUpdateToOneWithWhereWithoutResultsInput, Prisma.LocalToolingUpdateWithoutResultsInput>, Prisma.LocalToolingUncheckedUpdateWithoutResultsInput>
+}
+
+export type EnumLocalToolingTypeFieldUpdateOperationsInput = {
+  set?: $Enums.LocalToolingType
 }
 
 export type LocalToolingCreateNestedOneWithoutToolUseInput = {

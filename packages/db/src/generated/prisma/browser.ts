@@ -43,65 +43,80 @@ export type AudioRef = Prisma.AudioRefModel
  */
 export type Audio = Prisma.AudioModel
 /**
- * Model AudioGenJob
- * 
- */
-export type AudioGenJob = Prisma.AudioGenJobModel
-/**
  * Model AudioGenOutput
  * 
  */
 export type AudioGenOutput = Prisma.AudioGenOutputModel
 /**
- * Model ChessMatchContext
+ * Model AudioGenJob
  * 
  */
-export type ChessMatchContext = Prisma.ChessMatchContextModel
-/**
- * Model ChessMatch
- * 
- */
-export type ChessMatch = Prisma.ChessMatchModel
-/**
- * Model ChessEngineConfig
- * 
- */
-export type ChessEngineConfig = Prisma.ChessEngineConfigModel
-/**
- * Model ChessMatchPlayer
- * 
- */
-export type ChessMatchPlayer = Prisma.ChessMatchPlayerModel
-/**
- * Model ChessTurn
- * 
- */
-export type ChessTurn = Prisma.ChessTurnModel
-/**
- * Model ChessTurnAttempt
- * One user submission, one model attempt (possibly multiple rounds), or one engine search.
- */
-export type ChessTurnAttempt = Prisma.ChessTurnAttemptModel
-/**
- * Model ChessTurnRound
- * 
- */
-export type ChessTurnRound = Prisma.ChessTurnRoundModel
-/**
- * Model ChessTurnBlock
- * 
- */
-export type ChessTurnBlock = Prisma.ChessTurnBlockModel
+export type AudioGenJob = Prisma.AudioGenJobModel
 /**
  * Model ChessEngineSearch
  * 
  */
 export type ChessEngineSearch = Prisma.ChessEngineSearchModel
 /**
+ * Model ChessEngineConfig
+ * 
+ */
+export type ChessEngineConfig = Prisma.ChessEngineConfigModel
+/**
+ * Model ChessMatchContext
+ * 
+ */
+export type ChessMatchContext = Prisma.ChessMatchContextModel
+/**
+ * Model ChessMatchPlayer
+ * 
+ */
+export type ChessMatchPlayer = Prisma.ChessMatchPlayerModel
+/**
+ * Model ChessMatch
+ * 
+ */
+export type ChessMatch = Prisma.ChessMatchModel
+/**
+ * Model ChessPlayerCapabilities
+ * 
+ */
+export type ChessPlayerCapabilities = Prisma.ChessPlayerCapabilitiesModel
+/**
  * Model ChessPositionAnalysis
  * 
  */
 export type ChessPositionAnalysis = Prisma.ChessPositionAnalysisModel
+/**
+ * Model ChessToolUse
+ * 
+ */
+export type ChessToolUse = Prisma.ChessToolUseModel
+/**
+ * Model ChessTool
+ * 
+ */
+export type ChessTool = Prisma.ChessToolModel
+/**
+ * Model ChessTurnAttempt
+ * One user submission, one model attempt (possibly multiple rounds), or one engine search.
+ */
+export type ChessTurnAttempt = Prisma.ChessTurnAttemptModel
+/**
+ * Model ChessTurnBlock
+ * 
+ */
+export type ChessTurnBlock = Prisma.ChessTurnBlockModel
+/**
+ * Model ChessTurnRound
+ * 
+ */
+export type ChessTurnRound = Prisma.ChessTurnRoundModel
+/**
+ * Model ChessTurn
+ * 
+ */
+export type ChessTurn = Prisma.ChessTurnModel
 /**
  * Model CliConfig
  * 
@@ -112,6 +127,21 @@ export type CliConfig = Prisma.CliConfigModel
  * 
  */
 export type CliConversationActivity = Prisma.CliConversationActivityModel
+/**
+ * Model ConversationMemoryChunk
+ * 
+ */
+export type ConversationMemoryChunk = Prisma.ConversationMemoryChunkModel
+/**
+ * Model ConversationMemoryContext
+ * 
+ */
+export type ConversationMemoryContext = Prisma.ConversationMemoryContextModel
+/**
+ * Model ConversationMemoryStore
+ * 
+ */
+export type ConversationMemoryStore = Prisma.ConversationMemoryStoreModel
 /**
  * Model Conversation
  * 
@@ -138,20 +168,20 @@ export type DocumentRef = Prisma.DocumentRefModel
  */
 export type Document = Prisma.DocumentModel
 /**
- * Model HmemSearchTool
+ * Model HmemGetChunkTool
  * 
  */
-export type HmemSearchTool = Prisma.HmemSearchToolModel
+export type HmemGetChunkTool = Prisma.HmemGetChunkToolModel
 /**
  * Model HmemSearchToolResult
  * One distinct section a memory search returned.
  */
 export type HmemSearchToolResult = Prisma.HmemSearchToolResultModel
 /**
- * Model HmemGetChunkTool
+ * Model HmemSearchTool
  * 
  */
-export type HmemGetChunkTool = Prisma.HmemGetChunkToolModel
+export type HmemSearchTool = Prisma.HmemSearchToolModel
 /**
  * Model ImageRef
  * 
@@ -163,15 +193,15 @@ export type ImageRef = Prisma.ImageRefModel
  */
 export type Image = Prisma.ImageModel
 /**
- * Model ImageGenJob
- * 
- */
-export type ImageGenJob = Prisma.ImageGenJobModel
-/**
  * Model ImageGenOutput
  * 
  */
 export type ImageGenOutput = Prisma.ImageGenOutputModel
+/**
+ * Model ImageGenJob
+ * 
+ */
+export type ImageGenJob = Prisma.ImageGenJobModel
 /**
  * Model InlineImageGenOutput
  * 
@@ -183,33 +213,18 @@ export type InlineImageGenOutput = Prisma.InlineImageGenOutputModel
  */
 export type Keyframe = Prisma.KeyframeModel
 /**
- * Model LocalTooling
- * 
- */
-export type LocalTooling = Prisma.LocalToolingModel
-/**
  * Model LocalToolingResult
  * One repo_search match or one list_directory entry. A read_file call has none.
  */
 export type LocalToolingResult = Prisma.LocalToolingResultModel
 /**
- * Model ConversationMemoryStore
+ * Model LocalTooling
  * 
  */
-export type ConversationMemoryStore = Prisma.ConversationMemoryStoreModel
-/**
- * Model ConversationMemoryContext
- * 
- */
-export type ConversationMemoryContext = Prisma.ConversationMemoryContextModel
-/**
- * Model ConversationMemoryChunk
- * 
- */
-export type ConversationMemoryChunk = Prisma.ConversationMemoryChunkModel
+export type LocalTooling = Prisma.LocalToolingModel
 /**
  * Model MessageCitation
- * One place a chat answer cited a source, as the provider reported it.
+ * 
  */
 export type MessageCitation = Prisma.MessageCitationModel
 /**
@@ -233,20 +248,20 @@ export type Poster = Prisma.PosterModel
  */
 export type Profile = Prisma.ProfileModel
 /**
- * Model AttachmentProvider
- * 
- */
-export type AttachmentProvider = Prisma.AttachmentProviderModel
-/**
- * Model ProviderStore
- * 
- */
-export type ProviderStore = Prisma.ProviderStoreModel
-/**
  * Model ProviderStoreDocument
  * 
  */
 export type ProviderStoreDocument = Prisma.ProviderStoreDocumentModel
+/**
+ * Model ProviderStore
+ * remote (3rd party) provider store
+ */
+export type ProviderStore = Prisma.ProviderStoreModel
+/**
+ * Model AttachmentProvider
+ * 
+ */
+export type AttachmentProvider = Prisma.AttachmentProviderModel
 /**
  * Model User
  * 
@@ -258,15 +273,15 @@ export type User = Prisma.UserModel
  */
 export type Session = Prisma.SessionModel
 /**
- * Model TermOriginTool
- * 
- */
-export type TermOriginTool = Prisma.TermOriginToolModel
-/**
  * Model TermOriginToolResult
  * One message the term was found in, as `findTermOrigin` returns it, earliest first.
  */
 export type TermOriginToolResult = Prisma.TermOriginToolResultModel
+/**
+ * Model TermOriginTool
+ * 
+ */
+export type TermOriginTool = Prisma.TermOriginToolModel
 /**
  * Model ToolUse
  * 
@@ -288,16 +303,6 @@ export type UserKey = Prisma.UserKeyModel
  */
 export type Settings = Prisma.SettingsModel
 /**
- * Model UserStore
- * 
- */
-export type UserStore = Prisma.UserStoreModel
-/**
- * Model UserStoreDoc
- * 
- */
-export type UserStoreDoc = Prisma.UserStoreDocModel
-/**
  * Model UserStoreDocAnnot
  * 
  */
@@ -308,15 +313,25 @@ export type UserStoreDocAnnot = Prisma.UserStoreDocAnnotModel
  */
 export type UserStoreDocChunk = Prisma.UserStoreDocChunkModel
 /**
- * Model UserStoreTool
+ * Model UserStoreDoc
  * 
  */
-export type UserStoreTool = Prisma.UserStoreToolModel
+export type UserStoreDoc = Prisma.UserStoreDocModel
 /**
  * Model UserStoreToolResult
  * 
  */
 export type UserStoreToolResult = Prisma.UserStoreToolResultModel
+/**
+ * Model UserStoreTool
+ * 
+ */
+export type UserStoreTool = Prisma.UserStoreToolModel
+/**
+ * Model UserStore
+ * 
+ */
+export type UserStore = Prisma.UserStoreModel
 /**
  * Model Verification
  * 
@@ -338,12 +353,32 @@ export type VideoTrim = Prisma.VideoTrimModel
  */
 export type Video = Prisma.VideoModel
 /**
+ * Model VideoGenOutput
+ * 
+ */
+export type VideoGenOutput = Prisma.VideoGenOutputModel
+/**
  * Model VideoGenJob
  * 
  */
 export type VideoGenJob = Prisma.VideoGenJobModel
 /**
- * Model VideoGenOutput
+ * Model WebFetchToolResult
  * 
  */
-export type VideoGenOutput = Prisma.VideoGenOutputModel
+export type WebFetchToolResult = Prisma.WebFetchToolResultModel
+/**
+ * Model WebFetchTool
+ * 
+ */
+export type WebFetchTool = Prisma.WebFetchToolModel
+/**
+ * Model WebSearchToolResult
+ * 
+ */
+export type WebSearchToolResult = Prisma.WebSearchToolResultModel
+/**
+ * Model WebSearchTool
+ * 
+ */
+export type WebSearchTool = Prisma.WebSearchToolModel

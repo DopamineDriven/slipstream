@@ -1,0 +1,36 @@
+enum ChessBlockType {
+  ENCRYPTED_THINKING
+  THINKING
+  TEXT
+  FUNCTION_CALLED
+  FUNCTION_OUTPUT
+}
+
+model ChessTurnBlock {
+  id         String         @id @default(cuid(2))
+  attemptId  String
+  roundId    String
+  ordinal    Int
+  type       ChessBlockType
+  /// A plain string for THINKING, TEXT and ENCRYPTED_THINKING. For the two FUNCTION
+  /// types, a JSON-stringified object that always has `content: string`, plus fields
+  /// particular to the player's provider.
+  content    String
+  /// FUNCTION_CALLED and FUNCTION_OUTPUT only: the function's name, and the provider's
+  /// call id that pairs an output with its call.
+  name       String?
+  callId     String?
+  durationMs Float?
+  startedAt  DateTime?
+  endedAt    DateTime?
+  createdAt  DateTime       @default(now())
+  updatedAt  DateTime       @updatedAt
+
+  attempt   ChessTurnAttempt @relation("ChessTurnBlockToChessTurnAttempt", fields: [attemptId], references: [id], onDelete: Cascade)
+  turnRound ChessTurnRound   @relation("ChessTurnBlockToChessTurnRound", fields: [roundId], references: [id], onDelete: Cascade)
+  toolUses  ChessToolUse[]   @relation("ChessToolUseToChessTurnBlock")
+
+  @@unique([attemptId, ordinal])
+  @@index([roundId])
+  @@index([attemptId, callId])
+}

@@ -57,6 +57,7 @@ export type ChessMatchMinAggregateOutputType = {
   pausedAt: Date | null
   startedAt: Date | null
   endedAt: Date | null
+  wordingVersion: $Enums.ChessWordingVersion | null
   deletedAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -81,6 +82,7 @@ export type ChessMatchMaxAggregateOutputType = {
   pausedAt: Date | null
   startedAt: Date | null
   endedAt: Date | null
+  wordingVersion: $Enums.ChessWordingVersion | null
   deletedAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -105,6 +107,7 @@ export type ChessMatchCountAggregateOutputType = {
   pausedAt: number
   startedAt: number
   endedAt: number
+  wordingVersion: number
   deletedAt: number
   createdAt: number
   updatedAt: number
@@ -143,6 +146,7 @@ export type ChessMatchMinAggregateInputType = {
   pausedAt?: true
   startedAt?: true
   endedAt?: true
+  wordingVersion?: true
   deletedAt?: true
   createdAt?: true
   updatedAt?: true
@@ -167,6 +171,7 @@ export type ChessMatchMaxAggregateInputType = {
   pausedAt?: true
   startedAt?: true
   endedAt?: true
+  wordingVersion?: true
   deletedAt?: true
   createdAt?: true
   updatedAt?: true
@@ -191,6 +196,7 @@ export type ChessMatchCountAggregateInputType = {
   pausedAt?: true
   startedAt?: true
   endedAt?: true
+  wordingVersion?: true
   deletedAt?: true
   createdAt?: true
   updatedAt?: true
@@ -302,6 +308,7 @@ export type ChessMatchGroupByOutputType = {
   pausedAt: Date | null
   startedAt: Date | null
   endedAt: Date | null
+  wordingVersion: $Enums.ChessWordingVersion
   deletedAt: Date | null
   createdAt: Date
   updatedAt: Date
@@ -349,6 +356,7 @@ export type ChessMatchWhereInput = {
   pausedAt?: Prisma.DateTimeNullableFilter<"ChessMatch"> | Date | string | null
   startedAt?: Prisma.DateTimeNullableFilter<"ChessMatch"> | Date | string | null
   endedAt?: Prisma.DateTimeNullableFilter<"ChessMatch"> | Date | string | null
+  wordingVersion?: Prisma.EnumChessWordingVersionFilter<"ChessMatch"> | $Enums.ChessWordingVersion
   deletedAt?: Prisma.DateTimeNullableFilter<"ChessMatch"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"ChessMatch"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ChessMatch"> | Date | string
@@ -379,6 +387,7 @@ export type ChessMatchOrderByWithRelationInput = {
   pausedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   startedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   endedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  wordingVersion?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -414,6 +423,7 @@ export type ChessMatchWhereUniqueInput = Prisma.AtLeast<{
   pausedAt?: Prisma.DateTimeNullableFilter<"ChessMatch"> | Date | string | null
   startedAt?: Prisma.DateTimeNullableFilter<"ChessMatch"> | Date | string | null
   endedAt?: Prisma.DateTimeNullableFilter<"ChessMatch"> | Date | string | null
+  wordingVersion?: Prisma.EnumChessWordingVersionFilter<"ChessMatch"> | $Enums.ChessWordingVersion
   deletedAt?: Prisma.DateTimeNullableFilter<"ChessMatch"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"ChessMatch"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ChessMatch"> | Date | string
@@ -444,6 +454,7 @@ export type ChessMatchOrderByWithAggregationInput = {
   pausedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   startedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   endedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  wordingVersion?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -476,6 +487,7 @@ export type ChessMatchScalarWhereWithAggregatesInput = {
   pausedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"ChessMatch"> | Date | string | null
   startedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"ChessMatch"> | Date | string | null
   endedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"ChessMatch"> | Date | string | null
+  wordingVersion?: Prisma.EnumChessWordingVersionWithAggregatesFilter<"ChessMatch"> | $Enums.ChessWordingVersion
   deletedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"ChessMatch"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"ChessMatch"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"ChessMatch"> | Date | string
@@ -497,6 +509,7 @@ export type ChessMatchCreateInput = {
   pausedAt?: Date | string | null
   startedAt?: Date | string | null
   endedAt?: Date | string | null
+  wordingVersion?: $Enums.ChessWordingVersion
   deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -527,6 +540,7 @@ export type ChessMatchUncheckedCreateInput = {
   pausedAt?: Date | string | null
   startedAt?: Date | string | null
   endedAt?: Date | string | null
+  wordingVersion?: $Enums.ChessWordingVersion
   deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -551,6 +565,7 @@ export type ChessMatchUpdateInput = {
   pausedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  wordingVersion?: Prisma.EnumChessWordingVersionFieldUpdateOperationsInput | $Enums.ChessWordingVersion
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -581,6 +596,7 @@ export type ChessMatchUncheckedUpdateInput = {
   pausedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  wordingVersion?: Prisma.EnumChessWordingVersionFieldUpdateOperationsInput | $Enums.ChessWordingVersion
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -608,6 +624,7 @@ export type ChessMatchCreateManyInput = {
   pausedAt?: Date | string | null
   startedAt?: Date | string | null
   endedAt?: Date | string | null
+  wordingVersion?: $Enums.ChessWordingVersion
   deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -629,6 +646,7 @@ export type ChessMatchUpdateManyMutationInput = {
   pausedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  wordingVersion?: Prisma.EnumChessWordingVersionFieldUpdateOperationsInput | $Enums.ChessWordingVersion
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -653,6 +671,7 @@ export type ChessMatchUncheckedUpdateManyInput = {
   pausedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  wordingVersion?: Prisma.EnumChessWordingVersionFieldUpdateOperationsInput | $Enums.ChessWordingVersion
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -666,6 +685,11 @@ export type ChessMatchListRelationFilter = {
 
 export type ChessMatchOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type ChessMatchScalarRelationFilter = {
+  is?: Prisma.ChessMatchWhereInput
+  isNot?: Prisma.ChessMatchWhereInput
 }
 
 export type ChessMatchContextIdOrdinalCompoundUniqueInput = {
@@ -697,6 +721,7 @@ export type ChessMatchCountOrderByAggregateInput = {
   pausedAt?: Prisma.SortOrder
   startedAt?: Prisma.SortOrder
   endedAt?: Prisma.SortOrder
+  wordingVersion?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -727,6 +752,7 @@ export type ChessMatchMaxOrderByAggregateInput = {
   pausedAt?: Prisma.SortOrder
   startedAt?: Prisma.SortOrder
   endedAt?: Prisma.SortOrder
+  wordingVersion?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -751,6 +777,7 @@ export type ChessMatchMinOrderByAggregateInput = {
   pausedAt?: Prisma.SortOrder
   startedAt?: Prisma.SortOrder
   endedAt?: Prisma.SortOrder
+  wordingVersion?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -760,11 +787,6 @@ export type ChessMatchSumOrderByAggregateInput = {
   ordinal?: Prisma.SortOrder
   startId?: Prisma.SortOrder
   ply?: Prisma.SortOrder
-}
-
-export type ChessMatchScalarRelationFilter = {
-  is?: Prisma.ChessMatchWhereInput
-  isNot?: Prisma.ChessMatchWhereInput
 }
 
 export type ChessMatchCreateNestedManyWithoutContextInput = {
@@ -809,6 +831,20 @@ export type ChessMatchUncheckedUpdateManyWithoutContextNestedInput = {
   deleteMany?: Prisma.ChessMatchScalarWhereInput | Prisma.ChessMatchScalarWhereInput[]
 }
 
+export type ChessMatchCreateNestedOneWithoutPlayersInput = {
+  create?: Prisma.XOR<Prisma.ChessMatchCreateWithoutPlayersInput, Prisma.ChessMatchUncheckedCreateWithoutPlayersInput>
+  connectOrCreate?: Prisma.ChessMatchCreateOrConnectWithoutPlayersInput
+  connect?: Prisma.ChessMatchWhereUniqueInput
+}
+
+export type ChessMatchUpdateOneRequiredWithoutPlayersNestedInput = {
+  create?: Prisma.XOR<Prisma.ChessMatchCreateWithoutPlayersInput, Prisma.ChessMatchUncheckedCreateWithoutPlayersInput>
+  connectOrCreate?: Prisma.ChessMatchCreateOrConnectWithoutPlayersInput
+  upsert?: Prisma.ChessMatchUpsertWithoutPlayersInput
+  connect?: Prisma.ChessMatchWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ChessMatchUpdateToOneWithWhereWithoutPlayersInput, Prisma.ChessMatchUpdateWithoutPlayersInput>, Prisma.ChessMatchUncheckedUpdateWithoutPlayersInput>
+}
+
 export type EnumChessMatchStatusFieldUpdateOperationsInput = {
   set?: $Enums.ChessMatchStatus
 }
@@ -829,32 +865,8 @@ export type NullableEnumChessPausedReasonFieldUpdateOperationsInput = {
   set?: $Enums.ChessPausedReason | null
 }
 
-export type ChessMatchCreateNestedOneWithoutPlayersInput = {
-  create?: Prisma.XOR<Prisma.ChessMatchCreateWithoutPlayersInput, Prisma.ChessMatchUncheckedCreateWithoutPlayersInput>
-  connectOrCreate?: Prisma.ChessMatchCreateOrConnectWithoutPlayersInput
-  connect?: Prisma.ChessMatchWhereUniqueInput
-}
-
-export type ChessMatchUpdateOneRequiredWithoutPlayersNestedInput = {
-  create?: Prisma.XOR<Prisma.ChessMatchCreateWithoutPlayersInput, Prisma.ChessMatchUncheckedCreateWithoutPlayersInput>
-  connectOrCreate?: Prisma.ChessMatchCreateOrConnectWithoutPlayersInput
-  upsert?: Prisma.ChessMatchUpsertWithoutPlayersInput
-  connect?: Prisma.ChessMatchWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.ChessMatchUpdateToOneWithWhereWithoutPlayersInput, Prisma.ChessMatchUpdateWithoutPlayersInput>, Prisma.ChessMatchUncheckedUpdateWithoutPlayersInput>
-}
-
-export type ChessMatchCreateNestedOneWithoutTurnsInput = {
-  create?: Prisma.XOR<Prisma.ChessMatchCreateWithoutTurnsInput, Prisma.ChessMatchUncheckedCreateWithoutTurnsInput>
-  connectOrCreate?: Prisma.ChessMatchCreateOrConnectWithoutTurnsInput
-  connect?: Prisma.ChessMatchWhereUniqueInput
-}
-
-export type ChessMatchUpdateOneRequiredWithoutTurnsNestedInput = {
-  create?: Prisma.XOR<Prisma.ChessMatchCreateWithoutTurnsInput, Prisma.ChessMatchUncheckedCreateWithoutTurnsInput>
-  connectOrCreate?: Prisma.ChessMatchCreateOrConnectWithoutTurnsInput
-  upsert?: Prisma.ChessMatchUpsertWithoutTurnsInput
-  connect?: Prisma.ChessMatchWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.ChessMatchUpdateToOneWithWhereWithoutTurnsInput, Prisma.ChessMatchUpdateWithoutTurnsInput>, Prisma.ChessMatchUncheckedUpdateWithoutTurnsInput>
+export type EnumChessWordingVersionFieldUpdateOperationsInput = {
+  set?: $Enums.ChessWordingVersion
 }
 
 export type ChessMatchCreateNestedOneWithoutAnalysesInput = {
@@ -869,6 +881,20 @@ export type ChessMatchUpdateOneRequiredWithoutAnalysesNestedInput = {
   upsert?: Prisma.ChessMatchUpsertWithoutAnalysesInput
   connect?: Prisma.ChessMatchWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.ChessMatchUpdateToOneWithWhereWithoutAnalysesInput, Prisma.ChessMatchUpdateWithoutAnalysesInput>, Prisma.ChessMatchUncheckedUpdateWithoutAnalysesInput>
+}
+
+export type ChessMatchCreateNestedOneWithoutTurnsInput = {
+  create?: Prisma.XOR<Prisma.ChessMatchCreateWithoutTurnsInput, Prisma.ChessMatchUncheckedCreateWithoutTurnsInput>
+  connectOrCreate?: Prisma.ChessMatchCreateOrConnectWithoutTurnsInput
+  connect?: Prisma.ChessMatchWhereUniqueInput
+}
+
+export type ChessMatchUpdateOneRequiredWithoutTurnsNestedInput = {
+  create?: Prisma.XOR<Prisma.ChessMatchCreateWithoutTurnsInput, Prisma.ChessMatchUncheckedCreateWithoutTurnsInput>
+  connectOrCreate?: Prisma.ChessMatchCreateOrConnectWithoutTurnsInput
+  upsert?: Prisma.ChessMatchUpsertWithoutTurnsInput
+  connect?: Prisma.ChessMatchWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ChessMatchUpdateToOneWithWhereWithoutTurnsInput, Prisma.ChessMatchUpdateWithoutTurnsInput>, Prisma.ChessMatchUncheckedUpdateWithoutTurnsInput>
 }
 
 export type ChessMatchCreateNestedManyWithoutConversationInput = {
@@ -971,6 +997,7 @@ export type ChessMatchCreateWithoutContextInput = {
   pausedAt?: Date | string | null
   startedAt?: Date | string | null
   endedAt?: Date | string | null
+  wordingVersion?: $Enums.ChessWordingVersion
   deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -999,6 +1026,7 @@ export type ChessMatchUncheckedCreateWithoutContextInput = {
   pausedAt?: Date | string | null
   startedAt?: Date | string | null
   endedAt?: Date | string | null
+  wordingVersion?: $Enums.ChessWordingVersion
   deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1055,6 +1083,7 @@ export type ChessMatchScalarWhereInput = {
   pausedAt?: Prisma.DateTimeNullableFilter<"ChessMatch"> | Date | string | null
   startedAt?: Prisma.DateTimeNullableFilter<"ChessMatch"> | Date | string | null
   endedAt?: Prisma.DateTimeNullableFilter<"ChessMatch"> | Date | string | null
+  wordingVersion?: Prisma.EnumChessWordingVersionFilter<"ChessMatch"> | $Enums.ChessWordingVersion
   deletedAt?: Prisma.DateTimeNullableFilter<"ChessMatch"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"ChessMatch"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ChessMatch"> | Date | string
@@ -1076,6 +1105,7 @@ export type ChessMatchCreateWithoutPlayersInput = {
   pausedAt?: Date | string | null
   startedAt?: Date | string | null
   endedAt?: Date | string | null
+  wordingVersion?: $Enums.ChessWordingVersion
   deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1105,6 +1135,7 @@ export type ChessMatchUncheckedCreateWithoutPlayersInput = {
   pausedAt?: Date | string | null
   startedAt?: Date | string | null
   endedAt?: Date | string | null
+  wordingVersion?: $Enums.ChessWordingVersion
   deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1144,6 +1175,7 @@ export type ChessMatchUpdateWithoutPlayersInput = {
   pausedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  wordingVersion?: Prisma.EnumChessWordingVersionFieldUpdateOperationsInput | $Enums.ChessWordingVersion
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1173,130 +1205,11 @@ export type ChessMatchUncheckedUpdateWithoutPlayersInput = {
   pausedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  wordingVersion?: Prisma.EnumChessWordingVersionFieldUpdateOperationsInput | $Enums.ChessWordingVersion
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   turns?: Prisma.ChessTurnUncheckedUpdateManyWithoutMatchNestedInput
-  analyses?: Prisma.ChessPositionAnalysisUncheckedUpdateManyWithoutMatchNestedInput
-}
-
-export type ChessMatchCreateWithoutTurnsInput = {
-  id?: string
-  ordinal: number
-  status?: $Enums.ChessMatchStatus
-  composition: $Enums.ChessMatchComposition
-  startId: number
-  startFen: string
-  currentFen: string
-  ply?: number
-  ending?: $Enums.ChessEnding | null
-  winner?: $Enums.ChessColor | null
-  pgn?: string | null
-  pausedReason?: $Enums.ChessPausedReason | null
-  pausedAt?: Date | string | null
-  startedAt?: Date | string | null
-  endedAt?: Date | string | null
-  deletedAt?: Date | string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  user: Prisma.UserCreateNestedOneWithoutChessMatchesInput
-  context: Prisma.ChessMatchContextCreateNestedOneWithoutMatchesInput
-  conversation?: Prisma.ConversationCreateNestedOneWithoutChessMatchesInput
-  players?: Prisma.ChessMatchPlayerCreateNestedManyWithoutMatchInput
-  analyses?: Prisma.ChessPositionAnalysisCreateNestedManyWithoutMatchInput
-}
-
-export type ChessMatchUncheckedCreateWithoutTurnsInput = {
-  id?: string
-  userId: string
-  contextId: string
-  conversationId?: string | null
-  ordinal: number
-  status?: $Enums.ChessMatchStatus
-  composition: $Enums.ChessMatchComposition
-  startId: number
-  startFen: string
-  currentFen: string
-  ply?: number
-  ending?: $Enums.ChessEnding | null
-  winner?: $Enums.ChessColor | null
-  pgn?: string | null
-  pausedReason?: $Enums.ChessPausedReason | null
-  pausedAt?: Date | string | null
-  startedAt?: Date | string | null
-  endedAt?: Date | string | null
-  deletedAt?: Date | string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  players?: Prisma.ChessMatchPlayerUncheckedCreateNestedManyWithoutMatchInput
-  analyses?: Prisma.ChessPositionAnalysisUncheckedCreateNestedManyWithoutMatchInput
-}
-
-export type ChessMatchCreateOrConnectWithoutTurnsInput = {
-  where: Prisma.ChessMatchWhereUniqueInput
-  create: Prisma.XOR<Prisma.ChessMatchCreateWithoutTurnsInput, Prisma.ChessMatchUncheckedCreateWithoutTurnsInput>
-}
-
-export type ChessMatchUpsertWithoutTurnsInput = {
-  update: Prisma.XOR<Prisma.ChessMatchUpdateWithoutTurnsInput, Prisma.ChessMatchUncheckedUpdateWithoutTurnsInput>
-  create: Prisma.XOR<Prisma.ChessMatchCreateWithoutTurnsInput, Prisma.ChessMatchUncheckedCreateWithoutTurnsInput>
-  where?: Prisma.ChessMatchWhereInput
-}
-
-export type ChessMatchUpdateToOneWithWhereWithoutTurnsInput = {
-  where?: Prisma.ChessMatchWhereInput
-  data: Prisma.XOR<Prisma.ChessMatchUpdateWithoutTurnsInput, Prisma.ChessMatchUncheckedUpdateWithoutTurnsInput>
-}
-
-export type ChessMatchUpdateWithoutTurnsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
-  status?: Prisma.EnumChessMatchStatusFieldUpdateOperationsInput | $Enums.ChessMatchStatus
-  composition?: Prisma.EnumChessMatchCompositionFieldUpdateOperationsInput | $Enums.ChessMatchComposition
-  startId?: Prisma.IntFieldUpdateOperationsInput | number
-  startFen?: Prisma.StringFieldUpdateOperationsInput | string
-  currentFen?: Prisma.StringFieldUpdateOperationsInput | string
-  ply?: Prisma.IntFieldUpdateOperationsInput | number
-  ending?: Prisma.NullableEnumChessEndingFieldUpdateOperationsInput | $Enums.ChessEnding | null
-  winner?: Prisma.NullableEnumChessColorFieldUpdateOperationsInput | $Enums.ChessColor | null
-  pgn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  pausedReason?: Prisma.NullableEnumChessPausedReasonFieldUpdateOperationsInput | $Enums.ChessPausedReason | null
-  pausedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  user?: Prisma.UserUpdateOneRequiredWithoutChessMatchesNestedInput
-  context?: Prisma.ChessMatchContextUpdateOneRequiredWithoutMatchesNestedInput
-  conversation?: Prisma.ConversationUpdateOneWithoutChessMatchesNestedInput
-  players?: Prisma.ChessMatchPlayerUpdateManyWithoutMatchNestedInput
-  analyses?: Prisma.ChessPositionAnalysisUpdateManyWithoutMatchNestedInput
-}
-
-export type ChessMatchUncheckedUpdateWithoutTurnsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  userId?: Prisma.StringFieldUpdateOperationsInput | string
-  contextId?: Prisma.StringFieldUpdateOperationsInput | string
-  conversationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
-  status?: Prisma.EnumChessMatchStatusFieldUpdateOperationsInput | $Enums.ChessMatchStatus
-  composition?: Prisma.EnumChessMatchCompositionFieldUpdateOperationsInput | $Enums.ChessMatchComposition
-  startId?: Prisma.IntFieldUpdateOperationsInput | number
-  startFen?: Prisma.StringFieldUpdateOperationsInput | string
-  currentFen?: Prisma.StringFieldUpdateOperationsInput | string
-  ply?: Prisma.IntFieldUpdateOperationsInput | number
-  ending?: Prisma.NullableEnumChessEndingFieldUpdateOperationsInput | $Enums.ChessEnding | null
-  winner?: Prisma.NullableEnumChessColorFieldUpdateOperationsInput | $Enums.ChessColor | null
-  pgn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  pausedReason?: Prisma.NullableEnumChessPausedReasonFieldUpdateOperationsInput | $Enums.ChessPausedReason | null
-  pausedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  players?: Prisma.ChessMatchPlayerUncheckedUpdateManyWithoutMatchNestedInput
   analyses?: Prisma.ChessPositionAnalysisUncheckedUpdateManyWithoutMatchNestedInput
 }
 
@@ -1316,6 +1229,7 @@ export type ChessMatchCreateWithoutAnalysesInput = {
   pausedAt?: Date | string | null
   startedAt?: Date | string | null
   endedAt?: Date | string | null
+  wordingVersion?: $Enums.ChessWordingVersion
   deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1345,6 +1259,7 @@ export type ChessMatchUncheckedCreateWithoutAnalysesInput = {
   pausedAt?: Date | string | null
   startedAt?: Date | string | null
   endedAt?: Date | string | null
+  wordingVersion?: $Enums.ChessWordingVersion
   deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1384,6 +1299,7 @@ export type ChessMatchUpdateWithoutAnalysesInput = {
   pausedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  wordingVersion?: Prisma.EnumChessWordingVersionFieldUpdateOperationsInput | $Enums.ChessWordingVersion
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1413,11 +1329,136 @@ export type ChessMatchUncheckedUpdateWithoutAnalysesInput = {
   pausedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  wordingVersion?: Prisma.EnumChessWordingVersionFieldUpdateOperationsInput | $Enums.ChessWordingVersion
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   players?: Prisma.ChessMatchPlayerUncheckedUpdateManyWithoutMatchNestedInput
   turns?: Prisma.ChessTurnUncheckedUpdateManyWithoutMatchNestedInput
+}
+
+export type ChessMatchCreateWithoutTurnsInput = {
+  id?: string
+  ordinal: number
+  status?: $Enums.ChessMatchStatus
+  composition: $Enums.ChessMatchComposition
+  startId: number
+  startFen: string
+  currentFen: string
+  ply?: number
+  ending?: $Enums.ChessEnding | null
+  winner?: $Enums.ChessColor | null
+  pgn?: string | null
+  pausedReason?: $Enums.ChessPausedReason | null
+  pausedAt?: Date | string | null
+  startedAt?: Date | string | null
+  endedAt?: Date | string | null
+  wordingVersion?: $Enums.ChessWordingVersion
+  deletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutChessMatchesInput
+  context: Prisma.ChessMatchContextCreateNestedOneWithoutMatchesInput
+  conversation?: Prisma.ConversationCreateNestedOneWithoutChessMatchesInput
+  players?: Prisma.ChessMatchPlayerCreateNestedManyWithoutMatchInput
+  analyses?: Prisma.ChessPositionAnalysisCreateNestedManyWithoutMatchInput
+}
+
+export type ChessMatchUncheckedCreateWithoutTurnsInput = {
+  id?: string
+  userId: string
+  contextId: string
+  conversationId?: string | null
+  ordinal: number
+  status?: $Enums.ChessMatchStatus
+  composition: $Enums.ChessMatchComposition
+  startId: number
+  startFen: string
+  currentFen: string
+  ply?: number
+  ending?: $Enums.ChessEnding | null
+  winner?: $Enums.ChessColor | null
+  pgn?: string | null
+  pausedReason?: $Enums.ChessPausedReason | null
+  pausedAt?: Date | string | null
+  startedAt?: Date | string | null
+  endedAt?: Date | string | null
+  wordingVersion?: $Enums.ChessWordingVersion
+  deletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  players?: Prisma.ChessMatchPlayerUncheckedCreateNestedManyWithoutMatchInput
+  analyses?: Prisma.ChessPositionAnalysisUncheckedCreateNestedManyWithoutMatchInput
+}
+
+export type ChessMatchCreateOrConnectWithoutTurnsInput = {
+  where: Prisma.ChessMatchWhereUniqueInput
+  create: Prisma.XOR<Prisma.ChessMatchCreateWithoutTurnsInput, Prisma.ChessMatchUncheckedCreateWithoutTurnsInput>
+}
+
+export type ChessMatchUpsertWithoutTurnsInput = {
+  update: Prisma.XOR<Prisma.ChessMatchUpdateWithoutTurnsInput, Prisma.ChessMatchUncheckedUpdateWithoutTurnsInput>
+  create: Prisma.XOR<Prisma.ChessMatchCreateWithoutTurnsInput, Prisma.ChessMatchUncheckedCreateWithoutTurnsInput>
+  where?: Prisma.ChessMatchWhereInput
+}
+
+export type ChessMatchUpdateToOneWithWhereWithoutTurnsInput = {
+  where?: Prisma.ChessMatchWhereInput
+  data: Prisma.XOR<Prisma.ChessMatchUpdateWithoutTurnsInput, Prisma.ChessMatchUncheckedUpdateWithoutTurnsInput>
+}
+
+export type ChessMatchUpdateWithoutTurnsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumChessMatchStatusFieldUpdateOperationsInput | $Enums.ChessMatchStatus
+  composition?: Prisma.EnumChessMatchCompositionFieldUpdateOperationsInput | $Enums.ChessMatchComposition
+  startId?: Prisma.IntFieldUpdateOperationsInput | number
+  startFen?: Prisma.StringFieldUpdateOperationsInput | string
+  currentFen?: Prisma.StringFieldUpdateOperationsInput | string
+  ply?: Prisma.IntFieldUpdateOperationsInput | number
+  ending?: Prisma.NullableEnumChessEndingFieldUpdateOperationsInput | $Enums.ChessEnding | null
+  winner?: Prisma.NullableEnumChessColorFieldUpdateOperationsInput | $Enums.ChessColor | null
+  pgn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pausedReason?: Prisma.NullableEnumChessPausedReasonFieldUpdateOperationsInput | $Enums.ChessPausedReason | null
+  pausedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  wordingVersion?: Prisma.EnumChessWordingVersionFieldUpdateOperationsInput | $Enums.ChessWordingVersion
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutChessMatchesNestedInput
+  context?: Prisma.ChessMatchContextUpdateOneRequiredWithoutMatchesNestedInput
+  conversation?: Prisma.ConversationUpdateOneWithoutChessMatchesNestedInput
+  players?: Prisma.ChessMatchPlayerUpdateManyWithoutMatchNestedInput
+  analyses?: Prisma.ChessPositionAnalysisUpdateManyWithoutMatchNestedInput
+}
+
+export type ChessMatchUncheckedUpdateWithoutTurnsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  contextId?: Prisma.StringFieldUpdateOperationsInput | string
+  conversationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumChessMatchStatusFieldUpdateOperationsInput | $Enums.ChessMatchStatus
+  composition?: Prisma.EnumChessMatchCompositionFieldUpdateOperationsInput | $Enums.ChessMatchComposition
+  startId?: Prisma.IntFieldUpdateOperationsInput | number
+  startFen?: Prisma.StringFieldUpdateOperationsInput | string
+  currentFen?: Prisma.StringFieldUpdateOperationsInput | string
+  ply?: Prisma.IntFieldUpdateOperationsInput | number
+  ending?: Prisma.NullableEnumChessEndingFieldUpdateOperationsInput | $Enums.ChessEnding | null
+  winner?: Prisma.NullableEnumChessColorFieldUpdateOperationsInput | $Enums.ChessColor | null
+  pgn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pausedReason?: Prisma.NullableEnumChessPausedReasonFieldUpdateOperationsInput | $Enums.ChessPausedReason | null
+  pausedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  wordingVersion?: Prisma.EnumChessWordingVersionFieldUpdateOperationsInput | $Enums.ChessWordingVersion
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  players?: Prisma.ChessMatchPlayerUncheckedUpdateManyWithoutMatchNestedInput
+  analyses?: Prisma.ChessPositionAnalysisUncheckedUpdateManyWithoutMatchNestedInput
 }
 
 export type ChessMatchCreateWithoutConversationInput = {
@@ -1436,6 +1477,7 @@ export type ChessMatchCreateWithoutConversationInput = {
   pausedAt?: Date | string | null
   startedAt?: Date | string | null
   endedAt?: Date | string | null
+  wordingVersion?: $Enums.ChessWordingVersion
   deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1464,6 +1506,7 @@ export type ChessMatchUncheckedCreateWithoutConversationInput = {
   pausedAt?: Date | string | null
   startedAt?: Date | string | null
   endedAt?: Date | string | null
+  wordingVersion?: $Enums.ChessWordingVersion
   deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1514,6 +1557,7 @@ export type ChessMatchCreateWithoutUserInput = {
   pausedAt?: Date | string | null
   startedAt?: Date | string | null
   endedAt?: Date | string | null
+  wordingVersion?: $Enums.ChessWordingVersion
   deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1542,6 +1586,7 @@ export type ChessMatchUncheckedCreateWithoutUserInput = {
   pausedAt?: Date | string | null
   startedAt?: Date | string | null
   endedAt?: Date | string | null
+  wordingVersion?: $Enums.ChessWordingVersion
   deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1594,6 +1639,7 @@ export type ChessMatchCreateManyContextInput = {
   pausedAt?: Date | string | null
   startedAt?: Date | string | null
   endedAt?: Date | string | null
+  wordingVersion?: $Enums.ChessWordingVersion
   deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1615,6 +1661,7 @@ export type ChessMatchUpdateWithoutContextInput = {
   pausedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  wordingVersion?: Prisma.EnumChessWordingVersionFieldUpdateOperationsInput | $Enums.ChessWordingVersion
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1643,6 +1690,7 @@ export type ChessMatchUncheckedUpdateWithoutContextInput = {
   pausedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  wordingVersion?: Prisma.EnumChessWordingVersionFieldUpdateOperationsInput | $Enums.ChessWordingVersion
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1669,6 +1717,7 @@ export type ChessMatchUncheckedUpdateManyWithoutContextInput = {
   pausedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  wordingVersion?: Prisma.EnumChessWordingVersionFieldUpdateOperationsInput | $Enums.ChessWordingVersion
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1692,6 +1741,7 @@ export type ChessMatchCreateManyConversationInput = {
   pausedAt?: Date | string | null
   startedAt?: Date | string | null
   endedAt?: Date | string | null
+  wordingVersion?: $Enums.ChessWordingVersion
   deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1713,6 +1763,7 @@ export type ChessMatchUpdateWithoutConversationInput = {
   pausedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  wordingVersion?: Prisma.EnumChessWordingVersionFieldUpdateOperationsInput | $Enums.ChessWordingVersion
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1741,6 +1792,7 @@ export type ChessMatchUncheckedUpdateWithoutConversationInput = {
   pausedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  wordingVersion?: Prisma.EnumChessWordingVersionFieldUpdateOperationsInput | $Enums.ChessWordingVersion
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1767,6 +1819,7 @@ export type ChessMatchUncheckedUpdateManyWithoutConversationInput = {
   pausedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  wordingVersion?: Prisma.EnumChessWordingVersionFieldUpdateOperationsInput | $Enums.ChessWordingVersion
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1790,6 +1843,7 @@ export type ChessMatchCreateManyUserInput = {
   pausedAt?: Date | string | null
   startedAt?: Date | string | null
   endedAt?: Date | string | null
+  wordingVersion?: $Enums.ChessWordingVersion
   deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1811,6 +1865,7 @@ export type ChessMatchUpdateWithoutUserInput = {
   pausedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  wordingVersion?: Prisma.EnumChessWordingVersionFieldUpdateOperationsInput | $Enums.ChessWordingVersion
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1839,6 +1894,7 @@ export type ChessMatchUncheckedUpdateWithoutUserInput = {
   pausedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  wordingVersion?: Prisma.EnumChessWordingVersionFieldUpdateOperationsInput | $Enums.ChessWordingVersion
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1865,6 +1921,7 @@ export type ChessMatchUncheckedUpdateManyWithoutUserInput = {
   pausedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  wordingVersion?: Prisma.EnumChessWordingVersionFieldUpdateOperationsInput | $Enums.ChessWordingVersion
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1938,6 +1995,7 @@ export type ChessMatchSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   pausedAt?: boolean
   startedAt?: boolean
   endedAt?: boolean
+  wordingVersion?: boolean
   deletedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -1969,6 +2027,7 @@ export type ChessMatchSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   pausedAt?: boolean
   startedAt?: boolean
   endedAt?: boolean
+  wordingVersion?: boolean
   deletedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -1996,6 +2055,7 @@ export type ChessMatchSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   pausedAt?: boolean
   startedAt?: boolean
   endedAt?: boolean
+  wordingVersion?: boolean
   deletedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -2023,12 +2083,13 @@ export type ChessMatchSelectScalar = {
   pausedAt?: boolean
   startedAt?: boolean
   endedAt?: boolean
+  wordingVersion?: boolean
   deletedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type ChessMatchOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "contextId" | "conversationId" | "ordinal" | "status" | "composition" | "startId" | "startFen" | "currentFen" | "ply" | "ending" | "winner" | "pgn" | "pausedReason" | "pausedAt" | "startedAt" | "endedAt" | "deletedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["chessMatch"]>
+export type ChessMatchOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "contextId" | "conversationId" | "ordinal" | "status" | "composition" | "startId" | "startFen" | "currentFen" | "ply" | "ending" | "winner" | "pgn" | "pausedReason" | "pausedAt" | "startedAt" | "endedAt" | "wordingVersion" | "deletedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["chessMatch"]>
 export type ChessMatchInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   context?: boolean | Prisma.ChessMatchContextDefaultArgs<ExtArgs>
@@ -2081,6 +2142,7 @@ export type $ChessMatchPayload<ExtArgs extends runtime.Types.Extensions.Internal
     pausedAt: Date | null
     startedAt: Date | null
     endedAt: Date | null
+    wordingVersion: $Enums.ChessWordingVersion
     /**
      * Soft delete. The row, its ordinal and the owner's matchCount all stay.
      */
@@ -2534,6 +2596,7 @@ export interface ChessMatchFieldRefs {
   readonly pausedAt: Prisma.FieldRef<"ChessMatch", 'DateTime'>
   readonly startedAt: Prisma.FieldRef<"ChessMatch", 'DateTime'>
   readonly endedAt: Prisma.FieldRef<"ChessMatch", 'DateTime'>
+  readonly wordingVersion: Prisma.FieldRef<"ChessMatch", 'ChessWordingVersion'>
   readonly deletedAt: Prisma.FieldRef<"ChessMatch", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"ChessMatch", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"ChessMatch", 'DateTime'>

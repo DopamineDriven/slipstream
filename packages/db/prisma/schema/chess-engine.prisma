@@ -1,0 +1,29 @@
+enum ChessEngine {
+  STOCKFISH
+}
+
+model ChessEngineConfig {
+  id            String                  @id @default(cuid(2))
+  engine        ChessEngine
+  engineVersion String
+  threads       Int
+  hashMb        Int
+  multiPv       Int                     @default(1)
+  uciChess960   Boolean                 @default(true)
+  uciShowWdl    Boolean                 @default(false)
+  syzygyEnabled Boolean                 @default(false)
+  /// Use either a skill level (including 0) or a target Elo. Leave both null for
+  /// full strength. Set UCI_LimitStrength from uciElo != null on worker reuse.
+  skillLevel    Int?
+  uciElo        Int?
+  maxDepth      Int?
+  maxNodes      BigInt?
+  /// Requested budget in fractional milliseconds before UCI serialization.
+  moveTimeMs    Float?
+  createdAt     DateTime                @default(now())
+  players       ChessMatchPlayer[]      @relation("ChessPlayerEngineConfig")
+  searches      ChessEngineSearch[]     @relation("ChessSearchEngineConfig")
+  analyses      ChessPositionAnalysis[] @relation("ChessAnalysisEngineConfig")
+
+  @@index([engine, engineVersion])
+}

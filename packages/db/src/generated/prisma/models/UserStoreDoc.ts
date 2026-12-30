@@ -922,14 +922,9 @@ export type UserStoreDocNullableScalarRelationFilter = {
   isNot?: Prisma.UserStoreDocWhereInput | null
 }
 
-export type UserStoreDocListRelationFilter = {
-  every?: Prisma.UserStoreDocWhereInput
-  some?: Prisma.UserStoreDocWhereInput
-  none?: Prisma.UserStoreDocWhereInput
-}
-
-export type UserStoreDocOrderByRelationAggregateInput = {
-  _count?: Prisma.SortOrder
+export type UserStoreDocScalarRelationFilter = {
+  is?: Prisma.UserStoreDocWhereInput
+  isNot?: Prisma.UserStoreDocWhereInput
 }
 
 export type UserStoreDocCountOrderByAggregateInput = {
@@ -1063,9 +1058,14 @@ export type UserStoreDocSumOrderByAggregateInput = {
   tokenCount?: Prisma.SortOrder
 }
 
-export type UserStoreDocScalarRelationFilter = {
-  is?: Prisma.UserStoreDocWhereInput
-  isNot?: Prisma.UserStoreDocWhereInput
+export type UserStoreDocListRelationFilter = {
+  every?: Prisma.UserStoreDocWhereInput
+  some?: Prisma.UserStoreDocWhereInput
+  none?: Prisma.UserStoreDocWhereInput
+}
+
+export type UserStoreDocOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
 }
 
 export type UserStoreDocCreateNestedOneWithoutAttachmentInput = {
@@ -1098,60 +1098,6 @@ export type UserStoreDocUncheckedUpdateOneWithoutAttachmentNestedInput = {
   delete?: Prisma.UserStoreDocWhereInput | boolean
   connect?: Prisma.UserStoreDocWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserStoreDocUpdateToOneWithWhereWithoutAttachmentInput, Prisma.UserStoreDocUpdateWithoutAttachmentInput>, Prisma.UserStoreDocUncheckedUpdateWithoutAttachmentInput>
-}
-
-export type UserStoreDocCreateNestedManyWithoutStoreInput = {
-  create?: Prisma.XOR<Prisma.UserStoreDocCreateWithoutStoreInput, Prisma.UserStoreDocUncheckedCreateWithoutStoreInput> | Prisma.UserStoreDocCreateWithoutStoreInput[] | Prisma.UserStoreDocUncheckedCreateWithoutStoreInput[]
-  connectOrCreate?: Prisma.UserStoreDocCreateOrConnectWithoutStoreInput | Prisma.UserStoreDocCreateOrConnectWithoutStoreInput[]
-  createMany?: Prisma.UserStoreDocCreateManyStoreInputEnvelope
-  connect?: Prisma.UserStoreDocWhereUniqueInput | Prisma.UserStoreDocWhereUniqueInput[]
-}
-
-export type UserStoreDocUncheckedCreateNestedManyWithoutStoreInput = {
-  create?: Prisma.XOR<Prisma.UserStoreDocCreateWithoutStoreInput, Prisma.UserStoreDocUncheckedCreateWithoutStoreInput> | Prisma.UserStoreDocCreateWithoutStoreInput[] | Prisma.UserStoreDocUncheckedCreateWithoutStoreInput[]
-  connectOrCreate?: Prisma.UserStoreDocCreateOrConnectWithoutStoreInput | Prisma.UserStoreDocCreateOrConnectWithoutStoreInput[]
-  createMany?: Prisma.UserStoreDocCreateManyStoreInputEnvelope
-  connect?: Prisma.UserStoreDocWhereUniqueInput | Prisma.UserStoreDocWhereUniqueInput[]
-}
-
-export type UserStoreDocUpdateManyWithoutStoreNestedInput = {
-  create?: Prisma.XOR<Prisma.UserStoreDocCreateWithoutStoreInput, Prisma.UserStoreDocUncheckedCreateWithoutStoreInput> | Prisma.UserStoreDocCreateWithoutStoreInput[] | Prisma.UserStoreDocUncheckedCreateWithoutStoreInput[]
-  connectOrCreate?: Prisma.UserStoreDocCreateOrConnectWithoutStoreInput | Prisma.UserStoreDocCreateOrConnectWithoutStoreInput[]
-  upsert?: Prisma.UserStoreDocUpsertWithWhereUniqueWithoutStoreInput | Prisma.UserStoreDocUpsertWithWhereUniqueWithoutStoreInput[]
-  createMany?: Prisma.UserStoreDocCreateManyStoreInputEnvelope
-  set?: Prisma.UserStoreDocWhereUniqueInput | Prisma.UserStoreDocWhereUniqueInput[]
-  disconnect?: Prisma.UserStoreDocWhereUniqueInput | Prisma.UserStoreDocWhereUniqueInput[]
-  delete?: Prisma.UserStoreDocWhereUniqueInput | Prisma.UserStoreDocWhereUniqueInput[]
-  connect?: Prisma.UserStoreDocWhereUniqueInput | Prisma.UserStoreDocWhereUniqueInput[]
-  update?: Prisma.UserStoreDocUpdateWithWhereUniqueWithoutStoreInput | Prisma.UserStoreDocUpdateWithWhereUniqueWithoutStoreInput[]
-  updateMany?: Prisma.UserStoreDocUpdateManyWithWhereWithoutStoreInput | Prisma.UserStoreDocUpdateManyWithWhereWithoutStoreInput[]
-  deleteMany?: Prisma.UserStoreDocScalarWhereInput | Prisma.UserStoreDocScalarWhereInput[]
-}
-
-export type UserStoreDocUncheckedUpdateManyWithoutStoreNestedInput = {
-  create?: Prisma.XOR<Prisma.UserStoreDocCreateWithoutStoreInput, Prisma.UserStoreDocUncheckedCreateWithoutStoreInput> | Prisma.UserStoreDocCreateWithoutStoreInput[] | Prisma.UserStoreDocUncheckedCreateWithoutStoreInput[]
-  connectOrCreate?: Prisma.UserStoreDocCreateOrConnectWithoutStoreInput | Prisma.UserStoreDocCreateOrConnectWithoutStoreInput[]
-  upsert?: Prisma.UserStoreDocUpsertWithWhereUniqueWithoutStoreInput | Prisma.UserStoreDocUpsertWithWhereUniqueWithoutStoreInput[]
-  createMany?: Prisma.UserStoreDocCreateManyStoreInputEnvelope
-  set?: Prisma.UserStoreDocWhereUniqueInput | Prisma.UserStoreDocWhereUniqueInput[]
-  disconnect?: Prisma.UserStoreDocWhereUniqueInput | Prisma.UserStoreDocWhereUniqueInput[]
-  delete?: Prisma.UserStoreDocWhereUniqueInput | Prisma.UserStoreDocWhereUniqueInput[]
-  connect?: Prisma.UserStoreDocWhereUniqueInput | Prisma.UserStoreDocWhereUniqueInput[]
-  update?: Prisma.UserStoreDocUpdateWithWhereUniqueWithoutStoreInput | Prisma.UserStoreDocUpdateWithWhereUniqueWithoutStoreInput[]
-  updateMany?: Prisma.UserStoreDocUpdateManyWithWhereWithoutStoreInput | Prisma.UserStoreDocUpdateManyWithWhereWithoutStoreInput[]
-  deleteMany?: Prisma.UserStoreDocScalarWhereInput | Prisma.UserStoreDocScalarWhereInput[]
-}
-
-export type NullableEnumVisualMediaSourceFieldUpdateOperationsInput = {
-  set?: $Enums.VisualMediaSource | null
-}
-
-export type NullableEnumVisualMediaContentFieldUpdateOperationsInput = {
-  set?: $Enums.VisualMediaContent | null
-}
-
-export type EnumUserStoreDocStateFieldUpdateOperationsInput = {
-  set?: $Enums.UserStoreDocState
 }
 
 export type UserStoreDocCreateNestedOneWithoutAnnotsInput = {
@@ -1196,6 +1142,60 @@ export type UserStoreDocUpdateOneRequiredWithoutChunksNestedInput = {
   upsert?: Prisma.UserStoreDocUpsertWithoutChunksInput
   connect?: Prisma.UserStoreDocWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserStoreDocUpdateToOneWithWhereWithoutChunksInput, Prisma.UserStoreDocUpdateWithoutChunksInput>, Prisma.UserStoreDocUncheckedUpdateWithoutChunksInput>
+}
+
+export type NullableEnumVisualMediaSourceFieldUpdateOperationsInput = {
+  set?: $Enums.VisualMediaSource | null
+}
+
+export type NullableEnumVisualMediaContentFieldUpdateOperationsInput = {
+  set?: $Enums.VisualMediaContent | null
+}
+
+export type EnumUserStoreDocStateFieldUpdateOperationsInput = {
+  set?: $Enums.UserStoreDocState
+}
+
+export type UserStoreDocCreateNestedManyWithoutStoreInput = {
+  create?: Prisma.XOR<Prisma.UserStoreDocCreateWithoutStoreInput, Prisma.UserStoreDocUncheckedCreateWithoutStoreInput> | Prisma.UserStoreDocCreateWithoutStoreInput[] | Prisma.UserStoreDocUncheckedCreateWithoutStoreInput[]
+  connectOrCreate?: Prisma.UserStoreDocCreateOrConnectWithoutStoreInput | Prisma.UserStoreDocCreateOrConnectWithoutStoreInput[]
+  createMany?: Prisma.UserStoreDocCreateManyStoreInputEnvelope
+  connect?: Prisma.UserStoreDocWhereUniqueInput | Prisma.UserStoreDocWhereUniqueInput[]
+}
+
+export type UserStoreDocUncheckedCreateNestedManyWithoutStoreInput = {
+  create?: Prisma.XOR<Prisma.UserStoreDocCreateWithoutStoreInput, Prisma.UserStoreDocUncheckedCreateWithoutStoreInput> | Prisma.UserStoreDocCreateWithoutStoreInput[] | Prisma.UserStoreDocUncheckedCreateWithoutStoreInput[]
+  connectOrCreate?: Prisma.UserStoreDocCreateOrConnectWithoutStoreInput | Prisma.UserStoreDocCreateOrConnectWithoutStoreInput[]
+  createMany?: Prisma.UserStoreDocCreateManyStoreInputEnvelope
+  connect?: Prisma.UserStoreDocWhereUniqueInput | Prisma.UserStoreDocWhereUniqueInput[]
+}
+
+export type UserStoreDocUpdateManyWithoutStoreNestedInput = {
+  create?: Prisma.XOR<Prisma.UserStoreDocCreateWithoutStoreInput, Prisma.UserStoreDocUncheckedCreateWithoutStoreInput> | Prisma.UserStoreDocCreateWithoutStoreInput[] | Prisma.UserStoreDocUncheckedCreateWithoutStoreInput[]
+  connectOrCreate?: Prisma.UserStoreDocCreateOrConnectWithoutStoreInput | Prisma.UserStoreDocCreateOrConnectWithoutStoreInput[]
+  upsert?: Prisma.UserStoreDocUpsertWithWhereUniqueWithoutStoreInput | Prisma.UserStoreDocUpsertWithWhereUniqueWithoutStoreInput[]
+  createMany?: Prisma.UserStoreDocCreateManyStoreInputEnvelope
+  set?: Prisma.UserStoreDocWhereUniqueInput | Prisma.UserStoreDocWhereUniqueInput[]
+  disconnect?: Prisma.UserStoreDocWhereUniqueInput | Prisma.UserStoreDocWhereUniqueInput[]
+  delete?: Prisma.UserStoreDocWhereUniqueInput | Prisma.UserStoreDocWhereUniqueInput[]
+  connect?: Prisma.UserStoreDocWhereUniqueInput | Prisma.UserStoreDocWhereUniqueInput[]
+  update?: Prisma.UserStoreDocUpdateWithWhereUniqueWithoutStoreInput | Prisma.UserStoreDocUpdateWithWhereUniqueWithoutStoreInput[]
+  updateMany?: Prisma.UserStoreDocUpdateManyWithWhereWithoutStoreInput | Prisma.UserStoreDocUpdateManyWithWhereWithoutStoreInput[]
+  deleteMany?: Prisma.UserStoreDocScalarWhereInput | Prisma.UserStoreDocScalarWhereInput[]
+}
+
+export type UserStoreDocUncheckedUpdateManyWithoutStoreNestedInput = {
+  create?: Prisma.XOR<Prisma.UserStoreDocCreateWithoutStoreInput, Prisma.UserStoreDocUncheckedCreateWithoutStoreInput> | Prisma.UserStoreDocCreateWithoutStoreInput[] | Prisma.UserStoreDocUncheckedCreateWithoutStoreInput[]
+  connectOrCreate?: Prisma.UserStoreDocCreateOrConnectWithoutStoreInput | Prisma.UserStoreDocCreateOrConnectWithoutStoreInput[]
+  upsert?: Prisma.UserStoreDocUpsertWithWhereUniqueWithoutStoreInput | Prisma.UserStoreDocUpsertWithWhereUniqueWithoutStoreInput[]
+  createMany?: Prisma.UserStoreDocCreateManyStoreInputEnvelope
+  set?: Prisma.UserStoreDocWhereUniqueInput | Prisma.UserStoreDocWhereUniqueInput[]
+  disconnect?: Prisma.UserStoreDocWhereUniqueInput | Prisma.UserStoreDocWhereUniqueInput[]
+  delete?: Prisma.UserStoreDocWhereUniqueInput | Prisma.UserStoreDocWhereUniqueInput[]
+  connect?: Prisma.UserStoreDocWhereUniqueInput | Prisma.UserStoreDocWhereUniqueInput[]
+  update?: Prisma.UserStoreDocUpdateWithWhereUniqueWithoutStoreInput | Prisma.UserStoreDocUpdateWithWhereUniqueWithoutStoreInput[]
+  updateMany?: Prisma.UserStoreDocUpdateManyWithWhereWithoutStoreInput | Prisma.UserStoreDocUpdateManyWithWhereWithoutStoreInput[]
+  deleteMany?: Prisma.UserStoreDocScalarWhereInput | Prisma.UserStoreDocScalarWhereInput[]
 }
 
 export type UserStoreDocCreateWithoutAttachmentInput = {
@@ -1368,150 +1368,6 @@ export type UserStoreDocUncheckedUpdateWithoutAttachmentInput = {
   annots?: Prisma.UserStoreDocAnnotUncheckedUpdateManyWithoutDocNestedInput
   linkedFromAnnots?: Prisma.UserStoreDocAnnotUncheckedUpdateManyWithoutLinkedDocNestedInput
   chunks?: Prisma.UserStoreDocChunkUncheckedUpdateManyWithoutDocNestedInput
-}
-
-export type UserStoreDocCreateWithoutStoreInput = {
-  id?: string
-  conversationId: string
-  messageId: string
-  originatingUrl: string
-  originatingModel?: string | null
-  originatingProvider?: $Enums.Provider | null
-  provenanceId: string
-  filename: string
-  mimeType: string
-  ext: string
-  size: bigint | number
-  schemaVersion?: $Enums.UserStoreSchemaVersion
-  embeddingModel?: string
-  embeddingDim?: number
-  hasVisualMedia?: boolean
-  visualMediaSource?: $Enums.VisualMediaSource | null
-  visualMediaContent?: $Enums.VisualMediaContent | null
-  pageCount?: number | null
-  extractedTextLength?: number | null
-  imageCount?: number | null
-  imagePages?: string | null
-  annotPages?: string | null
-  modelSelectionReason?: string | null
-  indexedAt?: Date | string | null
-  errorMessage?: string | null
-  lastAccessed?: Date | string | null
-  state?: $Enums.UserStoreDocState
-  chunkCount?: number
-  tokenCount?: number
-  deletedAt?: Date | string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  attachment: Prisma.AttachmentCreateNestedOneWithoutUserStoreDocInput
-  annots?: Prisma.UserStoreDocAnnotCreateNestedManyWithoutDocInput
-  linkedFromAnnots?: Prisma.UserStoreDocAnnotCreateNestedManyWithoutLinkedDocInput
-  chunks?: Prisma.UserStoreDocChunkCreateNestedManyWithoutDocInput
-}
-
-export type UserStoreDocUncheckedCreateWithoutStoreInput = {
-  id?: string
-  attachmentId: string
-  conversationId: string
-  messageId: string
-  originatingUrl: string
-  originatingModel?: string | null
-  originatingProvider?: $Enums.Provider | null
-  provenanceId: string
-  filename: string
-  mimeType: string
-  ext: string
-  size: bigint | number
-  schemaVersion?: $Enums.UserStoreSchemaVersion
-  embeddingModel?: string
-  embeddingDim?: number
-  hasVisualMedia?: boolean
-  visualMediaSource?: $Enums.VisualMediaSource | null
-  visualMediaContent?: $Enums.VisualMediaContent | null
-  pageCount?: number | null
-  extractedTextLength?: number | null
-  imageCount?: number | null
-  imagePages?: string | null
-  annotPages?: string | null
-  modelSelectionReason?: string | null
-  indexedAt?: Date | string | null
-  errorMessage?: string | null
-  lastAccessed?: Date | string | null
-  state?: $Enums.UserStoreDocState
-  chunkCount?: number
-  tokenCount?: number
-  deletedAt?: Date | string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  annots?: Prisma.UserStoreDocAnnotUncheckedCreateNestedManyWithoutDocInput
-  linkedFromAnnots?: Prisma.UserStoreDocAnnotUncheckedCreateNestedManyWithoutLinkedDocInput
-  chunks?: Prisma.UserStoreDocChunkUncheckedCreateNestedManyWithoutDocInput
-}
-
-export type UserStoreDocCreateOrConnectWithoutStoreInput = {
-  where: Prisma.UserStoreDocWhereUniqueInput
-  create: Prisma.XOR<Prisma.UserStoreDocCreateWithoutStoreInput, Prisma.UserStoreDocUncheckedCreateWithoutStoreInput>
-}
-
-export type UserStoreDocCreateManyStoreInputEnvelope = {
-  data: Prisma.UserStoreDocCreateManyStoreInput | Prisma.UserStoreDocCreateManyStoreInput[]
-  skipDuplicates?: boolean
-}
-
-export type UserStoreDocUpsertWithWhereUniqueWithoutStoreInput = {
-  where: Prisma.UserStoreDocWhereUniqueInput
-  update: Prisma.XOR<Prisma.UserStoreDocUpdateWithoutStoreInput, Prisma.UserStoreDocUncheckedUpdateWithoutStoreInput>
-  create: Prisma.XOR<Prisma.UserStoreDocCreateWithoutStoreInput, Prisma.UserStoreDocUncheckedCreateWithoutStoreInput>
-}
-
-export type UserStoreDocUpdateWithWhereUniqueWithoutStoreInput = {
-  where: Prisma.UserStoreDocWhereUniqueInput
-  data: Prisma.XOR<Prisma.UserStoreDocUpdateWithoutStoreInput, Prisma.UserStoreDocUncheckedUpdateWithoutStoreInput>
-}
-
-export type UserStoreDocUpdateManyWithWhereWithoutStoreInput = {
-  where: Prisma.UserStoreDocScalarWhereInput
-  data: Prisma.XOR<Prisma.UserStoreDocUpdateManyMutationInput, Prisma.UserStoreDocUncheckedUpdateManyWithoutStoreInput>
-}
-
-export type UserStoreDocScalarWhereInput = {
-  AND?: Prisma.UserStoreDocScalarWhereInput | Prisma.UserStoreDocScalarWhereInput[]
-  OR?: Prisma.UserStoreDocScalarWhereInput[]
-  NOT?: Prisma.UserStoreDocScalarWhereInput | Prisma.UserStoreDocScalarWhereInput[]
-  id?: Prisma.StringFilter<"UserStoreDoc"> | string
-  storeId?: Prisma.StringFilter<"UserStoreDoc"> | string
-  attachmentId?: Prisma.StringFilter<"UserStoreDoc"> | string
-  conversationId?: Prisma.StringFilter<"UserStoreDoc"> | string
-  messageId?: Prisma.StringFilter<"UserStoreDoc"> | string
-  originatingUrl?: Prisma.StringFilter<"UserStoreDoc"> | string
-  originatingModel?: Prisma.StringNullableFilter<"UserStoreDoc"> | string | null
-  originatingProvider?: Prisma.EnumProviderNullableFilter<"UserStoreDoc"> | $Enums.Provider | null
-  provenanceId?: Prisma.StringFilter<"UserStoreDoc"> | string
-  filename?: Prisma.StringFilter<"UserStoreDoc"> | string
-  mimeType?: Prisma.StringFilter<"UserStoreDoc"> | string
-  ext?: Prisma.StringFilter<"UserStoreDoc"> | string
-  size?: Prisma.BigIntFilter<"UserStoreDoc"> | bigint | number
-  schemaVersion?: Prisma.EnumUserStoreSchemaVersionFilter<"UserStoreDoc"> | $Enums.UserStoreSchemaVersion
-  embeddingModel?: Prisma.StringFilter<"UserStoreDoc"> | string
-  embeddingDim?: Prisma.IntFilter<"UserStoreDoc"> | number
-  hasVisualMedia?: Prisma.BoolFilter<"UserStoreDoc"> | boolean
-  visualMediaSource?: Prisma.EnumVisualMediaSourceNullableFilter<"UserStoreDoc"> | $Enums.VisualMediaSource | null
-  visualMediaContent?: Prisma.EnumVisualMediaContentNullableFilter<"UserStoreDoc"> | $Enums.VisualMediaContent | null
-  pageCount?: Prisma.IntNullableFilter<"UserStoreDoc"> | number | null
-  extractedTextLength?: Prisma.IntNullableFilter<"UserStoreDoc"> | number | null
-  imageCount?: Prisma.IntNullableFilter<"UserStoreDoc"> | number | null
-  imagePages?: Prisma.StringNullableFilter<"UserStoreDoc"> | string | null
-  annotPages?: Prisma.StringNullableFilter<"UserStoreDoc"> | string | null
-  modelSelectionReason?: Prisma.StringNullableFilter<"UserStoreDoc"> | string | null
-  indexedAt?: Prisma.DateTimeNullableFilter<"UserStoreDoc"> | Date | string | null
-  errorMessage?: Prisma.StringNullableFilter<"UserStoreDoc"> | string | null
-  lastAccessed?: Prisma.DateTimeNullableFilter<"UserStoreDoc"> | Date | string | null
-  state?: Prisma.EnumUserStoreDocStateFilter<"UserStoreDoc"> | $Enums.UserStoreDocState
-  chunkCount?: Prisma.IntFilter<"UserStoreDoc"> | number
-  tokenCount?: Prisma.IntFilter<"UserStoreDoc"> | number
-  deletedAt?: Prisma.DateTimeNullableFilter<"UserStoreDoc"> | Date | string | null
-  createdAt?: Prisma.DateTimeFilter<"UserStoreDoc"> | Date | string
-  updatedAt?: Prisma.DateTimeFilter<"UserStoreDoc"> | Date | string
 }
 
 export type UserStoreDocCreateWithoutAnnotsInput = {
@@ -2028,6 +1884,150 @@ export type UserStoreDocUncheckedUpdateWithoutChunksInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   annots?: Prisma.UserStoreDocAnnotUncheckedUpdateManyWithoutDocNestedInput
   linkedFromAnnots?: Prisma.UserStoreDocAnnotUncheckedUpdateManyWithoutLinkedDocNestedInput
+}
+
+export type UserStoreDocCreateWithoutStoreInput = {
+  id?: string
+  conversationId: string
+  messageId: string
+  originatingUrl: string
+  originatingModel?: string | null
+  originatingProvider?: $Enums.Provider | null
+  provenanceId: string
+  filename: string
+  mimeType: string
+  ext: string
+  size: bigint | number
+  schemaVersion?: $Enums.UserStoreSchemaVersion
+  embeddingModel?: string
+  embeddingDim?: number
+  hasVisualMedia?: boolean
+  visualMediaSource?: $Enums.VisualMediaSource | null
+  visualMediaContent?: $Enums.VisualMediaContent | null
+  pageCount?: number | null
+  extractedTextLength?: number | null
+  imageCount?: number | null
+  imagePages?: string | null
+  annotPages?: string | null
+  modelSelectionReason?: string | null
+  indexedAt?: Date | string | null
+  errorMessage?: string | null
+  lastAccessed?: Date | string | null
+  state?: $Enums.UserStoreDocState
+  chunkCount?: number
+  tokenCount?: number
+  deletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  attachment: Prisma.AttachmentCreateNestedOneWithoutUserStoreDocInput
+  annots?: Prisma.UserStoreDocAnnotCreateNestedManyWithoutDocInput
+  linkedFromAnnots?: Prisma.UserStoreDocAnnotCreateNestedManyWithoutLinkedDocInput
+  chunks?: Prisma.UserStoreDocChunkCreateNestedManyWithoutDocInput
+}
+
+export type UserStoreDocUncheckedCreateWithoutStoreInput = {
+  id?: string
+  attachmentId: string
+  conversationId: string
+  messageId: string
+  originatingUrl: string
+  originatingModel?: string | null
+  originatingProvider?: $Enums.Provider | null
+  provenanceId: string
+  filename: string
+  mimeType: string
+  ext: string
+  size: bigint | number
+  schemaVersion?: $Enums.UserStoreSchemaVersion
+  embeddingModel?: string
+  embeddingDim?: number
+  hasVisualMedia?: boolean
+  visualMediaSource?: $Enums.VisualMediaSource | null
+  visualMediaContent?: $Enums.VisualMediaContent | null
+  pageCount?: number | null
+  extractedTextLength?: number | null
+  imageCount?: number | null
+  imagePages?: string | null
+  annotPages?: string | null
+  modelSelectionReason?: string | null
+  indexedAt?: Date | string | null
+  errorMessage?: string | null
+  lastAccessed?: Date | string | null
+  state?: $Enums.UserStoreDocState
+  chunkCount?: number
+  tokenCount?: number
+  deletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  annots?: Prisma.UserStoreDocAnnotUncheckedCreateNestedManyWithoutDocInput
+  linkedFromAnnots?: Prisma.UserStoreDocAnnotUncheckedCreateNestedManyWithoutLinkedDocInput
+  chunks?: Prisma.UserStoreDocChunkUncheckedCreateNestedManyWithoutDocInput
+}
+
+export type UserStoreDocCreateOrConnectWithoutStoreInput = {
+  where: Prisma.UserStoreDocWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserStoreDocCreateWithoutStoreInput, Prisma.UserStoreDocUncheckedCreateWithoutStoreInput>
+}
+
+export type UserStoreDocCreateManyStoreInputEnvelope = {
+  data: Prisma.UserStoreDocCreateManyStoreInput | Prisma.UserStoreDocCreateManyStoreInput[]
+  skipDuplicates?: boolean
+}
+
+export type UserStoreDocUpsertWithWhereUniqueWithoutStoreInput = {
+  where: Prisma.UserStoreDocWhereUniqueInput
+  update: Prisma.XOR<Prisma.UserStoreDocUpdateWithoutStoreInput, Prisma.UserStoreDocUncheckedUpdateWithoutStoreInput>
+  create: Prisma.XOR<Prisma.UserStoreDocCreateWithoutStoreInput, Prisma.UserStoreDocUncheckedCreateWithoutStoreInput>
+}
+
+export type UserStoreDocUpdateWithWhereUniqueWithoutStoreInput = {
+  where: Prisma.UserStoreDocWhereUniqueInput
+  data: Prisma.XOR<Prisma.UserStoreDocUpdateWithoutStoreInput, Prisma.UserStoreDocUncheckedUpdateWithoutStoreInput>
+}
+
+export type UserStoreDocUpdateManyWithWhereWithoutStoreInput = {
+  where: Prisma.UserStoreDocScalarWhereInput
+  data: Prisma.XOR<Prisma.UserStoreDocUpdateManyMutationInput, Prisma.UserStoreDocUncheckedUpdateManyWithoutStoreInput>
+}
+
+export type UserStoreDocScalarWhereInput = {
+  AND?: Prisma.UserStoreDocScalarWhereInput | Prisma.UserStoreDocScalarWhereInput[]
+  OR?: Prisma.UserStoreDocScalarWhereInput[]
+  NOT?: Prisma.UserStoreDocScalarWhereInput | Prisma.UserStoreDocScalarWhereInput[]
+  id?: Prisma.StringFilter<"UserStoreDoc"> | string
+  storeId?: Prisma.StringFilter<"UserStoreDoc"> | string
+  attachmentId?: Prisma.StringFilter<"UserStoreDoc"> | string
+  conversationId?: Prisma.StringFilter<"UserStoreDoc"> | string
+  messageId?: Prisma.StringFilter<"UserStoreDoc"> | string
+  originatingUrl?: Prisma.StringFilter<"UserStoreDoc"> | string
+  originatingModel?: Prisma.StringNullableFilter<"UserStoreDoc"> | string | null
+  originatingProvider?: Prisma.EnumProviderNullableFilter<"UserStoreDoc"> | $Enums.Provider | null
+  provenanceId?: Prisma.StringFilter<"UserStoreDoc"> | string
+  filename?: Prisma.StringFilter<"UserStoreDoc"> | string
+  mimeType?: Prisma.StringFilter<"UserStoreDoc"> | string
+  ext?: Prisma.StringFilter<"UserStoreDoc"> | string
+  size?: Prisma.BigIntFilter<"UserStoreDoc"> | bigint | number
+  schemaVersion?: Prisma.EnumUserStoreSchemaVersionFilter<"UserStoreDoc"> | $Enums.UserStoreSchemaVersion
+  embeddingModel?: Prisma.StringFilter<"UserStoreDoc"> | string
+  embeddingDim?: Prisma.IntFilter<"UserStoreDoc"> | number
+  hasVisualMedia?: Prisma.BoolFilter<"UserStoreDoc"> | boolean
+  visualMediaSource?: Prisma.EnumVisualMediaSourceNullableFilter<"UserStoreDoc"> | $Enums.VisualMediaSource | null
+  visualMediaContent?: Prisma.EnumVisualMediaContentNullableFilter<"UserStoreDoc"> | $Enums.VisualMediaContent | null
+  pageCount?: Prisma.IntNullableFilter<"UserStoreDoc"> | number | null
+  extractedTextLength?: Prisma.IntNullableFilter<"UserStoreDoc"> | number | null
+  imageCount?: Prisma.IntNullableFilter<"UserStoreDoc"> | number | null
+  imagePages?: Prisma.StringNullableFilter<"UserStoreDoc"> | string | null
+  annotPages?: Prisma.StringNullableFilter<"UserStoreDoc"> | string | null
+  modelSelectionReason?: Prisma.StringNullableFilter<"UserStoreDoc"> | string | null
+  indexedAt?: Prisma.DateTimeNullableFilter<"UserStoreDoc"> | Date | string | null
+  errorMessage?: Prisma.StringNullableFilter<"UserStoreDoc"> | string | null
+  lastAccessed?: Prisma.DateTimeNullableFilter<"UserStoreDoc"> | Date | string | null
+  state?: Prisma.EnumUserStoreDocStateFilter<"UserStoreDoc"> | $Enums.UserStoreDocState
+  chunkCount?: Prisma.IntFilter<"UserStoreDoc"> | number
+  tokenCount?: Prisma.IntFilter<"UserStoreDoc"> | number
+  deletedAt?: Prisma.DateTimeNullableFilter<"UserStoreDoc"> | Date | string | null
+  createdAt?: Prisma.DateTimeFilter<"UserStoreDoc"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"UserStoreDoc"> | Date | string
 }
 
 export type UserStoreDocCreateManyStoreInput = {

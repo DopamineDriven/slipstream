@@ -482,6 +482,11 @@ export type UserStoreOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
+export type UserStoreScalarRelationFilter = {
+  is?: Prisma.UserStoreWhereInput
+  isNot?: Prisma.UserStoreWhereInput
+}
+
 export type UserStoreUserIdStoreNameCompoundUniqueInput = {
   userId: string
   storeName: string
@@ -546,11 +551,6 @@ export type UserStoreSumOrderByAggregateInput = {
   totalChunks?: Prisma.SortOrder
 }
 
-export type UserStoreScalarRelationFilter = {
-  is?: Prisma.UserStoreWhereInput
-  isNot?: Prisma.UserStoreWhereInput
-}
-
 export type UserStoreCreateNestedManyWithoutUserInput = {
   create?: Prisma.XOR<Prisma.UserStoreCreateWithoutUserInput, Prisma.UserStoreUncheckedCreateWithoutUserInput> | Prisma.UserStoreCreateWithoutUserInput[] | Prisma.UserStoreUncheckedCreateWithoutUserInput[]
   connectOrCreate?: Prisma.UserStoreCreateOrConnectWithoutUserInput | Prisma.UserStoreCreateOrConnectWithoutUserInput[]
@@ -591,10 +591,6 @@ export type UserStoreUncheckedUpdateManyWithoutUserNestedInput = {
   update?: Prisma.UserStoreUpdateWithWhereUniqueWithoutUserInput | Prisma.UserStoreUpdateWithWhereUniqueWithoutUserInput[]
   updateMany?: Prisma.UserStoreUpdateManyWithWhereWithoutUserInput | Prisma.UserStoreUpdateManyWithWhereWithoutUserInput[]
   deleteMany?: Prisma.UserStoreScalarWhereInput | Prisma.UserStoreScalarWhereInput[]
-}
-
-export type EnumUserStoreSchemaVersionFieldUpdateOperationsInput = {
-  set?: $Enums.UserStoreSchemaVersion
 }
 
 export type UserStoreCreateNestedOneWithoutDocsInput = {

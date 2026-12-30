@@ -1,0 +1,81 @@
+enum ChessMatchStatus {
+  QUEUED
+  IN_PROGRESS
+  PAUSED
+  FINISHED
+  STOPPED
+}
+
+enum ChessPausedReason {
+  USER_DRIVEN
+  SESSION_ENDED
+  ERROR
+}
+
+enum ChessColor {
+  WHITE
+  BLACK
+}
+
+enum ChessEnding {
+  CHECKMATE
+  STALEMATE
+  INSUFFICIENT_MATERIAL
+  FIVEFOLD_REPETITION
+  SEVENTY_FIVE_MOVES
+  RESIGNATION
+}
+
+enum ChessMatchComposition {
+  MODEL_USER
+  MODEL_MODEL
+  MODEL_ENGINE
+  USER_ENGINE
+  /// future-proofing
+  USER_USER
+}
+
+enum ChessWordingVersion {
+  v1_0
+}
+
+model ChessMatch {
+  id             String                  @id @default(cuid(2))
+  userId         String
+  contextId      String
+  conversationId String?
+  ordinal        Int
+  status         ChessMatchStatus        @default(QUEUED)
+  composition    ChessMatchComposition
+  startId        Int
+  startFen       String
+  currentFen     String
+  /// Number of accepted half-moves. The initial position has ply 0.
+  ply            Int                     @default(0)
+  ending         ChessEnding?
+  winner         ChessColor?
+  pgn            String?
+  pausedReason   ChessPausedReason?
+  pausedAt       DateTime?
+  startedAt      DateTime?
+  endedAt        DateTime?
+  wordingVersion ChessWordingVersion     @default(v1_0)
+  /// Soft delete. The row, its ordinal and the owner's matchCount all stay.
+  deletedAt      DateTime?
+  createdAt      DateTime                @default(now())
+  updatedAt      DateTime                @updatedAt
+  user           User                    @relation("ChessMatchToUser", fields: [userId], references: [id], onDelete: Cascade)
+  context        ChessMatchContext       @relation("ChessMatchToChessMatchContext", fields: [contextId], references: [id], onDelete: Cascade)
+  conversation   Conversation?           @relation("ChessMatchToConversation", fields: [conversationId], references: [id], onDelete: SetNull)
+  players        ChessMatchPlayer[]      @relation("ChessMatchPlayerToChessMatch")
+  turns          ChessTurn[]             @relation("ChessTurnToChessMatch")
+  analyses       ChessPositionAnalysis[] @relation("ChessPositionAnalysisToChessMatch")
+
+  @@unique([contextId, ordinal])
+  @@unique([userId, ordinal])
+  @@index([userId, status, ordinal])
+  @@index([userId, composition, ordinal])
+  @@index([conversationId, ordinal])
+  @@index([status, createdAt])
+  @@index([wordingVersion, createdAt])
+}

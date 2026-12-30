@@ -500,6 +500,10 @@ export type AudioGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.AudioGenOutputUpdateToOneWithWhereWithoutAttachmentInput, Prisma.AudioGenOutputUpdateWithoutAttachmentInput>, Prisma.AudioGenOutputUncheckedUpdateWithoutAttachmentInput>
 }
 
+export type EnumAudioGenOutputKindFieldUpdateOperationsInput = {
+  set?: $Enums.AudioGenOutputKind
+}
+
 export type AudioGenOutputCreateNestedOneWithoutJobInput = {
   create?: Prisma.XOR<Prisma.AudioGenOutputCreateWithoutJobInput, Prisma.AudioGenOutputUncheckedCreateWithoutJobInput>
   connectOrCreate?: Prisma.AudioGenOutputCreateOrConnectWithoutJobInput
@@ -530,10 +534,6 @@ export type AudioGenOutputUncheckedUpdateOneWithoutJobNestedInput = {
   delete?: Prisma.AudioGenOutputWhereInput | boolean
   connect?: Prisma.AudioGenOutputWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.AudioGenOutputUpdateToOneWithWhereWithoutJobInput, Prisma.AudioGenOutputUpdateWithoutJobInput>, Prisma.AudioGenOutputUncheckedUpdateWithoutJobInput>
-}
-
-export type EnumAudioGenOutputKindFieldUpdateOperationsInput = {
-  set?: $Enums.AudioGenOutputKind
 }
 
 export type AudioGenOutputCreateWithoutAttachmentInput = {
