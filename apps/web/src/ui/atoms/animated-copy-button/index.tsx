@@ -2,10 +2,11 @@
 
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
+import { Copy } from "@d0paminedriven/icons";
 import { motion } from "motion/react";
+import type { Rm } from "@slipstream/types";
 import type { ButtonProps } from "@slipstream/ui";
-import { Rm } from "@slipstream/types";
-import { Button, Copy } from "@slipstream/ui";
+import { Button } from "@slipstream/ui";
 
 export interface AnimatedCopyButtonProps extends Rm<
   ButtonProps,
@@ -15,7 +16,7 @@ export interface AnimatedCopyButtonProps extends Rm<
   initialIconSize?: number;
   className?: string;
   iconClassName?: string;
-  copiedDuration?: number; // Duration in ms for the "copied" state
+  copiedDuration?: number;
 }
 
 export function AnimatedCopyButton({
@@ -25,7 +26,7 @@ export function AnimatedCopyButton({
   iconClassName,
   variant = "ghost",
   size = "icon",
-  copiedDuration = 1500, // Default to 1.5 seconds
+  copiedDuration = 1500,
   ...props
 }: AnimatedCopyButtonProps) {
   const [isCopied, setIsCopied] = useState(false);
@@ -43,7 +44,7 @@ export function AnimatedCopyButton({
   }, [isCopied, copiedDuration]);
 
   const handleCopy = () => {
-    if (!textToCopy || isCopied) return; // Prevent re-copying while in "copied" state
+    if (!textToCopy || isCopied) return;
     navigator.clipboard
       .writeText(textToCopy)
       .then(() => {
@@ -51,14 +52,8 @@ export function AnimatedCopyButton({
       })
       .catch(err => {
         console.error("Failed to copy:", err);
-        // Optionally, provide user feedback for error
       });
   };
-
-  const iconContainerClasses = cn(
-    "absolute inset-0 flex items-center justify-center",
-    iconClassName
-  );
 
   return (
     <Button
@@ -70,7 +65,10 @@ export function AnimatedCopyButton({
       {...props}>
       {/* Copy Icon Container */}
       <motion.div
-        className={iconContainerClasses}
+        className={cn(
+          "absolute inset-0 flex items-center justify-center",
+          iconClassName
+        )}
         initial={{ opacity: 1, scale: 1 }}
         animate={
           !isCopied
@@ -85,7 +83,10 @@ export function AnimatedCopyButton({
         />
       </motion.div>
       <motion.div
-        className={iconContainerClasses}
+        className={cn(
+          "absolute inset-0 flex items-center justify-center",
+          iconClassName
+        )}
         initial={{ opacity: 0, scale: 0.8, y: 5, pointerEvents: "none" }}
         animate={
           isCopied

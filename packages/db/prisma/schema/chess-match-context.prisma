@@ -1,0 +1,14 @@
+model ChessMatchContext {
+  id         String   @id @default(cuid(2))
+  userId     String   @unique
+  /// The number of matches this owner has. A match is never deleted, so the count only
+  /// grows. The row is created with the owner's first match, at 1. A new match's ordinal
+  /// is the count before it is incremented, so the first match is ordinal 0 and the count
+  /// is always the last ordinal plus one. The increment and the match are one transaction.
+  matchCount Int
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  user    User         @relation("ChessMatchContextToUser", fields: [userId], references: [id], onDelete: Cascade)
+  matches ChessMatch[] @relation("ChessMatchToChessMatchContext")
+}

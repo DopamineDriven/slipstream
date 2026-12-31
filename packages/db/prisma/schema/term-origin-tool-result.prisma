@@ -1,0 +1,27 @@
+/// One message the term was found in, as `findTermOrigin` returns it, earliest first.
+model TermOriginToolResult {
+  id                  String     @id @default(cuid(2))
+  termOriginToolId    String
+  /// Zero-based place among this call's results.
+  ordinal             Int
+  firstUsedAt         DateTime
+  senderType          SenderType
+  /// The user's name, or the model id.
+  speaker             String
+  model               String?
+  conversationId      String
+  messageOrdinal      Int
+  /// With messageBlockOrdinal: the TEXT block the term originates in, by MessageBlock's
+  /// [messageId, ordinal]. Both go null if that block is deleted.
+  messageId           String?
+  messageBlockOrdinal Int?
+  messageText         String?
+  createdAt           DateTime   @default(now())
+  updatedAt           DateTime   @updatedAt
+
+  termOriginTool TermOriginTool @relation("TermOriginToolResultToTermOriginTool", fields: [termOriginToolId], references: [id], onDelete: Cascade)
+  messageBlock   MessageBlock?  @relation("TermOriginToolResultToMessageBlock", fields: [messageId, messageBlockOrdinal], references: [messageId, ordinal], onDelete: SetNull)
+
+  @@unique([termOriginToolId, ordinal])
+  @@index([messageId, messageBlockOrdinal])
+}

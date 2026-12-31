@@ -77,7 +77,6 @@
     "@types/node": "catalog:node",
     "dotenv-expand": "catalog:dotenv",
     "oxlint": "catalog:ox",
-    "jiti": "catalog:jiti",
     "prettier": "catalog:prettier",
     "tsdown": "catalog:tsdown",
     "tslib": "catalog:tslib",

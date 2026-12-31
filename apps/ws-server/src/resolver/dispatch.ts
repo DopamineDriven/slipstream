@@ -1,3 +1,4 @@
+import type { ChessEngineService } from "@/chess-engine/index.ts";
 import type { ImageCompatService } from "@/image/index.ts";
 import type { LoggerService } from "@/logger/index.ts";
 import type { ProviderService } from "@/providers/index.ts";
@@ -26,7 +27,8 @@ export class ResolverDispatchService extends ResolverConnectionService {
     xaiManagementApikey: string,
     logger: LoggerService,
     ttsService: TTSService,
-    sttService: STTService
+    sttService: STTService,
+    chessEngine: ChessEngineService
   ) {
     super(
       wsServer,
@@ -38,7 +40,8 @@ export class ResolverDispatchService extends ResolverConnectionService {
       xaiManagementApikey,
       logger,
       ttsService,
-      sttService
+      sttService,
+      chessEngine
     );
   }
   /** Dispatches incoming events to handlers */
@@ -97,6 +100,24 @@ export class ResolverDispatchService extends ResolverConnectionService {
         break;
       case "asset_upload_progress":
         await this.handleAssetProgress(event, ws, userId, userData);
+        break;
+      case "chess_match_cancel":
+        await this.chessMatchCancel(event, ws, userId, userData);
+        break;
+      case "chess_match_pause":
+        await this.chessMatchPause(event, ws, userId, userData);
+        break;
+      case "chess_match_rehydrate":
+        await this.chessMatchRehydrate(event, ws, userId, userData);
+        break;
+      case "chess_match_resume":
+        await this.chessMatchResume(event, ws, userId, userData);
+        break;
+      case "chess_match_start":
+        await this.chessMatchStart(event, ws, userId, userData);
+        break;
+      case "chess_turn_request":
+        await this.chessTurnRequest(event, ws, userId, userData);
         break;
       case "cli_config_hydrate":
         await this.cliConfigHydrate(event, ws, userId, userData);
@@ -198,6 +219,25 @@ export class ResolverDispatchService extends ResolverConnectionService {
     "asset_upload_instructions_error",
     "asset_upload_prepare",
     "asset_upload_progress",
+    "chess_evaluation",
+    "chess_match_cancel",
+    "chess_match_canceled",
+    "chess_match_error",
+    "chess_match_finished",
+    "chess_match_interrupted",
+    "chess_match_pause",
+    "chess_match_paused",
+    "chess_match_pause_pending",
+    "chess_match_rehydrate",
+    "chess_match_rehydrated",
+    "chess_match_resume",
+    "chess_match_resumed",
+    "chess_match_start",
+    "chess_match_started",
+    "chess_turn_chunk",
+    "chess_turn_ready",
+    "chess_turn_request",
+    "chess_turn_response",
     "cli_config_hydrate",
     "cli_config_hydrate_ack",
     "cli_config_update",
@@ -344,7 +384,7 @@ export class ResolverDispatchService extends ResolverConnectionService {
   }
 
   public registerAll() {
-    this.wsServer.on("ping", this.handlePing.bind(this));
+    this.wsServer.on("ai_chat_request", this.handleAIChat.bind(this));
     this.wsServer.on("asset_attached", this.handleAssetAttached.bind(this));
     this.wsServer.on("asset_paste", this.handleAssetPaste.bind(this));
     this.wsServer.on(
@@ -363,25 +403,42 @@ export class ResolverDispatchService extends ResolverConnectionService {
       "asset_upload_progress",
       this.handleAssetProgress.bind(this)
     );
+    this.wsServer.on("chess_match_cancel", this.chessMatchCancel.bind(this));
+    this.wsServer.on("chess_match_pause", this.chessMatchPause.bind(this));
+    this.wsServer.on(
+      "chess_match_rehydrate",
+      this.chessMatchRehydrate.bind(this)
+    );
+    this.wsServer.on("chess_match_resume", this.chessMatchResume.bind(this));
+    this.wsServer.on("chess_match_start", this.chessMatchStart.bind(this));
+    this.wsServer.on("chess_turn_request", this.chessTurnRequest.bind(this));
     this.wsServer.on("cli_config_hydrate", this.cliConfigHydrate.bind(this));
     this.wsServer.on("cli_config_update", this.cliConfigUpdate.bind(this));
     this.wsServer.on("cli_recent_convos", this.cliRecentConvos.bind(this));
-    this.wsServer.on("ai_chat_request", this.handleAIChat.bind(this));
+    this.wsServer.on("conversation_list", this.conversationList.bind(this));
     this.wsServer.on(
-      "provider_context_ping",
-      this.handleProviderContextPing.bind(this)
+      "hydrate_attachments_by_conversation_id",
+      this.hydrateAttachmentByConversationId.bind(this)
     );
-    this.wsServer.on("user_tts_request", this.handleUserTTSRequest.bind(this));
     this.wsServer.on(
-      "provider_context_update",
-      this.handleProviderContextUpdate.bind(this)
+      "hydrate_attachment_by_id",
+      this.hydrateAttachmentById.bind(this)
     );
+    this.wsServer.on("hydrate_attachments", this.hydrateAttachments.bind(this));
     this.wsServer.on(
       "hydrate_conversation",
       this.hydrateConversationAck.bind(this)
     );
-    this.wsServer.on("conversation_list", this.conversationList.bind(this));
     this.wsServer.on("local_tool_result", this.localToolResult.bind(this));
+    this.wsServer.on("ping", this.handlePing.bind(this));
+    this.wsServer.on(
+      "provider_context_ping",
+      this.handleProviderContextPing.bind(this)
+    );
+    this.wsServer.on(
+      "provider_context_update",
+      this.handleProviderContextUpdate.bind(this)
+    );
     this.wsServer.on(
       "stt_user_binary_frame",
       this.sttUserBinaryFrame.bind(this)
@@ -393,15 +450,8 @@ export class ResolverDispatchService extends ResolverConnectionService {
     this.wsServer.on("stt_user_recover", this.sttUserRecover.bind(this));
     this.wsServer.on("stt_user_rehydrate", this.sttUserRehydrate.bind(this));
     this.wsServer.on("stt_user_restore", this.sttUserRestore.bind(this));
-    this.wsServer.on(
-      "hydrate_attachment_by_id",
-      this.hydrateAttachmentById.bind(this)
-    );
-    this.wsServer.on("hydrate_attachments", this.hydrateAttachments.bind(this));
-    this.wsServer.on(
-      "hydrate_attachments_by_conversation_id",
-      this.hydrateAttachmentByConversationId.bind(this)
-    );
-     this.wsServer.on("typing", this.handleTyping.bind(this));
+
+    this.wsServer.on("typing", this.handleTyping.bind(this));
+    this.wsServer.on("user_tts_request", this.handleUserTTSRequest.bind(this));
   }
 }

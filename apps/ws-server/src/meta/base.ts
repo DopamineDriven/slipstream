@@ -14,7 +14,7 @@ import type { S3Storage } from "@slipstream/storage-s3";
  * https://dev.meta.ai/docs/video-understanding#supported-formats
  */
 export class MetaBaseService {
-  protected baseUrl = "https://api.meta.ai/v1";
+  protected baseUrl = "https://api.meta.ai/v1" as const;
   protected defaultClient: OpenAI;
   protected logger: PinoLogger;
   constructor(

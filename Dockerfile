@@ -14,7 +14,7 @@ FROM base AS builder
 # runs on python3, which is in this stage only and not in the image that ships
 RUN apt-get update && apt-get install -y --no-install-recommends build-essential python3 \
     && rm -rf /var/lib/apt/lists/*
-RUN npm install -g turbo@2.11.14 pnpm@12.28.0
+RUN npm install -g turbo@2.11.17 pnpm@12.31.0
 COPY turbo.json pnpm-workspace.yaml package.json pnpm-lock.yaml .npmrc ./
 COPY . .
 ENV TURBO_TELEMETRY=0

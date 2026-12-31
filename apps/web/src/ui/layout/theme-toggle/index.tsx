@@ -2,8 +2,9 @@
 
 import type { CustomComponentPropsWithRef } from "react";
 import { useEffect, useState } from "react";
+import { Moon, Sun } from "@d0paminedriven/icons";
 import { useTheme } from "next-themes";
-import { Button, Moon, Sun } from "@slipstream/ui";
+import { Button } from "@slipstream/ui";
 
 export function ThemeToggle({
   className,

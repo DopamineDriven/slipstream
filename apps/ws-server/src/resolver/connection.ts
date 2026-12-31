@@ -1,3 +1,4 @@
+import type { ChessEngineService } from "@/chess-engine/index.ts";
 import type { ImageCompatService } from "@/image/index.ts";
 import type { LoggerService } from "@/logger/index.ts";
 import type { ProviderService } from "@/providers/index.ts";
@@ -7,11 +8,11 @@ import type { TTSService } from "@/tts/index.ts";
 import type { UserData } from "@/types/index.ts";
 import type { WSServer } from "@/ws-server/index.ts";
 import type { WebSocket } from "ws";
-import { ResolverCliRecentConvos } from "@/resolver/cli-recent-convos.ts";
+import { ResolverChessService } from "@/resolver/chess.ts";
 import type { S3Storage } from "@slipstream/storage-s3";
 import type { ClientContextWorkupProps, EventTypeMap } from "@slipstream/types";
 
-export class ResolverConnectionService extends ResolverCliRecentConvos {
+export class ResolverConnectionService extends ResolverChessService {
   constructor(
     wsServer: WSServer,
     providers: ProviderService,
@@ -22,7 +23,8 @@ export class ResolverConnectionService extends ResolverCliRecentConvos {
     xaiManagementApikey: string,
     logger: LoggerService,
     ttsService: TTSService,
-    sttService: STTService
+    sttService: STTService,
+    chessEngine: ChessEngineService
   ) {
     super(
       wsServer,
@@ -34,7 +36,8 @@ export class ResolverConnectionService extends ResolverCliRecentConvos {
       xaiManagementApikey,
       logger,
       ttsService,
-      sttService
+      sttService,
+      chessEngine
     );
   }
 

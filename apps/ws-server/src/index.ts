@@ -479,6 +479,27 @@ async function exe() {
 
     const imgCompatService = new ImageCompatService(s3, prisma);
 
+    const { createRequire } = await import("node:module");
+    const { Engine } = await import("@d0paminedriven/chessdown-stocked");
+    const { ChessEngineService } = await import("@/chess-engine/index.ts");
+
+    // Stockfish's WASM build, run by this Node as a child process. An engine
+    // that cannot be started throws nothing: its requests answer as failed
+    const stockfish = new Engine(
+      Engine.command(
+        createRequire(import.meta.url).resolve(
+          "stockfish/bin/stockfish-19-single.js"
+        )
+      )
+    );
+
+    const chessEngine = new ChessEngineService(
+      logger,
+      prisma,
+      redisInstance,
+      stockfish
+    );
+
     const resolver = new Resolver(
       wsServer,
       providers,
@@ -489,7 +510,8 @@ async function exe() {
       process.env.X_AI_MANAGEMENT_API_KEY ?? cfg.X_AI_MANAGEMENT_API_KEY,
       logger,
       ttsService,
-      sttService
+      sttService,
+      chessEngine
     );
 
     resolver.registerAll();
@@ -542,6 +564,7 @@ async function exe() {
         clearInterval(redisPingHandle);
         clearInterval(dictationSweepHandle);
         await wsServer.stop();
+        stockfish.close();
         log.info("Cleanup complete, exiting gracefully");
         process.exitCode = 0;
       } catch (error) {

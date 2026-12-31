@@ -1,3 +1,4 @@
+import type { ChessTurnParams } from "@/chess-engine/types.ts";
 import type { ProviderChatRequestEntity } from "@/types/index.ts";
 import type Anthropic from "@anthropic-ai/sdk";
 import type { Stream } from "@anthropic-ai/sdk/core/streaming.mjs";
@@ -143,3 +144,47 @@ export interface StreamSummaryMessageParams {
   /** per-round wall-clock deadline; a stalled stream aborts instead of living forever */
   callDeadlineMs?: number;
 }
+export type AnthropicResContentBlockObj = UTR<
+  Anthropic.Beta.BetaContentBlock,
+  "type"
+>;
+
+export type MapResContentBlock<
+  T extends keyof AnthropicResContentBlockObj =
+    keyof AnthropicResContentBlockObj
+> = {
+  [P in T]: AnthropicResContentBlockObj[P];
+}[T];
+
+/** a tool call of the request in flight, with the place its block holds */
+export interface AnthropicChessToolUse {
+  call: MapResContentBlock<"tool_use">;
+  /** the arguments as the model wrote them; the block holds them parsed */
+  payload: string;
+  ordinal: number;
+  startedOn: Date;
+}
+
+/** a program a seat ran in the provider's container, until its result block comes */
+export interface AnthropicChessCodeRun {
+  call: MapResContentBlock<"server_tool_use">;
+  /** the arguments as the model wrote them; the block holds them parsed */
+  payload: string;
+  ordinal: number;
+  round: number;
+  startedOn: Date;
+  startedAt: number;
+}
+
+/** one block of a reply as it streams: the provider's block, filled by its deltas */
+export interface AnthropicChessStreamBlock {
+  block: Anthropic.Beta.BetaContentBlock;
+  startedAt: number;
+  startedOn: Date;
+  closed: boolean;
+}
+export type AnthropicRouted<T extends "CHESS" | "CHAT" = "CHESS"> = T extends "CHESS"
+  ? ChessTurnParams<"anthropic">
+  : T extends "CHAT"
+    ? ProviderAnthropicChatRequestEntity
+    : never;

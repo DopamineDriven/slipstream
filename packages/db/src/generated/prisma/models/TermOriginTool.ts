@@ -406,6 +406,11 @@ export type TermOriginToolUncheckedUpdateManyInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
+export type TermOriginToolScalarRelationFilter = {
+  is?: Prisma.TermOriginToolWhereInput
+  isNot?: Prisma.TermOriginToolWhereInput
+}
+
 export type TermOriginToolCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   toolUseId?: Prisma.SortOrder
@@ -450,11 +455,6 @@ export type TermOriginToolMinOrderByAggregateInput = {
 export type TermOriginToolSumOrderByAggregateInput = {
   maxResults?: Prisma.SortOrder
   matchCount?: Prisma.SortOrder
-}
-
-export type TermOriginToolScalarRelationFilter = {
-  is?: Prisma.TermOriginToolWhereInput
-  isNot?: Prisma.TermOriginToolWhereInput
 }
 
 export type TermOriginToolNullableScalarRelationFilter = {

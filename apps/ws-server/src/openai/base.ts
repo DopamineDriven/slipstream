@@ -291,10 +291,6 @@ export class OpenAIBaseService {
     return effort === "high" || effort === "low" || effort === "medium";
   }
 
-  private isEffortMinimal(effort: string) {
-    return effort === "minimal";
-  }
-
   private isEffortNone(effort: string) {
     return effort === "none";
   }

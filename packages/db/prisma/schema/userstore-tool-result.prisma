@@ -1,0 +1,51 @@
+model UserStoreToolResult {
+  id                  String         @id @default(cuid(2))
+  userStoreToolId     String
+  /// Zero-based place among this search's results, in the order the model was shown them.
+  ordinal             Int
+  /// SEMANTIC: found only by meaning. FULLTEXT: only by exact words (lexical). DUAL: by both.
+  strategy            SearchStrategy
+  /// Set when the semantic search found it. A rank is within one embedding model's run.
+  semanticScore       Float?
+  semanticRank        Int?
+  /// Set when the fulltext search found it.
+  fulltextScore       Float?
+  fulltextRank        Int?
+  /// The search terms found in the chunk, joined with `::`.
+  matchedTerms        String?
+  /// Where they were found in `content`: `start-end` pairs joined with `::`.
+  matchedSpans        String?
+  // the chunk
+  chunkId             String?
+  docId               String?
+  chunkProvenanceId   String?
+  provenanceId        String?
+  chunkIndex          Int?
+  content             String?
+  tokenCount          Int?
+  startOffset         Int?
+  endOffset           Int?
+  pageStartOffset     Int?
+  pageEndOffset       Int?
+  hasImages           Boolean?
+  hasAnnots           Boolean?
+  embeddingModel      String?
+  // its doc
+  attachmentId        String?
+  conversationId      String?
+  messageId           String?
+  filename            String
+  mimeType            String
+  docEmbeddingModel   String
+  originatingModel    String?
+  originatingProvider String?
+  createdAt           DateTime       @default(now())
+  updatedAt           DateTime       @updatedAt
+
+  userStoreTool UserStoreTool      @relation("UserStoreToolResultToUserStoreTool", fields: [userStoreToolId], references: [id], onDelete: Cascade)
+  chunk         UserStoreDocChunk? @relation("UserStoreToolResultToUserStoreDocChunk", fields: [chunkId], references: [id], onDelete: SetNull)
+
+  @@unique([userStoreToolId, ordinal])
+  @@index([chunkId])
+  @@index([docId])
+}

@@ -5,17 +5,12 @@ import { signinGithub, signinGoogle } from "@/utils/auth-sign-in";
 import {
   AICoalesce,
   AnonymousIcon,
-  Button,
   Github,
-  GoogleIcon,
-  shimmer
-} from "@slipstream/ui";
+  GoogleIcon
+} from "@d0paminedriven/icons";
+import { Button, shimmer } from "@slipstream/ui";
 
-export function AuthUI({
-  target
-}: {
-  target: "sign_in" | "sign_up";
-}) {
+export function AuthUI({ target }: { target: "sign_in" | "sign_up" }) {
   return (
     <div className="text-foreground grid min-h-dvh grid-cols-1 bg-transparent lg:grid-cols-2">
       <div className="via-background/95 flex flex-1 items-center justify-center bg-linear-to-b from-gray-900 to-gray-900 px-6 py-12 sm:px-10 lg:px-20">

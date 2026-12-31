@@ -20,6 +20,29 @@
 
 */
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+@custom-variant button (& button);
+@custom-variant li (& li);
+@custom-variant h2 (& h2);
+@custom-variant p (& p);
+@custom-variant h3 (& h3);
+@custom-variant ul (& ul);
+@custom-variant ol (& ol);
+@custom-variant img (& img);
+@custom-variant audio (& audio);
+@custom-variant a (& a);
+@custom-variant pp (& p+p);
+@custom-variant strong (& strong);
+@custom-variant svg (& svg);
+@custom-variant h1 (& h1);
+@custom-variant h4 (& h4);
+@custom-variant detailsopen (& details[open]);
+@custom-variant detailsopensummary (& details[open] summary);
+/* the expanded chess match: narrow or short. Tailwind has no built-in variant for "either" */
+@custom-variant chess-compact {
+  @media (max-width: 780px), (max-height: 560px) {
+    @slot;
+  }
+}
 
 @font-face {
   font-family: "CalSans";
@@ -182,6 +205,11 @@
   --color-pre-token-operator-entity-url-langcss-style: oklch(
     56.233% 0.1106 236.093
   );
+  --color-chess-light: oklch(92.702% 0.01623 95.267);
+  --color-chess-dark: oklch(64.072% 0.04791 250.672);
+  --color-chess-last-move: oklch(84.079% 0.15255 79.544);
+  --color-chess-check: oklch(72.438% 0.12393 41.185);
+  --color-chess-selected: oklch(60.861% 0.20324 261.888);
   /*oklch(56.233% 0.1106 236.093)*/
   --radius-sm: 0.25rem;
   --radius-radius: 0.65rem;
@@ -312,6 +340,11 @@
     --color-pre-token-operator-entity-url-langcss-style: oklch(
       90.52% 0.1657 98.11
     );
+    --color-chess-light: oklch(92.702% 0.01623 95.267);
+    --color-chess-dark: oklch(64.072% 0.04791 250.672);
+    --color-chess-last-move: oklch(84.079% 0.15255 79.544);
+    --color-chess-check: oklch(72.438% 0.12393 41.185);
+    --color-chess-selected: oklch(60.861% 0.20324 261.888);
   }
 }
 
@@ -814,7 +847,8 @@ select {
       var(--color-primary) 80%,
       transparent
     );
-    box-shadow: 0 0 20px 4px color-mix(in oklab, var(--color-primary) 50%, transparent);
+    box-shadow: 0 0 20px 4px
+      color-mix(in oklab, var(--color-primary) 50%, transparent);
     animation: scan 2s ease-in-out infinite;
     z-index: 10;
   }

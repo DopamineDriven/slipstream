@@ -423,16 +423,6 @@ export type LocalToolingResultUncheckedUpdateManyInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
-export type LocalToolingResultListRelationFilter = {
-  every?: Prisma.LocalToolingResultWhereInput
-  some?: Prisma.LocalToolingResultWhereInput
-  none?: Prisma.LocalToolingResultWhereInput
-}
-
-export type LocalToolingResultOrderByRelationAggregateInput = {
-  _count?: Prisma.SortOrder
-}
-
 export type LocalToolingResultLocalToolingIdOrdinalCompoundUniqueInput = {
   localToolingId: string
   ordinal: number
@@ -489,6 +479,20 @@ export type LocalToolingResultSumOrderByAggregateInput = {
   column?: Prisma.SortOrder
 }
 
+export type LocalToolingResultListRelationFilter = {
+  every?: Prisma.LocalToolingResultWhereInput
+  some?: Prisma.LocalToolingResultWhereInput
+  none?: Prisma.LocalToolingResultWhereInput
+}
+
+export type LocalToolingResultOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
+}
+
+export type NullableEnumLocalToolingEntryKindFieldUpdateOperationsInput = {
+  set?: $Enums.LocalToolingEntryKind | null
+}
+
 export type LocalToolingResultCreateNestedManyWithoutLocalToolingInput = {
   create?: Prisma.XOR<Prisma.LocalToolingResultCreateWithoutLocalToolingInput, Prisma.LocalToolingResultUncheckedCreateWithoutLocalToolingInput> | Prisma.LocalToolingResultCreateWithoutLocalToolingInput[] | Prisma.LocalToolingResultUncheckedCreateWithoutLocalToolingInput[]
   connectOrCreate?: Prisma.LocalToolingResultCreateOrConnectWithoutLocalToolingInput | Prisma.LocalToolingResultCreateOrConnectWithoutLocalToolingInput[]
@@ -529,10 +533,6 @@ export type LocalToolingResultUncheckedUpdateManyWithoutLocalToolingNestedInput 
   update?: Prisma.LocalToolingResultUpdateWithWhereUniqueWithoutLocalToolingInput | Prisma.LocalToolingResultUpdateWithWhereUniqueWithoutLocalToolingInput[]
   updateMany?: Prisma.LocalToolingResultUpdateManyWithWhereWithoutLocalToolingInput | Prisma.LocalToolingResultUpdateManyWithWhereWithoutLocalToolingInput[]
   deleteMany?: Prisma.LocalToolingResultScalarWhereInput | Prisma.LocalToolingResultScalarWhereInput[]
-}
-
-export type NullableEnumLocalToolingEntryKindFieldUpdateOperationsInput = {
-  set?: $Enums.LocalToolingEntryKind | null
 }
 
 export type LocalToolingResultCreateWithoutLocalToolingInput = {
@@ -730,9 +730,15 @@ export type $LocalToolingResultPayload<ExtArgs extends runtime.Types.Extensions.
      */
     ordinal: number
     path: string
+    /**
+     * a repo_search match, from its `path:line:column:text` line
+     */
     line: number | null
     column: number | null
     text: string | null
+    /**
+     * a list_directory entry
+     */
     kind: $Enums.LocalToolingEntryKind | null
     createdAt: Date
     updatedAt: Date

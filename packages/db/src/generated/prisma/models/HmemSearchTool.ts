@@ -536,6 +536,11 @@ export type HmemSearchToolUncheckedUpdateManyInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
+export type HmemSearchToolScalarRelationFilter = {
+  is?: Prisma.HmemSearchToolWhereInput
+  isNot?: Prisma.HmemSearchToolWhereInput
+}
+
 export type HmemSearchToolCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   toolUseId?: Prisma.SortOrder
@@ -608,18 +613,9 @@ export type HmemSearchToolSumOrderByAggregateInput = {
   jaccardSimilarity?: Prisma.SortOrder
 }
 
-export type HmemSearchToolScalarRelationFilter = {
-  is?: Prisma.HmemSearchToolWhereInput
-  isNot?: Prisma.HmemSearchToolWhereInput
-}
-
 export type HmemSearchToolNullableScalarRelationFilter = {
   is?: Prisma.HmemSearchToolWhereInput | null
   isNot?: Prisma.HmemSearchToolWhereInput | null
-}
-
-export type EnumHmemSearchScopeFieldUpdateOperationsInput = {
-  set?: $Enums.HmemSearchScope
 }
 
 export type HmemSearchToolCreateNestedOneWithoutResultsInput = {
@@ -634,6 +630,10 @@ export type HmemSearchToolUpdateOneRequiredWithoutResultsNestedInput = {
   upsert?: Prisma.HmemSearchToolUpsertWithoutResultsInput
   connect?: Prisma.HmemSearchToolWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.HmemSearchToolUpdateToOneWithWhereWithoutResultsInput, Prisma.HmemSearchToolUpdateWithoutResultsInput>, Prisma.HmemSearchToolUncheckedUpdateWithoutResultsInput>
+}
+
+export type EnumHmemSearchScopeFieldUpdateOperationsInput = {
+  set?: $Enums.HmemSearchScope
 }
 
 export type HmemSearchToolCreateNestedOneWithoutToolUseInput = {

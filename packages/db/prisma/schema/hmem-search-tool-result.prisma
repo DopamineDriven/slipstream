@@ -1,0 +1,42 @@
+/// One distinct section a memory search returned.
+model HmemSearchToolResult {
+  id               String         @id @default(cuid(2))
+  hmemSearchToolId String
+  /// Zero-based place among this search's results, in the order the model was shown them.
+  ordinal          Int
+  strategy         SearchStrategy
+  semanticScore    Float?
+  semanticRank     Int?
+  fulltextScore    Float?
+  fulltextRank     Int?
+  // the section
+  chunkId             String?
+  /// `${conversationId}-${ordinalStart}-${ordinalEndExclusive}-${schemaVersion}`
+  provenanceId        String
+  conversationId      String
+  /// The first and last message the section covers.
+  messageIdStart      String?
+  messageIdEnd        String?
+  chunkIndex          Int
+  /// Messages covered: ordinalStart <= ordinal < ordinalEndExclusive.
+  ordinalStart        Int
+  ordinalEndExclusive Int
+  /// The conversation's title when the search ran.
+  conversationTitle   String?
+  /// What the model was shown of the transcript: its first 1,200 characters.
+  excerpt             String
+  tokenCount          Int
+  messageTimestampStart DateTime
+  messageTimestampEnd   DateTime
+  providerModelsRaw   String
+  hasAttachments      Boolean
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  hmemSearchTool HmemSearchTool           @relation("HmemSearchToolResultToHmemSearchTool", fields: [hmemSearchToolId], references: [id], onDelete: Cascade)
+  chunk          ConversationMemoryChunk? @relation("HmemSearchToolResultToConversationMemoryChunk", fields: [chunkId], references: [id], onDelete: SetNull)
+
+  @@unique([hmemSearchToolId, ordinal])
+  @@index([chunkId])
+}
+

@@ -766,19 +766,9 @@ export type ConversationMemoryContextUncheckedUpdateManyInput = {
   hasMultipleModels?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
-export type ConversationMemoryContextNullableScalarRelationFilter = {
-  is?: Prisma.ConversationMemoryContextWhereInput | null
-  isNot?: Prisma.ConversationMemoryContextWhereInput | null
-}
-
-export type ConversationMemoryContextListRelationFilter = {
-  every?: Prisma.ConversationMemoryContextWhereInput
-  some?: Prisma.ConversationMemoryContextWhereInput
-  none?: Prisma.ConversationMemoryContextWhereInput
-}
-
-export type ConversationMemoryContextOrderByRelationAggregateInput = {
-  _count?: Prisma.SortOrder
+export type ConversationMemoryContextScalarRelationFilter = {
+  is?: Prisma.ConversationMemoryContextWhereInput
+  isNot?: Prisma.ConversationMemoryContextWhereInput
 }
 
 export type ConversationMemoryContextCountOrderByAggregateInput = {
@@ -889,41 +879,37 @@ export type ConversationMemoryContextSumOrderByAggregateInput = {
   totalTokens?: Prisma.SortOrder
 }
 
-export type ConversationMemoryContextScalarRelationFilter = {
-  is?: Prisma.ConversationMemoryContextWhereInput
-  isNot?: Prisma.ConversationMemoryContextWhereInput
+export type ConversationMemoryContextListRelationFilter = {
+  every?: Prisma.ConversationMemoryContextWhereInput
+  some?: Prisma.ConversationMemoryContextWhereInput
+  none?: Prisma.ConversationMemoryContextWhereInput
 }
 
-export type ConversationMemoryContextCreateNestedOneWithoutConversationInput = {
-  create?: Prisma.XOR<Prisma.ConversationMemoryContextCreateWithoutConversationInput, Prisma.ConversationMemoryContextUncheckedCreateWithoutConversationInput>
-  connectOrCreate?: Prisma.ConversationMemoryContextCreateOrConnectWithoutConversationInput
+export type ConversationMemoryContextOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
+}
+
+export type ConversationMemoryContextNullableScalarRelationFilter = {
+  is?: Prisma.ConversationMemoryContextWhereInput | null
+  isNot?: Prisma.ConversationMemoryContextWhereInput | null
+}
+
+export type ConversationMemoryContextCreateNestedOneWithoutMemoryChunksInput = {
+  create?: Prisma.XOR<Prisma.ConversationMemoryContextCreateWithoutMemoryChunksInput, Prisma.ConversationMemoryContextUncheckedCreateWithoutMemoryChunksInput>
+  connectOrCreate?: Prisma.ConversationMemoryContextCreateOrConnectWithoutMemoryChunksInput
   connect?: Prisma.ConversationMemoryContextWhereUniqueInput
 }
 
-export type ConversationMemoryContextUncheckedCreateNestedOneWithoutConversationInput = {
-  create?: Prisma.XOR<Prisma.ConversationMemoryContextCreateWithoutConversationInput, Prisma.ConversationMemoryContextUncheckedCreateWithoutConversationInput>
-  connectOrCreate?: Prisma.ConversationMemoryContextCreateOrConnectWithoutConversationInput
+export type ConversationMemoryContextUpdateOneRequiredWithoutMemoryChunksNestedInput = {
+  create?: Prisma.XOR<Prisma.ConversationMemoryContextCreateWithoutMemoryChunksInput, Prisma.ConversationMemoryContextUncheckedCreateWithoutMemoryChunksInput>
+  connectOrCreate?: Prisma.ConversationMemoryContextCreateOrConnectWithoutMemoryChunksInput
+  upsert?: Prisma.ConversationMemoryContextUpsertWithoutMemoryChunksInput
   connect?: Prisma.ConversationMemoryContextWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ConversationMemoryContextUpdateToOneWithWhereWithoutMemoryChunksInput, Prisma.ConversationMemoryContextUpdateWithoutMemoryChunksInput>, Prisma.ConversationMemoryContextUncheckedUpdateWithoutMemoryChunksInput>
 }
 
-export type ConversationMemoryContextUpdateOneWithoutConversationNestedInput = {
-  create?: Prisma.XOR<Prisma.ConversationMemoryContextCreateWithoutConversationInput, Prisma.ConversationMemoryContextUncheckedCreateWithoutConversationInput>
-  connectOrCreate?: Prisma.ConversationMemoryContextCreateOrConnectWithoutConversationInput
-  upsert?: Prisma.ConversationMemoryContextUpsertWithoutConversationInput
-  disconnect?: Prisma.ConversationMemoryContextWhereInput | boolean
-  delete?: Prisma.ConversationMemoryContextWhereInput | boolean
-  connect?: Prisma.ConversationMemoryContextWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.ConversationMemoryContextUpdateToOneWithWhereWithoutConversationInput, Prisma.ConversationMemoryContextUpdateWithoutConversationInput>, Prisma.ConversationMemoryContextUncheckedUpdateWithoutConversationInput>
-}
-
-export type ConversationMemoryContextUncheckedUpdateOneWithoutConversationNestedInput = {
-  create?: Prisma.XOR<Prisma.ConversationMemoryContextCreateWithoutConversationInput, Prisma.ConversationMemoryContextUncheckedCreateWithoutConversationInput>
-  connectOrCreate?: Prisma.ConversationMemoryContextCreateOrConnectWithoutConversationInput
-  upsert?: Prisma.ConversationMemoryContextUpsertWithoutConversationInput
-  disconnect?: Prisma.ConversationMemoryContextWhereInput | boolean
-  delete?: Prisma.ConversationMemoryContextWhereInput | boolean
-  connect?: Prisma.ConversationMemoryContextWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.ConversationMemoryContextUpdateToOneWithWhereWithoutConversationInput, Prisma.ConversationMemoryContextUpdateWithoutConversationInput>, Prisma.ConversationMemoryContextUncheckedUpdateWithoutConversationInput>
+export type EnumMemoryRollingSummaryReasoningVersionFieldUpdateOperationsInput = {
+  set?: $Enums.MemoryRollingSummaryReasoningVersion
 }
 
 export type ConversationMemoryContextCreateNestedManyWithoutMemoryStoreInput = {
@@ -968,281 +954,36 @@ export type ConversationMemoryContextUncheckedUpdateManyWithoutMemoryStoreNested
   deleteMany?: Prisma.ConversationMemoryContextScalarWhereInput | Prisma.ConversationMemoryContextScalarWhereInput[]
 }
 
-export type EnumMemorySummaryStateFieldUpdateOperationsInput = {
-  set?: $Enums.MemorySummaryState
-}
-
-export type EnumMemoryRollingSummaryReasoningVersionFieldUpdateOperationsInput = {
-  set?: $Enums.MemoryRollingSummaryReasoningVersion
-}
-
-export type ConversationMemoryContextCreateNestedOneWithoutMemoryChunksInput = {
-  create?: Prisma.XOR<Prisma.ConversationMemoryContextCreateWithoutMemoryChunksInput, Prisma.ConversationMemoryContextUncheckedCreateWithoutMemoryChunksInput>
-  connectOrCreate?: Prisma.ConversationMemoryContextCreateOrConnectWithoutMemoryChunksInput
+export type ConversationMemoryContextCreateNestedOneWithoutConversationInput = {
+  create?: Prisma.XOR<Prisma.ConversationMemoryContextCreateWithoutConversationInput, Prisma.ConversationMemoryContextUncheckedCreateWithoutConversationInput>
+  connectOrCreate?: Prisma.ConversationMemoryContextCreateOrConnectWithoutConversationInput
   connect?: Prisma.ConversationMemoryContextWhereUniqueInput
 }
 
-export type ConversationMemoryContextUpdateOneRequiredWithoutMemoryChunksNestedInput = {
-  create?: Prisma.XOR<Prisma.ConversationMemoryContextCreateWithoutMemoryChunksInput, Prisma.ConversationMemoryContextUncheckedCreateWithoutMemoryChunksInput>
-  connectOrCreate?: Prisma.ConversationMemoryContextCreateOrConnectWithoutMemoryChunksInput
-  upsert?: Prisma.ConversationMemoryContextUpsertWithoutMemoryChunksInput
+export type ConversationMemoryContextUncheckedCreateNestedOneWithoutConversationInput = {
+  create?: Prisma.XOR<Prisma.ConversationMemoryContextCreateWithoutConversationInput, Prisma.ConversationMemoryContextUncheckedCreateWithoutConversationInput>
+  connectOrCreate?: Prisma.ConversationMemoryContextCreateOrConnectWithoutConversationInput
   connect?: Prisma.ConversationMemoryContextWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.ConversationMemoryContextUpdateToOneWithWhereWithoutMemoryChunksInput, Prisma.ConversationMemoryContextUpdateWithoutMemoryChunksInput>, Prisma.ConversationMemoryContextUncheckedUpdateWithoutMemoryChunksInput>
 }
 
-export type ConversationMemoryContextCreateWithoutConversationInput = {
-  id?: string
-  schemaVersion?: $Enums.MemorySchemaVersion
-  conversationTitle?: string | null
-  firstMessageAt?: Date | string | null
-  lastMessageAt?: Date | string | null
-  rollingSummary?: string | null
-  rollingSummaryModel?: string | null
-  rollingSummaryProvider?: $Enums.Provider | null
-  rollingSummaryTokens?: number
-  rollingSummaryUpdatedAt?: Date | string | null
-  rollingSummaryState?: $Enums.MemorySummaryState
-  rollingSummaryReasoningVersion?: $Enums.MemoryRollingSummaryReasoningVersion
-  rollingSummaryReasoningDuration?: number
-  rollingSummaryReasoningText?: string | null
-  rollingSummaryReasoningToolUseRaw?: string | null
-  lastIndexedOrdinalExclusive?: number
-  lastChunkedAt?: Date | string | null
-  totalTurns?: number
-  chunkedTurns?: number
-  totalTokens?: number
-  contributingProviderModelsRaw?: string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  hasMultipleProviders?: boolean
-  hasMultipleModels?: boolean
-  memoryStore: Prisma.ConversationMemoryStoreCreateNestedOneWithoutContextsInput
-  memoryChunks?: Prisma.ConversationMemoryChunkCreateNestedManyWithoutContextInput
+export type ConversationMemoryContextUpdateOneWithoutConversationNestedInput = {
+  create?: Prisma.XOR<Prisma.ConversationMemoryContextCreateWithoutConversationInput, Prisma.ConversationMemoryContextUncheckedCreateWithoutConversationInput>
+  connectOrCreate?: Prisma.ConversationMemoryContextCreateOrConnectWithoutConversationInput
+  upsert?: Prisma.ConversationMemoryContextUpsertWithoutConversationInput
+  disconnect?: Prisma.ConversationMemoryContextWhereInput | boolean
+  delete?: Prisma.ConversationMemoryContextWhereInput | boolean
+  connect?: Prisma.ConversationMemoryContextWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ConversationMemoryContextUpdateToOneWithWhereWithoutConversationInput, Prisma.ConversationMemoryContextUpdateWithoutConversationInput>, Prisma.ConversationMemoryContextUncheckedUpdateWithoutConversationInput>
 }
 
-export type ConversationMemoryContextUncheckedCreateWithoutConversationInput = {
-  id?: string
-  storeId: string
-  schemaVersion?: $Enums.MemorySchemaVersion
-  conversationTitle?: string | null
-  firstMessageAt?: Date | string | null
-  lastMessageAt?: Date | string | null
-  rollingSummary?: string | null
-  rollingSummaryModel?: string | null
-  rollingSummaryProvider?: $Enums.Provider | null
-  rollingSummaryTokens?: number
-  rollingSummaryUpdatedAt?: Date | string | null
-  rollingSummaryState?: $Enums.MemorySummaryState
-  rollingSummaryReasoningVersion?: $Enums.MemoryRollingSummaryReasoningVersion
-  rollingSummaryReasoningDuration?: number
-  rollingSummaryReasoningText?: string | null
-  rollingSummaryReasoningToolUseRaw?: string | null
-  lastIndexedOrdinalExclusive?: number
-  lastChunkedAt?: Date | string | null
-  totalTurns?: number
-  chunkedTurns?: number
-  totalTokens?: number
-  contributingProviderModelsRaw?: string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  hasMultipleProviders?: boolean
-  hasMultipleModels?: boolean
-  memoryChunks?: Prisma.ConversationMemoryChunkUncheckedCreateNestedManyWithoutContextInput
-}
-
-export type ConversationMemoryContextCreateOrConnectWithoutConversationInput = {
-  where: Prisma.ConversationMemoryContextWhereUniqueInput
-  create: Prisma.XOR<Prisma.ConversationMemoryContextCreateWithoutConversationInput, Prisma.ConversationMemoryContextUncheckedCreateWithoutConversationInput>
-}
-
-export type ConversationMemoryContextUpsertWithoutConversationInput = {
-  update: Prisma.XOR<Prisma.ConversationMemoryContextUpdateWithoutConversationInput, Prisma.ConversationMemoryContextUncheckedUpdateWithoutConversationInput>
-  create: Prisma.XOR<Prisma.ConversationMemoryContextCreateWithoutConversationInput, Prisma.ConversationMemoryContextUncheckedCreateWithoutConversationInput>
-  where?: Prisma.ConversationMemoryContextWhereInput
-}
-
-export type ConversationMemoryContextUpdateToOneWithWhereWithoutConversationInput = {
-  where?: Prisma.ConversationMemoryContextWhereInput
-  data: Prisma.XOR<Prisma.ConversationMemoryContextUpdateWithoutConversationInput, Prisma.ConversationMemoryContextUncheckedUpdateWithoutConversationInput>
-}
-
-export type ConversationMemoryContextUpdateWithoutConversationInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  schemaVersion?: Prisma.EnumMemorySchemaVersionFieldUpdateOperationsInput | $Enums.MemorySchemaVersion
-  conversationTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  firstMessageAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  lastMessageAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  rollingSummary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  rollingSummaryModel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  rollingSummaryProvider?: Prisma.NullableEnumProviderFieldUpdateOperationsInput | $Enums.Provider | null
-  rollingSummaryTokens?: Prisma.IntFieldUpdateOperationsInput | number
-  rollingSummaryUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  rollingSummaryState?: Prisma.EnumMemorySummaryStateFieldUpdateOperationsInput | $Enums.MemorySummaryState
-  rollingSummaryReasoningVersion?: Prisma.EnumMemoryRollingSummaryReasoningVersionFieldUpdateOperationsInput | $Enums.MemoryRollingSummaryReasoningVersion
-  rollingSummaryReasoningDuration?: Prisma.FloatFieldUpdateOperationsInput | number
-  rollingSummaryReasoningText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  rollingSummaryReasoningToolUseRaw?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  lastIndexedOrdinalExclusive?: Prisma.IntFieldUpdateOperationsInput | number
-  lastChunkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  totalTurns?: Prisma.IntFieldUpdateOperationsInput | number
-  chunkedTurns?: Prisma.IntFieldUpdateOperationsInput | number
-  totalTokens?: Prisma.IntFieldUpdateOperationsInput | number
-  contributingProviderModelsRaw?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  hasMultipleProviders?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  hasMultipleModels?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  memoryStore?: Prisma.ConversationMemoryStoreUpdateOneRequiredWithoutContextsNestedInput
-  memoryChunks?: Prisma.ConversationMemoryChunkUpdateManyWithoutContextNestedInput
-}
-
-export type ConversationMemoryContextUncheckedUpdateWithoutConversationInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  storeId?: Prisma.StringFieldUpdateOperationsInput | string
-  schemaVersion?: Prisma.EnumMemorySchemaVersionFieldUpdateOperationsInput | $Enums.MemorySchemaVersion
-  conversationTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  firstMessageAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  lastMessageAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  rollingSummary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  rollingSummaryModel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  rollingSummaryProvider?: Prisma.NullableEnumProviderFieldUpdateOperationsInput | $Enums.Provider | null
-  rollingSummaryTokens?: Prisma.IntFieldUpdateOperationsInput | number
-  rollingSummaryUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  rollingSummaryState?: Prisma.EnumMemorySummaryStateFieldUpdateOperationsInput | $Enums.MemorySummaryState
-  rollingSummaryReasoningVersion?: Prisma.EnumMemoryRollingSummaryReasoningVersionFieldUpdateOperationsInput | $Enums.MemoryRollingSummaryReasoningVersion
-  rollingSummaryReasoningDuration?: Prisma.FloatFieldUpdateOperationsInput | number
-  rollingSummaryReasoningText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  rollingSummaryReasoningToolUseRaw?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  lastIndexedOrdinalExclusive?: Prisma.IntFieldUpdateOperationsInput | number
-  lastChunkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  totalTurns?: Prisma.IntFieldUpdateOperationsInput | number
-  chunkedTurns?: Prisma.IntFieldUpdateOperationsInput | number
-  totalTokens?: Prisma.IntFieldUpdateOperationsInput | number
-  contributingProviderModelsRaw?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  hasMultipleProviders?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  hasMultipleModels?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  memoryChunks?: Prisma.ConversationMemoryChunkUncheckedUpdateManyWithoutContextNestedInput
-}
-
-export type ConversationMemoryContextCreateWithoutMemoryStoreInput = {
-  id?: string
-  schemaVersion?: $Enums.MemorySchemaVersion
-  conversationTitle?: string | null
-  firstMessageAt?: Date | string | null
-  lastMessageAt?: Date | string | null
-  rollingSummary?: string | null
-  rollingSummaryModel?: string | null
-  rollingSummaryProvider?: $Enums.Provider | null
-  rollingSummaryTokens?: number
-  rollingSummaryUpdatedAt?: Date | string | null
-  rollingSummaryState?: $Enums.MemorySummaryState
-  rollingSummaryReasoningVersion?: $Enums.MemoryRollingSummaryReasoningVersion
-  rollingSummaryReasoningDuration?: number
-  rollingSummaryReasoningText?: string | null
-  rollingSummaryReasoningToolUseRaw?: string | null
-  lastIndexedOrdinalExclusive?: number
-  lastChunkedAt?: Date | string | null
-  totalTurns?: number
-  chunkedTurns?: number
-  totalTokens?: number
-  contributingProviderModelsRaw?: string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  hasMultipleProviders?: boolean
-  hasMultipleModels?: boolean
-  conversation: Prisma.ConversationCreateNestedOneWithoutConversationContextStateInput
-  memoryChunks?: Prisma.ConversationMemoryChunkCreateNestedManyWithoutContextInput
-}
-
-export type ConversationMemoryContextUncheckedCreateWithoutMemoryStoreInput = {
-  id?: string
-  conversationId: string
-  schemaVersion?: $Enums.MemorySchemaVersion
-  conversationTitle?: string | null
-  firstMessageAt?: Date | string | null
-  lastMessageAt?: Date | string | null
-  rollingSummary?: string | null
-  rollingSummaryModel?: string | null
-  rollingSummaryProvider?: $Enums.Provider | null
-  rollingSummaryTokens?: number
-  rollingSummaryUpdatedAt?: Date | string | null
-  rollingSummaryState?: $Enums.MemorySummaryState
-  rollingSummaryReasoningVersion?: $Enums.MemoryRollingSummaryReasoningVersion
-  rollingSummaryReasoningDuration?: number
-  rollingSummaryReasoningText?: string | null
-  rollingSummaryReasoningToolUseRaw?: string | null
-  lastIndexedOrdinalExclusive?: number
-  lastChunkedAt?: Date | string | null
-  totalTurns?: number
-  chunkedTurns?: number
-  totalTokens?: number
-  contributingProviderModelsRaw?: string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  hasMultipleProviders?: boolean
-  hasMultipleModels?: boolean
-  memoryChunks?: Prisma.ConversationMemoryChunkUncheckedCreateNestedManyWithoutContextInput
-}
-
-export type ConversationMemoryContextCreateOrConnectWithoutMemoryStoreInput = {
-  where: Prisma.ConversationMemoryContextWhereUniqueInput
-  create: Prisma.XOR<Prisma.ConversationMemoryContextCreateWithoutMemoryStoreInput, Prisma.ConversationMemoryContextUncheckedCreateWithoutMemoryStoreInput>
-}
-
-export type ConversationMemoryContextCreateManyMemoryStoreInputEnvelope = {
-  data: Prisma.ConversationMemoryContextCreateManyMemoryStoreInput | Prisma.ConversationMemoryContextCreateManyMemoryStoreInput[]
-  skipDuplicates?: boolean
-}
-
-export type ConversationMemoryContextUpsertWithWhereUniqueWithoutMemoryStoreInput = {
-  where: Prisma.ConversationMemoryContextWhereUniqueInput
-  update: Prisma.XOR<Prisma.ConversationMemoryContextUpdateWithoutMemoryStoreInput, Prisma.ConversationMemoryContextUncheckedUpdateWithoutMemoryStoreInput>
-  create: Prisma.XOR<Prisma.ConversationMemoryContextCreateWithoutMemoryStoreInput, Prisma.ConversationMemoryContextUncheckedCreateWithoutMemoryStoreInput>
-}
-
-export type ConversationMemoryContextUpdateWithWhereUniqueWithoutMemoryStoreInput = {
-  where: Prisma.ConversationMemoryContextWhereUniqueInput
-  data: Prisma.XOR<Prisma.ConversationMemoryContextUpdateWithoutMemoryStoreInput, Prisma.ConversationMemoryContextUncheckedUpdateWithoutMemoryStoreInput>
-}
-
-export type ConversationMemoryContextUpdateManyWithWhereWithoutMemoryStoreInput = {
-  where: Prisma.ConversationMemoryContextScalarWhereInput
-  data: Prisma.XOR<Prisma.ConversationMemoryContextUpdateManyMutationInput, Prisma.ConversationMemoryContextUncheckedUpdateManyWithoutMemoryStoreInput>
-}
-
-export type ConversationMemoryContextScalarWhereInput = {
-  AND?: Prisma.ConversationMemoryContextScalarWhereInput | Prisma.ConversationMemoryContextScalarWhereInput[]
-  OR?: Prisma.ConversationMemoryContextScalarWhereInput[]
-  NOT?: Prisma.ConversationMemoryContextScalarWhereInput | Prisma.ConversationMemoryContextScalarWhereInput[]
-  id?: Prisma.StringFilter<"ConversationMemoryContext"> | string
-  storeId?: Prisma.StringFilter<"ConversationMemoryContext"> | string
-  conversationId?: Prisma.StringFilter<"ConversationMemoryContext"> | string
-  schemaVersion?: Prisma.EnumMemorySchemaVersionFilter<"ConversationMemoryContext"> | $Enums.MemorySchemaVersion
-  conversationTitle?: Prisma.StringNullableFilter<"ConversationMemoryContext"> | string | null
-  firstMessageAt?: Prisma.DateTimeNullableFilter<"ConversationMemoryContext"> | Date | string | null
-  lastMessageAt?: Prisma.DateTimeNullableFilter<"ConversationMemoryContext"> | Date | string | null
-  rollingSummary?: Prisma.StringNullableFilter<"ConversationMemoryContext"> | string | null
-  rollingSummaryModel?: Prisma.StringNullableFilter<"ConversationMemoryContext"> | string | null
-  rollingSummaryProvider?: Prisma.EnumProviderNullableFilter<"ConversationMemoryContext"> | $Enums.Provider | null
-  rollingSummaryTokens?: Prisma.IntFilter<"ConversationMemoryContext"> | number
-  rollingSummaryUpdatedAt?: Prisma.DateTimeNullableFilter<"ConversationMemoryContext"> | Date | string | null
-  rollingSummaryState?: Prisma.EnumMemorySummaryStateFilter<"ConversationMemoryContext"> | $Enums.MemorySummaryState
-  rollingSummaryReasoningVersion?: Prisma.EnumMemoryRollingSummaryReasoningVersionFilter<"ConversationMemoryContext"> | $Enums.MemoryRollingSummaryReasoningVersion
-  rollingSummaryReasoningDuration?: Prisma.FloatFilter<"ConversationMemoryContext"> | number
-  rollingSummaryReasoningText?: Prisma.StringNullableFilter<"ConversationMemoryContext"> | string | null
-  rollingSummaryReasoningToolUseRaw?: Prisma.StringNullableFilter<"ConversationMemoryContext"> | string | null
-  lastIndexedOrdinalExclusive?: Prisma.IntFilter<"ConversationMemoryContext"> | number
-  lastChunkedAt?: Prisma.DateTimeNullableFilter<"ConversationMemoryContext"> | Date | string | null
-  totalTurns?: Prisma.IntFilter<"ConversationMemoryContext"> | number
-  chunkedTurns?: Prisma.IntFilter<"ConversationMemoryContext"> | number
-  totalTokens?: Prisma.IntFilter<"ConversationMemoryContext"> | number
-  contributingProviderModelsRaw?: Prisma.StringNullableFilter<"ConversationMemoryContext"> | string | null
-  createdAt?: Prisma.DateTimeFilter<"ConversationMemoryContext"> | Date | string
-  updatedAt?: Prisma.DateTimeFilter<"ConversationMemoryContext"> | Date | string
-  hasMultipleProviders?: Prisma.BoolFilter<"ConversationMemoryContext"> | boolean
-  hasMultipleModels?: Prisma.BoolFilter<"ConversationMemoryContext"> | boolean
+export type ConversationMemoryContextUncheckedUpdateOneWithoutConversationNestedInput = {
+  create?: Prisma.XOR<Prisma.ConversationMemoryContextCreateWithoutConversationInput, Prisma.ConversationMemoryContextUncheckedCreateWithoutConversationInput>
+  connectOrCreate?: Prisma.ConversationMemoryContextCreateOrConnectWithoutConversationInput
+  upsert?: Prisma.ConversationMemoryContextUpsertWithoutConversationInput
+  disconnect?: Prisma.ConversationMemoryContextWhereInput | boolean
+  delete?: Prisma.ConversationMemoryContextWhereInput | boolean
+  connect?: Prisma.ConversationMemoryContextWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ConversationMemoryContextUpdateToOneWithWhereWithoutConversationInput, Prisma.ConversationMemoryContextUpdateWithoutConversationInput>, Prisma.ConversationMemoryContextUncheckedUpdateWithoutConversationInput>
 }
 
 export type ConversationMemoryContextCreateWithoutMemoryChunksInput = {
@@ -1379,6 +1120,261 @@ export type ConversationMemoryContextUncheckedUpdateWithoutMemoryChunksInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   hasMultipleProviders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   hasMultipleModels?: Prisma.BoolFieldUpdateOperationsInput | boolean
+}
+
+export type ConversationMemoryContextCreateWithoutMemoryStoreInput = {
+  id?: string
+  schemaVersion?: $Enums.MemorySchemaVersion
+  conversationTitle?: string | null
+  firstMessageAt?: Date | string | null
+  lastMessageAt?: Date | string | null
+  rollingSummary?: string | null
+  rollingSummaryModel?: string | null
+  rollingSummaryProvider?: $Enums.Provider | null
+  rollingSummaryTokens?: number
+  rollingSummaryUpdatedAt?: Date | string | null
+  rollingSummaryState?: $Enums.MemorySummaryState
+  rollingSummaryReasoningVersion?: $Enums.MemoryRollingSummaryReasoningVersion
+  rollingSummaryReasoningDuration?: number
+  rollingSummaryReasoningText?: string | null
+  rollingSummaryReasoningToolUseRaw?: string | null
+  lastIndexedOrdinalExclusive?: number
+  lastChunkedAt?: Date | string | null
+  totalTurns?: number
+  chunkedTurns?: number
+  totalTokens?: number
+  contributingProviderModelsRaw?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  hasMultipleProviders?: boolean
+  hasMultipleModels?: boolean
+  conversation: Prisma.ConversationCreateNestedOneWithoutConversationContextStateInput
+  memoryChunks?: Prisma.ConversationMemoryChunkCreateNestedManyWithoutContextInput
+}
+
+export type ConversationMemoryContextUncheckedCreateWithoutMemoryStoreInput = {
+  id?: string
+  conversationId: string
+  schemaVersion?: $Enums.MemorySchemaVersion
+  conversationTitle?: string | null
+  firstMessageAt?: Date | string | null
+  lastMessageAt?: Date | string | null
+  rollingSummary?: string | null
+  rollingSummaryModel?: string | null
+  rollingSummaryProvider?: $Enums.Provider | null
+  rollingSummaryTokens?: number
+  rollingSummaryUpdatedAt?: Date | string | null
+  rollingSummaryState?: $Enums.MemorySummaryState
+  rollingSummaryReasoningVersion?: $Enums.MemoryRollingSummaryReasoningVersion
+  rollingSummaryReasoningDuration?: number
+  rollingSummaryReasoningText?: string | null
+  rollingSummaryReasoningToolUseRaw?: string | null
+  lastIndexedOrdinalExclusive?: number
+  lastChunkedAt?: Date | string | null
+  totalTurns?: number
+  chunkedTurns?: number
+  totalTokens?: number
+  contributingProviderModelsRaw?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  hasMultipleProviders?: boolean
+  hasMultipleModels?: boolean
+  memoryChunks?: Prisma.ConversationMemoryChunkUncheckedCreateNestedManyWithoutContextInput
+}
+
+export type ConversationMemoryContextCreateOrConnectWithoutMemoryStoreInput = {
+  where: Prisma.ConversationMemoryContextWhereUniqueInput
+  create: Prisma.XOR<Prisma.ConversationMemoryContextCreateWithoutMemoryStoreInput, Prisma.ConversationMemoryContextUncheckedCreateWithoutMemoryStoreInput>
+}
+
+export type ConversationMemoryContextCreateManyMemoryStoreInputEnvelope = {
+  data: Prisma.ConversationMemoryContextCreateManyMemoryStoreInput | Prisma.ConversationMemoryContextCreateManyMemoryStoreInput[]
+  skipDuplicates?: boolean
+}
+
+export type ConversationMemoryContextUpsertWithWhereUniqueWithoutMemoryStoreInput = {
+  where: Prisma.ConversationMemoryContextWhereUniqueInput
+  update: Prisma.XOR<Prisma.ConversationMemoryContextUpdateWithoutMemoryStoreInput, Prisma.ConversationMemoryContextUncheckedUpdateWithoutMemoryStoreInput>
+  create: Prisma.XOR<Prisma.ConversationMemoryContextCreateWithoutMemoryStoreInput, Prisma.ConversationMemoryContextUncheckedCreateWithoutMemoryStoreInput>
+}
+
+export type ConversationMemoryContextUpdateWithWhereUniqueWithoutMemoryStoreInput = {
+  where: Prisma.ConversationMemoryContextWhereUniqueInput
+  data: Prisma.XOR<Prisma.ConversationMemoryContextUpdateWithoutMemoryStoreInput, Prisma.ConversationMemoryContextUncheckedUpdateWithoutMemoryStoreInput>
+}
+
+export type ConversationMemoryContextUpdateManyWithWhereWithoutMemoryStoreInput = {
+  where: Prisma.ConversationMemoryContextScalarWhereInput
+  data: Prisma.XOR<Prisma.ConversationMemoryContextUpdateManyMutationInput, Prisma.ConversationMemoryContextUncheckedUpdateManyWithoutMemoryStoreInput>
+}
+
+export type ConversationMemoryContextScalarWhereInput = {
+  AND?: Prisma.ConversationMemoryContextScalarWhereInput | Prisma.ConversationMemoryContextScalarWhereInput[]
+  OR?: Prisma.ConversationMemoryContextScalarWhereInput[]
+  NOT?: Prisma.ConversationMemoryContextScalarWhereInput | Prisma.ConversationMemoryContextScalarWhereInput[]
+  id?: Prisma.StringFilter<"ConversationMemoryContext"> | string
+  storeId?: Prisma.StringFilter<"ConversationMemoryContext"> | string
+  conversationId?: Prisma.StringFilter<"ConversationMemoryContext"> | string
+  schemaVersion?: Prisma.EnumMemorySchemaVersionFilter<"ConversationMemoryContext"> | $Enums.MemorySchemaVersion
+  conversationTitle?: Prisma.StringNullableFilter<"ConversationMemoryContext"> | string | null
+  firstMessageAt?: Prisma.DateTimeNullableFilter<"ConversationMemoryContext"> | Date | string | null
+  lastMessageAt?: Prisma.DateTimeNullableFilter<"ConversationMemoryContext"> | Date | string | null
+  rollingSummary?: Prisma.StringNullableFilter<"ConversationMemoryContext"> | string | null
+  rollingSummaryModel?: Prisma.StringNullableFilter<"ConversationMemoryContext"> | string | null
+  rollingSummaryProvider?: Prisma.EnumProviderNullableFilter<"ConversationMemoryContext"> | $Enums.Provider | null
+  rollingSummaryTokens?: Prisma.IntFilter<"ConversationMemoryContext"> | number
+  rollingSummaryUpdatedAt?: Prisma.DateTimeNullableFilter<"ConversationMemoryContext"> | Date | string | null
+  rollingSummaryState?: Prisma.EnumMemorySummaryStateFilter<"ConversationMemoryContext"> | $Enums.MemorySummaryState
+  rollingSummaryReasoningVersion?: Prisma.EnumMemoryRollingSummaryReasoningVersionFilter<"ConversationMemoryContext"> | $Enums.MemoryRollingSummaryReasoningVersion
+  rollingSummaryReasoningDuration?: Prisma.FloatFilter<"ConversationMemoryContext"> | number
+  rollingSummaryReasoningText?: Prisma.StringNullableFilter<"ConversationMemoryContext"> | string | null
+  rollingSummaryReasoningToolUseRaw?: Prisma.StringNullableFilter<"ConversationMemoryContext"> | string | null
+  lastIndexedOrdinalExclusive?: Prisma.IntFilter<"ConversationMemoryContext"> | number
+  lastChunkedAt?: Prisma.DateTimeNullableFilter<"ConversationMemoryContext"> | Date | string | null
+  totalTurns?: Prisma.IntFilter<"ConversationMemoryContext"> | number
+  chunkedTurns?: Prisma.IntFilter<"ConversationMemoryContext"> | number
+  totalTokens?: Prisma.IntFilter<"ConversationMemoryContext"> | number
+  contributingProviderModelsRaw?: Prisma.StringNullableFilter<"ConversationMemoryContext"> | string | null
+  createdAt?: Prisma.DateTimeFilter<"ConversationMemoryContext"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"ConversationMemoryContext"> | Date | string
+  hasMultipleProviders?: Prisma.BoolFilter<"ConversationMemoryContext"> | boolean
+  hasMultipleModels?: Prisma.BoolFilter<"ConversationMemoryContext"> | boolean
+}
+
+export type ConversationMemoryContextCreateWithoutConversationInput = {
+  id?: string
+  schemaVersion?: $Enums.MemorySchemaVersion
+  conversationTitle?: string | null
+  firstMessageAt?: Date | string | null
+  lastMessageAt?: Date | string | null
+  rollingSummary?: string | null
+  rollingSummaryModel?: string | null
+  rollingSummaryProvider?: $Enums.Provider | null
+  rollingSummaryTokens?: number
+  rollingSummaryUpdatedAt?: Date | string | null
+  rollingSummaryState?: $Enums.MemorySummaryState
+  rollingSummaryReasoningVersion?: $Enums.MemoryRollingSummaryReasoningVersion
+  rollingSummaryReasoningDuration?: number
+  rollingSummaryReasoningText?: string | null
+  rollingSummaryReasoningToolUseRaw?: string | null
+  lastIndexedOrdinalExclusive?: number
+  lastChunkedAt?: Date | string | null
+  totalTurns?: number
+  chunkedTurns?: number
+  totalTokens?: number
+  contributingProviderModelsRaw?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  hasMultipleProviders?: boolean
+  hasMultipleModels?: boolean
+  memoryStore: Prisma.ConversationMemoryStoreCreateNestedOneWithoutContextsInput
+  memoryChunks?: Prisma.ConversationMemoryChunkCreateNestedManyWithoutContextInput
+}
+
+export type ConversationMemoryContextUncheckedCreateWithoutConversationInput = {
+  id?: string
+  storeId: string
+  schemaVersion?: $Enums.MemorySchemaVersion
+  conversationTitle?: string | null
+  firstMessageAt?: Date | string | null
+  lastMessageAt?: Date | string | null
+  rollingSummary?: string | null
+  rollingSummaryModel?: string | null
+  rollingSummaryProvider?: $Enums.Provider | null
+  rollingSummaryTokens?: number
+  rollingSummaryUpdatedAt?: Date | string | null
+  rollingSummaryState?: $Enums.MemorySummaryState
+  rollingSummaryReasoningVersion?: $Enums.MemoryRollingSummaryReasoningVersion
+  rollingSummaryReasoningDuration?: number
+  rollingSummaryReasoningText?: string | null
+  rollingSummaryReasoningToolUseRaw?: string | null
+  lastIndexedOrdinalExclusive?: number
+  lastChunkedAt?: Date | string | null
+  totalTurns?: number
+  chunkedTurns?: number
+  totalTokens?: number
+  contributingProviderModelsRaw?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  hasMultipleProviders?: boolean
+  hasMultipleModels?: boolean
+  memoryChunks?: Prisma.ConversationMemoryChunkUncheckedCreateNestedManyWithoutContextInput
+}
+
+export type ConversationMemoryContextCreateOrConnectWithoutConversationInput = {
+  where: Prisma.ConversationMemoryContextWhereUniqueInput
+  create: Prisma.XOR<Prisma.ConversationMemoryContextCreateWithoutConversationInput, Prisma.ConversationMemoryContextUncheckedCreateWithoutConversationInput>
+}
+
+export type ConversationMemoryContextUpsertWithoutConversationInput = {
+  update: Prisma.XOR<Prisma.ConversationMemoryContextUpdateWithoutConversationInput, Prisma.ConversationMemoryContextUncheckedUpdateWithoutConversationInput>
+  create: Prisma.XOR<Prisma.ConversationMemoryContextCreateWithoutConversationInput, Prisma.ConversationMemoryContextUncheckedCreateWithoutConversationInput>
+  where?: Prisma.ConversationMemoryContextWhereInput
+}
+
+export type ConversationMemoryContextUpdateToOneWithWhereWithoutConversationInput = {
+  where?: Prisma.ConversationMemoryContextWhereInput
+  data: Prisma.XOR<Prisma.ConversationMemoryContextUpdateWithoutConversationInput, Prisma.ConversationMemoryContextUncheckedUpdateWithoutConversationInput>
+}
+
+export type ConversationMemoryContextUpdateWithoutConversationInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  schemaVersion?: Prisma.EnumMemorySchemaVersionFieldUpdateOperationsInput | $Enums.MemorySchemaVersion
+  conversationTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firstMessageAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastMessageAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rollingSummary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rollingSummaryModel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rollingSummaryProvider?: Prisma.NullableEnumProviderFieldUpdateOperationsInput | $Enums.Provider | null
+  rollingSummaryTokens?: Prisma.IntFieldUpdateOperationsInput | number
+  rollingSummaryUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rollingSummaryState?: Prisma.EnumMemorySummaryStateFieldUpdateOperationsInput | $Enums.MemorySummaryState
+  rollingSummaryReasoningVersion?: Prisma.EnumMemoryRollingSummaryReasoningVersionFieldUpdateOperationsInput | $Enums.MemoryRollingSummaryReasoningVersion
+  rollingSummaryReasoningDuration?: Prisma.FloatFieldUpdateOperationsInput | number
+  rollingSummaryReasoningText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rollingSummaryReasoningToolUseRaw?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastIndexedOrdinalExclusive?: Prisma.IntFieldUpdateOperationsInput | number
+  lastChunkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totalTurns?: Prisma.IntFieldUpdateOperationsInput | number
+  chunkedTurns?: Prisma.IntFieldUpdateOperationsInput | number
+  totalTokens?: Prisma.IntFieldUpdateOperationsInput | number
+  contributingProviderModelsRaw?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  hasMultipleProviders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  hasMultipleModels?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  memoryStore?: Prisma.ConversationMemoryStoreUpdateOneRequiredWithoutContextsNestedInput
+  memoryChunks?: Prisma.ConversationMemoryChunkUpdateManyWithoutContextNestedInput
+}
+
+export type ConversationMemoryContextUncheckedUpdateWithoutConversationInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  storeId?: Prisma.StringFieldUpdateOperationsInput | string
+  schemaVersion?: Prisma.EnumMemorySchemaVersionFieldUpdateOperationsInput | $Enums.MemorySchemaVersion
+  conversationTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firstMessageAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastMessageAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rollingSummary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rollingSummaryModel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rollingSummaryProvider?: Prisma.NullableEnumProviderFieldUpdateOperationsInput | $Enums.Provider | null
+  rollingSummaryTokens?: Prisma.IntFieldUpdateOperationsInput | number
+  rollingSummaryUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rollingSummaryState?: Prisma.EnumMemorySummaryStateFieldUpdateOperationsInput | $Enums.MemorySummaryState
+  rollingSummaryReasoningVersion?: Prisma.EnumMemoryRollingSummaryReasoningVersionFieldUpdateOperationsInput | $Enums.MemoryRollingSummaryReasoningVersion
+  rollingSummaryReasoningDuration?: Prisma.FloatFieldUpdateOperationsInput | number
+  rollingSummaryReasoningText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rollingSummaryReasoningToolUseRaw?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastIndexedOrdinalExclusive?: Prisma.IntFieldUpdateOperationsInput | number
+  lastChunkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totalTurns?: Prisma.IntFieldUpdateOperationsInput | number
+  chunkedTurns?: Prisma.IntFieldUpdateOperationsInput | number
+  totalTokens?: Prisma.IntFieldUpdateOperationsInput | number
+  contributingProviderModelsRaw?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  hasMultipleProviders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  hasMultipleModels?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  memoryChunks?: Prisma.ConversationMemoryChunkUncheckedUpdateManyWithoutContextNestedInput
 }
 
 export type ConversationMemoryContextCreateManyMemoryStoreInput = {
@@ -1687,6 +1683,9 @@ export type $ConversationMemoryContextPayload<ExtArgs extends runtime.Types.Exte
     conversationId: string
     schemaVersion: $Enums.MemorySchemaVersion
     conversationTitle: string | null
+    /**
+     * time boundaries for quick range queries
+     */
     firstMessageAt: Date | null
     lastMessageAt: Date | null
     rollingSummary: string | null
@@ -1724,6 +1723,9 @@ export type $ConversationMemoryContextPayload<ExtArgs extends runtime.Types.Exte
     totalTurns: number
     chunkedTurns: number
     totalTokens: number
+    /**
+     * "ANTHROPIC:claude-opus-4-5-20251101::GROK:grok-4-1-fast-reasoning"
+     */
     contributingProviderModelsRaw: string | null
     createdAt: Date
     updatedAt: Date

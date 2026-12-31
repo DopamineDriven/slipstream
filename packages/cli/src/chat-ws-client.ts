@@ -55,6 +55,25 @@ class EventHandlerRegistry {
     "asset_upload_instructions_error",
     "asset_upload_prepare",
     "asset_upload_progress",
+    "chess_evaluation",
+    "chess_match_cancel",
+    "chess_match_canceled",
+    "chess_match_error",
+    "chess_match_finished",
+    "chess_match_interrupted",
+    "chess_match_pause",
+    "chess_match_paused",
+    "chess_match_pause_pending",
+    "chess_match_rehydrate",
+    "chess_match_rehydrated",
+    "chess_match_resume",
+    "chess_match_resumed",
+    "chess_match_start",
+    "chess_match_started",
+    "chess_turn_chunk",
+    "chess_turn_ready",
+    "chess_turn_request",
+    "chess_turn_response",
     "cli_config_hydrate",
     "cli_config_hydrate_ack",
     "cli_config_update",
@@ -335,6 +354,121 @@ class EventHandlerRegistry {
       cli_recent_convos_ack: () => {
         const handler = this.handlers.cli_recent_convos_ack;
         if (handler && event.type === "cli_recent_convos_ack") {
+          handler(event, socket);
+        }
+      },
+      chess_evaluation: () => {
+        const handler = this.handlers.chess_evaluation;
+        if (handler && event.type === "chess_evaluation") {
+          handler(event, socket);
+        }
+      },
+
+      chess_match_cancel: () => {
+        const handler = this.handlers.chess_match_cancel;
+        if (handler && event.type === "chess_match_cancel") {
+          handler(event, socket);
+        }
+      },
+      chess_match_canceled: () => {
+        const handler = this.handlers.chess_match_canceled;
+        if (handler && event.type === "chess_match_canceled") {
+          handler(event, socket);
+        }
+      },
+      chess_match_error: () => {
+        const handler = this.handlers.chess_match_error;
+        if (handler && event.type === "chess_match_error") {
+          handler(event, socket);
+        }
+      },
+      chess_match_finished: () => {
+        const handler = this.handlers.chess_match_finished;
+        if (handler && event.type === "chess_match_finished") {
+          handler(event, socket);
+        }
+      },
+      chess_match_interrupted: () => {
+        const handler = this.handlers.chess_match_interrupted;
+        if (handler && event.type === "chess_match_interrupted") {
+          handler(event, socket);
+        }
+      },
+      chess_match_pause: () => {
+        const handler = this.handlers.chess_match_pause;
+        if (handler && event.type === "chess_match_pause") {
+          handler(event, socket);
+        }
+      },
+      chess_match_paused: () => {
+        const handler = this.handlers.chess_match_paused;
+        if (handler && event.type === "chess_match_paused") {
+          handler(event, socket);
+        }
+      },
+      chess_match_pause_pending: () => {
+        const handler = this.handlers.chess_match_pause_pending;
+        if (handler && event.type === "chess_match_pause_pending") {
+          handler(event, socket);
+        }
+      },
+      chess_match_rehydrate: () => {
+        const handler = this.handlers.chess_match_rehydrate;
+        if (handler && event.type === "chess_match_rehydrate") {
+          handler(event, socket);
+        }
+      },
+      chess_match_rehydrated: () => {
+        const handler = this.handlers.chess_match_rehydrated;
+        if (handler && event.type === "chess_match_rehydrated") {
+          handler(event, socket);
+        }
+      },
+      chess_match_resume: () => {
+        const handler = this.handlers.chess_match_resume;
+        if (handler && event.type === "chess_match_resume") {
+          handler(event, socket);
+        }
+      },
+      chess_match_resumed: () => {
+        const handler = this.handlers.chess_match_resumed;
+        if (handler && event.type === "chess_match_resumed") {
+          handler(event, socket);
+        }
+      },
+      chess_match_start: () => {
+        const handler = this.handlers.chess_match_start;
+        if (handler && event.type === "chess_match_start") {
+          handler(event, socket);
+        }
+      },
+      chess_match_started: () => {
+        const handler = this.handlers.chess_match_started;
+        if (handler && event.type === "chess_match_started") {
+          handler(event, socket);
+        }
+      },
+      chess_turn_chunk: () => {
+        const handler = this.handlers.chess_turn_chunk;
+        if (handler && event.type === "chess_turn_chunk") {
+          handler(event, socket);
+        }
+      },
+      chess_turn_ready: () => {
+        const handler = this.handlers.chess_turn_ready;
+        if (handler && event.type === "chess_turn_ready") {
+          handler(event, socket);
+        }
+      },
+      chess_turn_request: () => {
+        const handler = this.handlers.chess_turn_request;
+        if (handler && event.type === "chess_turn_request") {
+          handler(event, socket);
+        }
+      },
+      chess_turn_response: () => {
+        const handler = this.handlers.chess_turn_response;
+        if (handler && event.type === "chess_turn_response") {
           handler(event, socket);
         }
       },

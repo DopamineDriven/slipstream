@@ -328,7 +328,11 @@ export class OpenAIServiceWorkup extends OpenAIBaseService {
       return [
         {
           type: "web_search",
-          user_location
+          user_location,
+          image_settings: {
+            caption: true
+          },
+          search_content_types: ["image", "text"]
         },
         {
           type: "code_interpreter",

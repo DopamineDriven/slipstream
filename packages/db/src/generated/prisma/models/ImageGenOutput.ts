@@ -586,16 +586,6 @@ export type ImageGenOutputNullableScalarRelationFilter = {
   isNot?: Prisma.ImageGenOutputWhereInput | null
 }
 
-export type ImageGenOutputListRelationFilter = {
-  every?: Prisma.ImageGenOutputWhereInput
-  some?: Prisma.ImageGenOutputWhereInput
-  none?: Prisma.ImageGenOutputWhereInput
-}
-
-export type ImageGenOutputOrderByRelationAggregateInput = {
-  _count?: Prisma.SortOrder
-}
-
 export type ImageGenOutputJobIdSeriesIdKindSeriesIndexCompoundUniqueInput = {
   jobId: string
   seriesId: string
@@ -680,6 +670,16 @@ export type ImageGenOutputSumOrderByAggregateInput = {
   height?: Prisma.SortOrder
 }
 
+export type ImageGenOutputListRelationFilter = {
+  every?: Prisma.ImageGenOutputWhereInput
+  some?: Prisma.ImageGenOutputWhereInput
+  none?: Prisma.ImageGenOutputWhereInput
+}
+
+export type ImageGenOutputOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
+}
+
 export type ImageGenOutputCreateNestedOneWithoutAttachmentInput = {
   create?: Prisma.XOR<Prisma.ImageGenOutputCreateWithoutAttachmentInput, Prisma.ImageGenOutputUncheckedCreateWithoutAttachmentInput>
   connectOrCreate?: Prisma.ImageGenOutputCreateOrConnectWithoutAttachmentInput
@@ -710,6 +710,10 @@ export type ImageGenOutputUncheckedUpdateOneWithoutAttachmentNestedInput = {
   delete?: Prisma.ImageGenOutputWhereInput | boolean
   connect?: Prisma.ImageGenOutputWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.ImageGenOutputUpdateToOneWithWhereWithoutAttachmentInput, Prisma.ImageGenOutputUpdateWithoutAttachmentInput>, Prisma.ImageGenOutputUncheckedUpdateWithoutAttachmentInput>
+}
+
+export type EnumImageGenOutputKindFieldUpdateOperationsInput = {
+  set?: $Enums.ImageGenOutputKind
 }
 
 export type ImageGenOutputCreateNestedManyWithoutJobInput = {
@@ -752,10 +756,6 @@ export type ImageGenOutputUncheckedUpdateManyWithoutJobNestedInput = {
   update?: Prisma.ImageGenOutputUpdateWithWhereUniqueWithoutJobInput | Prisma.ImageGenOutputUpdateWithWhereUniqueWithoutJobInput[]
   updateMany?: Prisma.ImageGenOutputUpdateManyWithWhereWithoutJobInput | Prisma.ImageGenOutputUpdateManyWithWhereWithoutJobInput[]
   deleteMany?: Prisma.ImageGenOutputScalarWhereInput | Prisma.ImageGenOutputScalarWhereInput[]
-}
-
-export type EnumImageGenOutputKindFieldUpdateOperationsInput = {
-  set?: $Enums.ImageGenOutputKind
 }
 
 export type ImageGenOutputCreateWithoutAttachmentInput = {
@@ -1139,6 +1139,9 @@ export type $ImageGenOutputPayload<ExtArgs extends runtime.Types.Extensions.Inte
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     jobId: string
+    /**
+     * 0..n-1 -- 0..0 (dall-e-3, n=1) -- 0..3 (all imagen- models, n <= 4) -- 0..9 (all other models, n <=10)
+     */
     jobIndex: number
     kind: $Enums.ImageGenOutputKind
     seriesIndex: number

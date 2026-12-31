@@ -127,6 +127,22 @@ export const AudioGenStage = {
 export type AudioGenStage = (typeof AudioGenStage)[keyof typeof AudioGenStage]
 
 
+export const ChessEngine = {
+  STOCKFISH: 'STOCKFISH'
+} as const
+
+export type ChessEngine = (typeof ChessEngine)[keyof typeof ChessEngine]
+
+
+export const ChessPlayerType = {
+  USER: 'USER',
+  MODEL: 'MODEL',
+  ENGINE: 'ENGINE'
+} as const
+
+export type ChessPlayerType = (typeof ChessPlayerType)[keyof typeof ChessPlayerType]
+
+
 export const ChessMatchStatus = {
   QUEUED: 'QUEUED',
   IN_PROGRESS: 'IN_PROGRESS',
@@ -155,75 +171,17 @@ export const ChessColor = {
 export type ChessColor = (typeof ChessColor)[keyof typeof ChessColor]
 
 
-export const ChessPlayerType = {
-  USER: 'USER',
-  MODEL: 'MODEL',
-  ENGINE: 'ENGINE'
-} as const
-
-export type ChessPlayerType = (typeof ChessPlayerType)[keyof typeof ChessPlayerType]
-
-
-export const ChessEngine = {
-  STOCKFISH: 'STOCKFISH'
-} as const
-
-export type ChessEngine = (typeof ChessEngine)[keyof typeof ChessEngine]
-
-
 export const ChessEnding = {
   CHECKMATE: 'CHECKMATE',
   STALEMATE: 'STALEMATE',
   INSUFFICIENT_MATERIAL: 'INSUFFICIENT_MATERIAL',
   FIVEFOLD_REPETITION: 'FIVEFOLD_REPETITION',
   SEVENTY_FIVE_MOVES: 'SEVENTY_FIVE_MOVES',
-  RESIGNATION: 'RESIGNATION'
+  RESIGNATION: 'RESIGNATION',
+  TIMEOUT: 'TIMEOUT'
 } as const
 
 export type ChessEnding = (typeof ChessEnding)[keyof typeof ChessEnding]
-
-
-export const ChessAttemptOutcome = {
-  MOVE: 'MOVE',
-  RESIGN: 'RESIGN',
-  NO_ACTION: 'NO_ACTION',
-  MULTIPLE_ACTIONS: 'MULTIPLE_ACTIONS',
-  REJECTED: 'REJECTED',
-  REFUSED: 'REFUSED',
-  INTERRUPTED: 'INTERRUPTED',
-  CANCELLED: 'CANCELLED'
-} as const
-
-export type ChessAttemptOutcome = (typeof ChessAttemptOutcome)[keyof typeof ChessAttemptOutcome]
-
-
-export const ChessRejection = {
-  MALFORMED: 'MALFORMED',
-  ILLEGAL: 'ILLEGAL',
-  GAME_OVER: 'GAME_OVER'
-} as const
-
-export type ChessRejection = (typeof ChessRejection)[keyof typeof ChessRejection]
-
-
-export const ChessBlockType = {
-  ENCRYPTED_THINKING: 'ENCRYPTED_THINKING',
-  THINKING: 'THINKING',
-  TEXT: 'TEXT',
-  FUNCTION_CALLED: 'FUNCTION_CALLED',
-  FUNCTION_OUTPUT: 'FUNCTION_OUTPUT'
-} as const
-
-export type ChessBlockType = (typeof ChessBlockType)[keyof typeof ChessBlockType]
-
-
-export const ChessAnalysisPurpose = {
-  EVALUATION: 'EVALUATION',
-  HINT: 'HINT',
-  POST_GAME: 'POST_GAME'
-} as const
-
-export type ChessAnalysisPurpose = (typeof ChessAnalysisPurpose)[keyof typeof ChessAnalysisPurpose]
 
 
 export const ChessMatchComposition = {
@@ -237,11 +195,162 @@ export const ChessMatchComposition = {
 export type ChessMatchComposition = (typeof ChessMatchComposition)[keyof typeof ChessMatchComposition]
 
 
+export const ChessTimeControl = {
+  BULLET_1_0: 'BULLET_1_0',
+  BLITZ_3_0: 'BLITZ_3_0',
+  BLITZ_5_0: 'BLITZ_5_0',
+  RAPID_10_0: 'RAPID_10_0',
+  UNLIMITED: 'UNLIMITED'
+} as const
+
+export type ChessTimeControl = (typeof ChessTimeControl)[keyof typeof ChessTimeControl]
+
+
+export const ChessWordingVersion = {
+  v1_0: 'v1_0',
+  v1_1: 'v1_1',
+  v1_2: 'v1_2',
+  v1_3: 'v1_3'
+} as const
+
+export type ChessWordingVersion = (typeof ChessWordingVersion)[keyof typeof ChessWordingVersion]
+
+
+export const ChessAnalysisPurpose = {
+  EVALUATION: 'EVALUATION',
+  HINT: 'HINT',
+  POST_GAME: 'POST_GAME',
+  ENGINE_MOVE: 'ENGINE_MOVE'
+} as const
+
+export type ChessAnalysisPurpose = (typeof ChessAnalysisPurpose)[keyof typeof ChessAnalysisPurpose]
+
+
+export const ChessToolUseIO = {
+  INPUT: 'INPUT',
+  OUTPUT: 'OUTPUT'
+} as const
+
+export type ChessToolUseIO = (typeof ChessToolUseIO)[keyof typeof ChessToolUseIO]
+
+
+export const ChessToolUseStatus = {
+  IN_PROGRESS: 'IN_PROGRESS',
+  COMPLETED: 'COMPLETED',
+  FAILED: 'FAILED'
+} as const
+
+export type ChessToolUseStatus = (typeof ChessToolUseStatus)[keyof typeof ChessToolUseStatus]
+
+
+export const ChessToolCaller = {
+  DIRECT: 'DIRECT',
+  PROGRAMMATIC: 'PROGRAMMATIC'
+} as const
+
+export type ChessToolCaller = (typeof ChessToolCaller)[keyof typeof ChessToolCaller]
+
+
+export const ChessToolType = {
+  SUBMIT_ACTION: 'SUBMIT_ACTION',
+  INSPECT_POSITION: 'INSPECT_POSITION',
+  EXPLORE_LINE: 'EXPLORE_LINE',
+  HINT: 'HINT',
+  CLOCK: 'CLOCK'
+} as const
+
+export type ChessToolType = (typeof ChessToolType)[keyof typeof ChessToolType]
+
+
+export const ChessBlockType = {
+  ENCRYPTED_THINKING: 'ENCRYPTED_THINKING',
+  THINKING: 'THINKING',
+  TEXT: 'TEXT',
+  TOOL_USE: 'TOOL_USE'
+} as const
+
+export type ChessBlockType = (typeof ChessBlockType)[keyof typeof ChessBlockType]
+
+
+export const ChessRoundEnding = {
+  COMPLETED: 'COMPLETED',
+  NO_ACTION: 'NO_ACTION',
+  REFUSED: 'REFUSED',
+  INTERRUPTED: 'INTERRUPTED',
+  CANCELLED: 'CANCELLED',
+  TIMED_OUT: 'TIMED_OUT'
+} as const
+
+export type ChessRoundEnding = (typeof ChessRoundEnding)[keyof typeof ChessRoundEnding]
+
+
 export const CliConfigSchemaVersion = {
   v1_0: 'v1_0'
 } as const
 
 export type CliConfigSchemaVersion = (typeof CliConfigSchemaVersion)[keyof typeof CliConfigSchemaVersion]
+
+
+export const MemoryChunkingState = {
+  QUEUED: 'QUEUED',
+  CHUNKING: 'CHUNKING',
+  EMBEDDING: 'EMBEDDING',
+  INDEXED: 'INDEXED',
+  ERROR: 'ERROR'
+} as const
+
+export type MemoryChunkingState = (typeof MemoryChunkingState)[keyof typeof MemoryChunkingState]
+
+
+export const MemoryChunkBoundaryReason = {
+  MESSAGE_COUNT: 'MESSAGE_COUNT',
+  TOKEN_LIMIT: 'TOKEN_LIMIT',
+  IDLE_TIME: 'IDLE_TIME',
+  TOPIC_SHIFT: 'TOPIC_SHIFT',
+  SESSION_END: 'SESSION_END',
+  OTHER: 'OTHER'
+} as const
+
+export type MemoryChunkBoundaryReason = (typeof MemoryChunkBoundaryReason)[keyof typeof MemoryChunkBoundaryReason]
+
+
+export const MemoryChunkSummaryPromptVersion = {
+  v1_0: 'v1_0'
+} as const
+
+export type MemoryChunkSummaryPromptVersion = (typeof MemoryChunkSummaryPromptVersion)[keyof typeof MemoryChunkSummaryPromptVersion]
+
+
+export const MemorySummaryState = {
+  QUEUED: 'QUEUED',
+  SUMMARIZING: 'SUMMARIZING',
+  READY: 'READY',
+  ERROR: 'ERROR',
+  SKIPPED: 'SKIPPED'
+} as const
+
+export type MemorySummaryState = (typeof MemorySummaryState)[keyof typeof MemorySummaryState]
+
+
+export const MemoryTranscriptRendererVersion = {
+  v1_0: 'v1_0'
+} as const
+
+export type MemoryTranscriptRendererVersion = (typeof MemoryTranscriptRendererVersion)[keyof typeof MemoryTranscriptRendererVersion]
+
+
+export const MemoryRollingSummaryReasoningVersion = {
+  v1_0: 'v1_0'
+} as const
+
+export type MemoryRollingSummaryReasoningVersion = (typeof MemoryRollingSummaryReasoningVersion)[keyof typeof MemoryRollingSummaryReasoningVersion]
+
+
+export const MemorySchemaVersion = {
+  v1_0: 'v1_0'
+} as const
+
+export type MemorySchemaVersion = (typeof MemorySchemaVersion)[keyof typeof MemorySchemaVersion]
 
 
 export const ReasoningEffort = {
@@ -361,14 +470,6 @@ export const DocumentPaperSize = {
 export type DocumentPaperSize = (typeof DocumentPaperSize)[keyof typeof DocumentPaperSize]
 
 
-export const HmemSearchScope = {
-  CURRENT_CONVERSATION: 'CURRENT_CONVERSATION',
-  ALL_CONVERSATIONS: 'ALL_CONVERSATIONS'
-} as const
-
-export type HmemSearchScope = (typeof HmemSearchScope)[keyof typeof HmemSearchScope]
-
-
 export const HmemGetChunkMode = {
   BY_ID: 'BY_ID',
   BY_ORDINAL: 'BY_ORDINAL'
@@ -383,6 +484,14 @@ export const HmemGetChunkDirection = {
 } as const
 
 export type HmemGetChunkDirection = (typeof HmemGetChunkDirection)[keyof typeof HmemGetChunkDirection]
+
+
+export const HmemSearchScope = {
+  CURRENT_CONVERSATION: 'CURRENT_CONVERSATION',
+  ALL_CONVERSATIONS: 'ALL_CONVERSATIONS'
+} as const
+
+export type HmemSearchScope = (typeof HmemSearchScope)[keyof typeof HmemSearchScope]
 
 
 export const ImageRefDesignation = {
@@ -451,15 +560,6 @@ export const ImageGenStage = {
 export type ImageGenStage = (typeof ImageGenStage)[keyof typeof ImageGenStage]
 
 
-export const LocalToolingType = {
-  REPO_SEARCH: 'REPO_SEARCH',
-  READ_FILE: 'READ_FILE',
-  LIST_DIRECTORY: 'LIST_DIRECTORY'
-} as const
-
-export type LocalToolingType = (typeof LocalToolingType)[keyof typeof LocalToolingType]
-
-
 export const LocalToolingEntryKind = {
   FILE: 'FILE',
   DIRECTORY: 'DIRECTORY',
@@ -470,66 +570,13 @@ export const LocalToolingEntryKind = {
 export type LocalToolingEntryKind = (typeof LocalToolingEntryKind)[keyof typeof LocalToolingEntryKind]
 
 
-export const MemoryChunkingState = {
-  QUEUED: 'QUEUED',
-  CHUNKING: 'CHUNKING',
-  EMBEDDING: 'EMBEDDING',
-  INDEXED: 'INDEXED',
-  ERROR: 'ERROR'
+export const LocalToolingType = {
+  REPO_SEARCH: 'REPO_SEARCH',
+  READ_FILE: 'READ_FILE',
+  LIST_DIRECTORY: 'LIST_DIRECTORY'
 } as const
 
-export type MemoryChunkingState = (typeof MemoryChunkingState)[keyof typeof MemoryChunkingState]
-
-
-export const MemorySummaryState = {
-  QUEUED: 'QUEUED',
-  SUMMARIZING: 'SUMMARIZING',
-  READY: 'READY',
-  ERROR: 'ERROR',
-  SKIPPED: 'SKIPPED'
-} as const
-
-export type MemorySummaryState = (typeof MemorySummaryState)[keyof typeof MemorySummaryState]
-
-
-export const MemoryChunkBoundaryReason = {
-  MESSAGE_COUNT: 'MESSAGE_COUNT',
-  TOKEN_LIMIT: 'TOKEN_LIMIT',
-  IDLE_TIME: 'IDLE_TIME',
-  TOPIC_SHIFT: 'TOPIC_SHIFT',
-  SESSION_END: 'SESSION_END',
-  OTHER: 'OTHER'
-} as const
-
-export type MemoryChunkBoundaryReason = (typeof MemoryChunkBoundaryReason)[keyof typeof MemoryChunkBoundaryReason]
-
-
-export const MemorySchemaVersion = {
-  v1_0: 'v1_0'
-} as const
-
-export type MemorySchemaVersion = (typeof MemorySchemaVersion)[keyof typeof MemorySchemaVersion]
-
-
-export const MemoryTranscriptRendererVersion = {
-  v1_0: 'v1_0'
-} as const
-
-export type MemoryTranscriptRendererVersion = (typeof MemoryTranscriptRendererVersion)[keyof typeof MemoryTranscriptRendererVersion]
-
-
-export const MemoryChunkSummaryPromptVersion = {
-  v1_0: 'v1_0'
-} as const
-
-export type MemoryChunkSummaryPromptVersion = (typeof MemoryChunkSummaryPromptVersion)[keyof typeof MemoryChunkSummaryPromptVersion]
-
-
-export const MemoryRollingSummaryReasoningVersion = {
-  v1_0: 'v1_0'
-} as const
-
-export type MemoryRollingSummaryReasoningVersion = (typeof MemoryRollingSummaryReasoningVersion)[keyof typeof MemoryRollingSummaryReasoningVersion]
+export type LocalToolingType = (typeof LocalToolingType)[keyof typeof LocalToolingType]
 
 
 export const MessageCitationKind = {
@@ -616,6 +663,16 @@ export const PosterDriver = {
 export type PosterDriver = (typeof PosterDriver)[keyof typeof PosterDriver]
 
 
+export const ProviderDocState = {
+  PENDING: 'PENDING',
+  PROCESSING: 'PROCESSING',
+  ACTIVE: 'ACTIVE',
+  FAILED: 'FAILED'
+} as const
+
+export type ProviderDocState = (typeof ProviderDocState)[keyof typeof ProviderDocState]
+
+
 export const ProviderAssetState = {
   PENDING: 'PENDING',
   ACTIVE: 'ACTIVE',
@@ -625,16 +682,6 @@ export const ProviderAssetState = {
 } as const
 
 export type ProviderAssetState = (typeof ProviderAssetState)[keyof typeof ProviderAssetState]
-
-
-export const ProviderDocState = {
-  PENDING: 'PENDING',
-  PROCESSING: 'PROCESSING',
-  ACTIVE: 'ACTIVE',
-  FAILED: 'FAILED'
-} as const
-
-export type ProviderDocState = (typeof ProviderDocState)[keyof typeof ProviderDocState]
 
 
 export const Provider = {
@@ -663,7 +710,8 @@ export const ToolKind = {
   USER_STORE: 'USER_STORE',
   LOCAL_TOOLING: 'LOCAL_TOOLING',
   TERM_ORIGIN: 'TERM_ORIGIN',
-  WEB: 'WEB',
+  WEB_SEARCH: 'WEB_SEARCH',
+  WEB_FETCH: 'WEB_FETCH',
   IMAGE_GEN: 'IMAGE_GEN',
   X_SEARCH: 'X_SEARCH',
   CODE_EXECUTION: 'CODE_EXECUTION'
@@ -683,7 +731,8 @@ export type ToolIO = (typeof ToolIO)[keyof typeof ToolIO]
 export const ToolStatus = {
   IN_PROGRESS: 'IN_PROGRESS',
   COMPLETED: 'COMPLETED',
-  FAILED: 'FAILED'
+  FAILED: 'FAILED',
+  INCOMPLETE: 'INCOMPLETE'
 } as const
 
 export type ToolStatus = (typeof ToolStatus)[keyof typeof ToolStatus]
@@ -739,6 +788,18 @@ export const AnnotSubtype = {
 export type AnnotSubtype = (typeof AnnotSubtype)[keyof typeof AnnotSubtype]
 
 
+export const UserStoreChunkState = {
+  QUEUED: 'QUEUED',
+  EMBEDDING: 'EMBEDDING',
+  READY: 'READY',
+  ERROR: 'ERROR',
+  RETRYING: 'RETRYING',
+  ABANDONED: 'ABANDONED'
+} as const
+
+export type UserStoreChunkState = (typeof UserStoreChunkState)[keyof typeof UserStoreChunkState]
+
+
 export const VisualMediaContent = {
   PHOTOS: 'PHOTOS',
   CHARTS: 'CHARTS',
@@ -773,18 +834,6 @@ export const UserStoreDocState = {
 } as const
 
 export type UserStoreDocState = (typeof UserStoreDocState)[keyof typeof UserStoreDocState]
-
-
-export const UserStoreChunkState = {
-  QUEUED: 'QUEUED',
-  EMBEDDING: 'EMBEDDING',
-  READY: 'READY',
-  ERROR: 'ERROR',
-  RETRYING: 'RETRYING',
-  ABANDONED: 'ABANDONED'
-} as const
-
-export type UserStoreChunkState = (typeof UserStoreChunkState)[keyof typeof UserStoreChunkState]
 
 
 export const UserStoreSchemaVersion = {
@@ -833,3 +882,11 @@ export const VideoGenMode = {
 } as const
 
 export type VideoGenMode = (typeof VideoGenMode)[keyof typeof VideoGenMode]
+
+
+export const WebFetchAction = {
+  FETCH: 'FETCH',
+  FIND_IN_PAGE: 'FIND_IN_PAGE'
+} as const
+
+export type WebFetchAction = (typeof WebFetchAction)[keyof typeof WebFetchAction]

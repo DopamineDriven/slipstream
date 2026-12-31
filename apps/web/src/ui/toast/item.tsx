@@ -7,7 +7,7 @@ import { useAutoDismiss } from "@/hooks/use-auto-dismiss";
 import { cn } from "@/lib/utils";
 import { animate, motion, useMotionValue } from "motion/react";
 import type { BaseSVGProps } from "@slipstream/ui";
-import { CircleAlert, CircleCheck, Info, X } from "@slipstream/ui";
+import { CircleAlert, CircleCheck, Info, X } from "@d0paminedriven/icons";
 
 const EXIT_EASE = [0.215, 0.61, 0.355, 1] as const satisfies Easing;
 const SWIPE_DISMISS_OFFSET = 72;

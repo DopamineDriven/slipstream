@@ -1,0 +1,64 @@
+enum MemorySummaryState {
+  QUEUED
+  SUMMARIZING
+  READY
+  ERROR
+  SKIPPED
+}
+
+enum MemoryTranscriptRendererVersion {
+  v1_0
+}
+
+/// Fold-prompt era for the rolling summary — versioned independently of the
+/// section-summary prompt (the two calls evolve separately). Same no-cascade
+/// policy as MemoryChunkSummaryPromptVersion.
+enum MemoryRollingSummaryReasoningVersion {
+  v1_0
+}
+
+model ConversationMemoryContext {
+  id                                String                               @id @default(cuid(2))
+  storeId                           String
+  conversationId                    String                               @unique
+  schemaVersion                     MemorySchemaVersion                  @default(v1_0)
+  conversationTitle                 String?
+  /// time boundaries for quick range queries
+  firstMessageAt                    DateTime?
+  lastMessageAt                     DateTime?
+  rollingSummary                    String?                              @db.Text
+  rollingSummaryModel               String? // Model that last updated the rolling summary (e.g. "claude-sonnet-4-5")
+  rollingSummaryProvider            Provider? // Provider that last updated the rolling summary (enables model union narrowing)
+  rollingSummaryTokens              Int                                  @default(0)
+  rollingSummaryUpdatedAt           DateTime?
+  /// fold-job lifecycle — QUEUED until the first fold; SUMMARIZING during; READY/ERROR after.
+  /// Makes a died-mid-fold process observable and reclaimable, mirroring the chunk side.
+  rollingSummaryState               MemorySummaryState                   @default(QUEUED)
+  /// fold-prompt era that produced the current rolling summary
+  rollingSummaryReasoningVersion    MemoryRollingSummaryReasoningVersion @default(v1_0)
+  /// wall-clock ms spent inside adaptive-thinking blocks across the fold call (stream-event timed)
+  rollingSummaryReasoningDuration   Float                                @default(0)
+  /// captured thinking-block text — visibility into how the fold reaches its conclusions
+  rollingSummaryReasoningText       String?                              @db.Text
+  /// JSON trace of in-house tool calls (file_search) during the fold: name, input, output per round
+  rollingSummaryReasoningToolUseRaw String?                              @db.Text
+  /// Indexing watermark: every ordinal < this value is covered by a chunk row.
+  /// Advanced ONLY via the claim CAS (claimMemorySection.sql). Never cached in-process.
+  lastIndexedOrdinalExclusive       Int                                  @default(0)
+  lastChunkedAt                     DateTime?
+  totalTurns                        Int                                  @default(0)
+  chunkedTurns                      Int                                  @default(0)
+  totalTokens                       Int                                  @default(0)
+  /// "ANTHROPIC:claude-opus-4-5-20251101::GROK:grok-4-1-fast-reasoning"
+  contributingProviderModelsRaw     String?
+  createdAt                         DateTime                             @default(now())
+  updatedAt                         DateTime                             @updatedAt
+  hasMultipleProviders              Boolean                              @default(false)
+  hasMultipleModels                 Boolean                              @default(false)
+  memoryStore                       ConversationMemoryStore              @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  conversation                      Conversation                         @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  memoryChunks                      ConversationMemoryChunk[]
+
+  @@index([storeId])
+  @@index([lastChunkedAt])
+}

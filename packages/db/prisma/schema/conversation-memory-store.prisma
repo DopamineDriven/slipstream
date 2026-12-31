@@ -1,0 +1,19 @@
+enum MemorySchemaVersion {
+  v1_0
+}
+
+model ConversationMemoryStore {
+  id                 String                      @id @default(cuid(2))
+  userId             String                      @unique
+  embeddingModel     String                      @default("voyage-context-4")
+  embeddingDim       Int                         @default(1024)
+  totalChunks        Int                         @default(0)
+  totalTokens        BigInt                      @default(0)
+  totalConversations Int                         @default(0)
+  schemaVersion      MemorySchemaVersion         @default(v1_0)
+  lastSyncedAt       DateTime?
+  createdAt          DateTime                    @default(now())
+  updatedAt          DateTime                    @updatedAt
+  user               User                        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  contexts           ConversationMemoryContext[]
+}

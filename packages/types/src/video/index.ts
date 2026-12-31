@@ -3,7 +3,7 @@ import type {
   GrokVideoGenModels,
   MetaVideoGenModels
 } from "@/models.ts";
-import type { Repeater, UTR, XOR } from "@/utils.ts";
+import type { RangeUnion, Repeater, UTR, XOR } from "@/utils.ts";
 
 export namespace VideoGen {
   export namespace Grok {
@@ -89,13 +89,13 @@ export namespace VideoGen {
         Ref extends boolean = false
       > = M extends "grok-imagine-video"
         ? Ref extends true
-          ? 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10
-          : 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15
+          ? RangeUnion<1, 10, number>
+          : RangeUnion<1, 15, number>
         : M extends "grok-imagine-video-1.5-lite"
           ? Ref extends true
             ? never
-            : 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15
-          : 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15;
+            : RangeUnion<1, 15, number>
+          : RangeUnion<1, 15, number>;
 
       export type Model = GrokVideoGenModels;
 
@@ -225,7 +225,7 @@ export namespace VideoGen {
        *
        * default: 6; max: 10; min: 2;
        */
-      export type DurationExtension = 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10;
+      export type DurationExtension = RangeUnion<2, 10, number>;
     }
     export namespace Input {
       export type ImageContentMimeType =
@@ -537,10 +537,9 @@ export namespace VideoGen {
       /**
        * default: "10"; max: "10"; min: "3"
        */
-      export type Duration = "3" | "4" | "5" | "6" | "7" | "8" | "9" | "10";
+      export type Duration = RangeUnion<3, 10, string>;
 
-      export type ExtensionDuration =
-        "3" | "4" | "5" | "6" | "7" | "8" | "9" | "10";
+      export type ExtensionDuration = RangeUnion<3, 10, string>;
       export type Model = GeminiVideoGenModels;
       /**
        * use the task parameter in the `generationConfig: { videoConfig: { task: "text_to_video" | "image_to_video" | "reference_to_video" | "edit" | "extend" } }` field;
@@ -652,37 +651,9 @@ export namespace VideoGen {
       /**
        * default: "10"; max: "30"; min: "4"
        */
-      export type Duration =
-        | "4"
-        | "5"
-        | "6"
-        | "7"
-        | "8"
-        | "9"
-        | "10"
-        | "11"
-        | "12"
-        | "13"
-        | "14"
-        | "15"
-        | "16"
-        | "17"
-        | "18"
-        | "19"
-        | "20"
-        | "21"
-        | "22"
-        | "23"
-        | "24"
-        | "25"
-        | "26"
-        | "27"
-        | "28"
-        | "29"
-        | "30";
+      export type Duration = RangeUnion<4, 30, string>;
 
-      export type ExtensionDuration =
-      "8" | "9" | "10";
+      export type ExtensionDuration = RangeUnion<8, 10, string>;
 
       export type ReferenceImages = Repeater<
         { image_url: string },
@@ -690,14 +661,24 @@ export namespace VideoGen {
         20,
         false
       >;
-      export type ReferenceVideos = Repeater<{video_url: string}, 1, 5, false>;
-      export type ReferenceAudios = Repeater<{audio_url: string}, 1, 5, false>;
+      export type ReferenceVideos = Repeater<
+        { video_url: string },
+        1,
+        5,
+        false
+      >;
+      export type ReferenceAudios = Repeater<
+        { audio_url: string },
+        1,
+        5,
+        false
+      >;
 
-      export type PreviousVideo = {video_url: string};
+      export type PreviousVideo = { video_url: string };
       export type Model = MetaVideoGenModels;
     }
 
-    export interface Input{
+    export interface Input {
       model: Params.Model;
       prompt: string;
       reference_images?: Params.ReferenceImages;

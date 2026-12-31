@@ -1,0 +1,113 @@
+enum VisualMediaContent {
+  /// photographs, screenshots, renders, generated images
+  PHOTOS
+  /// graphs, plots, data-viz
+  CHARTS
+  /// flowcharts, schematics, architectural drawings
+  DIAGRAMS
+  /// presentation-style layouts
+  SLIDES
+  /// structured tabular content with visual formatting
+  TABLES
+  /// embedded video frames (grok-imagine-video, sora-2-pro, veo-3, etc)
+  VIDEO
+  /// multiple content types present
+  MIXED
+  /// audio files present
+  AUDIO
+}
+
+enum VisualMediaSource {
+  /// vector graphics, embedded image/video objects
+  NATIVE
+  /// rasterized page content, OCR pass required (@d0paminedriven/pdfdown-ocr)
+  SCANNED
+  /// some pages native, some scanned
+  MIXED
+}
+
+enum UserStoreDocState {
+  /// received, awaiting processing
+  QUEUED
+  /// text/media extraction + chunking in progress
+  EXTRACTING
+  /// chunks partitioned, embeddings being generated
+  INDEXING
+  /// fully indexed, all chunks searchable
+  ACTIVE
+  /// indexed but some chunks ABANDONED — still searchable
+  PARTIAL
+  /// re-embedding after a failed attempt
+  REINDEXING
+  /// terminal failure at any stage
+  FAILED
+}
+
+model UserStoreDoc {
+  id                  String    @id @default(cuid(2))
+  storeId             String
+  attachmentId        String    @unique
+  conversationId      String
+  messageId           String
+  /// CDN URL (s3->Cloudfront) of source asset
+  originatingUrl      String
+  originatingModel    String?
+  originatingProvider Provider?
+  /// ${conversationId}-${messageId}-${attachmentId}-${hexFilename}.${ext}
+  provenanceId        String
+  filename            String
+  mimeType            String
+  ext                 String
+  size                BigInt
+
+  schemaVersion  UserStoreSchemaVersion @default(v1_0)
+  /// `voyage-context-4` (if no media detected or a txt based file) | `voyage-multimodal-3.5` (for preservation of all media in embedded context)
+  embeddingModel String                 @default("voyage-multimodal-3.5")
+  /// 256 | 512 | 1024 | 2048
+  embeddingDim   Int                    @default(1024)
+
+  hasVisualMedia       Boolean             @default(false)
+  /// null when hasVisualMedia=false
+  visualMediaSource    VisualMediaSource?
+  /// null when hasVisualMedia=false
+  visualMediaContent   VisualMediaContent?
+  pageCount            Int?
+  extractedTextLength  Int?
+  imageCount           Int?
+  /// stored in string form with clear separators 1::15::18::21::45... -> parsed to number[]
+  imagePages           String?
+  /// stored in string form with clear separators 1::12::25::165::273... -> parsed to number[]
+  annotPages           String?
+  /// "mime:application/pdf" | "probe:hasVisualMedia" | etc
+  modelSelectionReason String?
+  indexedAt            DateTime?
+  errorMessage         String?
+  lastAccessed         DateTime?
+  state                UserStoreDocState   @default(QUEUED)
+
+  chunkCount Int @default(0)
+  tokenCount Int @default(0)
+
+  deletedAt DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  store            UserStore           @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  attachment       Attachment          @relation(fields: [attachmentId], references: [id], onDelete: Cascade)
+  /// annotations that belong to this doc
+  annots           UserStoreDocAnnot[]
+  /// annotations from other docs that link to this doc
+  linkedFromAnnots UserStoreDocAnnot[] @relation("LinkedAnnots")
+  chunks           UserStoreDocChunk[]
+
+  @@index([originatingModel, originatingProvider])
+  @@index([storeId, state])
+  @@index([storeId, embeddingModel])
+  @@index([provenanceId])
+  @@index([attachmentId])
+  @@index([messageId])
+  @@index([conversationId])
+  @@index([hasVisualMedia])
+  @@index([schemaVersion])
+}

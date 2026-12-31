@@ -926,6 +926,11 @@ export type ImageGenJobNullableScalarRelationFilter = {
   isNot?: Prisma.ImageGenJobWhereInput | null
 }
 
+export type ImageGenJobScalarRelationFilter = {
+  is?: Prisma.ImageGenJobWhereInput
+  isNot?: Prisma.ImageGenJobWhereInput
+}
+
 export type ImageGenJobCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   requestMessageId?: Prisma.SortOrder
@@ -1062,11 +1067,6 @@ export type ImageGenJobSumOrderByAggregateInput = {
   usage?: Prisma.SortOrder
 }
 
-export type ImageGenJobScalarRelationFilter = {
-  is?: Prisma.ImageGenJobWhereInput
-  isNot?: Prisma.ImageGenJobWhereInput
-}
-
 export type ImageGenJobListRelationFilter = {
   every?: Prisma.ImageGenJobWhereInput
   some?: Prisma.ImageGenJobWhereInput
@@ -1109,10 +1109,6 @@ export type ImageGenJobUpdateOneWithoutImageRefsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ImageGenJobUpdateToOneWithWhereWithoutImageRefsInput, Prisma.ImageGenJobUpdateWithoutImageRefsInput>, Prisma.ImageGenJobUncheckedUpdateWithoutImageRefsInput>
 }
 
-export type EnumImageGenStageFieldUpdateOperationsInput = {
-  set?: $Enums.ImageGenStage
-}
-
 export type ImageGenJobCreateNestedOneWithoutOutputsInput = {
   create?: Prisma.XOR<Prisma.ImageGenJobCreateWithoutOutputsInput, Prisma.ImageGenJobUncheckedCreateWithoutOutputsInput>
   connectOrCreate?: Prisma.ImageGenJobCreateOrConnectWithoutOutputsInput
@@ -1125,6 +1121,10 @@ export type ImageGenJobUpdateOneRequiredWithoutOutputsNestedInput = {
   upsert?: Prisma.ImageGenJobUpsertWithoutOutputsInput
   connect?: Prisma.ImageGenJobWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.ImageGenJobUpdateToOneWithWhereWithoutOutputsInput, Prisma.ImageGenJobUpdateWithoutOutputsInput>, Prisma.ImageGenJobUncheckedUpdateWithoutOutputsInput>
+}
+
+export type EnumImageGenStageFieldUpdateOperationsInput = {
+  set?: $Enums.ImageGenStage
 }
 
 export type ImageGenJobCreateNestedOneWithoutRequestMessageInput = {

@@ -1,0 +1,46 @@
+enum ChessToolUseIO {
+  INPUT
+  OUTPUT
+}
+
+enum ChessToolUseStatus {
+  IN_PROGRESS
+  COMPLETED
+  FAILED
+}
+
+enum ChessToolCaller {
+  DIRECT
+  PROGRAMMATIC
+}
+
+model ChessToolUse {
+  id               String             @id @default(cuid(2))
+  /// The TOOL_USE block it hangs from.
+  turnBlockId      String
+  /// Zero-based place among the uses of its block.
+  ordinal          Int                @default(0)
+  side             ChessToolUseIO
+  /// The provider's id for the call, shared by its INPUT and OUTPUT rows.
+  toolCallId       String?
+  /// The name the model called, as it wrote it.
+  name             String
+  caller           ChessToolCaller    @default(DIRECT)
+  callerToolCallId String?
+  containerId      String?
+  status           ChessToolUseStatus @default(IN_PROGRESS)
+  payload          String
+  /// A refused submission: MALFORMED, ILLEGAL, GAME_OVER or MULTIPLE_ACTIONS.
+  errorCode        String?
+  errorMessage     String?
+  durationMs       Float              @default(0)
+  createdAt        DateTime           @default(now())
+  updatedAt        DateTime           @updatedAt
+
+  turnBlock ChessTurnBlock @relation("ChessToolUseToChessTurnBlock", fields: [turnBlockId], references: [id], onDelete: Cascade)
+  tool      ChessTool?     @relation("ChessToolToChessToolUse")
+
+  @@unique([turnBlockId, ordinal])
+  @@index([toolCallId, side])
+  @@index([containerId])
+}

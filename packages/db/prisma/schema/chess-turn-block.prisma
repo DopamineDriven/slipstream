@@ -1,0 +1,29 @@
+enum ChessBlockType {
+  ENCRYPTED_THINKING
+  THINKING
+  TEXT
+  TOOL_USE
+}
+
+model ChessTurnBlock {
+  id         String         @id @default(cuid(2))
+  turnId     String
+  /// Zero-based place among the turn's blocks, across every request of the turn.
+  ordinal    Int
+  /// The ChessTurnRound.round that produced it. Null for a person's block.
+  round      Int?
+  type       ChessBlockType
+  /// A plain string for THINKING, TEXT and ENCRYPTED_THINKING. Empty for TOOL_USE.
+  content    String
+  durationMs Float?
+  startedAt  DateTime?
+  endedAt    DateTime?
+  createdAt  DateTime       @default(now())
+  updatedAt  DateTime       @updatedAt
+
+  turn     ChessTurn      @relation("ChessTurnBlockToChessTurn", fields: [turnId], references: [id], onDelete: Cascade)
+  toolUses ChessToolUse[] @relation("ChessToolUseToChessTurnBlock")
+
+  @@unique([turnId, ordinal])
+  @@index([turnId, round])
+}

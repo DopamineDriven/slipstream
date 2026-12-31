@@ -750,16 +750,6 @@ export type UserStoreDocChunkUncheckedUpdateManyInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
-export type UserStoreDocChunkListRelationFilter = {
-  every?: Prisma.UserStoreDocChunkWhereInput
-  some?: Prisma.UserStoreDocChunkWhereInput
-  none?: Prisma.UserStoreDocChunkWhereInput
-}
-
-export type UserStoreDocChunkOrderByRelationAggregateInput = {
-  _count?: Prisma.SortOrder
-}
-
 export type UserStoreDocChunkDocIdChunkIndexSchemaVersionCompoundUniqueInput = {
   docId: string
   chunkIndex: number
@@ -873,9 +863,27 @@ export type UserStoreDocChunkSumOrderByAggregateInput = {
   retryCount?: Prisma.SortOrder
 }
 
+export type UserStoreDocChunkListRelationFilter = {
+  every?: Prisma.UserStoreDocChunkWhereInput
+  some?: Prisma.UserStoreDocChunkWhereInput
+  none?: Prisma.UserStoreDocChunkWhereInput
+}
+
+export type UserStoreDocChunkOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
+}
+
 export type UserStoreDocChunkNullableScalarRelationFilter = {
   is?: Prisma.UserStoreDocChunkWhereInput | null
   isNot?: Prisma.UserStoreDocChunkWhereInput | null
+}
+
+export type EnumUserStoreChunkStateFieldUpdateOperationsInput = {
+  set?: $Enums.UserStoreChunkState
+}
+
+export type EnumUserStoreSchemaVersionFieldUpdateOperationsInput = {
+  set?: $Enums.UserStoreSchemaVersion
 }
 
 export type UserStoreDocChunkCreateNestedManyWithoutDocInput = {
@@ -918,10 +926,6 @@ export type UserStoreDocChunkUncheckedUpdateManyWithoutDocNestedInput = {
   update?: Prisma.UserStoreDocChunkUpdateWithWhereUniqueWithoutDocInput | Prisma.UserStoreDocChunkUpdateWithWhereUniqueWithoutDocInput[]
   updateMany?: Prisma.UserStoreDocChunkUpdateManyWithWhereWithoutDocInput | Prisma.UserStoreDocChunkUpdateManyWithWhereWithoutDocInput[]
   deleteMany?: Prisma.UserStoreDocChunkScalarWhereInput | Prisma.UserStoreDocChunkScalarWhereInput[]
-}
-
-export type EnumUserStoreChunkStateFieldUpdateOperationsInput = {
-  set?: $Enums.UserStoreChunkState
 }
 
 export type UserStoreDocChunkCreateNestedOneWithoutToolResultsInput = {
@@ -1477,6 +1481,9 @@ export type $UserStoreDocChunkPayload<ExtArgs extends runtime.Types.Extensions.I
     id: string
     docId: string
     storeId: string
+    /**
+     * ${provenanceId}#${chunkIndex}
+     */
     chunkProvenanceId: string
     provenanceId: string
     attachmentId: string

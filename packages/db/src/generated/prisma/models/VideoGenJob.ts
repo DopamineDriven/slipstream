@@ -1389,18 +1389,6 @@ export type VideoGenJobUncheckedUpdateOneWithoutSourceVideoNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.VideoGenJobUpdateToOneWithWhereWithoutSourceVideoInput, Prisma.VideoGenJobUpdateWithoutSourceVideoInput>, Prisma.VideoGenJobUncheckedUpdateWithoutSourceVideoInput>
 }
 
-export type EnumVideoGenModeFieldUpdateOperationsInput = {
-  set?: $Enums.VideoGenMode
-}
-
-export type NullableEnumVideoGenModeFieldUpdateOperationsInput = {
-  set?: $Enums.VideoGenMode | null
-}
-
-export type EnumVideoGenStageFieldUpdateOperationsInput = {
-  set?: $Enums.VideoGenStage
-}
-
 export type VideoGenJobCreateNestedOneWithoutOutputInput = {
   create?: Prisma.XOR<Prisma.VideoGenJobCreateWithoutOutputInput, Prisma.VideoGenJobUncheckedCreateWithoutOutputInput>
   connectOrCreate?: Prisma.VideoGenJobCreateOrConnectWithoutOutputInput
@@ -1413,6 +1401,18 @@ export type VideoGenJobUpdateOneRequiredWithoutOutputNestedInput = {
   upsert?: Prisma.VideoGenJobUpsertWithoutOutputInput
   connect?: Prisma.VideoGenJobWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.VideoGenJobUpdateToOneWithWhereWithoutOutputInput, Prisma.VideoGenJobUpdateWithoutOutputInput>, Prisma.VideoGenJobUncheckedUpdateWithoutOutputInput>
+}
+
+export type EnumVideoGenModeFieldUpdateOperationsInput = {
+  set?: $Enums.VideoGenMode
+}
+
+export type NullableEnumVideoGenModeFieldUpdateOperationsInput = {
+  set?: $Enums.VideoGenMode | null
+}
+
+export type EnumVideoGenStageFieldUpdateOperationsInput = {
+  set?: $Enums.VideoGenStage
 }
 
 export type VideoGenJobCreateWithoutAudioRefsInput = {

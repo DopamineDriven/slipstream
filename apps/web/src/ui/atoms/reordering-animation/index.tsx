@@ -4,8 +4,6 @@ import type { Transition } from "motion/react";
 import type React from "react";
 import { useEffect, useMemo, useState } from "react";
 import { providerMetadata } from "@/lib/models";
-import motion from "motion/react-client";
-import type { Provider } from "@slipstream/types";
 import {
   AnthropicIcon,
   CohereIconCurrentColor,
@@ -21,7 +19,9 @@ import {
   VercelIcon as v0Icon,
   XAiIcon,
   Zai
-} from "@slipstream/ui";
+} from "@d0paminedriven/icons";
+import { motion } from "motion/react";
+import type { Provider } from "@slipstream/types";
 
 const PROVIDERS = [
   {

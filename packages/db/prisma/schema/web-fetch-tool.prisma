@@ -1,0 +1,21 @@
+enum WebFetchAction {
+  FETCH
+  FIND_IN_PAGE
+}
+
+model WebFetchTool {
+  id          String         @id @default(cuid(2))
+  toolUseId   String         @unique
+  action      WebFetchAction
+  /// Request URLs in call order, joined with `::`. Keep the original Google URL if resolution fails.
+  urls        String?
+  /// Literal find_in_page pattern.
+  pattern     String?
+  /// Null until finalized. Counts returned rows, including per-URL failures.
+  resultCount Int?
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+
+  toolUse ToolUse              @relation(fields: [toolUseId], references: [id], onDelete: Cascade)
+  results WebFetchToolResult[] @relation("WebFetchToolResultToWebFetchTool")
+}

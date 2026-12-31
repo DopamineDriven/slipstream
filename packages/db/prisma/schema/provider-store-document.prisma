@@ -1,0 +1,32 @@
+enum ProviderDocState {
+  PENDING
+  PROCESSING
+  ACTIVE
+  FAILED
+}
+
+
+model ProviderStoreDocument {
+  id           String           @id @default(cuid(2))
+  storeId      String
+  attachmentId String
+  provider     Provider
+  docRef       String
+  docUri       String?
+  filename     String  // provenance ID--provider agnostic -- conversationId-messageId-attachment-Id-hexEncodedFilename.ext
+  state        ProviderDocState @default(PENDING)
+  indexedAt    DateTime?
+  mimeType     String
+  errorMessage String?
+  lastAccessed DateTime?
+  createdAt    DateTime         @default(now())
+  updatedAt    DateTime         @updatedAt
+  size         BigInt?
+
+  store      ProviderStore @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  attachment Attachment    @relation(fields: [attachmentId], references: [id], onDelete: Cascade)
+
+  @@unique([storeId, attachmentId])
+  @@index([storeId, state])
+  @@index([attachmentId])
+}

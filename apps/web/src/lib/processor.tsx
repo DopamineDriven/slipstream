@@ -76,6 +76,7 @@ function CustomLink({ href, children, ...props }: ComponentPropsWithRef<"a">) {
 
 function CustomImage({
   src,
+  // oxlint-disable-next-line
   alt = "",
   width = 800,
   height = 600,
@@ -135,7 +136,7 @@ const components = {
   ol: ({ className, children, ...props }: ComponentPropsWithRef<"ol">) => (
     <ol
       className={cn(
-        "mb-2 ml-6 list-decimal [&_ol]:mt-1 [&_ol]:mb-0 [&_ul]:mt-1 [&_ul]:mb-0 [&>li]:pl-1.5",
+        "ol:mt-1 ol:mb-0 ul:mt-1 ul:mb-0 mb-2 ml-6 list-decimal [&>li]:pl-1.5",
         className
       )}
       {...props}>
@@ -145,7 +146,7 @@ const components = {
   ul: ({ className, children, ...props }: ComponentPropsWithRef<"ul">) => (
     <ul
       className={cn(
-        "mb-2 ml-6 list-disc space-y-0.5 [&_ol]:mt-1 [&_ol]:mb-0 [&_ul]:mt-1 [&_ul]:mb-0 [&>li]:pl-1.5",
+        "ol:mt-1 ol:mb-0 ul:mt-1 ul:mb-0 mb-2 ml-6 list-disc space-y-0.5 [&>li]:pl-1.5",
         className
       )}
       {...props}>
@@ -231,6 +232,7 @@ const components = {
   }: ComponentPropsWithRef<"table">) => (
     <div
       className="-mx-3 my-3 scrollbar-none overflow-x-auto overscroll-x-contain px-3 [-webkit-overflow-scrolling:touch] md:mx-0 [&::-webkit-scrollbar]:hidden"
+      // oxlint-disable-next-line
       role="region"
       aria-label="Scrollable table">
       <table
@@ -296,7 +298,7 @@ const components = {
       className={cn(
         "px-3 py-1.5 align-top text-xs",
         "wrap-break-word hyphens-auto whitespace-normal",
-        "[&_a]:wrap-break-word [&_code]:wrap-break-word [&_li]:wrap-break-word",
+        "a:wrap-break-word li:wrap-break-word [&_code]:wrap-break-word",
         className
       )}
       {...props}>

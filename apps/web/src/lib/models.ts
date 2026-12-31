@@ -54,7 +54,7 @@ import {
   VercelIcon as v0Icon,
   XAiIcon,
   Zai
-} from "@slipstream/ui";
+} from "@d0paminedriven/icons";
 
 export const providerMetadata = {
   openai: {

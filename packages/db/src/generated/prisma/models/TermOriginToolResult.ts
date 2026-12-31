@@ -29,11 +29,13 @@ export type AggregateTermOriginToolResult = {
 export type TermOriginToolResultAvgAggregateOutputType = {
   ordinal: number | null
   messageOrdinal: number | null
+  messageBlockOrdinal: number | null
 }
 
 export type TermOriginToolResultSumAggregateOutputType = {
   ordinal: number | null
   messageOrdinal: number | null
+  messageBlockOrdinal: number | null
 }
 
 export type TermOriginToolResultMinAggregateOutputType = {
@@ -47,6 +49,7 @@ export type TermOriginToolResultMinAggregateOutputType = {
   conversationId: string | null
   messageOrdinal: number | null
   messageId: string | null
+  messageBlockOrdinal: number | null
   messageText: string | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -63,6 +66,7 @@ export type TermOriginToolResultMaxAggregateOutputType = {
   conversationId: string | null
   messageOrdinal: number | null
   messageId: string | null
+  messageBlockOrdinal: number | null
   messageText: string | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -79,6 +83,7 @@ export type TermOriginToolResultCountAggregateOutputType = {
   conversationId: number
   messageOrdinal: number
   messageId: number
+  messageBlockOrdinal: number
   messageText: number
   createdAt: number
   updatedAt: number
@@ -89,11 +94,13 @@ export type TermOriginToolResultCountAggregateOutputType = {
 export type TermOriginToolResultAvgAggregateInputType = {
   ordinal?: true
   messageOrdinal?: true
+  messageBlockOrdinal?: true
 }
 
 export type TermOriginToolResultSumAggregateInputType = {
   ordinal?: true
   messageOrdinal?: true
+  messageBlockOrdinal?: true
 }
 
 export type TermOriginToolResultMinAggregateInputType = {
@@ -107,6 +114,7 @@ export type TermOriginToolResultMinAggregateInputType = {
   conversationId?: true
   messageOrdinal?: true
   messageId?: true
+  messageBlockOrdinal?: true
   messageText?: true
   createdAt?: true
   updatedAt?: true
@@ -123,6 +131,7 @@ export type TermOriginToolResultMaxAggregateInputType = {
   conversationId?: true
   messageOrdinal?: true
   messageId?: true
+  messageBlockOrdinal?: true
   messageText?: true
   createdAt?: true
   updatedAt?: true
@@ -139,6 +148,7 @@ export type TermOriginToolResultCountAggregateInputType = {
   conversationId?: true
   messageOrdinal?: true
   messageId?: true
+  messageBlockOrdinal?: true
   messageText?: true
   createdAt?: true
   updatedAt?: true
@@ -242,6 +252,7 @@ export type TermOriginToolResultGroupByOutputType = {
   conversationId: string
   messageOrdinal: number
   messageId: string | null
+  messageBlockOrdinal: number | null
   messageText: string | null
   createdAt: Date
   updatedAt: Date
@@ -281,11 +292,12 @@ export type TermOriginToolResultWhereInput = {
   conversationId?: Prisma.StringFilter<"TermOriginToolResult"> | string
   messageOrdinal?: Prisma.IntFilter<"TermOriginToolResult"> | number
   messageId?: Prisma.StringNullableFilter<"TermOriginToolResult"> | string | null
+  messageBlockOrdinal?: Prisma.IntNullableFilter<"TermOriginToolResult"> | number | null
   messageText?: Prisma.StringNullableFilter<"TermOriginToolResult"> | string | null
   createdAt?: Prisma.DateTimeFilter<"TermOriginToolResult"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"TermOriginToolResult"> | Date | string
   termOriginTool?: Prisma.XOR<Prisma.TermOriginToolScalarRelationFilter, Prisma.TermOriginToolWhereInput>
-  message?: Prisma.XOR<Prisma.MessageNullableScalarRelationFilter, Prisma.MessageWhereInput> | null
+  messageBlock?: Prisma.XOR<Prisma.MessageBlockNullableScalarRelationFilter, Prisma.MessageBlockWhereInput> | null
 }
 
 export type TermOriginToolResultOrderByWithRelationInput = {
@@ -299,11 +311,12 @@ export type TermOriginToolResultOrderByWithRelationInput = {
   conversationId?: Prisma.SortOrder
   messageOrdinal?: Prisma.SortOrder
   messageId?: Prisma.SortOrderInput | Prisma.SortOrder
+  messageBlockOrdinal?: Prisma.SortOrderInput | Prisma.SortOrder
   messageText?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   termOriginTool?: Prisma.TermOriginToolOrderByWithRelationInput
-  message?: Prisma.MessageOrderByWithRelationInput
+  messageBlock?: Prisma.MessageBlockOrderByWithRelationInput
 }
 
 export type TermOriginToolResultWhereUniqueInput = Prisma.AtLeast<{
@@ -321,11 +334,12 @@ export type TermOriginToolResultWhereUniqueInput = Prisma.AtLeast<{
   conversationId?: Prisma.StringFilter<"TermOriginToolResult"> | string
   messageOrdinal?: Prisma.IntFilter<"TermOriginToolResult"> | number
   messageId?: Prisma.StringNullableFilter<"TermOriginToolResult"> | string | null
+  messageBlockOrdinal?: Prisma.IntNullableFilter<"TermOriginToolResult"> | number | null
   messageText?: Prisma.StringNullableFilter<"TermOriginToolResult"> | string | null
   createdAt?: Prisma.DateTimeFilter<"TermOriginToolResult"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"TermOriginToolResult"> | Date | string
   termOriginTool?: Prisma.XOR<Prisma.TermOriginToolScalarRelationFilter, Prisma.TermOriginToolWhereInput>
-  message?: Prisma.XOR<Prisma.MessageNullableScalarRelationFilter, Prisma.MessageWhereInput> | null
+  messageBlock?: Prisma.XOR<Prisma.MessageBlockNullableScalarRelationFilter, Prisma.MessageBlockWhereInput> | null
 }, "id" | "termOriginToolId_ordinal">
 
 export type TermOriginToolResultOrderByWithAggregationInput = {
@@ -339,6 +353,7 @@ export type TermOriginToolResultOrderByWithAggregationInput = {
   conversationId?: Prisma.SortOrder
   messageOrdinal?: Prisma.SortOrder
   messageId?: Prisma.SortOrderInput | Prisma.SortOrder
+  messageBlockOrdinal?: Prisma.SortOrderInput | Prisma.SortOrder
   messageText?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -363,6 +378,7 @@ export type TermOriginToolResultScalarWhereWithAggregatesInput = {
   conversationId?: Prisma.StringWithAggregatesFilter<"TermOriginToolResult"> | string
   messageOrdinal?: Prisma.IntWithAggregatesFilter<"TermOriginToolResult"> | number
   messageId?: Prisma.StringNullableWithAggregatesFilter<"TermOriginToolResult"> | string | null
+  messageBlockOrdinal?: Prisma.IntNullableWithAggregatesFilter<"TermOriginToolResult"> | number | null
   messageText?: Prisma.StringNullableWithAggregatesFilter<"TermOriginToolResult"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"TermOriginToolResult"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"TermOriginToolResult"> | Date | string
@@ -381,7 +397,7 @@ export type TermOriginToolResultCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   termOriginTool: Prisma.TermOriginToolCreateNestedOneWithoutResultsInput
-  message?: Prisma.MessageCreateNestedOneWithoutTermOriginResultsInput
+  messageBlock?: Prisma.MessageBlockCreateNestedOneWithoutTermOriginResultsInput
 }
 
 export type TermOriginToolResultUncheckedCreateInput = {
@@ -395,6 +411,7 @@ export type TermOriginToolResultUncheckedCreateInput = {
   conversationId: string
   messageOrdinal: number
   messageId?: string | null
+  messageBlockOrdinal?: number | null
   messageText?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -413,7 +430,7 @@ export type TermOriginToolResultUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   termOriginTool?: Prisma.TermOriginToolUpdateOneRequiredWithoutResultsNestedInput
-  message?: Prisma.MessageUpdateOneWithoutTermOriginResultsNestedInput
+  messageBlock?: Prisma.MessageBlockUpdateOneWithoutTermOriginResultsNestedInput
 }
 
 export type TermOriginToolResultUncheckedUpdateInput = {
@@ -427,6 +444,7 @@ export type TermOriginToolResultUncheckedUpdateInput = {
   conversationId?: Prisma.StringFieldUpdateOperationsInput | string
   messageOrdinal?: Prisma.IntFieldUpdateOperationsInput | number
   messageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  messageBlockOrdinal?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   messageText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -443,6 +461,7 @@ export type TermOriginToolResultCreateManyInput = {
   conversationId: string
   messageOrdinal: number
   messageId?: string | null
+  messageBlockOrdinal?: number | null
   messageText?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -473,6 +492,7 @@ export type TermOriginToolResultUncheckedUpdateManyInput = {
   conversationId?: Prisma.StringFieldUpdateOperationsInput | string
   messageOrdinal?: Prisma.IntFieldUpdateOperationsInput | number
   messageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  messageBlockOrdinal?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   messageText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -504,6 +524,7 @@ export type TermOriginToolResultCountOrderByAggregateInput = {
   conversationId?: Prisma.SortOrder
   messageOrdinal?: Prisma.SortOrder
   messageId?: Prisma.SortOrder
+  messageBlockOrdinal?: Prisma.SortOrder
   messageText?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -512,6 +533,7 @@ export type TermOriginToolResultCountOrderByAggregateInput = {
 export type TermOriginToolResultAvgOrderByAggregateInput = {
   ordinal?: Prisma.SortOrder
   messageOrdinal?: Prisma.SortOrder
+  messageBlockOrdinal?: Prisma.SortOrder
 }
 
 export type TermOriginToolResultMaxOrderByAggregateInput = {
@@ -525,6 +547,7 @@ export type TermOriginToolResultMaxOrderByAggregateInput = {
   conversationId?: Prisma.SortOrder
   messageOrdinal?: Prisma.SortOrder
   messageId?: Prisma.SortOrder
+  messageBlockOrdinal?: Prisma.SortOrder
   messageText?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -541,6 +564,7 @@ export type TermOriginToolResultMinOrderByAggregateInput = {
   conversationId?: Prisma.SortOrder
   messageOrdinal?: Prisma.SortOrder
   messageId?: Prisma.SortOrder
+  messageBlockOrdinal?: Prisma.SortOrder
   messageText?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -549,47 +573,48 @@ export type TermOriginToolResultMinOrderByAggregateInput = {
 export type TermOriginToolResultSumOrderByAggregateInput = {
   ordinal?: Prisma.SortOrder
   messageOrdinal?: Prisma.SortOrder
+  messageBlockOrdinal?: Prisma.SortOrder
 }
 
-export type TermOriginToolResultCreateNestedManyWithoutMessageInput = {
-  create?: Prisma.XOR<Prisma.TermOriginToolResultCreateWithoutMessageInput, Prisma.TermOriginToolResultUncheckedCreateWithoutMessageInput> | Prisma.TermOriginToolResultCreateWithoutMessageInput[] | Prisma.TermOriginToolResultUncheckedCreateWithoutMessageInput[]
-  connectOrCreate?: Prisma.TermOriginToolResultCreateOrConnectWithoutMessageInput | Prisma.TermOriginToolResultCreateOrConnectWithoutMessageInput[]
-  createMany?: Prisma.TermOriginToolResultCreateManyMessageInputEnvelope
+export type TermOriginToolResultCreateNestedManyWithoutMessageBlockInput = {
+  create?: Prisma.XOR<Prisma.TermOriginToolResultCreateWithoutMessageBlockInput, Prisma.TermOriginToolResultUncheckedCreateWithoutMessageBlockInput> | Prisma.TermOriginToolResultCreateWithoutMessageBlockInput[] | Prisma.TermOriginToolResultUncheckedCreateWithoutMessageBlockInput[]
+  connectOrCreate?: Prisma.TermOriginToolResultCreateOrConnectWithoutMessageBlockInput | Prisma.TermOriginToolResultCreateOrConnectWithoutMessageBlockInput[]
+  createMany?: Prisma.TermOriginToolResultCreateManyMessageBlockInputEnvelope
   connect?: Prisma.TermOriginToolResultWhereUniqueInput | Prisma.TermOriginToolResultWhereUniqueInput[]
 }
 
-export type TermOriginToolResultUncheckedCreateNestedManyWithoutMessageInput = {
-  create?: Prisma.XOR<Prisma.TermOriginToolResultCreateWithoutMessageInput, Prisma.TermOriginToolResultUncheckedCreateWithoutMessageInput> | Prisma.TermOriginToolResultCreateWithoutMessageInput[] | Prisma.TermOriginToolResultUncheckedCreateWithoutMessageInput[]
-  connectOrCreate?: Prisma.TermOriginToolResultCreateOrConnectWithoutMessageInput | Prisma.TermOriginToolResultCreateOrConnectWithoutMessageInput[]
-  createMany?: Prisma.TermOriginToolResultCreateManyMessageInputEnvelope
+export type TermOriginToolResultUncheckedCreateNestedManyWithoutMessageBlockInput = {
+  create?: Prisma.XOR<Prisma.TermOriginToolResultCreateWithoutMessageBlockInput, Prisma.TermOriginToolResultUncheckedCreateWithoutMessageBlockInput> | Prisma.TermOriginToolResultCreateWithoutMessageBlockInput[] | Prisma.TermOriginToolResultUncheckedCreateWithoutMessageBlockInput[]
+  connectOrCreate?: Prisma.TermOriginToolResultCreateOrConnectWithoutMessageBlockInput | Prisma.TermOriginToolResultCreateOrConnectWithoutMessageBlockInput[]
+  createMany?: Prisma.TermOriginToolResultCreateManyMessageBlockInputEnvelope
   connect?: Prisma.TermOriginToolResultWhereUniqueInput | Prisma.TermOriginToolResultWhereUniqueInput[]
 }
 
-export type TermOriginToolResultUpdateManyWithoutMessageNestedInput = {
-  create?: Prisma.XOR<Prisma.TermOriginToolResultCreateWithoutMessageInput, Prisma.TermOriginToolResultUncheckedCreateWithoutMessageInput> | Prisma.TermOriginToolResultCreateWithoutMessageInput[] | Prisma.TermOriginToolResultUncheckedCreateWithoutMessageInput[]
-  connectOrCreate?: Prisma.TermOriginToolResultCreateOrConnectWithoutMessageInput | Prisma.TermOriginToolResultCreateOrConnectWithoutMessageInput[]
-  upsert?: Prisma.TermOriginToolResultUpsertWithWhereUniqueWithoutMessageInput | Prisma.TermOriginToolResultUpsertWithWhereUniqueWithoutMessageInput[]
-  createMany?: Prisma.TermOriginToolResultCreateManyMessageInputEnvelope
+export type TermOriginToolResultUpdateManyWithoutMessageBlockNestedInput = {
+  create?: Prisma.XOR<Prisma.TermOriginToolResultCreateWithoutMessageBlockInput, Prisma.TermOriginToolResultUncheckedCreateWithoutMessageBlockInput> | Prisma.TermOriginToolResultCreateWithoutMessageBlockInput[] | Prisma.TermOriginToolResultUncheckedCreateWithoutMessageBlockInput[]
+  connectOrCreate?: Prisma.TermOriginToolResultCreateOrConnectWithoutMessageBlockInput | Prisma.TermOriginToolResultCreateOrConnectWithoutMessageBlockInput[]
+  upsert?: Prisma.TermOriginToolResultUpsertWithWhereUniqueWithoutMessageBlockInput | Prisma.TermOriginToolResultUpsertWithWhereUniqueWithoutMessageBlockInput[]
+  createMany?: Prisma.TermOriginToolResultCreateManyMessageBlockInputEnvelope
   set?: Prisma.TermOriginToolResultWhereUniqueInput | Prisma.TermOriginToolResultWhereUniqueInput[]
   disconnect?: Prisma.TermOriginToolResultWhereUniqueInput | Prisma.TermOriginToolResultWhereUniqueInput[]
   delete?: Prisma.TermOriginToolResultWhereUniqueInput | Prisma.TermOriginToolResultWhereUniqueInput[]
   connect?: Prisma.TermOriginToolResultWhereUniqueInput | Prisma.TermOriginToolResultWhereUniqueInput[]
-  update?: Prisma.TermOriginToolResultUpdateWithWhereUniqueWithoutMessageInput | Prisma.TermOriginToolResultUpdateWithWhereUniqueWithoutMessageInput[]
-  updateMany?: Prisma.TermOriginToolResultUpdateManyWithWhereWithoutMessageInput | Prisma.TermOriginToolResultUpdateManyWithWhereWithoutMessageInput[]
+  update?: Prisma.TermOriginToolResultUpdateWithWhereUniqueWithoutMessageBlockInput | Prisma.TermOriginToolResultUpdateWithWhereUniqueWithoutMessageBlockInput[]
+  updateMany?: Prisma.TermOriginToolResultUpdateManyWithWhereWithoutMessageBlockInput | Prisma.TermOriginToolResultUpdateManyWithWhereWithoutMessageBlockInput[]
   deleteMany?: Prisma.TermOriginToolResultScalarWhereInput | Prisma.TermOriginToolResultScalarWhereInput[]
 }
 
-export type TermOriginToolResultUncheckedUpdateManyWithoutMessageNestedInput = {
-  create?: Prisma.XOR<Prisma.TermOriginToolResultCreateWithoutMessageInput, Prisma.TermOriginToolResultUncheckedCreateWithoutMessageInput> | Prisma.TermOriginToolResultCreateWithoutMessageInput[] | Prisma.TermOriginToolResultUncheckedCreateWithoutMessageInput[]
-  connectOrCreate?: Prisma.TermOriginToolResultCreateOrConnectWithoutMessageInput | Prisma.TermOriginToolResultCreateOrConnectWithoutMessageInput[]
-  upsert?: Prisma.TermOriginToolResultUpsertWithWhereUniqueWithoutMessageInput | Prisma.TermOriginToolResultUpsertWithWhereUniqueWithoutMessageInput[]
-  createMany?: Prisma.TermOriginToolResultCreateManyMessageInputEnvelope
+export type TermOriginToolResultUncheckedUpdateManyWithoutMessageBlockNestedInput = {
+  create?: Prisma.XOR<Prisma.TermOriginToolResultCreateWithoutMessageBlockInput, Prisma.TermOriginToolResultUncheckedCreateWithoutMessageBlockInput> | Prisma.TermOriginToolResultCreateWithoutMessageBlockInput[] | Prisma.TermOriginToolResultUncheckedCreateWithoutMessageBlockInput[]
+  connectOrCreate?: Prisma.TermOriginToolResultCreateOrConnectWithoutMessageBlockInput | Prisma.TermOriginToolResultCreateOrConnectWithoutMessageBlockInput[]
+  upsert?: Prisma.TermOriginToolResultUpsertWithWhereUniqueWithoutMessageBlockInput | Prisma.TermOriginToolResultUpsertWithWhereUniqueWithoutMessageBlockInput[]
+  createMany?: Prisma.TermOriginToolResultCreateManyMessageBlockInputEnvelope
   set?: Prisma.TermOriginToolResultWhereUniqueInput | Prisma.TermOriginToolResultWhereUniqueInput[]
   disconnect?: Prisma.TermOriginToolResultWhereUniqueInput | Prisma.TermOriginToolResultWhereUniqueInput[]
   delete?: Prisma.TermOriginToolResultWhereUniqueInput | Prisma.TermOriginToolResultWhereUniqueInput[]
   connect?: Prisma.TermOriginToolResultWhereUniqueInput | Prisma.TermOriginToolResultWhereUniqueInput[]
-  update?: Prisma.TermOriginToolResultUpdateWithWhereUniqueWithoutMessageInput | Prisma.TermOriginToolResultUpdateWithWhereUniqueWithoutMessageInput[]
-  updateMany?: Prisma.TermOriginToolResultUpdateManyWithWhereWithoutMessageInput | Prisma.TermOriginToolResultUpdateManyWithWhereWithoutMessageInput[]
+  update?: Prisma.TermOriginToolResultUpdateWithWhereUniqueWithoutMessageBlockInput | Prisma.TermOriginToolResultUpdateWithWhereUniqueWithoutMessageBlockInput[]
+  updateMany?: Prisma.TermOriginToolResultUpdateManyWithWhereWithoutMessageBlockInput | Prisma.TermOriginToolResultUpdateManyWithWhereWithoutMessageBlockInput[]
   deleteMany?: Prisma.TermOriginToolResultScalarWhereInput | Prisma.TermOriginToolResultScalarWhereInput[]
 }
 
@@ -635,7 +660,7 @@ export type TermOriginToolResultUncheckedUpdateManyWithoutTermOriginToolNestedIn
   deleteMany?: Prisma.TermOriginToolResultScalarWhereInput | Prisma.TermOriginToolResultScalarWhereInput[]
 }
 
-export type TermOriginToolResultCreateWithoutMessageInput = {
+export type TermOriginToolResultCreateWithoutMessageBlockInput = {
   id?: string
   ordinal: number
   firstUsedAt: Date | string
@@ -650,7 +675,7 @@ export type TermOriginToolResultCreateWithoutMessageInput = {
   termOriginTool: Prisma.TermOriginToolCreateNestedOneWithoutResultsInput
 }
 
-export type TermOriginToolResultUncheckedCreateWithoutMessageInput = {
+export type TermOriginToolResultUncheckedCreateWithoutMessageBlockInput = {
   id?: string
   termOriginToolId: string
   ordinal: number
@@ -665,30 +690,30 @@ export type TermOriginToolResultUncheckedCreateWithoutMessageInput = {
   updatedAt?: Date | string
 }
 
-export type TermOriginToolResultCreateOrConnectWithoutMessageInput = {
+export type TermOriginToolResultCreateOrConnectWithoutMessageBlockInput = {
   where: Prisma.TermOriginToolResultWhereUniqueInput
-  create: Prisma.XOR<Prisma.TermOriginToolResultCreateWithoutMessageInput, Prisma.TermOriginToolResultUncheckedCreateWithoutMessageInput>
+  create: Prisma.XOR<Prisma.TermOriginToolResultCreateWithoutMessageBlockInput, Prisma.TermOriginToolResultUncheckedCreateWithoutMessageBlockInput>
 }
 
-export type TermOriginToolResultCreateManyMessageInputEnvelope = {
-  data: Prisma.TermOriginToolResultCreateManyMessageInput | Prisma.TermOriginToolResultCreateManyMessageInput[]
+export type TermOriginToolResultCreateManyMessageBlockInputEnvelope = {
+  data: Prisma.TermOriginToolResultCreateManyMessageBlockInput | Prisma.TermOriginToolResultCreateManyMessageBlockInput[]
   skipDuplicates?: boolean
 }
 
-export type TermOriginToolResultUpsertWithWhereUniqueWithoutMessageInput = {
+export type TermOriginToolResultUpsertWithWhereUniqueWithoutMessageBlockInput = {
   where: Prisma.TermOriginToolResultWhereUniqueInput
-  update: Prisma.XOR<Prisma.TermOriginToolResultUpdateWithoutMessageInput, Prisma.TermOriginToolResultUncheckedUpdateWithoutMessageInput>
-  create: Prisma.XOR<Prisma.TermOriginToolResultCreateWithoutMessageInput, Prisma.TermOriginToolResultUncheckedCreateWithoutMessageInput>
+  update: Prisma.XOR<Prisma.TermOriginToolResultUpdateWithoutMessageBlockInput, Prisma.TermOriginToolResultUncheckedUpdateWithoutMessageBlockInput>
+  create: Prisma.XOR<Prisma.TermOriginToolResultCreateWithoutMessageBlockInput, Prisma.TermOriginToolResultUncheckedCreateWithoutMessageBlockInput>
 }
 
-export type TermOriginToolResultUpdateWithWhereUniqueWithoutMessageInput = {
+export type TermOriginToolResultUpdateWithWhereUniqueWithoutMessageBlockInput = {
   where: Prisma.TermOriginToolResultWhereUniqueInput
-  data: Prisma.XOR<Prisma.TermOriginToolResultUpdateWithoutMessageInput, Prisma.TermOriginToolResultUncheckedUpdateWithoutMessageInput>
+  data: Prisma.XOR<Prisma.TermOriginToolResultUpdateWithoutMessageBlockInput, Prisma.TermOriginToolResultUncheckedUpdateWithoutMessageBlockInput>
 }
 
-export type TermOriginToolResultUpdateManyWithWhereWithoutMessageInput = {
+export type TermOriginToolResultUpdateManyWithWhereWithoutMessageBlockInput = {
   where: Prisma.TermOriginToolResultScalarWhereInput
-  data: Prisma.XOR<Prisma.TermOriginToolResultUpdateManyMutationInput, Prisma.TermOriginToolResultUncheckedUpdateManyWithoutMessageInput>
+  data: Prisma.XOR<Prisma.TermOriginToolResultUpdateManyMutationInput, Prisma.TermOriginToolResultUncheckedUpdateManyWithoutMessageBlockInput>
 }
 
 export type TermOriginToolResultScalarWhereInput = {
@@ -705,6 +730,7 @@ export type TermOriginToolResultScalarWhereInput = {
   conversationId?: Prisma.StringFilter<"TermOriginToolResult"> | string
   messageOrdinal?: Prisma.IntFilter<"TermOriginToolResult"> | number
   messageId?: Prisma.StringNullableFilter<"TermOriginToolResult"> | string | null
+  messageBlockOrdinal?: Prisma.IntNullableFilter<"TermOriginToolResult"> | number | null
   messageText?: Prisma.StringNullableFilter<"TermOriginToolResult"> | string | null
   createdAt?: Prisma.DateTimeFilter<"TermOriginToolResult"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"TermOriginToolResult"> | Date | string
@@ -722,7 +748,7 @@ export type TermOriginToolResultCreateWithoutTermOriginToolInput = {
   messageText?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  message?: Prisma.MessageCreateNestedOneWithoutTermOriginResultsInput
+  messageBlock?: Prisma.MessageBlockCreateNestedOneWithoutTermOriginResultsInput
 }
 
 export type TermOriginToolResultUncheckedCreateWithoutTermOriginToolInput = {
@@ -735,6 +761,7 @@ export type TermOriginToolResultUncheckedCreateWithoutTermOriginToolInput = {
   conversationId: string
   messageOrdinal: number
   messageId?: string | null
+  messageBlockOrdinal?: number | null
   messageText?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -766,7 +793,7 @@ export type TermOriginToolResultUpdateManyWithWhereWithoutTermOriginToolInput = 
   data: Prisma.XOR<Prisma.TermOriginToolResultUpdateManyMutationInput, Prisma.TermOriginToolResultUncheckedUpdateManyWithoutTermOriginToolInput>
 }
 
-export type TermOriginToolResultCreateManyMessageInput = {
+export type TermOriginToolResultCreateManyMessageBlockInput = {
   id?: string
   termOriginToolId: string
   ordinal: number
@@ -781,7 +808,7 @@ export type TermOriginToolResultCreateManyMessageInput = {
   updatedAt?: Date | string
 }
 
-export type TermOriginToolResultUpdateWithoutMessageInput = {
+export type TermOriginToolResultUpdateWithoutMessageBlockInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   ordinal?: Prisma.IntFieldUpdateOperationsInput | number
   firstUsedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -796,7 +823,7 @@ export type TermOriginToolResultUpdateWithoutMessageInput = {
   termOriginTool?: Prisma.TermOriginToolUpdateOneRequiredWithoutResultsNestedInput
 }
 
-export type TermOriginToolResultUncheckedUpdateWithoutMessageInput = {
+export type TermOriginToolResultUncheckedUpdateWithoutMessageBlockInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   termOriginToolId?: Prisma.StringFieldUpdateOperationsInput | string
   ordinal?: Prisma.IntFieldUpdateOperationsInput | number
@@ -811,7 +838,7 @@ export type TermOriginToolResultUncheckedUpdateWithoutMessageInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
-export type TermOriginToolResultUncheckedUpdateManyWithoutMessageInput = {
+export type TermOriginToolResultUncheckedUpdateManyWithoutMessageBlockInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   termOriginToolId?: Prisma.StringFieldUpdateOperationsInput | string
   ordinal?: Prisma.IntFieldUpdateOperationsInput | number
@@ -836,6 +863,7 @@ export type TermOriginToolResultCreateManyTermOriginToolInput = {
   conversationId: string
   messageOrdinal: number
   messageId?: string | null
+  messageBlockOrdinal?: number | null
   messageText?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -853,7 +881,7 @@ export type TermOriginToolResultUpdateWithoutTermOriginToolInput = {
   messageText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  message?: Prisma.MessageUpdateOneWithoutTermOriginResultsNestedInput
+  messageBlock?: Prisma.MessageBlockUpdateOneWithoutTermOriginResultsNestedInput
 }
 
 export type TermOriginToolResultUncheckedUpdateWithoutTermOriginToolInput = {
@@ -866,6 +894,7 @@ export type TermOriginToolResultUncheckedUpdateWithoutTermOriginToolInput = {
   conversationId?: Prisma.StringFieldUpdateOperationsInput | string
   messageOrdinal?: Prisma.IntFieldUpdateOperationsInput | number
   messageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  messageBlockOrdinal?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   messageText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -881,6 +910,7 @@ export type TermOriginToolResultUncheckedUpdateManyWithoutTermOriginToolInput = 
   conversationId?: Prisma.StringFieldUpdateOperationsInput | string
   messageOrdinal?: Prisma.IntFieldUpdateOperationsInput | number
   messageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  messageBlockOrdinal?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   messageText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -899,11 +929,12 @@ export type TermOriginToolResultSelect<ExtArgs extends runtime.Types.Extensions.
   conversationId?: boolean
   messageOrdinal?: boolean
   messageId?: boolean
+  messageBlockOrdinal?: boolean
   messageText?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   termOriginTool?: boolean | Prisma.TermOriginToolDefaultArgs<ExtArgs>
-  message?: boolean | Prisma.TermOriginToolResult$messageArgs<ExtArgs>
+  messageBlock?: boolean | Prisma.TermOriginToolResult$messageBlockArgs<ExtArgs>
 }, ExtArgs["result"]["termOriginToolResult"]>
 
 export type TermOriginToolResultSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -917,11 +948,12 @@ export type TermOriginToolResultSelectCreateManyAndReturn<ExtArgs extends runtim
   conversationId?: boolean
   messageOrdinal?: boolean
   messageId?: boolean
+  messageBlockOrdinal?: boolean
   messageText?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   termOriginTool?: boolean | Prisma.TermOriginToolDefaultArgs<ExtArgs>
-  message?: boolean | Prisma.TermOriginToolResult$messageArgs<ExtArgs>
+  messageBlock?: boolean | Prisma.TermOriginToolResult$messageBlockArgs<ExtArgs>
 }, ExtArgs["result"]["termOriginToolResult"]>
 
 export type TermOriginToolResultSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -935,11 +967,12 @@ export type TermOriginToolResultSelectUpdateManyAndReturn<ExtArgs extends runtim
   conversationId?: boolean
   messageOrdinal?: boolean
   messageId?: boolean
+  messageBlockOrdinal?: boolean
   messageText?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   termOriginTool?: boolean | Prisma.TermOriginToolDefaultArgs<ExtArgs>
-  message?: boolean | Prisma.TermOriginToolResult$messageArgs<ExtArgs>
+  messageBlock?: boolean | Prisma.TermOriginToolResult$messageBlockArgs<ExtArgs>
 }, ExtArgs["result"]["termOriginToolResult"]>
 
 export type TermOriginToolResultSelectScalar = {
@@ -953,30 +986,31 @@ export type TermOriginToolResultSelectScalar = {
   conversationId?: boolean
   messageOrdinal?: boolean
   messageId?: boolean
+  messageBlockOrdinal?: boolean
   messageText?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type TermOriginToolResultOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "termOriginToolId" | "ordinal" | "firstUsedAt" | "senderType" | "speaker" | "model" | "conversationId" | "messageOrdinal" | "messageId" | "messageText" | "createdAt" | "updatedAt", ExtArgs["result"]["termOriginToolResult"]>
+export type TermOriginToolResultOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "termOriginToolId" | "ordinal" | "firstUsedAt" | "senderType" | "speaker" | "model" | "conversationId" | "messageOrdinal" | "messageId" | "messageBlockOrdinal" | "messageText" | "createdAt" | "updatedAt", ExtArgs["result"]["termOriginToolResult"]>
 export type TermOriginToolResultInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   termOriginTool?: boolean | Prisma.TermOriginToolDefaultArgs<ExtArgs>
-  message?: boolean | Prisma.TermOriginToolResult$messageArgs<ExtArgs>
+  messageBlock?: boolean | Prisma.TermOriginToolResult$messageBlockArgs<ExtArgs>
 }
 export type TermOriginToolResultIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   termOriginTool?: boolean | Prisma.TermOriginToolDefaultArgs<ExtArgs>
-  message?: boolean | Prisma.TermOriginToolResult$messageArgs<ExtArgs>
+  messageBlock?: boolean | Prisma.TermOriginToolResult$messageBlockArgs<ExtArgs>
 }
 export type TermOriginToolResultIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   termOriginTool?: boolean | Prisma.TermOriginToolDefaultArgs<ExtArgs>
-  message?: boolean | Prisma.TermOriginToolResult$messageArgs<ExtArgs>
+  messageBlock?: boolean | Prisma.TermOriginToolResult$messageBlockArgs<ExtArgs>
 }
 
 export type $TermOriginToolResultPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "TermOriginToolResult"
   objects: {
     termOriginTool: Prisma.$TermOriginToolPayload<ExtArgs>
-    message: Prisma.$MessagePayload<ExtArgs> | null
+    messageBlock: Prisma.$MessageBlockPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -994,7 +1028,12 @@ export type $TermOriginToolResultPayload<ExtArgs extends runtime.Types.Extension
     model: string | null
     conversationId: string
     messageOrdinal: number
+    /**
+     * With messageBlockOrdinal: the TEXT block the term originates in, by MessageBlock's
+     * [messageId, ordinal]. Both go null if that block is deleted.
+     */
     messageId: string | null
+    messageBlockOrdinal: number | null
     messageText: string | null
     createdAt: Date
     updatedAt: Date
@@ -1393,7 +1432,7 @@ readonly fields: TermOriginToolResultFieldRefs;
 export interface Prisma__TermOriginToolResultClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   termOriginTool<T extends Prisma.TermOriginToolDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TermOriginToolDefaultArgs<ExtArgs>>): Prisma.Prisma__TermOriginToolClient<runtime.Types.Result.GetResult<Prisma.$TermOriginToolPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  message<T extends Prisma.TermOriginToolResult$messageArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TermOriginToolResult$messageArgs<ExtArgs>>): Prisma.Prisma__MessageClient<runtime.Types.Result.GetResult<Prisma.$MessagePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  messageBlock<T extends Prisma.TermOriginToolResult$messageBlockArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TermOriginToolResult$messageBlockArgs<ExtArgs>>): Prisma.Prisma__MessageBlockClient<runtime.Types.Result.GetResult<Prisma.$MessageBlockPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1433,6 +1472,7 @@ export interface TermOriginToolResultFieldRefs {
   readonly conversationId: Prisma.FieldRef<"TermOriginToolResult", 'String'>
   readonly messageOrdinal: Prisma.FieldRef<"TermOriginToolResult", 'Int'>
   readonly messageId: Prisma.FieldRef<"TermOriginToolResult", 'String'>
+  readonly messageBlockOrdinal: Prisma.FieldRef<"TermOriginToolResult", 'Int'>
   readonly messageText: Prisma.FieldRef<"TermOriginToolResult", 'String'>
   readonly createdAt: Prisma.FieldRef<"TermOriginToolResult", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"TermOriginToolResult", 'DateTime'>
@@ -1846,22 +1886,22 @@ export type TermOriginToolResultDeleteManyArgs<ExtArgs extends runtime.Types.Ext
 }
 
 /**
- * TermOriginToolResult.message
+ * TermOriginToolResult.messageBlock
  */
-export type TermOriginToolResult$messageArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type TermOriginToolResult$messageBlockArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the Message
+   * Select specific fields to fetch from the MessageBlock
    */
-  select?: Prisma.MessageSelect<ExtArgs> | null
+  select?: Prisma.MessageBlockSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the Message
+   * Omit specific fields from the MessageBlock
    */
-  omit?: Prisma.MessageOmit<ExtArgs> | null
+  omit?: Prisma.MessageBlockOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.MessageInclude<ExtArgs> | null
-  where?: Prisma.MessageWhereInput
+  include?: Prisma.MessageBlockInclude<ExtArgs> | null
+  where?: Prisma.MessageBlockWhereInput
 }
 
 /**

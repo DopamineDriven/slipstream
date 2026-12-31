@@ -4,7 +4,8 @@ import type { ProviderRosterEntry } from "@/ui/api-key-settings/types";
 import type { ApiKeySubmissionState } from "@/ui/atoms/multi-state-submission-badge";
 import type { RefObject, SubmitEvent } from "react";
 import { MultiStateApiKeySubmissionBadge } from "@/ui/atoms/multi-state-submission-badge";
-import { Button, Eye, EyeOff, Input, Label, Switch, X } from "@slipstream/ui";
+import { Eye, EyeOff, X } from "@d0paminedriven/icons";
+import { Button, Input, Label, Switch } from "@slipstream/ui";
 
 export type EditorMode = "add" | "edit";
 

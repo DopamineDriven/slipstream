@@ -355,6 +355,8 @@ export type ToolUseWhereInput = {
   userStore?: Prisma.XOR<Prisma.UserStoreToolNullableScalarRelationFilter, Prisma.UserStoreToolWhereInput> | null
   local?: Prisma.XOR<Prisma.LocalToolingNullableScalarRelationFilter, Prisma.LocalToolingWhereInput> | null
   termOrigin?: Prisma.XOR<Prisma.TermOriginToolNullableScalarRelationFilter, Prisma.TermOriginToolWhereInput> | null
+  webSearch?: Prisma.XOR<Prisma.WebSearchToolNullableScalarRelationFilter, Prisma.WebSearchToolWhereInput> | null
+  webFetch?: Prisma.XOR<Prisma.WebFetchToolNullableScalarRelationFilter, Prisma.WebFetchToolWhereInput> | null
 }
 
 export type ToolUseOrderByWithRelationInput = {
@@ -385,6 +387,8 @@ export type ToolUseOrderByWithRelationInput = {
   userStore?: Prisma.UserStoreToolOrderByWithRelationInput
   local?: Prisma.LocalToolingOrderByWithRelationInput
   termOrigin?: Prisma.TermOriginToolOrderByWithRelationInput
+  webSearch?: Prisma.WebSearchToolOrderByWithRelationInput
+  webFetch?: Prisma.WebFetchToolOrderByWithRelationInput
 }
 
 export type ToolUseWhereUniqueInput = Prisma.AtLeast<{
@@ -419,6 +423,8 @@ export type ToolUseWhereUniqueInput = Prisma.AtLeast<{
   userStore?: Prisma.XOR<Prisma.UserStoreToolNullableScalarRelationFilter, Prisma.UserStoreToolWhereInput> | null
   local?: Prisma.XOR<Prisma.LocalToolingNullableScalarRelationFilter, Prisma.LocalToolingWhereInput> | null
   termOrigin?: Prisma.XOR<Prisma.TermOriginToolNullableScalarRelationFilter, Prisma.TermOriginToolWhereInput> | null
+  webSearch?: Prisma.XOR<Prisma.WebSearchToolNullableScalarRelationFilter, Prisma.WebSearchToolWhereInput> | null
+  webFetch?: Prisma.XOR<Prisma.WebFetchToolNullableScalarRelationFilter, Prisma.WebFetchToolWhereInput> | null
 }, "id" | "messageBlockId_ordinal">
 
 export type ToolUseOrderByWithAggregationInput = {
@@ -502,6 +508,8 @@ export type ToolUseCreateInput = {
   userStore?: Prisma.UserStoreToolCreateNestedOneWithoutToolUseInput
   local?: Prisma.LocalToolingCreateNestedOneWithoutToolUseInput
   termOrigin?: Prisma.TermOriginToolCreateNestedOneWithoutToolUseInput
+  webSearch?: Prisma.WebSearchToolCreateNestedOneWithoutToolUseInput
+  webFetch?: Prisma.WebFetchToolCreateNestedOneWithoutToolUseInput
 }
 
 export type ToolUseUncheckedCreateInput = {
@@ -531,6 +539,8 @@ export type ToolUseUncheckedCreateInput = {
   userStore?: Prisma.UserStoreToolUncheckedCreateNestedOneWithoutToolUseInput
   local?: Prisma.LocalToolingUncheckedCreateNestedOneWithoutToolUseInput
   termOrigin?: Prisma.TermOriginToolUncheckedCreateNestedOneWithoutToolUseInput
+  webSearch?: Prisma.WebSearchToolUncheckedCreateNestedOneWithoutToolUseInput
+  webFetch?: Prisma.WebFetchToolUncheckedCreateNestedOneWithoutToolUseInput
 }
 
 export type ToolUseUpdateInput = {
@@ -560,6 +570,8 @@ export type ToolUseUpdateInput = {
   userStore?: Prisma.UserStoreToolUpdateOneWithoutToolUseNestedInput
   local?: Prisma.LocalToolingUpdateOneWithoutToolUseNestedInput
   termOrigin?: Prisma.TermOriginToolUpdateOneWithoutToolUseNestedInput
+  webSearch?: Prisma.WebSearchToolUpdateOneWithoutToolUseNestedInput
+  webFetch?: Prisma.WebFetchToolUpdateOneWithoutToolUseNestedInput
 }
 
 export type ToolUseUncheckedUpdateInput = {
@@ -589,6 +601,8 @@ export type ToolUseUncheckedUpdateInput = {
   userStore?: Prisma.UserStoreToolUncheckedUpdateOneWithoutToolUseNestedInput
   local?: Prisma.LocalToolingUncheckedUpdateOneWithoutToolUseNestedInput
   termOrigin?: Prisma.TermOriginToolUncheckedUpdateOneWithoutToolUseNestedInput
+  webSearch?: Prisma.WebSearchToolUncheckedUpdateOneWithoutToolUseNestedInput
+  webFetch?: Prisma.WebFetchToolUncheckedUpdateOneWithoutToolUseNestedInput
 }
 
 export type ToolUseCreateManyInput = {
@@ -767,20 +781,6 @@ export type ToolUseSumOrderByAggregateInput = {
   durationMs?: Prisma.SortOrder
 }
 
-export type ToolUseCreateNestedOneWithoutHmemSearchInput = {
-  create?: Prisma.XOR<Prisma.ToolUseCreateWithoutHmemSearchInput, Prisma.ToolUseUncheckedCreateWithoutHmemSearchInput>
-  connectOrCreate?: Prisma.ToolUseCreateOrConnectWithoutHmemSearchInput
-  connect?: Prisma.ToolUseWhereUniqueInput
-}
-
-export type ToolUseUpdateOneRequiredWithoutHmemSearchNestedInput = {
-  create?: Prisma.XOR<Prisma.ToolUseCreateWithoutHmemSearchInput, Prisma.ToolUseUncheckedCreateWithoutHmemSearchInput>
-  connectOrCreate?: Prisma.ToolUseCreateOrConnectWithoutHmemSearchInput
-  upsert?: Prisma.ToolUseUpsertWithoutHmemSearchInput
-  connect?: Prisma.ToolUseWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.ToolUseUpdateToOneWithWhereWithoutHmemSearchInput, Prisma.ToolUseUpdateWithoutHmemSearchInput>, Prisma.ToolUseUncheckedUpdateWithoutHmemSearchInput>
-}
-
 export type ToolUseCreateNestedOneWithoutHmemGetChunkInput = {
   create?: Prisma.XOR<Prisma.ToolUseCreateWithoutHmemGetChunkInput, Prisma.ToolUseUncheckedCreateWithoutHmemGetChunkInput>
   connectOrCreate?: Prisma.ToolUseCreateOrConnectWithoutHmemGetChunkInput
@@ -793,6 +793,20 @@ export type ToolUseUpdateOneRequiredWithoutHmemGetChunkNestedInput = {
   upsert?: Prisma.ToolUseUpsertWithoutHmemGetChunkInput
   connect?: Prisma.ToolUseWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.ToolUseUpdateToOneWithWhereWithoutHmemGetChunkInput, Prisma.ToolUseUpdateWithoutHmemGetChunkInput>, Prisma.ToolUseUncheckedUpdateWithoutHmemGetChunkInput>
+}
+
+export type ToolUseCreateNestedOneWithoutHmemSearchInput = {
+  create?: Prisma.XOR<Prisma.ToolUseCreateWithoutHmemSearchInput, Prisma.ToolUseUncheckedCreateWithoutHmemSearchInput>
+  connectOrCreate?: Prisma.ToolUseCreateOrConnectWithoutHmemSearchInput
+  connect?: Prisma.ToolUseWhereUniqueInput
+}
+
+export type ToolUseUpdateOneRequiredWithoutHmemSearchNestedInput = {
+  create?: Prisma.XOR<Prisma.ToolUseCreateWithoutHmemSearchInput, Prisma.ToolUseUncheckedCreateWithoutHmemSearchInput>
+  connectOrCreate?: Prisma.ToolUseCreateOrConnectWithoutHmemSearchInput
+  upsert?: Prisma.ToolUseUpsertWithoutHmemSearchInput
+  connect?: Prisma.ToolUseWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ToolUseUpdateToOneWithWhereWithoutHmemSearchInput, Prisma.ToolUseUpdateWithoutHmemSearchInput>, Prisma.ToolUseUncheckedUpdateWithoutHmemSearchInput>
 }
 
 export type ToolUseCreateNestedOneWithoutLocalInput = {
@@ -911,132 +925,32 @@ export type ToolUseUpdateOneRequiredWithoutUserStoreNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ToolUseUpdateToOneWithWhereWithoutUserStoreInput, Prisma.ToolUseUpdateWithoutUserStoreInput>, Prisma.ToolUseUncheckedUpdateWithoutUserStoreInput>
 }
 
-export type ToolUseCreateWithoutHmemSearchInput = {
-  id?: string
-  ordinal?: number
-  side: $Enums.ToolIO
-  toolKind?: $Enums.ToolKind | null
-  toolCallId?: string | null
-  turnId?: string | null
-  round: number
-  name: string
-  caller?: $Enums.ToolCaller
-  callerToolCallId?: string | null
-  containerId?: string | null
-  status?: $Enums.ToolStatus
-  payload: string
-  outputBytes?: number | null
-  errorCode?: string | null
-  errorMessage?: string | null
-  durationMs?: number
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  messageBlock: Prisma.MessageBlockCreateNestedOneWithoutToolUsesInput
-  citations?: Prisma.MessageCitationCreateNestedManyWithoutToolUseInput
-  hmemGetChunk?: Prisma.HmemGetChunkToolCreateNestedOneWithoutToolUseInput
-  userStore?: Prisma.UserStoreToolCreateNestedOneWithoutToolUseInput
-  local?: Prisma.LocalToolingCreateNestedOneWithoutToolUseInput
-  termOrigin?: Prisma.TermOriginToolCreateNestedOneWithoutToolUseInput
+export type ToolUseCreateNestedOneWithoutWebFetchInput = {
+  create?: Prisma.XOR<Prisma.ToolUseCreateWithoutWebFetchInput, Prisma.ToolUseUncheckedCreateWithoutWebFetchInput>
+  connectOrCreate?: Prisma.ToolUseCreateOrConnectWithoutWebFetchInput
+  connect?: Prisma.ToolUseWhereUniqueInput
 }
 
-export type ToolUseUncheckedCreateWithoutHmemSearchInput = {
-  id?: string
-  messageBlockId: string
-  ordinal?: number
-  side: $Enums.ToolIO
-  toolKind?: $Enums.ToolKind | null
-  toolCallId?: string | null
-  turnId?: string | null
-  round: number
-  name: string
-  caller?: $Enums.ToolCaller
-  callerToolCallId?: string | null
-  containerId?: string | null
-  status?: $Enums.ToolStatus
-  payload: string
-  outputBytes?: number | null
-  errorCode?: string | null
-  errorMessage?: string | null
-  durationMs?: number
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  citations?: Prisma.MessageCitationUncheckedCreateNestedManyWithoutToolUseInput
-  hmemGetChunk?: Prisma.HmemGetChunkToolUncheckedCreateNestedOneWithoutToolUseInput
-  userStore?: Prisma.UserStoreToolUncheckedCreateNestedOneWithoutToolUseInput
-  local?: Prisma.LocalToolingUncheckedCreateNestedOneWithoutToolUseInput
-  termOrigin?: Prisma.TermOriginToolUncheckedCreateNestedOneWithoutToolUseInput
+export type ToolUseUpdateOneRequiredWithoutWebFetchNestedInput = {
+  create?: Prisma.XOR<Prisma.ToolUseCreateWithoutWebFetchInput, Prisma.ToolUseUncheckedCreateWithoutWebFetchInput>
+  connectOrCreate?: Prisma.ToolUseCreateOrConnectWithoutWebFetchInput
+  upsert?: Prisma.ToolUseUpsertWithoutWebFetchInput
+  connect?: Prisma.ToolUseWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ToolUseUpdateToOneWithWhereWithoutWebFetchInput, Prisma.ToolUseUpdateWithoutWebFetchInput>, Prisma.ToolUseUncheckedUpdateWithoutWebFetchInput>
 }
 
-export type ToolUseCreateOrConnectWithoutHmemSearchInput = {
-  where: Prisma.ToolUseWhereUniqueInput
-  create: Prisma.XOR<Prisma.ToolUseCreateWithoutHmemSearchInput, Prisma.ToolUseUncheckedCreateWithoutHmemSearchInput>
+export type ToolUseCreateNestedOneWithoutWebSearchInput = {
+  create?: Prisma.XOR<Prisma.ToolUseCreateWithoutWebSearchInput, Prisma.ToolUseUncheckedCreateWithoutWebSearchInput>
+  connectOrCreate?: Prisma.ToolUseCreateOrConnectWithoutWebSearchInput
+  connect?: Prisma.ToolUseWhereUniqueInput
 }
 
-export type ToolUseUpsertWithoutHmemSearchInput = {
-  update: Prisma.XOR<Prisma.ToolUseUpdateWithoutHmemSearchInput, Prisma.ToolUseUncheckedUpdateWithoutHmemSearchInput>
-  create: Prisma.XOR<Prisma.ToolUseCreateWithoutHmemSearchInput, Prisma.ToolUseUncheckedCreateWithoutHmemSearchInput>
-  where?: Prisma.ToolUseWhereInput
-}
-
-export type ToolUseUpdateToOneWithWhereWithoutHmemSearchInput = {
-  where?: Prisma.ToolUseWhereInput
-  data: Prisma.XOR<Prisma.ToolUseUpdateWithoutHmemSearchInput, Prisma.ToolUseUncheckedUpdateWithoutHmemSearchInput>
-}
-
-export type ToolUseUpdateWithoutHmemSearchInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
-  side?: Prisma.EnumToolIOFieldUpdateOperationsInput | $Enums.ToolIO
-  toolKind?: Prisma.NullableEnumToolKindFieldUpdateOperationsInput | $Enums.ToolKind | null
-  toolCallId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  turnId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  round?: Prisma.IntFieldUpdateOperationsInput | number
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  caller?: Prisma.EnumToolCallerFieldUpdateOperationsInput | $Enums.ToolCaller
-  callerToolCallId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  containerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumToolStatusFieldUpdateOperationsInput | $Enums.ToolStatus
-  payload?: Prisma.StringFieldUpdateOperationsInput | string
-  outputBytes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  errorCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  errorMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  durationMs?: Prisma.FloatFieldUpdateOperationsInput | number
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  messageBlock?: Prisma.MessageBlockUpdateOneRequiredWithoutToolUsesNestedInput
-  citations?: Prisma.MessageCitationUpdateManyWithoutToolUseNestedInput
-  hmemGetChunk?: Prisma.HmemGetChunkToolUpdateOneWithoutToolUseNestedInput
-  userStore?: Prisma.UserStoreToolUpdateOneWithoutToolUseNestedInput
-  local?: Prisma.LocalToolingUpdateOneWithoutToolUseNestedInput
-  termOrigin?: Prisma.TermOriginToolUpdateOneWithoutToolUseNestedInput
-}
-
-export type ToolUseUncheckedUpdateWithoutHmemSearchInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  messageBlockId?: Prisma.StringFieldUpdateOperationsInput | string
-  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
-  side?: Prisma.EnumToolIOFieldUpdateOperationsInput | $Enums.ToolIO
-  toolKind?: Prisma.NullableEnumToolKindFieldUpdateOperationsInput | $Enums.ToolKind | null
-  toolCallId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  turnId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  round?: Prisma.IntFieldUpdateOperationsInput | number
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  caller?: Prisma.EnumToolCallerFieldUpdateOperationsInput | $Enums.ToolCaller
-  callerToolCallId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  containerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumToolStatusFieldUpdateOperationsInput | $Enums.ToolStatus
-  payload?: Prisma.StringFieldUpdateOperationsInput | string
-  outputBytes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  errorCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  errorMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  durationMs?: Prisma.FloatFieldUpdateOperationsInput | number
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  citations?: Prisma.MessageCitationUncheckedUpdateManyWithoutToolUseNestedInput
-  hmemGetChunk?: Prisma.HmemGetChunkToolUncheckedUpdateOneWithoutToolUseNestedInput
-  userStore?: Prisma.UserStoreToolUncheckedUpdateOneWithoutToolUseNestedInput
-  local?: Prisma.LocalToolingUncheckedUpdateOneWithoutToolUseNestedInput
-  termOrigin?: Prisma.TermOriginToolUncheckedUpdateOneWithoutToolUseNestedInput
+export type ToolUseUpdateOneRequiredWithoutWebSearchNestedInput = {
+  create?: Prisma.XOR<Prisma.ToolUseCreateWithoutWebSearchInput, Prisma.ToolUseUncheckedCreateWithoutWebSearchInput>
+  connectOrCreate?: Prisma.ToolUseCreateOrConnectWithoutWebSearchInput
+  upsert?: Prisma.ToolUseUpsertWithoutWebSearchInput
+  connect?: Prisma.ToolUseWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ToolUseUpdateToOneWithWhereWithoutWebSearchInput, Prisma.ToolUseUpdateWithoutWebSearchInput>, Prisma.ToolUseUncheckedUpdateWithoutWebSearchInput>
 }
 
 export type ToolUseCreateWithoutHmemGetChunkInput = {
@@ -1065,6 +979,8 @@ export type ToolUseCreateWithoutHmemGetChunkInput = {
   userStore?: Prisma.UserStoreToolCreateNestedOneWithoutToolUseInput
   local?: Prisma.LocalToolingCreateNestedOneWithoutToolUseInput
   termOrigin?: Prisma.TermOriginToolCreateNestedOneWithoutToolUseInput
+  webSearch?: Prisma.WebSearchToolCreateNestedOneWithoutToolUseInput
+  webFetch?: Prisma.WebFetchToolCreateNestedOneWithoutToolUseInput
 }
 
 export type ToolUseUncheckedCreateWithoutHmemGetChunkInput = {
@@ -1093,6 +1009,8 @@ export type ToolUseUncheckedCreateWithoutHmemGetChunkInput = {
   userStore?: Prisma.UserStoreToolUncheckedCreateNestedOneWithoutToolUseInput
   local?: Prisma.LocalToolingUncheckedCreateNestedOneWithoutToolUseInput
   termOrigin?: Prisma.TermOriginToolUncheckedCreateNestedOneWithoutToolUseInput
+  webSearch?: Prisma.WebSearchToolUncheckedCreateNestedOneWithoutToolUseInput
+  webFetch?: Prisma.WebFetchToolUncheckedCreateNestedOneWithoutToolUseInput
 }
 
 export type ToolUseCreateOrConnectWithoutHmemGetChunkInput = {
@@ -1137,6 +1055,8 @@ export type ToolUseUpdateWithoutHmemGetChunkInput = {
   userStore?: Prisma.UserStoreToolUpdateOneWithoutToolUseNestedInput
   local?: Prisma.LocalToolingUpdateOneWithoutToolUseNestedInput
   termOrigin?: Prisma.TermOriginToolUpdateOneWithoutToolUseNestedInput
+  webSearch?: Prisma.WebSearchToolUpdateOneWithoutToolUseNestedInput
+  webFetch?: Prisma.WebFetchToolUpdateOneWithoutToolUseNestedInput
 }
 
 export type ToolUseUncheckedUpdateWithoutHmemGetChunkInput = {
@@ -1165,6 +1085,144 @@ export type ToolUseUncheckedUpdateWithoutHmemGetChunkInput = {
   userStore?: Prisma.UserStoreToolUncheckedUpdateOneWithoutToolUseNestedInput
   local?: Prisma.LocalToolingUncheckedUpdateOneWithoutToolUseNestedInput
   termOrigin?: Prisma.TermOriginToolUncheckedUpdateOneWithoutToolUseNestedInput
+  webSearch?: Prisma.WebSearchToolUncheckedUpdateOneWithoutToolUseNestedInput
+  webFetch?: Prisma.WebFetchToolUncheckedUpdateOneWithoutToolUseNestedInput
+}
+
+export type ToolUseCreateWithoutHmemSearchInput = {
+  id?: string
+  ordinal?: number
+  side: $Enums.ToolIO
+  toolKind?: $Enums.ToolKind | null
+  toolCallId?: string | null
+  turnId?: string | null
+  round: number
+  name: string
+  caller?: $Enums.ToolCaller
+  callerToolCallId?: string | null
+  containerId?: string | null
+  status?: $Enums.ToolStatus
+  payload: string
+  outputBytes?: number | null
+  errorCode?: string | null
+  errorMessage?: string | null
+  durationMs?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  messageBlock: Prisma.MessageBlockCreateNestedOneWithoutToolUsesInput
+  citations?: Prisma.MessageCitationCreateNestedManyWithoutToolUseInput
+  hmemGetChunk?: Prisma.HmemGetChunkToolCreateNestedOneWithoutToolUseInput
+  userStore?: Prisma.UserStoreToolCreateNestedOneWithoutToolUseInput
+  local?: Prisma.LocalToolingCreateNestedOneWithoutToolUseInput
+  termOrigin?: Prisma.TermOriginToolCreateNestedOneWithoutToolUseInput
+  webSearch?: Prisma.WebSearchToolCreateNestedOneWithoutToolUseInput
+  webFetch?: Prisma.WebFetchToolCreateNestedOneWithoutToolUseInput
+}
+
+export type ToolUseUncheckedCreateWithoutHmemSearchInput = {
+  id?: string
+  messageBlockId: string
+  ordinal?: number
+  side: $Enums.ToolIO
+  toolKind?: $Enums.ToolKind | null
+  toolCallId?: string | null
+  turnId?: string | null
+  round: number
+  name: string
+  caller?: $Enums.ToolCaller
+  callerToolCallId?: string | null
+  containerId?: string | null
+  status?: $Enums.ToolStatus
+  payload: string
+  outputBytes?: number | null
+  errorCode?: string | null
+  errorMessage?: string | null
+  durationMs?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  citations?: Prisma.MessageCitationUncheckedCreateNestedManyWithoutToolUseInput
+  hmemGetChunk?: Prisma.HmemGetChunkToolUncheckedCreateNestedOneWithoutToolUseInput
+  userStore?: Prisma.UserStoreToolUncheckedCreateNestedOneWithoutToolUseInput
+  local?: Prisma.LocalToolingUncheckedCreateNestedOneWithoutToolUseInput
+  termOrigin?: Prisma.TermOriginToolUncheckedCreateNestedOneWithoutToolUseInput
+  webSearch?: Prisma.WebSearchToolUncheckedCreateNestedOneWithoutToolUseInput
+  webFetch?: Prisma.WebFetchToolUncheckedCreateNestedOneWithoutToolUseInput
+}
+
+export type ToolUseCreateOrConnectWithoutHmemSearchInput = {
+  where: Prisma.ToolUseWhereUniqueInput
+  create: Prisma.XOR<Prisma.ToolUseCreateWithoutHmemSearchInput, Prisma.ToolUseUncheckedCreateWithoutHmemSearchInput>
+}
+
+export type ToolUseUpsertWithoutHmemSearchInput = {
+  update: Prisma.XOR<Prisma.ToolUseUpdateWithoutHmemSearchInput, Prisma.ToolUseUncheckedUpdateWithoutHmemSearchInput>
+  create: Prisma.XOR<Prisma.ToolUseCreateWithoutHmemSearchInput, Prisma.ToolUseUncheckedCreateWithoutHmemSearchInput>
+  where?: Prisma.ToolUseWhereInput
+}
+
+export type ToolUseUpdateToOneWithWhereWithoutHmemSearchInput = {
+  where?: Prisma.ToolUseWhereInput
+  data: Prisma.XOR<Prisma.ToolUseUpdateWithoutHmemSearchInput, Prisma.ToolUseUncheckedUpdateWithoutHmemSearchInput>
+}
+
+export type ToolUseUpdateWithoutHmemSearchInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
+  side?: Prisma.EnumToolIOFieldUpdateOperationsInput | $Enums.ToolIO
+  toolKind?: Prisma.NullableEnumToolKindFieldUpdateOperationsInput | $Enums.ToolKind | null
+  toolCallId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  turnId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  round?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  caller?: Prisma.EnumToolCallerFieldUpdateOperationsInput | $Enums.ToolCaller
+  callerToolCallId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  containerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumToolStatusFieldUpdateOperationsInput | $Enums.ToolStatus
+  payload?: Prisma.StringFieldUpdateOperationsInput | string
+  outputBytes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  errorCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  errorMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  durationMs?: Prisma.FloatFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  messageBlock?: Prisma.MessageBlockUpdateOneRequiredWithoutToolUsesNestedInput
+  citations?: Prisma.MessageCitationUpdateManyWithoutToolUseNestedInput
+  hmemGetChunk?: Prisma.HmemGetChunkToolUpdateOneWithoutToolUseNestedInput
+  userStore?: Prisma.UserStoreToolUpdateOneWithoutToolUseNestedInput
+  local?: Prisma.LocalToolingUpdateOneWithoutToolUseNestedInput
+  termOrigin?: Prisma.TermOriginToolUpdateOneWithoutToolUseNestedInput
+  webSearch?: Prisma.WebSearchToolUpdateOneWithoutToolUseNestedInput
+  webFetch?: Prisma.WebFetchToolUpdateOneWithoutToolUseNestedInput
+}
+
+export type ToolUseUncheckedUpdateWithoutHmemSearchInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  messageBlockId?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
+  side?: Prisma.EnumToolIOFieldUpdateOperationsInput | $Enums.ToolIO
+  toolKind?: Prisma.NullableEnumToolKindFieldUpdateOperationsInput | $Enums.ToolKind | null
+  toolCallId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  turnId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  round?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  caller?: Prisma.EnumToolCallerFieldUpdateOperationsInput | $Enums.ToolCaller
+  callerToolCallId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  containerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumToolStatusFieldUpdateOperationsInput | $Enums.ToolStatus
+  payload?: Prisma.StringFieldUpdateOperationsInput | string
+  outputBytes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  errorCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  errorMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  durationMs?: Prisma.FloatFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  citations?: Prisma.MessageCitationUncheckedUpdateManyWithoutToolUseNestedInput
+  hmemGetChunk?: Prisma.HmemGetChunkToolUncheckedUpdateOneWithoutToolUseNestedInput
+  userStore?: Prisma.UserStoreToolUncheckedUpdateOneWithoutToolUseNestedInput
+  local?: Prisma.LocalToolingUncheckedUpdateOneWithoutToolUseNestedInput
+  termOrigin?: Prisma.TermOriginToolUncheckedUpdateOneWithoutToolUseNestedInput
+  webSearch?: Prisma.WebSearchToolUncheckedUpdateOneWithoutToolUseNestedInput
+  webFetch?: Prisma.WebFetchToolUncheckedUpdateOneWithoutToolUseNestedInput
 }
 
 export type ToolUseCreateWithoutLocalInput = {
@@ -1193,6 +1251,8 @@ export type ToolUseCreateWithoutLocalInput = {
   hmemGetChunk?: Prisma.HmemGetChunkToolCreateNestedOneWithoutToolUseInput
   userStore?: Prisma.UserStoreToolCreateNestedOneWithoutToolUseInput
   termOrigin?: Prisma.TermOriginToolCreateNestedOneWithoutToolUseInput
+  webSearch?: Prisma.WebSearchToolCreateNestedOneWithoutToolUseInput
+  webFetch?: Prisma.WebFetchToolCreateNestedOneWithoutToolUseInput
 }
 
 export type ToolUseUncheckedCreateWithoutLocalInput = {
@@ -1221,6 +1281,8 @@ export type ToolUseUncheckedCreateWithoutLocalInput = {
   hmemGetChunk?: Prisma.HmemGetChunkToolUncheckedCreateNestedOneWithoutToolUseInput
   userStore?: Prisma.UserStoreToolUncheckedCreateNestedOneWithoutToolUseInput
   termOrigin?: Prisma.TermOriginToolUncheckedCreateNestedOneWithoutToolUseInput
+  webSearch?: Prisma.WebSearchToolUncheckedCreateNestedOneWithoutToolUseInput
+  webFetch?: Prisma.WebFetchToolUncheckedCreateNestedOneWithoutToolUseInput
 }
 
 export type ToolUseCreateOrConnectWithoutLocalInput = {
@@ -1265,6 +1327,8 @@ export type ToolUseUpdateWithoutLocalInput = {
   hmemGetChunk?: Prisma.HmemGetChunkToolUpdateOneWithoutToolUseNestedInput
   userStore?: Prisma.UserStoreToolUpdateOneWithoutToolUseNestedInput
   termOrigin?: Prisma.TermOriginToolUpdateOneWithoutToolUseNestedInput
+  webSearch?: Prisma.WebSearchToolUpdateOneWithoutToolUseNestedInput
+  webFetch?: Prisma.WebFetchToolUpdateOneWithoutToolUseNestedInput
 }
 
 export type ToolUseUncheckedUpdateWithoutLocalInput = {
@@ -1293,6 +1357,8 @@ export type ToolUseUncheckedUpdateWithoutLocalInput = {
   hmemGetChunk?: Prisma.HmemGetChunkToolUncheckedUpdateOneWithoutToolUseNestedInput
   userStore?: Prisma.UserStoreToolUncheckedUpdateOneWithoutToolUseNestedInput
   termOrigin?: Prisma.TermOriginToolUncheckedUpdateOneWithoutToolUseNestedInput
+  webSearch?: Prisma.WebSearchToolUncheckedUpdateOneWithoutToolUseNestedInput
+  webFetch?: Prisma.WebFetchToolUncheckedUpdateOneWithoutToolUseNestedInput
 }
 
 export type ToolUseCreateWithoutCitationsInput = {
@@ -1321,6 +1387,8 @@ export type ToolUseCreateWithoutCitationsInput = {
   userStore?: Prisma.UserStoreToolCreateNestedOneWithoutToolUseInput
   local?: Prisma.LocalToolingCreateNestedOneWithoutToolUseInput
   termOrigin?: Prisma.TermOriginToolCreateNestedOneWithoutToolUseInput
+  webSearch?: Prisma.WebSearchToolCreateNestedOneWithoutToolUseInput
+  webFetch?: Prisma.WebFetchToolCreateNestedOneWithoutToolUseInput
 }
 
 export type ToolUseUncheckedCreateWithoutCitationsInput = {
@@ -1349,6 +1417,8 @@ export type ToolUseUncheckedCreateWithoutCitationsInput = {
   userStore?: Prisma.UserStoreToolUncheckedCreateNestedOneWithoutToolUseInput
   local?: Prisma.LocalToolingUncheckedCreateNestedOneWithoutToolUseInput
   termOrigin?: Prisma.TermOriginToolUncheckedCreateNestedOneWithoutToolUseInput
+  webSearch?: Prisma.WebSearchToolUncheckedCreateNestedOneWithoutToolUseInput
+  webFetch?: Prisma.WebFetchToolUncheckedCreateNestedOneWithoutToolUseInput
 }
 
 export type ToolUseCreateOrConnectWithoutCitationsInput = {
@@ -1393,6 +1463,8 @@ export type ToolUseUpdateWithoutCitationsInput = {
   userStore?: Prisma.UserStoreToolUpdateOneWithoutToolUseNestedInput
   local?: Prisma.LocalToolingUpdateOneWithoutToolUseNestedInput
   termOrigin?: Prisma.TermOriginToolUpdateOneWithoutToolUseNestedInput
+  webSearch?: Prisma.WebSearchToolUpdateOneWithoutToolUseNestedInput
+  webFetch?: Prisma.WebFetchToolUpdateOneWithoutToolUseNestedInput
 }
 
 export type ToolUseUncheckedUpdateWithoutCitationsInput = {
@@ -1421,6 +1493,8 @@ export type ToolUseUncheckedUpdateWithoutCitationsInput = {
   userStore?: Prisma.UserStoreToolUncheckedUpdateOneWithoutToolUseNestedInput
   local?: Prisma.LocalToolingUncheckedUpdateOneWithoutToolUseNestedInput
   termOrigin?: Prisma.TermOriginToolUncheckedUpdateOneWithoutToolUseNestedInput
+  webSearch?: Prisma.WebSearchToolUncheckedUpdateOneWithoutToolUseNestedInput
+  webFetch?: Prisma.WebFetchToolUncheckedUpdateOneWithoutToolUseNestedInput
 }
 
 export type ToolUseCreateWithoutMessageBlockInput = {
@@ -1449,6 +1523,8 @@ export type ToolUseCreateWithoutMessageBlockInput = {
   userStore?: Prisma.UserStoreToolCreateNestedOneWithoutToolUseInput
   local?: Prisma.LocalToolingCreateNestedOneWithoutToolUseInput
   termOrigin?: Prisma.TermOriginToolCreateNestedOneWithoutToolUseInput
+  webSearch?: Prisma.WebSearchToolCreateNestedOneWithoutToolUseInput
+  webFetch?: Prisma.WebFetchToolCreateNestedOneWithoutToolUseInput
 }
 
 export type ToolUseUncheckedCreateWithoutMessageBlockInput = {
@@ -1477,6 +1553,8 @@ export type ToolUseUncheckedCreateWithoutMessageBlockInput = {
   userStore?: Prisma.UserStoreToolUncheckedCreateNestedOneWithoutToolUseInput
   local?: Prisma.LocalToolingUncheckedCreateNestedOneWithoutToolUseInput
   termOrigin?: Prisma.TermOriginToolUncheckedCreateNestedOneWithoutToolUseInput
+  webSearch?: Prisma.WebSearchToolUncheckedCreateNestedOneWithoutToolUseInput
+  webFetch?: Prisma.WebFetchToolUncheckedCreateNestedOneWithoutToolUseInput
 }
 
 export type ToolUseCreateOrConnectWithoutMessageBlockInput = {
@@ -1557,6 +1635,8 @@ export type ToolUseCreateWithoutTermOriginInput = {
   hmemGetChunk?: Prisma.HmemGetChunkToolCreateNestedOneWithoutToolUseInput
   userStore?: Prisma.UserStoreToolCreateNestedOneWithoutToolUseInput
   local?: Prisma.LocalToolingCreateNestedOneWithoutToolUseInput
+  webSearch?: Prisma.WebSearchToolCreateNestedOneWithoutToolUseInput
+  webFetch?: Prisma.WebFetchToolCreateNestedOneWithoutToolUseInput
 }
 
 export type ToolUseUncheckedCreateWithoutTermOriginInput = {
@@ -1585,6 +1665,8 @@ export type ToolUseUncheckedCreateWithoutTermOriginInput = {
   hmemGetChunk?: Prisma.HmemGetChunkToolUncheckedCreateNestedOneWithoutToolUseInput
   userStore?: Prisma.UserStoreToolUncheckedCreateNestedOneWithoutToolUseInput
   local?: Prisma.LocalToolingUncheckedCreateNestedOneWithoutToolUseInput
+  webSearch?: Prisma.WebSearchToolUncheckedCreateNestedOneWithoutToolUseInput
+  webFetch?: Prisma.WebFetchToolUncheckedCreateNestedOneWithoutToolUseInput
 }
 
 export type ToolUseCreateOrConnectWithoutTermOriginInput = {
@@ -1629,6 +1711,8 @@ export type ToolUseUpdateWithoutTermOriginInput = {
   hmemGetChunk?: Prisma.HmemGetChunkToolUpdateOneWithoutToolUseNestedInput
   userStore?: Prisma.UserStoreToolUpdateOneWithoutToolUseNestedInput
   local?: Prisma.LocalToolingUpdateOneWithoutToolUseNestedInput
+  webSearch?: Prisma.WebSearchToolUpdateOneWithoutToolUseNestedInput
+  webFetch?: Prisma.WebFetchToolUpdateOneWithoutToolUseNestedInput
 }
 
 export type ToolUseUncheckedUpdateWithoutTermOriginInput = {
@@ -1657,6 +1741,8 @@ export type ToolUseUncheckedUpdateWithoutTermOriginInput = {
   hmemGetChunk?: Prisma.HmemGetChunkToolUncheckedUpdateOneWithoutToolUseNestedInput
   userStore?: Prisma.UserStoreToolUncheckedUpdateOneWithoutToolUseNestedInput
   local?: Prisma.LocalToolingUncheckedUpdateOneWithoutToolUseNestedInput
+  webSearch?: Prisma.WebSearchToolUncheckedUpdateOneWithoutToolUseNestedInput
+  webFetch?: Prisma.WebFetchToolUncheckedUpdateOneWithoutToolUseNestedInput
 }
 
 export type ToolUseCreateWithoutUserStoreInput = {
@@ -1685,6 +1771,8 @@ export type ToolUseCreateWithoutUserStoreInput = {
   hmemGetChunk?: Prisma.HmemGetChunkToolCreateNestedOneWithoutToolUseInput
   local?: Prisma.LocalToolingCreateNestedOneWithoutToolUseInput
   termOrigin?: Prisma.TermOriginToolCreateNestedOneWithoutToolUseInput
+  webSearch?: Prisma.WebSearchToolCreateNestedOneWithoutToolUseInput
+  webFetch?: Prisma.WebFetchToolCreateNestedOneWithoutToolUseInput
 }
 
 export type ToolUseUncheckedCreateWithoutUserStoreInput = {
@@ -1713,6 +1801,8 @@ export type ToolUseUncheckedCreateWithoutUserStoreInput = {
   hmemGetChunk?: Prisma.HmemGetChunkToolUncheckedCreateNestedOneWithoutToolUseInput
   local?: Prisma.LocalToolingUncheckedCreateNestedOneWithoutToolUseInput
   termOrigin?: Prisma.TermOriginToolUncheckedCreateNestedOneWithoutToolUseInput
+  webSearch?: Prisma.WebSearchToolUncheckedCreateNestedOneWithoutToolUseInput
+  webFetch?: Prisma.WebFetchToolUncheckedCreateNestedOneWithoutToolUseInput
 }
 
 export type ToolUseCreateOrConnectWithoutUserStoreInput = {
@@ -1757,6 +1847,8 @@ export type ToolUseUpdateWithoutUserStoreInput = {
   hmemGetChunk?: Prisma.HmemGetChunkToolUpdateOneWithoutToolUseNestedInput
   local?: Prisma.LocalToolingUpdateOneWithoutToolUseNestedInput
   termOrigin?: Prisma.TermOriginToolUpdateOneWithoutToolUseNestedInput
+  webSearch?: Prisma.WebSearchToolUpdateOneWithoutToolUseNestedInput
+  webFetch?: Prisma.WebFetchToolUpdateOneWithoutToolUseNestedInput
 }
 
 export type ToolUseUncheckedUpdateWithoutUserStoreInput = {
@@ -1785,6 +1877,280 @@ export type ToolUseUncheckedUpdateWithoutUserStoreInput = {
   hmemGetChunk?: Prisma.HmemGetChunkToolUncheckedUpdateOneWithoutToolUseNestedInput
   local?: Prisma.LocalToolingUncheckedUpdateOneWithoutToolUseNestedInput
   termOrigin?: Prisma.TermOriginToolUncheckedUpdateOneWithoutToolUseNestedInput
+  webSearch?: Prisma.WebSearchToolUncheckedUpdateOneWithoutToolUseNestedInput
+  webFetch?: Prisma.WebFetchToolUncheckedUpdateOneWithoutToolUseNestedInput
+}
+
+export type ToolUseCreateWithoutWebFetchInput = {
+  id?: string
+  ordinal?: number
+  side: $Enums.ToolIO
+  toolKind?: $Enums.ToolKind | null
+  toolCallId?: string | null
+  turnId?: string | null
+  round: number
+  name: string
+  caller?: $Enums.ToolCaller
+  callerToolCallId?: string | null
+  containerId?: string | null
+  status?: $Enums.ToolStatus
+  payload: string
+  outputBytes?: number | null
+  errorCode?: string | null
+  errorMessage?: string | null
+  durationMs?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  messageBlock: Prisma.MessageBlockCreateNestedOneWithoutToolUsesInput
+  citations?: Prisma.MessageCitationCreateNestedManyWithoutToolUseInput
+  hmemSearch?: Prisma.HmemSearchToolCreateNestedOneWithoutToolUseInput
+  hmemGetChunk?: Prisma.HmemGetChunkToolCreateNestedOneWithoutToolUseInput
+  userStore?: Prisma.UserStoreToolCreateNestedOneWithoutToolUseInput
+  local?: Prisma.LocalToolingCreateNestedOneWithoutToolUseInput
+  termOrigin?: Prisma.TermOriginToolCreateNestedOneWithoutToolUseInput
+  webSearch?: Prisma.WebSearchToolCreateNestedOneWithoutToolUseInput
+}
+
+export type ToolUseUncheckedCreateWithoutWebFetchInput = {
+  id?: string
+  messageBlockId: string
+  ordinal?: number
+  side: $Enums.ToolIO
+  toolKind?: $Enums.ToolKind | null
+  toolCallId?: string | null
+  turnId?: string | null
+  round: number
+  name: string
+  caller?: $Enums.ToolCaller
+  callerToolCallId?: string | null
+  containerId?: string | null
+  status?: $Enums.ToolStatus
+  payload: string
+  outputBytes?: number | null
+  errorCode?: string | null
+  errorMessage?: string | null
+  durationMs?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  citations?: Prisma.MessageCitationUncheckedCreateNestedManyWithoutToolUseInput
+  hmemSearch?: Prisma.HmemSearchToolUncheckedCreateNestedOneWithoutToolUseInput
+  hmemGetChunk?: Prisma.HmemGetChunkToolUncheckedCreateNestedOneWithoutToolUseInput
+  userStore?: Prisma.UserStoreToolUncheckedCreateNestedOneWithoutToolUseInput
+  local?: Prisma.LocalToolingUncheckedCreateNestedOneWithoutToolUseInput
+  termOrigin?: Prisma.TermOriginToolUncheckedCreateNestedOneWithoutToolUseInput
+  webSearch?: Prisma.WebSearchToolUncheckedCreateNestedOneWithoutToolUseInput
+}
+
+export type ToolUseCreateOrConnectWithoutWebFetchInput = {
+  where: Prisma.ToolUseWhereUniqueInput
+  create: Prisma.XOR<Prisma.ToolUseCreateWithoutWebFetchInput, Prisma.ToolUseUncheckedCreateWithoutWebFetchInput>
+}
+
+export type ToolUseUpsertWithoutWebFetchInput = {
+  update: Prisma.XOR<Prisma.ToolUseUpdateWithoutWebFetchInput, Prisma.ToolUseUncheckedUpdateWithoutWebFetchInput>
+  create: Prisma.XOR<Prisma.ToolUseCreateWithoutWebFetchInput, Prisma.ToolUseUncheckedCreateWithoutWebFetchInput>
+  where?: Prisma.ToolUseWhereInput
+}
+
+export type ToolUseUpdateToOneWithWhereWithoutWebFetchInput = {
+  where?: Prisma.ToolUseWhereInput
+  data: Prisma.XOR<Prisma.ToolUseUpdateWithoutWebFetchInput, Prisma.ToolUseUncheckedUpdateWithoutWebFetchInput>
+}
+
+export type ToolUseUpdateWithoutWebFetchInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
+  side?: Prisma.EnumToolIOFieldUpdateOperationsInput | $Enums.ToolIO
+  toolKind?: Prisma.NullableEnumToolKindFieldUpdateOperationsInput | $Enums.ToolKind | null
+  toolCallId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  turnId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  round?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  caller?: Prisma.EnumToolCallerFieldUpdateOperationsInput | $Enums.ToolCaller
+  callerToolCallId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  containerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumToolStatusFieldUpdateOperationsInput | $Enums.ToolStatus
+  payload?: Prisma.StringFieldUpdateOperationsInput | string
+  outputBytes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  errorCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  errorMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  durationMs?: Prisma.FloatFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  messageBlock?: Prisma.MessageBlockUpdateOneRequiredWithoutToolUsesNestedInput
+  citations?: Prisma.MessageCitationUpdateManyWithoutToolUseNestedInput
+  hmemSearch?: Prisma.HmemSearchToolUpdateOneWithoutToolUseNestedInput
+  hmemGetChunk?: Prisma.HmemGetChunkToolUpdateOneWithoutToolUseNestedInput
+  userStore?: Prisma.UserStoreToolUpdateOneWithoutToolUseNestedInput
+  local?: Prisma.LocalToolingUpdateOneWithoutToolUseNestedInput
+  termOrigin?: Prisma.TermOriginToolUpdateOneWithoutToolUseNestedInput
+  webSearch?: Prisma.WebSearchToolUpdateOneWithoutToolUseNestedInput
+}
+
+export type ToolUseUncheckedUpdateWithoutWebFetchInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  messageBlockId?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
+  side?: Prisma.EnumToolIOFieldUpdateOperationsInput | $Enums.ToolIO
+  toolKind?: Prisma.NullableEnumToolKindFieldUpdateOperationsInput | $Enums.ToolKind | null
+  toolCallId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  turnId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  round?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  caller?: Prisma.EnumToolCallerFieldUpdateOperationsInput | $Enums.ToolCaller
+  callerToolCallId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  containerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumToolStatusFieldUpdateOperationsInput | $Enums.ToolStatus
+  payload?: Prisma.StringFieldUpdateOperationsInput | string
+  outputBytes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  errorCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  errorMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  durationMs?: Prisma.FloatFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  citations?: Prisma.MessageCitationUncheckedUpdateManyWithoutToolUseNestedInput
+  hmemSearch?: Prisma.HmemSearchToolUncheckedUpdateOneWithoutToolUseNestedInput
+  hmemGetChunk?: Prisma.HmemGetChunkToolUncheckedUpdateOneWithoutToolUseNestedInput
+  userStore?: Prisma.UserStoreToolUncheckedUpdateOneWithoutToolUseNestedInput
+  local?: Prisma.LocalToolingUncheckedUpdateOneWithoutToolUseNestedInput
+  termOrigin?: Prisma.TermOriginToolUncheckedUpdateOneWithoutToolUseNestedInput
+  webSearch?: Prisma.WebSearchToolUncheckedUpdateOneWithoutToolUseNestedInput
+}
+
+export type ToolUseCreateWithoutWebSearchInput = {
+  id?: string
+  ordinal?: number
+  side: $Enums.ToolIO
+  toolKind?: $Enums.ToolKind | null
+  toolCallId?: string | null
+  turnId?: string | null
+  round: number
+  name: string
+  caller?: $Enums.ToolCaller
+  callerToolCallId?: string | null
+  containerId?: string | null
+  status?: $Enums.ToolStatus
+  payload: string
+  outputBytes?: number | null
+  errorCode?: string | null
+  errorMessage?: string | null
+  durationMs?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  messageBlock: Prisma.MessageBlockCreateNestedOneWithoutToolUsesInput
+  citations?: Prisma.MessageCitationCreateNestedManyWithoutToolUseInput
+  hmemSearch?: Prisma.HmemSearchToolCreateNestedOneWithoutToolUseInput
+  hmemGetChunk?: Prisma.HmemGetChunkToolCreateNestedOneWithoutToolUseInput
+  userStore?: Prisma.UserStoreToolCreateNestedOneWithoutToolUseInput
+  local?: Prisma.LocalToolingCreateNestedOneWithoutToolUseInput
+  termOrigin?: Prisma.TermOriginToolCreateNestedOneWithoutToolUseInput
+  webFetch?: Prisma.WebFetchToolCreateNestedOneWithoutToolUseInput
+}
+
+export type ToolUseUncheckedCreateWithoutWebSearchInput = {
+  id?: string
+  messageBlockId: string
+  ordinal?: number
+  side: $Enums.ToolIO
+  toolKind?: $Enums.ToolKind | null
+  toolCallId?: string | null
+  turnId?: string | null
+  round: number
+  name: string
+  caller?: $Enums.ToolCaller
+  callerToolCallId?: string | null
+  containerId?: string | null
+  status?: $Enums.ToolStatus
+  payload: string
+  outputBytes?: number | null
+  errorCode?: string | null
+  errorMessage?: string | null
+  durationMs?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  citations?: Prisma.MessageCitationUncheckedCreateNestedManyWithoutToolUseInput
+  hmemSearch?: Prisma.HmemSearchToolUncheckedCreateNestedOneWithoutToolUseInput
+  hmemGetChunk?: Prisma.HmemGetChunkToolUncheckedCreateNestedOneWithoutToolUseInput
+  userStore?: Prisma.UserStoreToolUncheckedCreateNestedOneWithoutToolUseInput
+  local?: Prisma.LocalToolingUncheckedCreateNestedOneWithoutToolUseInput
+  termOrigin?: Prisma.TermOriginToolUncheckedCreateNestedOneWithoutToolUseInput
+  webFetch?: Prisma.WebFetchToolUncheckedCreateNestedOneWithoutToolUseInput
+}
+
+export type ToolUseCreateOrConnectWithoutWebSearchInput = {
+  where: Prisma.ToolUseWhereUniqueInput
+  create: Prisma.XOR<Prisma.ToolUseCreateWithoutWebSearchInput, Prisma.ToolUseUncheckedCreateWithoutWebSearchInput>
+}
+
+export type ToolUseUpsertWithoutWebSearchInput = {
+  update: Prisma.XOR<Prisma.ToolUseUpdateWithoutWebSearchInput, Prisma.ToolUseUncheckedUpdateWithoutWebSearchInput>
+  create: Prisma.XOR<Prisma.ToolUseCreateWithoutWebSearchInput, Prisma.ToolUseUncheckedCreateWithoutWebSearchInput>
+  where?: Prisma.ToolUseWhereInput
+}
+
+export type ToolUseUpdateToOneWithWhereWithoutWebSearchInput = {
+  where?: Prisma.ToolUseWhereInput
+  data: Prisma.XOR<Prisma.ToolUseUpdateWithoutWebSearchInput, Prisma.ToolUseUncheckedUpdateWithoutWebSearchInput>
+}
+
+export type ToolUseUpdateWithoutWebSearchInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
+  side?: Prisma.EnumToolIOFieldUpdateOperationsInput | $Enums.ToolIO
+  toolKind?: Prisma.NullableEnumToolKindFieldUpdateOperationsInput | $Enums.ToolKind | null
+  toolCallId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  turnId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  round?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  caller?: Prisma.EnumToolCallerFieldUpdateOperationsInput | $Enums.ToolCaller
+  callerToolCallId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  containerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumToolStatusFieldUpdateOperationsInput | $Enums.ToolStatus
+  payload?: Prisma.StringFieldUpdateOperationsInput | string
+  outputBytes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  errorCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  errorMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  durationMs?: Prisma.FloatFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  messageBlock?: Prisma.MessageBlockUpdateOneRequiredWithoutToolUsesNestedInput
+  citations?: Prisma.MessageCitationUpdateManyWithoutToolUseNestedInput
+  hmemSearch?: Prisma.HmemSearchToolUpdateOneWithoutToolUseNestedInput
+  hmemGetChunk?: Prisma.HmemGetChunkToolUpdateOneWithoutToolUseNestedInput
+  userStore?: Prisma.UserStoreToolUpdateOneWithoutToolUseNestedInput
+  local?: Prisma.LocalToolingUpdateOneWithoutToolUseNestedInput
+  termOrigin?: Prisma.TermOriginToolUpdateOneWithoutToolUseNestedInput
+  webFetch?: Prisma.WebFetchToolUpdateOneWithoutToolUseNestedInput
+}
+
+export type ToolUseUncheckedUpdateWithoutWebSearchInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  messageBlockId?: Prisma.StringFieldUpdateOperationsInput | string
+  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
+  side?: Prisma.EnumToolIOFieldUpdateOperationsInput | $Enums.ToolIO
+  toolKind?: Prisma.NullableEnumToolKindFieldUpdateOperationsInput | $Enums.ToolKind | null
+  toolCallId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  turnId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  round?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  caller?: Prisma.EnumToolCallerFieldUpdateOperationsInput | $Enums.ToolCaller
+  callerToolCallId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  containerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumToolStatusFieldUpdateOperationsInput | $Enums.ToolStatus
+  payload?: Prisma.StringFieldUpdateOperationsInput | string
+  outputBytes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  errorCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  errorMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  durationMs?: Prisma.FloatFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  citations?: Prisma.MessageCitationUncheckedUpdateManyWithoutToolUseNestedInput
+  hmemSearch?: Prisma.HmemSearchToolUncheckedUpdateOneWithoutToolUseNestedInput
+  hmemGetChunk?: Prisma.HmemGetChunkToolUncheckedUpdateOneWithoutToolUseNestedInput
+  userStore?: Prisma.UserStoreToolUncheckedUpdateOneWithoutToolUseNestedInput
+  local?: Prisma.LocalToolingUncheckedUpdateOneWithoutToolUseNestedInput
+  termOrigin?: Prisma.TermOriginToolUncheckedUpdateOneWithoutToolUseNestedInput
+  webFetch?: Prisma.WebFetchToolUncheckedUpdateOneWithoutToolUseNestedInput
 }
 
 export type ToolUseCreateManyMessageBlockInput = {
@@ -1835,6 +2201,8 @@ export type ToolUseUpdateWithoutMessageBlockInput = {
   userStore?: Prisma.UserStoreToolUpdateOneWithoutToolUseNestedInput
   local?: Prisma.LocalToolingUpdateOneWithoutToolUseNestedInput
   termOrigin?: Prisma.TermOriginToolUpdateOneWithoutToolUseNestedInput
+  webSearch?: Prisma.WebSearchToolUpdateOneWithoutToolUseNestedInput
+  webFetch?: Prisma.WebFetchToolUpdateOneWithoutToolUseNestedInput
 }
 
 export type ToolUseUncheckedUpdateWithoutMessageBlockInput = {
@@ -1863,6 +2231,8 @@ export type ToolUseUncheckedUpdateWithoutMessageBlockInput = {
   userStore?: Prisma.UserStoreToolUncheckedUpdateOneWithoutToolUseNestedInput
   local?: Prisma.LocalToolingUncheckedUpdateOneWithoutToolUseNestedInput
   termOrigin?: Prisma.TermOriginToolUncheckedUpdateOneWithoutToolUseNestedInput
+  webSearch?: Prisma.WebSearchToolUncheckedUpdateOneWithoutToolUseNestedInput
+  webFetch?: Prisma.WebFetchToolUncheckedUpdateOneWithoutToolUseNestedInput
 }
 
 export type ToolUseUncheckedUpdateManyWithoutMessageBlockInput = {
@@ -1946,6 +2316,8 @@ export type ToolUseSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   userStore?: boolean | Prisma.ToolUse$userStoreArgs<ExtArgs>
   local?: boolean | Prisma.ToolUse$localArgs<ExtArgs>
   termOrigin?: boolean | Prisma.ToolUse$termOriginArgs<ExtArgs>
+  webSearch?: boolean | Prisma.ToolUse$webSearchArgs<ExtArgs>
+  webFetch?: boolean | Prisma.ToolUse$webFetchArgs<ExtArgs>
   _count?: boolean | Prisma.ToolUseCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["toolUse"]>
 
@@ -2029,6 +2401,8 @@ export type ToolUseInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
   userStore?: boolean | Prisma.ToolUse$userStoreArgs<ExtArgs>
   local?: boolean | Prisma.ToolUse$localArgs<ExtArgs>
   termOrigin?: boolean | Prisma.ToolUse$termOriginArgs<ExtArgs>
+  webSearch?: boolean | Prisma.ToolUse$webSearchArgs<ExtArgs>
+  webFetch?: boolean | Prisma.ToolUse$webFetchArgs<ExtArgs>
   _count?: boolean | Prisma.ToolUseCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ToolUseIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2048,6 +2422,8 @@ export type $ToolUsePayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     userStore: Prisma.$UserStoreToolPayload<ExtArgs> | null
     local: Prisma.$LocalToolingPayload<ExtArgs> | null
     termOrigin: Prisma.$TermOriginToolPayload<ExtArgs> | null
+    webSearch: Prisma.$WebSearchToolPayload<ExtArgs> | null
+    webFetch: Prisma.$WebFetchToolPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2506,6 +2882,8 @@ export interface Prisma__ToolUseClient<T, Null = never, ExtArgs extends runtime.
   userStore<T extends Prisma.ToolUse$userStoreArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ToolUse$userStoreArgs<ExtArgs>>): Prisma.Prisma__UserStoreToolClient<runtime.Types.Result.GetResult<Prisma.$UserStoreToolPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   local<T extends Prisma.ToolUse$localArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ToolUse$localArgs<ExtArgs>>): Prisma.Prisma__LocalToolingClient<runtime.Types.Result.GetResult<Prisma.$LocalToolingPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   termOrigin<T extends Prisma.ToolUse$termOriginArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ToolUse$termOriginArgs<ExtArgs>>): Prisma.Prisma__TermOriginToolClient<runtime.Types.Result.GetResult<Prisma.$TermOriginToolPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  webSearch<T extends Prisma.ToolUse$webSearchArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ToolUse$webSearchArgs<ExtArgs>>): Prisma.Prisma__WebSearchToolClient<runtime.Types.Result.GetResult<Prisma.$WebSearchToolPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  webFetch<T extends Prisma.ToolUse$webFetchArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ToolUse$webFetchArgs<ExtArgs>>): Prisma.Prisma__WebFetchToolClient<runtime.Types.Result.GetResult<Prisma.$WebFetchToolPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3081,6 +3459,44 @@ export type ToolUse$termOriginArgs<ExtArgs extends runtime.Types.Extensions.Inte
    */
   include?: Prisma.TermOriginToolInclude<ExtArgs> | null
   where?: Prisma.TermOriginToolWhereInput
+}
+
+/**
+ * ToolUse.webSearch
+ */
+export type ToolUse$webSearchArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the WebSearchTool
+   */
+  select?: Prisma.WebSearchToolSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the WebSearchTool
+   */
+  omit?: Prisma.WebSearchToolOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.WebSearchToolInclude<ExtArgs> | null
+  where?: Prisma.WebSearchToolWhereInput
+}
+
+/**
+ * ToolUse.webFetch
+ */
+export type ToolUse$webFetchArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the WebFetchTool
+   */
+  select?: Prisma.WebFetchToolSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the WebFetchTool
+   */
+  omit?: Prisma.WebFetchToolOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.WebFetchToolInclude<ExtArgs> | null
+  where?: Prisma.WebFetchToolWhereInput
 }
 
 /**

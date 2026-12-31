@@ -582,6 +582,11 @@ export type AudioGenJobUncheckedUpdateManyInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
+export type AudioGenJobScalarRelationFilter = {
+  is?: Prisma.AudioGenJobWhereInput
+  isNot?: Prisma.AudioGenJobWhereInput
+}
+
 export type AudioGenJobCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   requestMessageId?: Prisma.SortOrder
@@ -656,11 +661,6 @@ export type AudioGenJobSumOrderByAggregateInput = {
   usage?: Prisma.SortOrder
 }
 
-export type AudioGenJobScalarRelationFilter = {
-  is?: Prisma.AudioGenJobWhereInput
-  isNot?: Prisma.AudioGenJobWhereInput
-}
-
 export type AudioGenJobNullableScalarRelationFilter = {
   is?: Prisma.AudioGenJobWhereInput | null
   isNot?: Prisma.AudioGenJobWhereInput | null
@@ -676,14 +676,6 @@ export type AudioGenJobOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
-export type EnumProviderFieldUpdateOperationsInput = {
-  set?: $Enums.Provider
-}
-
-export type EnumAudioGenStageFieldUpdateOperationsInput = {
-  set?: $Enums.AudioGenStage
-}
-
 export type AudioGenJobCreateNestedOneWithoutOutputInput = {
   create?: Prisma.XOR<Prisma.AudioGenJobCreateWithoutOutputInput, Prisma.AudioGenJobUncheckedCreateWithoutOutputInput>
   connectOrCreate?: Prisma.AudioGenJobCreateOrConnectWithoutOutputInput
@@ -696,6 +688,14 @@ export type AudioGenJobUpdateOneRequiredWithoutOutputNestedInput = {
   upsert?: Prisma.AudioGenJobUpsertWithoutOutputInput
   connect?: Prisma.AudioGenJobWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.AudioGenJobUpdateToOneWithWhereWithoutOutputInput, Prisma.AudioGenJobUpdateWithoutOutputInput>, Prisma.AudioGenJobUncheckedUpdateWithoutOutputInput>
+}
+
+export type EnumProviderFieldUpdateOperationsInput = {
+  set?: $Enums.Provider
+}
+
+export type EnumAudioGenStageFieldUpdateOperationsInput = {
+  set?: $Enums.AudioGenStage
 }
 
 export type AudioGenJobCreateNestedOneWithoutDocumentRefsInput = {

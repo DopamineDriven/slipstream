@@ -13,6 +13,7 @@ import type { UserStoreVectorService } from "@/store/vector-store.ts";
 import type { Interactions } from "@google/genai";
 import { GeminiWorkupService } from "@/gemini/workup.ts";
 import type {
+  CTR,
   GeminiImgGenModels,
   MessageSingleton,
   VideoGen
@@ -383,6 +384,119 @@ export class GeminiInteractionsService extends GeminiWorkupService {
       return [] satisfies Interactions.Tool[];
     }
   }
+  protected get googleRedirectPattern() {
+    return /^https:\/\/vertexaisearch\.cloud\.google\.com\/grounding-api-redirect\/[\w-]+={0,2}$/;
+  }
+
+  /**
+   * a url_citation's url is a google redirect link, never the cited page —
+   * one HEAD to google's redirect service (redirect not followed) yields the
+   * page in `location`. Any failure leaves `url` as the only pointer.
+   */
+  protected async resolveGoogleRedirect(
+    url: string,
+    startIndex: number,
+    endIndex: number,
+    title: string
+  ) {
+    if (!this.googleRedirectPattern.test(url))
+      return { redirectUrl: false, url, startIndex, endIndex, title } as const;
+
+    try {
+      const response = await fetch(url, {
+        method: "HEAD",
+        redirect: "manual",
+        signal: AbortSignal.timeout(3000),
+        credentials: "omit"
+      });
+      if (![301, 302, 303, 307, 308].includes(response.status)) {
+        return {
+          redirectUrl: false,
+          url,
+          startIndex,
+          endIndex,
+          title
+        } as const;
+      }
+      const location = response.headers.get("location");
+      if (!location) {
+        return {
+          redirectUrl: false,
+          url,
+          startIndex,
+          endIndex,
+          title
+        } as const;
+      }
+      const destination = URL.parse(location);
+      if (
+        !destination ||
+        !["https:", "http:"].includes(destination.protocol) ||
+        destination.username ||
+        destination.password
+      ) {
+        return {
+          redirectUrl: false,
+          url,
+          startIndex,
+          endIndex,
+          title
+        } as const;
+      }
+      return {
+        redirectUrl: true,
+        resolved: destination.href,
+        url,
+        startIndex,
+        endIndex,
+        title
+      } as const;
+    } catch {
+      return {
+        redirectUrl: false,
+        url,
+        startIndex,
+        endIndex,
+        title
+      } as const;
+    }
+  }
+
+  protected async handleAnnotationUrls(
+    s: CTR<
+      Interactions.URLCitation,
+      "end_index" | "start_index" | "title" | "url"
+    >[]
+  ) {
+    return await Promise.all(
+      s.map(async x => {
+        const v = await this.resolveGoogleRedirect(
+          x.url,
+          x.start_index,
+          x.end_index,
+          x.title
+        );
+        if (x.image_url) {
+          return {
+            received: x.url,
+            resolved: v.redirectUrl ? v.resolved : x.url,
+            startIndex: x.start_index,
+            endIndex: x.end_index,
+            title: x.title,
+            imageUrl: x.image_url
+          };
+        } else {
+          return {
+            received: x.url,
+            resolved: v.redirectUrl ? v.resolved : x.url,
+            startIndex: x.start_index,
+            endIndex: x.end_index,
+            title: x.title
+          };
+        }
+      })
+    );
+  }
 
   protected get nanoBananaFamTokenMax() {
     return {
@@ -413,7 +527,6 @@ export class GeminiInteractionsService extends GeminiWorkupService {
       "gemini-omni-flash-preview": 1048576
     } as const;
   }
-
   private async interactionChat({
     msgs,
     apiKey,
@@ -490,13 +603,21 @@ export class GeminiInteractionsService extends GeminiWorkupService {
       this.prisma.videoGen.videoGenJobHelper("gemini", model, v);
 
     const _c = counts;
-    const arConditional = this.prisma.videoGen.floatToAr[this.prisma.videoGen.aspectRatioValidation(provider, model, v) ?? 1] ;
-    const ar = this.prisma.videoGen.epimerizeAR(arConditional ? arConditional : "16:9"
+    const arConditional =
+      this.prisma.videoGen.floatToAr[
+        this.prisma.videoGen.aspectRatioValidation(provider, model, v) ?? 1
+      ];
+    const ar = this.prisma.videoGen.epimerizeAR(
+      arConditional ? arConditional : "16:9"
     );
     const reso = this.prisma.videoGen.resolutionValidation(provider, model, v);
     const dur = this.prisma.videoGen.durationValidation(provider, model, v);
 
-    if (this.prisma.videoGen.geminiValidAspectRatio(this.prisma.videoGen.floatToAr[ar])) {
+    if (
+      this.prisma.videoGen.geminiValidAspectRatio(
+        this.prisma.videoGen.floatToAr[ar]
+      )
+    ) {
       aspect_ratio = this.prisma.videoGen.floatToAr[ar];
     } else {
       aspect_ratio = "16:9";
@@ -740,37 +861,44 @@ export class GeminiInteractionsService extends GeminiWorkupService {
       }
     }
 
-    const _generation_config = this.handleLyriaGenerationConfig(model, max_tokens);
-if (!this.isLyria4(model)) {
-    return {
-      input: lyriaInput,
+    const _generation_config = this.handleLyriaGenerationConfig(
       model,
-      store: false,
-      system_instruction: systemInstruction,
-      response_format: [
-        {
-          type: "audio"
-        },
-        { type: "text", mime_type: "text/plain" }
-      ],
-      stream: true,
-      generation_config: {   max_output_tokens: max_tokens}
-    } satisfies Interactions.CreateModelInteractionParamsStreaming;
-  } else {
-        return {
-      input: lyriaInput,
-      model,
-      store: false,
-      response_format: [
-        {
-          type: "audio"
-        },
-        { type: "text", mime_type: "text/plain" }
-      ],
-      stream: true,
-      generation_config: {  max_output_tokens: max_tokens, thinking_summaries: "auto" }
-    } satisfies Interactions.CreateModelInteractionParamsStreaming;
-  }}
+      max_tokens
+    );
+    if (!this.isLyria4(model)) {
+      return {
+        input: lyriaInput,
+        model,
+        store: false,
+        system_instruction: systemInstruction,
+        response_format: [
+          {
+            type: "audio"
+          },
+          { type: "text", mime_type: "text/plain" }
+        ],
+        stream: true,
+        generation_config: { max_output_tokens: max_tokens }
+      } satisfies Interactions.CreateModelInteractionParamsStreaming;
+    } else {
+      return {
+        input: lyriaInput,
+        model,
+        store: false,
+        response_format: [
+          {
+            type: "audio"
+          },
+          { type: "text", mime_type: "text/plain" }
+        ],
+        stream: true,
+        generation_config: {
+          max_output_tokens: max_tokens,
+          thinking_summaries: "auto"
+        }
+      } satisfies Interactions.CreateModelInteractionParamsStreaming;
+    }
+  }
 
   protected async interactionCreate({
     model = "gemini-4-argon",

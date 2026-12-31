@@ -750,6 +750,10 @@ export type VideoGenOutputUncheckedUpdateOneWithoutPosterNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.VideoGenOutputUpdateToOneWithWhereWithoutPosterInput, Prisma.VideoGenOutputUpdateWithoutPosterInput>, Prisma.VideoGenOutputUncheckedUpdateWithoutPosterInput>
 }
 
+export type EnumVideoGenOutputKindFieldUpdateOperationsInput = {
+  set?: $Enums.VideoGenOutputKind
+}
+
 export type VideoGenOutputCreateNestedOneWithoutJobInput = {
   create?: Prisma.XOR<Prisma.VideoGenOutputCreateWithoutJobInput, Prisma.VideoGenOutputUncheckedCreateWithoutJobInput>
   connectOrCreate?: Prisma.VideoGenOutputCreateOrConnectWithoutJobInput
@@ -780,10 +784,6 @@ export type VideoGenOutputUncheckedUpdateOneWithoutJobNestedInput = {
   delete?: Prisma.VideoGenOutputWhereInput | boolean
   connect?: Prisma.VideoGenOutputWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.VideoGenOutputUpdateToOneWithWhereWithoutJobInput, Prisma.VideoGenOutputUpdateWithoutJobInput>, Prisma.VideoGenOutputUncheckedUpdateWithoutJobInput>
-}
-
-export type EnumVideoGenOutputKindFieldUpdateOperationsInput = {
-  set?: $Enums.VideoGenOutputKind
 }
 
 export type VideoGenOutputCreateWithoutAttachmentInput = {

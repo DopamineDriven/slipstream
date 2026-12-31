@@ -23,6 +23,7 @@ SELECT
   m."conversationId",
   m.ordinal AS "messageOrdinal",
   m.id AS "messageId",
+  hit.ordinal AS "messageBlockOrdinal",
   (
     SELECT string_agg(tb.content, E'\n\n' ORDER BY tb.ordinal)
     FROM "MessageBlock" tb
@@ -32,17 +33,19 @@ SELECT
 FROM "Message" m
 JOIN "Conversation" c ON c.id = m."conversationId"
 LEFT JOIN "User" u ON u.id = m."userId"
+JOIN LATERAL (
+  SELECT b.ordinal
+  FROM "MessageBlock" b
+  WHERE b."messageId" = m.id
+    AND b.type = 'TEXT'::"MessageBlockType"
+    AND CASE
+          WHEN $5::boolean THEN b.content ~ (SELECT pattern FROM needle)
+          WHEN $3::boolean THEN strpos(b.content, $2) > 0
+          ELSE strpos(lower(b.content), lower($2)) > 0
+        END
+  ORDER BY b.ordinal ASC
+  LIMIT 1
+) hit ON true
 WHERE c."userId" = $1
-  AND EXISTS (
-    SELECT 1
-    FROM "MessageBlock" b
-    WHERE b."messageId" = m.id
-      AND b.type = 'TEXT'::"MessageBlockType"
-      AND CASE
-            WHEN $5::boolean THEN b.content ~ (SELECT pattern FROM needle)
-            WHEN $3::boolean THEN strpos(b.content, $2) > 0
-            ELSE strpos(lower(b.content), lower($2)) > 0
-          END
-  )
 ORDER BY m."createdAt" ASC, m.id ASC
 LIMIT $4;

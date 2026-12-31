@@ -1,0 +1,45 @@
+model ChessTurn {
+  id             String                 @id @default(cuid(2))
+  matchId        String
+  playerId       String
+  /// Zero-based place of this turn among the match's turns, in the order they were taken.
+  ordinal        Int
+  /// Zero-based index of the position BEFORE the move. Matches ChessPositionAnalysis.ply.
+  /// Equal to ordinal unless a move is ever taken back and the position played again.
+  ply            Int
+  color          ChessColor
+  fenBefore      String
+  fenAfter       String?
+  uci            String?
+  san            String?
+  /// Wall time including pauses.
+  elapsedMs      Float?
+  /// Time excluding explicit pauses, including deliberation and retries.
+  activeMs       Float?
+  hintUsedAt     DateTime?
+  /// Active time from the start of this turn to the first activation.
+  hintElapsedMs  Float?
+  hintUci        String?
+  hintSan        String?
+  hintDepth      Int?
+  /// Optional link to the exact analysis shown. A cached evaluation can serve as the hint.
+  hintAnalysisId String?
+    /// The mover's clock once this turn settled. Null = untimed.
+  clockMs Float?
+  startedAt      DateTime               @default(now())
+  settledAt      DateTime?
+  createdAt      DateTime               @default(now())
+  updatedAt      DateTime               @updatedAt
+  match          ChessMatch             @relation("ChessTurnToChessMatch", fields: [matchId], references: [id], onDelete: Cascade)
+  player         ChessMatchPlayer       @relation("ChessTurnToChessMatchPlayer", fields: [playerId], references: [id], onDelete: Cascade)
+  blocks         ChessTurnBlock[]       @relation("ChessTurnBlockToChessTurn")
+  rounds         ChessTurnRound[]       @relation("ChessTurnRoundToChessTurn")
+  hintAnalysis   ChessPositionAnalysis? @relation("ChessTurnHintAnalysis", fields: [hintAnalysisId], references: [id], onDelete: SetNull)
+  tools          ChessTool[]            @relation("ChessToolToChessTurn")
+
+  @@unique([matchId, ordinal])
+  @@index([matchId, color, ordinal])
+  @@index([matchId, ply])
+  @@index([playerId, ordinal])
+  @@index([hintAnalysisId])
+}

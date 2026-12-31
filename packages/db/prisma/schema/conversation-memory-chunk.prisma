@@ -1,0 +1,115 @@
+enum MemoryChunkingState {
+  QUEUED
+  CHUNKING
+  EMBEDDING
+  INDEXED
+  ERROR
+}
+
+enum MemoryChunkBoundaryReason {
+  MESSAGE_COUNT
+  TOKEN_LIMIT
+  IDLE_TIME
+  TOPIC_SHIFT // semantic similarity dropped below xyz threshold
+  SESSION_END
+  OTHER
+}
+
+/// Single source of truth for summarizer prompt eras. A version bump NEVER
+/// cascades state changes — READY summaries stay READY; regeneration happens
+/// only via the user-driven per-conversation refresh.
+enum MemoryChunkSummaryPromptVersion {
+  v1_0
+}
+
+
+model ConversationMemoryChunk {
+  id             String @id @default(cuid(2))
+  /// "${conversationId}-${ordinalStart}-${ordinalEndExclusive}-${schemaVersion}"
+  provenanceId   String @unique
+  contextId      String
+  storeId        String
+  conversationId String
+
+  chunkIndex Int
+
+  /// covered messages: ordinalStart <= msg.ordinal < ordinalEndExclusive (0-based)
+  ordinalStart        Int
+  ordinalEndExclusive Int
+
+  messageIdStart        String
+  messageIdEnd          String
+  messageTimestampStart DateTime
+  messageTimestampEnd   DateTime
+
+  /// Rendered from Message rows ordered by ordinal ASC. Append-only history is a
+  /// standing assumption — a future message-edit feature must invalidate covering chunks.
+  transcriptMarkdown         String                          @db.Text
+  rendererVersion            MemoryTranscriptRendererVersion @default(v1_0)
+  transcriptIncludesThinking Boolean                         @default(false)
+  contentHash                String
+  chunkedMessagesCount       Int                             @default(0)
+  tokenCount                 Int                             @default(0)
+  /// "ANTHROPIC:claude-opus-4-5-20251101::GROK:grok-4-1-fast-reasoning::GEMINI:gemini-3.1-pro-preview::.."
+  providerModelsRaw          String
+
+  hasAttachments             Boolean @default(false)
+  chunkedAttachmentsCount    Int?
+  /// "convId-msgId-attId-hexEncodedFilename.ext::convId-msgId-attId-hexEncodedFilename.ext"
+  attachmentProvenanceIdsRaw String?
+
+  embedding      Unsupported("vector(1024)")?
+  embeddingModel String                       @default("voyage-context-4")
+  /// metadata for mixed-era retrieval; the column type itself pins 1024
+  embeddingDim   Int                          @default(1024)
+  embeddedAt     DateTime?
+
+  /// weighted composite maintained by trigger: setweight(summary,'A') || setweight(transcript,'B')
+  searchTsv Unsupported("tsvector")?
+
+  schemaVersion  MemorySchemaVersion        @default(v1_0)
+  boundaryReason MemoryChunkBoundaryReason?
+
+  chunkingState MemoryChunkingState @default(QUEUED)
+  chunkingError String?
+  retryCount    Int                 @default(0)
+
+  summary                  String?                         @db.Text
+  summaryState             MemorySummaryState              @default(QUEUED)
+  summaryModel             String?
+  /// wall-clock ms spent inside adaptive-thinking blocks across the summary call (stream-event timed)
+  summaryReasoningDuration Float                           @default(0)
+  /// captured thinking-block text — visibility into how the summarizer reaches its conclusions
+  summaryReasoningText     String?                         @db.Text
+  /// JSON trace of in-house tool calls (file_search) during summarization: name, input, output per round
+  summaryToolUseRaw        String?                         @db.Text
+  summaryProvider          Provider?
+  summaryPromptVersion     MemoryChunkSummaryPromptVersion @default(v1_0)
+  summaryTokens            Int                             @default(0)
+  summaryError             String?
+  summaryRetryCount        Int                             @default(0)
+  summaryGeneratedAt       DateTime?
+
+  deletedAt DateTime?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  messages          Message[]
+  context           ConversationMemoryContext @relation(fields: [contextId], references: [id], onDelete: Cascade)
+  hmemSearchResults HmemSearchToolResult[]    @relation("HmemSearchToolResultToConversationMemoryChunk")
+  hmemGetChunks     HmemGetChunkTool[]        @relation("HmemGetChunkToolToConversationMemoryChunk")
+
+  @@unique([conversationId, ordinalStart, ordinalEndExclusive, schemaVersion])
+  @@unique([contextId, chunkIndex, schemaVersion])
+  @@index([conversationId, ordinalStart])
+  @@index([conversationId, ordinalEndExclusive])
+  @@index([messageTimestampStart, messageTimestampEnd])
+  @@index([chunkingState])
+  @@index([summaryState])
+  @@index([contentHash])
+  @@index([embeddedAt])
+  @@index([embedding], map: "idx_memory_chunk_embedding_hnsw")
+  @@index([storeId], map: "idx_memory_chunk_store_indexed")
+  @@index([contextId], map: "idx_memory_chunk_context_indexed")
+  @@index([searchTsv], map: "idx_memory_chunk_search_tsv", type: Gin)
+}

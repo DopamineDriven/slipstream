@@ -579,20 +579,6 @@ export type UserUpdateOneRequiredWithoutChessMatchContextNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutChessMatchContextInput, Prisma.UserUpdateWithoutChessMatchContextInput>, Prisma.UserUncheckedUpdateWithoutChessMatchContextInput>
 }
 
-export type UserCreateNestedOneWithoutChessMatchesInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutChessMatchesInput, Prisma.UserUncheckedCreateWithoutChessMatchesInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutChessMatchesInput
-  connect?: Prisma.UserWhereUniqueInput
-}
-
-export type UserUpdateOneRequiredWithoutChessMatchesNestedInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutChessMatchesInput, Prisma.UserUncheckedCreateWithoutChessMatchesInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutChessMatchesInput
-  upsert?: Prisma.UserUpsertWithoutChessMatchesInput
-  connect?: Prisma.UserWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutChessMatchesInput, Prisma.UserUpdateWithoutChessMatchesInput>, Prisma.UserUncheckedUpdateWithoutChessMatchesInput>
-}
-
 export type UserCreateNestedOneWithoutChessMatchPlayersInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutChessMatchPlayersInput, Prisma.UserUncheckedCreateWithoutChessMatchPlayersInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutChessMatchPlayersInput
@@ -607,6 +593,20 @@ export type UserUpdateOneWithoutChessMatchPlayersNestedInput = {
   delete?: Prisma.UserWhereInput | boolean
   connect?: Prisma.UserWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutChessMatchPlayersInput, Prisma.UserUpdateWithoutChessMatchPlayersInput>, Prisma.UserUncheckedUpdateWithoutChessMatchPlayersInput>
+}
+
+export type UserCreateNestedOneWithoutChessMatchesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutChessMatchesInput, Prisma.UserUncheckedCreateWithoutChessMatchesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutChessMatchesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutChessMatchesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutChessMatchesInput, Prisma.UserUncheckedCreateWithoutChessMatchesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutChessMatchesInput
+  upsert?: Prisma.UserUpsertWithoutChessMatchesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutChessMatchesInput, Prisma.UserUpdateWithoutChessMatchesInput>, Prisma.UserUncheckedUpdateWithoutChessMatchesInput>
 }
 
 export type UserCreateNestedOneWithoutCliConfigInput = {
@@ -637,6 +637,20 @@ export type UserUpdateOneRequiredWithoutCliConversationActivityNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCliConversationActivityInput, Prisma.UserUpdateWithoutCliConversationActivityInput>, Prisma.UserUncheckedUpdateWithoutCliConversationActivityInput>
 }
 
+export type UserCreateNestedOneWithoutConversationMemoryStoreInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutConversationMemoryStoreInput, Prisma.UserUncheckedCreateWithoutConversationMemoryStoreInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutConversationMemoryStoreInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutConversationMemoryStoreNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutConversationMemoryStoreInput, Prisma.UserUncheckedCreateWithoutConversationMemoryStoreInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutConversationMemoryStoreInput
+  upsert?: Prisma.UserUpsertWithoutConversationMemoryStoreInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutConversationMemoryStoreInput, Prisma.UserUpdateWithoutConversationMemoryStoreInput>, Prisma.UserUncheckedUpdateWithoutConversationMemoryStoreInput>
+}
+
 export type UserCreateNestedOneWithoutConversationsInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutConversationsInput, Prisma.UserUncheckedCreateWithoutConversationsInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutConversationsInput
@@ -663,20 +677,6 @@ export type UserUpdateOneRequiredWithoutDictationJobsNestedInput = {
   upsert?: Prisma.UserUpsertWithoutDictationJobsInput
   connect?: Prisma.UserWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutDictationJobsInput, Prisma.UserUpdateWithoutDictationJobsInput>, Prisma.UserUncheckedUpdateWithoutDictationJobsInput>
-}
-
-export type UserCreateNestedOneWithoutConversationMemoryStoreInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutConversationMemoryStoreInput, Prisma.UserUncheckedCreateWithoutConversationMemoryStoreInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutConversationMemoryStoreInput
-  connect?: Prisma.UserWhereUniqueInput
-}
-
-export type UserUpdateOneRequiredWithoutConversationMemoryStoreNestedInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutConversationMemoryStoreInput, Prisma.UserUncheckedCreateWithoutConversationMemoryStoreInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutConversationMemoryStoreInput
-  upsert?: Prisma.UserUpsertWithoutConversationMemoryStoreInput
-  connect?: Prisma.UserWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutConversationMemoryStoreInput, Prisma.UserUpdateWithoutConversationMemoryStoreInput>, Prisma.UserUncheckedUpdateWithoutConversationMemoryStoreInput>
 }
 
 export type UserCreateNestedOneWithoutProfileInput = {
@@ -1147,134 +1147,6 @@ export type UserUncheckedUpdateWithoutChessMatchContextInput = {
   chessMatchPlayers?: Prisma.ChessMatchPlayerUncheckedUpdateManyWithoutUserNestedInput
 }
 
-export type UserCreateWithoutChessMatchesInput = {
-  id?: string
-  name?: string | null
-  email: string
-  emailVerified?: Date | string | null
-  email_verified?: boolean | null
-  image?: string | null
-  isAnonymous?: boolean | null
-  lastLoginMethod?: string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  profile?: Prisma.ProfileCreateNestedOneWithoutUserInput
-  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
-  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
-  keys?: Prisma.UserKeyCreateNestedManyWithoutUserInput
-  attachments?: Prisma.AttachmentCreateNestedManyWithoutUserInput
-  conversations?: Prisma.ConversationCreateNestedManyWithoutUserInput
-  conversationMemoryStore?: Prisma.ConversationMemoryStoreCreateNestedOneWithoutUserInput
-  providerStores?: Prisma.ProviderStoreCreateNestedManyWithoutUserInput
-  settings?: Prisma.SettingsCreateNestedOneWithoutUserInput
-  cliConfig?: Prisma.CliConfigCreateNestedOneWithoutUserInput
-  cliConversationActivity?: Prisma.CliConversationActivityCreateNestedManyWithoutUserInput
-  dictationJobs?: Prisma.DictationCreateNestedManyWithoutUserInput
-  userStores?: Prisma.UserStoreCreateNestedManyWithoutUserInput
-  chessMatchContext?: Prisma.ChessMatchContextCreateNestedOneWithoutUserInput
-  chessMatchPlayers?: Prisma.ChessMatchPlayerCreateNestedManyWithoutUserInput
-}
-
-export type UserUncheckedCreateWithoutChessMatchesInput = {
-  id?: string
-  name?: string | null
-  email: string
-  emailVerified?: Date | string | null
-  email_verified?: boolean | null
-  image?: string | null
-  isAnonymous?: boolean | null
-  lastLoginMethod?: string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  profile?: Prisma.ProfileUncheckedCreateNestedOneWithoutUserInput
-  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
-  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
-  keys?: Prisma.UserKeyUncheckedCreateNestedManyWithoutUserInput
-  attachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutUserInput
-  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutUserInput
-  conversationMemoryStore?: Prisma.ConversationMemoryStoreUncheckedCreateNestedOneWithoutUserInput
-  providerStores?: Prisma.ProviderStoreUncheckedCreateNestedManyWithoutUserInput
-  settings?: Prisma.SettingsUncheckedCreateNestedOneWithoutUserInput
-  cliConfig?: Prisma.CliConfigUncheckedCreateNestedOneWithoutUserInput
-  cliConversationActivity?: Prisma.CliConversationActivityUncheckedCreateNestedManyWithoutUserInput
-  dictationJobs?: Prisma.DictationUncheckedCreateNestedManyWithoutUserInput
-  userStores?: Prisma.UserStoreUncheckedCreateNestedManyWithoutUserInput
-  chessMatchContext?: Prisma.ChessMatchContextUncheckedCreateNestedOneWithoutUserInput
-  chessMatchPlayers?: Prisma.ChessMatchPlayerUncheckedCreateNestedManyWithoutUserInput
-}
-
-export type UserCreateOrConnectWithoutChessMatchesInput = {
-  where: Prisma.UserWhereUniqueInput
-  create: Prisma.XOR<Prisma.UserCreateWithoutChessMatchesInput, Prisma.UserUncheckedCreateWithoutChessMatchesInput>
-}
-
-export type UserUpsertWithoutChessMatchesInput = {
-  update: Prisma.XOR<Prisma.UserUpdateWithoutChessMatchesInput, Prisma.UserUncheckedUpdateWithoutChessMatchesInput>
-  create: Prisma.XOR<Prisma.UserCreateWithoutChessMatchesInput, Prisma.UserUncheckedCreateWithoutChessMatchesInput>
-  where?: Prisma.UserWhereInput
-}
-
-export type UserUpdateToOneWithWhereWithoutChessMatchesInput = {
-  where?: Prisma.UserWhereInput
-  data: Prisma.XOR<Prisma.UserUpdateWithoutChessMatchesInput, Prisma.UserUncheckedUpdateWithoutChessMatchesInput>
-}
-
-export type UserUpdateWithoutChessMatchesInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  email?: Prisma.StringFieldUpdateOperationsInput | string
-  emailVerified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  email_verified?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
-  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isAnonymous?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
-  lastLoginMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  profile?: Prisma.ProfileUpdateOneWithoutUserNestedInput
-  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
-  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
-  keys?: Prisma.UserKeyUpdateManyWithoutUserNestedInput
-  attachments?: Prisma.AttachmentUpdateManyWithoutUserNestedInput
-  conversations?: Prisma.ConversationUpdateManyWithoutUserNestedInput
-  conversationMemoryStore?: Prisma.ConversationMemoryStoreUpdateOneWithoutUserNestedInput
-  providerStores?: Prisma.ProviderStoreUpdateManyWithoutUserNestedInput
-  settings?: Prisma.SettingsUpdateOneWithoutUserNestedInput
-  cliConfig?: Prisma.CliConfigUpdateOneWithoutUserNestedInput
-  cliConversationActivity?: Prisma.CliConversationActivityUpdateManyWithoutUserNestedInput
-  dictationJobs?: Prisma.DictationUpdateManyWithoutUserNestedInput
-  userStores?: Prisma.UserStoreUpdateManyWithoutUserNestedInput
-  chessMatchContext?: Prisma.ChessMatchContextUpdateOneWithoutUserNestedInput
-  chessMatchPlayers?: Prisma.ChessMatchPlayerUpdateManyWithoutUserNestedInput
-}
-
-export type UserUncheckedUpdateWithoutChessMatchesInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  email?: Prisma.StringFieldUpdateOperationsInput | string
-  emailVerified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  email_verified?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
-  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isAnonymous?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
-  lastLoginMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  profile?: Prisma.ProfileUncheckedUpdateOneWithoutUserNestedInput
-  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
-  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
-  keys?: Prisma.UserKeyUncheckedUpdateManyWithoutUserNestedInput
-  attachments?: Prisma.AttachmentUncheckedUpdateManyWithoutUserNestedInput
-  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutUserNestedInput
-  conversationMemoryStore?: Prisma.ConversationMemoryStoreUncheckedUpdateOneWithoutUserNestedInput
-  providerStores?: Prisma.ProviderStoreUncheckedUpdateManyWithoutUserNestedInput
-  settings?: Prisma.SettingsUncheckedUpdateOneWithoutUserNestedInput
-  cliConfig?: Prisma.CliConfigUncheckedUpdateOneWithoutUserNestedInput
-  cliConversationActivity?: Prisma.CliConversationActivityUncheckedUpdateManyWithoutUserNestedInput
-  dictationJobs?: Prisma.DictationUncheckedUpdateManyWithoutUserNestedInput
-  userStores?: Prisma.UserStoreUncheckedUpdateManyWithoutUserNestedInput
-  chessMatchContext?: Prisma.ChessMatchContextUncheckedUpdateOneWithoutUserNestedInput
-  chessMatchPlayers?: Prisma.ChessMatchPlayerUncheckedUpdateManyWithoutUserNestedInput
-}
-
 export type UserCreateWithoutChessMatchPlayersInput = {
   id?: string
   name?: string | null
@@ -1401,6 +1273,134 @@ export type UserUncheckedUpdateWithoutChessMatchPlayersInput = {
   userStores?: Prisma.UserStoreUncheckedUpdateManyWithoutUserNestedInput
   chessMatchContext?: Prisma.ChessMatchContextUncheckedUpdateOneWithoutUserNestedInput
   chessMatches?: Prisma.ChessMatchUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutChessMatchesInput = {
+  id?: string
+  name?: string | null
+  email: string
+  emailVerified?: Date | string | null
+  email_verified?: boolean | null
+  image?: string | null
+  isAnonymous?: boolean | null
+  lastLoginMethod?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  profile?: Prisma.ProfileCreateNestedOneWithoutUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  keys?: Prisma.UserKeyCreateNestedManyWithoutUserInput
+  attachments?: Prisma.AttachmentCreateNestedManyWithoutUserInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutUserInput
+  conversationMemoryStore?: Prisma.ConversationMemoryStoreCreateNestedOneWithoutUserInput
+  providerStores?: Prisma.ProviderStoreCreateNestedManyWithoutUserInput
+  settings?: Prisma.SettingsCreateNestedOneWithoutUserInput
+  cliConfig?: Prisma.CliConfigCreateNestedOneWithoutUserInput
+  cliConversationActivity?: Prisma.CliConversationActivityCreateNestedManyWithoutUserInput
+  dictationJobs?: Prisma.DictationCreateNestedManyWithoutUserInput
+  userStores?: Prisma.UserStoreCreateNestedManyWithoutUserInput
+  chessMatchContext?: Prisma.ChessMatchContextCreateNestedOneWithoutUserInput
+  chessMatchPlayers?: Prisma.ChessMatchPlayerCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutChessMatchesInput = {
+  id?: string
+  name?: string | null
+  email: string
+  emailVerified?: Date | string | null
+  email_verified?: boolean | null
+  image?: string | null
+  isAnonymous?: boolean | null
+  lastLoginMethod?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  profile?: Prisma.ProfileUncheckedCreateNestedOneWithoutUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  keys?: Prisma.UserKeyUncheckedCreateNestedManyWithoutUserInput
+  attachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutUserInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutUserInput
+  conversationMemoryStore?: Prisma.ConversationMemoryStoreUncheckedCreateNestedOneWithoutUserInput
+  providerStores?: Prisma.ProviderStoreUncheckedCreateNestedManyWithoutUserInput
+  settings?: Prisma.SettingsUncheckedCreateNestedOneWithoutUserInput
+  cliConfig?: Prisma.CliConfigUncheckedCreateNestedOneWithoutUserInput
+  cliConversationActivity?: Prisma.CliConversationActivityUncheckedCreateNestedManyWithoutUserInput
+  dictationJobs?: Prisma.DictationUncheckedCreateNestedManyWithoutUserInput
+  userStores?: Prisma.UserStoreUncheckedCreateNestedManyWithoutUserInput
+  chessMatchContext?: Prisma.ChessMatchContextUncheckedCreateNestedOneWithoutUserInput
+  chessMatchPlayers?: Prisma.ChessMatchPlayerUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutChessMatchesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutChessMatchesInput, Prisma.UserUncheckedCreateWithoutChessMatchesInput>
+}
+
+export type UserUpsertWithoutChessMatchesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutChessMatchesInput, Prisma.UserUncheckedUpdateWithoutChessMatchesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutChessMatchesInput, Prisma.UserUncheckedCreateWithoutChessMatchesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutChessMatchesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutChessMatchesInput, Prisma.UserUncheckedUpdateWithoutChessMatchesInput>
+}
+
+export type UserUpdateWithoutChessMatchesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  email_verified?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isAnonymous?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  lastLoginMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile?: Prisma.ProfileUpdateOneWithoutUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  keys?: Prisma.UserKeyUpdateManyWithoutUserNestedInput
+  attachments?: Prisma.AttachmentUpdateManyWithoutUserNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutUserNestedInput
+  conversationMemoryStore?: Prisma.ConversationMemoryStoreUpdateOneWithoutUserNestedInput
+  providerStores?: Prisma.ProviderStoreUpdateManyWithoutUserNestedInput
+  settings?: Prisma.SettingsUpdateOneWithoutUserNestedInput
+  cliConfig?: Prisma.CliConfigUpdateOneWithoutUserNestedInput
+  cliConversationActivity?: Prisma.CliConversationActivityUpdateManyWithoutUserNestedInput
+  dictationJobs?: Prisma.DictationUpdateManyWithoutUserNestedInput
+  userStores?: Prisma.UserStoreUpdateManyWithoutUserNestedInput
+  chessMatchContext?: Prisma.ChessMatchContextUpdateOneWithoutUserNestedInput
+  chessMatchPlayers?: Prisma.ChessMatchPlayerUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutChessMatchesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  email_verified?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isAnonymous?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  lastLoginMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile?: Prisma.ProfileUncheckedUpdateOneWithoutUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  keys?: Prisma.UserKeyUncheckedUpdateManyWithoutUserNestedInput
+  attachments?: Prisma.AttachmentUncheckedUpdateManyWithoutUserNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutUserNestedInput
+  conversationMemoryStore?: Prisma.ConversationMemoryStoreUncheckedUpdateOneWithoutUserNestedInput
+  providerStores?: Prisma.ProviderStoreUncheckedUpdateManyWithoutUserNestedInput
+  settings?: Prisma.SettingsUncheckedUpdateOneWithoutUserNestedInput
+  cliConfig?: Prisma.CliConfigUncheckedUpdateOneWithoutUserNestedInput
+  cliConversationActivity?: Prisma.CliConversationActivityUncheckedUpdateManyWithoutUserNestedInput
+  dictationJobs?: Prisma.DictationUncheckedUpdateManyWithoutUserNestedInput
+  userStores?: Prisma.UserStoreUncheckedUpdateManyWithoutUserNestedInput
+  chessMatchContext?: Prisma.ChessMatchContextUncheckedUpdateOneWithoutUserNestedInput
+  chessMatchPlayers?: Prisma.ChessMatchPlayerUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutCliConfigInput = {
@@ -1659,6 +1659,134 @@ export type UserUncheckedUpdateWithoutCliConversationActivityInput = {
   chessMatchPlayers?: Prisma.ChessMatchPlayerUncheckedUpdateManyWithoutUserNestedInput
 }
 
+export type UserCreateWithoutConversationMemoryStoreInput = {
+  id?: string
+  name?: string | null
+  email: string
+  emailVerified?: Date | string | null
+  email_verified?: boolean | null
+  image?: string | null
+  isAnonymous?: boolean | null
+  lastLoginMethod?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  profile?: Prisma.ProfileCreateNestedOneWithoutUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  keys?: Prisma.UserKeyCreateNestedManyWithoutUserInput
+  attachments?: Prisma.AttachmentCreateNestedManyWithoutUserInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutUserInput
+  providerStores?: Prisma.ProviderStoreCreateNestedManyWithoutUserInput
+  settings?: Prisma.SettingsCreateNestedOneWithoutUserInput
+  cliConfig?: Prisma.CliConfigCreateNestedOneWithoutUserInput
+  cliConversationActivity?: Prisma.CliConversationActivityCreateNestedManyWithoutUserInput
+  dictationJobs?: Prisma.DictationCreateNestedManyWithoutUserInput
+  userStores?: Prisma.UserStoreCreateNestedManyWithoutUserInput
+  chessMatchContext?: Prisma.ChessMatchContextCreateNestedOneWithoutUserInput
+  chessMatches?: Prisma.ChessMatchCreateNestedManyWithoutUserInput
+  chessMatchPlayers?: Prisma.ChessMatchPlayerCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutConversationMemoryStoreInput = {
+  id?: string
+  name?: string | null
+  email: string
+  emailVerified?: Date | string | null
+  email_verified?: boolean | null
+  image?: string | null
+  isAnonymous?: boolean | null
+  lastLoginMethod?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  profile?: Prisma.ProfileUncheckedCreateNestedOneWithoutUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  keys?: Prisma.UserKeyUncheckedCreateNestedManyWithoutUserInput
+  attachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutUserInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutUserInput
+  providerStores?: Prisma.ProviderStoreUncheckedCreateNestedManyWithoutUserInput
+  settings?: Prisma.SettingsUncheckedCreateNestedOneWithoutUserInput
+  cliConfig?: Prisma.CliConfigUncheckedCreateNestedOneWithoutUserInput
+  cliConversationActivity?: Prisma.CliConversationActivityUncheckedCreateNestedManyWithoutUserInput
+  dictationJobs?: Prisma.DictationUncheckedCreateNestedManyWithoutUserInput
+  userStores?: Prisma.UserStoreUncheckedCreateNestedManyWithoutUserInput
+  chessMatchContext?: Prisma.ChessMatchContextUncheckedCreateNestedOneWithoutUserInput
+  chessMatches?: Prisma.ChessMatchUncheckedCreateNestedManyWithoutUserInput
+  chessMatchPlayers?: Prisma.ChessMatchPlayerUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutConversationMemoryStoreInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutConversationMemoryStoreInput, Prisma.UserUncheckedCreateWithoutConversationMemoryStoreInput>
+}
+
+export type UserUpsertWithoutConversationMemoryStoreInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutConversationMemoryStoreInput, Prisma.UserUncheckedUpdateWithoutConversationMemoryStoreInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutConversationMemoryStoreInput, Prisma.UserUncheckedCreateWithoutConversationMemoryStoreInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutConversationMemoryStoreInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutConversationMemoryStoreInput, Prisma.UserUncheckedUpdateWithoutConversationMemoryStoreInput>
+}
+
+export type UserUpdateWithoutConversationMemoryStoreInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  email_verified?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isAnonymous?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  lastLoginMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile?: Prisma.ProfileUpdateOneWithoutUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  keys?: Prisma.UserKeyUpdateManyWithoutUserNestedInput
+  attachments?: Prisma.AttachmentUpdateManyWithoutUserNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutUserNestedInput
+  providerStores?: Prisma.ProviderStoreUpdateManyWithoutUserNestedInput
+  settings?: Prisma.SettingsUpdateOneWithoutUserNestedInput
+  cliConfig?: Prisma.CliConfigUpdateOneWithoutUserNestedInput
+  cliConversationActivity?: Prisma.CliConversationActivityUpdateManyWithoutUserNestedInput
+  dictationJobs?: Prisma.DictationUpdateManyWithoutUserNestedInput
+  userStores?: Prisma.UserStoreUpdateManyWithoutUserNestedInput
+  chessMatchContext?: Prisma.ChessMatchContextUpdateOneWithoutUserNestedInput
+  chessMatches?: Prisma.ChessMatchUpdateManyWithoutUserNestedInput
+  chessMatchPlayers?: Prisma.ChessMatchPlayerUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutConversationMemoryStoreInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  email_verified?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isAnonymous?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  lastLoginMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile?: Prisma.ProfileUncheckedUpdateOneWithoutUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  keys?: Prisma.UserKeyUncheckedUpdateManyWithoutUserNestedInput
+  attachments?: Prisma.AttachmentUncheckedUpdateManyWithoutUserNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutUserNestedInput
+  providerStores?: Prisma.ProviderStoreUncheckedUpdateManyWithoutUserNestedInput
+  settings?: Prisma.SettingsUncheckedUpdateOneWithoutUserNestedInput
+  cliConfig?: Prisma.CliConfigUncheckedUpdateOneWithoutUserNestedInput
+  cliConversationActivity?: Prisma.CliConversationActivityUncheckedUpdateManyWithoutUserNestedInput
+  dictationJobs?: Prisma.DictationUncheckedUpdateManyWithoutUserNestedInput
+  userStores?: Prisma.UserStoreUncheckedUpdateManyWithoutUserNestedInput
+  chessMatchContext?: Prisma.ChessMatchContextUncheckedUpdateOneWithoutUserNestedInput
+  chessMatches?: Prisma.ChessMatchUncheckedUpdateManyWithoutUserNestedInput
+  chessMatchPlayers?: Prisma.ChessMatchPlayerUncheckedUpdateManyWithoutUserNestedInput
+}
+
 export type UserCreateWithoutConversationsInput = {
   id?: string
   name?: string | null
@@ -1909,134 +2037,6 @@ export type UserUncheckedUpdateWithoutDictationJobsInput = {
   settings?: Prisma.SettingsUncheckedUpdateOneWithoutUserNestedInput
   cliConfig?: Prisma.CliConfigUncheckedUpdateOneWithoutUserNestedInput
   cliConversationActivity?: Prisma.CliConversationActivityUncheckedUpdateManyWithoutUserNestedInput
-  userStores?: Prisma.UserStoreUncheckedUpdateManyWithoutUserNestedInput
-  chessMatchContext?: Prisma.ChessMatchContextUncheckedUpdateOneWithoutUserNestedInput
-  chessMatches?: Prisma.ChessMatchUncheckedUpdateManyWithoutUserNestedInput
-  chessMatchPlayers?: Prisma.ChessMatchPlayerUncheckedUpdateManyWithoutUserNestedInput
-}
-
-export type UserCreateWithoutConversationMemoryStoreInput = {
-  id?: string
-  name?: string | null
-  email: string
-  emailVerified?: Date | string | null
-  email_verified?: boolean | null
-  image?: string | null
-  isAnonymous?: boolean | null
-  lastLoginMethod?: string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  profile?: Prisma.ProfileCreateNestedOneWithoutUserInput
-  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
-  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
-  keys?: Prisma.UserKeyCreateNestedManyWithoutUserInput
-  attachments?: Prisma.AttachmentCreateNestedManyWithoutUserInput
-  conversations?: Prisma.ConversationCreateNestedManyWithoutUserInput
-  providerStores?: Prisma.ProviderStoreCreateNestedManyWithoutUserInput
-  settings?: Prisma.SettingsCreateNestedOneWithoutUserInput
-  cliConfig?: Prisma.CliConfigCreateNestedOneWithoutUserInput
-  cliConversationActivity?: Prisma.CliConversationActivityCreateNestedManyWithoutUserInput
-  dictationJobs?: Prisma.DictationCreateNestedManyWithoutUserInput
-  userStores?: Prisma.UserStoreCreateNestedManyWithoutUserInput
-  chessMatchContext?: Prisma.ChessMatchContextCreateNestedOneWithoutUserInput
-  chessMatches?: Prisma.ChessMatchCreateNestedManyWithoutUserInput
-  chessMatchPlayers?: Prisma.ChessMatchPlayerCreateNestedManyWithoutUserInput
-}
-
-export type UserUncheckedCreateWithoutConversationMemoryStoreInput = {
-  id?: string
-  name?: string | null
-  email: string
-  emailVerified?: Date | string | null
-  email_verified?: boolean | null
-  image?: string | null
-  isAnonymous?: boolean | null
-  lastLoginMethod?: string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  profile?: Prisma.ProfileUncheckedCreateNestedOneWithoutUserInput
-  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
-  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
-  keys?: Prisma.UserKeyUncheckedCreateNestedManyWithoutUserInput
-  attachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutUserInput
-  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutUserInput
-  providerStores?: Prisma.ProviderStoreUncheckedCreateNestedManyWithoutUserInput
-  settings?: Prisma.SettingsUncheckedCreateNestedOneWithoutUserInput
-  cliConfig?: Prisma.CliConfigUncheckedCreateNestedOneWithoutUserInput
-  cliConversationActivity?: Prisma.CliConversationActivityUncheckedCreateNestedManyWithoutUserInput
-  dictationJobs?: Prisma.DictationUncheckedCreateNestedManyWithoutUserInput
-  userStores?: Prisma.UserStoreUncheckedCreateNestedManyWithoutUserInput
-  chessMatchContext?: Prisma.ChessMatchContextUncheckedCreateNestedOneWithoutUserInput
-  chessMatches?: Prisma.ChessMatchUncheckedCreateNestedManyWithoutUserInput
-  chessMatchPlayers?: Prisma.ChessMatchPlayerUncheckedCreateNestedManyWithoutUserInput
-}
-
-export type UserCreateOrConnectWithoutConversationMemoryStoreInput = {
-  where: Prisma.UserWhereUniqueInput
-  create: Prisma.XOR<Prisma.UserCreateWithoutConversationMemoryStoreInput, Prisma.UserUncheckedCreateWithoutConversationMemoryStoreInput>
-}
-
-export type UserUpsertWithoutConversationMemoryStoreInput = {
-  update: Prisma.XOR<Prisma.UserUpdateWithoutConversationMemoryStoreInput, Prisma.UserUncheckedUpdateWithoutConversationMemoryStoreInput>
-  create: Prisma.XOR<Prisma.UserCreateWithoutConversationMemoryStoreInput, Prisma.UserUncheckedCreateWithoutConversationMemoryStoreInput>
-  where?: Prisma.UserWhereInput
-}
-
-export type UserUpdateToOneWithWhereWithoutConversationMemoryStoreInput = {
-  where?: Prisma.UserWhereInput
-  data: Prisma.XOR<Prisma.UserUpdateWithoutConversationMemoryStoreInput, Prisma.UserUncheckedUpdateWithoutConversationMemoryStoreInput>
-}
-
-export type UserUpdateWithoutConversationMemoryStoreInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  email?: Prisma.StringFieldUpdateOperationsInput | string
-  emailVerified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  email_verified?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
-  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isAnonymous?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
-  lastLoginMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  profile?: Prisma.ProfileUpdateOneWithoutUserNestedInput
-  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
-  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
-  keys?: Prisma.UserKeyUpdateManyWithoutUserNestedInput
-  attachments?: Prisma.AttachmentUpdateManyWithoutUserNestedInput
-  conversations?: Prisma.ConversationUpdateManyWithoutUserNestedInput
-  providerStores?: Prisma.ProviderStoreUpdateManyWithoutUserNestedInput
-  settings?: Prisma.SettingsUpdateOneWithoutUserNestedInput
-  cliConfig?: Prisma.CliConfigUpdateOneWithoutUserNestedInput
-  cliConversationActivity?: Prisma.CliConversationActivityUpdateManyWithoutUserNestedInput
-  dictationJobs?: Prisma.DictationUpdateManyWithoutUserNestedInput
-  userStores?: Prisma.UserStoreUpdateManyWithoutUserNestedInput
-  chessMatchContext?: Prisma.ChessMatchContextUpdateOneWithoutUserNestedInput
-  chessMatches?: Prisma.ChessMatchUpdateManyWithoutUserNestedInput
-  chessMatchPlayers?: Prisma.ChessMatchPlayerUpdateManyWithoutUserNestedInput
-}
-
-export type UserUncheckedUpdateWithoutConversationMemoryStoreInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  email?: Prisma.StringFieldUpdateOperationsInput | string
-  emailVerified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  email_verified?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
-  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isAnonymous?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
-  lastLoginMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  profile?: Prisma.ProfileUncheckedUpdateOneWithoutUserNestedInput
-  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
-  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
-  keys?: Prisma.UserKeyUncheckedUpdateManyWithoutUserNestedInput
-  attachments?: Prisma.AttachmentUncheckedUpdateManyWithoutUserNestedInput
-  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutUserNestedInput
-  providerStores?: Prisma.ProviderStoreUncheckedUpdateManyWithoutUserNestedInput
-  settings?: Prisma.SettingsUncheckedUpdateOneWithoutUserNestedInput
-  cliConfig?: Prisma.CliConfigUncheckedUpdateOneWithoutUserNestedInput
-  cliConversationActivity?: Prisma.CliConversationActivityUncheckedUpdateManyWithoutUserNestedInput
-  dictationJobs?: Prisma.DictationUncheckedUpdateManyWithoutUserNestedInput
   userStores?: Prisma.UserStoreUncheckedUpdateManyWithoutUserNestedInput
   chessMatchContext?: Prisma.ChessMatchContextUncheckedUpdateOneWithoutUserNestedInput
   chessMatches?: Prisma.ChessMatchUncheckedUpdateManyWithoutUserNestedInput

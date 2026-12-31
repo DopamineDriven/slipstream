@@ -23,6 +23,27 @@ import type {
   AssetUploadProgress
 } from "@/contract/asset-events.ts";
 import type {
+  ChessEvaluation,
+  ChessMatchCancel,
+  ChessMatchCanceled,
+  ChessMatchError,
+  ChessMatchFinished,
+  ChessMatchInterrupted,
+  ChessMatchPause,
+  ChessMatchPaused,
+  ChessMatchPausePending,
+  ChessMatchRehydrate,
+  ChessMatchRehydrated,
+  ChessMatchResume,
+  ChessMatchResumed,
+  ChessMatchStart,
+  ChessMatchStarted,
+  ChessTurnChunk,
+  ChessTurnReady,
+  ChessTurnRequest,
+  ChessTurnResponse
+} from "@/contract/chess.ts";
+import type {
   CliConfigHydrate,
   CliConfigHydrateAck,
   CliConfigUpdate,
@@ -114,6 +135,25 @@ export type AnyEvent =
   | AssetUploadInstructionsError
   | AssetUploadPrepare
   | AssetUploadProgress
+  | ChessEvaluation
+  | ChessMatchCancel
+  | ChessMatchCanceled
+  | ChessMatchError
+  | ChessMatchFinished
+  | ChessMatchInterrupted
+  | ChessMatchPause
+  | ChessMatchPaused
+  | ChessMatchPausePending
+  | ChessMatchRehydrate
+  | ChessMatchRehydrated
+  | ChessMatchResume
+  | ChessMatchResumed
+  | ChessMatchStart
+  | ChessMatchStarted
+  | ChessTurnChunk
+  | ChessTurnReady
+  | ChessTurnRequest
+  | ChessTurnResponse
   | CliConfigHydrate
   | CliConfigHydrateAck
   | CliConfigUpdate

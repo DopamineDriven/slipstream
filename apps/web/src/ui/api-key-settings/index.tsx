@@ -24,6 +24,7 @@ import {
   isDeleteConfirmation
 } from "@/ui/api-key-settings/derive";
 import { ApiKeyEditor } from "@/ui/api-key-settings/editor";
+import { SquarePen, Trash } from "@d0paminedriven/icons";
 import { AnimatePresence, motion } from "motion/react";
 import type { Provider } from "@slipstream/types";
 import {
@@ -45,9 +46,7 @@ import {
   CardHeader,
   CardTitle,
   Input,
-  Label,
-  SquarePen,
-  Trash
+  Label
 } from "@slipstream/ui";
 
 /**
@@ -426,7 +425,9 @@ export function ApiKeysTab({ className = "", user: _user }: ApiKeysTabProps) {
                                   type="button"
                                   variant="ghost"
                                   size="sm"
-                                  onClick={() => openDeleteConfirm(row.provider)}
+                                  onClick={() =>
+                                    openDeleteConfirm(row.provider)
+                                  }
                                   disabled={isDeleting || busy}
                                   aria-label={`Delete ${row.text} API key`}
                                   className="h-8 w-8 p-0 text-red-500 hover:bg-red-500/20">

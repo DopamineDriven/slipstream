@@ -1,5 +1,6 @@
 "use client";
 
+/* oxlint-disable no-noninteractive-element-interactions */
 /**
  * AI Coalesce route loader — a branded "decode" screen, not a generic shimmer. The wordmark literally *coalesces*
  * out of noise (`motion-plus` `ScrambleText`, stagger from center), re-runs on a gentle cadence so it feels alive
@@ -8,9 +9,9 @@
  * Used by the route-level `loading.tsx` (Next Suspense fallback). Pure presentation — no data.
  */
 import { useCallback, useEffect, useState } from "react";
+import { AICoalesce } from "@d0paminedriven/icons";
 import { ScrambleText } from "motion-plus/react";
 import { stagger } from "motion/react";
-import { AICoalesce } from "@slipstream/ui";
 
 /** Decode glyphs — binary + block-fade + geometric, for an "AI / data coalescing" texture. */
 const SCRAMBLE_CHARS = "01█▓▒░◆◇◈○●◦∶∷/\\<>{}[]()=+*·:;";
@@ -57,6 +58,7 @@ export function AiCoalesceLoader() {
 
   return (
     <div
+      // oxlint-disable-next-line
       role="status"
       aria-label="Loading AI Coalesce"
       onMouseEnter={recoalesce}

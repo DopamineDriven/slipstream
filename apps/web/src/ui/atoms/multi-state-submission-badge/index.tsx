@@ -11,7 +11,7 @@ import {
   useTime,
   useTransform
 } from "motion/react";
-import { Save } from "@slipstream/ui";
+import { Save } from "@d0paminedriven/icons";
 
 type ApiKeySubmissionState = "idle" | "processing" | "success" | "error";
 type ApiKeySubmissionActions = "add" | "update";
