@@ -8,6 +8,7 @@ import type { Anthropic } from "@anthropic-ai/sdk";
 import { AnthropicWorkup } from "@/anthropic/workup.ts";
 import type {
   AnthropicModelIdUnion,
+  ChessEffortOrReasoning,
   LocalToolName,
   MessageSingleton
 } from "@slipstream/types";
@@ -30,6 +31,63 @@ export class AnthropicVectorStoreWorkup extends AnthropicWorkup {
     this.memoryService = memoryService;
     this.toolCatalog = toolCatalog;
   }
+  protected chessToolsAnthropic(hint: boolean, timed: boolean) {
+    const submit = this.prisma.chessSubmitActionToolOpenAI();
+    const inspect = this.prisma.chessInspectPositionToolOpenAI();
+    const request = this.prisma.chessHintToolOpenAI();
+    const arr = Array.of<Anthropic.Beta.BetaToolUnion>();
+    // chess_submit_action
+    arr.push({
+      name: submit.name,
+      description: submit.description,
+      input_schema: {
+        type: "object",
+        properties: submit.parameters.properties,
+        required: [...submit.parameters.required],
+        additionalProperties: false
+      }
+    });
+    // chess_inspect_position
+    arr.push({
+      name: inspect.name,
+      description: inspect.description,
+      input_schema: {
+        type: "object",
+        properties: inspect.parameters.properties,
+        required: [...inspect.parameters.required],
+        additionalProperties: false
+      }
+    });
+    if (hint) {
+      // chess_request_hint
+      arr.push({
+        name: request.name,
+        description: request.description,
+        input_schema: {
+          type: "object" as const,
+          properties: request.parameters.properties,
+          additionalProperties: false
+        }
+      });
+    }
+    if (timed) {
+      // chess_check_clock
+      const clock = this.prisma.chessCheckClockToolOpenAI();
+      arr.push({
+        name: clock.name,
+        description: clock.description,
+        input_schema: {
+          type: "object" as const,
+          properties: clock.parameters.properties,
+          additionalProperties: false
+        }
+      });
+    }
+    // the provider's container, as an OpenAI seat has its code interpreter. The board's tools stay direct calls
+    arr.push(this.codeExecutionTool());
+    return arr satisfies Anthropic.Beta.BetaToolUnion[];
+  }
+
   protected async searchStore(
     userId: string,
     query: string,
@@ -602,8 +660,45 @@ export class AnthropicVectorStoreWorkup extends AnthropicWorkup {
       return { effort: "high" } as const;
     }
   }
+  /** the seat's effort. A level the model lacks goes up to the next it has, never down */
+  protected chessEffortAnthropic(
+    model: "claude-haiku-4-5-20251001",
+    effortOrReasoning: ChessEffortOrReasoning | undefined
+  ): undefined;
+  protected chessEffortAnthropic(
+    model: Exclude<AnthropicModelIdUnion, "claude-haiku-4-5-20251001">,
+    effortOrReasoning: ChessEffortOrReasoning | undefined
+  ): {
+    readonly effort: ChessEffortOrReasoning;
+  };
+  protected chessEffortAnthropic(
+    model: AnthropicModelIdUnion,
+    effortOrReasoning: ChessEffortOrReasoning | undefined
+  ) {
+    const asked = effortOrReasoning ?? "max";
+    // haiku 4.5 doesn't support effort (only remaining model to not support it)
+    if (model === "claude-haiku-4-5-20251001") return;
 
-  private handleModel(m: string | undefined) {
+    // low | medium | high
+    else if (model === "claude-opus-4-5-20251101") {
+      return { effort: "high" } as const;
+    }
+    // low | medium | high | max
+    else if (model === "claude-opus-4-6" || model === "claude-sonnet-4-6") {
+      return { effort: asked === "xhigh" ? "max" : asked } as const;
+    }
+    return { effort: asked } as const;
+  }
+
+    protected handleModelChess(m: string | undefined) {
+    if (!m || !this.prisma.filterForAnthropic(m))
+      return "claude-opus-4-6" as const;
+    else if (m === "claude-haiku-4-5-20251001")
+      return "claude-haiku-5-5" as const;
+    else return m;
+  }
+
+  protected handleModel(m: string | undefined) {
     if (!m || !this.prisma.filterForAnthropic(m))
       return "claude-opus-4-6" as const;
     else return m;

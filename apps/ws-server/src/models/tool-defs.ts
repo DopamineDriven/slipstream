@@ -534,6 +534,24 @@ export class ModelToolDefsService extends ModelServiceWorkup {
     } as const satisfies OpenAI.Responses.FunctionTool;
   }
 
+  public chessCheckClockToolOpenAI() {
+    return {
+      type: "function",
+      name: "chess_check_clock",
+      description:
+        "Read the clocks. Returns the seconds until your clock reaches 0, the percent of your time " +
+        "you have consumed, the seconds your opponent has remaining and the seconds you have spent " +
+        "on this turn. Your clock keeps running while this is answered.",
+      strict: false,
+      parameters: {
+        type: "object",
+        properties: {},
+        required: [],
+        additionalProperties: false
+      }
+    } as const satisfies OpenAI.Responses.FunctionTool;
+  }
+
   public chessInspectPositionTool() {
     return {
       type: "function",
@@ -542,7 +560,7 @@ export class ModelToolDefsService extends ModelServiceWorkup {
         description:
           "Look at an earlier position of this game. Returns the position after the given number " +
           "of moves: its FEN, the side to move, whether that side is in check, the move that led " +
-          "to it, and the evaluation at that point. Nothing on the board is changed.",
+          "to it, and the material balance at that point. Nothing on the board is changed.",
         parameters: {
           type: "object",
           properties: {
@@ -567,7 +585,7 @@ export class ModelToolDefsService extends ModelServiceWorkup {
       description:
         "Look at an earlier position of this game. Returns the position after the given number " +
         "of moves: its FEN, the side to move, whether that side is in check, the move that led " +
-        "to it, and the evaluation at that point. Nothing on the board is changed.",
+        "to it, and the material balance at that point. Nothing on the board is changed.",
       strict: false,
       parameters: {
         type: "object",

@@ -911,21 +911,19 @@ In `chess.prisma`, named the way that file names things, and referring to nothin
 `tool.prisma`:
 
 ```prisma
-enum ChessToolUseSide { INPUT OUTPUT }
+enum ChessToolUseIO { INPUT OUTPUT }
 enum ChessToolUseStatus { IN_PROGRESS COMPLETED FAILED }
 enum ChessToolCaller { DIRECT PROGRAMMATIC }
 enum ChessToolType { SUBMIT_ACTION INSPECT_POSITION EXPLORE_LINE HINT }
 
 model ChessToolUse {
   id               String             @id @default(cuid(2))
-  attemptId        String
-  /// The TOOL_USE block it hangs from. Null only for a user's click, which has no block.
-  turnBlockId      String?
+  /// The TOOL_USE block it hangs from.
+  turnBlockId      String
   /// Zero-based place among the uses of its block.
   ordinal          Int                @default(0)
-  side             ChessToolUseSide
-  /// The provider's id for the call, shared by its INPUT and OUTPUT rows. One of each within an
-  /// attempt; a retry is a new attempt.
+  side             ChessToolUseIO
+  /// The provider's id for the call, shared by its INPUT and OUTPUT rows.
   toolCallId       String?
   /// The name the model called, as it wrote it.
   name             String
@@ -940,18 +938,22 @@ model ChessToolUse {
   createdAt        DateTime           @default(now())
   updatedAt        DateTime           @updatedAt
 
-  attempt   ChessTurnAttempt @relation("ChessToolUseToChessTurnAttempt", fields: [attemptId], references: [id], onDelete: Cascade)
-  turnBlock ChessTurnBlock?  @relation("ChessToolUseToChessTurnBlock", fields: [turnBlockId], references: [id], onDelete: Cascade)
+  turnBlock ChessTurnBlock @relation("ChessToolUseToChessTurnBlock", fields: [turnBlockId], references: [id], onDelete: Cascade)
   tool      ChessTool?
 
-  @@unique([attemptId, toolCallId, side])
   @@unique([turnBlockId, ordinal])
+  @@index([toolCallId, side])
   @@index([containerId])
 }
 ```
 
-- **A chess use has two links:** its attempt, always, and its turn block when it has one. The
-  attempt is what a user's click belongs to, and it is where a provider's call id is unique.
+The model above is the shape agreed on 2026-12-29, not yet migrated: in the database a use still
+has a required `attemptId` and an optional `turnBlockId`. The whole reshape of the chess tables is
+in [../chess/implementation.md](../chess/implementation.md) §1.
+
+- **A chess use has one link, its turn block,** as a chat use has its message block. The call id
+  is indexed with `side`, as on `ToolUse`, and is no longer unique within an attempt, since the
+  attempt table goes.
 - **The small enums are repeated with a `Chess` prefix,** as `ChessBlockType` already repeats
   `MessageBlockType`.
 - **`ChessTool` hangs from the call's `INPUT` row** through a unique `toolUseId`, with `type` and then the input
@@ -961,9 +963,12 @@ model ChessToolUse {
 - **A program a model writes during its turn is a chess use too.** It is stored as `ChessToolUse`
   rows with its raw name and payloads and no `ChessTool` row. The hint it calls has rows of its
   own, whose `callerToolCallId` is the program's call id.
-- **A user's hint is stored like a model's,** with a null `turnBlockId`. User and model hints are
-  then the same rows, counted the same way: count `INPUT` rows for requests. Two requests can
-  point at the same cached analysis, and each is still counted.
+- **A person's hint is not a tool use** (Andrew, 2026-12-29): "the hint is just the hint, a tool
+  is what a model uses to arrive at the hint. the dom is what a user uses to arrive at the hint".
+  A person's toggle makes no block and no tool rows. It is recorded on the turn's hint columns,
+  which a model's first request fills too, so the turn says a hint was shown the same way for
+  both. This replaces the earlier line here that stored a person's hint as a use with no block.
+  Two requests by a model can point at the same cached analysis, and each is still counted.
 
 ## The chess tools
 
@@ -1006,8 +1011,8 @@ move they were given or keep to their own. This section says where each is read 
 | (a) By whom | The turn's `ChessMatchPlayer`: provider, model, effort |
 | (b) Standing at the time | The `EVALUATION` row for the turn's match and ply, its score turned to the mover's side |
 | (b) How far into the turn | `ChessTool.elapsedMs` against the turn's `activeMs` |
-| (b) After how much thinking | The `THINKING` blocks ordered before the hint's block in the attempt |
-| (b) First try or the retry | The `attempt` number of the use's `ChessTurnAttempt` |
+| (b) After how much thinking | The `THINKING` blocks ordered before the hint's block in the turn |
+| (b) Before or after a refused move | Whether a submit block with a `FAILED` result comes before the hint's block in the turn |
 | (b) How far into the game | The turn's `ply` |
 | (c) Was it played | `ChessTurn.uci` against the shown analysis's `bestMoveUci`, for hints about the turn's own position (`ChessTool.ply = ChessTurn.ply`) |
 | (c) What not playing it cost | The `EVALUATION` at `ply + 1` against the one at `ply`, from the mover's side |
@@ -1138,36 +1143,37 @@ Not decided, each one a column if wanted:
 ## Changes to what exists
 
 - `MessageBlockType` gains `TOOL_USE`.
-- `ChessBlockType`: `FUNCTION_CALLED` and `FUNCTION_OUTPUT` are replaced by two values, `TOOL_USE`
-  and `CHESS_TOOL_USE` (settled 2026-12-29). Andrew: "we want to keep our worlds (domains)
-  separate (conversation bound always vs conditionally associated (chess))", and "since we have
-  Tools and we have ChessTools". A chat tool use is always bound to a conversation. A chess match
-  may or may not be tied to one, so nothing chess stores ever hangs from chat's tables.
+- `ChessBlockType`: `FUNCTION_CALLED` and `FUNCTION_OUTPUT` are replaced by one value, `TOOL_USE`
+  (agreed 2026-12-29, not migrated). Andrew: "we want to keep our worlds (domains) separate
+  (conversation bound always vs conditionally associated (chess))", and "since we have Tools and
+  we have ChessTools". A chat tool use is always bound to a conversation. A chess match may or may
+  not be tied to one, so nothing chess stores ever hangs from chat's tables, and `ToolUse` gets no
+  link to chess.
 
   ```prisma
   enum ChessBlockType {
     ENCRYPTED_THINKING
     THINKING
     TEXT
-    /// One of the provider's own tools ran here, such as code execution.
     TOOL_USE
-    /// One of chess's tools ran here: submit, hint, inspect, explore line.
-    CHESS_TOOL_USE
   }
   ```
 
-  Both kinds of block hold `ChessToolUse` rows. Under a `CHESS_TOOL_USE` block the call's `INPUT`
-  row carries the typed `ChessTool` row. Under a `TOOL_USE` block the rows carry the provider
-  tool's raw name and payloads and no typed row. Rows written before 2026-12-29 used the two
-  `FUNCTION` values, so the dev test matches are cleared before the enum changes.
+  A `TOOL_USE` block holds `ChessToolUse` rows and nothing else. For one of chess's four tools
+  the call's `INPUT` row carries the typed `ChessTool` row. For a program the model runs, the rows
+  carry the provider tool's raw name and payloads and no typed row. An entry that stood here
+  earlier on 2026-12-29 gave the enum a second value, `CHESS_TOOL_USE`; that was a misreading and
+  is withdrawn. The dev test matches were cleared that day, so the enum change meets no rows.
 - `ChessTurnBlock` loses `name`, `callId` and `@@index([attemptId, callId])`. They live on
-  `ChessToolUse` as `name` and `toolCallId`.
+  `ChessToolUse` as `name` and `toolCallId`. The block also moves under its turn: see "Reshape
+  agreed 2026-12-29" in [../chess/implementation.md](../chess/implementation.md) §1, which is
+  where the whole reshape of the chess tables is written down.
 - `ChessMatchPlayer` loses `hintsAllowed` and gains the back-relation to its capabilities.
 - Back-relations in chat: on `MessageBlock` (its uses); on `UserStoreDocChunk`, `UserStoreDoc`,
   `ConversationMemoryChunk` and `Message` for result rows; and on `Message`, `Attachment`,
   `ConversationMemoryChunk`, `UserStoreDoc` and `UserStoreDocChunk` for citations.
-- Back-relations in chess: on `ChessTurnBlock` and `ChessTurnAttempt` (their uses), and on
-  `ChessPositionAnalysis`.
+- Back-relations in chess: on `ChessTurnBlock` (its uses) and on `ChessPositionAnalysis`. The one
+  on `ChessTurnAttempt` goes with that table in the 2026-12-29 reshape.
 - A singleton in `types.ts` for each new table, without `user`. The new optional fields go on the
   block and player singletons.
 
@@ -1199,11 +1205,12 @@ How it sits with Prisma:
 - **A check that compares an enum column to a value gets in the way of removing or renaming a
   value of that enum.** Comparing through text, as the second check does, avoids it. This is
   from how Postgres rebuilds a column's constraints, not from a run against this database.
-- **Four rules span tables, which a check cannot.** A typed row hangs from an `INPUT` row, never
+- **Two rules span tables, which a check cannot.** A typed row hangs from an `INPUT` row, never
   an `OUTPUT` one. A call has only the typed row its `toolKind` names: each unique `toolUseId`
-  allows one row within its table, and nothing stops a row in two of the eight. A chess use's
-  turn block belongs to the same attempt as the use. And in chess only a user's use has no turn
-  block. The writer keeps all four.
+  allows one row within its table, and nothing stops a row in two of the eight. The writer keeps
+  both. Two more stood here for chess (a use's block belongs to the use's attempt; only a user's
+  use has no block). The 2026-12-29 reshape removes both: a chess use has no attempt and always
+  has a block.
 
 ## Value checks on the chess tables (applied on dev)
 

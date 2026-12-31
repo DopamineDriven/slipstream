@@ -2,6 +2,8 @@ enum ChessAnalysisPurpose {
   EVALUATION
   HINT
   POST_GAME
+  /// An engine seat's search for its own move.
+  ENGINE_MOVE
 }
 
 model ChessPositionAnalysis {
@@ -16,6 +18,11 @@ model ChessPositionAnalysis {
   depth           Int?
   selDepth        Int?
   nodes           BigInt?
+  /// Measured or reported nodes per second. The underlying node count stays exact.
+  nodesPerSec     Float?
+  /// Hash table occupancy in parts per thousand (0–1000).
+  hashFull        Float?
+  tbHits          BigInt?
   elapsedMs       Float?
   /// Signed centipawns, including fractional estimates. Positive favors White.
   scoreCp         Float?

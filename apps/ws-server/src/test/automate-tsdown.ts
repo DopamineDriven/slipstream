@@ -9,6 +9,7 @@ export class TsDownAuto {
       .readDir("src", { recursive: true })
       .filter(
         t =>
+          !t.endsWith(".DS_Store") &&
           !t.startsWith("__out__") &&
           !t.startsWith("test") &&
           !t.startsWith("tests") &&

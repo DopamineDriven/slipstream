@@ -78,6 +78,7 @@ export default function SheetModal() {
               />
               <motion.section
                 ref={sheetRef}
+                // oxlint-disable-next-line
                 role="dialog"
                 aria-modal="true"
                 aria-label="Share options"

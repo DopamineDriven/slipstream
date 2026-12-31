@@ -28,10 +28,12 @@ export type AggregateChessMatchPlayer = {
 
 export type ChessMatchPlayerAvgAggregateOutputType = {
   difficulty: number | null
+  clockMs: number | null
 }
 
 export type ChessMatchPlayerSumAggregateOutputType = {
   difficulty: number | null
+  clockMs: number | null
 }
 
 export type ChessMatchPlayerMinAggregateOutputType = {
@@ -47,6 +49,7 @@ export type ChessMatchPlayerMinAggregateOutputType = {
   engineConfigId: string | null
   createdAt: Date | null
   updatedAt: Date | null
+  clockMs: number | null
 }
 
 export type ChessMatchPlayerMaxAggregateOutputType = {
@@ -62,6 +65,7 @@ export type ChessMatchPlayerMaxAggregateOutputType = {
   engineConfigId: string | null
   createdAt: Date | null
   updatedAt: Date | null
+  clockMs: number | null
 }
 
 export type ChessMatchPlayerCountAggregateOutputType = {
@@ -77,16 +81,19 @@ export type ChessMatchPlayerCountAggregateOutputType = {
   engineConfigId: number
   createdAt: number
   updatedAt: number
+  clockMs: number
   _all: number
 }
 
 
 export type ChessMatchPlayerAvgAggregateInputType = {
   difficulty?: true
+  clockMs?: true
 }
 
 export type ChessMatchPlayerSumAggregateInputType = {
   difficulty?: true
+  clockMs?: true
 }
 
 export type ChessMatchPlayerMinAggregateInputType = {
@@ -102,6 +109,7 @@ export type ChessMatchPlayerMinAggregateInputType = {
   engineConfigId?: true
   createdAt?: true
   updatedAt?: true
+  clockMs?: true
 }
 
 export type ChessMatchPlayerMaxAggregateInputType = {
@@ -117,6 +125,7 @@ export type ChessMatchPlayerMaxAggregateInputType = {
   engineConfigId?: true
   createdAt?: true
   updatedAt?: true
+  clockMs?: true
 }
 
 export type ChessMatchPlayerCountAggregateInputType = {
@@ -132,6 +141,7 @@ export type ChessMatchPlayerCountAggregateInputType = {
   engineConfigId?: true
   createdAt?: true
   updatedAt?: true
+  clockMs?: true
   _all?: true
 }
 
@@ -234,6 +244,7 @@ export type ChessMatchPlayerGroupByOutputType = {
   engineConfigId: string | null
   createdAt: Date
   updatedAt: Date
+  clockMs: number | null
   _count: ChessMatchPlayerCountAggregateOutputType | null
   _avg: ChessMatchPlayerAvgAggregateOutputType | null
   _sum: ChessMatchPlayerSumAggregateOutputType | null
@@ -272,6 +283,7 @@ export type ChessMatchPlayerWhereInput = {
   engineConfigId?: Prisma.StringNullableFilter<"ChessMatchPlayer"> | string | null
   createdAt?: Prisma.DateTimeFilter<"ChessMatchPlayer"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ChessMatchPlayer"> | Date | string
+  clockMs?: Prisma.FloatNullableFilter<"ChessMatchPlayer"> | number | null
   match?: Prisma.XOR<Prisma.ChessMatchScalarRelationFilter, Prisma.ChessMatchWhereInput>
   user?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   engineConfig?: Prisma.XOR<Prisma.ChessEngineConfigNullableScalarRelationFilter, Prisma.ChessEngineConfigWhereInput> | null
@@ -292,6 +304,7 @@ export type ChessMatchPlayerOrderByWithRelationInput = {
   engineConfigId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  clockMs?: Prisma.SortOrderInput | Prisma.SortOrder
   match?: Prisma.ChessMatchOrderByWithRelationInput
   user?: Prisma.UserOrderByWithRelationInput
   engineConfig?: Prisma.ChessEngineConfigOrderByWithRelationInput
@@ -316,6 +329,7 @@ export type ChessMatchPlayerWhereUniqueInput = Prisma.AtLeast<{
   engineConfigId?: Prisma.StringNullableFilter<"ChessMatchPlayer"> | string | null
   createdAt?: Prisma.DateTimeFilter<"ChessMatchPlayer"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ChessMatchPlayer"> | Date | string
+  clockMs?: Prisma.FloatNullableFilter<"ChessMatchPlayer"> | number | null
   match?: Prisma.XOR<Prisma.ChessMatchScalarRelationFilter, Prisma.ChessMatchWhereInput>
   user?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   engineConfig?: Prisma.XOR<Prisma.ChessEngineConfigNullableScalarRelationFilter, Prisma.ChessEngineConfigWhereInput> | null
@@ -336,6 +350,7 @@ export type ChessMatchPlayerOrderByWithAggregationInput = {
   engineConfigId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  clockMs?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.ChessMatchPlayerCountOrderByAggregateInput
   _avg?: Prisma.ChessMatchPlayerAvgOrderByAggregateInput
   _max?: Prisma.ChessMatchPlayerMaxOrderByAggregateInput
@@ -359,6 +374,7 @@ export type ChessMatchPlayerScalarWhereWithAggregatesInput = {
   engineConfigId?: Prisma.StringNullableWithAggregatesFilter<"ChessMatchPlayer"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"ChessMatchPlayer"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"ChessMatchPlayer"> | Date | string
+  clockMs?: Prisma.FloatNullableWithAggregatesFilter<"ChessMatchPlayer"> | number | null
 }
 
 export type ChessMatchPlayerCreateInput = {
@@ -371,6 +387,7 @@ export type ChessMatchPlayerCreateInput = {
   difficulty?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  clockMs?: number | null
   match: Prisma.ChessMatchCreateNestedOneWithoutPlayersInput
   user?: Prisma.UserCreateNestedOneWithoutChessMatchPlayersInput
   engineConfig?: Prisma.ChessEngineConfigCreateNestedOneWithoutPlayersInput
@@ -391,6 +408,7 @@ export type ChessMatchPlayerUncheckedCreateInput = {
   engineConfigId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  clockMs?: number | null
   turns?: Prisma.ChessTurnUncheckedCreateNestedManyWithoutPlayerInput
   capabilities?: Prisma.ChessPlayerCapabilitiesUncheckedCreateNestedOneWithoutPlayerInput
 }
@@ -405,6 +423,7 @@ export type ChessMatchPlayerUpdateInput = {
   difficulty?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  clockMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   match?: Prisma.ChessMatchUpdateOneRequiredWithoutPlayersNestedInput
   user?: Prisma.UserUpdateOneWithoutChessMatchPlayersNestedInput
   engineConfig?: Prisma.ChessEngineConfigUpdateOneWithoutPlayersNestedInput
@@ -425,6 +444,7 @@ export type ChessMatchPlayerUncheckedUpdateInput = {
   engineConfigId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  clockMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   turns?: Prisma.ChessTurnUncheckedUpdateManyWithoutPlayerNestedInput
   capabilities?: Prisma.ChessPlayerCapabilitiesUncheckedUpdateOneWithoutPlayerNestedInput
 }
@@ -442,6 +462,7 @@ export type ChessMatchPlayerCreateManyInput = {
   engineConfigId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  clockMs?: number | null
 }
 
 export type ChessMatchPlayerUpdateManyMutationInput = {
@@ -454,6 +475,7 @@ export type ChessMatchPlayerUpdateManyMutationInput = {
   difficulty?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  clockMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
 }
 
 export type ChessMatchPlayerUncheckedUpdateManyInput = {
@@ -469,6 +491,7 @@ export type ChessMatchPlayerUncheckedUpdateManyInput = {
   engineConfigId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  clockMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
 }
 
 export type ChessMatchPlayerListRelationFilter = {
@@ -499,10 +522,12 @@ export type ChessMatchPlayerCountOrderByAggregateInput = {
   engineConfigId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  clockMs?: Prisma.SortOrder
 }
 
 export type ChessMatchPlayerAvgOrderByAggregateInput = {
   difficulty?: Prisma.SortOrder
+  clockMs?: Prisma.SortOrder
 }
 
 export type ChessMatchPlayerMaxOrderByAggregateInput = {
@@ -518,6 +543,7 @@ export type ChessMatchPlayerMaxOrderByAggregateInput = {
   engineConfigId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  clockMs?: Prisma.SortOrder
 }
 
 export type ChessMatchPlayerMinOrderByAggregateInput = {
@@ -533,10 +559,12 @@ export type ChessMatchPlayerMinOrderByAggregateInput = {
   engineConfigId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  clockMs?: Prisma.SortOrder
 }
 
 export type ChessMatchPlayerSumOrderByAggregateInput = {
   difficulty?: Prisma.SortOrder
+  clockMs?: Prisma.SortOrder
 }
 
 export type ChessMatchPlayerScalarRelationFilter = {
@@ -716,6 +744,7 @@ export type ChessMatchPlayerCreateWithoutEngineConfigInput = {
   difficulty?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  clockMs?: number | null
   match: Prisma.ChessMatchCreateNestedOneWithoutPlayersInput
   user?: Prisma.UserCreateNestedOneWithoutChessMatchPlayersInput
   turns?: Prisma.ChessTurnCreateNestedManyWithoutPlayerInput
@@ -734,6 +763,7 @@ export type ChessMatchPlayerUncheckedCreateWithoutEngineConfigInput = {
   difficulty?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  clockMs?: number | null
   turns?: Prisma.ChessTurnUncheckedCreateNestedManyWithoutPlayerInput
   capabilities?: Prisma.ChessPlayerCapabilitiesUncheckedCreateNestedOneWithoutPlayerInput
 }
@@ -780,6 +810,7 @@ export type ChessMatchPlayerScalarWhereInput = {
   engineConfigId?: Prisma.StringNullableFilter<"ChessMatchPlayer"> | string | null
   createdAt?: Prisma.DateTimeFilter<"ChessMatchPlayer"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ChessMatchPlayer"> | Date | string
+  clockMs?: Prisma.FloatNullableFilter<"ChessMatchPlayer"> | number | null
 }
 
 export type ChessMatchPlayerCreateWithoutMatchInput = {
@@ -792,6 +823,7 @@ export type ChessMatchPlayerCreateWithoutMatchInput = {
   difficulty?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  clockMs?: number | null
   user?: Prisma.UserCreateNestedOneWithoutChessMatchPlayersInput
   engineConfig?: Prisma.ChessEngineConfigCreateNestedOneWithoutPlayersInput
   turns?: Prisma.ChessTurnCreateNestedManyWithoutPlayerInput
@@ -810,6 +842,7 @@ export type ChessMatchPlayerUncheckedCreateWithoutMatchInput = {
   engineConfigId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  clockMs?: number | null
   turns?: Prisma.ChessTurnUncheckedCreateNestedManyWithoutPlayerInput
   capabilities?: Prisma.ChessPlayerCapabilitiesUncheckedCreateNestedOneWithoutPlayerInput
 }
@@ -850,6 +883,7 @@ export type ChessMatchPlayerCreateWithoutCapabilitiesInput = {
   difficulty?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  clockMs?: number | null
   match: Prisma.ChessMatchCreateNestedOneWithoutPlayersInput
   user?: Prisma.UserCreateNestedOneWithoutChessMatchPlayersInput
   engineConfig?: Prisma.ChessEngineConfigCreateNestedOneWithoutPlayersInput
@@ -869,6 +903,7 @@ export type ChessMatchPlayerUncheckedCreateWithoutCapabilitiesInput = {
   engineConfigId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  clockMs?: number | null
   turns?: Prisma.ChessTurnUncheckedCreateNestedManyWithoutPlayerInput
 }
 
@@ -898,6 +933,7 @@ export type ChessMatchPlayerUpdateWithoutCapabilitiesInput = {
   difficulty?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  clockMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   match?: Prisma.ChessMatchUpdateOneRequiredWithoutPlayersNestedInput
   user?: Prisma.UserUpdateOneWithoutChessMatchPlayersNestedInput
   engineConfig?: Prisma.ChessEngineConfigUpdateOneWithoutPlayersNestedInput
@@ -917,6 +953,7 @@ export type ChessMatchPlayerUncheckedUpdateWithoutCapabilitiesInput = {
   engineConfigId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  clockMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   turns?: Prisma.ChessTurnUncheckedUpdateManyWithoutPlayerNestedInput
 }
 
@@ -930,6 +967,7 @@ export type ChessMatchPlayerCreateWithoutTurnsInput = {
   difficulty?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  clockMs?: number | null
   match: Prisma.ChessMatchCreateNestedOneWithoutPlayersInput
   user?: Prisma.UserCreateNestedOneWithoutChessMatchPlayersInput
   engineConfig?: Prisma.ChessEngineConfigCreateNestedOneWithoutPlayersInput
@@ -949,6 +987,7 @@ export type ChessMatchPlayerUncheckedCreateWithoutTurnsInput = {
   engineConfigId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  clockMs?: number | null
   capabilities?: Prisma.ChessPlayerCapabilitiesUncheckedCreateNestedOneWithoutPlayerInput
 }
 
@@ -978,6 +1017,7 @@ export type ChessMatchPlayerUpdateWithoutTurnsInput = {
   difficulty?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  clockMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   match?: Prisma.ChessMatchUpdateOneRequiredWithoutPlayersNestedInput
   user?: Prisma.UserUpdateOneWithoutChessMatchPlayersNestedInput
   engineConfig?: Prisma.ChessEngineConfigUpdateOneWithoutPlayersNestedInput
@@ -997,6 +1037,7 @@ export type ChessMatchPlayerUncheckedUpdateWithoutTurnsInput = {
   engineConfigId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  clockMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   capabilities?: Prisma.ChessPlayerCapabilitiesUncheckedUpdateOneWithoutPlayerNestedInput
 }
 
@@ -1010,6 +1051,7 @@ export type ChessMatchPlayerCreateWithoutUserInput = {
   difficulty?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  clockMs?: number | null
   match: Prisma.ChessMatchCreateNestedOneWithoutPlayersInput
   engineConfig?: Prisma.ChessEngineConfigCreateNestedOneWithoutPlayersInput
   turns?: Prisma.ChessTurnCreateNestedManyWithoutPlayerInput
@@ -1028,6 +1070,7 @@ export type ChessMatchPlayerUncheckedCreateWithoutUserInput = {
   engineConfigId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  clockMs?: number | null
   turns?: Prisma.ChessTurnUncheckedCreateNestedManyWithoutPlayerInput
   capabilities?: Prisma.ChessPlayerCapabilitiesUncheckedCreateNestedOneWithoutPlayerInput
 }
@@ -1070,6 +1113,7 @@ export type ChessMatchPlayerCreateManyEngineConfigInput = {
   difficulty?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  clockMs?: number | null
 }
 
 export type ChessMatchPlayerUpdateWithoutEngineConfigInput = {
@@ -1082,6 +1126,7 @@ export type ChessMatchPlayerUpdateWithoutEngineConfigInput = {
   difficulty?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  clockMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   match?: Prisma.ChessMatchUpdateOneRequiredWithoutPlayersNestedInput
   user?: Prisma.UserUpdateOneWithoutChessMatchPlayersNestedInput
   turns?: Prisma.ChessTurnUpdateManyWithoutPlayerNestedInput
@@ -1100,6 +1145,7 @@ export type ChessMatchPlayerUncheckedUpdateWithoutEngineConfigInput = {
   difficulty?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  clockMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   turns?: Prisma.ChessTurnUncheckedUpdateManyWithoutPlayerNestedInput
   capabilities?: Prisma.ChessPlayerCapabilitiesUncheckedUpdateOneWithoutPlayerNestedInput
 }
@@ -1116,6 +1162,7 @@ export type ChessMatchPlayerUncheckedUpdateManyWithoutEngineConfigInput = {
   difficulty?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  clockMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
 }
 
 export type ChessMatchPlayerCreateManyMatchInput = {
@@ -1130,6 +1177,7 @@ export type ChessMatchPlayerCreateManyMatchInput = {
   engineConfigId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  clockMs?: number | null
 }
 
 export type ChessMatchPlayerUpdateWithoutMatchInput = {
@@ -1142,6 +1190,7 @@ export type ChessMatchPlayerUpdateWithoutMatchInput = {
   difficulty?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  clockMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   user?: Prisma.UserUpdateOneWithoutChessMatchPlayersNestedInput
   engineConfig?: Prisma.ChessEngineConfigUpdateOneWithoutPlayersNestedInput
   turns?: Prisma.ChessTurnUpdateManyWithoutPlayerNestedInput
@@ -1160,6 +1209,7 @@ export type ChessMatchPlayerUncheckedUpdateWithoutMatchInput = {
   engineConfigId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  clockMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   turns?: Prisma.ChessTurnUncheckedUpdateManyWithoutPlayerNestedInput
   capabilities?: Prisma.ChessPlayerCapabilitiesUncheckedUpdateOneWithoutPlayerNestedInput
 }
@@ -1176,6 +1226,7 @@ export type ChessMatchPlayerUncheckedUpdateManyWithoutMatchInput = {
   engineConfigId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  clockMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
 }
 
 export type ChessMatchPlayerCreateManyUserInput = {
@@ -1190,6 +1241,7 @@ export type ChessMatchPlayerCreateManyUserInput = {
   engineConfigId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  clockMs?: number | null
 }
 
 export type ChessMatchPlayerUpdateWithoutUserInput = {
@@ -1202,6 +1254,7 @@ export type ChessMatchPlayerUpdateWithoutUserInput = {
   difficulty?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  clockMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   match?: Prisma.ChessMatchUpdateOneRequiredWithoutPlayersNestedInput
   engineConfig?: Prisma.ChessEngineConfigUpdateOneWithoutPlayersNestedInput
   turns?: Prisma.ChessTurnUpdateManyWithoutPlayerNestedInput
@@ -1220,6 +1273,7 @@ export type ChessMatchPlayerUncheckedUpdateWithoutUserInput = {
   engineConfigId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  clockMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   turns?: Prisma.ChessTurnUncheckedUpdateManyWithoutPlayerNestedInput
   capabilities?: Prisma.ChessPlayerCapabilitiesUncheckedUpdateOneWithoutPlayerNestedInput
 }
@@ -1236,6 +1290,7 @@ export type ChessMatchPlayerUncheckedUpdateManyWithoutUserInput = {
   engineConfigId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  clockMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
 }
 
 
@@ -1282,6 +1337,7 @@ export type ChessMatchPlayerSelect<ExtArgs extends runtime.Types.Extensions.Inte
   engineConfigId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  clockMs?: boolean
   match?: boolean | Prisma.ChessMatchDefaultArgs<ExtArgs>
   user?: boolean | Prisma.ChessMatchPlayer$userArgs<ExtArgs>
   engineConfig?: boolean | Prisma.ChessMatchPlayer$engineConfigArgs<ExtArgs>
@@ -1303,6 +1359,7 @@ export type ChessMatchPlayerSelectCreateManyAndReturn<ExtArgs extends runtime.Ty
   engineConfigId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  clockMs?: boolean
   match?: boolean | Prisma.ChessMatchDefaultArgs<ExtArgs>
   user?: boolean | Prisma.ChessMatchPlayer$userArgs<ExtArgs>
   engineConfig?: boolean | Prisma.ChessMatchPlayer$engineConfigArgs<ExtArgs>
@@ -1321,6 +1378,7 @@ export type ChessMatchPlayerSelectUpdateManyAndReturn<ExtArgs extends runtime.Ty
   engineConfigId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  clockMs?: boolean
   match?: boolean | Prisma.ChessMatchDefaultArgs<ExtArgs>
   user?: boolean | Prisma.ChessMatchPlayer$userArgs<ExtArgs>
   engineConfig?: boolean | Prisma.ChessMatchPlayer$engineConfigArgs<ExtArgs>
@@ -1339,9 +1397,10 @@ export type ChessMatchPlayerSelectScalar = {
   engineConfigId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  clockMs?: boolean
 }
 
-export type ChessMatchPlayerOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "matchId" | "color" | "type" | "userId" | "provider" | "model" | "effort" | "difficulty" | "engineConfigId" | "createdAt" | "updatedAt", ExtArgs["result"]["chessMatchPlayer"]>
+export type ChessMatchPlayerOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "matchId" | "color" | "type" | "userId" | "provider" | "model" | "effort" | "difficulty" | "engineConfigId" | "createdAt" | "updatedAt" | "clockMs", ExtArgs["result"]["chessMatchPlayer"]>
 export type ChessMatchPlayerInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   match?: boolean | Prisma.ChessMatchDefaultArgs<ExtArgs>
   user?: boolean | Prisma.ChessMatchPlayer$userArgs<ExtArgs>
@@ -1383,6 +1442,7 @@ export type $ChessMatchPlayerPayload<ExtArgs extends runtime.Types.Extensions.In
     engineConfigId: string | null
     createdAt: Date
     updatedAt: Date
+    clockMs: number | null
   }, ExtArgs["result"]["chessMatchPlayer"]>
   composites: {}
 }
@@ -1823,6 +1883,7 @@ export interface ChessMatchPlayerFieldRefs {
   readonly engineConfigId: Prisma.FieldRef<"ChessMatchPlayer", 'String'>
   readonly createdAt: Prisma.FieldRef<"ChessMatchPlayer", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"ChessMatchPlayer", 'DateTime'>
+  readonly clockMs: Prisma.FieldRef<"ChessMatchPlayer", 'Float'>
 }
     
 

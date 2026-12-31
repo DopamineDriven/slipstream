@@ -82,53 +82,28 @@ Chess is one file per table under `packages/db/prisma/schema/chess-*.prisma` (he
 
 Not added, each offered and left: a partial unique index on `ChessPositionAnalysis ("matchId", "ply") WHERE purpose = 'EVALUATION'`; `hintLimit` on capabilities.
 
-## 4. The open schema decision (do this first)
+## 4. The schema decision (settled later on 2026-12-29; not migrated)
 
-What I last told him, and asked him to confirm. He had not answered when this note was written.
+This section used to hold a reading of mine that was wrong: two tool-use block types, with `ToolUse` gaining a link to the chess block. Andrew never confirmed it and it is withdrawn. What was agreed instead is written out in `architectural-decisions/chess/implementation.md` §1, "Reshape agreed 2026-12-29 (not migrated)", with his words beside each point. In short:
 
-- Regular tools live in `ToolUse` and its typed tables; that is the only place provider tools such as code execution are modelled. Chess tools live in `ChessToolUse` and `ChessTool`. His words: "the current tools are separate from chesstools", "the provider tools only exist on the regular tools", and earlier "we want to keep our worlds (domains) separate (conversation bound always vs conditionally associated (chess))".
-- So code a model runs during a chess turn is a regular tool use and its rows belong in `ToolUse`. A chess block needs to reach both tables:
+- The chess tables mirror chat's spine: `ChessMatch -> ChessTurn -> ChessTurnBlock -> ChessToolUse -> ChessTool`.
+- A turn is the whole of a seat's turn at one position, errors and retries included. `ChessTurnAttempt` goes, with `ChessAttemptOutcome` and `ChessRejection`. A refused submission is a `FAILED` result row on the submit call's block.
+- A block is a direct child of its turn, with an ordinal across the whole turn and an optional `round` number.
+- `ChessTurnRound` hangs from the turn and holds only facts about one provider request: id, how it ended, time, usage. `containerId` and `record` go.
+- One block type for tool use, `TOOL_USE`, whose rows are `ChessToolUse` rows. `ToolUse` is never linked to chess. A program a model runs is a `ChessToolUse` pair with no `ChessTool` row.
+- A hint is one record (the analysis row, pointed at by the turn's hint columns). A model reaches it by a tool call; a person by a toggle in the page, which makes no block and no tool rows.
+- `ChessEngineSearch` folds into `ChessPositionAnalysis`. Thirteen tables become eleven.
 
-```prisma
-enum ChessBlockType {
-  ENCRYPTED_THINKING
-  THINKING
-  TEXT
-  /// A regular tool ran here, such as a provider's code execution. Its rows are ToolUse rows.
-  TOOL_USE
-  /// One of chess's tools ran here: submit, hint, inspect, explore line. Its rows are ChessToolUse rows.
-  CHESS_TOOL_USE
-}
+Applied to `packages/db/prisma/schema/` that evening at his word ("can you apply the changes please?"): two files deleted, six changed, `prisma validate` passing. He had created an empty migration, `20261230003549_chess_fixes`; I filled it with Prisma's own diff against the dev database (106 lines, chess objects only) plus the two hand-written checks for the columns that moved, and told him so. He had not run it when this was written: check `prisma/migrations` and the generated client before assuming the database has the new shape. Dev has no chess rows, so the required `turnId` columns and the enum change meet nothing.
 
-model ChessTurnBlock {
-  // remove: name, callId, @@index([attemptId, callId])
-  toolUses      ToolUse[]      @relation("ToolUseToChessTurnBlock")
-  chessToolUses ChessToolUse[] @relation("ChessToolUseToChessTurnBlock")
-}
-
-model ToolUse {
-  messageBlockId   String?
-  chessTurnBlockId String?
-  messageBlock   MessageBlock?   @relation("ToolUseToMessageBlock", fields: [messageBlockId], references: [id], onDelete: Cascade)
-  chessTurnBlock ChessTurnBlock? @relation("ToolUseToChessTurnBlock", fields: [chessTurnBlockId], references: [id], onDelete: Cascade)
-  @@unique([messageBlockId, ordinal])
-  @@unique([chessTurnBlockId, ordinal])
-}
-```
-
-```sql
-ALTER TABLE "ToolUse" ADD CONSTRAINT "ToolUse_one_parent_check"
-  CHECK (num_nonnulls("messageBlockId", "chessTurnBlockId") = 1);
-```
-
-- This adds one foreign key from the regular tool tables to chess. `architectural-decisions/tool-tables/plan.md` still says none runs between the two sets, and its "Changes to what exists" entry (edited this session) says both block types hold `ChessToolUse` rows. **Both lines are wrong under this reading and must be corrected once he confirms.** Do not edit the plan again before he does: I got this wrong three times (first putting provider tools in `ChessToolUse`, then proposing to drop `TOOL_USE`).
-- He does the migration himself and asked for concise summaries to implement. Dev has no chess rows, so removing the two `FUNCTION` enum values will not fail.
+Not settled, and not needed for the migration: how a person's move is stored, what a model sees after a refused move (today a fresh bare request), and the table names, which he called "less than ideal".
 
 ## 5. Open work, in order
 
-1. Get his confirmation of §4, then correct the plan.
-2. After he migrates and generates: rework the OpenAI lane (tool calls open and close a block like thinking and text; type the open block from `$Enums.ChessBlockType`; drop `startedOn`; record provider tool calls as `ToolUse` rows under a `TOOL_USE` block), `settleChessTurnAttempt` (it links tool rows by `callId`, which is going) and `ChessTurnBlockInput`.
-3. `reviewMatch` / `findChessMatchReview`: return attempts with their blocks and tool rows, so reasoning can be read back per turn. Offered twice, not answered.
+1. Done that evening: he ran the migration on dev and generated; I changed the singletons in `packages/types/src/types.ts` and `index.ts` and he rebuilt the package; `prisma/chess.ts`, `chess-engine/index.ts`, `chess-engine/match.ts`, `chess-engine/types.ts` and `openai/responses-chess.ts` are on the new shape (see "As built" in the chess doc §1). Typecheck and lint pass. Checked with a scripted stream and a stubbed database plus the real engine (scripts in the session scratchpad, `start/lane-reshape-test.mts` and `start/loop-reshape-test.mts`). A scripted pass through the real services ran on dev at his word (`devrun/dev-run-reshape.mts`, match `eae730x4qem89ft0mi388rfq`) and its rows read back as designed. He then had me delete them: all 11 chess tables on dev read 0 again. No provider has been called on the new shape, which is a paid run that needs his say. Prod has no chess rows and has not had the migration.
+2. (Done, kept for the record of what changed.) Rework what was built on the old shape: the OpenAI lane (a tool call is a `TOOL_USE` block; a code run is a block with a use pair; type the open block from `$Enums.ChessBlockType`; drop `startedOn`; no `FUNCTION_CALLED`, `FUNCTION_OUTPUT`, `name`, `callId`, no raw `record`), `settleChessTurnAttempt` and `createChessTurnAttempt` in `prisma/chess.ts` (there is no attempt; blocks and rounds are written under the turn), `ChessTurnBlockInput`, `recordChessTool`, the loop in `chess-engine/match.ts`, and `ChessAttemptFailure` in `chess-engine/index.ts`. His contract file `packages/types/src/contract/chess.ts` has its own `ChessAttemptOutcome` type, used by one frame; that is his to change.
+3. Done as part of the events work: `findChessMatchReview` now returns each turn with its blocks, tool rows and rounds, which is what `chess_match_rehydrated` carries.
+3a. Later the same night: the contract was redrafted (16 events; chat's family for turn content, `stt-events.ts` for the lifecycle), he applied it and set up the resolver, and the server side was built: see "The contract, redrafted 2026-12-29" in the chess doc §2 for what exists. Decisions on the way, all in the chess doc: the server owns the only Stockfish and the page runs none; no presence check, but a connection that ends is a pause; the web side is to be a picture-in-picture widget under `AuthedLayout`, probably dragged with `@dnd-kit/react`. Next: he builds the web and CLI clients; a real socket run and a database run of the new reads are still owed (the database run needs his say).
 4. Lanes for Anthropic, then Gemini ("why can't we wire up Anthropic and maybe even Gemini, too?"). For Anthropic, putting the chess class below the chat class in the chain avoids moving the chat handler out of `anthropic/index.ts`. Then `ChessMatchService` routes by provider and looks up the matching key.
 5. Explore-line tool (`game.line(moves)`, capability `exploreLine`), not built.
 6. `gpt-6.2-sol` reported 0 reasoning tokens on all three of its turns at `xhigh`; he thinks it may be a generation result. A small paid probe would settle it; not approved.

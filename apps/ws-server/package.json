@@ -22,6 +22,9 @@
       "byte-codec": [
         "dist/byte-codec/*.d.ts"
       ],
+      "chess-engine": [
+        "dist/chess-engine/*.d.ts"
+      ],
       "cohere": [
         "dist/cohere/*.d.ts"
       ],

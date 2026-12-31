@@ -6,6 +6,7 @@ import type React from "react";
 import { Suspense, useMemo, useState } from "react";
 import dynamic from "next/dynamic";
 import { useCookiesCtx } from "@/context/cookie-context";
+import { cn } from "@/lib/utils";
 import {
   Sidebar,
   SidebarInset,
@@ -17,6 +18,8 @@ import { MobileModelSelectorDrawer } from "@/ui/chat/mobile-model-selector-drawe
 import { ProviderModelSelector } from "@/ui/chat/provider-model-selector";
 import { SettingsDrawer } from "@/ui/chat/settings-drawer";
 import { EnhancedSidebar } from "@/ui/chat/sidebar";
+import { ChessMatchSetup } from "@/ui/chess/match-setup";
+import { useChessPlacement } from "@/ui/chess/placement";
 import { useTheme } from "next-themes";
 import {
   PanelLeftClose,
@@ -62,6 +65,9 @@ export function ChatLayoutShell({
 
   useKeyboardShortcuts(keyboardShortcutsMemo);
 
+  // the region the chess window floats in, and the slot it docks into
+  const { registerArea, registerDock, docked } = useChessPlacement();
+
   return (
     <div className="bg-background text-foreground h-full w-screen overflow-hidden">
       <SidebarProvider>
@@ -83,10 +89,23 @@ export function ChatLayoutShell({
                   <ProviderModelSelector />
                 </div>
                 <HeaderActions>
+                  <ChessMatchSetup />
                   <ThemeToggle className="text-brand-text-muted hover:text-brand-text hover:bg-brand-component" />
                 </HeaderActions>
               </header>
-              <div className="flex-1 overflow-y-auto">{children}</div>
+              <div ref={registerArea} className="flex min-h-0 flex-1">
+                <div className="min-w-0 flex-1 overflow-y-auto">{children}</div>
+                <aside
+                  ref={registerDock}
+                  aria-label="Chess dock"
+                  className={cn(
+                    "shrink-0",
+                    docked
+                      ? "border-border bg-muted/20 w-[361px] border-l p-5"
+                      : "hidden"
+                  )}
+                />
+              </div>
             </div>
           </SidebarInset>
         </div>

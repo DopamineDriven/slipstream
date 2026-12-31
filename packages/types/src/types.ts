@@ -9,7 +9,6 @@ import type {
   AudioGenOutput,
   AudioRef,
   ChessEngineConfig,
-  ChessEngineSearch,
   ChessMatch,
   ChessMatchContext,
   ChessMatchPlayer,
@@ -18,7 +17,6 @@ import type {
   ChessTool,
   ChessToolUse,
   ChessTurn,
-  ChessTurnAttempt,
   ChessTurnBlock,
   ChessTurnRound,
   CliConfig,
@@ -455,7 +453,6 @@ export interface ChessEngineConfigSingleton<
   T extends boolean = false
 > extends SerializeBigInt<ChessEngineConfig, T> {
   players?: ChessMatchPlayerSingleton<T>[];
-  searches?: ChessEngineSearchSingleton<T>[];
   analyses?: ChessPositionAnalysisSingleton<T>[];
 }
 
@@ -466,13 +463,6 @@ export interface ChessPositionAnalysisSingleton<
   match?: ChessMatchSingleton<T>;
   hintTurns?: ChessTurnSingleton<T>[];
   hintTools?: ChessToolSingleton<T>[];
-}
-
-export interface ChessEngineSearchSingleton<
-  T extends boolean = false
-> extends SerializeBigInt<ChessEngineSearch, T> {
-  engineConfig?: ChessEngineConfigSingleton<T>;
-  attempt?: ChessTurnAttemptSingleton<T>;
 }
 
 export interface ChessMatchPlayerSingleton<
@@ -489,33 +479,22 @@ export interface ChessTurnSingleton<
 > extends ChessTurn {
   match?: ChessMatchSingleton<T>;
   player?: ChessMatchPlayerSingleton<T>;
-  attempts?: ChessTurnAttemptSingleton<T>[];
-  hintAnalysis?: ChessPositionAnalysisSingleton<T>;
-  tools?: ChessToolSingleton<T>[];
-}
-
-export interface ChessTurnAttemptSingleton<
-  T extends boolean = false
-> extends ChessTurnAttempt {
-  turn?: ChessTurnSingleton<T>;
-  engineSearch?: ChessEngineSearchSingleton<T>;
   blocks?: ChessTurnBlockSingleton<T>[];
   rounds?: ChessTurnRoundSingleton<T>[];
-  toolUses?: ChessToolUseSingleton<T>[];
+  hintAnalysis?: ChessPositionAnalysisSingleton<T>;
+  tools?: ChessToolSingleton<T>[];
 }
 
 export interface ChessTurnRoundSingleton<
   T extends boolean = false
 > extends ChessTurnRound {
-  attempt?: ChessTurnAttemptSingleton<T>;
-  blocks?: ChessTurnBlockSingleton<T>[];
+  turn?: ChessTurnSingleton<T>;
 }
 
 export interface ChessTurnBlockSingleton<
   T extends boolean = false
 > extends ChessTurnBlock {
-  attempt?: ChessTurnAttemptSingleton<T>;
-  turnRound?: ChessTurnRoundSingleton<T>;
+  turn?: ChessTurnSingleton<T>;
   toolUses?: ChessToolUseSingleton<T>[];
 }
 
@@ -537,7 +516,6 @@ export interface ChessToolUseSingleton<
   T extends boolean = false
 > extends ChessToolUse {
   tool?: ChessToolSingleton<T>;
-  attempt?: ChessTurnAttemptSingleton<T>;
   turnBlock?: ChessTurnBlockSingleton<T>;
 }
 

@@ -38,7 +38,6 @@ export type ChessToolUseSumAggregateOutputType = {
 
 export type ChessToolUseMinAggregateOutputType = {
   id: string | null
-  attemptId: string | null
   turnBlockId: string | null
   ordinal: number | null
   side: $Enums.ChessToolUseIO | null
@@ -58,7 +57,6 @@ export type ChessToolUseMinAggregateOutputType = {
 
 export type ChessToolUseMaxAggregateOutputType = {
   id: string | null
-  attemptId: string | null
   turnBlockId: string | null
   ordinal: number | null
   side: $Enums.ChessToolUseIO | null
@@ -78,7 +76,6 @@ export type ChessToolUseMaxAggregateOutputType = {
 
 export type ChessToolUseCountAggregateOutputType = {
   id: number
-  attemptId: number
   turnBlockId: number
   ordinal: number
   side: number
@@ -110,7 +107,6 @@ export type ChessToolUseSumAggregateInputType = {
 
 export type ChessToolUseMinAggregateInputType = {
   id?: true
-  attemptId?: true
   turnBlockId?: true
   ordinal?: true
   side?: true
@@ -130,7 +126,6 @@ export type ChessToolUseMinAggregateInputType = {
 
 export type ChessToolUseMaxAggregateInputType = {
   id?: true
-  attemptId?: true
   turnBlockId?: true
   ordinal?: true
   side?: true
@@ -150,7 +145,6 @@ export type ChessToolUseMaxAggregateInputType = {
 
 export type ChessToolUseCountAggregateInputType = {
   id?: true
-  attemptId?: true
   turnBlockId?: true
   ordinal?: true
   side?: true
@@ -257,8 +251,7 @@ export type ChessToolUseGroupByArgs<ExtArgs extends runtime.Types.Extensions.Int
 
 export type ChessToolUseGroupByOutputType = {
   id: string
-  attemptId: string
-  turnBlockId: string | null
+  turnBlockId: string
   ordinal: number
   side: $Enums.ChessToolUseIO
   toolCallId: string | null
@@ -300,8 +293,7 @@ export type ChessToolUseWhereInput = {
   OR?: Prisma.ChessToolUseWhereInput[]
   NOT?: Prisma.ChessToolUseWhereInput | Prisma.ChessToolUseWhereInput[]
   id?: Prisma.StringFilter<"ChessToolUse"> | string
-  attemptId?: Prisma.StringFilter<"ChessToolUse"> | string
-  turnBlockId?: Prisma.StringNullableFilter<"ChessToolUse"> | string | null
+  turnBlockId?: Prisma.StringFilter<"ChessToolUse"> | string
   ordinal?: Prisma.IntFilter<"ChessToolUse"> | number
   side?: Prisma.EnumChessToolUseIOFilter<"ChessToolUse"> | $Enums.ChessToolUseIO
   toolCallId?: Prisma.StringNullableFilter<"ChessToolUse"> | string | null
@@ -316,15 +308,13 @@ export type ChessToolUseWhereInput = {
   durationMs?: Prisma.FloatFilter<"ChessToolUse"> | number
   createdAt?: Prisma.DateTimeFilter<"ChessToolUse"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ChessToolUse"> | Date | string
-  attempt?: Prisma.XOR<Prisma.ChessTurnAttemptScalarRelationFilter, Prisma.ChessTurnAttemptWhereInput>
-  turnBlock?: Prisma.XOR<Prisma.ChessTurnBlockNullableScalarRelationFilter, Prisma.ChessTurnBlockWhereInput> | null
+  turnBlock?: Prisma.XOR<Prisma.ChessTurnBlockScalarRelationFilter, Prisma.ChessTurnBlockWhereInput>
   tool?: Prisma.XOR<Prisma.ChessToolNullableScalarRelationFilter, Prisma.ChessToolWhereInput> | null
 }
 
 export type ChessToolUseOrderByWithRelationInput = {
   id?: Prisma.SortOrder
-  attemptId?: Prisma.SortOrder
-  turnBlockId?: Prisma.SortOrderInput | Prisma.SortOrder
+  turnBlockId?: Prisma.SortOrder
   ordinal?: Prisma.SortOrder
   side?: Prisma.SortOrder
   toolCallId?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -339,20 +329,17 @@ export type ChessToolUseOrderByWithRelationInput = {
   durationMs?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-  attempt?: Prisma.ChessTurnAttemptOrderByWithRelationInput
   turnBlock?: Prisma.ChessTurnBlockOrderByWithRelationInput
   tool?: Prisma.ChessToolOrderByWithRelationInput
 }
 
 export type ChessToolUseWhereUniqueInput = Prisma.AtLeast<{
   id?: string
-  attemptId_toolCallId_side?: Prisma.ChessToolUseAttemptIdToolCallIdSideCompoundUniqueInput
   turnBlockId_ordinal?: Prisma.ChessToolUseTurnBlockIdOrdinalCompoundUniqueInput
   AND?: Prisma.ChessToolUseWhereInput | Prisma.ChessToolUseWhereInput[]
   OR?: Prisma.ChessToolUseWhereInput[]
   NOT?: Prisma.ChessToolUseWhereInput | Prisma.ChessToolUseWhereInput[]
-  attemptId?: Prisma.StringFilter<"ChessToolUse"> | string
-  turnBlockId?: Prisma.StringNullableFilter<"ChessToolUse"> | string | null
+  turnBlockId?: Prisma.StringFilter<"ChessToolUse"> | string
   ordinal?: Prisma.IntFilter<"ChessToolUse"> | number
   side?: Prisma.EnumChessToolUseIOFilter<"ChessToolUse"> | $Enums.ChessToolUseIO
   toolCallId?: Prisma.StringNullableFilter<"ChessToolUse"> | string | null
@@ -367,15 +354,13 @@ export type ChessToolUseWhereUniqueInput = Prisma.AtLeast<{
   durationMs?: Prisma.FloatFilter<"ChessToolUse"> | number
   createdAt?: Prisma.DateTimeFilter<"ChessToolUse"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ChessToolUse"> | Date | string
-  attempt?: Prisma.XOR<Prisma.ChessTurnAttemptScalarRelationFilter, Prisma.ChessTurnAttemptWhereInput>
-  turnBlock?: Prisma.XOR<Prisma.ChessTurnBlockNullableScalarRelationFilter, Prisma.ChessTurnBlockWhereInput> | null
+  turnBlock?: Prisma.XOR<Prisma.ChessTurnBlockScalarRelationFilter, Prisma.ChessTurnBlockWhereInput>
   tool?: Prisma.XOR<Prisma.ChessToolNullableScalarRelationFilter, Prisma.ChessToolWhereInput> | null
-}, "id" | "attemptId_toolCallId_side" | "turnBlockId_ordinal">
+}, "id" | "turnBlockId_ordinal">
 
 export type ChessToolUseOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
-  attemptId?: Prisma.SortOrder
-  turnBlockId?: Prisma.SortOrderInput | Prisma.SortOrder
+  turnBlockId?: Prisma.SortOrder
   ordinal?: Prisma.SortOrder
   side?: Prisma.SortOrder
   toolCallId?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -402,8 +387,7 @@ export type ChessToolUseScalarWhereWithAggregatesInput = {
   OR?: Prisma.ChessToolUseScalarWhereWithAggregatesInput[]
   NOT?: Prisma.ChessToolUseScalarWhereWithAggregatesInput | Prisma.ChessToolUseScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"ChessToolUse"> | string
-  attemptId?: Prisma.StringWithAggregatesFilter<"ChessToolUse"> | string
-  turnBlockId?: Prisma.StringNullableWithAggregatesFilter<"ChessToolUse"> | string | null
+  turnBlockId?: Prisma.StringWithAggregatesFilter<"ChessToolUse"> | string
   ordinal?: Prisma.IntWithAggregatesFilter<"ChessToolUse"> | number
   side?: Prisma.EnumChessToolUseIOWithAggregatesFilter<"ChessToolUse"> | $Enums.ChessToolUseIO
   toolCallId?: Prisma.StringNullableWithAggregatesFilter<"ChessToolUse"> | string | null
@@ -436,15 +420,13 @@ export type ChessToolUseCreateInput = {
   durationMs?: number
   createdAt?: Date | string
   updatedAt?: Date | string
-  attempt: Prisma.ChessTurnAttemptCreateNestedOneWithoutToolUsesInput
-  turnBlock?: Prisma.ChessTurnBlockCreateNestedOneWithoutToolUsesInput
+  turnBlock: Prisma.ChessTurnBlockCreateNestedOneWithoutToolUsesInput
   tool?: Prisma.ChessToolCreateNestedOneWithoutToolUseInput
 }
 
 export type ChessToolUseUncheckedCreateInput = {
   id?: string
-  attemptId: string
-  turnBlockId?: string | null
+  turnBlockId: string
   ordinal?: number
   side: $Enums.ChessToolUseIO
   toolCallId?: string | null
@@ -478,15 +460,13 @@ export type ChessToolUseUpdateInput = {
   durationMs?: Prisma.FloatFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  attempt?: Prisma.ChessTurnAttemptUpdateOneRequiredWithoutToolUsesNestedInput
-  turnBlock?: Prisma.ChessTurnBlockUpdateOneWithoutToolUsesNestedInput
+  turnBlock?: Prisma.ChessTurnBlockUpdateOneRequiredWithoutToolUsesNestedInput
   tool?: Prisma.ChessToolUpdateOneWithoutToolUseNestedInput
 }
 
 export type ChessToolUseUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  attemptId?: Prisma.StringFieldUpdateOperationsInput | string
-  turnBlockId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  turnBlockId?: Prisma.StringFieldUpdateOperationsInput | string
   ordinal?: Prisma.IntFieldUpdateOperationsInput | number
   side?: Prisma.EnumChessToolUseIOFieldUpdateOperationsInput | $Enums.ChessToolUseIO
   toolCallId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -506,8 +486,7 @@ export type ChessToolUseUncheckedUpdateInput = {
 
 export type ChessToolUseCreateManyInput = {
   id?: string
-  attemptId: string
-  turnBlockId?: string | null
+  turnBlockId: string
   ordinal?: number
   side: $Enums.ChessToolUseIO
   toolCallId?: string | null
@@ -544,8 +523,7 @@ export type ChessToolUseUpdateManyMutationInput = {
 
 export type ChessToolUseUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  attemptId?: Prisma.StringFieldUpdateOperationsInput | string
-  turnBlockId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  turnBlockId?: Prisma.StringFieldUpdateOperationsInput | string
   ordinal?: Prisma.IntFieldUpdateOperationsInput | number
   side?: Prisma.EnumChessToolUseIOFieldUpdateOperationsInput | $Enums.ChessToolUseIO
   toolCallId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -562,12 +540,6 @@ export type ChessToolUseUncheckedUpdateManyInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
-export type ChessToolUseAttemptIdToolCallIdSideCompoundUniqueInput = {
-  attemptId: string
-  toolCallId: string
-  side: $Enums.ChessToolUseIO
-}
-
 export type ChessToolUseTurnBlockIdOrdinalCompoundUniqueInput = {
   turnBlockId: string
   ordinal: number
@@ -575,7 +547,6 @@ export type ChessToolUseTurnBlockIdOrdinalCompoundUniqueInput = {
 
 export type ChessToolUseCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  attemptId?: Prisma.SortOrder
   turnBlockId?: Prisma.SortOrder
   ordinal?: Prisma.SortOrder
   side?: Prisma.SortOrder
@@ -600,7 +571,6 @@ export type ChessToolUseAvgOrderByAggregateInput = {
 
 export type ChessToolUseMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  attemptId?: Prisma.SortOrder
   turnBlockId?: Prisma.SortOrder
   ordinal?: Prisma.SortOrder
   side?: Prisma.SortOrder
@@ -620,7 +590,6 @@ export type ChessToolUseMaxOrderByAggregateInput = {
 
 export type ChessToolUseMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  attemptId?: Prisma.SortOrder
   turnBlockId?: Prisma.SortOrder
   ordinal?: Prisma.SortOrder
   side?: Prisma.SortOrder
@@ -684,48 +653,6 @@ export type ChessToolUseUpdateOneRequiredWithoutToolNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ChessToolUseUpdateToOneWithWhereWithoutToolInput, Prisma.ChessToolUseUpdateWithoutToolInput>, Prisma.ChessToolUseUncheckedUpdateWithoutToolInput>
 }
 
-export type ChessToolUseCreateNestedManyWithoutAttemptInput = {
-  create?: Prisma.XOR<Prisma.ChessToolUseCreateWithoutAttemptInput, Prisma.ChessToolUseUncheckedCreateWithoutAttemptInput> | Prisma.ChessToolUseCreateWithoutAttemptInput[] | Prisma.ChessToolUseUncheckedCreateWithoutAttemptInput[]
-  connectOrCreate?: Prisma.ChessToolUseCreateOrConnectWithoutAttemptInput | Prisma.ChessToolUseCreateOrConnectWithoutAttemptInput[]
-  createMany?: Prisma.ChessToolUseCreateManyAttemptInputEnvelope
-  connect?: Prisma.ChessToolUseWhereUniqueInput | Prisma.ChessToolUseWhereUniqueInput[]
-}
-
-export type ChessToolUseUncheckedCreateNestedManyWithoutAttemptInput = {
-  create?: Prisma.XOR<Prisma.ChessToolUseCreateWithoutAttemptInput, Prisma.ChessToolUseUncheckedCreateWithoutAttemptInput> | Prisma.ChessToolUseCreateWithoutAttemptInput[] | Prisma.ChessToolUseUncheckedCreateWithoutAttemptInput[]
-  connectOrCreate?: Prisma.ChessToolUseCreateOrConnectWithoutAttemptInput | Prisma.ChessToolUseCreateOrConnectWithoutAttemptInput[]
-  createMany?: Prisma.ChessToolUseCreateManyAttemptInputEnvelope
-  connect?: Prisma.ChessToolUseWhereUniqueInput | Prisma.ChessToolUseWhereUniqueInput[]
-}
-
-export type ChessToolUseUpdateManyWithoutAttemptNestedInput = {
-  create?: Prisma.XOR<Prisma.ChessToolUseCreateWithoutAttemptInput, Prisma.ChessToolUseUncheckedCreateWithoutAttemptInput> | Prisma.ChessToolUseCreateWithoutAttemptInput[] | Prisma.ChessToolUseUncheckedCreateWithoutAttemptInput[]
-  connectOrCreate?: Prisma.ChessToolUseCreateOrConnectWithoutAttemptInput | Prisma.ChessToolUseCreateOrConnectWithoutAttemptInput[]
-  upsert?: Prisma.ChessToolUseUpsertWithWhereUniqueWithoutAttemptInput | Prisma.ChessToolUseUpsertWithWhereUniqueWithoutAttemptInput[]
-  createMany?: Prisma.ChessToolUseCreateManyAttemptInputEnvelope
-  set?: Prisma.ChessToolUseWhereUniqueInput | Prisma.ChessToolUseWhereUniqueInput[]
-  disconnect?: Prisma.ChessToolUseWhereUniqueInput | Prisma.ChessToolUseWhereUniqueInput[]
-  delete?: Prisma.ChessToolUseWhereUniqueInput | Prisma.ChessToolUseWhereUniqueInput[]
-  connect?: Prisma.ChessToolUseWhereUniqueInput | Prisma.ChessToolUseWhereUniqueInput[]
-  update?: Prisma.ChessToolUseUpdateWithWhereUniqueWithoutAttemptInput | Prisma.ChessToolUseUpdateWithWhereUniqueWithoutAttemptInput[]
-  updateMany?: Prisma.ChessToolUseUpdateManyWithWhereWithoutAttemptInput | Prisma.ChessToolUseUpdateManyWithWhereWithoutAttemptInput[]
-  deleteMany?: Prisma.ChessToolUseScalarWhereInput | Prisma.ChessToolUseScalarWhereInput[]
-}
-
-export type ChessToolUseUncheckedUpdateManyWithoutAttemptNestedInput = {
-  create?: Prisma.XOR<Prisma.ChessToolUseCreateWithoutAttemptInput, Prisma.ChessToolUseUncheckedCreateWithoutAttemptInput> | Prisma.ChessToolUseCreateWithoutAttemptInput[] | Prisma.ChessToolUseUncheckedCreateWithoutAttemptInput[]
-  connectOrCreate?: Prisma.ChessToolUseCreateOrConnectWithoutAttemptInput | Prisma.ChessToolUseCreateOrConnectWithoutAttemptInput[]
-  upsert?: Prisma.ChessToolUseUpsertWithWhereUniqueWithoutAttemptInput | Prisma.ChessToolUseUpsertWithWhereUniqueWithoutAttemptInput[]
-  createMany?: Prisma.ChessToolUseCreateManyAttemptInputEnvelope
-  set?: Prisma.ChessToolUseWhereUniqueInput | Prisma.ChessToolUseWhereUniqueInput[]
-  disconnect?: Prisma.ChessToolUseWhereUniqueInput | Prisma.ChessToolUseWhereUniqueInput[]
-  delete?: Prisma.ChessToolUseWhereUniqueInput | Prisma.ChessToolUseWhereUniqueInput[]
-  connect?: Prisma.ChessToolUseWhereUniqueInput | Prisma.ChessToolUseWhereUniqueInput[]
-  update?: Prisma.ChessToolUseUpdateWithWhereUniqueWithoutAttemptInput | Prisma.ChessToolUseUpdateWithWhereUniqueWithoutAttemptInput[]
-  updateMany?: Prisma.ChessToolUseUpdateManyWithWhereWithoutAttemptInput | Prisma.ChessToolUseUpdateManyWithWhereWithoutAttemptInput[]
-  deleteMany?: Prisma.ChessToolUseScalarWhereInput | Prisma.ChessToolUseScalarWhereInput[]
-}
-
 export type ChessToolUseCreateNestedManyWithoutTurnBlockInput = {
   create?: Prisma.XOR<Prisma.ChessToolUseCreateWithoutTurnBlockInput, Prisma.ChessToolUseUncheckedCreateWithoutTurnBlockInput> | Prisma.ChessToolUseCreateWithoutTurnBlockInput[] | Prisma.ChessToolUseUncheckedCreateWithoutTurnBlockInput[]
   connectOrCreate?: Prisma.ChessToolUseCreateOrConnectWithoutTurnBlockInput | Prisma.ChessToolUseCreateOrConnectWithoutTurnBlockInput[]
@@ -784,14 +711,12 @@ export type ChessToolUseCreateWithoutToolInput = {
   durationMs?: number
   createdAt?: Date | string
   updatedAt?: Date | string
-  attempt: Prisma.ChessTurnAttemptCreateNestedOneWithoutToolUsesInput
-  turnBlock?: Prisma.ChessTurnBlockCreateNestedOneWithoutToolUsesInput
+  turnBlock: Prisma.ChessTurnBlockCreateNestedOneWithoutToolUsesInput
 }
 
 export type ChessToolUseUncheckedCreateWithoutToolInput = {
   id?: string
-  attemptId: string
-  turnBlockId?: string | null
+  turnBlockId: string
   ordinal?: number
   side: $Enums.ChessToolUseIO
   toolCallId?: string | null
@@ -840,14 +765,12 @@ export type ChessToolUseUpdateWithoutToolInput = {
   durationMs?: Prisma.FloatFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  attempt?: Prisma.ChessTurnAttemptUpdateOneRequiredWithoutToolUsesNestedInput
-  turnBlock?: Prisma.ChessTurnBlockUpdateOneWithoutToolUsesNestedInput
+  turnBlock?: Prisma.ChessTurnBlockUpdateOneRequiredWithoutToolUsesNestedInput
 }
 
 export type ChessToolUseUncheckedUpdateWithoutToolInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  attemptId?: Prisma.StringFieldUpdateOperationsInput | string
-  turnBlockId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  turnBlockId?: Prisma.StringFieldUpdateOperationsInput | string
   ordinal?: Prisma.IntFieldUpdateOperationsInput | number
   side?: Prisma.EnumChessToolUseIOFieldUpdateOperationsInput | $Enums.ChessToolUseIO
   toolCallId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -862,95 +785,6 @@ export type ChessToolUseUncheckedUpdateWithoutToolInput = {
   durationMs?: Prisma.FloatFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-}
-
-export type ChessToolUseCreateWithoutAttemptInput = {
-  id?: string
-  ordinal?: number
-  side: $Enums.ChessToolUseIO
-  toolCallId?: string | null
-  name: string
-  caller?: $Enums.ChessToolCaller
-  callerToolCallId?: string | null
-  containerId?: string | null
-  status?: $Enums.ChessToolUseStatus
-  payload: string
-  errorCode?: string | null
-  errorMessage?: string | null
-  durationMs?: number
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  turnBlock?: Prisma.ChessTurnBlockCreateNestedOneWithoutToolUsesInput
-  tool?: Prisma.ChessToolCreateNestedOneWithoutToolUseInput
-}
-
-export type ChessToolUseUncheckedCreateWithoutAttemptInput = {
-  id?: string
-  turnBlockId?: string | null
-  ordinal?: number
-  side: $Enums.ChessToolUseIO
-  toolCallId?: string | null
-  name: string
-  caller?: $Enums.ChessToolCaller
-  callerToolCallId?: string | null
-  containerId?: string | null
-  status?: $Enums.ChessToolUseStatus
-  payload: string
-  errorCode?: string | null
-  errorMessage?: string | null
-  durationMs?: number
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  tool?: Prisma.ChessToolUncheckedCreateNestedOneWithoutToolUseInput
-}
-
-export type ChessToolUseCreateOrConnectWithoutAttemptInput = {
-  where: Prisma.ChessToolUseWhereUniqueInput
-  create: Prisma.XOR<Prisma.ChessToolUseCreateWithoutAttemptInput, Prisma.ChessToolUseUncheckedCreateWithoutAttemptInput>
-}
-
-export type ChessToolUseCreateManyAttemptInputEnvelope = {
-  data: Prisma.ChessToolUseCreateManyAttemptInput | Prisma.ChessToolUseCreateManyAttemptInput[]
-  skipDuplicates?: boolean
-}
-
-export type ChessToolUseUpsertWithWhereUniqueWithoutAttemptInput = {
-  where: Prisma.ChessToolUseWhereUniqueInput
-  update: Prisma.XOR<Prisma.ChessToolUseUpdateWithoutAttemptInput, Prisma.ChessToolUseUncheckedUpdateWithoutAttemptInput>
-  create: Prisma.XOR<Prisma.ChessToolUseCreateWithoutAttemptInput, Prisma.ChessToolUseUncheckedCreateWithoutAttemptInput>
-}
-
-export type ChessToolUseUpdateWithWhereUniqueWithoutAttemptInput = {
-  where: Prisma.ChessToolUseWhereUniqueInput
-  data: Prisma.XOR<Prisma.ChessToolUseUpdateWithoutAttemptInput, Prisma.ChessToolUseUncheckedUpdateWithoutAttemptInput>
-}
-
-export type ChessToolUseUpdateManyWithWhereWithoutAttemptInput = {
-  where: Prisma.ChessToolUseScalarWhereInput
-  data: Prisma.XOR<Prisma.ChessToolUseUpdateManyMutationInput, Prisma.ChessToolUseUncheckedUpdateManyWithoutAttemptInput>
-}
-
-export type ChessToolUseScalarWhereInput = {
-  AND?: Prisma.ChessToolUseScalarWhereInput | Prisma.ChessToolUseScalarWhereInput[]
-  OR?: Prisma.ChessToolUseScalarWhereInput[]
-  NOT?: Prisma.ChessToolUseScalarWhereInput | Prisma.ChessToolUseScalarWhereInput[]
-  id?: Prisma.StringFilter<"ChessToolUse"> | string
-  attemptId?: Prisma.StringFilter<"ChessToolUse"> | string
-  turnBlockId?: Prisma.StringNullableFilter<"ChessToolUse"> | string | null
-  ordinal?: Prisma.IntFilter<"ChessToolUse"> | number
-  side?: Prisma.EnumChessToolUseIOFilter<"ChessToolUse"> | $Enums.ChessToolUseIO
-  toolCallId?: Prisma.StringNullableFilter<"ChessToolUse"> | string | null
-  name?: Prisma.StringFilter<"ChessToolUse"> | string
-  caller?: Prisma.EnumChessToolCallerFilter<"ChessToolUse"> | $Enums.ChessToolCaller
-  callerToolCallId?: Prisma.StringNullableFilter<"ChessToolUse"> | string | null
-  containerId?: Prisma.StringNullableFilter<"ChessToolUse"> | string | null
-  status?: Prisma.EnumChessToolUseStatusFilter<"ChessToolUse"> | $Enums.ChessToolUseStatus
-  payload?: Prisma.StringFilter<"ChessToolUse"> | string
-  errorCode?: Prisma.StringNullableFilter<"ChessToolUse"> | string | null
-  errorMessage?: Prisma.StringNullableFilter<"ChessToolUse"> | string | null
-  durationMs?: Prisma.FloatFilter<"ChessToolUse"> | number
-  createdAt?: Prisma.DateTimeFilter<"ChessToolUse"> | Date | string
-  updatedAt?: Prisma.DateTimeFilter<"ChessToolUse"> | Date | string
 }
 
 export type ChessToolUseCreateWithoutTurnBlockInput = {
@@ -969,13 +803,11 @@ export type ChessToolUseCreateWithoutTurnBlockInput = {
   durationMs?: number
   createdAt?: Date | string
   updatedAt?: Date | string
-  attempt: Prisma.ChessTurnAttemptCreateNestedOneWithoutToolUsesInput
   tool?: Prisma.ChessToolCreateNestedOneWithoutToolUseInput
 }
 
 export type ChessToolUseUncheckedCreateWithoutTurnBlockInput = {
   id?: string
-  attemptId: string
   ordinal?: number
   side: $Enums.ChessToolUseIO
   toolCallId?: string | null
@@ -1019,87 +851,30 @@ export type ChessToolUseUpdateManyWithWhereWithoutTurnBlockInput = {
   data: Prisma.XOR<Prisma.ChessToolUseUpdateManyMutationInput, Prisma.ChessToolUseUncheckedUpdateManyWithoutTurnBlockInput>
 }
 
-export type ChessToolUseCreateManyAttemptInput = {
-  id?: string
-  turnBlockId?: string | null
-  ordinal?: number
-  side: $Enums.ChessToolUseIO
-  toolCallId?: string | null
-  name: string
-  caller?: $Enums.ChessToolCaller
-  callerToolCallId?: string | null
-  containerId?: string | null
-  status?: $Enums.ChessToolUseStatus
-  payload: string
-  errorCode?: string | null
-  errorMessage?: string | null
-  durationMs?: number
-  createdAt?: Date | string
-  updatedAt?: Date | string
-}
-
-export type ChessToolUseUpdateWithoutAttemptInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
-  side?: Prisma.EnumChessToolUseIOFieldUpdateOperationsInput | $Enums.ChessToolUseIO
-  toolCallId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  caller?: Prisma.EnumChessToolCallerFieldUpdateOperationsInput | $Enums.ChessToolCaller
-  callerToolCallId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  containerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumChessToolUseStatusFieldUpdateOperationsInput | $Enums.ChessToolUseStatus
-  payload?: Prisma.StringFieldUpdateOperationsInput | string
-  errorCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  errorMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  durationMs?: Prisma.FloatFieldUpdateOperationsInput | number
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  turnBlock?: Prisma.ChessTurnBlockUpdateOneWithoutToolUsesNestedInput
-  tool?: Prisma.ChessToolUpdateOneWithoutToolUseNestedInput
-}
-
-export type ChessToolUseUncheckedUpdateWithoutAttemptInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  turnBlockId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
-  side?: Prisma.EnumChessToolUseIOFieldUpdateOperationsInput | $Enums.ChessToolUseIO
-  toolCallId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  caller?: Prisma.EnumChessToolCallerFieldUpdateOperationsInput | $Enums.ChessToolCaller
-  callerToolCallId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  containerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumChessToolUseStatusFieldUpdateOperationsInput | $Enums.ChessToolUseStatus
-  payload?: Prisma.StringFieldUpdateOperationsInput | string
-  errorCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  errorMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  durationMs?: Prisma.FloatFieldUpdateOperationsInput | number
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  tool?: Prisma.ChessToolUncheckedUpdateOneWithoutToolUseNestedInput
-}
-
-export type ChessToolUseUncheckedUpdateManyWithoutAttemptInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  turnBlockId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  ordinal?: Prisma.IntFieldUpdateOperationsInput | number
-  side?: Prisma.EnumChessToolUseIOFieldUpdateOperationsInput | $Enums.ChessToolUseIO
-  toolCallId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  caller?: Prisma.EnumChessToolCallerFieldUpdateOperationsInput | $Enums.ChessToolCaller
-  callerToolCallId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  containerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumChessToolUseStatusFieldUpdateOperationsInput | $Enums.ChessToolUseStatus
-  payload?: Prisma.StringFieldUpdateOperationsInput | string
-  errorCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  errorMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  durationMs?: Prisma.FloatFieldUpdateOperationsInput | number
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+export type ChessToolUseScalarWhereInput = {
+  AND?: Prisma.ChessToolUseScalarWhereInput | Prisma.ChessToolUseScalarWhereInput[]
+  OR?: Prisma.ChessToolUseScalarWhereInput[]
+  NOT?: Prisma.ChessToolUseScalarWhereInput | Prisma.ChessToolUseScalarWhereInput[]
+  id?: Prisma.StringFilter<"ChessToolUse"> | string
+  turnBlockId?: Prisma.StringFilter<"ChessToolUse"> | string
+  ordinal?: Prisma.IntFilter<"ChessToolUse"> | number
+  side?: Prisma.EnumChessToolUseIOFilter<"ChessToolUse"> | $Enums.ChessToolUseIO
+  toolCallId?: Prisma.StringNullableFilter<"ChessToolUse"> | string | null
+  name?: Prisma.StringFilter<"ChessToolUse"> | string
+  caller?: Prisma.EnumChessToolCallerFilter<"ChessToolUse"> | $Enums.ChessToolCaller
+  callerToolCallId?: Prisma.StringNullableFilter<"ChessToolUse"> | string | null
+  containerId?: Prisma.StringNullableFilter<"ChessToolUse"> | string | null
+  status?: Prisma.EnumChessToolUseStatusFilter<"ChessToolUse"> | $Enums.ChessToolUseStatus
+  payload?: Prisma.StringFilter<"ChessToolUse"> | string
+  errorCode?: Prisma.StringNullableFilter<"ChessToolUse"> | string | null
+  errorMessage?: Prisma.StringNullableFilter<"ChessToolUse"> | string | null
+  durationMs?: Prisma.FloatFilter<"ChessToolUse"> | number
+  createdAt?: Prisma.DateTimeFilter<"ChessToolUse"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"ChessToolUse"> | Date | string
 }
 
 export type ChessToolUseCreateManyTurnBlockInput = {
   id?: string
-  attemptId: string
   ordinal?: number
   side: $Enums.ChessToolUseIO
   toolCallId?: string | null
@@ -1132,13 +907,11 @@ export type ChessToolUseUpdateWithoutTurnBlockInput = {
   durationMs?: Prisma.FloatFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  attempt?: Prisma.ChessTurnAttemptUpdateOneRequiredWithoutToolUsesNestedInput
   tool?: Prisma.ChessToolUpdateOneWithoutToolUseNestedInput
 }
 
 export type ChessToolUseUncheckedUpdateWithoutTurnBlockInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  attemptId?: Prisma.StringFieldUpdateOperationsInput | string
   ordinal?: Prisma.IntFieldUpdateOperationsInput | number
   side?: Prisma.EnumChessToolUseIOFieldUpdateOperationsInput | $Enums.ChessToolUseIO
   toolCallId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1158,7 +931,6 @@ export type ChessToolUseUncheckedUpdateWithoutTurnBlockInput = {
 
 export type ChessToolUseUncheckedUpdateManyWithoutTurnBlockInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  attemptId?: Prisma.StringFieldUpdateOperationsInput | string
   ordinal?: Prisma.IntFieldUpdateOperationsInput | number
   side?: Prisma.EnumChessToolUseIOFieldUpdateOperationsInput | $Enums.ChessToolUseIO
   toolCallId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1179,7 +951,6 @@ export type ChessToolUseUncheckedUpdateManyWithoutTurnBlockInput = {
 
 export type ChessToolUseSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  attemptId?: boolean
   turnBlockId?: boolean
   ordinal?: boolean
   side?: boolean
@@ -1195,14 +966,12 @@ export type ChessToolUseSelect<ExtArgs extends runtime.Types.Extensions.Internal
   durationMs?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  attempt?: boolean | Prisma.ChessTurnAttemptDefaultArgs<ExtArgs>
-  turnBlock?: boolean | Prisma.ChessToolUse$turnBlockArgs<ExtArgs>
+  turnBlock?: boolean | Prisma.ChessTurnBlockDefaultArgs<ExtArgs>
   tool?: boolean | Prisma.ChessToolUse$toolArgs<ExtArgs>
 }, ExtArgs["result"]["chessToolUse"]>
 
 export type ChessToolUseSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  attemptId?: boolean
   turnBlockId?: boolean
   ordinal?: boolean
   side?: boolean
@@ -1218,13 +987,11 @@ export type ChessToolUseSelectCreateManyAndReturn<ExtArgs extends runtime.Types.
   durationMs?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  attempt?: boolean | Prisma.ChessTurnAttemptDefaultArgs<ExtArgs>
-  turnBlock?: boolean | Prisma.ChessToolUse$turnBlockArgs<ExtArgs>
+  turnBlock?: boolean | Prisma.ChessTurnBlockDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["chessToolUse"]>
 
 export type ChessToolUseSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  attemptId?: boolean
   turnBlockId?: boolean
   ordinal?: boolean
   side?: boolean
@@ -1240,13 +1007,11 @@ export type ChessToolUseSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.
   durationMs?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  attempt?: boolean | Prisma.ChessTurnAttemptDefaultArgs<ExtArgs>
-  turnBlock?: boolean | Prisma.ChessToolUse$turnBlockArgs<ExtArgs>
+  turnBlock?: boolean | Prisma.ChessTurnBlockDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["chessToolUse"]>
 
 export type ChessToolUseSelectScalar = {
   id?: boolean
-  attemptId?: boolean
   turnBlockId?: boolean
   ordinal?: boolean
   side?: boolean
@@ -1264,43 +1029,37 @@ export type ChessToolUseSelectScalar = {
   updatedAt?: boolean
 }
 
-export type ChessToolUseOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "attemptId" | "turnBlockId" | "ordinal" | "side" | "toolCallId" | "name" | "caller" | "callerToolCallId" | "containerId" | "status" | "payload" | "errorCode" | "errorMessage" | "durationMs" | "createdAt" | "updatedAt", ExtArgs["result"]["chessToolUse"]>
+export type ChessToolUseOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "turnBlockId" | "ordinal" | "side" | "toolCallId" | "name" | "caller" | "callerToolCallId" | "containerId" | "status" | "payload" | "errorCode" | "errorMessage" | "durationMs" | "createdAt" | "updatedAt", ExtArgs["result"]["chessToolUse"]>
 export type ChessToolUseInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  attempt?: boolean | Prisma.ChessTurnAttemptDefaultArgs<ExtArgs>
-  turnBlock?: boolean | Prisma.ChessToolUse$turnBlockArgs<ExtArgs>
+  turnBlock?: boolean | Prisma.ChessTurnBlockDefaultArgs<ExtArgs>
   tool?: boolean | Prisma.ChessToolUse$toolArgs<ExtArgs>
 }
 export type ChessToolUseIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  attempt?: boolean | Prisma.ChessTurnAttemptDefaultArgs<ExtArgs>
-  turnBlock?: boolean | Prisma.ChessToolUse$turnBlockArgs<ExtArgs>
+  turnBlock?: boolean | Prisma.ChessTurnBlockDefaultArgs<ExtArgs>
 }
 export type ChessToolUseIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  attempt?: boolean | Prisma.ChessTurnAttemptDefaultArgs<ExtArgs>
-  turnBlock?: boolean | Prisma.ChessToolUse$turnBlockArgs<ExtArgs>
+  turnBlock?: boolean | Prisma.ChessTurnBlockDefaultArgs<ExtArgs>
 }
 
 export type $ChessToolUsePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "ChessToolUse"
   objects: {
-    attempt: Prisma.$ChessTurnAttemptPayload<ExtArgs>
-    turnBlock: Prisma.$ChessTurnBlockPayload<ExtArgs> | null
+    turnBlock: Prisma.$ChessTurnBlockPayload<ExtArgs>
     tool: Prisma.$ChessToolPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
-    attemptId: string
     /**
-     * The TOOL_USE block it hangs from. Null only for a user's click, which has no block.
+     * The TOOL_USE block it hangs from.
      */
-    turnBlockId: string | null
+    turnBlockId: string
     /**
      * Zero-based place among the uses of its block.
      */
     ordinal: number
     side: $Enums.ChessToolUseIO
     /**
-     * The provider's id for the call, shared by its INPUT and OUTPUT rows. One of each within an
-     * attempt; a retry is a new attempt.
+     * The provider's id for the call, shared by its INPUT and OUTPUT rows.
      */
     toolCallId: string | null
     /**
@@ -1312,6 +1071,9 @@ export type $ChessToolUsePayload<ExtArgs extends runtime.Types.Extensions.Intern
     containerId: string | null
     status: $Enums.ChessToolUseStatus
     payload: string
+    /**
+     * A refused submission: MALFORMED, ILLEGAL, GAME_OVER or MULTIPLE_ACTIONS.
+     */
     errorCode: string | null
     errorMessage: string | null
     durationMs: number
@@ -1711,8 +1473,7 @@ readonly fields: ChessToolUseFieldRefs;
  */
 export interface Prisma__ChessToolUseClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  attempt<T extends Prisma.ChessTurnAttemptDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ChessTurnAttemptDefaultArgs<ExtArgs>>): Prisma.Prisma__ChessTurnAttemptClient<runtime.Types.Result.GetResult<Prisma.$ChessTurnAttemptPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  turnBlock<T extends Prisma.ChessToolUse$turnBlockArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ChessToolUse$turnBlockArgs<ExtArgs>>): Prisma.Prisma__ChessTurnBlockClient<runtime.Types.Result.GetResult<Prisma.$ChessTurnBlockPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  turnBlock<T extends Prisma.ChessTurnBlockDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ChessTurnBlockDefaultArgs<ExtArgs>>): Prisma.Prisma__ChessTurnBlockClient<runtime.Types.Result.GetResult<Prisma.$ChessTurnBlockPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   tool<T extends Prisma.ChessToolUse$toolArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ChessToolUse$toolArgs<ExtArgs>>): Prisma.Prisma__ChessToolClient<runtime.Types.Result.GetResult<Prisma.$ChessToolPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -1744,7 +1505,6 @@ export interface Prisma__ChessToolUseClient<T, Null = never, ExtArgs extends run
  */
 export interface ChessToolUseFieldRefs {
   readonly id: Prisma.FieldRef<"ChessToolUse", 'String'>
-  readonly attemptId: Prisma.FieldRef<"ChessToolUse", 'String'>
   readonly turnBlockId: Prisma.FieldRef<"ChessToolUse", 'String'>
   readonly ordinal: Prisma.FieldRef<"ChessToolUse", 'Int'>
   readonly side: Prisma.FieldRef<"ChessToolUse", 'ChessToolUseIO'>
@@ -2167,25 +1927,6 @@ export type ChessToolUseDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.
    * Limit how many ChessToolUses to delete.
    */
   limit?: number
-}
-
-/**
- * ChessToolUse.turnBlock
- */
-export type ChessToolUse$turnBlockArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the ChessTurnBlock
-   */
-  select?: Prisma.ChessTurnBlockSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the ChessTurnBlock
-   */
-  omit?: Prisma.ChessTurnBlockOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.ChessTurnBlockInclude<ExtArgs> | null
-  where?: Prisma.ChessTurnBlockWhereInput
 }
 
 /**

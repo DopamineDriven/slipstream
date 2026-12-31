@@ -109,6 +109,7 @@ function Plane({
       onHoverStart={onHoverStart}
       onHoverEnd={onHoverEnd}>
       <div className="absolute inset-0">
+        {/* oxlint-disable-next-line */}
         <img
           src={images[index % images.length]}
           alt={`Plane ${index}`}
@@ -141,6 +142,7 @@ function Plane({
                   active={isHovered}
                   duration={stagger(0.05)}
                   chars={scrambleChars}
+                  // oxlint-disable-next-line
                   children={labelText}
                 />
               )}

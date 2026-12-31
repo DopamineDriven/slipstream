@@ -78,7 +78,7 @@ export class ResolverChatService extends ResolverTTSService {
     // Quick server-side guardrail: limit free-tier (fallback key) usage
     // Trust client-provided hasProviderConfigured to avoid extra lookups.
     if (event.hasProviderConfigured === false) {
-     await this.handleFreeMsgQuota(
+      await this.handleFreeMsgQuota(
         ws,
         userId,
         conversationIdInitial,
@@ -365,7 +365,7 @@ export class ResolverChatService extends ResolverTTSService {
         }
         case "anthropic": {
           const svc = this.providers.getRequiredInstance("anthropic");
-          await svc.handleAnthropicAiChatRequest({
+          await svc.routeAnthropic("CHAT", {
             ...commonProps,
             user_location
           });

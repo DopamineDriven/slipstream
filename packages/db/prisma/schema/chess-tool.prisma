@@ -3,6 +3,7 @@ enum ChessToolType {
   INSPECT_POSITION
   EXPLORE_LINE
   HINT
+  CLOCK
 }
 
 
@@ -26,7 +27,8 @@ model ChessTool {
   // EXPLORE_LINE
   /// The moves tried, in order, joined with `::`.
   lineUci        String?
-
+  /// CLOCK: the caller's time left when it asked.
+  clockMs Float?
   // HINT
   /// The depth asked for. Null when none was given and the player's hintDepth was used.
   requestedDepth Int?

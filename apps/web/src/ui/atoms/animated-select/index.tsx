@@ -5,7 +5,7 @@ import { useState } from "react";
 import { cn } from "@/lib/utils";
 import * as Select from "@radix-ui/react-select";
 import { motion } from "motion/react";
-import { ChevronDown as ChevronDownIcon } from "@slipstream/ui";
+import { ChevronDown } from "@d0paminedriven/icons";
 
 export interface AnimatedSelectItem<T extends string = string> {
   value: T;
@@ -72,7 +72,7 @@ export function AnimatedSelect<T extends string = string>({
               : null}
           </Select.Value>
           <Select.Icon>
-            <ChevronDownIcon />
+            <ChevronDown />
           </Select.Icon>
         </motion.button>
       </Select.Trigger>

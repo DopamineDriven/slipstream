@@ -1,6 +1,6 @@
 "use client";
 
-import { AICoalesce } from "@slipstream/ui";
+import { AICoalesce } from "@d0paminedriven/icons";;
 
 export function UnsupportedComponent() {
   return (

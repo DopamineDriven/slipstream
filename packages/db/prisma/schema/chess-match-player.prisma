@@ -29,7 +29,7 @@ model ChessMatchPlayer {
   engineConfig ChessEngineConfig?       @relation("ChessPlayerEngineConfig", fields: [engineConfigId], references: [id], onDelete: Restrict)
   turns        ChessTurn[]              @relation("ChessTurnToChessMatchPlayer")
   capabilities ChessPlayerCapabilities? @relation("ChessPlayerCapabilitiesToChessMatchPlayer")
-
+  clockMs Float?
   @@unique([matchId, color])
   @@index([userId, color, createdAt])
   @@index([provider, model, color, createdAt])

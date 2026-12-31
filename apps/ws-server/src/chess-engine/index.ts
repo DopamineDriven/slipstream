@@ -1,467 +1,29 @@
-import type { LoggerService } from "@/logger/index.ts";
 import type {
-  ChessEngineConfigSettings,
-  ChessTokenUsage,
-  ChessTurnBlockInput,
-  ChessTurnRoundInput,
-  ChessTurnWithPlayerRT,
-  CreateChessMatchRT
-} from "@/prisma/chess.ts";
+  ChessLiveMatch,
+  ChessLiveTurn,
+  ChessToolCallParams,
+  EndMatchParams,
+  PlayMoveParams,
+  SettleTurnParams,
+  StartModelMatchParams
+} from "@/chess-engine/types.ts";
+import type { LoggerService } from "@/logger/index.ts";
+import type { CreateChessMatchRT } from "@/prisma/chess.ts";
 import type { PrismaService } from "@/prisma/index.ts";
 import { ChessDown } from "@d0paminedriven/chessdown-stocked";
-import type {
-  Engine,
-  GameSnapshot,
-  Status
-} from "@d0paminedriven/chessdown-stocked";
-import type { Logger as PinoLogger } from "pino";
-import type { $Enums } from "@slipstream/db/node/generated/client";
+import type { Engine } from "@d0paminedriven/chessdown-stocked";
 import type { EnhancedRedisPubSub } from "@slipstream/redis-service";
-import type {
-  ChessPositionAnalysisSingleton,
-  ChessSeat,
-  Include,
-  Rm
-} from "@slipstream/types";
+import { ChessEngineWorkupService } from "./workup.ts";
 
-export interface ChessSeatCapabilities {
-  hint?: boolean;
-  hintDepth?: number;
-  hintMaxDepth?: number;
-  exploreLine?: boolean;
-}
-
-export interface ChessToolCallParams {
-  game: ChessDown;
-  turnId: string;
-  attemptId: string;
-  name: string;
-  payload: string;
-  toolCallId?: string | null;
-  caller?: $Enums.ChessToolCaller;
-  callerToolCallId?: string | null;
-  containerId?: string | null;
-  elapsedMs?: number;
-  signal?: AbortSignal;
-}
-
-export interface ChessSubmissionCall {
-  payload: string;
-  toolCallId?: string | null;
-  caller?: $Enums.ChessToolCaller;
-  callerToolCallId?: string | null;
-  containerId?: string | null;
-  elapsedMs?: number;
-}
-
-export interface ChessAttemptFailure {
-  outcome: Include<
-    $Enums.ChessAttemptOutcome,
-    "REFUSED" | "INTERRUPTED" | "CANCELLED"
-  >;
-  reason?: string;
-}
-
-export interface SettleAttemptParams {
-  game: ChessDown;
-  match: CreateChessMatchRT;
-  turnId: string;
-  attemptId: string;
-  submissions: ChessSubmissionCall[];
-  failure?: ChessAttemptFailure;
-  rounds: ChessTurnRoundInput[];
-  blocks: ChessTurnBlockInput[];
-  usage?: ChessTokenUsage;
-  elapsedMs: number;
-  turnElapsedMs?: number;
-  turnActiveMs?: number;
-  depth?: number;
-  signal?: AbortSignal;
-}
-
-export interface StartModelMatchParams {
-  matchId: string;
-  userId: string;
-  conversationId?: string | null;
-  white: ChessSeat<Lowercase<$Enums.Provider>>;
-  black: ChessSeat<Lowercase<$Enums.Provider>>;
-  whiteCapabilities?: ChessSeatCapabilities;
-  blackCapabilities?: ChessSeatCapabilities;
-  wordingVersion?: $Enums.ChessWordingVersion;
-  startId: number;
-  depth?: number;
-  signal?: AbortSignal;
-}
-
-export interface PlayMoveParams {
-  game: ChessDown;
-  match: CreateChessMatchRT;
-  turnId: string;
-  uci: string;
-  elapsedMs?: number;
-  activeMs?: number;
-  depth?: number;
-  signal?: AbortSignal;
-}
-
-export interface EndMatchParams {
-  game: ChessDown;
-  match: CreateChessMatchRT;
-  turnId?: string;
-}
-
-export class ChessEngineService {
-  private logger: PinoLogger;
-  // evaluation depth -> the ChessEngineConfig id of the evaluator at that depth
-  protected evaluatorConfigRegistry = new Map<number, string>();
+export class ChessEngineService extends ChessEngineWorkupService {
   constructor(
     logger: LoggerService,
-    protected prisma: PrismaService,
-    protected redis: EnhancedRedisPubSub,
-    private readonly engine: Engine
+     prisma: PrismaService,
+      redis: EnhancedRedisPubSub,
+      engine: Engine
   ) {
-    this.logger = logger
-      .getPinoInstance()
-      .child(
-        { pid: process.pid, node_version: process.version },
-        { msgPrefix: "[chess-engine] " }
-      );
-  }
+    super(logger,prisma, redis, engine)
 
-  private get evaluatorSettings() {
-    return {
-      engine: "STOCKFISH",
-      threads: 1,
-      hashMb: 16,
-      multiPv: 1,
-      uciChess960: true,
-      uciShowWdl: true,
-      syzygyEnabled: false,
-      skillLevel: null,
-      uciElo: null,
-      maxNodes: null,
-      moveTimeMs: null
-    } as const satisfies Rm<
-      ChessEngineConfigSettings,
-      "engineVersion" | "maxDepth"
-    >;
-  }
-
-  public isValidStartId(n: number) {
-    return Number.isInteger(n) && n >= 0 && n <= 959;
-  }
-
-  public resolveModelSeat(seat: ChessSeat<Lowercase<$Enums.Provider>>) {
-    const { provider, model, effortOrReasoning } = seat;
-    switch (provider) {
-      case "alibaba": {
-        if (!this.prisma.isQwenModel(model))
-          return { ok: false, reason: "wrong_provider", provider, model } as const;
-        const narrowed = { provider, model, effortOrReasoning };
-        return { ok: true, seat: narrowed satisfies ChessSeat<"alibaba"> } as const;
-      }
-      case "anthropic": {
-        if (!this.prisma.isAnthropicModel(model))
-          return { ok: false, reason: "wrong_provider", provider, model } as const;
-        const narrowed = { provider, model, effortOrReasoning };
-        return { ok: true, seat: narrowed satisfies ChessSeat<"anthropic"> } as const;
-      }
-      case "cohere": {
-        if (!this.prisma.isCohereModel(model))
-          return { ok: false, reason: "wrong_provider", provider, model } as const;
-        const narrowed = { provider, model, effortOrReasoning };
-        return { ok: true, seat: narrowed satisfies ChessSeat<"cohere"> } as const;
-      }
-      case "deepseek": {
-        if (!this.prisma.isDeepSeekModel(model))
-          return { ok: false, reason: "wrong_provider", provider, model } as const;
-        const narrowed = { provider, model, effortOrReasoning };
-        return { ok: true, seat: narrowed satisfies ChessSeat<"deepseek"> } as const;
-      }
-      case "gemini": {
-        if (!this.prisma.isGeminiModel(model))
-          return { ok: false, reason: "wrong_provider", provider, model } as const;
-        if (
-          this.prisma.isGeminiImgModel(model) ||
-          this.prisma.isGeminiVideoModel(model) ||
-          this.prisma.isGeminiLyriaModel(model)
-        )
-          return { ok: false, reason: "generation_only", provider, model } as const;
-        const narrowed = { provider, model, effortOrReasoning };
-        return { ok: true, seat: narrowed satisfies ChessSeat<"gemini"> } as const;
-      }
-      case "grok": {
-        if (!this.prisma.isGrokModel(model))
-          return { ok: false, reason: "wrong_provider", provider, model } as const;
-        if (
-          this.prisma.isGrokImgModel(model) ||
-          this.prisma.isGrokVideoModel(model)
-        )
-          return { ok: false, reason: "generation_only", provider, model } as const;
-        if (this.prisma.isGrokMultiAgentModel(model))
-          return {
-            ok: false,
-            reason: "no_function_tools",
-            provider,
-            model
-          } as const;
-        const narrowed = { provider, model, effortOrReasoning };
-        return { ok: true, seat: narrowed satisfies ChessSeat<"grok"> } as const;
-      }
-      case "meta": {
-        if (!this.prisma.isMetaModel(model))
-          return { ok: false, reason: "wrong_provider", provider, model } as const;
-        if (
-          this.prisma.isMetaImgModel(model) ||
-          this.prisma.filterForMetaVideoGenModel(model)
-        )
-          return { ok: false, reason: "generation_only", provider, model } as const;
-        const narrowed = { provider, model, effortOrReasoning };
-        return { ok: true, seat: narrowed satisfies ChessSeat<"meta"> } as const;
-      }
-      case "minimax": {
-        if (!this.prisma.isMinimaxModel(model))
-          return { ok: false, reason: "wrong_provider", provider, model } as const;
-        const narrowed = { provider, model, effortOrReasoning };
-        return { ok: true, seat: narrowed satisfies ChessSeat<"minimax"> } as const;
-      }
-      case "mistral": {
-        if (!this.prisma.isMistralModel(model))
-          return { ok: false, reason: "wrong_provider", provider, model } as const;
-        const narrowed = { provider, model, effortOrReasoning };
-        return { ok: true, seat: narrowed satisfies ChessSeat<"mistral"> } as const;
-      }
-      case "moonshotai": {
-        if (!this.prisma.isKimiModel(model))
-          return { ok: false, reason: "wrong_provider", provider, model } as const;
-        const narrowed = { provider, model, effortOrReasoning };
-        return { ok: true, seat: narrowed satisfies ChessSeat<"moonshotai"> } as const;
-      }
-      case "openai": {
-        if (!this.prisma.isOpenAIModel(model))
-          return { ok: false, reason: "wrong_provider", provider, model } as const;
-        if (this.prisma.isOpenAIImgModel(model))
-          return { ok: false, reason: "generation_only", provider, model } as const;
-        const narrowed = { provider, model, effortOrReasoning };
-        return { ok: true, seat: narrowed satisfies ChessSeat<"openai"> } as const;
-      }
-      case "sakana": {
-        if (!this.prisma.isSakanaModel(model))
-          return { ok: false, reason: "wrong_provider", provider, model } as const;
-        const narrowed = { provider, model, effortOrReasoning };
-        return { ok: true, seat: narrowed satisfies ChessSeat<"sakana"> } as const;
-      }
-      case "vercel": {
-        if (!this.prisma.isV0Model(model))
-          return { ok: false, reason: "wrong_provider", provider, model } as const;
-        const narrowed = { provider, model, effortOrReasoning };
-        return { ok: true, seat: narrowed satisfies ChessSeat<"vercel"> } as const;
-      }
-      case "zai": {
-        if (!this.prisma.isZaiModel(model))
-          return { ok: false, reason: "wrong_provider", provider, model } as const;
-        const narrowed = { provider, model, effortOrReasoning };
-        return { ok: true, seat: narrowed satisfies ChessSeat<"zai"> } as const;
-      }
-      default:
-        return {
-          ok: false,
-          reason: "unknown_provider",
-          provider: seat.provider,
-          model
-        } as const;
-    }
-  }
-
-  public isValidDepth(s: number) {
-    // prettier-ignore
-    return s ===1 || s===2 || s===3 || s===4 || s===5 || s===6 || s===7 || s===8 || s===9 || s===10 || s===11 || s===12 || s===13 || s===14 || s===15 || s===16 || s===17 || s===18 || s===19 || s===20;
-  }
-  public isValidSkillLevel(s: number) {
-    return this.isValidDepth(s) || s === 0;
-  }
-  public resolveDepth(n = 12) {
-    if (this.isValidDepth(n)) return n;
-    else if (!Number.isInteger(n)) {
-      const r = Math.round(n);
-      if (this.isValidDepth(r)) return r;
-      else if (r > 20) return 20 as const;
-      else if (r < 1) return 1 as const;
-      else return 12 as const;
-    } else if (n > 20) return 20 as const;
-    else if (n < 1) return 1 as const;
-    else return 12 as const;
-  }
-
-  public resolveElo(n?: number | null) {
-    if (!n) return;
-    const elo = Math.round(n);
-    if (elo > 3190) return 3190;
-    else if (elo >= 1320) return elo;
-    else return 1320;
-  }
-
-  public resolveSkillLevel(n?: number | null) {
-    if (typeof n === "undefined") return;
-    else if (n === null) return;
-    const rounded = Math.round(n);
-    if (this.isValidSkillLevel(rounded)) return rounded;
-    else if (rounded > 20) return 20;
-    else if (rounded < 0) return 0;
-    else return;
-  }
-
-  public async scorePosition(
-    game: ChessDown,
-    matchId: string,
-    engineConfigId: string,
-    ply?: number,
-    depth?: number,
-    elo?: number,
-    skillLevel?: number,
-    signal?: AbortSignal,
-    purpose: $Enums.ChessAnalysisPurpose = "EVALUATION"
-  ) {
-    const snapshot = game.snapshot();
-    const target = typeof ply === "undefined" ? snapshot.live.ply : ply;
-    const stored = await this.prisma.findChessPositionAnalysis(
-      matchId,
-      target,
-      purpose,
-      purpose === "EVALUATION" ? undefined : this.resolveDepth(depth)
-    );
-    if (stored !== null) {
-      if (target === snapshot.live.ply && snapshot.status.type !== "ongoing")
-        return {
-          ok: true,
-          over: true,
-          status: snapshot.status,
-          row: stored
-        } as const;
-      else return { ok: true, over: false, row: stored } as const;
-    }
-
-    const answered = await this.engine.ask(
-      game,
-      {
-        gameId: matchId,
-        ply: target,
-        limit: { depth: this.resolveDepth(depth) },
-        options: {
-          wdl: true,
-          elo: this.resolveElo(elo),
-          skillLevel: this.resolveSkillLevel(skillLevel)
-        }
-      },
-      s => s,
-      signal
-    );
-
-    if (typeof answered === "undefined")
-      return { ok: false, reason: "no_position" } as const;
-    else if (answered === null)
-      return { ok: false, reason: "no_position" } as const;
-
-    const { asked, answer } = answered;
-    if (answer.type === "cancelled")
-      return { ok: false, reason: "cancelled", asked } as const;
-    else if (answer.type === "failed") {
-      this.logger.warn(
-        { matchId, ply: asked.ply, failure: answer.failure },
-        answer.message
-      );
-      return {
-        ok: false,
-        reason: "failed",
-        asked,
-        failure: answer.failure,
-        message: answer.message
-      } as const;
-    } else if (answer.type === "over") {
-      const { status, evaluation } = answer;
-      const odds =
-        status.type === "draw"
-          ? { white: 0, draw: 1000, black: 0 }
-          : status.type === "checkmate"
-            ? status.winner === "white"
-              ? { white: 1000, draw: 0, black: 0 }
-              : { white: 0, draw: 0, black: 1000 }
-            : null;
-      const row = await this.prisma.createChessPositionAnalysis({
-        matchId,
-        engineConfigId,
-        ply: asked.ply,
-        fen: asked.fen,
-        purpose,
-        scoreCp: evaluation.type === "centipawns" ? evaluation.value : null,
-        scoreMate:
-          evaluation.type === "mate"
-            ? evaluation.winner === "white"
-              ? evaluation.moves
-              : -evaluation.moves
-            : null,
-        wdlWin: odds?.white ?? null,
-        wdlDraw: odds?.draw ?? null,
-        wdlLoss: odds?.black ?? null
-      });
-      return { ok: true, over: true, status, row } as const;
-    }
-
-    const a = answer.analysis;
-    const row = await this.prisma.createChessPositionAnalysis({
-      matchId,
-      engineConfigId,
-      ply: asked.ply,
-      fen: asked.fen,
-      purpose,
-      depth: a.depth,
-      selDepth: a.selectiveDepth,
-      nodes: a.nodes == null ? null : BigInt(a.nodes),
-      elapsedMs: a.elapsedMs,
-      scoreCp: a.evaluation?.type === "centipawns" ? a.evaluation.value : null,
-      scoreMate:
-        a.evaluation?.type === "mate"
-          ? a.evaluation.winner === "white"
-            ? a.evaluation.moves
-            : -a.evaluation.moves
-          : null,
-      wdlWin: a.odds?.white ?? null,
-      wdlDraw: a.odds?.draw ?? null,
-      wdlLoss: a.odds?.black ?? null,
-      bestMoveUci: a.best?.uci ?? null,
-      bestMoveSan: a.best?.san ?? null,
-      principalVarUci: a.lineUci.length > 0 ? a.lineUci.join("::") : null,
-      principalVarSan: a.line.length > 0 ? a.line.map(m => m.san).join("::") : null
-    });
-    return { ok: true, over: false, row } as const;
-  }
-
-  private async engineName() {
-    try {
-      const named = await this.engine.ready();
-      return { ok: true, name: named.name ?? "unknown" } as const;
-    } catch (err) {
-      this.logger.warn({ err }, "the engine did not answer its greeting");
-      return { ok: false } as const;
-    }
-  }
-
-  public async ensureEvaluatorConfig(depth?: number) {
-    const maxDepth = this.resolveDepth(depth);
-    const cached = this.evaluatorConfigRegistry.get(maxDepth);
-    if (typeof cached !== "undefined")
-      return { ok: true, engineConfigId: cached } as const;
-
-    const named = await this.engineName();
-    if (!named.ok) return { ok: false, reason: "engine_gone" } as const;
-
-    const { id } = await this.prisma.findOrCreateChessEngineConfig({
-      ...this.evaluatorSettings,
-      engineVersion: named.name,
-      maxDepth
-    });
-    this.evaluatorConfigRegistry.set(maxDepth, id);
-    return { ok: true, engineConfigId: id } as const;
   }
 
   public async startModelMatch({
@@ -472,13 +34,33 @@ export class ChessEngineService {
     black,
     whiteCapabilities,
     blackCapabilities,
-    wordingVersion,
+    wordingVersion = this.currentWording,
     startId,
-    depth,
-    signal
+    timeControl = "UNLIMITED",
+    depth = this.evaluationDepth
   }: StartModelMatchParams) {
     if (!this.isValidStartId(startId))
       return { ok: false, reason: "invalid_start", startId } as const;
+    if (!this.isValidDepth(depth))
+      return { ok: false, reason: "invalid_depth", depth } as const;
+    if (!this.isTimeControl(timeControl))
+      return {
+        ok: false,
+        reason: "invalid_time_control",
+        timeControl
+      } as const;
+    if (!this.hasLane(white.provider))
+      return {
+        ok: false,
+        reason: "no_lane",
+        provider: white.provider
+      } as const;
+    if (!this.hasLane(black.provider))
+      return {
+        ok: false,
+        reason: "no_lane",
+        provider: black.provider
+      } as const;
 
     const whiteSeat = this.resolveModelSeat(white);
     if (!whiteSeat.ok)
@@ -511,6 +93,8 @@ export class ChessEngineService {
 
     const game = ChessDown.start(startId);
     const snapshot = game.snapshot();
+    const control = this.timeControls[timeControl];
+    const baseMs = control === null ? null : control.baseMs;
     const queued = await this.prisma.createChessMatch({
       matchId,
       userId,
@@ -519,11 +103,15 @@ export class ChessEngineService {
       wordingVersion,
       startId,
       startFen: snapshot.startFen,
+      timeControl,
+      baseMs,
+      incrementMs: control === null ? null : control.incrementMs,
       white: {
         type: "MODEL",
         provider: this.prisma.providerToPrismaFormat(whiteSeat.seat.provider),
         model: whiteSeat.seat.model,
         effort: whiteSeat.seat.effortOrReasoning,
+        clockMs: baseMs,
         capabilities: { create: this.resolveCapabilities(whiteCapabilities) }
       },
       black: {
@@ -531,25 +119,21 @@ export class ChessEngineService {
         provider: this.prisma.providerToPrismaFormat(blackSeat.seat.provider),
         model: blackSeat.seat.model,
         effort: blackSeat.seat.effortOrReasoning,
+        clockMs: baseMs,
         capabilities: { create: this.resolveCapabilities(blackCapabilities) }
       }
     });
 
-    const evaluator = await this.ensureEvaluatorConfig(depth);
-    const evaluation = evaluator.ok
-      ? await this.scorePosition(
-          game,
-          queued.id,
-          evaluator.engineConfigId,
-          0,
-          depth,
-          undefined,
-          undefined,
-          signal
-        )
-      : evaluator;
-
     const match = await this.prisma.startChessMatch(queued.id);
+    this.matchRegistry.set(match.id, {
+      userId,
+      game,
+      match,
+      evaluationDepth: depth,
+      failures: 0
+    });
+    // the first position is searched alongside the first turn
+    const evaluation = this.beginEvaluation(game, match.id, 0, depth);
     return {
       ok: true,
       created: true,
@@ -560,38 +144,6 @@ export class ChessEngineService {
       black: blackSeat.seat,
       evaluation
     } as const;
-  }
-
-  public matchEnding(status: Status) {
-    if (status.type === "ongoing") return;
-    else if (status.type === "checkmate")
-      return {
-        ending: "CHECKMATE",
-        winner: status.winner === "white" ? "WHITE" : "BLACK"
-      } as const;
-    else if (status.reason === "stalemate")
-      return { ending: "STALEMATE", winner: null } as const;
-    else if (status.reason === "insufficientMaterial")
-      return { ending: "INSUFFICIENT_MATERIAL", winner: null } as const;
-    else if (status.reason === "fivefoldRepetition")
-      return { ending: "FIVEFOLD_REPETITION", winner: null } as const;
-    else return { ending: "SEVENTY_FIVE_MOVES", winner: null } as const;
-  }
-
-  private pgnTags(match: CreateChessMatchRT) {
-    const white = match.players.find(p => p.color === "WHITE");
-    const black = match.players.find(p => p.color === "BLACK");
-    return [
-      { name: "White", value: white?.model ?? white?.type ?? "?" },
-      { name: "Black", value: black?.model ?? black?.type ?? "?" },
-      {
-        name: "Date",
-        value: (match.startedAt ?? match.createdAt)
-          .toISOString()
-          .slice(0, 10)
-          .replaceAll("-", ".")
-      }
-    ];
   }
 
   public async beginTurn(game: ChessDown, match: CreateChessMatchRT) {
@@ -628,7 +180,11 @@ export class ChessEngineService {
   }: PlayMoveParams) {
     const played = game.play(uci);
     if (played.type === "rejected")
-      return { ok: false, reason: "rejected", rejection: played.reason } as const;
+      return {
+        ok: false,
+        reason: "rejected",
+        rejection: played.reason
+      } as const;
 
     const { snapshot } = played;
     const move = snapshot.live.lastMove;
@@ -712,16 +268,6 @@ export class ChessEngineService {
     return { ok: true, match: finished } as const;
   }
 
-  public rebuildGame(startId: number, moves: readonly string[]) {
-    const game = ChessDown.start(startId);
-    for (const uci of moves) {
-      const played = game.play(uci);
-      if (played.type === "rejected")
-        return { ok: false, uci, rejection: played.reason } as const;
-    }
-    return { ok: true, game, snapshot: game.snapshot() } as const;
-  }
-
   public async reviewMatch(matchId: string, userId: string) {
     const match = await this.prisma.findChessMatchReview(matchId, userId);
     if (match === null) return { ok: false, reason: "not_found" } as const;
@@ -746,373 +292,304 @@ export class ChessEngineService {
     } as const;
   }
 
-  private piecePoints(piece: string) {
-    switch (piece) {
-      case "p":
-        return 1;
-      case "n":
-      case "b":
-        return 3;
-      case "r":
-        return 5;
-      case "q":
-        return 9;
-      default:
-        return 0;
+  /**
+   * the live board of a match its owner asks about: from the registry, or after a restart rebuilt once from the
+   * stored moves. A match that has ended is not held
+   */
+  public async liveMatch(matchId: string, userId: string) {
+    const held = this.matchRegistry.get(matchId);
+    if (typeof held !== "undefined") {
+      if (held.userId !== userId)
+        return { ok: false, reason: "not_owner" } as const;
+      return { ok: true, live: held } as const;
     }
+
+    const found = await this.reviewMatch(matchId, userId);
+    if (!found.ok) return { ok: false, reason: found.reason } as const;
+    const match = await this.prisma.findChessMatch(matchId);
+    if (match === null) return { ok: false, reason: "not_found" } as const;
+    if (match.status === "FINISHED" || match.status === "STOPPED")
+      return { ok: false, reason: "already_ended" } as const;
+
+    // another request may have rebuilt it while this one waited on the rows
+    const raced = this.matchRegistry.get(matchId);
+    if (typeof raced !== "undefined") return { ok: true, live: raced } as const;
+    // after a restart: the depth the match was started at is the depth its first position was searched to
+    const first = found.match.analyses?.find(a => a.ply === 0);
+    const live: ChessLiveMatch = {
+      userId,
+      game: found.game,
+      match,
+      evaluationDepth: this.resolveDepth(
+        first?.depth ?? this.evaluationDepth
+      ),
+      failures: 0
+    };
+    this.matchRegistry.set(matchId, live);
+    return { ok: true, live } as const;
   }
 
-  public materialBalance(fen: string) {
-    let balance = 0;
-    for (const c of fen) {
-      if (c === " ") break;
-      const lower = c.toLowerCase();
-      balance += this.piecePoints(lower) * (c === lower ? -1 : 1);
+  /**
+   * C→S asks for the turn at `ply`. Claimed under its key before any await, so of two tabs one plays it. Returns
+   * a provider chess method's params, less the socket, the model and this service, which the resolver adds
+   */
+  public async prepareTurn(matchId: string, ply: number, userId: string) {
+    const found = await this.liveMatch(matchId, userId);
+    if (!found.ok) return found;
+    const { live } = found;
+    if (live.match.status !== "IN_PROGRESS")
+      return { ok: false, reason: "not_playing" } as const;
+    const snapshot = live.game.snapshot();
+    // a request for a position the board has left
+    if (snapshot.live.ply !== ply || snapshot.status.type !== "ongoing")
+      return { ok: false, reason: "stale" } as const;
+
+    const key = this.turnKey(userId, matchId, ply);
+    if (this.turnRegistry.has(key))
+      return { ok: false, reason: "turn_running" } as const;
+    const moverColor = snapshot.live.turn === "white" ? "WHITE" : "BLACK";
+    const mover = live.match.players.find(p => p.color === moverColor);
+    const clockMs =
+      typeof mover === "undefined" || mover.clockMs === null
+        ? undefined
+        : mover.clockMs;
+    const running: ChessLiveTurn = {
+      controller: new AbortController(),
+      startedAt: performance.now(),
+      claimedAt: Date.now(),
+      pausing: false,
+      stopping: false,
+      clockMs,
+      // whole ms only: AbortSignal.timeout throws on a fraction
+      deadline:
+        typeof clockMs === "undefined"
+          ? undefined
+          : AbortSignal.timeout(Math.ceil(clockMs))
+    };
+    this.turnRegistry.set(key, running);
+
+    const begun = await this.beginTurn(live.game, live.match);
+    if (!begun.ok) {
+      this.turnRegistry.delete(key);
+      return { ok: false, reason: "no_player", color: begun.color } as const;
     }
-    return balance;
-  }
+    const { turn } = begun;
+    const player = live.match.players.find(p => p.id === turn.playerId);
+    const lane =
+      typeof player === "undefined"
+        ? undefined
+        : this.seatLane(player.provider, player.model);
+    if (typeof player === "undefined" || typeof lane === "undefined") {
+      this.turnRegistry.delete(key);
+      return { ok: false, reason: "no_lane", turnId: turn.id } as const;
+    }
 
-  public relativeAdvantage(
-    fen: string,
-    row?: ChessPositionAnalysisSingleton<true>
-  ) {
-    const balance = this.materialBalance(fen);
-    const material =
-      balance > 0
-        ? `White +${balance}`
-        : balance < 0
-          ? `Black +${-balance}`
-          : "material even";
-
-    if (typeof row === "undefined")
-      return { evaluated: false, balance, text: `${material}.` } as const;
-
-    const { scoreCp, scoreMate, depth } = row;
-    const advantage = scoreCp === null ? null : Math.round(scoreCp) / 100;
-    const ahead =
-      scoreMate !== null && scoreMate !== 0
-        ? scoreMate > 0
-          ? "white"
-          : "black"
-        : scoreMate === 0
-          ? row.wdlWin === 1000
-            ? "white"
-            : row.wdlLoss === 1000
-              ? "black"
-              : "even"
-          : advantage === null || advantage === 0
-            ? "even"
-            : advantage > 0
-              ? "white"
-              : "black";
-    const score =
-      scoreMate !== null && scoreMate !== 0
-        ? `${scoreMate > 0 ? "White" : "Black"} mates in ${Math.abs(scoreMate)},`
-        : scoreMate === 0
-          ? "checkmate,"
-          : `${advantage !== null && advantage > 0 ? "+" : ""}${(advantage ?? 0).toFixed(2)}`;
-    const searched = depth === null ? "" : ` depth ${depth}`;
-    const verdict =
-      ahead === "white"
-        ? "White is winning."
-        : ahead === "black"
-          ? "Black is winning."
-          : "The position is even.";
-
-    return {
-      evaluated: true,
-      scoreCp,
-      advantage,
-      scoreMate,
-      depth,
-      ahead,
-      balance,
-      text: `${score}${searched}, ${material}. ${verdict}`
-    } as const;
-  }
-
-  public resolveCapabilities(capabilities?: ChessSeatCapabilities) {
-    const hint = capabilities?.hint === true;
-    const hintMaxDepth =
-      typeof capabilities?.hintMaxDepth === "undefined"
-        ? 20
-        : this.resolveDepth(capabilities.hintMaxDepth);
-    const hintDepth = Math.min(
-      this.resolveDepth(capabilities?.hintDepth),
-      hintMaxDepth
+    const { apiKey } = await this.prisma.handleApiKeyLookup(
+      lane.provider,
+      userId
     );
-    return {
-      exploreLine: capabilities?.exploreLine === true,
-      hint,
-      hintDepth: hint ? hintDepth : null,
-      hintMaxDepth: hint ? hintMaxDepth : null
-    } as const;
-  }
-
-  private parseToolArgs(payload: string) {
-    try {
-      const parsed = JSON.parse<unknown>(payload);
-      return typeof parsed === "object" && parsed !== null ? parsed : {};
-    } catch {
-      return {};
+    if (apiKey === null) {
+      this.turnRegistry.delete(key);
+      return {
+        ok: false,
+        reason: "no_key",
+        provider: lane.provider,
+        turnId: turn.id
+      } as const;
     }
-  }
 
-  private async refuseTool(
-    call: ChessToolCallParams,
-    type: $Enums.ChessToolType,
-    message: string,
-    elapsedMs: number,
-    started: number,
-    requestedDepth?: number,
-    ply?: number
-  ) {
-    const output = JSON.stringify({ error: message });
-    await this.prisma.recordChessTool({
-      attemptId: call.attemptId,
-      turnId: call.turnId,
-      type,
-      name: call.name,
-      toolCallId: call.toolCallId,
-      caller: call.caller,
-      callerToolCallId: call.callerToolCallId,
-      containerId: call.containerId,
-      input: call.payload,
-      output,
-      status: "FAILED",
-      errorMessage: message,
-      durationMs: performance.now() - started,
-      elapsedMs,
-      requestedDepth,
-      ply
-    });
-    return { ok: false, reason: "refused", type, message, output } as const;
-  }
-
-  private async runHint(
-    call: ChessToolCallParams,
-    turn: NonNullable<ChessTurnWithPlayerRT>,
-    snapshot: GameSnapshot,
-    args: object,
-    elapsedMs: number,
-    started: number
-  ) {
-    const requested =
-      "depth" in args &&
-      typeof args.depth === "number" &&
-      !Number.isNaN(args.depth)
-        ? this.resolveDepth(args.depth)
-        : undefined;
-    const capabilities = turn.player.capabilities;
-    if (capabilities === null || !capabilities.hint)
-      return await this.refuseTool(
-        call,
-        "HINT",
-        "hints are not offered to this player",
-        elapsedMs,
-        started,
-        requested
-      );
-    const asked =
-      "ply" in args && typeof args.ply === "number" ? args.ply : undefined;
-    if (
-      typeof asked !== "undefined" &&
-      (!Number.isInteger(asked) || asked < 0)
-    )
-      return await this.refuseTool(
-        call,
-        "HINT",
-        "ply must be a whole number, 0 or more",
-        elapsedMs,
-        started,
-        requested
-      );
-    const target = asked ?? turn.ply;
-    if (call.game.inspect(target) === null)
-      return await this.refuseTool(
-        call,
-        "HINT",
-        `the game has no position after ${target} moves`,
-        elapsedMs,
-        started,
-        requested,
-        target
-      );
-    // a hint counts toward the turn only while that turn is still to be played
-    const current =
-      turn.settledAt === null &&
-      target === turn.ply &&
-      target === snapshot.live.ply;
-
-    const served = this.resolveDepth(
-      Math.min(
-        requested ?? capabilities.hintDepth ?? 12,
-        capabilities.hintMaxDepth ?? 20
-      )
+    // a retry stays inside the same turn, numbered on from what it holds
+    const { blockOffset, roundOffset } = await this.prisma.findChessTurnOffsets(
+      turn.id
     );
-    const evaluator = await this.ensureEvaluatorConfig();
-    const evaluation = evaluator.ok
-      ? await this.scorePosition(
-          call.game,
-          turn.matchId,
-          evaluator.engineConfigId,
-          target,
-          undefined,
-          undefined,
-          undefined,
-          call.signal
-        )
-      : evaluator;
-    const cached = evaluation.ok && evaluation.row.depth === served;
-    const config = cached ? evaluator : await this.ensureEvaluatorConfig(served);
-    const shown =
-      cached || !config.ok
-        ? evaluation
-        : await this.scorePosition(
-            call.game,
-            turn.matchId,
-            config.engineConfigId,
-            target,
-            served,
-            undefined,
-            undefined,
-            call.signal,
-            "HINT"
-          );
-    if (!shown.ok)
-      return await this.refuseTool(
-        call,
-        "HINT",
-        "the engine has no analysis of this position",
-        elapsedMs,
-        started,
-        requested,
-        target
-      );
+    // timed: how long this seat's own last move took, two plies back
+    const lastOwn =
+      typeof clockMs === "undefined" || ply < 2
+        ? null
+        : await this.prisma.findChessTurn(matchId, ply - 2);
 
-    const { row } = shown;
-    const output = JSON.stringify({
-      ply: target,
-      move: row.bestMoveUci,
-      san: row.bestMoveSan,
-      line:
-        row.principalVarSan === null
-          ? []
-          : row.principalVarSan.split("::").slice(1),
-      depth: row.depth
-    });
-    const recorded = await this.prisma.recordChessTool({
-      attemptId: call.attemptId,
-      turnId: call.turnId,
-      type: "HINT",
-      name: call.name,
-      toolCallId: call.toolCallId,
-      caller: call.caller,
-      callerToolCallId: call.callerToolCallId,
-      containerId: call.containerId,
-      input: call.payload,
-      output,
-      status: "COMPLETED",
-      durationMs: performance.now() - started,
-      elapsedMs,
-      ply: target,
-      requestedDepth: requested,
-      analysisId: row.id,
-      hint: current
-        ? {
-            hintElapsedMs: elapsedMs,
-            hintUci: row.bestMoveUci,
-            hintSan: row.bestMoveSan,
-            hintDepth: row.depth,
-            hintAnalysisId: row.id
-          }
-        : undefined
-    });
     return {
       ok: true,
-      type: "HINT",
-      current,
-      first: recorded.firstHint,
-      analysis: row,
-      output
+      lane,
+      params: {
+        game: live.game,
+        userId,
+        matchId,
+        turnId: turn.id,
+        ply: turn.ply,
+        color: turn.color,
+        blockOffset,
+        roundOffset,
+        effortOrReasoning:
+          player.effort === "high" ||
+          player.effort === "xhigh" ||
+          player.effort === "max"
+            ? player.effort
+            : undefined,
+        apiKey,
+        system: this.systemText(
+          snapshot.live.turn,
+          typeof clockMs !== "undefined"
+        ),
+        turnText: this.turnText(
+          this.turnContext(
+            snapshot,
+            this.turnClock(
+              live.match,
+              moverColor,
+              Math.floor(ply / 2),
+              lastOwn?.activeMs ?? undefined
+            )
+          ),
+          live.retryReason
+        ),
+        hint: player.capabilities?.hint === true,
+        timed: typeof clockMs !== "undefined",
+        // a stop or the clock running out: either ends the provider's call
+        signal:
+          typeof running.deadline === "undefined"
+            ? running.controller.signal
+            : AbortSignal.any([running.controller.signal, running.deadline])
+      }
     } as const;
   }
 
-  private async runInspect(
-    call: ChessToolCallParams,
-    turn: NonNullable<ChessTurnWithPlayerRT>,
-    args: object,
-    elapsedMs: number,
-    started: number
-  ) {
-    const ply =
-      "ply" in args &&
-      typeof args.ply === "number" &&
-      Number.isInteger(args.ply) &&
-      args.ply >= 0
-        ? args.ply
-        : undefined;
-    if (typeof ply === "undefined")
-      return await this.refuseTool(
-        call,
-        "INSPECT_POSITION",
-        "ply must be a whole number, 0 or more",
-        elapsedMs,
-        started
-      );
+  /** gives a claimed turn back unsettled: it threw before it could settle itself */
+  public releaseTurn(userId: string, matchId: string, ply: number) {
+    this.turnRegistry.delete(this.turnKey(userId, matchId, ply));
+  }
 
-    const view = call.game.inspect(ply);
-    if (view === null)
-      return await this.refuseTool(
-        call,
-        "INSPECT_POSITION",
-        `the game has no position after ${ply} moves`,
-        elapsedMs,
-        started,
-        undefined,
-        ply
-      );
+  /** pauses a match that cannot go on; the caller sends the S→C frame */
+  public async interruptMatch(matchId: string) {
+    const paused = await this.prisma.pauseChessMatch(matchId, "ERROR");
+    const live = this.matchRegistry.get(matchId);
+    if (typeof live !== "undefined") live.match = paused;
+    return paused;
+  }
 
-    const stored = await this.prisma.findChessPositionAnalysis(
-      turn.matchId,
-      ply,
-      "EVALUATION"
+  /**
+   * the owner's pause. A turn in flight is not interrupted: the pause is marked on it and takes effect when it
+   * settles. With none in flight the match pauses now
+   */
+  public async pauseMatch(matchId: string, userId: string) {
+    const found = await this.liveMatch(matchId, userId);
+    if (!found.ok) return found;
+    const { live } = found;
+    if (live.match.status !== "IN_PROGRESS")
+      return { ok: false, reason: "not_running" } as const;
+
+    const running = this.turnRegistry.get(
+      this.turnKey(userId, matchId, live.game.snapshot().live.ply)
     );
-    const output = JSON.stringify({
-      ply: view.ply,
-      fen: view.fen,
-      turn: view.turn,
-      check: view.check,
-      last_move:
-        view.lastMove === null
-          ? null
-          : { uci: view.lastMove.uci, san: view.lastMove.san },
-      repetitions: view.repetitions,
-      advantage: this.relativeAdvantage(view.fen, stored ?? undefined).text
+    if (typeof running !== "undefined") {
+      running.pausing = true;
+      return { ok: true, pending: true } as const;
+    }
+    live.match = await this.prisma.pauseChessMatch(matchId, "USER_DRIVEN");
+    return { ok: true, pending: false, match: live.match } as const;
+  }
+
+  /**
+   * a paused match plays on. A pause that has not taken effect yet is simply withdrawn, and the turn in flight
+   * carries on as if it had never been asked for
+   */
+  public async resumeMatch(matchId: string, userId: string) {
+    const found = await this.liveMatch(matchId, userId);
+    if (!found.ok) return found;
+    const { live } = found;
+    const snapshot = live.game.snapshot();
+
+    const running = this.turnRegistry.get(
+      this.turnKey(userId, matchId, snapshot.live.ply)
+    );
+    if (typeof running !== "undefined") {
+      if (!running.pausing)
+        return { ok: false, reason: "already_running" } as const;
+      running.pausing = false;
+      return { ok: true, withdrawn: true, snapshot } as const;
+    }
+    if (live.match.status !== "PAUSED")
+      return { ok: false, reason: "not_paused" } as const;
+
+    live.match = await this.prisma.resumeChessMatch(matchId);
+    // a match the server paused after two failed tries starts its count again
+    live.failures = 0;
+    return {
+      ok: true,
+      withdrawn: false,
+      snapshot,
+      clocks: this.matchClocks(live.match)
+    } as const;
+  }
+
+  /**
+   * stops a match for good. A turn in flight is aborted and says the match has stopped when it settles; with none
+   * in flight the match stops where it stands
+   */
+  public async cancelMatch(matchId: string, userId: string) {
+    const found = await this.liveMatch(matchId, userId);
+    if (!found.ok) return found;
+    const { live } = found;
+    const { ply } = live.game.snapshot().live;
+
+    const running = this.turnRegistry.get(this.turnKey(userId, matchId, ply));
+    if (typeof running !== "undefined") {
+      running.stopping = true;
+      running.controller.abort();
+      return { ok: true, running: true } as const;
+    }
+
+    const open = await this.prisma.findChessTurn(matchId, ply);
+    const stopped = await this.stop({
+      game: live.game,
+      match: live.match,
+      turnId: open?.id
     });
-    await this.prisma.recordChessTool({
-      attemptId: call.attemptId,
-      turnId: call.turnId,
-      type: "INSPECT_POSITION",
-      name: call.name,
-      toolCallId: call.toolCallId,
-      caller: call.caller,
-      callerToolCallId: call.callerToolCallId,
-      containerId: call.containerId,
-      input: call.payload,
-      output,
-      status: "COMPLETED",
-      durationMs: performance.now() - started,
-      elapsedMs,
-      ply
-    });
-    return { ok: true, type: "INSPECT_POSITION", output } as const;
+    this.matchRegistry.delete(matchId);
+    return { ok: true, running: false, match: stopped.match } as const;
+  }
+
+  /**
+   * the match as stored, with the board it stands on. With no id, the owner's most recent match that has not
+   * ended. Nothing is changed by asking
+   */
+  public async rehydrate(userId: string, matchId?: string) {
+    const id =
+      matchId ?? (await this.prisma.findUnfinishedChessMatchId(userId));
+    if (id === null) return { hasRecent: false } as const;
+    const found = await this.reviewMatch(id, userId);
+    if (!found.ok) return { hasRecent: false } as const;
+
+    const running = this.turnRegistry.get(
+      this.turnKey(userId, id, found.snapshot.live.ply)
+    );
+    return {
+      hasRecent: true,
+      data: {
+        match: found.match,
+        snapshot: found.snapshot,
+        // rehydrate between Pause and the pause taking effect
+        pausePending: running?.pausing === true,
+        turnClaimedAt: running?.claimedAt
+      },
+      // playing, with no turn in flight: the match is waiting to be asked for its next turn
+      waiting:
+        found.match.status === "IN_PROGRESS" &&
+        found.snapshot.status.type === "ongoing" &&
+        typeof running === "undefined"
+    } as const;
   }
 
   public async runTool(call: ChessToolCallParams) {
     const started = performance.now();
     const turn = await this.prisma.findChessTurnWithPlayer(call.turnId);
-    if (turn === null) return { ok: false, reason: "no_turn" } as const;
+    // every result carries `output`, the text handed back to the model
+    if (turn === null)
+      return {
+        ok: false,
+        reason: "no_turn",
+        output: JSON.stringify({ error: `${call.name}: no_turn` })
+      } as const;
 
     const args = this.parseToolArgs(call.payload);
     const elapsedMs =
@@ -1129,35 +606,79 @@ export class ChessEngineService {
         );
       case "chess_inspect_position":
         return await this.runInspect(call, turn, args, elapsedMs, started);
-      default:
-        return { ok: false, reason: "unknown_tool", name: call.name } as const;
+      case "chess_check_clock":
+        return await this.runClock(call, turn, elapsedMs, started);
+      default: {
+        // not one of chess's tools: kept as a use with no typed row
+        const message = `${call.name}: unknown_tool`;
+        const output = JSON.stringify({ error: message });
+        const recorded = await this.prisma.recordChessTool({
+          turnId: call.turnId,
+          ordinal: call.ordinal,
+          round: call.round,
+          startedAt: call.startedAt,
+          name: call.name,
+          toolCallId: call.toolCallId,
+          caller: call.caller,
+          callerToolCallId: call.callerToolCallId,
+          containerId: call.containerId,
+          input: call.payload,
+          output,
+          status: "FAILED",
+          errorCode: "UNKNOWN_TOOL",
+          errorMessage: message,
+          durationMs: performance.now() - started
+        });
+        return {
+          ok: false,
+          reason: "unknown_tool",
+          name: call.name,
+          output,
+          toolUses: recorded.toolUses
+        } as const;
+      }
     }
   }
 
-  private submittedMove(payload: string) {
-    const args = this.parseToolArgs(payload);
-    return "move" in args && typeof args.move === "string"
-      ? args.move.trim()
-      : undefined;
-  }
-
-  public async settleAttempt({
-    game,
-    match,
+  /**
+   * the end of a turn, called by the provider's chess method. Plays the one submitted move, writes the turn's rows
+   * and decides what comes next; the provider's method sends the S→C frames
+   */
+  public async settleTurn({
+    userId,
+    matchId,
     turnId,
-    attemptId,
+    ply,
+    ownerPresent,
     submissions,
-    failure,
+    failure: proposed,
     rounds,
     blocks,
-    usage,
-    elapsedMs,
-    turnElapsedMs,
-    turnActiveMs,
-    depth,
-    signal
-  }: SettleAttemptParams) {
+    toolUses,
+    depth
+  }: SettleTurnParams) {
+    const key = this.turnKey(userId, matchId, ply);
+    const live = this.matchRegistry.get(matchId);
+    const running = this.turnRegistry.get(key);
+    if (typeof live === "undefined" || typeof running === "undefined")
+      return { ok: false, reason: "not_running" } as const;
+    const { game, match } = live;
+    const turnElapsedMs = performance.now() - running.startedAt;
+    const turnActiveMs = turnElapsedMs;
+    // the flag falls on the server's own measure of the turn; the deadline only ends the provider's call
+    const timedOut =
+      !running.stopping &&
+      typeof running.clockMs !== "undefined" &&
+      (running.deadline?.aborted === true || turnElapsedMs >= running.clockMs);
+    // a stop takes away the right to commit: what arrived late is not played. So does a fallen flag
+    const failure = running.stopping
+      ? ({ ending: "CANCELLED", reason: "the match was stopped" } as const)
+      : timedOut
+        ? ({ ending: "TIMED_OUT", reason: "the clock ran out" } as const)
+        : proposed;
+
     const moves = submissions.map(s => this.submittedMove(s.payload));
+
     const only =
       typeof failure === "undefined" && submissions.length === 1
         ? moves[0]
@@ -1171,43 +692,18 @@ export class ChessEngineService {
       played?.type === "played" ? played.snapshot : game.snapshot();
     const move = played?.type === "played" ? snapshot.live.lastMove : null;
 
-    const outcome =
-      typeof failure !== "undefined"
-        ? failure.outcome
-        : submissions.length === 0
-          ? "NO_ACTION"
-          : submissions.length > 1
-            ? "MULTIPLE_ACTIONS"
-            : resigning
-              ? "RESIGN"
-              : move !== null
-                ? "MOVE"
-                : "REJECTED";
-    const rejection =
-      outcome !== "REJECTED"
-        ? undefined
-        : played?.type !== "rejected" || played.reason === "malformed"
-          ? "MALFORMED"
-          : played.reason === "illegal"
-            ? "ILLEGAL"
-            : "GAME_OVER";
-    const reason =
-      outcome === "NO_ACTION"
-        ? "No chess_submit_action call was made."
-        : outcome === "MULTIPLE_ACTIONS"
-          ? `chess_submit_action was called ${submissions.length} times. Call it once.`
-          : outcome !== "REJECTED"
-            ? failure?.reason
-            : typeof only === "undefined"
-              ? "The chess_submit_action call had no move."
-              : rejection === "ILLEGAL"
-                ? `${only} is not a legal move in this position.`
-                : rejection === "GAME_OVER"
-                  ? "The game is already over."
-                  : `${only} is not written as a UCI move.`;
+    const { outcome, reason, rejection, ending, winner } =
+      this.settleOutcomeRejectionReasonEndingWinner(
+        submissions,
+        resigning,
+        failure,
+        move,
+        played,
+        only,
+        snapshot,
+        resigner
+      );
 
-    const ending = move === null ? undefined : this.matchEnding(snapshot.status);
-    const winner = resigner === "white" ? "BLACK" : "WHITE";
     const finish = resigning
       ? ({
           status: "FINISHED",
@@ -1218,14 +714,39 @@ export class ChessEngineService {
             { name: "Result", value: winner === "WHITE" ? "1-0" : "0-1" }
           ])
         } as const)
-      : typeof ending === "undefined"
-        ? undefined
-        : ({
+      : outcome === "TIMED_OUT"
+        ? ({
             status: "FINISHED",
-            ending: ending.ending,
-            winner: ending.winner,
-            pgn: game.pgn(this.pgnTags(match))
-          } as const);
+            ending: "TIMEOUT",
+            winner,
+            pgn: game.pgn([
+              ...this.pgnTags(match),
+              { name: "Result", value: winner === "WHITE" ? "1-0" : "0-1" },
+              { name: "Termination", value: "time forfeit" }
+            ])
+          } as const)
+        : typeof ending === "undefined"
+          ? undefined
+          : ({
+              status: "FINISHED",
+              ending: ending.ending,
+              winner: ending.winner,
+              pgn: game.pgn(this.pgnTags(match))
+            } as const);
+    // the mover's clock after this try: a move, a failed try and a flag all spend it
+    const mover = match.players.find(
+      p => p.color === (resigner === "white" ? "WHITE" : "BLACK")
+    );
+    const clock =
+      typeof running.clockMs === "undefined" || typeof mover === "undefined"
+        ? undefined
+        : {
+            playerId: mover.id,
+            clockMs: timedOut
+              ? 0
+              : Math.max(0, running.clockMs - turnElapsedMs) +
+                (move === null ? 0 : (match.incrementMs ?? 0))
+          };
     const accepted = outcome === "MOVE" || outcome === "RESIGN";
     const result = JSON.stringify({
       outcome,
@@ -1234,36 +755,49 @@ export class ChessEngineService {
       reason
     });
 
+    // what the board refused is kept on the submit call's own rows
+    const errorCode =
+      outcome === "REJECTED"
+        ? rejection
+        : outcome === "MULTIPLE_ACTIONS" || outcome === "TIMED_OUT"
+          ? outcome
+          : undefined;
     const settled = await this.prisma
-      .settleChessTurnAttempt({
-        attemptId,
+      .settleChessTurnProposal({
         turnId,
         matchId: match.id,
-        outcome,
-        rejection,
-        reason,
-        submittedMove: only,
-        elapsedMs,
-        inputTokens: usage?.inputTokens,
-        outputTokens: usage?.outputTokens,
-        reasoningTokens: usage?.reasoningTokens,
-        cachedTokens: usage?.cachedTokens,
-        totalTokens: usage?.totalTokens,
-        rounds,
+        // the request the flag cut was ended by the server: its row says why
+        rounds: timedOut
+          ? rounds.map(r =>
+              r.ending === "CANCELLED"
+                ? { ...r, ending: "TIMED_OUT" as const }
+                : r
+            )
+          : rounds,
         blocks,
-        submissions: submissions.map((s, i) => ({
-          name: "chess_submit_action",
-          toolCallId: s.toolCallId,
-          caller: s.caller,
-          callerToolCallId: s.callerToolCallId,
-          containerId: s.containerId,
-          input: s.payload,
-          output: result,
-          status: accepted ? "COMPLETED" : "FAILED",
-          errorMessage: accepted ? undefined : reason,
-          move: moves[i],
-          elapsedMs: s.elapsedMs
-        })),
+        toolUses: [
+          ...submissions.map((s, i) => ({
+            ordinal: s.ordinal,
+            round: s.round,
+            startedAt: s.startedAt,
+            name: "chess_submit_action",
+            toolCallId: s.toolCallId,
+            caller: s.caller,
+            callerToolCallId: s.callerToolCallId,
+            containerId: s.containerId,
+            input: s.payload,
+            output: result,
+            status: accepted ? ("COMPLETED" as const) : ("FAILED" as const),
+            errorCode,
+            errorMessage: accepted ? undefined : reason,
+            tool: {
+              type: "SUBMIT_ACTION" as const,
+              elapsedMs: s.elapsedMs,
+              move: moves[i]
+            }
+          })),
+          ...toolUses
+        ],
         move:
           move === null
             ? undefined
@@ -1275,103 +809,99 @@ export class ChessEngineService {
                 elapsedMs: turnElapsedMs,
                 activeMs: turnActiveMs
               },
-        finish
+        finish,
+        clock
       })
       .catch((err: unknown) => {
         if (move !== null) game.undo();
         throw err;
       });
 
-    const evaluator =
-      move === null ? undefined : await this.ensureEvaluatorConfig(depth);
+    // the new position is searched alongside whatever comes next: the caller awaits its two results
     const evaluation =
-      typeof evaluator === "undefined"
+      move === null
         ? undefined
-        : evaluator.ok
-          ? await this.scorePosition(
-              game,
-              match.id,
-              evaluator.engineConfigId,
-              snapshot.live.ply,
-              depth,
-              undefined,
-              undefined,
-              signal
-            )
-          : evaluator;
+        : this.beginEvaluation(
+            game,
+            match.id,
+            snapshot.live.ply,
+            depth ?? live.evaluationDepth
+          );
 
-    return {
+    live.match = settled.match ?? match;
+    // S→C turn record: only for a turn that changed the board
+    const record = accepted
+      ? await this.prisma.findChessTurnRecord(turnId)
+      : null;
+    // claim released before any S→C frame
+    this.turnRegistry.delete(key);
+    const settledTurn = {
       ok: true,
       outcome,
-      rejection,
-      reason,
-      over: typeof finish !== "undefined",
-      attempt: settled.attempt,
-      turn: settled.turn,
-      match: settled.match ?? match,
+      toolBlocks: settled.toolBlocks,
+      record,
       snapshot,
       evaluation
     } as const;
-  }
 
-  public turnContext(snapshot: GameSnapshot, advantage: string) {
+    if (typeof finish !== "undefined") {
+      this.matchRegistry.delete(matchId);
+      return { ...settledTurn, next: "finished", match: live.match } as const;
+    }
+    // stopped while the turn ran, or while it was being settled
+    if (outcome === "CANCELLED" || running.stopping) {
+      const stopped = await this.stop({ game, match: live.match, turnId });
+      this.matchRegistry.delete(matchId);
+      return {
+        ...settledTurn,
+        next: "canceled",
+        match: stopped.match
+      } as const;
+    }
+
+    if (outcome === "MOVE") {
+      live.failures = 0;
+      live.retryReason = undefined;
+    } else {
+      // no action, several actions or a move the board refused: the seat is told why on its next try
+      live.failures += 1;
+      live.retryReason = reason;
+    }
+    // a provider that refused or broke off, or a second failed try at one position: the match cannot go on by itself
+    if (
+      outcome === "REFUSED" ||
+      outcome === "INTERRUPTED" ||
+      live.failures >= 2
+    ) {
+      live.match = await this.prisma.pauseChessMatch(matchId, "ERROR");
+      return {
+        ...settledTurn,
+        next: "interrupted",
+        message: reason ?? outcome,
+        match: live.match
+      } as const;
+    }
+
+    // the owner's pause, asked for while the turn ran; or the owner has gone, which is a pause too
+    const pausedReason = running.pausing
+      ? "USER_DRIVEN"
+      : ownerPresent
+        ? undefined
+        : "SESSION_ENDED";
+    if (typeof pausedReason !== "undefined") {
+      live.match = await this.prisma.pauseChessMatch(matchId, pausedReason);
+      return { ...settledTurn, next: "paused", match: live.match } as const;
+    }
+    // paused by its owner between this turn being claimed and its settling
+    if (live.match.status === "PAUSED")
+      return { ...settledTurn, next: "paused", match: live.match } as const;
+
     return {
-      color: snapshot.live.turn,
-      advantage,
-      startId: snapshot.startId,
-      startFen: snapshot.startFen,
-      currentFen: snapshot.live.fen,
-      history: snapshot.moves.map(m => ({ uci: m.uci, san: m.san })),
-      legalMoves: snapshot.live.legalMoves.map(m => ({
-        uci: m.uci,
-        san: m.san
-      })),
-      repetitions: snapshot.live.repetitions
+      ...settledTurn,
+      next: "turn_ready",
+      color: snapshot.live.turn === "white" ? "WHITE" : "BLACK",
+      ply: snapshot.live.ply,
+      clocks: this.matchClocks(live.match)
     } as const;
-  }
-
-  public systemText(color: GameSnapshot["live"]["turn"]) {
-    const side = color === "white" ? "White" : "Black";
-    return (
-      `You are playing a game of Chess960 (Fischer random chess) as ${side}. ` +
-      "On each turn you are given the position and choose one move.\n\n" +
-      "End your turn by calling chess_submit_action exactly once, with a move in UCI form taken " +
-      "from the list of legal moves, or with the word resign to resign the game. A reply without " +
-      "that call leaves the board unchanged. A castle is written as the king's square followed by " +
-      "its rook's square.\n\n" +
-      "You may reason and use your other tools for as long as you like before you submit."
-    );
-  }
-
-  public turnText(
-    context: ReturnType<ChessEngineService["turnContext"]>,
-    retryReason?: string
-  ) {
-    const side = context.color === "white" ? "White" : "Black";
-    const played =
-      context.history.length === 0
-        ? "none"
-        : context.history.map(m => m.san).join(" ");
-    const playedUci =
-      context.history.length === 0
-        ? "none"
-        : context.history.map(m => m.uci).join(" ");
-    const start =
-      context.startId === null
-        ? context.startFen
-        : `#${context.startId} ${context.startFen}`;
-    const lines = [
-      `You are ${side}. It is your move.`,
-      `Evaluation: ${context.advantage}`,
-      `Start position: ${start}`,
-      `Current position (FEN): ${context.currentFen}`,
-      `Moves so far (SAN): ${played}`,
-      `Moves so far (UCI): ${playedUci}`,
-      `Times this position has occurred: ${context.repetitions}`,
-      `Legal moves, as UCI (SAN): ${context.legalMoves.map(m => `${m.uci} (${m.san})`).join(", ")}`
-    ];
-    if (typeof retryReason !== "undefined")
-      lines.push(`Your previous attempt was not accepted: ${retryReason}`);
-    return lines.join("\n");
   }
 }

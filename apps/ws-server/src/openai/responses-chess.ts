@@ -1,15 +1,13 @@
 import type {
-  ChessAttemptFailure,
-  ChessSubmissionCall
-} from "@/chess-engine/index.ts";
-import type {
-  ChessTurnParams,
-  ChessTurnProposal
+  ChessRoundFailure,
+  ChessSubmissionCall,
+  ChessTurnParams
 } from "@/chess-engine/types.ts";
 import type { LocalToolBroker } from "@/local-tools/local-tool-broker.ts";
 import type { LoggerService } from "@/logger/index.ts";
 import type { ConversationMemoryVectorService } from "@/memory/vector-store.ts";
 import type {
+  ChessToolUseRecord,
   ChessTurnBlockInput,
   ChessTurnRoundInput
 } from "@/prisma/chess.ts";
@@ -20,13 +18,13 @@ import { OpenAIResponsesChatService } from "@/openai/responses-chat.ts";
 import type { $Enums } from "@slipstream/db/node/generated/client";
 import type { EnhancedRedisPubSub } from "@slipstream/redis-service";
 import type { S3Storage } from "@slipstream/storage-s3";
-import type { Include, UTR } from "@slipstream/types";
+import type { EventTypeMap, Include, UTR } from "@slipstream/types";
 
 interface OpenAIActiveChessBlock {
   content: string;
   startedAt: number;
   startedOn: Date;
-  type: Include<$Enums.MessageBlockType, "TEXT" | "THINKING">;
+  type: Include<$Enums.ChessBlockType, "TEXT" | "THINKING" | "TOOL_USE">;
 }
 
 export type OutputItemsObj = UTR<
@@ -47,6 +45,13 @@ export type StreamEventsObj = UTR<
 export type StreamEventsmMap<T extends keyof StreamEventsObj = keyof StreamEventsObj>= {
   [P in T]: StreamEventsObj[P]
 }[T];
+
+/** a function call of the request in flight, with the place its block holds */
+interface OpenAIChessFunctionCall {
+  call: OutputItemMap<"function_call">;
+  ordinal: number;
+  startedOn: Date;
+}
 
 export class OpenAIResponsesChessService extends OpenAIResponsesChatService {
   constructor(
@@ -75,14 +80,20 @@ export class OpenAIResponsesChessService extends OpenAIResponsesChatService {
     chess,
     game,
     userId,
+    matchId,
     turnId,
-    attemptId,
+    ply,
+    color,
+    ws,
+    blockOffset,
+    roundOffset,
     model,
     effortOrReasoning,
     apiKey,
     system,
     turnText,
     hint,
+    timed,
     signal
   }: ChessTurnParams<"openai">) {
     const client = this.getClient(apiKey);
@@ -95,7 +106,8 @@ export class OpenAIResponsesChessService extends OpenAIResponsesChatService {
       ),
       this.prisma.chessSubmitActionToolOpenAI(),
       this.prisma.chessInspectPositionToolOpenAI(),
-      ...(hint ? [this.prisma.chessHintToolOpenAI()] : [])
+      ...(hint ? [this.prisma.chessHintToolOpenAI()] : []),
+      ...(timed ? [this.prisma.chessCheckClockToolOpenAI()] : [])
     ] satisfies OpenAI.Responses.Tool[];
     const effort =
       typeof effortOrReasoning === "undefined" || effortOrReasoning === "max"
@@ -105,18 +117,17 @@ export class OpenAIResponsesChessService extends OpenAIResponsesChatService {
     const submissions = Array.of<ChessSubmissionCall>();
     const rounds = Array.of<ChessTurnRoundInput>();
     const blocks = Array.of<ChessTurnBlockInput>();
+    // uses that are not chess tools: a program the model ran, a call left unrun
+    const toolUses = Array.of<ChessToolUseRecord>();
+    // the place the next block takes among the turn's blocks
+    let nextOrdinal = blockOffset;
     let activeBlock: OpenAIActiveChessBlock | undefined = undefined;
     // reasoning items whose summary was surfaced as text
     const surfaced = new Set<string>();
-    let failure: ChessAttemptFailure | undefined = undefined;
+    let failure: ChessRoundFailure | undefined = undefined;
     let refusal = "";
     let containerId: string | undefined = undefined;
-    let inputTokens = 0,
-      outputTokens = 0,
-      reasoningTokens = 0,
-      cachedTokens = 0,
-      totalTokens = 0;
-    let currentRound = 0;
+    let currentRound = roundOffset;
     let tRound = 0;
     // backstop only, as in the chat lane
     const MAX_TOOL_ROUNDS = 10_000_000;
@@ -124,10 +135,14 @@ export class OpenAIResponsesChessService extends OpenAIResponsesChatService {
       role: "user",
       content: turnText
     });
-    const tInitial = performance.now();
 
     try {
-      for (let round = 0; round <= MAX_TOOL_ROUNDS; round++) {
+      // `round` is the request's number within the turn, not within this run
+      for (
+        let round = roundOffset;
+        round <= roundOffset + MAX_TOOL_ROUNDS;
+        round++
+      ) {
         currentRound = round;
         tRound = performance.now();
         const stream = await client.responses.create(
@@ -149,29 +164,18 @@ export class OpenAIResponsesChessService extends OpenAIResponsesChatService {
           { signal, maxRetries: 2 }
         );
 
-        const functionCalls =
-          Array.of<OpenAI.Responses.ResponseFunctionToolCall>();
+        const functionCalls = Array.of<OpenAIChessFunctionCall>();
         let roundOutput = Array.of<OpenAI.Responses.ResponseInputItem>();
         let roundCompleted = false;
 
         for await (const s of stream) {
-          if (s.type==="response.created") {
-
-          }
-          if (s.type==="response.custom_tool_call_input.delta") {
-
-          }
-          if (s.type==="response.output_item.added") {
-            if (s.item.type==="custom_tool_call") {
-
-            }
-          }
           if (s.type === "response.output_item.added") {
-            // any new item ends the block that is open; reasoning opens one
+            // any new item ends the block that is open; reasoning opens one,
+            // and so does a tool call
             if (activeBlock && activeBlock.content.length > 0) {
               blocks.push({
                 round,
-                ordinal: blocks.length,
+                ordinal: nextOrdinal++,
                 type: activeBlock.type,
                 content: activeBlock.content,
                 durationMs: Math.max(
@@ -190,7 +194,15 @@ export class OpenAIResponsesChessService extends OpenAIResponsesChatService {
                     startedOn: new Date(Date.now()),
                     type: "THINKING"
                   }
-                : undefined;
+                : s.item.type === "function_call" ||
+                    s.item.type === "code_interpreter_call"
+                  ? {
+                      content: "",
+                      startedAt: performance.now(),
+                      startedOn: new Date(Date.now()),
+                      type: "TOOL_USE"
+                    }
+                  : undefined;
           } else if (
             s.type === "response.reasoning_text.delta" ||
             s.type === "response.reasoning_summary_text.delta"
@@ -199,7 +211,7 @@ export class OpenAIResponsesChessService extends OpenAIResponsesChatService {
               if (activeBlock && activeBlock.content.length > 0) {
                 blocks.push({
                   round,
-                  ordinal: blocks.length,
+                  ordinal: nextOrdinal++,
                   type: activeBlock.type,
                   content: activeBlock.content,
                   durationMs: Math.max(
@@ -219,12 +231,27 @@ export class OpenAIResponsesChessService extends OpenAIResponsesChatService {
             }
             activeBlock.content += s.delta;
             surfaced.add(s.item_id);
+            const frame = JSON.stringify({
+              type: "chess_turn_chunk",
+              matchId,
+              turnId,
+              ply,
+              color,
+              block: {
+                type: activeBlock.type,
+                content: activeBlock.content,
+                ordinal: nextOrdinal,
+                round,
+                durationMs: Math.max(0, performance.now() - activeBlock.startedAt)
+              }
+            } satisfies EventTypeMap["chess_turn_chunk"]);
+            ws.send(frame);
           } else if (s.type === "response.output_text.delta") {
             if (activeBlock?.type !== "TEXT") {
               if (activeBlock && activeBlock.content.length > 0) {
                 blocks.push({
                   round,
-                  ordinal: blocks.length,
+                  ordinal: nextOrdinal++,
                   type: activeBlock.type,
                   content: activeBlock.content,
                   durationMs: Math.max(
@@ -243,6 +270,21 @@ export class OpenAIResponsesChessService extends OpenAIResponsesChatService {
               };
             }
             activeBlock.content += s.delta;
+            const frame = JSON.stringify({
+              type: "chess_turn_chunk",
+              matchId,
+              turnId,
+              ply,
+              color,
+              block: {
+                type: activeBlock.type,
+                content: activeBlock.content,
+                ordinal: nextOrdinal,
+                round,
+                durationMs: Math.max(0, performance.now() - activeBlock.startedAt)
+              }
+            } satisfies EventTypeMap["chess_turn_chunk"]);
+            ws.send(frame);
           } else if (s.type === "response.refusal.delta") {
             refusal += s.delta;
           } else if (
@@ -259,7 +301,7 @@ export class OpenAIResponsesChessService extends OpenAIResponsesChatService {
             ) {
               blocks.push({
                 round,
-                ordinal: blocks.length,
+                ordinal: nextOrdinal++,
                 type: "ENCRYPTED_THINKING",
                 content: s.item.encrypted_content,
                 durationMs: activeBlock
@@ -268,25 +310,74 @@ export class OpenAIResponsesChessService extends OpenAIResponsesChatService {
                 startedAt: activeBlock?.startedOn,
                 endedAt: new Date(Date.now())
               });
+              // the payload is opaque and stays on the server
+              const frame = JSON.stringify({
+                type: "chess_turn_chunk",
+                matchId,
+                turnId,
+                ply,
+                color,
+                block: {
+                  type: "ENCRYPTED_THINKING",
+                  content: "",
+                  ordinal: nextOrdinal - 1,
+                  round,
+                  durationMs: activeBlock
+                    ? Math.max(0, performance.now() - activeBlock.startedAt)
+                    : 0
+                }
+              } satisfies EventTypeMap["chess_turn_chunk"]);
+              ws.send(frame);
               activeBlock = undefined;
             }
           } else if (
             s.type === "response.output_item.done" &&
             s.item.type === "function_call"
           ) {
-            blocks.push({
-              round,
-              ordinal: blocks.length,
-              type: "FUNCTION_CALLED",
-              content: JSON.stringify({ content: s.item.arguments }),
-              name: s.item.name,
-              callId: s.item.call_id
+            // the call keeps the place it was made in. Its block and rows are
+            // written when it is run, or when the turn settles for a submission
+            functionCalls.push({
+              call: s.item,
+              ordinal: nextOrdinal++,
+              startedOn:
+                activeBlock?.type === "TOOL_USE"
+                  ? activeBlock.startedOn
+                  : new Date(Date.now())
             });
+            activeBlock = undefined;
+          } else if (
+            s.type === "response.output_item.done" &&
+            s.item.type === "code_interpreter_call"
+          ) {
+            // a program the model ran: a use with no typed row
+            toolUses.push({
+              round,
+              ordinal: nextOrdinal++,
+              startedAt:
+                activeBlock?.type === "TOOL_USE"
+                  ? activeBlock.startedOn
+                  : undefined,
+              endedAt: new Date(Date.now()),
+              name: "code_interpreter",
+              toolCallId: s.item.id,
+              containerId: s.item.container_id,
+              input: s.item.code ?? "",
+              output: JSON.stringify(s.item.outputs ?? []),
+              status: s.item.status === "completed" ? "COMPLETED" : "FAILED",
+              errorCode:
+                s.item.status === "completed" ? undefined : s.item.status,
+              durationMs:
+                activeBlock?.type === "TOOL_USE"
+                  ? Math.max(0, performance.now() - activeBlock.startedAt)
+                  : undefined
+            });
+            containerId = s.item.container_id;
+            activeBlock = undefined;
           } else if (s.type === "response.completed") {
             if (activeBlock && activeBlock.content.length > 0) {
               blocks.push({
                 round,
-                ordinal: blocks.length,
+                ordinal: nextOrdinal++,
                 type: activeBlock.type,
                 content: activeBlock.content,
                 durationMs: Math.max(
@@ -299,25 +390,21 @@ export class OpenAIResponsesChessService extends OpenAIResponsesChatService {
             }
             activeBlock = undefined;
             roundOutput = this.replayableOutput(s.response.output);
-            for (const output of s.response.output) {
-              if (output.type === "function_call") {
-                functionCalls.push(output);
-              } else if (output.type === "code_interpreter_call") {
-                containerId = output.container_id;
-              }
-            }
             const used = s.response.usage;
-            inputTokens += used?.input_tokens ?? 0;
-            outputTokens += used?.output_tokens ?? 0;
-            reasoningTokens +=
-              used?.output_tokens_details.reasoning_tokens ?? 0;
-            cachedTokens += used?.input_tokens_details.cached_tokens ?? 0;
-            totalTokens += used?.total_tokens ?? 0;
             rounds.push({
               round,
               requestId: s.response.id,
-              containerId,
-              record: JSON.stringify(s.response.output),
+              // a request that called nothing left the board as it was
+              ending:
+                functionCalls.length > 0
+                  ? "COMPLETED"
+                  : refusal.length > 0
+                    ? "REFUSED"
+                    : "NO_ACTION",
+              errorMessage:
+                functionCalls.length === 0 && refusal.length > 0
+                  ? refusal
+                  : undefined,
               elapsedMs: performance.now() - tRound,
               inputTokens: used?.input_tokens,
               outputTokens: used?.output_tokens,
@@ -331,7 +418,7 @@ export class OpenAIResponsesChessService extends OpenAIResponsesChatService {
             s.type === "response.incomplete"
           ) {
             failure = {
-              outcome: "INTERRUPTED",
+              ending: "INTERRUPTED",
               reason:
                 s.response.error?.message ??
                 s.response.incomplete_details?.reason ??
@@ -343,7 +430,7 @@ export class OpenAIResponsesChessService extends OpenAIResponsesChatService {
         if (!roundCompleted) {
           if (typeof failure === "undefined")
             failure = {
-              outcome: "INTERRUPTED",
+              ending: "INTERRUPTED",
               reason: "the response stream ended without completing"
             };
           break;
@@ -351,56 +438,83 @@ export class OpenAIResponsesChessService extends OpenAIResponsesChatService {
         if (functionCalls.length === 0) break;
 
         // a submitted action ends the turn; calls made beside it are not run
-        for (const call of functionCalls) {
+        for (const { call, ordinal, startedOn } of functionCalls) {
           if (call.name === "chess_submit_action")
             submissions.push({
               toolCallId: call.call_id,
-              payload: call.arguments
+              payload: call.arguments,
+              ordinal,
+              round,
+              startedAt: startedOn
             });
         }
-        if (submissions.length > 0) break;
+        if (submissions.length > 0) {
+          // what was called beside the action stays on record, unrun
+          for (const { call, ordinal, startedOn } of functionCalls) {
+            if (call.name !== "chess_submit_action")
+              toolUses.push({
+                round,
+                ordinal,
+                startedAt: startedOn,
+                name: call.name,
+                toolCallId: call.call_id,
+                input: call.arguments,
+                output: "",
+                status: "FAILED",
+                errorCode: "NOT_RUN",
+                errorMessage: "not run: an action was submitted in the same reply"
+              });
+          }
+          break;
+        }
 
         const toolOutputs =
           Array.of<OpenAI.Responses.ResponseInputItem.FunctionCallOutput>();
-        for (const call of functionCalls) {
+        for (const { call, ordinal, startedOn } of functionCalls) {
           const ran = await chess.runTool({
             game,
             turnId,
-            attemptId,
+            ordinal,
+            round,
+            startedAt: startedOn,
             name: call.name,
             payload: call.arguments,
             toolCallId: call.call_id,
             containerId,
             signal
           });
-          const output =
-            "output" in ran
-              ? ran.output
-              : JSON.stringify({ error: `${call.name}: ${ran.reason}` });
           toolOutputs.push({
             type: "function_call_output",
             call_id: call.call_id,
             caller: call.caller,
-            output
+            output: ran.output
           } satisfies OpenAI.Responses.ResponseInputItem.FunctionCallOutput);
-          blocks.push({
-            round,
-            ordinal: blocks.length,
-            type: "FUNCTION_OUTPUT",
-            content: JSON.stringify({ content: output }),
-            name: call.name,
-            callId: call.call_id
-          });
+          const frame = JSON.stringify({
+            type: "chess_turn_chunk",
+            matchId,
+            turnId,
+            ply,
+            color,
+            block: {
+              type: "TOOL_USE",
+              content: "",
+              ordinal,
+              round,
+              durationMs: Math.max(0, Date.now() - startedOn.getTime()),
+              toolUses: ran.toolUses
+            }
+          } satisfies EventTypeMap["chess_turn_chunk"]);
+          ws.send(frame);
         }
         roundInput = [...roundInput, ...roundOutput, ...toolOutputs];
       }
     } catch (error) {
       failure = {
-        outcome: signal.aborted ? "CANCELLED" : "INTERRUPTED",
+        ending: signal.aborted ? "CANCELLED" : "INTERRUPTED",
         reason: this.prisma.safeErrMsg(error)
       };
       this.logger.warn(
-        { turnId, attemptId, round: currentRound, err: failure.reason },
+        { turnId, round: currentRound, err: failure.reason },
         "OpenAI chess turn did not finish"
       );
     }
@@ -409,17 +523,34 @@ export class OpenAIResponsesChessService extends OpenAIResponsesChatService {
     if (activeBlock && activeBlock.content.length > 0) {
       blocks.push({
         round: currentRound,
-        ordinal: blocks.length,
+        ordinal: nextOrdinal++,
         type: activeBlock.type,
         content: activeBlock.content,
         durationMs: Math.max(0, performance.now() - activeBlock.startedAt),
         startedAt: activeBlock.startedOn,
         endedAt: new Date(Date.now())
       });
+    } else if (
+      activeBlock?.type === "THINKING" &&
+      typeof failure !== "undefined"
+    ) {
+      // private reasoning cut before its payload came: only how long it ran
+      blocks.push({
+        round: currentRound,
+        ordinal: nextOrdinal++,
+        type: "ENCRYPTED_THINKING",
+        content: "",
+        durationMs: Math.max(0, performance.now() - activeBlock.startedAt),
+        startedAt: activeBlock.startedOn,
+        endedAt: new Date(Date.now())
+      });
     }
-    if (rounds.length <= currentRound)
+    // the request that never completed still gets its row, saying how it ended
+    if (rounds.length <= currentRound - roundOffset)
       rounds.push({
         round: currentRound,
+        ending: failure?.ending ?? "INTERRUPTED",
+        errorMessage: failure?.reason,
         elapsedMs: performance.now() - tRound
       });
     if (
@@ -427,22 +558,128 @@ export class OpenAIResponsesChessService extends OpenAIResponsesChatService {
       submissions.length === 0 &&
       refusal.length > 0
     )
-      failure = { outcome: "REFUSED", reason: refusal };
+      failure = { ending: "REFUSED", reason: refusal };
 
-    return {
+    const settled = await chess.settleTurn({
+      userId,
+      matchId,
+      turnId,
+      ply,
+      ownerPresent: ws.readyState === ws.OPEN,
       submissions,
       failure,
       rounds,
       blocks,
-      usage: {
-        inputTokens,
-        outputTokens,
-        reasoningTokens,
-        cachedTokens,
-        totalTokens
-      },
-      elapsedMs: performance.now() - tInitial,
-      containerId
-    } satisfies ChessTurnProposal;
+      toolUses
+    });
+    if (!settled.ok) return;
+
+    // what was stored at settle and not sent while the turn ran: the submitted action, a call left unrun
+    for (const block of settled.toolBlocks) {
+      const frame = JSON.stringify({
+        type: "chess_turn_chunk",
+        matchId,
+        turnId,
+        ply,
+        color,
+        block: {
+          type: "TOOL_USE",
+          content: "",
+          ordinal: block.ordinal,
+          round: block.round ?? undefined,
+          durationMs: block.durationMs ?? 0,
+          toolUses: this.prisma.chessToolUsesToSingleton(block.toolUses)
+        }
+      } satisfies EventTypeMap["chess_turn_chunk"]);
+      ws.send(frame);
+    }
+    if (settled.record !== null) {
+      const frame = JSON.stringify({
+        type: "chess_turn_response",
+        matchId,
+        turn: settled.record,
+        snapshot: settled.snapshot
+      } satisfies EventTypeMap["chess_turn_response"]);
+      ws.send(frame);
+    }
+
+    if (settled.next === "finished") {
+      if (settled.match.ending === null) return;
+      const frame = JSON.stringify({
+        type: "chess_match_finished",
+        matchId,
+        status: "FINISHED",
+        ending: settled.match.ending,
+        winner: settled.match.winner,
+        pgn: settled.match.pgn ?? "",
+        endedAt: settled.match.endedAt?.getTime() ?? Date.now()
+      } satisfies EventTypeMap["chess_match_finished"]);
+      ws.send(frame);
+    } else if (settled.next === "canceled") {
+      const frame = JSON.stringify({
+        type: "chess_match_canceled",
+        matchId,
+        status: "STOPPED",
+        pgn: settled.match.pgn ?? "",
+        endedAt: settled.match.endedAt?.getTime() ?? Date.now()
+      } satisfies EventTypeMap["chess_match_canceled"]);
+      ws.send(frame);
+    } else if (settled.next === "interrupted") {
+      const frame = JSON.stringify({
+        type: "chess_match_interrupted",
+        matchId,
+        turnId,
+        status: "PAUSED",
+        pausedReason: "ERROR",
+        message: settled.message,
+        pausedAt: settled.match.pausedAt?.getTime() ?? Date.now()
+      } satisfies EventTypeMap["chess_match_interrupted"]);
+      ws.send(frame);
+    } else if (settled.next === "paused") {
+      // USER_DRIVEN: socket open
+      if (settled.match.pausedReason === "USER_DRIVEN") {
+        const frame = JSON.stringify({
+          type: "chess_match_paused",
+          matchId,
+          status: "PAUSED",
+          pausedReason: "USER_DRIVEN",
+          pausedAt: settled.match.pausedAt?.getTime() ?? Date.now()
+        } satisfies EventTypeMap["chess_match_paused"]);
+        ws.send(frame);
+      }
+    } else {
+      // S→C: next turn ready
+      const frame = JSON.stringify({
+        type: "chess_turn_ready",
+        matchId,
+        color: settled.color,
+        ply: settled.ply,
+        clocks: settled.clocks
+      } satisfies EventTypeMap["chess_turn_ready"]);
+      ws.send(frame);
+    }
+
+    // S→C: the new position's evaluation, at depth 12 and again when its search ends
+    if (typeof settled.evaluation !== "undefined") {
+      const first = await settled.evaluation.first;
+      if (first.ok) {
+        const frame = JSON.stringify({
+          type: "chess_evaluation",
+          matchId,
+          analysis: first.row
+        } satisfies EventTypeMap["chess_evaluation"]);
+        ws.send(frame);
+      }
+      const last = await settled.evaluation.last;
+      // a search with one result gives the same one twice
+      if (last.ok && last !== first) {
+        const frame = JSON.stringify({
+          type: "chess_evaluation",
+          matchId,
+          analysis: last.row
+        } satisfies EventTypeMap["chess_evaluation"]);
+        ws.send(frame);
+      }
+    }
   }
 }

@@ -53,11 +53,6 @@ export type AudioGenOutput = Prisma.AudioGenOutputModel
  */
 export type AudioGenJob = Prisma.AudioGenJobModel
 /**
- * Model ChessEngineSearch
- * 
- */
-export type ChessEngineSearch = Prisma.ChessEngineSearchModel
-/**
  * Model ChessEngineConfig
  * 
  */
@@ -98,18 +93,13 @@ export type ChessToolUse = Prisma.ChessToolUseModel
  */
 export type ChessTool = Prisma.ChessToolModel
 /**
- * Model ChessTurnAttempt
- * One user submission, one model attempt (possibly multiple rounds), or one engine search.
- */
-export type ChessTurnAttempt = Prisma.ChessTurnAttemptModel
-/**
  * Model ChessTurnBlock
  * 
  */
 export type ChessTurnBlock = Prisma.ChessTurnBlockModel
 /**
  * Model ChessTurnRound
- * 
+ * One provider request made during a model's turn.
  */
 export type ChessTurnRound = Prisma.ChessTurnRoundModel
 /**

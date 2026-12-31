@@ -2,35 +2,28 @@ enum ChessBlockType {
   ENCRYPTED_THINKING
   THINKING
   TEXT
-  FUNCTION_CALLED
-  FUNCTION_OUTPUT
+  TOOL_USE
 }
 
 model ChessTurnBlock {
   id         String         @id @default(cuid(2))
-  attemptId  String
-  roundId    String
+  turnId     String
+  /// Zero-based place among the turn's blocks, across every request of the turn.
   ordinal    Int
+  /// The ChessTurnRound.round that produced it. Null for a person's block.
+  round      Int?
   type       ChessBlockType
-  /// A plain string for THINKING, TEXT and ENCRYPTED_THINKING. For the two FUNCTION
-  /// types, a JSON-stringified object that always has `content: string`, plus fields
-  /// particular to the player's provider.
+  /// A plain string for THINKING, TEXT and ENCRYPTED_THINKING. Empty for TOOL_USE.
   content    String
-  /// FUNCTION_CALLED and FUNCTION_OUTPUT only: the function's name, and the provider's
-  /// call id that pairs an output with its call.
-  name       String?
-  callId     String?
   durationMs Float?
   startedAt  DateTime?
   endedAt    DateTime?
   createdAt  DateTime       @default(now())
   updatedAt  DateTime       @updatedAt
 
-  attempt   ChessTurnAttempt @relation("ChessTurnBlockToChessTurnAttempt", fields: [attemptId], references: [id], onDelete: Cascade)
-  turnRound ChessTurnRound   @relation("ChessTurnBlockToChessTurnRound", fields: [roundId], references: [id], onDelete: Cascade)
-  toolUses  ChessToolUse[]   @relation("ChessToolUseToChessTurnBlock")
+  turn     ChessTurn      @relation("ChessTurnBlockToChessTurn", fields: [turnId], references: [id], onDelete: Cascade)
+  toolUses ChessToolUse[] @relation("ChessToolUseToChessTurnBlock")
 
-  @@unique([attemptId, ordinal])
-  @@index([roundId])
-  @@index([attemptId, callId])
+  @@unique([turnId, ordinal])
+  @@index([turnId, round])
 }

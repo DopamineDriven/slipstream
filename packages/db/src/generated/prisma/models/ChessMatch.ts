@@ -29,12 +29,16 @@ export type AggregateChessMatch = {
 export type ChessMatchAvgAggregateOutputType = {
   ordinal: number | null
   startId: number | null
+  baseMs: number | null
+  incrementMs: number | null
   ply: number | null
 }
 
 export type ChessMatchSumAggregateOutputType = {
   ordinal: number | null
   startId: number | null
+  baseMs: number | null
+  incrementMs: number | null
   ply: number | null
 }
 
@@ -49,6 +53,9 @@ export type ChessMatchMinAggregateOutputType = {
   startId: number | null
   startFen: string | null
   currentFen: string | null
+  timeControl: $Enums.ChessTimeControl | null
+  baseMs: number | null
+  incrementMs: number | null
   ply: number | null
   ending: $Enums.ChessEnding | null
   winner: $Enums.ChessColor | null
@@ -74,6 +81,9 @@ export type ChessMatchMaxAggregateOutputType = {
   startId: number | null
   startFen: string | null
   currentFen: string | null
+  timeControl: $Enums.ChessTimeControl | null
+  baseMs: number | null
+  incrementMs: number | null
   ply: number | null
   ending: $Enums.ChessEnding | null
   winner: $Enums.ChessColor | null
@@ -99,6 +109,9 @@ export type ChessMatchCountAggregateOutputType = {
   startId: number
   startFen: number
   currentFen: number
+  timeControl: number
+  baseMs: number
+  incrementMs: number
   ply: number
   ending: number
   winner: number
@@ -118,12 +131,16 @@ export type ChessMatchCountAggregateOutputType = {
 export type ChessMatchAvgAggregateInputType = {
   ordinal?: true
   startId?: true
+  baseMs?: true
+  incrementMs?: true
   ply?: true
 }
 
 export type ChessMatchSumAggregateInputType = {
   ordinal?: true
   startId?: true
+  baseMs?: true
+  incrementMs?: true
   ply?: true
 }
 
@@ -138,6 +155,9 @@ export type ChessMatchMinAggregateInputType = {
   startId?: true
   startFen?: true
   currentFen?: true
+  timeControl?: true
+  baseMs?: true
+  incrementMs?: true
   ply?: true
   ending?: true
   winner?: true
@@ -163,6 +183,9 @@ export type ChessMatchMaxAggregateInputType = {
   startId?: true
   startFen?: true
   currentFen?: true
+  timeControl?: true
+  baseMs?: true
+  incrementMs?: true
   ply?: true
   ending?: true
   winner?: true
@@ -188,6 +211,9 @@ export type ChessMatchCountAggregateInputType = {
   startId?: true
   startFen?: true
   currentFen?: true
+  timeControl?: true
+  baseMs?: true
+  incrementMs?: true
   ply?: true
   ending?: true
   winner?: true
@@ -300,6 +326,9 @@ export type ChessMatchGroupByOutputType = {
   startId: number
   startFen: string
   currentFen: string
+  timeControl: $Enums.ChessTimeControl
+  baseMs: number | null
+  incrementMs: number | null
   ply: number
   ending: $Enums.ChessEnding | null
   winner: $Enums.ChessColor | null
@@ -348,6 +377,9 @@ export type ChessMatchWhereInput = {
   startId?: Prisma.IntFilter<"ChessMatch"> | number
   startFen?: Prisma.StringFilter<"ChessMatch"> | string
   currentFen?: Prisma.StringFilter<"ChessMatch"> | string
+  timeControl?: Prisma.EnumChessTimeControlFilter<"ChessMatch"> | $Enums.ChessTimeControl
+  baseMs?: Prisma.FloatNullableFilter<"ChessMatch"> | number | null
+  incrementMs?: Prisma.FloatNullableFilter<"ChessMatch"> | number | null
   ply?: Prisma.IntFilter<"ChessMatch"> | number
   ending?: Prisma.EnumChessEndingNullableFilter<"ChessMatch"> | $Enums.ChessEnding | null
   winner?: Prisma.EnumChessColorNullableFilter<"ChessMatch"> | $Enums.ChessColor | null
@@ -379,6 +411,9 @@ export type ChessMatchOrderByWithRelationInput = {
   startId?: Prisma.SortOrder
   startFen?: Prisma.SortOrder
   currentFen?: Prisma.SortOrder
+  timeControl?: Prisma.SortOrder
+  baseMs?: Prisma.SortOrderInput | Prisma.SortOrder
+  incrementMs?: Prisma.SortOrderInput | Prisma.SortOrder
   ply?: Prisma.SortOrder
   ending?: Prisma.SortOrderInput | Prisma.SortOrder
   winner?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -415,6 +450,9 @@ export type ChessMatchWhereUniqueInput = Prisma.AtLeast<{
   startId?: Prisma.IntFilter<"ChessMatch"> | number
   startFen?: Prisma.StringFilter<"ChessMatch"> | string
   currentFen?: Prisma.StringFilter<"ChessMatch"> | string
+  timeControl?: Prisma.EnumChessTimeControlFilter<"ChessMatch"> | $Enums.ChessTimeControl
+  baseMs?: Prisma.FloatNullableFilter<"ChessMatch"> | number | null
+  incrementMs?: Prisma.FloatNullableFilter<"ChessMatch"> | number | null
   ply?: Prisma.IntFilter<"ChessMatch"> | number
   ending?: Prisma.EnumChessEndingNullableFilter<"ChessMatch"> | $Enums.ChessEnding | null
   winner?: Prisma.EnumChessColorNullableFilter<"ChessMatch"> | $Enums.ChessColor | null
@@ -446,6 +484,9 @@ export type ChessMatchOrderByWithAggregationInput = {
   startId?: Prisma.SortOrder
   startFen?: Prisma.SortOrder
   currentFen?: Prisma.SortOrder
+  timeControl?: Prisma.SortOrder
+  baseMs?: Prisma.SortOrderInput | Prisma.SortOrder
+  incrementMs?: Prisma.SortOrderInput | Prisma.SortOrder
   ply?: Prisma.SortOrder
   ending?: Prisma.SortOrderInput | Prisma.SortOrder
   winner?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -479,6 +520,9 @@ export type ChessMatchScalarWhereWithAggregatesInput = {
   startId?: Prisma.IntWithAggregatesFilter<"ChessMatch"> | number
   startFen?: Prisma.StringWithAggregatesFilter<"ChessMatch"> | string
   currentFen?: Prisma.StringWithAggregatesFilter<"ChessMatch"> | string
+  timeControl?: Prisma.EnumChessTimeControlWithAggregatesFilter<"ChessMatch"> | $Enums.ChessTimeControl
+  baseMs?: Prisma.FloatNullableWithAggregatesFilter<"ChessMatch"> | number | null
+  incrementMs?: Prisma.FloatNullableWithAggregatesFilter<"ChessMatch"> | number | null
   ply?: Prisma.IntWithAggregatesFilter<"ChessMatch"> | number
   ending?: Prisma.EnumChessEndingNullableWithAggregatesFilter<"ChessMatch"> | $Enums.ChessEnding | null
   winner?: Prisma.EnumChessColorNullableWithAggregatesFilter<"ChessMatch"> | $Enums.ChessColor | null
@@ -501,6 +545,9 @@ export type ChessMatchCreateInput = {
   startId: number
   startFen: string
   currentFen: string
+  timeControl?: $Enums.ChessTimeControl
+  baseMs?: number | null
+  incrementMs?: number | null
   ply?: number
   ending?: $Enums.ChessEnding | null
   winner?: $Enums.ChessColor | null
@@ -532,6 +579,9 @@ export type ChessMatchUncheckedCreateInput = {
   startId: number
   startFen: string
   currentFen: string
+  timeControl?: $Enums.ChessTimeControl
+  baseMs?: number | null
+  incrementMs?: number | null
   ply?: number
   ending?: $Enums.ChessEnding | null
   winner?: $Enums.ChessColor | null
@@ -557,6 +607,9 @@ export type ChessMatchUpdateInput = {
   startId?: Prisma.IntFieldUpdateOperationsInput | number
   startFen?: Prisma.StringFieldUpdateOperationsInput | string
   currentFen?: Prisma.StringFieldUpdateOperationsInput | string
+  timeControl?: Prisma.EnumChessTimeControlFieldUpdateOperationsInput | $Enums.ChessTimeControl
+  baseMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  incrementMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   ply?: Prisma.IntFieldUpdateOperationsInput | number
   ending?: Prisma.NullableEnumChessEndingFieldUpdateOperationsInput | $Enums.ChessEnding | null
   winner?: Prisma.NullableEnumChessColorFieldUpdateOperationsInput | $Enums.ChessColor | null
@@ -588,6 +641,9 @@ export type ChessMatchUncheckedUpdateInput = {
   startId?: Prisma.IntFieldUpdateOperationsInput | number
   startFen?: Prisma.StringFieldUpdateOperationsInput | string
   currentFen?: Prisma.StringFieldUpdateOperationsInput | string
+  timeControl?: Prisma.EnumChessTimeControlFieldUpdateOperationsInput | $Enums.ChessTimeControl
+  baseMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  incrementMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   ply?: Prisma.IntFieldUpdateOperationsInput | number
   ending?: Prisma.NullableEnumChessEndingFieldUpdateOperationsInput | $Enums.ChessEnding | null
   winner?: Prisma.NullableEnumChessColorFieldUpdateOperationsInput | $Enums.ChessColor | null
@@ -616,6 +672,9 @@ export type ChessMatchCreateManyInput = {
   startId: number
   startFen: string
   currentFen: string
+  timeControl?: $Enums.ChessTimeControl
+  baseMs?: number | null
+  incrementMs?: number | null
   ply?: number
   ending?: $Enums.ChessEnding | null
   winner?: $Enums.ChessColor | null
@@ -638,6 +697,9 @@ export type ChessMatchUpdateManyMutationInput = {
   startId?: Prisma.IntFieldUpdateOperationsInput | number
   startFen?: Prisma.StringFieldUpdateOperationsInput | string
   currentFen?: Prisma.StringFieldUpdateOperationsInput | string
+  timeControl?: Prisma.EnumChessTimeControlFieldUpdateOperationsInput | $Enums.ChessTimeControl
+  baseMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  incrementMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   ply?: Prisma.IntFieldUpdateOperationsInput | number
   ending?: Prisma.NullableEnumChessEndingFieldUpdateOperationsInput | $Enums.ChessEnding | null
   winner?: Prisma.NullableEnumChessColorFieldUpdateOperationsInput | $Enums.ChessColor | null
@@ -663,6 +725,9 @@ export type ChessMatchUncheckedUpdateManyInput = {
   startId?: Prisma.IntFieldUpdateOperationsInput | number
   startFen?: Prisma.StringFieldUpdateOperationsInput | string
   currentFen?: Prisma.StringFieldUpdateOperationsInput | string
+  timeControl?: Prisma.EnumChessTimeControlFieldUpdateOperationsInput | $Enums.ChessTimeControl
+  baseMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  incrementMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   ply?: Prisma.IntFieldUpdateOperationsInput | number
   ending?: Prisma.NullableEnumChessEndingFieldUpdateOperationsInput | $Enums.ChessEnding | null
   winner?: Prisma.NullableEnumChessColorFieldUpdateOperationsInput | $Enums.ChessColor | null
@@ -713,6 +778,9 @@ export type ChessMatchCountOrderByAggregateInput = {
   startId?: Prisma.SortOrder
   startFen?: Prisma.SortOrder
   currentFen?: Prisma.SortOrder
+  timeControl?: Prisma.SortOrder
+  baseMs?: Prisma.SortOrder
+  incrementMs?: Prisma.SortOrder
   ply?: Prisma.SortOrder
   ending?: Prisma.SortOrder
   winner?: Prisma.SortOrder
@@ -730,6 +798,8 @@ export type ChessMatchCountOrderByAggregateInput = {
 export type ChessMatchAvgOrderByAggregateInput = {
   ordinal?: Prisma.SortOrder
   startId?: Prisma.SortOrder
+  baseMs?: Prisma.SortOrder
+  incrementMs?: Prisma.SortOrder
   ply?: Prisma.SortOrder
 }
 
@@ -744,6 +814,9 @@ export type ChessMatchMaxOrderByAggregateInput = {
   startId?: Prisma.SortOrder
   startFen?: Prisma.SortOrder
   currentFen?: Prisma.SortOrder
+  timeControl?: Prisma.SortOrder
+  baseMs?: Prisma.SortOrder
+  incrementMs?: Prisma.SortOrder
   ply?: Prisma.SortOrder
   ending?: Prisma.SortOrder
   winner?: Prisma.SortOrder
@@ -769,6 +842,9 @@ export type ChessMatchMinOrderByAggregateInput = {
   startId?: Prisma.SortOrder
   startFen?: Prisma.SortOrder
   currentFen?: Prisma.SortOrder
+  timeControl?: Prisma.SortOrder
+  baseMs?: Prisma.SortOrder
+  incrementMs?: Prisma.SortOrder
   ply?: Prisma.SortOrder
   ending?: Prisma.SortOrder
   winner?: Prisma.SortOrder
@@ -786,6 +862,8 @@ export type ChessMatchMinOrderByAggregateInput = {
 export type ChessMatchSumOrderByAggregateInput = {
   ordinal?: Prisma.SortOrder
   startId?: Prisma.SortOrder
+  baseMs?: Prisma.SortOrder
+  incrementMs?: Prisma.SortOrder
   ply?: Prisma.SortOrder
 }
 
@@ -851,6 +929,10 @@ export type EnumChessMatchStatusFieldUpdateOperationsInput = {
 
 export type EnumChessMatchCompositionFieldUpdateOperationsInput = {
   set?: $Enums.ChessMatchComposition
+}
+
+export type EnumChessTimeControlFieldUpdateOperationsInput = {
+  set?: $Enums.ChessTimeControl
 }
 
 export type NullableEnumChessEndingFieldUpdateOperationsInput = {
@@ -989,6 +1071,9 @@ export type ChessMatchCreateWithoutContextInput = {
   startId: number
   startFen: string
   currentFen: string
+  timeControl?: $Enums.ChessTimeControl
+  baseMs?: number | null
+  incrementMs?: number | null
   ply?: number
   ending?: $Enums.ChessEnding | null
   winner?: $Enums.ChessColor | null
@@ -1018,6 +1103,9 @@ export type ChessMatchUncheckedCreateWithoutContextInput = {
   startId: number
   startFen: string
   currentFen: string
+  timeControl?: $Enums.ChessTimeControl
+  baseMs?: number | null
+  incrementMs?: number | null
   ply?: number
   ending?: $Enums.ChessEnding | null
   winner?: $Enums.ChessColor | null
@@ -1075,6 +1163,9 @@ export type ChessMatchScalarWhereInput = {
   startId?: Prisma.IntFilter<"ChessMatch"> | number
   startFen?: Prisma.StringFilter<"ChessMatch"> | string
   currentFen?: Prisma.StringFilter<"ChessMatch"> | string
+  timeControl?: Prisma.EnumChessTimeControlFilter<"ChessMatch"> | $Enums.ChessTimeControl
+  baseMs?: Prisma.FloatNullableFilter<"ChessMatch"> | number | null
+  incrementMs?: Prisma.FloatNullableFilter<"ChessMatch"> | number | null
   ply?: Prisma.IntFilter<"ChessMatch"> | number
   ending?: Prisma.EnumChessEndingNullableFilter<"ChessMatch"> | $Enums.ChessEnding | null
   winner?: Prisma.EnumChessColorNullableFilter<"ChessMatch"> | $Enums.ChessColor | null
@@ -1097,6 +1188,9 @@ export type ChessMatchCreateWithoutPlayersInput = {
   startId: number
   startFen: string
   currentFen: string
+  timeControl?: $Enums.ChessTimeControl
+  baseMs?: number | null
+  incrementMs?: number | null
   ply?: number
   ending?: $Enums.ChessEnding | null
   winner?: $Enums.ChessColor | null
@@ -1127,6 +1221,9 @@ export type ChessMatchUncheckedCreateWithoutPlayersInput = {
   startId: number
   startFen: string
   currentFen: string
+  timeControl?: $Enums.ChessTimeControl
+  baseMs?: number | null
+  incrementMs?: number | null
   ply?: number
   ending?: $Enums.ChessEnding | null
   winner?: $Enums.ChessColor | null
@@ -1167,6 +1264,9 @@ export type ChessMatchUpdateWithoutPlayersInput = {
   startId?: Prisma.IntFieldUpdateOperationsInput | number
   startFen?: Prisma.StringFieldUpdateOperationsInput | string
   currentFen?: Prisma.StringFieldUpdateOperationsInput | string
+  timeControl?: Prisma.EnumChessTimeControlFieldUpdateOperationsInput | $Enums.ChessTimeControl
+  baseMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  incrementMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   ply?: Prisma.IntFieldUpdateOperationsInput | number
   ending?: Prisma.NullableEnumChessEndingFieldUpdateOperationsInput | $Enums.ChessEnding | null
   winner?: Prisma.NullableEnumChessColorFieldUpdateOperationsInput | $Enums.ChessColor | null
@@ -1197,6 +1297,9 @@ export type ChessMatchUncheckedUpdateWithoutPlayersInput = {
   startId?: Prisma.IntFieldUpdateOperationsInput | number
   startFen?: Prisma.StringFieldUpdateOperationsInput | string
   currentFen?: Prisma.StringFieldUpdateOperationsInput | string
+  timeControl?: Prisma.EnumChessTimeControlFieldUpdateOperationsInput | $Enums.ChessTimeControl
+  baseMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  incrementMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   ply?: Prisma.IntFieldUpdateOperationsInput | number
   ending?: Prisma.NullableEnumChessEndingFieldUpdateOperationsInput | $Enums.ChessEnding | null
   winner?: Prisma.NullableEnumChessColorFieldUpdateOperationsInput | $Enums.ChessColor | null
@@ -1221,6 +1324,9 @@ export type ChessMatchCreateWithoutAnalysesInput = {
   startId: number
   startFen: string
   currentFen: string
+  timeControl?: $Enums.ChessTimeControl
+  baseMs?: number | null
+  incrementMs?: number | null
   ply?: number
   ending?: $Enums.ChessEnding | null
   winner?: $Enums.ChessColor | null
@@ -1251,6 +1357,9 @@ export type ChessMatchUncheckedCreateWithoutAnalysesInput = {
   startId: number
   startFen: string
   currentFen: string
+  timeControl?: $Enums.ChessTimeControl
+  baseMs?: number | null
+  incrementMs?: number | null
   ply?: number
   ending?: $Enums.ChessEnding | null
   winner?: $Enums.ChessColor | null
@@ -1291,6 +1400,9 @@ export type ChessMatchUpdateWithoutAnalysesInput = {
   startId?: Prisma.IntFieldUpdateOperationsInput | number
   startFen?: Prisma.StringFieldUpdateOperationsInput | string
   currentFen?: Prisma.StringFieldUpdateOperationsInput | string
+  timeControl?: Prisma.EnumChessTimeControlFieldUpdateOperationsInput | $Enums.ChessTimeControl
+  baseMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  incrementMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   ply?: Prisma.IntFieldUpdateOperationsInput | number
   ending?: Prisma.NullableEnumChessEndingFieldUpdateOperationsInput | $Enums.ChessEnding | null
   winner?: Prisma.NullableEnumChessColorFieldUpdateOperationsInput | $Enums.ChessColor | null
@@ -1321,6 +1433,9 @@ export type ChessMatchUncheckedUpdateWithoutAnalysesInput = {
   startId?: Prisma.IntFieldUpdateOperationsInput | number
   startFen?: Prisma.StringFieldUpdateOperationsInput | string
   currentFen?: Prisma.StringFieldUpdateOperationsInput | string
+  timeControl?: Prisma.EnumChessTimeControlFieldUpdateOperationsInput | $Enums.ChessTimeControl
+  baseMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  incrementMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   ply?: Prisma.IntFieldUpdateOperationsInput | number
   ending?: Prisma.NullableEnumChessEndingFieldUpdateOperationsInput | $Enums.ChessEnding | null
   winner?: Prisma.NullableEnumChessColorFieldUpdateOperationsInput | $Enums.ChessColor | null
@@ -1345,6 +1460,9 @@ export type ChessMatchCreateWithoutTurnsInput = {
   startId: number
   startFen: string
   currentFen: string
+  timeControl?: $Enums.ChessTimeControl
+  baseMs?: number | null
+  incrementMs?: number | null
   ply?: number
   ending?: $Enums.ChessEnding | null
   winner?: $Enums.ChessColor | null
@@ -1375,6 +1493,9 @@ export type ChessMatchUncheckedCreateWithoutTurnsInput = {
   startId: number
   startFen: string
   currentFen: string
+  timeControl?: $Enums.ChessTimeControl
+  baseMs?: number | null
+  incrementMs?: number | null
   ply?: number
   ending?: $Enums.ChessEnding | null
   winner?: $Enums.ChessColor | null
@@ -1415,6 +1536,9 @@ export type ChessMatchUpdateWithoutTurnsInput = {
   startId?: Prisma.IntFieldUpdateOperationsInput | number
   startFen?: Prisma.StringFieldUpdateOperationsInput | string
   currentFen?: Prisma.StringFieldUpdateOperationsInput | string
+  timeControl?: Prisma.EnumChessTimeControlFieldUpdateOperationsInput | $Enums.ChessTimeControl
+  baseMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  incrementMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   ply?: Prisma.IntFieldUpdateOperationsInput | number
   ending?: Prisma.NullableEnumChessEndingFieldUpdateOperationsInput | $Enums.ChessEnding | null
   winner?: Prisma.NullableEnumChessColorFieldUpdateOperationsInput | $Enums.ChessColor | null
@@ -1445,6 +1569,9 @@ export type ChessMatchUncheckedUpdateWithoutTurnsInput = {
   startId?: Prisma.IntFieldUpdateOperationsInput | number
   startFen?: Prisma.StringFieldUpdateOperationsInput | string
   currentFen?: Prisma.StringFieldUpdateOperationsInput | string
+  timeControl?: Prisma.EnumChessTimeControlFieldUpdateOperationsInput | $Enums.ChessTimeControl
+  baseMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  incrementMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   ply?: Prisma.IntFieldUpdateOperationsInput | number
   ending?: Prisma.NullableEnumChessEndingFieldUpdateOperationsInput | $Enums.ChessEnding | null
   winner?: Prisma.NullableEnumChessColorFieldUpdateOperationsInput | $Enums.ChessColor | null
@@ -1469,6 +1596,9 @@ export type ChessMatchCreateWithoutConversationInput = {
   startId: number
   startFen: string
   currentFen: string
+  timeControl?: $Enums.ChessTimeControl
+  baseMs?: number | null
+  incrementMs?: number | null
   ply?: number
   ending?: $Enums.ChessEnding | null
   winner?: $Enums.ChessColor | null
@@ -1498,6 +1628,9 @@ export type ChessMatchUncheckedCreateWithoutConversationInput = {
   startId: number
   startFen: string
   currentFen: string
+  timeControl?: $Enums.ChessTimeControl
+  baseMs?: number | null
+  incrementMs?: number | null
   ply?: number
   ending?: $Enums.ChessEnding | null
   winner?: $Enums.ChessColor | null
@@ -1549,6 +1682,9 @@ export type ChessMatchCreateWithoutUserInput = {
   startId: number
   startFen: string
   currentFen: string
+  timeControl?: $Enums.ChessTimeControl
+  baseMs?: number | null
+  incrementMs?: number | null
   ply?: number
   ending?: $Enums.ChessEnding | null
   winner?: $Enums.ChessColor | null
@@ -1578,6 +1714,9 @@ export type ChessMatchUncheckedCreateWithoutUserInput = {
   startId: number
   startFen: string
   currentFen: string
+  timeControl?: $Enums.ChessTimeControl
+  baseMs?: number | null
+  incrementMs?: number | null
   ply?: number
   ending?: $Enums.ChessEnding | null
   winner?: $Enums.ChessColor | null
@@ -1631,6 +1770,9 @@ export type ChessMatchCreateManyContextInput = {
   startId: number
   startFen: string
   currentFen: string
+  timeControl?: $Enums.ChessTimeControl
+  baseMs?: number | null
+  incrementMs?: number | null
   ply?: number
   ending?: $Enums.ChessEnding | null
   winner?: $Enums.ChessColor | null
@@ -1653,6 +1795,9 @@ export type ChessMatchUpdateWithoutContextInput = {
   startId?: Prisma.IntFieldUpdateOperationsInput | number
   startFen?: Prisma.StringFieldUpdateOperationsInput | string
   currentFen?: Prisma.StringFieldUpdateOperationsInput | string
+  timeControl?: Prisma.EnumChessTimeControlFieldUpdateOperationsInput | $Enums.ChessTimeControl
+  baseMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  incrementMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   ply?: Prisma.IntFieldUpdateOperationsInput | number
   ending?: Prisma.NullableEnumChessEndingFieldUpdateOperationsInput | $Enums.ChessEnding | null
   winner?: Prisma.NullableEnumChessColorFieldUpdateOperationsInput | $Enums.ChessColor | null
@@ -1682,6 +1827,9 @@ export type ChessMatchUncheckedUpdateWithoutContextInput = {
   startId?: Prisma.IntFieldUpdateOperationsInput | number
   startFen?: Prisma.StringFieldUpdateOperationsInput | string
   currentFen?: Prisma.StringFieldUpdateOperationsInput | string
+  timeControl?: Prisma.EnumChessTimeControlFieldUpdateOperationsInput | $Enums.ChessTimeControl
+  baseMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  incrementMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   ply?: Prisma.IntFieldUpdateOperationsInput | number
   ending?: Prisma.NullableEnumChessEndingFieldUpdateOperationsInput | $Enums.ChessEnding | null
   winner?: Prisma.NullableEnumChessColorFieldUpdateOperationsInput | $Enums.ChessColor | null
@@ -1709,6 +1857,9 @@ export type ChessMatchUncheckedUpdateManyWithoutContextInput = {
   startId?: Prisma.IntFieldUpdateOperationsInput | number
   startFen?: Prisma.StringFieldUpdateOperationsInput | string
   currentFen?: Prisma.StringFieldUpdateOperationsInput | string
+  timeControl?: Prisma.EnumChessTimeControlFieldUpdateOperationsInput | $Enums.ChessTimeControl
+  baseMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  incrementMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   ply?: Prisma.IntFieldUpdateOperationsInput | number
   ending?: Prisma.NullableEnumChessEndingFieldUpdateOperationsInput | $Enums.ChessEnding | null
   winner?: Prisma.NullableEnumChessColorFieldUpdateOperationsInput | $Enums.ChessColor | null
@@ -1733,6 +1884,9 @@ export type ChessMatchCreateManyConversationInput = {
   startId: number
   startFen: string
   currentFen: string
+  timeControl?: $Enums.ChessTimeControl
+  baseMs?: number | null
+  incrementMs?: number | null
   ply?: number
   ending?: $Enums.ChessEnding | null
   winner?: $Enums.ChessColor | null
@@ -1755,6 +1909,9 @@ export type ChessMatchUpdateWithoutConversationInput = {
   startId?: Prisma.IntFieldUpdateOperationsInput | number
   startFen?: Prisma.StringFieldUpdateOperationsInput | string
   currentFen?: Prisma.StringFieldUpdateOperationsInput | string
+  timeControl?: Prisma.EnumChessTimeControlFieldUpdateOperationsInput | $Enums.ChessTimeControl
+  baseMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  incrementMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   ply?: Prisma.IntFieldUpdateOperationsInput | number
   ending?: Prisma.NullableEnumChessEndingFieldUpdateOperationsInput | $Enums.ChessEnding | null
   winner?: Prisma.NullableEnumChessColorFieldUpdateOperationsInput | $Enums.ChessColor | null
@@ -1784,6 +1941,9 @@ export type ChessMatchUncheckedUpdateWithoutConversationInput = {
   startId?: Prisma.IntFieldUpdateOperationsInput | number
   startFen?: Prisma.StringFieldUpdateOperationsInput | string
   currentFen?: Prisma.StringFieldUpdateOperationsInput | string
+  timeControl?: Prisma.EnumChessTimeControlFieldUpdateOperationsInput | $Enums.ChessTimeControl
+  baseMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  incrementMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   ply?: Prisma.IntFieldUpdateOperationsInput | number
   ending?: Prisma.NullableEnumChessEndingFieldUpdateOperationsInput | $Enums.ChessEnding | null
   winner?: Prisma.NullableEnumChessColorFieldUpdateOperationsInput | $Enums.ChessColor | null
@@ -1811,6 +1971,9 @@ export type ChessMatchUncheckedUpdateManyWithoutConversationInput = {
   startId?: Prisma.IntFieldUpdateOperationsInput | number
   startFen?: Prisma.StringFieldUpdateOperationsInput | string
   currentFen?: Prisma.StringFieldUpdateOperationsInput | string
+  timeControl?: Prisma.EnumChessTimeControlFieldUpdateOperationsInput | $Enums.ChessTimeControl
+  baseMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  incrementMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   ply?: Prisma.IntFieldUpdateOperationsInput | number
   ending?: Prisma.NullableEnumChessEndingFieldUpdateOperationsInput | $Enums.ChessEnding | null
   winner?: Prisma.NullableEnumChessColorFieldUpdateOperationsInput | $Enums.ChessColor | null
@@ -1835,6 +1998,9 @@ export type ChessMatchCreateManyUserInput = {
   startId: number
   startFen: string
   currentFen: string
+  timeControl?: $Enums.ChessTimeControl
+  baseMs?: number | null
+  incrementMs?: number | null
   ply?: number
   ending?: $Enums.ChessEnding | null
   winner?: $Enums.ChessColor | null
@@ -1857,6 +2023,9 @@ export type ChessMatchUpdateWithoutUserInput = {
   startId?: Prisma.IntFieldUpdateOperationsInput | number
   startFen?: Prisma.StringFieldUpdateOperationsInput | string
   currentFen?: Prisma.StringFieldUpdateOperationsInput | string
+  timeControl?: Prisma.EnumChessTimeControlFieldUpdateOperationsInput | $Enums.ChessTimeControl
+  baseMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  incrementMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   ply?: Prisma.IntFieldUpdateOperationsInput | number
   ending?: Prisma.NullableEnumChessEndingFieldUpdateOperationsInput | $Enums.ChessEnding | null
   winner?: Prisma.NullableEnumChessColorFieldUpdateOperationsInput | $Enums.ChessColor | null
@@ -1886,6 +2055,9 @@ export type ChessMatchUncheckedUpdateWithoutUserInput = {
   startId?: Prisma.IntFieldUpdateOperationsInput | number
   startFen?: Prisma.StringFieldUpdateOperationsInput | string
   currentFen?: Prisma.StringFieldUpdateOperationsInput | string
+  timeControl?: Prisma.EnumChessTimeControlFieldUpdateOperationsInput | $Enums.ChessTimeControl
+  baseMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  incrementMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   ply?: Prisma.IntFieldUpdateOperationsInput | number
   ending?: Prisma.NullableEnumChessEndingFieldUpdateOperationsInput | $Enums.ChessEnding | null
   winner?: Prisma.NullableEnumChessColorFieldUpdateOperationsInput | $Enums.ChessColor | null
@@ -1913,6 +2085,9 @@ export type ChessMatchUncheckedUpdateManyWithoutUserInput = {
   startId?: Prisma.IntFieldUpdateOperationsInput | number
   startFen?: Prisma.StringFieldUpdateOperationsInput | string
   currentFen?: Prisma.StringFieldUpdateOperationsInput | string
+  timeControl?: Prisma.EnumChessTimeControlFieldUpdateOperationsInput | $Enums.ChessTimeControl
+  baseMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  incrementMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   ply?: Prisma.IntFieldUpdateOperationsInput | number
   ending?: Prisma.NullableEnumChessEndingFieldUpdateOperationsInput | $Enums.ChessEnding | null
   winner?: Prisma.NullableEnumChessColorFieldUpdateOperationsInput | $Enums.ChessColor | null
@@ -1987,6 +2162,9 @@ export type ChessMatchSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   startId?: boolean
   startFen?: boolean
   currentFen?: boolean
+  timeControl?: boolean
+  baseMs?: boolean
+  incrementMs?: boolean
   ply?: boolean
   ending?: boolean
   winner?: boolean
@@ -2019,6 +2197,9 @@ export type ChessMatchSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   startId?: boolean
   startFen?: boolean
   currentFen?: boolean
+  timeControl?: boolean
+  baseMs?: boolean
+  incrementMs?: boolean
   ply?: boolean
   ending?: boolean
   winner?: boolean
@@ -2047,6 +2228,9 @@ export type ChessMatchSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   startId?: boolean
   startFen?: boolean
   currentFen?: boolean
+  timeControl?: boolean
+  baseMs?: boolean
+  incrementMs?: boolean
   ply?: boolean
   ending?: boolean
   winner?: boolean
@@ -2075,6 +2259,9 @@ export type ChessMatchSelectScalar = {
   startId?: boolean
   startFen?: boolean
   currentFen?: boolean
+  timeControl?: boolean
+  baseMs?: boolean
+  incrementMs?: boolean
   ply?: boolean
   ending?: boolean
   winner?: boolean
@@ -2089,7 +2276,7 @@ export type ChessMatchSelectScalar = {
   updatedAt?: boolean
 }
 
-export type ChessMatchOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "contextId" | "conversationId" | "ordinal" | "status" | "composition" | "startId" | "startFen" | "currentFen" | "ply" | "ending" | "winner" | "pgn" | "pausedReason" | "pausedAt" | "startedAt" | "endedAt" | "wordingVersion" | "deletedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["chessMatch"]>
+export type ChessMatchOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "contextId" | "conversationId" | "ordinal" | "status" | "composition" | "startId" | "startFen" | "currentFen" | "timeControl" | "baseMs" | "incrementMs" | "ply" | "ending" | "winner" | "pgn" | "pausedReason" | "pausedAt" | "startedAt" | "endedAt" | "wordingVersion" | "deletedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["chessMatch"]>
 export type ChessMatchInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   context?: boolean | Prisma.ChessMatchContextDefaultArgs<ExtArgs>
@@ -2131,6 +2318,15 @@ export type $ChessMatchPayload<ExtArgs extends runtime.Types.Extensions.Internal
     startId: number
     startFen: string
     currentFen: string
+    timeControl: $Enums.ChessTimeControl
+    /**
+     * Time each side starts with. Null = untimed.
+     */
+    baseMs: number | null
+    /**
+     * Added to the mover's clock after each landed move. Null = untimed.
+     */
+    incrementMs: number | null
     /**
      * Number of accepted half-moves. The initial position has ply 0.
      */
@@ -2588,6 +2784,9 @@ export interface ChessMatchFieldRefs {
   readonly startId: Prisma.FieldRef<"ChessMatch", 'Int'>
   readonly startFen: Prisma.FieldRef<"ChessMatch", 'String'>
   readonly currentFen: Prisma.FieldRef<"ChessMatch", 'String'>
+  readonly timeControl: Prisma.FieldRef<"ChessMatch", 'ChessTimeControl'>
+  readonly baseMs: Prisma.FieldRef<"ChessMatch", 'Float'>
+  readonly incrementMs: Prisma.FieldRef<"ChessMatch", 'Float'>
   readonly ply: Prisma.FieldRef<"ChessMatch", 'Int'>
   readonly ending: Prisma.FieldRef<"ChessMatch", 'ChessEnding'>
   readonly winner: Prisma.FieldRef<"ChessMatch", 'ChessColor'>

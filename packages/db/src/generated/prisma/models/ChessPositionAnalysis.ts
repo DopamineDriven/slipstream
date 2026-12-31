@@ -31,6 +31,9 @@ export type ChessPositionAnalysisAvgAggregateOutputType = {
   depth: number | null
   selDepth: number | null
   nodes: number | null
+  nodesPerSec: number | null
+  hashFull: number | null
+  tbHits: number | null
   elapsedMs: number | null
   scoreCp: number | null
   scoreMate: number | null
@@ -44,6 +47,9 @@ export type ChessPositionAnalysisSumAggregateOutputType = {
   depth: number | null
   selDepth: number | null
   nodes: bigint | null
+  nodesPerSec: number | null
+  hashFull: number | null
+  tbHits: bigint | null
   elapsedMs: number | null
   scoreCp: number | null
   scoreMate: number | null
@@ -62,6 +68,9 @@ export type ChessPositionAnalysisMinAggregateOutputType = {
   depth: number | null
   selDepth: number | null
   nodes: bigint | null
+  nodesPerSec: number | null
+  hashFull: number | null
+  tbHits: bigint | null
   elapsedMs: number | null
   scoreCp: number | null
   scoreMate: number | null
@@ -85,6 +94,9 @@ export type ChessPositionAnalysisMaxAggregateOutputType = {
   depth: number | null
   selDepth: number | null
   nodes: bigint | null
+  nodesPerSec: number | null
+  hashFull: number | null
+  tbHits: bigint | null
   elapsedMs: number | null
   scoreCp: number | null
   scoreMate: number | null
@@ -108,6 +120,9 @@ export type ChessPositionAnalysisCountAggregateOutputType = {
   depth: number
   selDepth: number
   nodes: number
+  nodesPerSec: number
+  hashFull: number
+  tbHits: number
   elapsedMs: number
   scoreCp: number
   scoreMate: number
@@ -128,6 +143,9 @@ export type ChessPositionAnalysisAvgAggregateInputType = {
   depth?: true
   selDepth?: true
   nodes?: true
+  nodesPerSec?: true
+  hashFull?: true
+  tbHits?: true
   elapsedMs?: true
   scoreCp?: true
   scoreMate?: true
@@ -141,6 +159,9 @@ export type ChessPositionAnalysisSumAggregateInputType = {
   depth?: true
   selDepth?: true
   nodes?: true
+  nodesPerSec?: true
+  hashFull?: true
+  tbHits?: true
   elapsedMs?: true
   scoreCp?: true
   scoreMate?: true
@@ -159,6 +180,9 @@ export type ChessPositionAnalysisMinAggregateInputType = {
   depth?: true
   selDepth?: true
   nodes?: true
+  nodesPerSec?: true
+  hashFull?: true
+  tbHits?: true
   elapsedMs?: true
   scoreCp?: true
   scoreMate?: true
@@ -182,6 +206,9 @@ export type ChessPositionAnalysisMaxAggregateInputType = {
   depth?: true
   selDepth?: true
   nodes?: true
+  nodesPerSec?: true
+  hashFull?: true
+  tbHits?: true
   elapsedMs?: true
   scoreCp?: true
   scoreMate?: true
@@ -205,6 +232,9 @@ export type ChessPositionAnalysisCountAggregateInputType = {
   depth?: true
   selDepth?: true
   nodes?: true
+  nodesPerSec?: true
+  hashFull?: true
+  tbHits?: true
   elapsedMs?: true
   scoreCp?: true
   scoreMate?: true
@@ -315,6 +345,9 @@ export type ChessPositionAnalysisGroupByOutputType = {
   depth: number | null
   selDepth: number | null
   nodes: bigint | null
+  nodesPerSec: number | null
+  hashFull: number | null
+  tbHits: bigint | null
   elapsedMs: number | null
   scoreCp: number | null
   scoreMate: number | null
@@ -361,6 +394,9 @@ export type ChessPositionAnalysisWhereInput = {
   depth?: Prisma.IntNullableFilter<"ChessPositionAnalysis"> | number | null
   selDepth?: Prisma.IntNullableFilter<"ChessPositionAnalysis"> | number | null
   nodes?: Prisma.BigIntNullableFilter<"ChessPositionAnalysis"> | bigint | number | null
+  nodesPerSec?: Prisma.FloatNullableFilter<"ChessPositionAnalysis"> | number | null
+  hashFull?: Prisma.FloatNullableFilter<"ChessPositionAnalysis"> | number | null
+  tbHits?: Prisma.BigIntNullableFilter<"ChessPositionAnalysis"> | bigint | number | null
   elapsedMs?: Prisma.FloatNullableFilter<"ChessPositionAnalysis"> | number | null
   scoreCp?: Prisma.FloatNullableFilter<"ChessPositionAnalysis"> | number | null
   scoreMate?: Prisma.IntNullableFilter<"ChessPositionAnalysis"> | number | null
@@ -388,6 +424,9 @@ export type ChessPositionAnalysisOrderByWithRelationInput = {
   depth?: Prisma.SortOrderInput | Prisma.SortOrder
   selDepth?: Prisma.SortOrderInput | Prisma.SortOrder
   nodes?: Prisma.SortOrderInput | Prisma.SortOrder
+  nodesPerSec?: Prisma.SortOrderInput | Prisma.SortOrder
+  hashFull?: Prisma.SortOrderInput | Prisma.SortOrder
+  tbHits?: Prisma.SortOrderInput | Prisma.SortOrder
   elapsedMs?: Prisma.SortOrderInput | Prisma.SortOrder
   scoreCp?: Prisma.SortOrderInput | Prisma.SortOrder
   scoreMate?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -418,6 +457,9 @@ export type ChessPositionAnalysisWhereUniqueInput = Prisma.AtLeast<{
   depth?: Prisma.IntNullableFilter<"ChessPositionAnalysis"> | number | null
   selDepth?: Prisma.IntNullableFilter<"ChessPositionAnalysis"> | number | null
   nodes?: Prisma.BigIntNullableFilter<"ChessPositionAnalysis"> | bigint | number | null
+  nodesPerSec?: Prisma.FloatNullableFilter<"ChessPositionAnalysis"> | number | null
+  hashFull?: Prisma.FloatNullableFilter<"ChessPositionAnalysis"> | number | null
+  tbHits?: Prisma.BigIntNullableFilter<"ChessPositionAnalysis"> | bigint | number | null
   elapsedMs?: Prisma.FloatNullableFilter<"ChessPositionAnalysis"> | number | null
   scoreCp?: Prisma.FloatNullableFilter<"ChessPositionAnalysis"> | number | null
   scoreMate?: Prisma.IntNullableFilter<"ChessPositionAnalysis"> | number | null
@@ -445,6 +487,9 @@ export type ChessPositionAnalysisOrderByWithAggregationInput = {
   depth?: Prisma.SortOrderInput | Prisma.SortOrder
   selDepth?: Prisma.SortOrderInput | Prisma.SortOrder
   nodes?: Prisma.SortOrderInput | Prisma.SortOrder
+  nodesPerSec?: Prisma.SortOrderInput | Prisma.SortOrder
+  hashFull?: Prisma.SortOrderInput | Prisma.SortOrder
+  tbHits?: Prisma.SortOrderInput | Prisma.SortOrder
   elapsedMs?: Prisma.SortOrderInput | Prisma.SortOrder
   scoreCp?: Prisma.SortOrderInput | Prisma.SortOrder
   scoreMate?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -476,6 +521,9 @@ export type ChessPositionAnalysisScalarWhereWithAggregatesInput = {
   depth?: Prisma.IntNullableWithAggregatesFilter<"ChessPositionAnalysis"> | number | null
   selDepth?: Prisma.IntNullableWithAggregatesFilter<"ChessPositionAnalysis"> | number | null
   nodes?: Prisma.BigIntNullableWithAggregatesFilter<"ChessPositionAnalysis"> | bigint | number | null
+  nodesPerSec?: Prisma.FloatNullableWithAggregatesFilter<"ChessPositionAnalysis"> | number | null
+  hashFull?: Prisma.FloatNullableWithAggregatesFilter<"ChessPositionAnalysis"> | number | null
+  tbHits?: Prisma.BigIntNullableWithAggregatesFilter<"ChessPositionAnalysis"> | bigint | number | null
   elapsedMs?: Prisma.FloatNullableWithAggregatesFilter<"ChessPositionAnalysis"> | number | null
   scoreCp?: Prisma.FloatNullableWithAggregatesFilter<"ChessPositionAnalysis"> | number | null
   scoreMate?: Prisma.IntNullableWithAggregatesFilter<"ChessPositionAnalysis"> | number | null
@@ -497,6 +545,9 @@ export type ChessPositionAnalysisCreateInput = {
   depth?: number | null
   selDepth?: number | null
   nodes?: bigint | number | null
+  nodesPerSec?: number | null
+  hashFull?: number | null
+  tbHits?: bigint | number | null
   elapsedMs?: number | null
   scoreCp?: number | null
   scoreMate?: number | null
@@ -524,6 +575,9 @@ export type ChessPositionAnalysisUncheckedCreateInput = {
   depth?: number | null
   selDepth?: number | null
   nodes?: bigint | number | null
+  nodesPerSec?: number | null
+  hashFull?: number | null
+  tbHits?: bigint | number | null
   elapsedMs?: number | null
   scoreCp?: number | null
   scoreMate?: number | null
@@ -547,6 +601,9 @@ export type ChessPositionAnalysisUpdateInput = {
   depth?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   selDepth?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   nodes?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  nodesPerSec?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  hashFull?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  tbHits?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   elapsedMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   scoreCp?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   scoreMate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -574,6 +631,9 @@ export type ChessPositionAnalysisUncheckedUpdateInput = {
   depth?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   selDepth?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   nodes?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  nodesPerSec?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  hashFull?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  tbHits?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   elapsedMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   scoreCp?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   scoreMate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -599,6 +659,9 @@ export type ChessPositionAnalysisCreateManyInput = {
   depth?: number | null
   selDepth?: number | null
   nodes?: bigint | number | null
+  nodesPerSec?: number | null
+  hashFull?: number | null
+  tbHits?: bigint | number | null
   elapsedMs?: number | null
   scoreCp?: number | null
   scoreMate?: number | null
@@ -620,6 +683,9 @@ export type ChessPositionAnalysisUpdateManyMutationInput = {
   depth?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   selDepth?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   nodes?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  nodesPerSec?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  hashFull?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  tbHits?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   elapsedMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   scoreCp?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   scoreMate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -643,6 +709,9 @@ export type ChessPositionAnalysisUncheckedUpdateManyInput = {
   depth?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   selDepth?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   nodes?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  nodesPerSec?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  hashFull?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  tbHits?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   elapsedMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   scoreCp?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   scoreMate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -676,6 +745,9 @@ export type ChessPositionAnalysisCountOrderByAggregateInput = {
   depth?: Prisma.SortOrder
   selDepth?: Prisma.SortOrder
   nodes?: Prisma.SortOrder
+  nodesPerSec?: Prisma.SortOrder
+  hashFull?: Prisma.SortOrder
+  tbHits?: Prisma.SortOrder
   elapsedMs?: Prisma.SortOrder
   scoreCp?: Prisma.SortOrder
   scoreMate?: Prisma.SortOrder
@@ -694,6 +766,9 @@ export type ChessPositionAnalysisAvgOrderByAggregateInput = {
   depth?: Prisma.SortOrder
   selDepth?: Prisma.SortOrder
   nodes?: Prisma.SortOrder
+  nodesPerSec?: Prisma.SortOrder
+  hashFull?: Prisma.SortOrder
+  tbHits?: Prisma.SortOrder
   elapsedMs?: Prisma.SortOrder
   scoreCp?: Prisma.SortOrder
   scoreMate?: Prisma.SortOrder
@@ -712,6 +787,9 @@ export type ChessPositionAnalysisMaxOrderByAggregateInput = {
   depth?: Prisma.SortOrder
   selDepth?: Prisma.SortOrder
   nodes?: Prisma.SortOrder
+  nodesPerSec?: Prisma.SortOrder
+  hashFull?: Prisma.SortOrder
+  tbHits?: Prisma.SortOrder
   elapsedMs?: Prisma.SortOrder
   scoreCp?: Prisma.SortOrder
   scoreMate?: Prisma.SortOrder
@@ -735,6 +813,9 @@ export type ChessPositionAnalysisMinOrderByAggregateInput = {
   depth?: Prisma.SortOrder
   selDepth?: Prisma.SortOrder
   nodes?: Prisma.SortOrder
+  nodesPerSec?: Prisma.SortOrder
+  hashFull?: Prisma.SortOrder
+  tbHits?: Prisma.SortOrder
   elapsedMs?: Prisma.SortOrder
   scoreCp?: Prisma.SortOrder
   scoreMate?: Prisma.SortOrder
@@ -753,6 +834,9 @@ export type ChessPositionAnalysisSumOrderByAggregateInput = {
   depth?: Prisma.SortOrder
   selDepth?: Prisma.SortOrder
   nodes?: Prisma.SortOrder
+  nodesPerSec?: Prisma.SortOrder
+  hashFull?: Prisma.SortOrder
+  tbHits?: Prisma.SortOrder
   elapsedMs?: Prisma.SortOrder
   scoreCp?: Prisma.SortOrder
   scoreMate?: Prisma.SortOrder
@@ -894,6 +978,9 @@ export type ChessPositionAnalysisCreateWithoutEngineConfigInput = {
   depth?: number | null
   selDepth?: number | null
   nodes?: bigint | number | null
+  nodesPerSec?: number | null
+  hashFull?: number | null
+  tbHits?: bigint | number | null
   elapsedMs?: number | null
   scoreCp?: number | null
   scoreMate?: number | null
@@ -919,6 +1006,9 @@ export type ChessPositionAnalysisUncheckedCreateWithoutEngineConfigInput = {
   depth?: number | null
   selDepth?: number | null
   nodes?: bigint | number | null
+  nodesPerSec?: number | null
+  hashFull?: number | null
+  tbHits?: bigint | number | null
   elapsedMs?: number | null
   scoreCp?: number | null
   scoreMate?: number | null
@@ -973,6 +1063,9 @@ export type ChessPositionAnalysisScalarWhereInput = {
   depth?: Prisma.IntNullableFilter<"ChessPositionAnalysis"> | number | null
   selDepth?: Prisma.IntNullableFilter<"ChessPositionAnalysis"> | number | null
   nodes?: Prisma.BigIntNullableFilter<"ChessPositionAnalysis"> | bigint | number | null
+  nodesPerSec?: Prisma.FloatNullableFilter<"ChessPositionAnalysis"> | number | null
+  hashFull?: Prisma.FloatNullableFilter<"ChessPositionAnalysis"> | number | null
+  tbHits?: Prisma.BigIntNullableFilter<"ChessPositionAnalysis"> | bigint | number | null
   elapsedMs?: Prisma.FloatNullableFilter<"ChessPositionAnalysis"> | number | null
   scoreCp?: Prisma.FloatNullableFilter<"ChessPositionAnalysis"> | number | null
   scoreMate?: Prisma.IntNullableFilter<"ChessPositionAnalysis"> | number | null
@@ -994,6 +1087,9 @@ export type ChessPositionAnalysisCreateWithoutMatchInput = {
   depth?: number | null
   selDepth?: number | null
   nodes?: bigint | number | null
+  nodesPerSec?: number | null
+  hashFull?: number | null
+  tbHits?: bigint | number | null
   elapsedMs?: number | null
   scoreCp?: number | null
   scoreMate?: number | null
@@ -1019,6 +1115,9 @@ export type ChessPositionAnalysisUncheckedCreateWithoutMatchInput = {
   depth?: number | null
   selDepth?: number | null
   nodes?: bigint | number | null
+  nodesPerSec?: number | null
+  hashFull?: number | null
+  tbHits?: bigint | number | null
   elapsedMs?: number | null
   scoreCp?: number | null
   scoreMate?: number | null
@@ -1068,6 +1167,9 @@ export type ChessPositionAnalysisCreateWithoutHintToolsInput = {
   depth?: number | null
   selDepth?: number | null
   nodes?: bigint | number | null
+  nodesPerSec?: number | null
+  hashFull?: number | null
+  tbHits?: bigint | number | null
   elapsedMs?: number | null
   scoreCp?: number | null
   scoreMate?: number | null
@@ -1094,6 +1196,9 @@ export type ChessPositionAnalysisUncheckedCreateWithoutHintToolsInput = {
   depth?: number | null
   selDepth?: number | null
   nodes?: bigint | number | null
+  nodesPerSec?: number | null
+  hashFull?: number | null
+  tbHits?: bigint | number | null
   elapsedMs?: number | null
   scoreCp?: number | null
   scoreMate?: number | null
@@ -1132,6 +1237,9 @@ export type ChessPositionAnalysisUpdateWithoutHintToolsInput = {
   depth?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   selDepth?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   nodes?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  nodesPerSec?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  hashFull?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  tbHits?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   elapsedMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   scoreCp?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   scoreMate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1158,6 +1266,9 @@ export type ChessPositionAnalysisUncheckedUpdateWithoutHintToolsInput = {
   depth?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   selDepth?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   nodes?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  nodesPerSec?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  hashFull?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  tbHits?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   elapsedMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   scoreCp?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   scoreMate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1180,6 +1291,9 @@ export type ChessPositionAnalysisCreateWithoutHintTurnsInput = {
   depth?: number | null
   selDepth?: number | null
   nodes?: bigint | number | null
+  nodesPerSec?: number | null
+  hashFull?: number | null
+  tbHits?: bigint | number | null
   elapsedMs?: number | null
   scoreCp?: number | null
   scoreMate?: number | null
@@ -1206,6 +1320,9 @@ export type ChessPositionAnalysisUncheckedCreateWithoutHintTurnsInput = {
   depth?: number | null
   selDepth?: number | null
   nodes?: bigint | number | null
+  nodesPerSec?: number | null
+  hashFull?: number | null
+  tbHits?: bigint | number | null
   elapsedMs?: number | null
   scoreCp?: number | null
   scoreMate?: number | null
@@ -1244,6 +1361,9 @@ export type ChessPositionAnalysisUpdateWithoutHintTurnsInput = {
   depth?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   selDepth?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   nodes?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  nodesPerSec?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  hashFull?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  tbHits?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   elapsedMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   scoreCp?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   scoreMate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1270,6 +1390,9 @@ export type ChessPositionAnalysisUncheckedUpdateWithoutHintTurnsInput = {
   depth?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   selDepth?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   nodes?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  nodesPerSec?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  hashFull?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  tbHits?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   elapsedMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   scoreCp?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   scoreMate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1293,6 +1416,9 @@ export type ChessPositionAnalysisCreateManyEngineConfigInput = {
   depth?: number | null
   selDepth?: number | null
   nodes?: bigint | number | null
+  nodesPerSec?: number | null
+  hashFull?: number | null
+  tbHits?: bigint | number | null
   elapsedMs?: number | null
   scoreCp?: number | null
   scoreMate?: number | null
@@ -1314,6 +1440,9 @@ export type ChessPositionAnalysisUpdateWithoutEngineConfigInput = {
   depth?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   selDepth?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   nodes?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  nodesPerSec?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  hashFull?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  tbHits?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   elapsedMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   scoreCp?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   scoreMate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1339,6 +1468,9 @@ export type ChessPositionAnalysisUncheckedUpdateWithoutEngineConfigInput = {
   depth?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   selDepth?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   nodes?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  nodesPerSec?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  hashFull?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  tbHits?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   elapsedMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   scoreCp?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   scoreMate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1363,6 +1495,9 @@ export type ChessPositionAnalysisUncheckedUpdateManyWithoutEngineConfigInput = {
   depth?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   selDepth?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   nodes?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  nodesPerSec?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  hashFull?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  tbHits?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   elapsedMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   scoreCp?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   scoreMate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1385,6 +1520,9 @@ export type ChessPositionAnalysisCreateManyMatchInput = {
   depth?: number | null
   selDepth?: number | null
   nodes?: bigint | number | null
+  nodesPerSec?: number | null
+  hashFull?: number | null
+  tbHits?: bigint | number | null
   elapsedMs?: number | null
   scoreCp?: number | null
   scoreMate?: number | null
@@ -1406,6 +1544,9 @@ export type ChessPositionAnalysisUpdateWithoutMatchInput = {
   depth?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   selDepth?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   nodes?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  nodesPerSec?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  hashFull?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  tbHits?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   elapsedMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   scoreCp?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   scoreMate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1431,6 +1572,9 @@ export type ChessPositionAnalysisUncheckedUpdateWithoutMatchInput = {
   depth?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   selDepth?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   nodes?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  nodesPerSec?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  hashFull?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  tbHits?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   elapsedMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   scoreCp?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   scoreMate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1455,6 +1599,9 @@ export type ChessPositionAnalysisUncheckedUpdateManyWithoutMatchInput = {
   depth?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   selDepth?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   nodes?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  nodesPerSec?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  hashFull?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  tbHits?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   elapsedMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   scoreCp?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   scoreMate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1518,6 +1665,9 @@ export type ChessPositionAnalysisSelect<ExtArgs extends runtime.Types.Extensions
   depth?: boolean
   selDepth?: boolean
   nodes?: boolean
+  nodesPerSec?: boolean
+  hashFull?: boolean
+  tbHits?: boolean
   elapsedMs?: boolean
   scoreCp?: boolean
   scoreMate?: boolean
@@ -1546,6 +1696,9 @@ export type ChessPositionAnalysisSelectCreateManyAndReturn<ExtArgs extends runti
   depth?: boolean
   selDepth?: boolean
   nodes?: boolean
+  nodesPerSec?: boolean
+  hashFull?: boolean
+  tbHits?: boolean
   elapsedMs?: boolean
   scoreCp?: boolean
   scoreMate?: boolean
@@ -1571,6 +1724,9 @@ export type ChessPositionAnalysisSelectUpdateManyAndReturn<ExtArgs extends runti
   depth?: boolean
   selDepth?: boolean
   nodes?: boolean
+  nodesPerSec?: boolean
+  hashFull?: boolean
+  tbHits?: boolean
   elapsedMs?: boolean
   scoreCp?: boolean
   scoreMate?: boolean
@@ -1596,6 +1752,9 @@ export type ChessPositionAnalysisSelectScalar = {
   depth?: boolean
   selDepth?: boolean
   nodes?: boolean
+  nodesPerSec?: boolean
+  hashFull?: boolean
+  tbHits?: boolean
   elapsedMs?: boolean
   scoreCp?: boolean
   scoreMate?: boolean
@@ -1609,7 +1768,7 @@ export type ChessPositionAnalysisSelectScalar = {
   createdAt?: boolean
 }
 
-export type ChessPositionAnalysisOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "matchId" | "ply" | "fen" | "purpose" | "engineConfigId" | "depth" | "selDepth" | "nodes" | "elapsedMs" | "scoreCp" | "scoreMate" | "wdlWin" | "wdlDraw" | "wdlLoss" | "bestMoveUci" | "bestMoveSan" | "principalVarUci" | "principalVarSan" | "createdAt", ExtArgs["result"]["chessPositionAnalysis"]>
+export type ChessPositionAnalysisOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "matchId" | "ply" | "fen" | "purpose" | "engineConfigId" | "depth" | "selDepth" | "nodes" | "nodesPerSec" | "hashFull" | "tbHits" | "elapsedMs" | "scoreCp" | "scoreMate" | "wdlWin" | "wdlDraw" | "wdlLoss" | "bestMoveUci" | "bestMoveSan" | "principalVarUci" | "principalVarSan" | "createdAt", ExtArgs["result"]["chessPositionAnalysis"]>
 export type ChessPositionAnalysisInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   engineConfig?: boolean | Prisma.ChessEngineConfigDefaultArgs<ExtArgs>
   match?: boolean | Prisma.ChessMatchDefaultArgs<ExtArgs>
@@ -1647,6 +1806,15 @@ export type $ChessPositionAnalysisPayload<ExtArgs extends runtime.Types.Extensio
     depth: number | null
     selDepth: number | null
     nodes: bigint | null
+    /**
+     * Measured or reported nodes per second. The underlying node count stays exact.
+     */
+    nodesPerSec: number | null
+    /**
+     * Hash table occupancy in parts per thousand (0–1000).
+     */
+    hashFull: number | null
+    tbHits: bigint | null
     elapsedMs: number | null
     /**
      * Signed centipawns, including fractional estimates. Positive favors White.
@@ -2111,6 +2279,9 @@ export interface ChessPositionAnalysisFieldRefs {
   readonly depth: Prisma.FieldRef<"ChessPositionAnalysis", 'Int'>
   readonly selDepth: Prisma.FieldRef<"ChessPositionAnalysis", 'Int'>
   readonly nodes: Prisma.FieldRef<"ChessPositionAnalysis", 'BigInt'>
+  readonly nodesPerSec: Prisma.FieldRef<"ChessPositionAnalysis", 'Float'>
+  readonly hashFull: Prisma.FieldRef<"ChessPositionAnalysis", 'Float'>
+  readonly tbHits: Prisma.FieldRef<"ChessPositionAnalysis", 'BigInt'>
   readonly elapsedMs: Prisma.FieldRef<"ChessPositionAnalysis", 'Float'>
   readonly scoreCp: Prisma.FieldRef<"ChessPositionAnalysis", 'Float'>
   readonly scoreMate: Prisma.FieldRef<"ChessPositionAnalysis", 'Int'>

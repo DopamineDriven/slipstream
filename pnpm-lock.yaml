@@ -173,20 +173,20 @@ catalogs:
       version: 1.7.32
   aws:
     '@aws-sdk/client-s3':
-      specifier: ^3.1199.0
-      version: 3.1199.0
+      specifier: ^3.1200.0
+      version: 3.1200.0
     '@aws-sdk/client-secrets-manager':
-      specifier: ^3.1199.0
-      version: 3.1199.0
+      specifier: ^3.1200.0
+      version: 3.1200.0
     '@aws-sdk/credential-providers':
-      specifier: ^3.1199.0
-      version: 3.1199.0
+      specifier: ^3.1200.0
+      version: 3.1200.0
     '@aws-sdk/lib-storage':
-      specifier: ^3.1199.0
-      version: 3.1199.0
+      specifier: ^3.1200.0
+      version: 3.1200.0
     '@aws-sdk/s3-request-presigner':
-      specifier: ^3.1199.0
-      version: 3.1199.0
+      specifier: ^3.1200.0
+      version: 3.1200.0
     '@aws-sdk/types':
       specifier: ^3.975.3
       version: 3.975.3
@@ -238,14 +238,14 @@ catalogs:
       specifier: ^0.3.0
       version: 0.3.0
     '@d0paminedriven/chessdown':
-      specifier: ^0.2.0
-      version: 0.2.0
+      specifier: ^0.3.0
+      version: 0.3.0
     '@d0paminedriven/chessdown-stocked':
-      specifier: ^0.2.0
-      version: 0.2.0
+      specifier: ^0.3.0
+      version: 0.3.0
     '@d0paminedriven/chessdown-wasm':
-      specifier: ^0.2.0
-      version: 0.2.0
+      specifier: ^0.3.0
+      version: 0.3.0
     '@d0paminedriven/docdown':
       specifier: ^0.6.0
       version: 0.6.0
@@ -264,6 +264,9 @@ catalogs:
     '@d0paminedriven/fs':
       specifier: ^12.20.0
       version: 12.20.0
+    '@d0paminedriven/icons':
+      specifier: ^1.5.0
+      version: 1.5.0
     '@d0paminedriven/iso-3166-1':
       specifier: ^1.4.0
       version: 1.4.0
@@ -289,8 +292,8 @@ catalogs:
       specifier: ^1.0.6
       version: 1.0.6
     '@d0paminedriven/type-utils':
-      specifier: ^1.3.0
-      version: 1.3.0
+      specifier: ^1.4.0
+      version: 1.4.0
     '@d0paminedriven/videodown':
       specifier: ^0.4.0
       version: 0.4.0
@@ -313,6 +316,10 @@ catalogs:
     decimal.js:
       specifier: ^10.6.0
       version: 10.6.0
+  dnd:
+    '@dnd-kit/react':
+      specifier: ^0.5.4
+      version: 0.5.4
   dotenv:
     dotenv:
       specifier: ^18.0.10
@@ -363,8 +370,8 @@ catalogs:
       specifier: ^0.16.8
       version: 0.16.8
     katex:
-      specifier: ^0.19.5
-      version: 0.19.5
+      specifier: ^0.19.6
+      version: 0.19.6
   lightningcss:
     unplugin-lightningcss:
       specifier: ^0.5.0
@@ -379,21 +386,21 @@ catalogs:
       version: 4.0.4
   mistral:
     '@mistralai/mistralai':
-      specifier: ^4.3.0
-      version: 4.3.0
+      specifier: ^4.4.0
+      version: 4.4.0
   motion:
     motion:
-      specifier: ^15.0.3
-      version: 15.0.3
+      specifier: ^15.0.4
+      version: 15.0.4
     motion-dom:
-      specifier: ^15.0.3
-      version: 15.0.3
+      specifier: ^15.0.4
+      version: 15.0.4
     motion-plus:
       specifier: npm:@motionplus/core@^6.2.0
       version: 6.2.0
     motion-utils:
-      specifier: ^15.0.0
-      version: 15.0.0
+      specifier: ^15.0.4
+      version: 15.0.4
   nanoid:
     nanoid:
       specifier: ^6.0.2
@@ -414,8 +421,8 @@ catalogs:
       specifier: ^26.6.12
       version: 26.6.12
     node-html-parser:
-      specifier: ^9.0.25
-      version: 9.0.25
+      specifier: ^9.1.0
+      version: 9.1.0
     nodemon:
       specifier: ^3.1.15
       version: 3.1.15
@@ -425,8 +432,8 @@ catalogs:
       version: 18.0.0
   openai:
     openai:
-      specifier: ^7.82.1
-      version: 7.82.1
+      specifier: ^7.83.0
+      version: 7.83.0
   ox:
     oxfmt:
       specifier: ^0.85.0
@@ -636,8 +643,8 @@ catalogs:
       version: 4.8.3
   smithy:
     '@smithy/node-http-handler':
-      specifier: ^4.14.2
-      version: 4.14.2
+      specifier: ^4.14.3
+      version: 4.14.3
     '@smithy/types':
       specifier: ^4.22.0
       version: 4.22.0
@@ -668,8 +675,8 @@ catalogs:
       version: 2.5.1
   tanstack:
     '@tanstack/react-virtual':
-      specifier: ^3.15.5
-      version: 3.15.5
+      specifier: ^3.15.6
+      version: 3.15.6
   test:
     '@playwright/test':
       specifier: ^1.66.1
@@ -691,8 +698,8 @@ catalogs:
       version: 2.9.1
   tsrs:
     tsrs:
-      specifier: ^7.1.0
-      version: 7.1.0
+      specifier: ^7.1.1
+      version: 7.1.1
   tsx:
     tsx:
       specifier: ^4.23.18
@@ -728,8 +735,8 @@ catalogs:
       version: 1.5.0
   unified:
     unified:
-      specifier: ^11.0.5
-      version: 11.0.5
+      specifier: ^11.0.6
+      version: 11.0.6
   unist:
     '@types/unist':
       specifier: ^3.0.3
@@ -755,12 +762,12 @@ catalogs:
       specifier: ^2.0.1
       version: 2.0.1
     '@vercel/functions':
-      specifier: ^4.0.9
-      version: 4.0.9
+      specifier: ^4.0.10
+      version: 4.0.10
   vfile:
     vfile:
-      specifier: ^6.0.3
-      version: 6.0.3
+      specifier: ^6.0.4
+      version: 6.0.4
   vite:
     '@vitejs/plugin-react':
       specifier: ^6.4.0
@@ -822,7 +829,7 @@ importers:
         version: 3.10.3
       tsrs:
         specifier: catalog:tsrs
-        version: 7.1.0
+        version: 7.1.1
       tsx:
         specifier: catalog:tsx
         version: 4.23.18
@@ -864,13 +871,13 @@ importers:
         version: 3.0.8
       motion:
         specifier: catalog:motion
-        version: 15.0.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 15.0.4(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       motion-plus:
         specifier: catalog:motion
-        version: '@motionplus/core@6.2.0(motion@15.0.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)'
+        version: '@motionplus/core@6.2.0(motion@15.0.4(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)'
       motion-utils:
         specifier: catalog:motion
-        version: 15.0.0
+        version: 15.0.4
       next:
         specifier: catalog:next
         version: 16.5.3(@babel/core@7.29.7(supports-color@7.2.0))(@opentelemetry/api@1.9.1)(@playwright/test@1.66.1)(@types/node@26.6.12)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -949,7 +956,7 @@ importers:
         version: 19.3.0(@types/react@19.3.4)
       '@vercel/functions':
         specifier: catalog:vercel
-        version: 4.0.9(@aws-sdk/credential-provider-web-identity@3.973.4)(ws@8.23.4)
+        version: 4.0.10(@aws-sdk/credential-provider-web-identity@3.973.5)(ws@8.23.4)
       autoprefixer:
         specifier: catalog:styles
         version: 10.7.1(postcss@8.5.35)
@@ -964,7 +971,7 @@ importers:
         version: 31.3.0(@napi-rs/canvas@1.2.1)(@noble/hashes@2.2.0)
       motion-dom:
         specifier: catalog:motion
-        version: 15.0.3
+        version: 15.0.4
       oxlint:
         specifier: catalog:ox
         version: 1.100.0
@@ -982,7 +989,7 @@ importers:
         version: 2.9.1
       tsrs:
         specifier: catalog:tsrs
-        version: 7.1.0
+        version: 7.1.1
       tsx:
         specifier: catalog:tsx
         version: 4.23.18
@@ -997,7 +1004,7 @@ importers:
     dependencies:
       '@aws-sdk/client-secrets-manager':
         specifier: catalog:aws
-        version: 3.1199.0
+        version: 3.1200.0
       '@base-ui/react':
         specifier: catalog:bui
         version: 1.10.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -1006,7 +1013,7 @@ importers:
         version: 0.3.0
       '@d0paminedriven/chessdown-wasm':
         specifier: catalog:dd
-        version: 0.2.0
+        version: 0.3.0
       '@d0paminedriven/docdown-wasm':
         specifier: catalog:dd
         version: 0.6.0
@@ -1016,6 +1023,9 @@ importers:
       '@d0paminedriven/fs':
         specifier: catalog:dd
         version: 12.20.0
+      '@d0paminedriven/icons':
+        specifier: catalog:dd
+        version: 1.5.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@d0paminedriven/iso-3166-1':
         specifier: catalog:dd
         version: 1.4.0
@@ -1033,7 +1043,7 @@ importers:
         version: 1.0.6
       '@d0paminedriven/type-utils':
         specifier: catalog:dd
-        version: 1.3.0
+        version: 1.4.0
       '@d0paminedriven/videodown':
         specifier: catalog:dd
         version: 0.4.0
@@ -1043,6 +1053,9 @@ importers:
       '@d0paminedriven/xlsxdown-wasm':
         specifier: catalog:dd
         version: 0.15.0
+      '@dnd-kit/react':
+        specifier: catalog:dnd
+        version: 0.5.4(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@paralleldrive/cuid2':
         specifier: catalog:cuid2
         version: 3.3.0
@@ -1123,7 +1136,7 @@ importers:
         version: link:../../packages/video-gen
       '@tanstack/react-virtual':
         specifier: catalog:tanstack
-        version: 3.15.5(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 3.15.6(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@vercel/analytics':
         specifier: catalog:vercel
         version: 2.0.1(next@16.5.3(@babel/core@7.29.7(supports-color@7.2.0))(@opentelemetry/api@1.9.1)(@playwright/test@1.66.1)(@types/node@26.6.12)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
@@ -1156,13 +1169,13 @@ importers:
         version: 3.0.8
       katex:
         specifier: catalog:katex
-        version: 0.19.5
+        version: 0.19.6
       motion:
         specifier: catalog:motion
-        version: 15.0.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 15.0.4(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       motion-plus:
         specifier: catalog:motion
-        version: '@motionplus/core@6.2.0(motion@15.0.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)'
+        version: '@motionplus/core@6.2.0(motion@15.0.4(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)'
       nanoid:
         specifier: catalog:nanoid
         version: 6.0.2
@@ -1228,7 +1241,7 @@ importers:
         version: 1.5.0
       unified:
         specifier: catalog:unified
-        version: 11.0.5
+        version: 11.0.6
       use-sync-external-store:
         specifier: catalog:store
         version: 1.7.0(react@19.3.1)
@@ -1237,7 +1250,7 @@ importers:
         version: 1.1.2(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       vfile:
         specifier: catalog:vfile
-        version: 6.0.3
+        version: 6.0.4
     devDependencies:
       '@playwright/test':
         specifier: catalog:test
@@ -1298,7 +1311,7 @@ importers:
         version: 1.7.0
       '@vercel/functions':
         specifier: catalog:vercel
-        version: 4.0.9(@aws-sdk/credential-provider-web-identity@3.973.4)(ws@8.23.4)
+        version: 4.0.10(@aws-sdk/credential-provider-web-identity@3.973.5)(ws@8.23.4)
       autoprefixer:
         specifier: catalog:styles
         version: 10.7.1(postcss@8.5.35)
@@ -1322,10 +1335,10 @@ importers:
         version: 31.3.0(@napi-rs/canvas@1.2.1)(@noble/hashes@2.2.0)
       motion-dom:
         specifier: catalog:motion
-        version: 15.0.3
+        version: 15.0.4
       motion-utils:
         specifier: catalog:motion
-        version: 15.0.0
+        version: 15.0.4
       oxlint:
         specifier: catalog:ox
         version: 1.100.0
@@ -1346,7 +1359,7 @@ importers:
         version: 2.9.1
       tsrs:
         specifier: catalog:tsrs
-        version: 7.1.0
+        version: 7.1.1
       tsx:
         specifier: catalog:tsx
         version: 4.23.18
@@ -1370,16 +1383,16 @@ importers:
         version: 1.25.0(zod@4.6.7)
       '@aws-sdk/client-s3':
         specifier: catalog:aws
-        version: 3.1199.0
+        version: 3.1200.0
       '@aws-sdk/client-secrets-manager':
         specifier: catalog:aws
-        version: 3.1199.0
+        version: 3.1200.0
       '@aws-sdk/credential-providers':
         specifier: catalog:aws
-        version: 3.1199.0
+        version: 3.1200.0
       '@aws-sdk/s3-request-presigner':
         specifier: catalog:aws
-        version: 3.1199.0
+        version: 3.1200.0
       '@aws-sdk/types':
         specifier: catalog:aws
         version: 3.975.3
@@ -1388,7 +1401,7 @@ importers:
         version: 0.3.0
       '@d0paminedriven/chessdown-stocked':
         specifier: catalog:dd
-        version: 0.2.0
+        version: 0.3.0
       '@d0paminedriven/docdown':
         specifier: catalog:dd
         version: 0.6.0
@@ -1415,7 +1428,7 @@ importers:
         version: 0.27.0
       '@d0paminedriven/type-utils':
         specifier: catalog:dd
-        version: 1.3.0
+        version: 1.4.0
       '@d0paminedriven/videodown':
         specifier: catalog:dd
         version: 0.4.0
@@ -1433,7 +1446,7 @@ importers:
         version: 0.2.17
       '@mistralai/mistralai':
         specifier: catalog:mistral
-        version: 4.3.0(@aws-sdk/client-s3@3.1199.0)(@opentelemetry/api@1.9.1)(supports-color@5.5.0)
+        version: 4.4.0(@aws-sdk/client-s3@3.1200.0)(@opentelemetry/api@1.9.1)(supports-color@5.5.0)
       '@modelcontextprotocol/sdk':
         specifier: catalog:mcp
         version: 1.32.3(supports-color@5.5.0)(zod@4.6.7)
@@ -1484,7 +1497,7 @@ importers:
         version: 8.18.2
       cohere-ai:
         specifier: catalog:cohere
-        version: 8.3.1(@aws-sdk/credential-providers@3.1199.0)(@smithy/signature-v4@5.8.0)
+        version: 8.3.1(@aws-sdk/credential-providers@3.1200.0)(@smithy/signature-v4@5.8.0)
       dotenv:
         specifier: catalog:dotenv
         version: 18.0.10
@@ -1502,10 +1515,10 @@ importers:
         version: 6.0.2
       node-html-parser:
         specifier: catalog:node
-        version: 9.0.25
+        version: 9.1.0
       openai:
         specifier: catalog:openai
-        version: 7.82.1(@aws-sdk/credential-provider-node@3.973.4)(@smithy/signature-v4@5.8.0)(google-auth-library@10.6.2(supports-color@5.5.0))(undici@8.14.1)(ws@8.23.4)(zod@4.6.7)
+        version: 7.83.0(@aws-sdk/credential-provider-node@3.973.5)(@smithy/signature-v4@5.8.0)(google-auth-library@10.6.2(supports-color@5.5.0))(undici@8.14.1)(ws@8.23.4)(zod@4.6.7)
       p-limit:
         specifier: catalog:p-limit
         version: 7.3.3
@@ -1563,10 +1576,10 @@ importers:
         version: 1.6.0
       tsdown:
         specifier: catalog:tsdown
-        version: 0.23.13(@tsdown/css@0.23.13)(tsrs@7.1.0)(tsx@4.23.18)(typescript@7.1.2)
+        version: 0.23.13(@tsdown/css@0.23.13)(tsrs@7.1.1)(tsx@4.23.18)(typescript@7.1.2)
       tsrs:
         specifier: catalog:tsrs
-        version: 7.1.0
+        version: 7.1.1
       tsx:
         specifier: catalog:tsx
         version: 4.23.18
@@ -1602,13 +1615,13 @@ importers:
         version: 3.10.3
       tsdown:
         specifier: catalog:tsdown
-        version: 0.23.13(@tsdown/css@0.23.13)(tsrs@7.1.0)(tsx@4.23.18)(typescript@7.1.2)
+        version: 0.23.13(@tsdown/css@0.23.13)(tsrs@7.1.1)(tsx@4.23.18)(typescript@7.1.2)
       tslib:
         specifier: catalog:tslib
         version: 2.9.1
       tsrs:
         specifier: catalog:tsrs
-        version: 7.1.0
+        version: 7.1.1
       tsx:
         specifier: catalog:tsx
         version: 4.23.18
@@ -1672,13 +1685,13 @@ importers:
         version: 1.6.0
       tsdown:
         specifier: catalog:tsdown
-        version: 0.23.13(@tsdown/css@0.23.13)(tsrs@7.1.0)(tsx@4.23.18)(typescript@7.1.2)
+        version: 0.23.13(@tsdown/css@0.23.13)(tsrs@7.1.1)(tsx@4.23.18)(typescript@7.1.2)
       tslib:
         specifier: catalog:tslib
         version: 2.9.1
       tsrs:
         specifier: catalog:tsrs
-        version: 7.1.0
+        version: 7.1.1
       tsx:
         specifier: catalog:tsx
         version: 4.23.18
@@ -1690,10 +1703,10 @@ importers:
     dependencies:
       '@aws-sdk/client-secrets-manager':
         specifier: catalog:aws
-        version: 3.1199.0
+        version: 3.1200.0
       '@aws-sdk/credential-providers':
         specifier: catalog:aws
-        version: 3.1199.0
+        version: 3.1200.0
       dotenv:
         specifier: catalog:dotenv
         version: 18.0.10
@@ -1703,7 +1716,7 @@ importers:
         version: 12.20.0
       '@d0paminedriven/type-utils':
         specifier: catalog:dd
-        version: 1.3.0
+        version: 1.4.0
       '@slipstream/oxlint':
         specifier: workspace:*
         version: link:../../tooling/oxlint
@@ -1730,13 +1743,13 @@ importers:
         version: 3.10.3
       tsdown:
         specifier: catalog:tsdown
-        version: 0.23.13(@tsdown/css@0.23.13)(tsrs@7.1.0)(tsx@4.23.18)(typescript@7.1.2)
+        version: 0.23.13(@tsdown/css@0.23.13)(tsrs@7.1.1)(tsx@4.23.18)(typescript@7.1.2)
       tslib:
         specifier: catalog:tslib
         version: 2.9.1
       tsrs:
         specifier: catalog:tsrs
-        version: 7.1.0
+        version: 7.1.1
       tsx:
         specifier: catalog:tsx
         version: 4.23.18
@@ -1776,7 +1789,7 @@ importers:
         version: 0.27.0
       '@d0paminedriven/type-utils':
         specifier: catalog:dd
-        version: 1.3.0
+        version: 1.4.0
       '@d0paminedriven/videodown':
         specifier: catalog:dd
         version: 0.4.0
@@ -1821,13 +1834,13 @@ importers:
         version: 1.6.0
       tsdown:
         specifier: catalog:tsdown
-        version: 0.23.13(@tsdown/css@0.23.13)(tsrs@7.1.0)(tsx@4.23.18)(typescript@7.1.2)
+        version: 0.23.13(@tsdown/css@0.23.13)(tsrs@7.1.1)(tsx@4.23.18)(typescript@7.1.2)
       tslib:
         specifier: catalog:tslib
         version: 2.9.1
       tsrs:
         specifier: catalog:tsrs
-        version: 7.1.0
+        version: 7.1.1
       tsx:
         specifier: catalog:tsx
         version: 4.23.18
@@ -1839,10 +1852,10 @@ importers:
     dependencies:
       '@aws-sdk/client-secrets-manager':
         specifier: catalog:aws
-        version: 3.1199.0
+        version: 3.1200.0
       '@aws-sdk/credential-providers':
         specifier: catalog:aws
-        version: 3.1199.0
+        version: 3.1200.0
       '@slipstream/credentials':
         specifier: workspace:*
         version: link:../credentials-service
@@ -1879,13 +1892,13 @@ importers:
         version: 3.10.3
       tsdown:
         specifier: catalog:tsdown
-        version: 0.23.13(@tsdown/css@0.23.13)(tsrs@7.1.0)(tsx@4.23.18)(typescript@7.1.2)
+        version: 0.23.13(@tsdown/css@0.23.13)(tsrs@7.1.1)(tsx@4.23.18)(typescript@7.1.2)
       tslib:
         specifier: catalog:tslib
         version: 2.9.1
       tsrs:
         specifier: catalog:tsrs
-        version: 7.1.0
+        version: 7.1.1
       tsx:
         specifier: catalog:tsx
         version: 4.23.18
@@ -1922,13 +1935,13 @@ importers:
         version: 3.10.3
       tsdown:
         specifier: catalog:tsdown
-        version: 0.23.13(@tsdown/css@0.23.13)(tsrs@7.1.0)(tsx@4.23.18)(typescript@7.1.2)
+        version: 0.23.13(@tsdown/css@0.23.13)(tsrs@7.1.1)(tsx@4.23.18)(typescript@7.1.2)
       tslib:
         specifier: catalog:tslib
         version: 2.9.1
       tsrs:
         specifier: catalog:tsrs
-        version: 7.1.0
+        version: 7.1.1
       tsx:
         specifier: catalog:tsx
         version: 4.23.18
@@ -1964,13 +1977,13 @@ importers:
         version: 3.10.3
       tsdown:
         specifier: catalog:tsdown
-        version: 0.23.13(@tsdown/css@0.23.13)(tsrs@7.1.0)(tsx@4.23.18)(typescript@7.1.2)
+        version: 0.23.13(@tsdown/css@0.23.13)(tsrs@7.1.1)(tsx@4.23.18)(typescript@7.1.2)
       tslib:
         specifier: catalog:tslib
         version: 2.9.1
       tsrs:
         specifier: catalog:tsrs
-        version: 7.1.0
+        version: 7.1.1
       tsx:
         specifier: catalog:tsx
         version: 4.23.18
@@ -2019,13 +2032,13 @@ importers:
         version: 3.10.3
       tsdown:
         specifier: catalog:tsdown
-        version: 0.23.13(@tsdown/css@0.23.13)(tsrs@7.1.0)(tsx@4.23.18)(typescript@7.1.2)
+        version: 0.23.13(@tsdown/css@0.23.13)(tsrs@7.1.1)(tsx@4.23.18)(typescript@7.1.2)
       tslib:
         specifier: catalog:tslib
         version: 2.9.1
       tsrs:
         specifier: catalog:tsrs
-        version: 7.1.0
+        version: 7.1.1
       tsx:
         specifier: catalog:tsx
         version: 4.23.18
@@ -2037,16 +2050,16 @@ importers:
     dependencies:
       '@aws-sdk/client-s3':
         specifier: catalog:aws
-        version: 3.1199.0
+        version: 3.1200.0
       '@aws-sdk/credential-providers':
         specifier: catalog:aws
-        version: 3.1199.0
+        version: 3.1200.0
       '@aws-sdk/lib-storage':
         specifier: catalog:aws
-        version: 3.1199.0
+        version: 3.1200.0
       '@aws-sdk/s3-request-presigner':
         specifier: catalog:aws
-        version: 3.1199.0
+        version: 3.1200.0
       '@aws-sdk/types':
         specifier: catalog:aws
         version: 3.975.3
@@ -2055,7 +2068,7 @@ importers:
         version: link:../types
       '@smithy/node-http-handler':
         specifier: catalog:smithy
-        version: 4.14.2
+        version: 4.14.3
     devDependencies:
       '@slipstream/oxlint':
         specifier: workspace:*
@@ -2080,13 +2093,13 @@ importers:
         version: 3.10.3
       tsdown:
         specifier: catalog:tsdown
-        version: 0.23.13(@tsdown/css@0.23.13)(tsrs@7.1.0)(tsx@4.23.18)(typescript@7.1.2)
+        version: 0.23.13(@tsdown/css@0.23.13)(tsrs@7.1.1)(tsx@4.23.18)(typescript@7.1.2)
       tslib:
         specifier: catalog:tslib
         version: 2.9.1
       tsrs:
         specifier: catalog:tsrs
-        version: 7.1.0
+        version: 7.1.1
       tsx:
         specifier: catalog:tsx
         version: 4.23.18
@@ -2123,13 +2136,13 @@ importers:
         version: 3.10.3
       tsdown:
         specifier: catalog:tsdown
-        version: 0.23.13(@tsdown/css@0.23.13)(tsrs@7.1.0)(tsx@4.23.18)(typescript@7.1.2)
+        version: 0.23.13(@tsdown/css@0.23.13)(tsrs@7.1.1)(tsx@4.23.18)(typescript@7.1.2)
       tslib:
         specifier: catalog:tslib
         version: 2.9.1
       tsrs:
         specifier: catalog:tsrs
-        version: 7.1.0
+        version: 7.1.1
       tsx:
         specifier: catalog:tsx
         version: 4.23.18
@@ -2141,7 +2154,7 @@ importers:
     dependencies:
       '@d0paminedriven/chessdown':
         specifier: catalog:dd
-        version: 0.2.0
+        version: 0.3.0
       '@d0paminedriven/fs':
         specifier: catalog:dd
         version: 12.20.0
@@ -2193,13 +2206,13 @@ importers:
         version: 3.10.3
       tsdown:
         specifier: catalog:tsdown
-        version: 0.23.13(@tsdown/css@0.23.13)(tsrs@7.1.0)(tsx@4.23.18)(typescript@7.1.2)
+        version: 0.23.13(@tsdown/css@0.23.13)(tsrs@7.1.1)(tsx@4.23.18)(typescript@7.1.2)
       tslib:
         specifier: catalog:tslib
         version: 2.9.1
       tsrs:
         specifier: catalog:tsrs
-        version: 7.1.0
+        version: 7.1.1
       tsx:
         specifier: catalog:tsx
         version: 4.23.18
@@ -2292,10 +2305,10 @@ importers:
         version: 3.2.4
       motion:
         specifier: catalog:motion
-        version: 15.0.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 15.0.4(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       motion-plus:
         specifier: catalog:motion
-        version: '@motionplus/core@6.2.0(motion@15.0.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)'
+        version: '@motionplus/core@6.2.0(motion@15.0.4(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)'
       tailwind-merge:
         specifier: catalog:tw
         version: 3.7.3
@@ -2365,19 +2378,19 @@ importers:
         version: 1.6.0
       rolldown-plugin-dts:
         specifier: catalog:rolldown
-        version: 0.31.3(rolldown@1.6.0)(tsrs@7.1.0)(typescript@7.1.2)
+        version: 0.31.3(rolldown@1.6.0)(tsrs@7.1.1)(typescript@7.1.2)
       tailwindcss:
         specifier: catalog:tw
         version: 4.3.5
       tsdown:
         specifier: catalog:tsdown
-        version: 0.23.13(@tsdown/css@0.23.13)(tsrs@7.1.0)(tsx@4.23.18)(typescript@7.1.2)
+        version: 0.23.13(@tsdown/css@0.23.13)(tsrs@7.1.1)(tsx@4.23.18)(typescript@7.1.2)
       tslib:
         specifier: catalog:tslib
         version: 2.9.1
       tsrs:
         specifier: catalog:tsrs
-        version: 7.1.0
+        version: 7.1.1
       tsx:
         specifier: catalog:tsx
         version: 4.23.18
@@ -2420,13 +2433,13 @@ importers:
         version: 3.10.3
       tsdown:
         specifier: catalog:tsdown
-        version: 0.23.13(@tsdown/css@0.23.13)(tsrs@7.1.0)(tsx@4.23.18)(typescript@7.1.2)
+        version: 0.23.13(@tsdown/css@0.23.13)(tsrs@7.1.1)(tsx@4.23.18)(typescript@7.1.2)
       tslib:
         specifier: catalog:tslib
         version: 2.9.1
       tsrs:
         specifier: catalog:tsrs
-        version: 7.1.0
+        version: 7.1.1
       tsx:
         specifier: catalog:tsx
         version: 4.23.18
@@ -2466,13 +2479,13 @@ importers:
         version: 3.10.3
       tsdown:
         specifier: catalog:tsdown
-        version: 0.23.13(@tsdown/css@0.23.13)(tsrs@7.1.0)(tsx@4.23.18)(typescript@7.1.2)
+        version: 0.23.13(@tsdown/css@0.23.13)(tsrs@7.1.1)(tsx@4.23.18)(typescript@7.1.2)
       tslib:
         specifier: catalog:tslib
         version: 2.9.1
       tsrs:
         specifier: catalog:tsrs
-        version: 7.1.0
+        version: 7.1.1
       tsx:
         specifier: catalog:tsx
         version: 4.23.18
@@ -2503,13 +2516,13 @@ importers:
         version: 0.85.0
       tsdown:
         specifier: catalog:tsdown
-        version: 0.23.13(@tsdown/css@0.23.13)(tsrs@7.1.0)(tsx@4.23.18)(typescript@7.1.2)
+        version: 0.23.13(@tsdown/css@0.23.13)(tsrs@7.1.1)(tsx@4.23.18)(typescript@7.1.2)
       tslib:
         specifier: catalog:tslib
         version: 2.9.1
       tsrs:
         specifier: catalog:tsrs
-        version: 7.1.0
+        version: 7.1.1
       tsx:
         specifier: catalog:tsx
         version: 4.23.18
@@ -2543,13 +2556,13 @@ importers:
         version: 1.100.0
       tsdown:
         specifier: catalog:tsdown
-        version: 0.23.13(@tsdown/css@0.23.13)(tsrs@7.1.0)(tsx@4.23.18)(typescript@7.1.2)
+        version: 0.23.13(@tsdown/css@0.23.13)(tsrs@7.1.1)(tsx@4.23.18)(typescript@7.1.2)
       tslib:
         specifier: catalog:tslib
         version: 2.9.1
       tsrs:
         specifier: catalog:tsrs
-        version: 7.1.0
+        version: 7.1.1
       tsx:
         specifier: catalog:tsx
         version: 4.23.18
@@ -2603,13 +2616,13 @@ importers:
         version: 3.10.3
       tsdown:
         specifier: catalog:tsdown
-        version: 0.23.13(@tsdown/css@0.23.13)(tsrs@7.1.0)(tsx@4.23.18)(typescript@7.1.2)
+        version: 0.23.13(@tsdown/css@0.23.13)(tsrs@7.1.1)(tsx@4.23.18)(typescript@7.1.2)
       tslib:
         specifier: catalog:tslib
         version: 2.9.1
       tsrs:
         specifier: catalog:tsrs
-        version: 7.1.0
+        version: 7.1.1
       tsx:
         specifier: catalog:tsx
         version: 4.23.18
@@ -2632,84 +2645,84 @@ packages:
       zod:
         optional: true
 
-  '@aws-sdk/checksums@3.1003.2':
-    resolution: {integrity: sha512-KM0zIX9WaJ2ELuyE96d9044Od1PMLNZODD2HJXqPW1hFwyRPbGxQr8NQIZixcKUcc4GDR3LjOz3F4kEYYA4bww==}
+  '@aws-sdk/checksums@3.1003.3':
+    resolution: {integrity: sha512-Lt1SvTXWBIigHFytv6HVE8Q6wLOvzDvDESq2GpeSt2r9B9dfGUtdjzS5axVxUzwmp+wYPEimrLSLAdLQmZBEBg==}
     engines: {node: '>=20.0.0'}
 
-  '@aws-sdk/client-s3@3.1199.0':
-    resolution: {integrity: sha512-weXB8kmRiq7/vZ1PG1d4lhVpslp0ln+6AFI5UfdcykTxE9A821fZE6rmK9iqbchkniu+uen/EadMFtIWo9p5XA==}
+  '@aws-sdk/client-s3@3.1200.0':
+    resolution: {integrity: sha512-8M6f/5hK/biL3E3/iPl8utBu/jNnLKT+vGngk/Ua8YYGimEfyLsfqd5p/HLCeIzrSoHC5eP7PkyJgQVSdUHuSw==}
     engines: {node: '>=20.0.0'}
 
-  '@aws-sdk/client-secrets-manager@3.1199.0':
-    resolution: {integrity: sha512-CAl7aJ+VSc52uZArJJwBcaquDxYyXMI704Ze4L1LbVE3JmYIfk/xbAwI7rxCp1HUEyNEXsFB+m1oCCfnRzgrkQ==}
+  '@aws-sdk/client-secrets-manager@3.1200.0':
+    resolution: {integrity: sha512-KOH3zB1zFGE3V5avhMdZ6pb+LgvWJppyYm7/29zfjDUc/fk6TXEEZJDQWAtB1iLdW5uSW3pwmCUatIaEbNHTxQ==}
     engines: {node: '>=20.0.0'}
 
-  '@aws-sdk/core@3.982.4':
-    resolution: {integrity: sha512-f0J2GYcCwLBNlv4TtHnTvNRoxv/GtP50FHSwDQOt1x+TzmVIu3ytUo5oyBS3QkLtm3z9p2lyH7cQW4asMcbfIA==}
+  '@aws-sdk/core@3.982.5':
+    resolution: {integrity: sha512-bdY47DLUe5dwrB2t4sXedlzwMCfbPVVTWMjoXOyPHPMleIRJogJkpwIpMkFomtJDUcdqeLJqVQBx1W45hBB0Kg==}
     engines: {node: '>=20.0.0'}
 
-  '@aws-sdk/credential-provider-cognito-identity@3.973.4':
-    resolution: {integrity: sha512-WJZWY2JRQD6V2Z8QZoFpMt0k/2W4U9P/rh5w6SPVS9j4Z7l+zgVdyS6eNQgh9U/Ey3h6tQATTN6Bsq58DI8tYw==}
+  '@aws-sdk/credential-provider-cognito-identity@3.973.5':
+    resolution: {integrity: sha512-16soCyMeFZGtWSvc5r6m9aBkld7GeT59Tn/3XWlKO+WzopCLKsVlwUijahIu1iW46XQU6IENcRauE7dU6qb7bQ==}
     engines: {node: '>=20.0.0'}
 
-  '@aws-sdk/credential-provider-env@3.972.93':
-    resolution: {integrity: sha512-yim+nMmyeqVF6lseOv7ER5niXeHuDG4Ht7cVKurVHLTcLVdg54O9JlaltIYz12mo8JmxWKYlViabUB5eIP07vQ==}
+  '@aws-sdk/credential-provider-env@3.972.94':
+    resolution: {integrity: sha512-t/+1QAgIArIhQfp6evHGgUv8dJxzW2vDOsHC3Iwm+oXcC6vkjAJggqnfpHsyr6x9PYuq/aBjnpZgKn7AQKe94w==}
     engines: {node: '>=20.0.0'}
 
-  '@aws-sdk/credential-provider-http@3.973.4':
-    resolution: {integrity: sha512-3hPVWtX4Hi37p4q7BT/gz/eCKX0EB/Anb6ht0D9Eeok3YKoMiDAcQNJ+8vS3gb4TfvLF0U3gzybXqWl4tiypHg==}
+  '@aws-sdk/credential-provider-http@3.973.5':
+    resolution: {integrity: sha512-LcuF0qaKu3VFIPzFuG3k2D5cNmir86vK2NFTtm7ywyFPmBYT91YHbB/A7R0R4ssCFwSBLXbqBcG+60EX/L5+EQ==}
     engines: {node: '>=20.0.0'}
 
-  '@aws-sdk/credential-provider-ini@3.974.4':
-    resolution: {integrity: sha512-ivf8JMZnbxIMUKoVdHKRi9Fdqnm3USN05OnTj6BIMvTJb9x1lkCsp8mbq+JOlIvCfERU4HNx/hCXe6zCquoo7w==}
+  '@aws-sdk/credential-provider-ini@3.974.5':
+    resolution: {integrity: sha512-KqxKBzyMxZmz0CR5rWi+/S0sSYDIO1njNT/pv8700QRfHomgdKq9D/9tvCfIVsHwyoRAZCLtFVKoZQ5bfiP9FQ==}
     engines: {node: '>=20.0.0'}
 
-  '@aws-sdk/credential-provider-login@3.973.4':
-    resolution: {integrity: sha512-zQ5stIXQ4irhyr8Kps1pGsJByihK+P7MoONsftNM3Zw8WKjEj7wMU2PUnKa9Cwefhkh8XZiL9nEdYq+zhVgv/Q==}
+  '@aws-sdk/credential-provider-login@3.973.5':
+    resolution: {integrity: sha512-nyRApISxkyOyHlKnM3GT78Uu7k9/+MeyYKUNzkxzWwyW7JroyIzTwl5MoXhtZ/pB/OLSL94V6NmWZmMDsRo8Dg==}
     engines: {node: '>=20.0.0'}
 
-  '@aws-sdk/credential-provider-node@3.973.4':
-    resolution: {integrity: sha512-/Dei5ykLMXVyrgNW+eMaWWIE41iilIUKrslAleZe8in87Xqc4uiz8e37JuPef4zTYgmLnxx0ftX4p0m6i/gysQ==}
+  '@aws-sdk/credential-provider-node@3.973.5':
+    resolution: {integrity: sha512-LeJ/5uIlGA6vsUkf3wV6+voA6IglzkIlDvVG4cyDdrvX7ivwp9CCV78GuGVrgxeuQg66zkGuGQAbP63ZuRyV7Q==}
     engines: {node: '>=20.0.0'}
 
-  '@aws-sdk/credential-provider-process@3.972.93':
-    resolution: {integrity: sha512-7980FTyqVDjsJaALKwo1VVhEU/NyGO2Am8JQLTau60U8hQBW9hbL7jeQp7K18u/hWwGOJCB6VgNgGwI3U8zCqg==}
+  '@aws-sdk/credential-provider-process@3.972.94':
+    resolution: {integrity: sha512-gwAAd7Ms69Fn7OJ8IrEXNzX8FM9nuHKmGQp5537zO90CY0HeThHEf/22HGhmzEbfQpIiNa1BkzeJJVqh5NRR2Q==}
     engines: {node: '>=20.0.0'}
 
-  '@aws-sdk/credential-provider-sso@3.974.4':
-    resolution: {integrity: sha512-1kTYrTLQjh3rlvwZJfQAUTe0MU4e+QyPfa7i/D9yNlNyH+9QdozH/KBKxLbzI+aI97BvVVTePebmXjoVeCh4ww==}
+  '@aws-sdk/credential-provider-sso@3.974.5':
+    resolution: {integrity: sha512-vKFi9V3ZkC4QRUgAkg5T/HQyFWZlDiMWLwXl/K/9APQz5gEBkorpYXbCQtW0bVSwVEmE5K45KBY1EmThcSiRIA==}
     engines: {node: '>=20.0.0'}
 
-  '@aws-sdk/credential-provider-web-identity@3.973.4':
-    resolution: {integrity: sha512-THkaYLdR9D8AiiDa0hzbjAob6zS1w/owfQFo3zuUtRUmS3GdZVUW1sXGCqtqqJVPGwi3WkVWv/FSZsA8C4Xirw==}
+  '@aws-sdk/credential-provider-web-identity@3.973.5':
+    resolution: {integrity: sha512-nzqAsxHTD9drZhWQ1ByTzZnY37CyJXZUaCkLEYhqy+quVekqWhtA8d6A97qbqnBr5lAH9XUpG0aBqfzJzhfFpA==}
     engines: {node: '>=20.0.0'}
 
-  '@aws-sdk/credential-providers@3.1199.0':
-    resolution: {integrity: sha512-mRvFbfpoVqAA2G2af5F3XKJu7JRi/MEypHaTGwyXl7es97BG+gBqfUCXjX/Y73TMnJ75dMrjuC9+r0m2lWqx1A==}
+  '@aws-sdk/credential-providers@3.1200.0':
+    resolution: {integrity: sha512-PRFZmREphUCQfo9HbEwg3PmEO/7VSuQPcwRSWFalD7wfU7OPEqB8il3hXtHV3HiiP29DTZKcPhUfQBEox21uwQ==}
     engines: {node: '>=20.0.0'}
 
-  '@aws-sdk/lib-storage@3.1199.0':
-    resolution: {integrity: sha512-5nuNInuvIC+equ+UUXvedLje5y1/UUX/YLfbrAmsPdTj4vdaZZIUuccacUkk3B+nS5G694DzJXkiuFpIY6RsNg==}
+  '@aws-sdk/lib-storage@3.1200.0':
+    resolution: {integrity: sha512-KCIgs389wd7dBUQFMOl5Mj8vLHSNx+eMKr1/FCFpRGJ8EvohLsHq9guL0Bp1e2GtqLlXrmm1ipcL9hChubEBeg==}
     engines: {node: '>=20.0.0'}
 
-  '@aws-sdk/middleware-sdk-s3@3.972.101':
-    resolution: {integrity: sha512-nGfJUXyiiXifzioknl31iA0cZYWBIO0o1cawGdtBsD2iRofoW7xAklaydOhJkHXnXOKG8stm8YtPZXU3ohitDQ==}
+  '@aws-sdk/middleware-sdk-s3@3.972.102':
+    resolution: {integrity: sha512-YdlLfCh0AcbsGd1obKHvmHQpMDMgshRhzlcl4RoAQpHObjkW/u4Vfgp3lggSnNbJZFXaeTso51xLOhtUXIH6Ug==}
     engines: {node: '>=20.0.0'}
 
-  '@aws-sdk/nested-clients@3.998.12':
-    resolution: {integrity: sha512-FTEoawn0g4yDD3GOn0QV3i4MnpoIrDdEYpq67hzNZ/xdd2c9q0IMWvvOF4zRigHttJIrU+NQL92lhVT+vRYUNw==}
+  '@aws-sdk/nested-clients@3.998.13':
+    resolution: {integrity: sha512-7sXcmUaD/KL0z3sb7VH8Pln3TznhnoxSNgU5LPl9LOsw5YmgGQA8Ggrg3bEsU7Ye5AeZuMKG5tMlWVk8P7kibg==}
     engines: {node: '>=20.0.0'}
 
-  '@aws-sdk/s3-request-presigner@3.1199.0':
-    resolution: {integrity: sha512-H1ymUevND3QBI7QfPlaks5xXtDirEymIbqZyzLNBUIXmDy7/lj2QeyhmhfcllO3VVq2lmSS3TkuStn4HJpR+Ug==}
+  '@aws-sdk/s3-request-presigner@3.1200.0':
+    resolution: {integrity: sha512-sH7imI+xkhlUCsJ55o8qYo2anK/p5ZJJW5iQQ+IEtqi0mAfFeT46EJRJVj9Jy1/gm8ajh+aghddjdc+tdPXatg==}
     engines: {node: '>=20.0.0'}
 
-  '@aws-sdk/signature-v4-multi-region@3.996.55':
-    resolution: {integrity: sha512-4u47yKxS2uI51BYAyLih7F8hECH+Qbl7eUIOqh+SLCPtQyhqQvNuSdPyLetmvFCkqxaxCGF3/UCgC4OwuMIc9Q==}
+  '@aws-sdk/signature-v4-multi-region@3.996.56':
+    resolution: {integrity: sha512-I7Q/oLjCi4w0REYB+y/XgTxFR58yT5AoUllyAeuXU89UI3za6d/8jOMSRcAw9oRAlDDK1qf49g85Z5aN2AevTA==}
     engines: {node: '>=20.0.0'}
 
-  '@aws-sdk/token-providers@3.1199.0':
-    resolution: {integrity: sha512-4xmqWfI5FNxCvdin6JI3sABGF1cQPu3OsLkemoPzHbo1p7YMq/eFpv6gsjWB8AhcTy0bX7bOuz8fhHm3z6QEbA==}
+  '@aws-sdk/token-providers@3.1200.0':
+    resolution: {integrity: sha512-GjK2NZNu2qR/peEbjsUgk7acrtauXYa7ujhfSkw2FM0l/xZh2yanWjaltJLFmJjAr3u9DAj53Nk9r1SxzBf+pg==}
     engines: {node: '>=20.0.0'}
 
   '@aws-sdk/types@3.975.3':
@@ -3043,173 +3056,173 @@ packages:
   '@d0paminedriven/audiodown@0.3.0':
     resolution: {integrity: sha512-97eZEOvs4aXAg5hXGPaJIeFTtbPg3+tRAk5PLgfDeF+C0l5yAvg+ndF+cjVj6r+H40Y/XfdkR2hlkyUE8NaPcw==}
 
-  '@d0paminedriven/chessdown-android-arm-eabi@0.2.0':
-    resolution: {integrity: sha512-6Y2foQtNI+Oz7fg9okH8teyo3CQNOS4bpe9sH+CflydDCXuuiY1nZ4vQSVkx7DXu/GqPTnpwTJHUOMukdm4PdA==}
+  '@d0paminedriven/chessdown-android-arm-eabi@0.3.0':
+    resolution: {integrity: sha512-kaDpdKd8t5ASnO3Arcq11GP/IvcfoiiPaYgnpoqKzYH79YOeitXP5HjLF4YfwrihRLbCrrDhNrvP17SLl3Jo4w==}
     engines: {node: '>=24'}
     cpu: [arm]
     os: [android]
 
-  '@d0paminedriven/chessdown-android-arm64@0.2.0':
-    resolution: {integrity: sha512-mjfciUIX4Fx59Aw6LAIAn18NLrqvIp6DH6AWmyzG/FIybyef0xTji8JNR6eRTPd4NjzBWf4eVTsa4EQe1Cz0og==}
+  '@d0paminedriven/chessdown-android-arm64@0.3.0':
+    resolution: {integrity: sha512-7Rfv92X/Wa56E/+lwBIOjI5HzJtRXFB90uMCD+LL9f6MwjWbKgY3fnmc8GIZrFfwqFDZfJW71EOLn+CfNYYrtQ==}
     engines: {node: '>=24'}
     cpu: [arm64]
     os: [android]
 
-  '@d0paminedriven/chessdown-darwin-arm64@0.2.0':
-    resolution: {integrity: sha512-f2H0+DmkcjxBBstmUIeGZZxXY17+81WwIUkaFpJwkwkxXZoOz3DRNLSXByPb35gedVuPmWXgEElHdmpWTOzXNg==}
+  '@d0paminedriven/chessdown-darwin-arm64@0.3.0':
+    resolution: {integrity: sha512-uSjYAviM3mSGnNCkgkEDI4wDep8hSSOjOJbtlAaOrKIe+5FVZaw65iOt84DVPb5VXwt55+l0j9WnbKQR94xlSw==}
     engines: {node: '>=24'}
     cpu: [arm64]
     os: [darwin]
 
-  '@d0paminedriven/chessdown-freebsd-x64@0.2.0':
-    resolution: {integrity: sha512-r4J6qCJCGWVfpyXw986keRSxNnYf0P68GgSqFz1MbEUhYeIkUB+sqqZFdWe9ooFb+OAqjr/ftqBmiUQbhmtcig==}
+  '@d0paminedriven/chessdown-freebsd-x64@0.3.0':
+    resolution: {integrity: sha512-LpBcIySXrN1qoGh838HzKO5Pii5ZxzVMN8l78q53s1k7RRvKRgpWl9mMkZZkhOWVqyy8otoAUH7f2sPo73dbSg==}
     engines: {node: '>=24'}
     cpu: [x64]
     os: [freebsd]
 
-  '@d0paminedriven/chessdown-linux-arm-gnueabihf@0.2.0':
-    resolution: {integrity: sha512-RH8lS08VT0JgwnQx5M8vq2NBb9MIjnqLQdhi4krfKUhGA0JlauzMKIVCasO4Z147/M0Kg7rgJUvA539X3hsHBA==}
+  '@d0paminedriven/chessdown-linux-arm-gnueabihf@0.3.0':
+    resolution: {integrity: sha512-1NwxHQmK/cgOePLojpaxAKl1NX5ZtY/8TvDY1rV7kEwfkXSBOGD/N0Hp+n8mLk24gvy26/STFpxhLWMYShWmiw==}
     engines: {node: '>=24'}
     cpu: [arm]
     os: [linux]
 
-  '@d0paminedriven/chessdown-linux-arm64-gnu@0.2.0':
-    resolution: {integrity: sha512-KwgQDEJ4LLobzEG/QZsQQ1q8iOyqVizWleYfhZ1+7ZuxYGgOdbOywxCwzMRMykZS/GOqEPgsIHZqExaLwWaB3A==}
+  '@d0paminedriven/chessdown-linux-arm64-gnu@0.3.0':
+    resolution: {integrity: sha512-aZ7A/LU78DnpgNqXCr3Z6oO05gsFey69WGuLgkoaqw9zgn+d4yWqOCRu8VgLCRN8tfXmsowGyBtHd+HG45G6xg==}
     engines: {node: '>=24'}
     cpu: [arm64]
     os: [linux]
     libc: [glibc]
 
-  '@d0paminedriven/chessdown-linux-arm64-musl@0.2.0':
-    resolution: {integrity: sha512-mb2Bv4mYR62c1MsCDIQheX8uW9Wltrur5YjYtv5hpc0wnswqJ/8vbqx1xijyu3A9NUHGZVfR/5fkdHE1ojl0aQ==}
+  '@d0paminedriven/chessdown-linux-arm64-musl@0.3.0':
+    resolution: {integrity: sha512-ovXMinr977PVDPRoWsTiT7gwpB9fcp/Yp/q5RS8wLwvCoPO7qfis1nQaF03Q/jU3ROrfgFrVIoXjbM0FvdLjDw==}
     engines: {node: '>=24'}
     cpu: [arm64]
     os: [linux]
     libc: [musl]
 
-  '@d0paminedriven/chessdown-linux-x64-gnu@0.2.0':
-    resolution: {integrity: sha512-BMYfDxUtHAVLhwYWbzdmatUjiq7JDVySWX5ntljrMuQWNkHIvZm6hFNVIVaF9YMnGrAQIz14/tHdABdSVSaM4Q==}
+  '@d0paminedriven/chessdown-linux-x64-gnu@0.3.0':
+    resolution: {integrity: sha512-DxPab/VoLjMd2dO62U5lViARuTeoc4OzqQAiiJkOkLzHumdeCJDFGaHxIQrxaH0jNKA7uYavMnh+fAJA2KKTWw==}
     engines: {node: '>=24'}
     cpu: [x64]
     os: [linux]
     libc: [glibc]
 
-  '@d0paminedriven/chessdown-linux-x64-musl@0.2.0':
-    resolution: {integrity: sha512-pKg4SxVdAtDUjbsqPWw73gZ7U/4Ilpox8Y3u/zbkUWK5aQ4FssFhHZh+vCulNKxZV4wvxjwXijYxY0Fs4E1Uog==}
+  '@d0paminedriven/chessdown-linux-x64-musl@0.3.0':
+    resolution: {integrity: sha512-sMbR1kkPf18vymDYXIWmrubg0rOrvccIhw8O8vkSHhx1rb+2GqmlH7aUoSXzIE9WUG4QDPJvIHgGmjhtdJuZXg==}
     engines: {node: '>=24'}
     cpu: [x64]
     os: [linux]
     libc: [musl]
 
-  '@d0paminedriven/chessdown-stocked-android-arm-eabi@0.2.0':
-    resolution: {integrity: sha512-WqVlzuVJEV/7wWFG+vhd0oGdWXLkTkn7pF8cJB44Awn56T6UCVOikO1ZEKdaV/5CehYreDyynlbiK/bko2R6CQ==}
+  '@d0paminedriven/chessdown-stocked-android-arm-eabi@0.3.0':
+    resolution: {integrity: sha512-GtM6dkFHz6PORusc0C1E289D4hJvYit17tUaaCAYl3PPDQt6hsErMnaCIolAIgT3l9jiGPmLPHYSI2RJesEMKQ==}
     engines: {node: '>=24'}
     cpu: [arm]
     os: [android]
 
-  '@d0paminedriven/chessdown-stocked-android-arm64@0.2.0':
-    resolution: {integrity: sha512-3BGF66TufafacBftuKaoGjYCo6nBS73gCOd7hSBxKmeu/MrybvEq4Ac1B3iNHcHDxkybS/R7qcL7b+Pg3TkL1w==}
+  '@d0paminedriven/chessdown-stocked-android-arm64@0.3.0':
+    resolution: {integrity: sha512-KVw7inSo9/cWUWyqpix7eBiK/37o9aOWVuhzxaTCU/PNy6+/c52xxRxLHkQl1mBxx2fcJYuLEGa1/I/sT4w7Jw==}
     engines: {node: '>=24'}
     cpu: [arm64]
     os: [android]
 
-  '@d0paminedriven/chessdown-stocked-darwin-arm64@0.2.0':
-    resolution: {integrity: sha512-zuj16BRKXBTeODsy5P5IcxVT1jUwyxEu0m72XbtGfQiOOy7qzjLTzuSJSLD2LC4iBYu3ViTB1vxTZQUZxq/O1g==}
+  '@d0paminedriven/chessdown-stocked-darwin-arm64@0.3.0':
+    resolution: {integrity: sha512-DENRm/V3WftbIig9KRi1gPlErFiWg8BecGi7+/gFt3uC0A0GcSrPgb+I2tKAUL6A91vL3lS9/mH0ezS8ZFUxhQ==}
     engines: {node: '>=24'}
     cpu: [arm64]
     os: [darwin]
 
-  '@d0paminedriven/chessdown-stocked-freebsd-x64@0.2.0':
-    resolution: {integrity: sha512-6hYXvpvminDjPIrL5QN9i9gteyh3+DiHUcpaTIg8qQs6IBFR33lhYTKylGXfPE1p43XBJspw3XWqhnnEuOVYHA==}
+  '@d0paminedriven/chessdown-stocked-freebsd-x64@0.3.0':
+    resolution: {integrity: sha512-t1Nwc5BIAVki1TY//w0BIe5meHnO/nt+ScIEXRfB/9X+z0XOhSoAwLvReqyVuMhrss1y46CwmRfCrVy+HRfqWA==}
     engines: {node: '>=24'}
     cpu: [x64]
     os: [freebsd]
 
-  '@d0paminedriven/chessdown-stocked-linux-arm-gnueabihf@0.2.0':
-    resolution: {integrity: sha512-MlJAns2V/KywmwHirIzzEuhIihX6ej5wqh0DJ0xfPDyhV6eoMqGS7GEe/m+8GWZjtFw7Ac8Z5QTkzuAKM7FiHg==}
+  '@d0paminedriven/chessdown-stocked-linux-arm-gnueabihf@0.3.0':
+    resolution: {integrity: sha512-g8IcmdgEuzLSaFU7ggKdy6EF6ZL6wpfxOUGUCcNAJSCJU4USOt9bGDgw50WZzaJLvI5vNvXPCnh2zHY41XJUnQ==}
     engines: {node: '>=24'}
     cpu: [arm]
     os: [linux]
 
-  '@d0paminedriven/chessdown-stocked-linux-arm64-gnu@0.2.0':
-    resolution: {integrity: sha512-QVpvb7bvZG/4dju3PR4km9ajKUcQSJFnCjbls7F6qyA5SAyhPgxtuJv1SyuXrPFtzi6HWw77+CSUMm5a1udVSg==}
+  '@d0paminedriven/chessdown-stocked-linux-arm64-gnu@0.3.0':
+    resolution: {integrity: sha512-2YDcn5ZG7Q4QQM5a3hEpixZSuQ6k0WBwcTvBM5l0imNaeYYLkuLCkexmmKawt8rKgvDYpK/tPHgXISpT+hNyKw==}
     engines: {node: '>=24'}
     cpu: [arm64]
     os: [linux]
     libc: [glibc]
 
-  '@d0paminedriven/chessdown-stocked-linux-arm64-musl@0.2.0':
-    resolution: {integrity: sha512-PvQa5VyOwFgNpkIoovDvjVnkyXUkK7UmFdDbrWHXwm3ZJX2WACFeDkbM2DO2QBhWaSDdG46yTJSCjEXNFaQjFw==}
+  '@d0paminedriven/chessdown-stocked-linux-arm64-musl@0.3.0':
+    resolution: {integrity: sha512-QyguEPJ9y7ax5phMUwH8HeXiraZuwAta6V1Uil7UQpDdlfUdlzOJ+e3mPwrNetQhoFuvhatQhUcAICCY1H9QAA==}
     engines: {node: '>=24'}
     cpu: [arm64]
     os: [linux]
     libc: [musl]
 
-  '@d0paminedriven/chessdown-stocked-linux-x64-gnu@0.2.0':
-    resolution: {integrity: sha512-jpschl/bQ2xJsFaH1vMuZCJmvhv0/AHwOwNVor8nzHTtnHTwq9ZpRQvSDVW6i/RtfcEjMJuB6lyPbBc0MghveQ==}
+  '@d0paminedriven/chessdown-stocked-linux-x64-gnu@0.3.0':
+    resolution: {integrity: sha512-lhZXlvDPMUvLgp1Rcq0EgeEPbxCx+wmGD8XcjlqSPruJ1fODCvUIYf39onT7RL+N9+ticeRnZ9osoZ+OvQWw7w==}
     engines: {node: '>=24'}
     cpu: [x64]
     os: [linux]
     libc: [glibc]
 
-  '@d0paminedriven/chessdown-stocked-linux-x64-musl@0.2.0':
-    resolution: {integrity: sha512-Mw8lAEtaJZvJwT5fit0ZzCvKpjz5gKvbl69lonWta1RjCfiUKfuJvJz4j6P/5Il1+fWVp5ghc616XN2hq0l7Sw==}
+  '@d0paminedriven/chessdown-stocked-linux-x64-musl@0.3.0':
+    resolution: {integrity: sha512-2TgjOO6lPxlfUf6aILAYvfYtZsDcZKwc4oID79AihFYBTwfxDv+ND4eugLGxYxxDdDUbxMlezx1KdrOj+75kog==}
     engines: {node: '>=24'}
     cpu: [x64]
     os: [linux]
     libc: [musl]
 
-  '@d0paminedriven/chessdown-stocked-win32-arm64-msvc@0.2.0':
-    resolution: {integrity: sha512-UDTb9MWSWDTeSWL9mYbYs2si77//rMbJM3jn0zg87RAutA0GM4zY0ITFW8nuZ11vjSl0JCGQk1AfyJvPPG3JJg==}
+  '@d0paminedriven/chessdown-stocked-win32-arm64-msvc@0.3.0':
+    resolution: {integrity: sha512-m+7ea7lK7fODgBzH10R/78iOo9GeaPBKL5/NBYgqAHsyFP5hts+rZYxFJSkPVRIMyllAFeIHD2hG37aHbBuoVg==}
     engines: {node: '>=24'}
     cpu: [arm64]
     os: [win32]
 
-  '@d0paminedriven/chessdown-stocked-win32-ia32-msvc@0.2.0':
-    resolution: {integrity: sha512-OPioNTJJMp7NQx+caV/nxoc4VoySVs3jI6gQ6c81/Lj15nzAOxtKQ5Il3DPUKPUmUAm5PwlZaF2pFvuJ9Z3QaA==}
+  '@d0paminedriven/chessdown-stocked-win32-ia32-msvc@0.3.0':
+    resolution: {integrity: sha512-2FvYUZZ2TOvhkXj1Zcvu9+xk2ImPtixGVNR6G51ZbKw5WliP1CWrh4/Zybu+zr7imcZZHye8SQdwsca2mOB/bQ==}
     engines: {node: '>=24'}
     cpu: [ia32]
     os: [win32]
 
-  '@d0paminedriven/chessdown-stocked-win32-x64-msvc@0.2.0':
-    resolution: {integrity: sha512-zMBf9o80ejAZw3hKXr+5iJdyLlLOAd5a3V2YyLtMLK29fiVCpCN8+mkd84uVGxfaZqQTeaAnRQr+e4pWyQPMKA==}
+  '@d0paminedriven/chessdown-stocked-win32-x64-msvc@0.3.0':
+    resolution: {integrity: sha512-vf1jt8mNz0je73faATwdFnE42Pg7X1hc9ALQkmgnuUXLg3qXQhz950TiwEq9XD4ECWH0JsWmPGfWdDvzfv70qA==}
     engines: {node: '>=24'}
     cpu: [x64]
     os: [win32]
 
-  '@d0paminedriven/chessdown-stocked@0.2.0':
-    resolution: {integrity: sha512-9qitWmPRDQDNuxWhHQUKktoJZdt5YsBVrjldcP8rVKsIigG68yBxZlIJZ+oxCFsM/3tcARJWADDD4HKcuw/eXg==}
+  '@d0paminedriven/chessdown-stocked@0.3.0':
+    resolution: {integrity: sha512-btxgkzRKK0/C3CBaSBQx/GgAqDEPpiAzcLiTKRgdAxzD6w3aY58rdmdGysNOfpTWtiBsVUY32Z5/piacxqmK/w==}
     engines: {node: '>=24'}
 
-  '@d0paminedriven/chessdown-wasm32-wasi@0.2.0':
-    resolution: {integrity: sha512-fEHx3Df7rI0Km758pamSzmNb5OrKY4lvA5uojs2frrGrzl4kZXfuVQrnUgUyHzR+biKQHA4/Qq11ZsAc6htA+Q==}
+  '@d0paminedriven/chessdown-wasm32-wasi@0.3.0':
+    resolution: {integrity: sha512-ocf6fBgxs2pgP3kl7mjrbFMYO75oxpmyoaHjtw0gI+0ihFHV2lPhvKBSq13VJBcL5AX/n+yBOr1SbaQL8gzXqw==}
     engines: {node: '>=24'}
     cpu: [wasm32]
 
-  '@d0paminedriven/chessdown-wasm@0.2.0':
-    resolution: {integrity: sha512-g7rFuwgRM7oXWKt0TJ+kd18Jk7+xs2sJc/wTkkFEo+3FTE+PP9Baor2+Z+sr4LUNS4tZ3DlmhMdFEScbZKmECQ==}
+  '@d0paminedriven/chessdown-wasm@0.3.0':
+    resolution: {integrity: sha512-5YTHA56PV+hGyk46ZWjVUHlJPNmE6iWv5CpsiXRzpzcP9h4WdWcRpAf0XSbBKlxXGTV/hDoGLnHs3TtByqSnGg==}
     engines: {node: '>=24'}
 
-  '@d0paminedriven/chessdown-win32-arm64-msvc@0.2.0':
-    resolution: {integrity: sha512-oNKxi71BkKokhbdkFb8bbm1mxP9vf61+T7R/Asu4cfUywsndYWG7TELYKHU+XQZCF/RtxxMs5u4J0duT3wFclw==}
+  '@d0paminedriven/chessdown-win32-arm64-msvc@0.3.0':
+    resolution: {integrity: sha512-GuXHm1dC/h2S9SOYBVi4OO/Xk/7jUzNjk6Jr5jgT044jDUYYmlyjRFLUbTEHGV7H5e9/XzUcKH6evptr6OuJiQ==}
     engines: {node: '>=24'}
     cpu: [arm64]
     os: [win32]
 
-  '@d0paminedriven/chessdown-win32-ia32-msvc@0.2.0':
-    resolution: {integrity: sha512-iVgWvoRbn3qYV3Cooy6ceuhtSbD3RptaRl5Xn3d3Gl5DGBpteIohhzhjfOHPIi8mvoxWegVK0yAFoUyH1MHm+g==}
+  '@d0paminedriven/chessdown-win32-ia32-msvc@0.3.0':
+    resolution: {integrity: sha512-/jFH8Pd+4TQpSFR/zKYoEFGFgoV4mNaWVQLXJjaxM+LO8fDftvAdFhVqiOV+rZTib6YKqAw0Zg7KjyYfvTa45g==}
     engines: {node: '>=24'}
     cpu: [ia32]
     os: [win32]
 
-  '@d0paminedriven/chessdown-win32-x64-msvc@0.2.0':
-    resolution: {integrity: sha512-bSyIPve1jHgmXIQJXESqviNiURRSzp6FzEjkJtZ6EFYsXR8eYsCMc/Y3GMfIun09fSpkq9Hk+wfaTJHZK/IzSw==}
+  '@d0paminedriven/chessdown-win32-x64-msvc@0.3.0':
+    resolution: {integrity: sha512-/mHVUL0SGa2Q61+PI1RlmKYvBCUrdV7e/AdHNHvE59P0lPgm7BUigaAPffEz2/7us0env/TT8KlGQdnq6hGOyg==}
     engines: {node: '>=24'}
     cpu: [x64]
     os: [win32]
 
-  '@d0paminedriven/chessdown@0.2.0':
-    resolution: {integrity: sha512-r1uPYSBaz6IBwb6igolL89kl/lDlv63G+o7usZQI7pMENJo0xvLzZU5olrcd29twMRflK8SB15nKXDkcj4KNqA==}
+  '@d0paminedriven/chessdown@0.3.0':
+    resolution: {integrity: sha512-+TgvSkwAotdbrZLOYg+v7ZtrNsmWaCGoYS5DS8tei6TQeMpJe8JqrBt4ha6ZsfTST4SNC1SRmqWTZ9P4HdeZIw==}
     engines: {node: '>=24'}
 
   '@d0paminedriven/docdown-android-arm-eabi@0.6.0':
@@ -3493,6 +3506,12 @@ packages:
   '@d0paminedriven/fs@12.20.0':
     resolution: {integrity: sha512-rxrPhkg3y4PsAaQSyt3zvfxu16vDB+iQkNN2y7UX0LtEAd4MjnItSI6+isQHYBskq6z4CHuWxTOcmEZOFMG6CQ==}
 
+  '@d0paminedriven/icons@1.5.0':
+    resolution: {integrity: sha512-m7Wxos7kSa93huZSH24aq2YdlOyQal7Qdt/lbica7Pw5l8kVPNjDLHmtHAM6eoxJGpMwbXnPYB0eKQOzJT7LNw==}
+    peerDependencies:
+      react: ^19.3.1
+      react-dom: ^19.3.1
+
   '@d0paminedriven/iso-3166-1@1.4.0':
     resolution: {integrity: sha512-CLBdsFppYLzGoAFekYKVH786qmDn8oPuz76qUEiVXAY1C9l4e4K4RYigVDjV6/1e5rw3lcHpH7IlYwVd6qEdcw==}
 
@@ -3722,8 +3741,8 @@ packages:
     resolution: {integrity: sha512-tMI1DdQiYPUhM2rVD/huigiT97g3YAeWWrByGsuLsUIBllYZu2u5uBqm7C8g5+EOCBhjtfjXy3w1dd4uXJGKlw==}
     hasBin: true
 
-  '@d0paminedriven/type-utils@1.3.0':
-    resolution: {integrity: sha512-arFe0r4m2Q5XSsP8CRJkoopAvhnf8hFY61U6nl16AaTl4pTTikU8DXw9C672zpCU7NFE8mfunZkIuymg6ZiW0g==}
+  '@d0paminedriven/type-utils@1.4.0':
+    resolution: {integrity: sha512-70QHsWPlOGVZJwm6ZvN1air4hnYKA91u1OeSgCWivhTlgD6aPPMOx2y5emUHprR5zFXntr7VkR+CEQVFjybn6w==}
 
   '@d0paminedriven/videodown-android-arm-eabi@0.4.0':
     resolution: {integrity: sha512-kJHYsVQaQXpVF25sqwV3+YQK8JpupTDWKl81IcTYzlLCO9R94PYOHvzRSxS4s2DrDajssEEJ7p1eTAzpCwa4TA==}
@@ -4078,6 +4097,27 @@ packages:
   '@d0paminedriven/xlsxdown@0.15.0':
     resolution: {integrity: sha512-MuqdC0hK77RApSqt4XiVZEfSDwpEoxOmnjxeE48fx6NBNU5zCQbbzBRVyX5FUDN72IfD3nWakwZTtdDlZ7rxpA==}
     engines: {node: '>=24'}
+
+  '@dnd-kit/abstract@0.5.4':
+    resolution: {integrity: sha512-5lrYqX/AI86jI2xoSdWET2fmGNkOpS7h59fRNSE8QxL4r1b0dFHkDpvgOZSY1hz66haBJHr/2QClWcGhdy8euA==}
+
+  '@dnd-kit/collision@0.5.4':
+    resolution: {integrity: sha512-NTMdGhB80JYwqztebIOm1O6Yq1s2JPzK5dxFJDxh+A8Y4etgS4jFM5TUhW2m0bKCqwHdio6+143ngJ426fd++w==}
+
+  '@dnd-kit/dom@0.5.4':
+    resolution: {integrity: sha512-bfEh8xIj205oI3ZOvBw2/v4ufJOr77dFLI3GbDZ4ldJLPVefmxQnCy4jiNmzFJr6Q7rYy7eLdls5L6Aub6VKPg==}
+
+  '@dnd-kit/geometry@0.5.4':
+    resolution: {integrity: sha512-nGRKETydN5FdbgEDakMf0SpVf79bb5zECR/iLXd7D0D9kdJPs7rUe/XLqn6I8J1j3YneZkV2P9bhtQH6Ny+FZw==}
+
+  '@dnd-kit/react@0.5.4':
+    resolution: {integrity: sha512-0HtjmqZ7EHJTgO2658/+SXuaB+2eXHmD03g6MOcsSAEuXFpXfRD4kQRLcZDpd0b3bXYU2OZmuGCeeKglY95egg==}
+    peerDependencies:
+      react: ^18.0.0 || ^19.0.0
+      react-dom: ^18.0.0 || ^19.0.0
+
+  '@dnd-kit/state@0.5.4':
+    resolution: {integrity: sha512-nf8A6NnJIj1rYnnpkkGIeRL2bZrXUE7qmqavUIjJekw7W2f1xc1ikKzzwppDD4CtEyPP76Z4RxEq9QgGfFMliA==}
 
   '@electric-sql/pglite-socket@0.1.3':
     resolution: {integrity: sha512-LAciWM0M1dCL8hlsxu2venbVZcdxema0BtDfpWYVqr+Y468UADw0pFWidhKw1M8sfJ8rdLT71tjMmnirf/IZRQ==}
@@ -4561,8 +4601,8 @@ packages:
     resolution: {integrity: sha512-6QEf6yqFbETdwGITKq57aYoPfX/3K8XFNwsAlx0C1M7o8cb79sv1M3w+tWuWvIcSbNqrLF7OD7YpZMVVz335hQ==}
     engines: {node: '>=20.0.0'}
 
-  '@mistralai/mistralai@4.3.0':
-    resolution: {integrity: sha512-EyIV5ug+kNjlwR8XkGAWdFRn1rGfYG8PCup40kKHrCNTSi7Pj3h6WaB/fFjfZINiXbjtw8ukVLrX4tJYfOFwLA==}
+  '@mistralai/mistralai@4.4.0':
+    resolution: {integrity: sha512-XluSdralG5Jkz/PJOJenABLKK58GehHtnpe1EFGhMEcF1GMvS97RIsBHTdg+LEOOjCYUxYYF2fvZdhVBYQ0kzw==}
     peerDependencies:
       '@aws-sdk/client-s3': ^3.300.0
       '@azure/identity': ^4.0.0
@@ -5123,6 +5163,9 @@ packages:
 
   '@polka/url@1.0.0-next.29':
     resolution: {integrity: sha512-wwQAWhWSuHaag8c4q/KN/vCoeOJYshAIvMQwD4GpSb3OiZklFfvAgmj0VCBBImRpuF/aFgIRzllXlVX93Jevww==}
+
+  '@preact/signals-core@1.15.0':
+    resolution: {integrity: sha512-iYhZ8rLdxFjzrBhQol4fKeSgYUJzjVEqeYeIJdT6EbcFSOpbMtA6org/SdJ2mBxVqvRJVdRD67SH+kKGpNTlMg==}
 
   '@prisma/adapter-pg@7.10.1':
     resolution: {integrity: sha512-EP9ruPYHjKP80WZlb5qVaEXKgZjJieBFjAxcBtQnDAHD6+16UN4keVmBh6L/RUpuDQT2FQRbvKNgq5d4Ix+IkQ==}
@@ -6067,10 +6110,6 @@ packages:
   '@shikijs/vscode-textmate@10.1.0':
     resolution: {integrity: sha512-cVBuhDQjBZaNMTwBquYfPydrUP+E3hE6oYGasx8h6ZrODIM7/r+gxLDXdd66oszbrggZHEntdE6j+5gYIVyMWQ==}
 
-  '@smithy/core@3.41.1':
-    resolution: {integrity: sha512-24LyiHSY0R/MLcbTylurWXU6Uy4lzI6KJgsdzxkNnjT9/OLWc2zGPb/3k5AM1f0vcgCGrExanUG339t+TBiIrA==}
-    engines: {node: '>=18.0.0'}
-
   '@smithy/core@3.44.0':
     resolution: {integrity: sha512-rBz3OHHN1i3rJhfAcYBszUwypKCyMOaSjlssV8ZnIusjsM8qUk4/kqcIejrArQWImLPC3+b4Axi+e0qZYJEzyQ==}
     engines: {node: '>=18.0.0'}
@@ -6085,6 +6124,10 @@ packages:
 
   '@smithy/node-http-handler@4.14.2':
     resolution: {integrity: sha512-i1uORV1v3qBqP43ayRKzIdm1q5x14tf8N4Dd06/QUX1Szm6VxHMrTsu20X5E63UFsaNZCRjI4SXG0jDmqYa+3w==}
+    engines: {node: '>=18.0.0'}
+
+  '@smithy/node-http-handler@4.14.3':
+    resolution: {integrity: sha512-IeuZ1JaLG+l6Cb1z2TR3V/hpWPcNql9zNn17+1me0RqFItC/5sZjBsFM+Z/34jc4KtLfQvNEJPD2Z39pwZ4FzA==}
     engines: {node: '>=18.0.0'}
 
   '@smithy/signature-v4@5.8.0':
@@ -6205,14 +6248,14 @@ packages:
     peerDependencies:
       tailwindcss: '>=3.0.0 || >=4.0.0 || insiders'
 
-  '@tanstack/react-virtual@3.15.5':
-    resolution: {integrity: sha512-MA5ddFZ8Ln6A5cx8s/mfqZ9+/4vAk5iS5jXf4JgcjXzzGddENpjcCFKe775VdXI6uEyLiB5u4L9Ot//ELtneIg==}
+  '@tanstack/react-virtual@3.15.6':
+    resolution: {integrity: sha512-QyOj0H7GUP2pgn6YkJE0Vp9l3h0FI6pK7Tt+RyGpp4Ec9T/7V7deRXe64H6qQ7q78vhf8ErhprVQAjMP0TYeIQ==}
     peerDependencies:
       react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
       react-dom: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
 
-  '@tanstack/virtual-core@3.22.3':
-    resolution: {integrity: sha512-Xi9ArHnCkaOvHJPKZ88Lh+l2qxRVx9ehFQzIR81qx9+apyUDT/4HnxMqf1Q0w5bgSzvqpTVppJ6A6ey2+sODgQ==}
+  '@tanstack/virtual-core@3.22.4':
+    resolution: {integrity: sha512-U/6aRI1uLSthQrQW/ptzbTCPEWj7lb5/6N2afdxEJvCc8zwnoXOqJb66cHQSEzmJSGVoUSq9k7bQJi8vsI6EEw==}
 
   '@testing-library/dom@10.4.1':
     resolution: {integrity: sha512-o4PXJQidqJl82ckFaXUeoAW+XysPLauYI43Abki5hABd853iMhitooc6znOnczgbTYmEP6U6/y1ZyKAIsvMKGg==}
@@ -6255,54 +6298,54 @@ packages:
       sass-embedded:
         optional: true
 
-  '@tsrs/darwin-arm64@7.1.0':
-    resolution: {integrity: sha512-n+Wyajwi6dKXjlyUS7Qh3LVUbJTgUEi1y6C+/s0hMt+zzq/E5F0gtqC8WhUHbxhJeYFR7XFD3TzZVO/hC6n3Qg==}
+  '@tsrs/darwin-arm64@7.1.1':
+    resolution: {integrity: sha512-MA5QdopyRsvOXRvTFrbfOqTFDRh25E4VNcLu1fJ2AZxUsKLdN6Mad7CDUJ/8OPPacfXkcY3+rz5lwh8Invlp3Q==}
     engines: {node: '>=16.20.0'}
     cpu: [arm64]
     os: [darwin]
 
-  '@tsrs/darwin-x64@7.1.0':
-    resolution: {integrity: sha512-wN2Rc18yxrbfIg6GEultdmr7pGNlQYFUElk/5vpqJ0lhfjgb0oUhKHlucjLkDlhP85KoNuU6ZhSBTAyi5qQB4g==}
+  '@tsrs/darwin-x64@7.1.1':
+    resolution: {integrity: sha512-6e1KBPLyCSFm892CkN53g8x0VaWuPTfmO3qx4iTTK0GIuWk9oV61cUq+5hFQH0EulUpnI/xNpkJkUBF8Jj8Adg==}
     engines: {node: '>=16.20.0'}
     cpu: [x64]
     os: [darwin]
 
-  '@tsrs/linux-arm64-gnu@7.1.0':
-    resolution: {integrity: sha512-/Ej76GLto1RIHJsQIKnkCqis0aIVi6BK0Y5WE+ZOAXCTlHiOOZFoQJP4BelIF5hM3wcO430xw/SkemjiuILPJw==}
+  '@tsrs/linux-arm64-gnu@7.1.1':
+    resolution: {integrity: sha512-kaSiV1Aa+1WjVyjNer7hswW4osHJ7BFHel78HXvBWOQykFgBrASb/nHDWI9JSNDGR+aAUHku7CzYmEbjt9L0xw==}
     engines: {node: '>=16.20.0'}
     cpu: [arm64]
     os: [linux]
     libc: [glibc]
 
-  '@tsrs/linux-arm64-musl@7.1.0':
-    resolution: {integrity: sha512-ZK48+7ARSUJUQyEXZIPZb0lEYJa8sBkKOMzQybIxZg64yjFTvGomKb66n8dOJ+lywCm74J7SpJ3YxeZ5JTdqxA==}
+  '@tsrs/linux-arm64-musl@7.1.1':
+    resolution: {integrity: sha512-DMGTJpDMgKBPYpRTTe51BqgLgSemuQ4q3PP6JK3ew3dZFmw6HMcU06gGISroK0OK7sTTG9xvGTv+Y6yzUKGoHw==}
     engines: {node: '>=16.20.0'}
     cpu: [arm64]
     os: [linux]
     libc: [musl]
 
-  '@tsrs/linux-x64-gnu@7.1.0':
-    resolution: {integrity: sha512-V7kG7ZCcySzxBL5pGMbUhJjCkKvWqWLsnLijMHaaXMxTRl233RS2uezDWQEQPfn+fBtPSXDMCDmifLVh9G0Tvg==}
+  '@tsrs/linux-x64-gnu@7.1.1':
+    resolution: {integrity: sha512-VVP1KP20WGSSlNQWaliSjBIR0NS+QsZyYWLiZ45HKeCL5TzF15WSJrBjtU2/rQqBxbU7r2rjS+Jy+u1lzPctDA==}
     engines: {node: '>=16.20.0'}
     cpu: [x64]
     os: [linux]
     libc: [glibc]
 
-  '@tsrs/linux-x64-musl@7.1.0':
-    resolution: {integrity: sha512-dWMDccdQ+/IRiwZ11dveCcTPSxAD+p97y8cYwa8gzolhITRUonSZeiHSZV5mTaCZ80yimL3BWWPjnAyMctFTrA==}
+  '@tsrs/linux-x64-musl@7.1.1':
+    resolution: {integrity: sha512-0mp4YCECJx87O5S0902iN9J7lgBZaGSpOoQ6v0PAwupIxAoieukKM4lEmOAPo9bMLtNEdSdKEpZC3IRCSZSNjw==}
     engines: {node: '>=16.20.0'}
     cpu: [x64]
     os: [linux]
     libc: [musl]
 
-  '@tsrs/win32-arm64@7.1.0':
-    resolution: {integrity: sha512-FNWE/8OiAMT/319tn12G2hPGETL9oVcJcK7E6KZg2JcQIntRaqrlhWgcSB3TRlYNN2WVqcTZPzKT3LCF/qfYPg==}
+  '@tsrs/win32-arm64@7.1.1':
+    resolution: {integrity: sha512-lb1FHiDzsYl/VSSVU1pc1W3VzaMdCpC7hTg/fPVjP+zCqXl996Y3lLpz5BppDzQbBwRLLDdP5Qn8F0ThW++zgA==}
     engines: {node: '>=16.20.0'}
     cpu: [arm64]
     os: [win32]
 
-  '@tsrs/win32-x64@7.1.0':
-    resolution: {integrity: sha512-t8CVwCVu05ytGwcYdUv488VlPK/bOIiyO/6M/HCXVrW6vB/g8Yu2V82tpiqDzrOwb3C3BcCkEHTcIUFJfvgnKQ==}
+  '@tsrs/win32-x64@7.1.1':
+    resolution: {integrity: sha512-E7Yn1uneD6meZr/1yXgzLNOuwIuMYmdElnxTm64+HpJj8ZpVxkjZKYoigtSFn0zTv7qveOx3j33VOgGrWPO0Tw==}
     engines: {node: '>=16.20.0'}
     cpu: [x64]
     os: [win32]
@@ -6614,15 +6657,15 @@ packages:
       vue-router:
         optional: true
 
-  '@vercel/cli-config@0.6.5':
-    resolution: {integrity: sha512-GS0Mln18EqcFyjwAJwIG7CE82KdPciv14o8Pp0n0PABBJUEpOrYhA7epVo2i6nIYM5kTnNmxga6gVQgNiXrUGQ==}
+  '@vercel/cli-config@0.6.6':
+    resolution: {integrity: sha512-0EThHc5czDZUj0b4Bs4x3kKFjYwFVhn+F8Una27b34AZAkRnUiS46+d6/gfqjXQuUUoiLqXKitVEVtbHeNtubg==}
 
   '@vercel/cli-exec@2.0.4':
     resolution: {integrity: sha512-Fxduw9HQo3egHqXGwLKhHLFJDFpAyAqaCRVMo8X5iCqgeMvX6YUYVhXz9pelvGlnFi/izO0x8Bh8NyvBt3/qDw==}
     engines: {node: '>= 22'}
 
-  '@vercel/functions@4.0.9':
-    resolution: {integrity: sha512-aZLsMzQkDYRDUT7Q0PEDWn0rU4V3mE4QjgwpsJjiqKHsv36KBl1IeUYzjFZ1N4XYS6lhVOTLnSFb92MgqDNeEg==}
+  '@vercel/functions@4.0.10':
+    resolution: {integrity: sha512-0KAVSXQTh1E0DtqMsiZg6Zq4q8GpRhtw/UJJvVbTIT2OuoFJ3tYWR0tKJh9EuZ4++uaJZOLHgr7o9iiGeJeznQ==}
     engines: {node: '>= 22'}
     peerDependencies:
       '@aws-sdk/credential-provider-web-identity': '*'
@@ -6633,8 +6676,8 @@ packages:
       ws:
         optional: true
 
-  '@vercel/oidc@6.0.9':
-    resolution: {integrity: sha512-WbU6r7cwL5ZV75lRgZnUzNyF3tsFdBdWQ6+Hr/AMwEzElwEurwSJxEGPsxj4ANWsl+Qj8ag2f5Fhs65onN9NVw==}
+  '@vercel/oidc@6.0.10':
+    resolution: {integrity: sha512-WaxtP1mzQ02U7ltq3U/8HGZw7Aj4rfw/ecgLK5OD8oUv0qzqCYEs8aLWjSR75TO6vlFSQ92zGp4IB8KF3DsIBA==}
     engines: {node: '>= 22'}
 
   '@visx/curve@4.0.1-alpha.0':
@@ -7636,8 +7679,8 @@ packages:
   fraction.js@5.3.4:
     resolution: {integrity: sha512-1X1NTtiJphryn/uLQz3whtY6jK3fTqoE3ohKs0tT+Ujr1W59oopxmoEh7Lu5p6vBaPbgoM0bzveAW4Qi5RyWDQ==}
 
-  framer-motion@15.0.3:
-    resolution: {integrity: sha512-JTZdDOaGU8bSoBSuZfgd6ChDjS69q3ikNblzl0BCzYAT54thl14AO3/l8vzJDZljazP1/Kf7AviquG89TkpJVA==}
+  framer-motion@15.0.4:
+    resolution: {integrity: sha512-jWAu43qqeiIbLh0YRaDYcxr7mLtMb5qRiSOO6ugS4glDviqewonuEekWcvcGNPgp4kJcO9we28LA2aTsrETSFA==}
     peerDependencies:
       react: ^18.0.0 || ^19.0.0
       react-dom: ^18.0.0 || ^19.0.0
@@ -8074,8 +8117,8 @@ packages:
     resolution: {integrity: sha512-Eeo8Ys1doU1z+x8AZsPpQu+p/QcZBI5PeOo7QGQdy2x2m0MU/hYagBbGOmXwr5KVbEfVuWv9LpnQWeehogurjg==}
     hasBin: true
 
-  katex@0.19.5:
-    resolution: {integrity: sha512-S25t9vxEtuKec76SkvZRZCef14ft4/fhIqG9ony76PqBg3abLCl48uI0IhljR3kR0MgJ17WiulJ4mOlLha+yBw==}
+  katex@0.19.6:
+    resolution: {integrity: sha512-qGzJuAhb7s45cptNaUWwvDN2gPbsYpCcC5TfJDQGtPPCu4JJAAu15ajiBQUGbSODpgu1ZjDDPJoUEVtAONPdCw==}
     hasBin: true
 
   kysely@0.28.17:
@@ -8417,14 +8460,14 @@ packages:
     resolution: {integrity: sha512-tEBHqDnIoM/1rXME1zgka9g6Q2lcoCkxHLuc7ODJ5BxbP5d4c2Z5cGgtXAku59200Cx7diuHTOYfSBD8n6mm8A==}
     engines: {node: '>=16 || 14 >=14.17'}
 
-  motion-dom@15.0.3:
-    resolution: {integrity: sha512-eqM+FHP/Xs49ZkeDbb6FTUeq/XETWiUgKESk5eMRhPYU2F0rg9plGEjMDw9q6+5GNSHjtl8VeOVJdCfHF5qsRQ==}
+  motion-dom@15.0.4:
+    resolution: {integrity: sha512-X4ujvtQveCD7lxEyiYFHubbv1WNZ+2Pwx6Hw9f5ldkd4rCE73Leute/BpryruTXjYJJRWlBYhDD9If+jziFlZg==}
 
-  motion-utils@15.0.0:
-    resolution: {integrity: sha512-n1UOgSR8ec3XouH9/QG9JCPYgnzzETEAYtbb1CzMHgm2n2hz+udAY30PzyecDOsSBd8Mh7ZdOq3VwyqQieAnFg==}
+  motion-utils@15.0.4:
+    resolution: {integrity: sha512-7yOerg8Y64CwhdN1Fke7QwLL2FUPDVWrLZuUKzMIqXet/+5fkV7fBi4w7mwpV1F9AwsMgc3cOfjrGncTV9D6vA==}
 
-  motion@15.0.3:
-    resolution: {integrity: sha512-TNEN/ALprlMM/uhPSZyTnf3volbuE383YZ2U54Vs46KMahPt6nUu6uE5/d/S3IkGgkFiF4Eo/x4bbgjP/8JBgQ==}
+  motion@15.0.4:
+    resolution: {integrity: sha512-Kj0yA6tfkgPfTYcufHU3w+O5a1YYlvtVZkhCsMH2wIs/5Pe1xh8gKbmNFbqEPmWGOscX/btk1edrjbYAUbsr8w==}
     peerDependencies:
       react: ^18.0.0 || ^19.0.0
       react-dom: ^18.0.0 || ^19.0.0
@@ -8514,8 +8557,8 @@ packages:
     resolution: {integrity: sha512-dRB78srN/l6gqWulah9SrxeYnxeddIG30+GOqK/9OlLVyLg3HPnr6SqOWTWOXKRwC2eGYCkZ59NNuSgvSrpgOA==}
     engines: {node: ^12.20.0 || ^14.13.1 || >=16.0.0}
 
-  node-html-parser@9.0.25:
-    resolution: {integrity: sha512-jxlCO/70op55wFtbk3oy8DbYlBzYAlavlLVeYEVBLnAS3NHz+lwbYI7QlxmnKACvCZiUCax+1gk+Sz5ZkBRPlw==}
+  node-html-parser@9.1.0:
+    resolution: {integrity: sha512-oybjH2MAWzokFlZHP0KcokwUZH/049vInurrI3dHvdOKPaHD5KPFGu2Z9JxRIArK2dK58zM9u93IdLlrmYRQ/Q==}
 
   node-preload@0.2.1:
     resolution: {integrity: sha512-RM5oyBy45cLEoHqCeh+MNuFAxO0vTFBLskvQbOKnEE7YTTSN4tbN8QWDIPQ6L+WvKsB/qLEGpYe2ZZ9d4W9OIQ==}
@@ -8587,8 +8630,8 @@ packages:
   oniguruma-to-es@4.3.6:
     resolution: {integrity: sha512-csuQ9x3Yr0cEIs/Zgx/OEt9iBw9vqIunAPQkx19R/fiMq2oGVTgcMqO/V3Ybqefr1TBvosI6jU539ksaBULJyA==}
 
-  openai@7.82.1:
-    resolution: {integrity: sha512-wp8iUrN4FgrT591fiB1LRBJ8DA30R3cO2CfCpBoARePYtbtVz4u3jTTqY7q5FRdC2w/ZK8fpRPDBn2ZhjfOEtA==}
+  openai@7.83.0:
+    resolution: {integrity: sha512-yNhcwKrcV/il95Giotq+eXZVy9UmHw/eocfa3RiGXY1Zopzjyf3O4ZZAdhxi5G8ROBI7JORXC9hmXCUtC8kDDA==}
     engines: {node: '>=22.0.0'}
     peerDependencies:
       '@aws-sdk/credential-provider-node': '>=3.972.0 <4'
@@ -9629,8 +9672,8 @@ packages:
   tslib@2.9.1:
     resolution: {integrity: sha512-a4Ux9VKuIMHsOS7ENbEq6hK2ZGYIT27Rtl0E4eD9KqwxhKiQeMZE/9xb3IdYwWaSOyIBQLExhQgXDTYoiCxnWA==}
 
-  tsrs@7.1.0:
-    resolution: {integrity: sha512-6jCusprYTL125HEU/mbIkbNgGSz7WUCS5Hc6hWdRMffyNhJLOp/C0g83wl6To6woL+zIc7PKpHbMWSkQU+1DFA==}
+  tsrs@7.1.1:
+    resolution: {integrity: sha512-bx1A5+8vwBFfs3ve6ZJ3pT5/A+yAipmPm0RddvA4Z7UMy20g+n6a7cW0cwYlEmR7OXBiI7qcysYBN5Bsc9XzbA==}
     engines: {node: '>=16.20.0'}
     hasBin: true
 
@@ -9678,8 +9721,8 @@ packages:
     resolution: {integrity: sha512-mZ8eZekRw1Cv94xAigmXNwZJqvLz8VSt4w61TYkf61twqjTMog818vNzOIbnnuUeyWE5VrKQHG3607WVwRHEGQ==}
     engines: {node: '>=22.19.0'}
 
-  unified@11.0.5:
-    resolution: {integrity: sha512-xKvGhPWw3k84Qjh8bI3ZeJjqnyadK+GEFtazSfZv/rKeTkTjOJho6mFqh2SM96iIcZokxiOpg78GazTSg8+KHA==}
+  unified@11.0.6:
+    resolution: {integrity: sha512-lOd0yuWW8+Z9XBZBARv6Oy2ShiE6vno8aGMpDHZpoaTaaWlX1DvtkaE8y3bgxmeZQ4RBPMpN5vLNFvyO60MaaQ==}
 
   unist-util-find-after@5.0.0:
     resolution: {integrity: sha512-amQa0Ep2m6hE2g72AugUItjbuM8X8cGQnFoHk0pGfrFeT9GZhzN5SW8nRsiGKK7Aif4CrACPENkA6P/Lw6fHGQ==}
@@ -9827,8 +9870,8 @@ packages:
   vfile-message@4.0.3:
     resolution: {integrity: sha512-QTHzsGd1EhbZs4AsQ20JX1rC3cOlt/IWJruk893DfLRr57lcnOeMaWG4K0JrRta4mIJZKth2Au3mM3u03/JWKw==}
 
-  vfile@6.0.3:
-    resolution: {integrity: sha512-KzIbH/9tXat2u30jf+smMwFCsno4wHVdNmzFyL+T/L3UGqqk6JKfVqOFOZEpZSHADH1k40ab6NUIXZq422ov3Q==}
+  vfile@6.0.4:
+    resolution: {integrity: sha512-bNnhcuoou15B37zccgE6qQcJBYx2mD0MRz7znHDXF7OjBMwPN3Gk5O2o3l8qMDK+7ZzjqbUme53dwhNIUklcBw==}
 
   vite@8.4.6:
     resolution: {integrity: sha512-b1z0zEJbkB03Zew5iB1JBhEDjfukt/W8pSMyfe+nkXt6H5Etws8QMNrupnu2+sbvy8zwHmW7He47DrYXSgpdAw==}
@@ -10057,32 +10100,21 @@ snapshots:
     optionalDependencies:
       zod: 4.6.7
 
-  '@aws-sdk/checksums@3.1003.2':
+  '@aws-sdk/checksums@3.1003.3':
     dependencies:
-      '@aws-sdk/core': 3.982.4
+      '@aws-sdk/core': 3.982.5
       '@aws-sdk/types': 3.975.3
       '@smithy/core': 3.44.0
       '@smithy/types': 4.22.0
       tslib: 2.9.1
 
-  '@aws-sdk/client-s3@3.1199.0':
+  '@aws-sdk/client-s3@3.1200.0':
     dependencies:
-      '@aws-sdk/checksums': 3.1003.2
-      '@aws-sdk/core': 3.982.4
-      '@aws-sdk/credential-provider-node': 3.973.4
-      '@aws-sdk/middleware-sdk-s3': 3.972.101
-      '@aws-sdk/signature-v4-multi-region': 3.996.55
-      '@aws-sdk/types': 3.975.3
-      '@smithy/core': 3.44.0
-      '@smithy/fetch-http-handler': 5.8.1
-      '@smithy/node-http-handler': 4.14.2
-      '@smithy/types': 4.22.0
-      tslib: 2.9.1
-
-  '@aws-sdk/client-secrets-manager@3.1199.0':
-    dependencies:
-      '@aws-sdk/core': 3.982.4
-      '@aws-sdk/credential-provider-node': 3.973.4
+      '@aws-sdk/checksums': 3.1003.3
+      '@aws-sdk/core': 3.982.5
+      '@aws-sdk/credential-provider-node': 3.973.5
+      '@aws-sdk/middleware-sdk-s3': 3.972.102
+      '@aws-sdk/signature-v4-multi-region': 3.996.56
       '@aws-sdk/types': 3.975.3
       '@smithy/core': 3.44.0
       '@smithy/fetch-http-handler': 5.8.1
@@ -10090,7 +10122,18 @@ snapshots:
       '@smithy/types': 4.22.0
       tslib: 2.9.1
 
-  '@aws-sdk/core@3.982.4':
+  '@aws-sdk/client-secrets-manager@3.1200.0':
+    dependencies:
+      '@aws-sdk/core': 3.982.5
+      '@aws-sdk/credential-provider-node': 3.973.5
+      '@aws-sdk/types': 3.975.3
+      '@smithy/core': 3.44.0
+      '@smithy/fetch-http-handler': 5.8.1
+      '@smithy/node-http-handler': 4.14.2
+      '@smithy/types': 4.22.0
+      tslib: 2.9.1
+
+  '@aws-sdk/core@3.982.5':
     dependencies:
       '@aws-sdk/types': 3.975.3
       '@aws-sdk/xml-builder': 3.972.47
@@ -10101,26 +10144,26 @@ snapshots:
       bowser: 2.15.1
       tslib: 2.9.1
 
-  '@aws-sdk/credential-provider-cognito-identity@3.973.4':
+  '@aws-sdk/credential-provider-cognito-identity@3.973.5':
     dependencies:
-      '@aws-sdk/core': 3.982.4
-      '@aws-sdk/nested-clients': 3.998.12
+      '@aws-sdk/core': 3.982.5
+      '@aws-sdk/nested-clients': 3.998.13
       '@aws-sdk/types': 3.975.3
       '@smithy/core': 3.44.0
       '@smithy/types': 4.22.0
       tslib: 2.9.1
 
-  '@aws-sdk/credential-provider-env@3.972.93':
+  '@aws-sdk/credential-provider-env@3.972.94':
     dependencies:
-      '@aws-sdk/core': 3.982.4
+      '@aws-sdk/core': 3.982.5
       '@aws-sdk/types': 3.975.3
       '@smithy/core': 3.44.0
       '@smithy/types': 4.22.0
       tslib: 2.9.1
 
-  '@aws-sdk/credential-provider-http@3.973.4':
+  '@aws-sdk/credential-provider-http@3.973.5':
     dependencies:
-      '@aws-sdk/core': 3.982.4
+      '@aws-sdk/core': 3.982.5
       '@aws-sdk/types': 3.975.3
       '@smithy/core': 3.44.0
       '@smithy/fetch-http-handler': 5.8.1
@@ -10128,95 +10171,95 @@ snapshots:
       '@smithy/types': 4.22.0
       tslib: 2.9.1
 
-  '@aws-sdk/credential-provider-ini@3.974.4':
+  '@aws-sdk/credential-provider-ini@3.974.5':
     dependencies:
-      '@aws-sdk/core': 3.982.4
-      '@aws-sdk/credential-provider-env': 3.972.93
-      '@aws-sdk/credential-provider-http': 3.973.4
-      '@aws-sdk/credential-provider-login': 3.973.4
-      '@aws-sdk/credential-provider-process': 3.972.93
-      '@aws-sdk/credential-provider-sso': 3.974.4
-      '@aws-sdk/credential-provider-web-identity': 3.973.4
-      '@aws-sdk/nested-clients': 3.998.12
+      '@aws-sdk/core': 3.982.5
+      '@aws-sdk/credential-provider-env': 3.972.94
+      '@aws-sdk/credential-provider-http': 3.973.5
+      '@aws-sdk/credential-provider-login': 3.973.5
+      '@aws-sdk/credential-provider-process': 3.972.94
+      '@aws-sdk/credential-provider-sso': 3.974.5
+      '@aws-sdk/credential-provider-web-identity': 3.973.5
+      '@aws-sdk/nested-clients': 3.998.13
       '@aws-sdk/types': 3.975.3
       '@smithy/core': 3.44.0
       '@smithy/credential-provider-imds': 4.6.0
       '@smithy/types': 4.22.0
       tslib: 2.9.1
 
-  '@aws-sdk/credential-provider-login@3.973.4':
+  '@aws-sdk/credential-provider-login@3.973.5':
     dependencies:
-      '@aws-sdk/core': 3.982.4
-      '@aws-sdk/nested-clients': 3.998.12
+      '@aws-sdk/core': 3.982.5
+      '@aws-sdk/nested-clients': 3.998.13
       '@aws-sdk/types': 3.975.3
       '@smithy/core': 3.44.0
       '@smithy/types': 4.22.0
       tslib: 2.9.1
 
-  '@aws-sdk/credential-provider-node@3.973.4':
+  '@aws-sdk/credential-provider-node@3.973.5':
     dependencies:
-      '@aws-sdk/core': 3.982.4
-      '@aws-sdk/credential-provider-env': 3.972.93
-      '@aws-sdk/credential-provider-http': 3.973.4
-      '@aws-sdk/credential-provider-ini': 3.974.4
-      '@aws-sdk/credential-provider-process': 3.972.93
-      '@aws-sdk/credential-provider-sso': 3.974.4
-      '@aws-sdk/credential-provider-web-identity': 3.973.4
-      '@aws-sdk/types': 3.975.3
-      '@smithy/core': 3.44.0
-      '@smithy/credential-provider-imds': 4.6.0
-      '@smithy/types': 4.22.0
-      tslib: 2.9.1
-
-  '@aws-sdk/credential-provider-process@3.972.93':
-    dependencies:
-      '@aws-sdk/core': 3.982.4
-      '@aws-sdk/types': 3.975.3
-      '@smithy/core': 3.44.0
-      '@smithy/types': 4.22.0
-      tslib: 2.9.1
-
-  '@aws-sdk/credential-provider-sso@3.974.4':
-    dependencies:
-      '@aws-sdk/core': 3.982.4
-      '@aws-sdk/nested-clients': 3.998.12
-      '@aws-sdk/token-providers': 3.1199.0
-      '@aws-sdk/types': 3.975.3
-      '@smithy/core': 3.44.0
-      '@smithy/types': 4.22.0
-      tslib: 2.9.1
-
-  '@aws-sdk/credential-provider-web-identity@3.973.4':
-    dependencies:
-      '@aws-sdk/core': 3.982.4
-      '@aws-sdk/nested-clients': 3.998.12
-      '@aws-sdk/types': 3.975.3
-      '@smithy/core': 3.44.0
-      '@smithy/types': 4.22.0
-      tslib: 2.9.1
-
-  '@aws-sdk/credential-providers@3.1199.0':
-    dependencies:
-      '@aws-sdk/core': 3.982.4
-      '@aws-sdk/credential-provider-cognito-identity': 3.973.4
-      '@aws-sdk/credential-provider-env': 3.972.93
-      '@aws-sdk/credential-provider-http': 3.973.4
-      '@aws-sdk/credential-provider-ini': 3.974.4
-      '@aws-sdk/credential-provider-login': 3.973.4
-      '@aws-sdk/credential-provider-node': 3.973.4
-      '@aws-sdk/credential-provider-process': 3.972.93
-      '@aws-sdk/credential-provider-sso': 3.974.4
-      '@aws-sdk/credential-provider-web-identity': 3.973.4
-      '@aws-sdk/nested-clients': 3.998.12
+      '@aws-sdk/core': 3.982.5
+      '@aws-sdk/credential-provider-env': 3.972.94
+      '@aws-sdk/credential-provider-http': 3.973.5
+      '@aws-sdk/credential-provider-ini': 3.974.5
+      '@aws-sdk/credential-provider-process': 3.972.94
+      '@aws-sdk/credential-provider-sso': 3.974.5
+      '@aws-sdk/credential-provider-web-identity': 3.973.5
       '@aws-sdk/types': 3.975.3
       '@smithy/core': 3.44.0
       '@smithy/credential-provider-imds': 4.6.0
       '@smithy/types': 4.22.0
       tslib: 2.9.1
 
-  '@aws-sdk/lib-storage@3.1199.0':
+  '@aws-sdk/credential-provider-process@3.972.94':
     dependencies:
-      '@aws-sdk/client-s3': 3.1199.0
+      '@aws-sdk/core': 3.982.5
+      '@aws-sdk/types': 3.975.3
+      '@smithy/core': 3.44.0
+      '@smithy/types': 4.22.0
+      tslib: 2.9.1
+
+  '@aws-sdk/credential-provider-sso@3.974.5':
+    dependencies:
+      '@aws-sdk/core': 3.982.5
+      '@aws-sdk/nested-clients': 3.998.13
+      '@aws-sdk/token-providers': 3.1200.0
+      '@aws-sdk/types': 3.975.3
+      '@smithy/core': 3.44.0
+      '@smithy/types': 4.22.0
+      tslib: 2.9.1
+
+  '@aws-sdk/credential-provider-web-identity@3.973.5':
+    dependencies:
+      '@aws-sdk/core': 3.982.5
+      '@aws-sdk/nested-clients': 3.998.13
+      '@aws-sdk/types': 3.975.3
+      '@smithy/core': 3.44.0
+      '@smithy/types': 4.22.0
+      tslib: 2.9.1
+
+  '@aws-sdk/credential-providers@3.1200.0':
+    dependencies:
+      '@aws-sdk/core': 3.982.5
+      '@aws-sdk/credential-provider-cognito-identity': 3.973.5
+      '@aws-sdk/credential-provider-env': 3.972.94
+      '@aws-sdk/credential-provider-http': 3.973.5
+      '@aws-sdk/credential-provider-ini': 3.974.5
+      '@aws-sdk/credential-provider-login': 3.973.5
+      '@aws-sdk/credential-provider-node': 3.973.5
+      '@aws-sdk/credential-provider-process': 3.972.94
+      '@aws-sdk/credential-provider-sso': 3.974.5
+      '@aws-sdk/credential-provider-web-identity': 3.973.5
+      '@aws-sdk/nested-clients': 3.998.13
+      '@aws-sdk/types': 3.975.3
+      '@smithy/core': 3.44.0
+      '@smithy/credential-provider-imds': 4.6.0
+      '@smithy/types': 4.22.0
+      tslib: 2.9.1
+
+  '@aws-sdk/lib-storage@3.1200.0':
+    dependencies:
+      '@aws-sdk/client-s3': 3.1200.0
       '@smithy/core': 3.44.0
       '@smithy/types': 4.22.0
       buffer: 5.6.0
@@ -10224,19 +10267,19 @@ snapshots:
       stream-browserify: 3.0.0
       tslib: 2.9.1
 
-  '@aws-sdk/middleware-sdk-s3@3.972.101':
+  '@aws-sdk/middleware-sdk-s3@3.972.102':
     dependencies:
-      '@aws-sdk/core': 3.982.4
-      '@aws-sdk/signature-v4-multi-region': 3.996.55
+      '@aws-sdk/core': 3.982.5
+      '@aws-sdk/signature-v4-multi-region': 3.996.56
       '@aws-sdk/types': 3.975.3
       '@smithy/core': 3.44.0
       '@smithy/types': 4.22.0
       tslib: 2.9.1
 
-  '@aws-sdk/nested-clients@3.998.12':
+  '@aws-sdk/nested-clients@3.998.13':
     dependencies:
-      '@aws-sdk/core': 3.982.4
-      '@aws-sdk/signature-v4-multi-region': 3.996.55
+      '@aws-sdk/core': 3.982.5
+      '@aws-sdk/signature-v4-multi-region': 3.996.56
       '@aws-sdk/types': 3.975.3
       '@smithy/core': 3.44.0
       '@smithy/fetch-http-handler': 5.8.1
@@ -10244,27 +10287,27 @@ snapshots:
       '@smithy/types': 4.22.0
       tslib: 2.9.1
 
-  '@aws-sdk/s3-request-presigner@3.1199.0':
+  '@aws-sdk/s3-request-presigner@3.1200.0':
     dependencies:
-      '@aws-sdk/core': 3.982.4
-      '@aws-sdk/signature-v4-multi-region': 3.996.55
+      '@aws-sdk/core': 3.982.5
+      '@aws-sdk/signature-v4-multi-region': 3.996.56
       '@aws-sdk/types': 3.975.3
       '@smithy/core': 3.44.0
       '@smithy/types': 4.22.0
       tslib: 2.9.1
 
-  '@aws-sdk/signature-v4-multi-region@3.996.55':
+  '@aws-sdk/signature-v4-multi-region@3.996.56':
     dependencies:
-      '@aws-sdk/core': 3.982.4
+      '@aws-sdk/core': 3.982.5
       '@aws-sdk/types': 3.975.3
       '@smithy/signature-v4': 5.8.0
       '@smithy/types': 4.22.0
       tslib: 2.9.1
 
-  '@aws-sdk/token-providers@3.1199.0':
+  '@aws-sdk/token-providers@3.1200.0':
     dependencies:
-      '@aws-sdk/core': 3.982.4
-      '@aws-sdk/nested-clients': 3.998.12
+      '@aws-sdk/core': 3.982.5
+      '@aws-sdk/nested-clients': 3.998.13
       '@aws-sdk/types': 3.975.3
       '@smithy/core': 3.44.0
       '@smithy/types': 4.22.0
@@ -10643,121 +10686,121 @@ snapshots:
       '@d0paminedriven/audiodown-win32-ia32-msvc': 0.3.0
       '@d0paminedriven/audiodown-win32-x64-msvc': 0.3.0
 
-  '@d0paminedriven/chessdown-android-arm-eabi@0.2.0':
+  '@d0paminedriven/chessdown-android-arm-eabi@0.3.0':
     optional: true
 
-  '@d0paminedriven/chessdown-android-arm64@0.2.0':
+  '@d0paminedriven/chessdown-android-arm64@0.3.0':
     optional: true
 
-  '@d0paminedriven/chessdown-darwin-arm64@0.2.0':
+  '@d0paminedriven/chessdown-darwin-arm64@0.3.0':
     optional: true
 
-  '@d0paminedriven/chessdown-freebsd-x64@0.2.0':
+  '@d0paminedriven/chessdown-freebsd-x64@0.3.0':
     optional: true
 
-  '@d0paminedriven/chessdown-linux-arm-gnueabihf@0.2.0':
+  '@d0paminedriven/chessdown-linux-arm-gnueabihf@0.3.0':
     optional: true
 
-  '@d0paminedriven/chessdown-linux-arm64-gnu@0.2.0':
+  '@d0paminedriven/chessdown-linux-arm64-gnu@0.3.0':
     optional: true
 
-  '@d0paminedriven/chessdown-linux-arm64-musl@0.2.0':
+  '@d0paminedriven/chessdown-linux-arm64-musl@0.3.0':
     optional: true
 
-  '@d0paminedriven/chessdown-linux-x64-gnu@0.2.0':
+  '@d0paminedriven/chessdown-linux-x64-gnu@0.3.0':
     optional: true
 
-  '@d0paminedriven/chessdown-linux-x64-musl@0.2.0':
+  '@d0paminedriven/chessdown-linux-x64-musl@0.3.0':
     optional: true
 
-  '@d0paminedriven/chessdown-stocked-android-arm-eabi@0.2.0':
+  '@d0paminedriven/chessdown-stocked-android-arm-eabi@0.3.0':
     optional: true
 
-  '@d0paminedriven/chessdown-stocked-android-arm64@0.2.0':
+  '@d0paminedriven/chessdown-stocked-android-arm64@0.3.0':
     optional: true
 
-  '@d0paminedriven/chessdown-stocked-darwin-arm64@0.2.0':
+  '@d0paminedriven/chessdown-stocked-darwin-arm64@0.3.0':
     optional: true
 
-  '@d0paminedriven/chessdown-stocked-freebsd-x64@0.2.0':
+  '@d0paminedriven/chessdown-stocked-freebsd-x64@0.3.0':
     optional: true
 
-  '@d0paminedriven/chessdown-stocked-linux-arm-gnueabihf@0.2.0':
+  '@d0paminedriven/chessdown-stocked-linux-arm-gnueabihf@0.3.0':
     optional: true
 
-  '@d0paminedriven/chessdown-stocked-linux-arm64-gnu@0.2.0':
+  '@d0paminedriven/chessdown-stocked-linux-arm64-gnu@0.3.0':
     optional: true
 
-  '@d0paminedriven/chessdown-stocked-linux-arm64-musl@0.2.0':
+  '@d0paminedriven/chessdown-stocked-linux-arm64-musl@0.3.0':
     optional: true
 
-  '@d0paminedriven/chessdown-stocked-linux-x64-gnu@0.2.0':
+  '@d0paminedriven/chessdown-stocked-linux-x64-gnu@0.3.0':
     optional: true
 
-  '@d0paminedriven/chessdown-stocked-linux-x64-musl@0.2.0':
+  '@d0paminedriven/chessdown-stocked-linux-x64-musl@0.3.0':
     optional: true
 
-  '@d0paminedriven/chessdown-stocked-win32-arm64-msvc@0.2.0':
+  '@d0paminedriven/chessdown-stocked-win32-arm64-msvc@0.3.0':
     optional: true
 
-  '@d0paminedriven/chessdown-stocked-win32-ia32-msvc@0.2.0':
+  '@d0paminedriven/chessdown-stocked-win32-ia32-msvc@0.3.0':
     optional: true
 
-  '@d0paminedriven/chessdown-stocked-win32-x64-msvc@0.2.0':
+  '@d0paminedriven/chessdown-stocked-win32-x64-msvc@0.3.0':
     optional: true
 
-  '@d0paminedriven/chessdown-stocked@0.2.0':
+  '@d0paminedriven/chessdown-stocked@0.3.0':
     optionalDependencies:
-      '@d0paminedriven/chessdown-stocked-android-arm-eabi': 0.2.0
-      '@d0paminedriven/chessdown-stocked-android-arm64': 0.2.0
-      '@d0paminedriven/chessdown-stocked-darwin-arm64': 0.2.0
-      '@d0paminedriven/chessdown-stocked-freebsd-x64': 0.2.0
-      '@d0paminedriven/chessdown-stocked-linux-arm-gnueabihf': 0.2.0
-      '@d0paminedriven/chessdown-stocked-linux-arm64-gnu': 0.2.0
-      '@d0paminedriven/chessdown-stocked-linux-arm64-musl': 0.2.0
-      '@d0paminedriven/chessdown-stocked-linux-x64-gnu': 0.2.0
-      '@d0paminedriven/chessdown-stocked-linux-x64-musl': 0.2.0
-      '@d0paminedriven/chessdown-stocked-win32-arm64-msvc': 0.2.0
-      '@d0paminedriven/chessdown-stocked-win32-ia32-msvc': 0.2.0
-      '@d0paminedriven/chessdown-stocked-win32-x64-msvc': 0.2.0
+      '@d0paminedriven/chessdown-stocked-android-arm-eabi': 0.3.0
+      '@d0paminedriven/chessdown-stocked-android-arm64': 0.3.0
+      '@d0paminedriven/chessdown-stocked-darwin-arm64': 0.3.0
+      '@d0paminedriven/chessdown-stocked-freebsd-x64': 0.3.0
+      '@d0paminedriven/chessdown-stocked-linux-arm-gnueabihf': 0.3.0
+      '@d0paminedriven/chessdown-stocked-linux-arm64-gnu': 0.3.0
+      '@d0paminedriven/chessdown-stocked-linux-arm64-musl': 0.3.0
+      '@d0paminedriven/chessdown-stocked-linux-x64-gnu': 0.3.0
+      '@d0paminedriven/chessdown-stocked-linux-x64-musl': 0.3.0
+      '@d0paminedriven/chessdown-stocked-win32-arm64-msvc': 0.3.0
+      '@d0paminedriven/chessdown-stocked-win32-ia32-msvc': 0.3.0
+      '@d0paminedriven/chessdown-stocked-win32-x64-msvc': 0.3.0
 
-  '@d0paminedriven/chessdown-wasm32-wasi@0.2.0':
+  '@d0paminedriven/chessdown-wasm32-wasi@0.3.0':
     dependencies:
       '@emnapi/core': 2.0.0-rc.1
       '@emnapi/runtime': 2.0.0-rc.1
       '@napi-rs/wasm-runtime': 1.3.1(@emnapi/core@2.0.0-rc.1)(@emnapi/runtime@2.0.0-rc.1)
     optional: true
 
-  '@d0paminedriven/chessdown-wasm@0.2.0':
+  '@d0paminedriven/chessdown-wasm@0.3.0':
     dependencies:
       '@emnapi/core': 2.0.0-rc.1
       '@emnapi/runtime': 2.0.0-rc.1
       '@napi-rs/wasm-runtime': 1.3.1(@emnapi/core@2.0.0-rc.1)(@emnapi/runtime@2.0.0-rc.1)
 
-  '@d0paminedriven/chessdown-win32-arm64-msvc@0.2.0':
+  '@d0paminedriven/chessdown-win32-arm64-msvc@0.3.0':
     optional: true
 
-  '@d0paminedriven/chessdown-win32-ia32-msvc@0.2.0':
+  '@d0paminedriven/chessdown-win32-ia32-msvc@0.3.0':
     optional: true
 
-  '@d0paminedriven/chessdown-win32-x64-msvc@0.2.0':
+  '@d0paminedriven/chessdown-win32-x64-msvc@0.3.0':
     optional: true
 
-  '@d0paminedriven/chessdown@0.2.0':
+  '@d0paminedriven/chessdown@0.3.0':
     optionalDependencies:
-      '@d0paminedriven/chessdown-android-arm-eabi': 0.2.0
-      '@d0paminedriven/chessdown-android-arm64': 0.2.0
-      '@d0paminedriven/chessdown-darwin-arm64': 0.2.0
-      '@d0paminedriven/chessdown-freebsd-x64': 0.2.0
-      '@d0paminedriven/chessdown-linux-arm-gnueabihf': 0.2.0
-      '@d0paminedriven/chessdown-linux-arm64-gnu': 0.2.0
-      '@d0paminedriven/chessdown-linux-arm64-musl': 0.2.0
-      '@d0paminedriven/chessdown-linux-x64-gnu': 0.2.0
-      '@d0paminedriven/chessdown-linux-x64-musl': 0.2.0
-      '@d0paminedriven/chessdown-wasm32-wasi': 0.2.0
-      '@d0paminedriven/chessdown-win32-arm64-msvc': 0.2.0
-      '@d0paminedriven/chessdown-win32-ia32-msvc': 0.2.0
-      '@d0paminedriven/chessdown-win32-x64-msvc': 0.2.0
+      '@d0paminedriven/chessdown-android-arm-eabi': 0.3.0
+      '@d0paminedriven/chessdown-android-arm64': 0.3.0
+      '@d0paminedriven/chessdown-darwin-arm64': 0.3.0
+      '@d0paminedriven/chessdown-freebsd-x64': 0.3.0
+      '@d0paminedriven/chessdown-linux-arm-gnueabihf': 0.3.0
+      '@d0paminedriven/chessdown-linux-arm64-gnu': 0.3.0
+      '@d0paminedriven/chessdown-linux-arm64-musl': 0.3.0
+      '@d0paminedriven/chessdown-linux-x64-gnu': 0.3.0
+      '@d0paminedriven/chessdown-linux-x64-musl': 0.3.0
+      '@d0paminedriven/chessdown-wasm32-wasi': 0.3.0
+      '@d0paminedriven/chessdown-win32-arm64-msvc': 0.3.0
+      '@d0paminedriven/chessdown-win32-ia32-msvc': 0.3.0
+      '@d0paminedriven/chessdown-win32-x64-msvc': 0.3.0
 
   '@d0paminedriven/docdown-android-arm-eabi@0.6.0':
     optional: true
@@ -10966,10 +11009,15 @@ snapshots:
     dependencies:
       '@d0paminedriven/mimedown': 0.19.0
       '@d0paminedriven/pdfdown': 0.27.0
-      '@d0paminedriven/type-utils': 1.3.0
+      '@d0paminedriven/type-utils': 1.4.0
       dotenv: 18.0.10
       dotenv-expand: 1000.0.0
       fflate: 0.8.4
+
+  '@d0paminedriven/icons@1.5.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+    dependencies:
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
 
   '@d0paminedriven/iso-3166-1@1.4.0':
     dependencies:
@@ -11135,7 +11183,7 @@ snapshots:
     dependencies:
       '@d0paminedriven/fs': 11.0.0
 
-  '@d0paminedriven/type-utils@1.3.0': {}
+  '@d0paminedriven/type-utils@1.4.0': {}
 
   '@d0paminedriven/videodown-android-arm-eabi@0.4.0':
     optional: true
@@ -11388,6 +11436,45 @@ snapshots:
       '@d0paminedriven/xlsxdown-win32-arm64-msvc': 0.15.0
       '@d0paminedriven/xlsxdown-win32-ia32-msvc': 0.15.0
       '@d0paminedriven/xlsxdown-win32-x64-msvc': 0.15.0
+
+  '@dnd-kit/abstract@0.5.4':
+    dependencies:
+      '@dnd-kit/geometry': 0.5.4
+      '@dnd-kit/state': 0.5.4
+      tslib: 2.9.1
+
+  '@dnd-kit/collision@0.5.4':
+    dependencies:
+      '@dnd-kit/abstract': 0.5.4
+      '@dnd-kit/geometry': 0.5.4
+      tslib: 2.9.1
+
+  '@dnd-kit/dom@0.5.4':
+    dependencies:
+      '@dnd-kit/abstract': 0.5.4
+      '@dnd-kit/collision': 0.5.4
+      '@dnd-kit/geometry': 0.5.4
+      '@dnd-kit/state': 0.5.4
+      tslib: 2.9.1
+
+  '@dnd-kit/geometry@0.5.4':
+    dependencies:
+      '@dnd-kit/state': 0.5.4
+      tslib: 2.9.1
+
+  '@dnd-kit/react@0.5.4(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+    dependencies:
+      '@dnd-kit/abstract': 0.5.4
+      '@dnd-kit/dom': 0.5.4
+      '@dnd-kit/state': 0.5.4
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
+      tslib: 2.9.1
+
+  '@dnd-kit/state@0.5.4':
+    dependencies:
+      '@preact/signals-core': 1.15.0
+      tslib: 2.9.1
 
   '@electric-sql/pglite-socket@0.1.3(@electric-sql/pglite@0.4.3)':
     dependencies:
@@ -11741,7 +11828,7 @@ snapshots:
       tinyglobby: 0.2.17
       yaml: 2.9.0
 
-  '@mistralai/mistralai@4.3.0(@aws-sdk/client-s3@3.1199.0)(@opentelemetry/api@1.9.1)(supports-color@5.5.0)':
+  '@mistralai/mistralai@4.4.0(@aws-sdk/client-s3@3.1200.0)(@opentelemetry/api@1.9.1)(supports-color@5.5.0)':
     dependencies:
       '@modelcontextprotocol/sdk': 1.32.3(supports-color@5.5.0)(zod@4.6.7)
       '@opentelemetry/semantic-conventions': 1.41.1
@@ -11749,7 +11836,7 @@ snapshots:
       zod: 4.6.7
       zod-to-json-schema: 3.25.2(zod@4.6.7)
     optionalDependencies:
-      '@aws-sdk/client-s3': 3.1199.0
+      '@aws-sdk/client-s3': 3.1200.0
       '@opentelemetry/api': 1.9.1
     transitivePeerDependencies:
       - '@cfworker/json-schema'
@@ -11779,9 +11866,9 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@motionplus/core@6.2.0(motion@15.0.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@motionplus/core@6.2.0(motion@15.0.4(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      motion: 15.0.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      motion: 15.0.4(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
     optionalDependencies:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
@@ -12064,6 +12151,8 @@ snapshots:
   '@pnpm/deps.graph-sequencer@1100.0.1': {}
 
   '@polka/url@1.0.0-next.29': {}
+
+  '@preact/signals-core@1.15.0': {}
 
   '@prisma/adapter-pg@7.10.1':
     dependencies:
@@ -13019,11 +13108,6 @@ snapshots:
 
   '@shikijs/vscode-textmate@10.1.0': {}
 
-  '@smithy/core@3.41.1':
-    dependencies:
-      '@smithy/types': 4.22.0
-      tslib: 2.9.1
-
   '@smithy/core@3.44.0':
     dependencies:
       '@smithy/types': 4.22.0
@@ -13043,7 +13127,13 @@ snapshots:
 
   '@smithy/node-http-handler@4.14.2':
     dependencies:
-      '@smithy/core': 3.41.1
+      '@smithy/core': 3.44.0
+      '@smithy/types': 4.22.0
+      tslib: 2.9.1
+
+  '@smithy/node-http-handler@4.14.3':
+    dependencies:
+      '@smithy/core': 3.44.0
       '@smithy/types': 4.22.0
       tslib: 2.9.1
 
@@ -13142,13 +13232,13 @@ snapshots:
       postcss-selector-parser: 6.0.10
       tailwindcss: 4.3.5
 
-  '@tanstack/react-virtual@3.15.5(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@tanstack/react-virtual@3.15.6(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@tanstack/virtual-core': 3.22.3
+      '@tanstack/virtual-core': 3.22.4
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@tanstack/virtual-core@3.22.3': {}
+  '@tanstack/virtual-core@3.22.4': {}
 
   '@testing-library/dom@10.4.1':
     dependencies:
@@ -13176,7 +13266,7 @@ snapshots:
       lightningcss: 1.33.0
       postcss-load-config: 6.0.1(jiti@2.7.0)(postcss@8.5.35)(tsx@4.23.18)(yaml@2.9.0)
       rolldown: 1.6.0
-      tsdown: 0.23.13(@tsdown/css@0.23.13)(tsrs@7.1.0)(tsx@4.23.18)(typescript@7.1.2)
+      tsdown: 0.23.13(@tsdown/css@0.23.13)(tsrs@7.1.1)(tsx@4.23.18)(typescript@7.1.2)
     optionalDependencies:
       postcss: 8.5.35
       postcss-import: 17.0.1(postcss@8.5.35)
@@ -13185,28 +13275,28 @@ snapshots:
       - tsx
       - yaml
 
-  '@tsrs/darwin-arm64@7.1.0':
+  '@tsrs/darwin-arm64@7.1.1':
     optional: true
 
-  '@tsrs/darwin-x64@7.1.0':
+  '@tsrs/darwin-x64@7.1.1':
     optional: true
 
-  '@tsrs/linux-arm64-gnu@7.1.0':
+  '@tsrs/linux-arm64-gnu@7.1.1':
     optional: true
 
-  '@tsrs/linux-arm64-musl@7.1.0':
+  '@tsrs/linux-arm64-musl@7.1.1':
     optional: true
 
-  '@tsrs/linux-x64-gnu@7.1.0':
+  '@tsrs/linux-x64-gnu@7.1.1':
     optional: true
 
-  '@tsrs/linux-x64-musl@7.1.0':
+  '@tsrs/linux-x64-musl@7.1.1':
     optional: true
 
-  '@tsrs/win32-arm64@7.1.0':
+  '@tsrs/win32-arm64@7.1.1':
     optional: true
 
-  '@tsrs/win32-x64@7.1.0':
+  '@tsrs/win32-x64@7.1.1':
     optional: true
 
   '@turbo/darwin-64@2.11.18':
@@ -13415,7 +13505,7 @@ snapshots:
       next: 16.5.3(@babel/core@7.29.7(supports-color@7.2.0))(@opentelemetry/api@1.9.1)(@playwright/test@1.66.1)(@types/node@26.6.12)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react: 19.3.1
 
-  '@vercel/cli-config@0.6.5':
+  '@vercel/cli-config@0.6.6':
     dependencies:
       xdg-app-paths: 5.1.0
       zod: 4.6.7
@@ -13424,16 +13514,16 @@ snapshots:
     dependencies:
       execa: 5.1.1
 
-  '@vercel/functions@4.0.9(@aws-sdk/credential-provider-web-identity@3.973.4)(ws@8.23.4)':
+  '@vercel/functions@4.0.10(@aws-sdk/credential-provider-web-identity@3.973.5)(ws@8.23.4)':
     dependencies:
-      '@vercel/oidc': 6.0.9
+      '@vercel/oidc': 6.0.10
     optionalDependencies:
-      '@aws-sdk/credential-provider-web-identity': 3.973.4
+      '@aws-sdk/credential-provider-web-identity': 3.973.5
       ws: 8.23.4
 
-  '@vercel/oidc@6.0.9':
+  '@vercel/oidc@6.0.10':
     dependencies:
-      '@vercel/cli-config': 0.6.5
+      '@vercel/cli-config': 0.6.6
       '@vercel/cli-exec': 2.0.4
 
   '@visx/curve@4.0.1-alpha.0':
@@ -13917,14 +14007,14 @@ snapshots:
       - '@types/react'
       - '@types/react-dom'
 
-  cohere-ai@8.3.1(@aws-sdk/credential-providers@3.1199.0)(@smithy/signature-v4@5.8.0):
+  cohere-ai@8.3.1(@aws-sdk/credential-providers@3.1200.0)(@smithy/signature-v4@5.8.0):
     dependencies:
       form-data: 4.0.6
       form-data-encoder: 4.1.0
       formdata-node: 6.0.3
       readable-stream: 4.7.0
     optionalDependencies:
-      '@aws-sdk/credential-providers': 3.1199.0
+      '@aws-sdk/credential-providers': 3.1200.0
       '@smithy/signature-v4': 5.8.0
 
   color-convert@2.0.1:
@@ -14431,10 +14521,10 @@ snapshots:
 
   fraction.js@5.3.4: {}
 
-  framer-motion@15.0.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
+  framer-motion@15.0.4(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
     dependencies:
-      motion-dom: 15.0.3
-      motion-utils: 15.0.0
+      motion-dom: 15.0.4
+      motion-utils: 15.0.4
     optionalDependencies:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
@@ -14582,7 +14672,7 @@ snapshots:
       devlop: 1.1.0
       hast-util-from-parse5: 8.0.3
       parse5: 7.3.0
-      vfile: 6.0.3
+      vfile: 6.0.4
       vfile-message: 4.0.3
 
   hast-util-from-parse5@8.0.3:
@@ -14592,7 +14682,7 @@ snapshots:
       devlop: 1.1.0
       hastscript: 9.0.1
       property-information: 7.2.0
-      vfile: 6.0.3
+      vfile: 6.0.4
       vfile-location: 5.0.3
       web-namespaces: 2.0.1
 
@@ -14927,7 +15017,7 @@ snapshots:
     dependencies:
       commander: 8.3.0
 
-  katex@0.19.5:
+  katex@0.19.6:
     dependencies:
       commander: 15.0.0
 
@@ -15200,7 +15290,7 @@ snapshots:
       trim-lines: 3.0.1
       unist-util-position: 5.0.0
       unist-util-visit: 5.2.0
-      vfile: 6.0.3
+      vfile: 6.0.4
 
   mdast-util-to-markdown@2.1.2:
     dependencies:
@@ -15469,15 +15559,15 @@ snapshots:
 
   minipass@7.1.3: {}
 
-  motion-dom@15.0.3:
+  motion-dom@15.0.4:
     dependencies:
-      motion-utils: 15.0.0
+      motion-utils: 15.0.4
 
-  motion-utils@15.0.0: {}
+  motion-utils@15.0.4: {}
 
-  motion@15.0.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
+  motion@15.0.4(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
     dependencies:
-      framer-motion: 15.0.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      framer-motion: 15.0.4(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
     optionalDependencies:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
@@ -15555,7 +15645,7 @@ snapshots:
       fetch-blob: 3.2.0
       formdata-polyfill: 4.0.10
 
-  node-html-parser@9.0.25:
+  node-html-parser@9.1.0:
     dependencies:
       css-select: 7.0.0
       entities: 8.0.0
@@ -15653,9 +15743,9 @@ snapshots:
       regex: 6.1.0
       regex-recursion: 6.0.2
 
-  openai@7.82.1(@aws-sdk/credential-provider-node@3.973.4)(@smithy/signature-v4@5.8.0)(google-auth-library@10.6.2(supports-color@5.5.0))(undici@8.14.1)(ws@8.23.4)(zod@4.6.7):
+  openai@7.83.0(@aws-sdk/credential-provider-node@3.973.5)(@smithy/signature-v4@5.8.0)(google-auth-library@10.6.2(supports-color@5.5.0))(undici@8.14.1)(ws@8.23.4)(zod@4.6.7):
     optionalDependencies:
-      '@aws-sdk/credential-provider-node': 3.973.4
+      '@aws-sdk/credential-provider-node': 3.973.5
       '@smithy/signature-v4': 5.8.0
       google-auth-library: 10.6.2(supports-color@5.5.0)
       undici: 8.14.1
@@ -16147,13 +16237,13 @@ snapshots:
       hast-util-to-text: 4.0.2
       katex: 0.16.47
       unist-util-visit-parents: 6.0.2
-      vfile: 6.0.3
+      vfile: 6.0.4
 
   rehype-parse@9.0.1:
     dependencies:
       '@types/hast': 3.0.5
       hast-util-from-html: 2.0.3
-      unified: 11.0.5
+      unified: 11.0.6
 
   rehype-pretty-code@0.14.6(shiki@4.8.3):
     dependencies:
@@ -16162,14 +16252,14 @@ snapshots:
       parse-numeric-range: 1.3.0
       rehype-parse: 9.0.1
       shiki: 4.8.3
-      unified: 11.0.5
+      unified: 11.0.6
       unist-util-visit: 5.2.0
 
   rehype-react@8.0.0(supports-color@7.2.0):
     dependencies:
       '@types/hast': 3.0.4
       hast-util-to-jsx-runtime: 2.3.6(supports-color@7.2.0)
-      unified: 11.0.5
+      unified: 11.0.6
     transitivePeerDependencies:
       - supports-color
 
@@ -16182,7 +16272,7 @@ snapshots:
     dependencies:
       '@types/hast': 3.0.4
       hast-util-to-html: 9.0.5
-      unified: 11.0.5
+      unified: 11.0.6
 
   release-zalgo@1.0.0:
     dependencies:
@@ -16193,7 +16283,7 @@ snapshots:
       '@types/mdast': 4.0.4
       mdast-util-directive: 3.1.0(supports-color@7.2.0)
       micromark-extension-directive: 4.0.0
-      unified: 11.0.5
+      unified: 11.0.6
     transitivePeerDependencies:
       - supports-color
 
@@ -16204,7 +16294,7 @@ snapshots:
       micromark-extension-gfm: 3.0.0
       remark-parse: 11.0.0(supports-color@7.2.0)
       remark-stringify: 11.0.0
-      unified: 11.0.5
+      unified: 11.0.6
     transitivePeerDependencies:
       - supports-color
 
@@ -16213,7 +16303,7 @@ snapshots:
       '@types/mdast': 4.0.4
       mdast-util-math: 3.0.0(supports-color@7.2.0)
       micromark-extension-math: 3.1.0
-      unified: 11.0.5
+      unified: 11.0.6
     transitivePeerDependencies:
       - supports-color
 
@@ -16222,7 +16312,7 @@ snapshots:
       '@types/mdast': 4.0.4
       mdast-util-from-markdown: 2.0.3(supports-color@7.2.0)
       micromark-util-types: 2.0.2
-      unified: 11.0.5
+      unified: 11.0.6
     transitivePeerDependencies:
       - supports-color
 
@@ -16231,14 +16321,14 @@ snapshots:
       '@types/hast': 3.0.4
       '@types/mdast': 4.0.4
       mdast-util-to-hast: 13.2.1
-      unified: 11.0.5
-      vfile: 6.0.3
+      unified: 11.0.6
+      vfile: 6.0.4
 
   remark-stringify@11.0.0:
     dependencies:
       '@types/mdast': 4.0.4
       mdast-util-to-markdown: 2.1.2
-      unified: 11.0.5
+      unified: 11.0.6
 
   remeda@2.33.4: {}
 
@@ -16274,14 +16364,14 @@ snapshots:
 
   robust-predicates@3.0.3: {}
 
-  rolldown-plugin-dts@0.31.3(rolldown@1.6.0)(tsrs@7.1.0)(typescript@7.1.2):
+  rolldown-plugin-dts@0.31.3(rolldown@1.6.0)(tsrs@7.1.1)(typescript@7.1.2):
     dependencies:
       get-tsconfig: 5.0.0-beta.7
       obug: 3.0.0
       rolldown: 1.6.0
       yuku: 0.30.2
     optionalDependencies:
-      tsrs: 7.1.0
+      tsrs: 7.1.1
       typescript: 7.1.2
     transitivePeerDependencies:
       - '@yuku-toolchain/wasm'
@@ -16652,7 +16742,7 @@ snapshots:
 
   ts-algebra@2.0.0: {}
 
-  tsdown@0.23.13(@tsdown/css@0.23.13)(tsrs@7.1.0)(tsx@4.23.18)(typescript@7.1.2):
+  tsdown@0.23.13(@tsdown/css@0.23.13)(tsrs@7.1.1)(tsx@4.23.18)(typescript@7.1.2):
     dependencies:
       cac: 7.1.1
       defu: 6.1.7
@@ -16662,7 +16752,7 @@ snapshots:
       obug: 3.0.0
       picomatch: 4.0.7
       rolldown: 1.6.0
-      rolldown-plugin-dts: 0.31.3(rolldown@1.6.0)(tsrs@7.1.0)(typescript@7.1.2)
+      rolldown-plugin-dts: 0.31.3(rolldown@1.6.0)(tsrs@7.1.1)(typescript@7.1.2)
       tinyexec: 1.6.0
       tinyglobby: 0.2.17
       tinyps: 0.5.2
@@ -16681,16 +16771,16 @@ snapshots:
 
   tslib@2.9.1: {}
 
-  tsrs@7.1.0:
+  tsrs@7.1.1:
     optionalDependencies:
-      '@tsrs/darwin-arm64': 7.1.0
-      '@tsrs/darwin-x64': 7.1.0
-      '@tsrs/linux-arm64-gnu': 7.1.0
-      '@tsrs/linux-arm64-musl': 7.1.0
-      '@tsrs/linux-x64-gnu': 7.1.0
-      '@tsrs/linux-x64-musl': 7.1.0
-      '@tsrs/win32-arm64': 7.1.0
-      '@tsrs/win32-x64': 7.1.0
+      '@tsrs/darwin-arm64': 7.1.1
+      '@tsrs/darwin-x64': 7.1.1
+      '@tsrs/linux-arm64-gnu': 7.1.1
+      '@tsrs/linux-arm64-musl': 7.1.1
+      '@tsrs/linux-x64-gnu': 7.1.1
+      '@tsrs/linux-x64-musl': 7.1.1
+      '@tsrs/win32-arm64': 7.1.1
+      '@tsrs/win32-x64': 7.1.1
 
   tsx@4.23.18:
     dependencies:
@@ -16758,7 +16848,7 @@ snapshots:
 
   undici@8.14.1: {}
 
-  unified@11.0.5:
+  unified@11.0.6:
     dependencies:
       '@types/unist': 3.0.3
       bail: 2.0.2
@@ -16766,7 +16856,7 @@ snapshots:
       extend: 3.0.2
       is-plain-obj: 4.1.0
       trough: 2.2.0
-      vfile: 6.0.3
+      vfile: 6.0.4
 
   unist-util-find-after@5.0.0:
     dependencies:
@@ -16898,14 +16988,14 @@ snapshots:
   vfile-location@5.0.3:
     dependencies:
       '@types/unist': 3.0.3
-      vfile: 6.0.3
+      vfile: 6.0.4
 
   vfile-message@4.0.3:
     dependencies:
       '@types/unist': 3.0.3
       unist-util-stringify-position: 4.0.0
 
-  vfile@6.0.3:
+  vfile@6.0.4:
     dependencies:
       '@types/unist': 3.0.3
       vfile-message: 4.0.3

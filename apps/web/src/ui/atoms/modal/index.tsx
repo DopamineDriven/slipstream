@@ -1,13 +1,8 @@
 "use client";
 
+import type { TargetAndTransition, Transition } from "motion/react";
 import { Fragment, useEffect, useState } from "react";
-import {
-  delay,
-  motion,
-  MotionConfig,
-  TargetAndTransition,
-  Transition
-} from "motion/react";
+import { delay, motion, MotionConfig } from "motion/react";
 
 const MotionFragment = motion.create(Fragment);
 

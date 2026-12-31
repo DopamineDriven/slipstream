@@ -177,7 +177,8 @@ export const ChessEnding = {
   INSUFFICIENT_MATERIAL: 'INSUFFICIENT_MATERIAL',
   FIVEFOLD_REPETITION: 'FIVEFOLD_REPETITION',
   SEVENTY_FIVE_MOVES: 'SEVENTY_FIVE_MOVES',
-  RESIGNATION: 'RESIGNATION'
+  RESIGNATION: 'RESIGNATION',
+  TIMEOUT: 'TIMEOUT'
 } as const
 
 export type ChessEnding = (typeof ChessEnding)[keyof typeof ChessEnding]
@@ -194,8 +195,22 @@ export const ChessMatchComposition = {
 export type ChessMatchComposition = (typeof ChessMatchComposition)[keyof typeof ChessMatchComposition]
 
 
+export const ChessTimeControl = {
+  BULLET_1_0: 'BULLET_1_0',
+  BLITZ_3_0: 'BLITZ_3_0',
+  BLITZ_5_0: 'BLITZ_5_0',
+  RAPID_10_0: 'RAPID_10_0',
+  UNLIMITED: 'UNLIMITED'
+} as const
+
+export type ChessTimeControl = (typeof ChessTimeControl)[keyof typeof ChessTimeControl]
+
+
 export const ChessWordingVersion = {
-  v1_0: 'v1_0'
+  v1_0: 'v1_0',
+  v1_1: 'v1_1',
+  v1_2: 'v1_2',
+  v1_3: 'v1_3'
 } as const
 
 export type ChessWordingVersion = (typeof ChessWordingVersion)[keyof typeof ChessWordingVersion]
@@ -204,7 +219,8 @@ export type ChessWordingVersion = (typeof ChessWordingVersion)[keyof typeof Ches
 export const ChessAnalysisPurpose = {
   EVALUATION: 'EVALUATION',
   HINT: 'HINT',
-  POST_GAME: 'POST_GAME'
+  POST_GAME: 'POST_GAME',
+  ENGINE_MOVE: 'ENGINE_MOVE'
 } as const
 
 export type ChessAnalysisPurpose = (typeof ChessAnalysisPurpose)[keyof typeof ChessAnalysisPurpose]
@@ -239,44 +255,33 @@ export const ChessToolType = {
   SUBMIT_ACTION: 'SUBMIT_ACTION',
   INSPECT_POSITION: 'INSPECT_POSITION',
   EXPLORE_LINE: 'EXPLORE_LINE',
-  HINT: 'HINT'
+  HINT: 'HINT',
+  CLOCK: 'CLOCK'
 } as const
 
 export type ChessToolType = (typeof ChessToolType)[keyof typeof ChessToolType]
-
-
-export const ChessAttemptOutcome = {
-  MOVE: 'MOVE',
-  RESIGN: 'RESIGN',
-  NO_ACTION: 'NO_ACTION',
-  MULTIPLE_ACTIONS: 'MULTIPLE_ACTIONS',
-  REJECTED: 'REJECTED',
-  REFUSED: 'REFUSED',
-  INTERRUPTED: 'INTERRUPTED',
-  CANCELLED: 'CANCELLED'
-} as const
-
-export type ChessAttemptOutcome = (typeof ChessAttemptOutcome)[keyof typeof ChessAttemptOutcome]
-
-
-export const ChessRejection = {
-  MALFORMED: 'MALFORMED',
-  ILLEGAL: 'ILLEGAL',
-  GAME_OVER: 'GAME_OVER'
-} as const
-
-export type ChessRejection = (typeof ChessRejection)[keyof typeof ChessRejection]
 
 
 export const ChessBlockType = {
   ENCRYPTED_THINKING: 'ENCRYPTED_THINKING',
   THINKING: 'THINKING',
   TEXT: 'TEXT',
-  FUNCTION_CALLED: 'FUNCTION_CALLED',
-  FUNCTION_OUTPUT: 'FUNCTION_OUTPUT'
+  TOOL_USE: 'TOOL_USE'
 } as const
 
 export type ChessBlockType = (typeof ChessBlockType)[keyof typeof ChessBlockType]
+
+
+export const ChessRoundEnding = {
+  COMPLETED: 'COMPLETED',
+  NO_ACTION: 'NO_ACTION',
+  REFUSED: 'REFUSED',
+  INTERRUPTED: 'INTERRUPTED',
+  CANCELLED: 'CANCELLED',
+  TIMED_OUT: 'TIMED_OUT'
+} as const
+
+export type ChessRoundEnding = (typeof ChessRoundEnding)[keyof typeof ChessRoundEnding]
 
 
 export const CliConfigSchemaVersion = {

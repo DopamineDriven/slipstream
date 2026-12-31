@@ -58,7 +58,6 @@ export const ModelName = {
   Audio: 'Audio',
   AudioGenOutput: 'AudioGenOutput',
   AudioGenJob: 'AudioGenJob',
-  ChessEngineSearch: 'ChessEngineSearch',
   ChessEngineConfig: 'ChessEngineConfig',
   ChessMatchContext: 'ChessMatchContext',
   ChessMatchPlayer: 'ChessMatchPlayer',
@@ -67,7 +66,6 @@ export const ModelName = {
   ChessPositionAnalysis: 'ChessPositionAnalysis',
   ChessToolUse: 'ChessToolUse',
   ChessTool: 'ChessTool',
-  ChessTurnAttempt: 'ChessTurnAttempt',
   ChessTurnBlock: 'ChessTurnBlock',
   ChessTurnRound: 'ChessTurnRound',
   ChessTurn: 'ChessTurn',
@@ -325,30 +323,6 @@ export const AudioGenJobScalarFieldEnum = {
 export type AudioGenJobScalarFieldEnum = (typeof AudioGenJobScalarFieldEnum)[keyof typeof AudioGenJobScalarFieldEnum]
 
 
-export const ChessEngineSearchScalarFieldEnum = {
-  id: 'id',
-  attemptId: 'attemptId',
-  engineConfigId: 'engineConfigId',
-  depth: 'depth',
-  selDepth: 'selDepth',
-  nodes: 'nodes',
-  nodesPerSec: 'nodesPerSec',
-  hashFull: 'hashFull',
-  tbHits: 'tbHits',
-  scoreCp: 'scoreCp',
-  scoreMate: 'scoreMate',
-  wdlWin: 'wdlWin',
-  wdlDraw: 'wdlDraw',
-  wdlLoss: 'wdlLoss',
-  principalVarUci: 'principalVarUci',
-  elapsedMs: 'elapsedMs',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-} as const
-
-export type ChessEngineSearchScalarFieldEnum = (typeof ChessEngineSearchScalarFieldEnum)[keyof typeof ChessEngineSearchScalarFieldEnum]
-
-
 export const ChessEngineConfigScalarFieldEnum = {
   id: 'id',
   engine: 'engine',
@@ -393,7 +367,8 @@ export const ChessMatchPlayerScalarFieldEnum = {
   difficulty: 'difficulty',
   engineConfigId: 'engineConfigId',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  clockMs: 'clockMs'
 } as const
 
 export type ChessMatchPlayerScalarFieldEnum = (typeof ChessMatchPlayerScalarFieldEnum)[keyof typeof ChessMatchPlayerScalarFieldEnum]
@@ -410,6 +385,9 @@ export const ChessMatchScalarFieldEnum = {
   startId: 'startId',
   startFen: 'startFen',
   currentFen: 'currentFen',
+  timeControl: 'timeControl',
+  baseMs: 'baseMs',
+  incrementMs: 'incrementMs',
   ply: 'ply',
   ending: 'ending',
   winner: 'winner',
@@ -451,6 +429,9 @@ export const ChessPositionAnalysisScalarFieldEnum = {
   depth: 'depth',
   selDepth: 'selDepth',
   nodes: 'nodes',
+  nodesPerSec: 'nodesPerSec',
+  hashFull: 'hashFull',
+  tbHits: 'tbHits',
   elapsedMs: 'elapsedMs',
   scoreCp: 'scoreCp',
   scoreMate: 'scoreMate',
@@ -469,7 +450,6 @@ export type ChessPositionAnalysisScalarFieldEnum = (typeof ChessPositionAnalysis
 
 export const ChessToolUseScalarFieldEnum = {
   id: 'id',
-  attemptId: 'attemptId',
   turnBlockId: 'turnBlockId',
   ordinal: 'ordinal',
   side: 'side',
@@ -499,6 +479,7 @@ export const ChessToolScalarFieldEnum = {
   move: 'move',
   ply: 'ply',
   lineUci: 'lineUci',
+  clockMs: 'clockMs',
   requestedDepth: 'requestedDepth',
   analysisId: 'analysisId',
   createdAt: 'createdAt',
@@ -508,38 +489,13 @@ export const ChessToolScalarFieldEnum = {
 export type ChessToolScalarFieldEnum = (typeof ChessToolScalarFieldEnum)[keyof typeof ChessToolScalarFieldEnum]
 
 
-export const ChessTurnAttemptScalarFieldEnum = {
-  id: 'id',
-  turnId: 'turnId',
-  attempt: 'attempt',
-  outcome: 'outcome',
-  rejection: 'rejection',
-  reason: 'reason',
-  submittedMove: 'submittedMove',
-  elapsedMs: 'elapsedMs',
-  inputTokens: 'inputTokens',
-  outputTokens: 'outputTokens',
-  reasoningTokens: 'reasoningTokens',
-  cachedTokens: 'cachedTokens',
-  totalTokens: 'totalTokens',
-  startedAt: 'startedAt',
-  settledAt: 'settledAt',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-} as const
-
-export type ChessTurnAttemptScalarFieldEnum = (typeof ChessTurnAttemptScalarFieldEnum)[keyof typeof ChessTurnAttemptScalarFieldEnum]
-
-
 export const ChessTurnBlockScalarFieldEnum = {
   id: 'id',
-  attemptId: 'attemptId',
-  roundId: 'roundId',
+  turnId: 'turnId',
   ordinal: 'ordinal',
+  round: 'round',
   type: 'type',
   content: 'content',
-  name: 'name',
-  callId: 'callId',
   durationMs: 'durationMs',
   startedAt: 'startedAt',
   endedAt: 'endedAt',
@@ -552,11 +508,11 @@ export type ChessTurnBlockScalarFieldEnum = (typeof ChessTurnBlockScalarFieldEnu
 
 export const ChessTurnRoundScalarFieldEnum = {
   id: 'id',
-  attemptId: 'attemptId',
+  turnId: 'turnId',
   round: 'round',
   requestId: 'requestId',
-  containerId: 'containerId',
-  record: 'record',
+  ending: 'ending',
+  errorMessage: 'errorMessage',
   elapsedMs: 'elapsedMs',
   inputTokens: 'inputTokens',
   outputTokens: 'outputTokens',
@@ -589,6 +545,7 @@ export const ChessTurnScalarFieldEnum = {
   hintSan: 'hintSan',
   hintDepth: 'hintDepth',
   hintAnalysisId: 'hintAnalysisId',
+  clockMs: 'clockMs',
   startedAt: 'startedAt',
   settledAt: 'settledAt',
   createdAt: 'createdAt',

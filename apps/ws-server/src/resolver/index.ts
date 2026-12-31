@@ -1,3 +1,4 @@
+import type { ChessEngineService } from "@/chess-engine/index.ts";
 import type { ImageCompatService } from "@/image/index.ts";
 import type { LoggerService } from "@/logger/index.ts";
 import type { ProviderService } from "@/providers/index.ts";
@@ -104,7 +105,8 @@ export class Resolver extends ResolverDispatchService {
     xaiManagementApikey: string,
     logger: LoggerService,
     ttsService: TTSService,
-    sttService: STTService
+    sttService: STTService,
+    chessEngine: ChessEngineService
   ) {
     super(
       wsServer,
@@ -116,7 +118,8 @@ export class Resolver extends ResolverDispatchService {
       xaiManagementApikey,
       logger,
       ttsService,
-      sttService
+      sttService,
+      chessEngine
     );
   }
 }

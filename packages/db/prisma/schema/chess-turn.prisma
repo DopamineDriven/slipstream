@@ -24,13 +24,16 @@ model ChessTurn {
   hintDepth      Int?
   /// Optional link to the exact analysis shown. A cached evaluation can serve as the hint.
   hintAnalysisId String?
+    /// The mover's clock once this turn settled. Null = untimed.
+  clockMs Float?
   startedAt      DateTime               @default(now())
   settledAt      DateTime?
   createdAt      DateTime               @default(now())
   updatedAt      DateTime               @updatedAt
   match          ChessMatch             @relation("ChessTurnToChessMatch", fields: [matchId], references: [id], onDelete: Cascade)
   player         ChessMatchPlayer       @relation("ChessTurnToChessMatchPlayer", fields: [playerId], references: [id], onDelete: Cascade)
-  attempts       ChessTurnAttempt[]     @relation("ChessTurnAttemptToChessTurn")
+  blocks         ChessTurnBlock[]       @relation("ChessTurnBlockToChessTurn")
+  rounds         ChessTurnRound[]       @relation("ChessTurnRoundToChessTurn")
   hintAnalysis   ChessPositionAnalysis? @relation("ChessTurnHintAnalysis", fields: [hintAnalysisId], references: [id], onDelete: SetNull)
   tools          ChessTool[]            @relation("ChessToolToChessTurn")
 

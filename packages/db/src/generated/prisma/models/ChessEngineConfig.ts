@@ -325,7 +325,6 @@ export type ChessEngineConfigWhereInput = {
   moveTimeMs?: Prisma.FloatNullableFilter<"ChessEngineConfig"> | number | null
   createdAt?: Prisma.DateTimeFilter<"ChessEngineConfig"> | Date | string
   players?: Prisma.ChessMatchPlayerListRelationFilter
-  searches?: Prisma.ChessEngineSearchListRelationFilter
   analyses?: Prisma.ChessPositionAnalysisListRelationFilter
 }
 
@@ -346,7 +345,6 @@ export type ChessEngineConfigOrderByWithRelationInput = {
   moveTimeMs?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   players?: Prisma.ChessMatchPlayerOrderByRelationAggregateInput
-  searches?: Prisma.ChessEngineSearchOrderByRelationAggregateInput
   analyses?: Prisma.ChessPositionAnalysisOrderByRelationAggregateInput
 }
 
@@ -370,7 +368,6 @@ export type ChessEngineConfigWhereUniqueInput = Prisma.AtLeast<{
   moveTimeMs?: Prisma.FloatNullableFilter<"ChessEngineConfig"> | number | null
   createdAt?: Prisma.DateTimeFilter<"ChessEngineConfig"> | Date | string
   players?: Prisma.ChessMatchPlayerListRelationFilter
-  searches?: Prisma.ChessEngineSearchListRelationFilter
   analyses?: Prisma.ChessPositionAnalysisListRelationFilter
 }, "id">
 
@@ -435,7 +432,6 @@ export type ChessEngineConfigCreateInput = {
   moveTimeMs?: number | null
   createdAt?: Date | string
   players?: Prisma.ChessMatchPlayerCreateNestedManyWithoutEngineConfigInput
-  searches?: Prisma.ChessEngineSearchCreateNestedManyWithoutEngineConfigInput
   analyses?: Prisma.ChessPositionAnalysisCreateNestedManyWithoutEngineConfigInput
 }
 
@@ -456,7 +452,6 @@ export type ChessEngineConfigUncheckedCreateInput = {
   moveTimeMs?: number | null
   createdAt?: Date | string
   players?: Prisma.ChessMatchPlayerUncheckedCreateNestedManyWithoutEngineConfigInput
-  searches?: Prisma.ChessEngineSearchUncheckedCreateNestedManyWithoutEngineConfigInput
   analyses?: Prisma.ChessPositionAnalysisUncheckedCreateNestedManyWithoutEngineConfigInput
 }
 
@@ -477,7 +472,6 @@ export type ChessEngineConfigUpdateInput = {
   moveTimeMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   players?: Prisma.ChessMatchPlayerUpdateManyWithoutEngineConfigNestedInput
-  searches?: Prisma.ChessEngineSearchUpdateManyWithoutEngineConfigNestedInput
   analyses?: Prisma.ChessPositionAnalysisUpdateManyWithoutEngineConfigNestedInput
 }
 
@@ -498,7 +492,6 @@ export type ChessEngineConfigUncheckedUpdateInput = {
   moveTimeMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   players?: Prisma.ChessMatchPlayerUncheckedUpdateManyWithoutEngineConfigNestedInput
-  searches?: Prisma.ChessEngineSearchUncheckedUpdateManyWithoutEngineConfigNestedInput
   analyses?: Prisma.ChessPositionAnalysisUncheckedUpdateManyWithoutEngineConfigNestedInput
 }
 
@@ -554,11 +547,6 @@ export type ChessEngineConfigUncheckedUpdateManyInput = {
   maxNodes?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   moveTimeMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-}
-
-export type ChessEngineConfigScalarRelationFilter = {
-  is?: Prisma.ChessEngineConfigWhereInput
-  isNot?: Prisma.ChessEngineConfigWhereInput
 }
 
 export type ChessEngineConfigCountOrderByAggregateInput = {
@@ -642,18 +630,9 @@ export type ChessEngineConfigNullableScalarRelationFilter = {
   isNot?: Prisma.ChessEngineConfigWhereInput | null
 }
 
-export type ChessEngineConfigCreateNestedOneWithoutSearchesInput = {
-  create?: Prisma.XOR<Prisma.ChessEngineConfigCreateWithoutSearchesInput, Prisma.ChessEngineConfigUncheckedCreateWithoutSearchesInput>
-  connectOrCreate?: Prisma.ChessEngineConfigCreateOrConnectWithoutSearchesInput
-  connect?: Prisma.ChessEngineConfigWhereUniqueInput
-}
-
-export type ChessEngineConfigUpdateOneRequiredWithoutSearchesNestedInput = {
-  create?: Prisma.XOR<Prisma.ChessEngineConfigCreateWithoutSearchesInput, Prisma.ChessEngineConfigUncheckedCreateWithoutSearchesInput>
-  connectOrCreate?: Prisma.ChessEngineConfigCreateOrConnectWithoutSearchesInput
-  upsert?: Prisma.ChessEngineConfigUpsertWithoutSearchesInput
-  connect?: Prisma.ChessEngineConfigWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.ChessEngineConfigUpdateToOneWithWhereWithoutSearchesInput, Prisma.ChessEngineConfigUpdateWithoutSearchesInput>, Prisma.ChessEngineConfigUncheckedUpdateWithoutSearchesInput>
+export type ChessEngineConfigScalarRelationFilter = {
+  is?: Prisma.ChessEngineConfigWhereInput
+  isNot?: Prisma.ChessEngineConfigWhereInput
 }
 
 export type EnumChessEngineFieldUpdateOperationsInput = {
@@ -694,102 +673,6 @@ export type ChessEngineConfigUpdateOneRequiredWithoutAnalysesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ChessEngineConfigUpdateToOneWithWhereWithoutAnalysesInput, Prisma.ChessEngineConfigUpdateWithoutAnalysesInput>, Prisma.ChessEngineConfigUncheckedUpdateWithoutAnalysesInput>
 }
 
-export type ChessEngineConfigCreateWithoutSearchesInput = {
-  id?: string
-  engine: $Enums.ChessEngine
-  engineVersion: string
-  threads: number
-  hashMb: number
-  multiPv?: number
-  uciChess960?: boolean
-  uciShowWdl?: boolean
-  syzygyEnabled?: boolean
-  skillLevel?: number | null
-  uciElo?: number | null
-  maxDepth?: number | null
-  maxNodes?: bigint | number | null
-  moveTimeMs?: number | null
-  createdAt?: Date | string
-  players?: Prisma.ChessMatchPlayerCreateNestedManyWithoutEngineConfigInput
-  analyses?: Prisma.ChessPositionAnalysisCreateNestedManyWithoutEngineConfigInput
-}
-
-export type ChessEngineConfigUncheckedCreateWithoutSearchesInput = {
-  id?: string
-  engine: $Enums.ChessEngine
-  engineVersion: string
-  threads: number
-  hashMb: number
-  multiPv?: number
-  uciChess960?: boolean
-  uciShowWdl?: boolean
-  syzygyEnabled?: boolean
-  skillLevel?: number | null
-  uciElo?: number | null
-  maxDepth?: number | null
-  maxNodes?: bigint | number | null
-  moveTimeMs?: number | null
-  createdAt?: Date | string
-  players?: Prisma.ChessMatchPlayerUncheckedCreateNestedManyWithoutEngineConfigInput
-  analyses?: Prisma.ChessPositionAnalysisUncheckedCreateNestedManyWithoutEngineConfigInput
-}
-
-export type ChessEngineConfigCreateOrConnectWithoutSearchesInput = {
-  where: Prisma.ChessEngineConfigWhereUniqueInput
-  create: Prisma.XOR<Prisma.ChessEngineConfigCreateWithoutSearchesInput, Prisma.ChessEngineConfigUncheckedCreateWithoutSearchesInput>
-}
-
-export type ChessEngineConfigUpsertWithoutSearchesInput = {
-  update: Prisma.XOR<Prisma.ChessEngineConfigUpdateWithoutSearchesInput, Prisma.ChessEngineConfigUncheckedUpdateWithoutSearchesInput>
-  create: Prisma.XOR<Prisma.ChessEngineConfigCreateWithoutSearchesInput, Prisma.ChessEngineConfigUncheckedCreateWithoutSearchesInput>
-  where?: Prisma.ChessEngineConfigWhereInput
-}
-
-export type ChessEngineConfigUpdateToOneWithWhereWithoutSearchesInput = {
-  where?: Prisma.ChessEngineConfigWhereInput
-  data: Prisma.XOR<Prisma.ChessEngineConfigUpdateWithoutSearchesInput, Prisma.ChessEngineConfigUncheckedUpdateWithoutSearchesInput>
-}
-
-export type ChessEngineConfigUpdateWithoutSearchesInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  engine?: Prisma.EnumChessEngineFieldUpdateOperationsInput | $Enums.ChessEngine
-  engineVersion?: Prisma.StringFieldUpdateOperationsInput | string
-  threads?: Prisma.IntFieldUpdateOperationsInput | number
-  hashMb?: Prisma.IntFieldUpdateOperationsInput | number
-  multiPv?: Prisma.IntFieldUpdateOperationsInput | number
-  uciChess960?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  uciShowWdl?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  syzygyEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  skillLevel?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  uciElo?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  maxDepth?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  maxNodes?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
-  moveTimeMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  players?: Prisma.ChessMatchPlayerUpdateManyWithoutEngineConfigNestedInput
-  analyses?: Prisma.ChessPositionAnalysisUpdateManyWithoutEngineConfigNestedInput
-}
-
-export type ChessEngineConfigUncheckedUpdateWithoutSearchesInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  engine?: Prisma.EnumChessEngineFieldUpdateOperationsInput | $Enums.ChessEngine
-  engineVersion?: Prisma.StringFieldUpdateOperationsInput | string
-  threads?: Prisma.IntFieldUpdateOperationsInput | number
-  hashMb?: Prisma.IntFieldUpdateOperationsInput | number
-  multiPv?: Prisma.IntFieldUpdateOperationsInput | number
-  uciChess960?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  uciShowWdl?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  syzygyEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  skillLevel?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  uciElo?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  maxDepth?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  maxNodes?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
-  moveTimeMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  players?: Prisma.ChessMatchPlayerUncheckedUpdateManyWithoutEngineConfigNestedInput
-  analyses?: Prisma.ChessPositionAnalysisUncheckedUpdateManyWithoutEngineConfigNestedInput
-}
-
 export type ChessEngineConfigCreateWithoutPlayersInput = {
   id?: string
   engine: $Enums.ChessEngine
@@ -806,7 +689,6 @@ export type ChessEngineConfigCreateWithoutPlayersInput = {
   maxNodes?: bigint | number | null
   moveTimeMs?: number | null
   createdAt?: Date | string
-  searches?: Prisma.ChessEngineSearchCreateNestedManyWithoutEngineConfigInput
   analyses?: Prisma.ChessPositionAnalysisCreateNestedManyWithoutEngineConfigInput
 }
 
@@ -826,7 +708,6 @@ export type ChessEngineConfigUncheckedCreateWithoutPlayersInput = {
   maxNodes?: bigint | number | null
   moveTimeMs?: number | null
   createdAt?: Date | string
-  searches?: Prisma.ChessEngineSearchUncheckedCreateNestedManyWithoutEngineConfigInput
   analyses?: Prisma.ChessPositionAnalysisUncheckedCreateNestedManyWithoutEngineConfigInput
 }
 
@@ -862,7 +743,6 @@ export type ChessEngineConfigUpdateWithoutPlayersInput = {
   maxNodes?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   moveTimeMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  searches?: Prisma.ChessEngineSearchUpdateManyWithoutEngineConfigNestedInput
   analyses?: Prisma.ChessPositionAnalysisUpdateManyWithoutEngineConfigNestedInput
 }
 
@@ -882,7 +762,6 @@ export type ChessEngineConfigUncheckedUpdateWithoutPlayersInput = {
   maxNodes?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   moveTimeMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  searches?: Prisma.ChessEngineSearchUncheckedUpdateManyWithoutEngineConfigNestedInput
   analyses?: Prisma.ChessPositionAnalysisUncheckedUpdateManyWithoutEngineConfigNestedInput
 }
 
@@ -903,7 +782,6 @@ export type ChessEngineConfigCreateWithoutAnalysesInput = {
   moveTimeMs?: number | null
   createdAt?: Date | string
   players?: Prisma.ChessMatchPlayerCreateNestedManyWithoutEngineConfigInput
-  searches?: Prisma.ChessEngineSearchCreateNestedManyWithoutEngineConfigInput
 }
 
 export type ChessEngineConfigUncheckedCreateWithoutAnalysesInput = {
@@ -923,7 +801,6 @@ export type ChessEngineConfigUncheckedCreateWithoutAnalysesInput = {
   moveTimeMs?: number | null
   createdAt?: Date | string
   players?: Prisma.ChessMatchPlayerUncheckedCreateNestedManyWithoutEngineConfigInput
-  searches?: Prisma.ChessEngineSearchUncheckedCreateNestedManyWithoutEngineConfigInput
 }
 
 export type ChessEngineConfigCreateOrConnectWithoutAnalysesInput = {
@@ -959,7 +836,6 @@ export type ChessEngineConfigUpdateWithoutAnalysesInput = {
   moveTimeMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   players?: Prisma.ChessMatchPlayerUpdateManyWithoutEngineConfigNestedInput
-  searches?: Prisma.ChessEngineSearchUpdateManyWithoutEngineConfigNestedInput
 }
 
 export type ChessEngineConfigUncheckedUpdateWithoutAnalysesInput = {
@@ -979,7 +855,6 @@ export type ChessEngineConfigUncheckedUpdateWithoutAnalysesInput = {
   moveTimeMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   players?: Prisma.ChessMatchPlayerUncheckedUpdateManyWithoutEngineConfigNestedInput
-  searches?: Prisma.ChessEngineSearchUncheckedUpdateManyWithoutEngineConfigNestedInput
 }
 
 
@@ -989,13 +864,11 @@ export type ChessEngineConfigUncheckedUpdateWithoutAnalysesInput = {
 
 export type ChessEngineConfigCountOutputType = {
   players: number
-  searches: number
   analyses: number
 }
 
 export type ChessEngineConfigCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   players?: boolean | ChessEngineConfigCountOutputTypeCountPlayersArgs
-  searches?: boolean | ChessEngineConfigCountOutputTypeCountSearchesArgs
   analyses?: boolean | ChessEngineConfigCountOutputTypeCountAnalysesArgs
 }
 
@@ -1014,13 +887,6 @@ export type ChessEngineConfigCountOutputTypeDefaultArgs<ExtArgs extends runtime.
  */
 export type ChessEngineConfigCountOutputTypeCountPlayersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.ChessMatchPlayerWhereInput
-}
-
-/**
- * ChessEngineConfigCountOutputType without action
- */
-export type ChessEngineConfigCountOutputTypeCountSearchesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.ChessEngineSearchWhereInput
 }
 
 /**
@@ -1048,7 +914,6 @@ export type ChessEngineConfigSelect<ExtArgs extends runtime.Types.Extensions.Int
   moveTimeMs?: boolean
   createdAt?: boolean
   players?: boolean | Prisma.ChessEngineConfig$playersArgs<ExtArgs>
-  searches?: boolean | Prisma.ChessEngineConfig$searchesArgs<ExtArgs>
   analyses?: boolean | Prisma.ChessEngineConfig$analysesArgs<ExtArgs>
   _count?: boolean | Prisma.ChessEngineConfigCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["chessEngineConfig"]>
@@ -1110,7 +975,6 @@ export type ChessEngineConfigSelectScalar = {
 export type ChessEngineConfigOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "engine" | "engineVersion" | "threads" | "hashMb" | "multiPv" | "uciChess960" | "uciShowWdl" | "syzygyEnabled" | "skillLevel" | "uciElo" | "maxDepth" | "maxNodes" | "moveTimeMs" | "createdAt", ExtArgs["result"]["chessEngineConfig"]>
 export type ChessEngineConfigInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   players?: boolean | Prisma.ChessEngineConfig$playersArgs<ExtArgs>
-  searches?: boolean | Prisma.ChessEngineConfig$searchesArgs<ExtArgs>
   analyses?: boolean | Prisma.ChessEngineConfig$analysesArgs<ExtArgs>
   _count?: boolean | Prisma.ChessEngineConfigCountOutputTypeDefaultArgs<ExtArgs>
 }
@@ -1121,7 +985,6 @@ export type $ChessEngineConfigPayload<ExtArgs extends runtime.Types.Extensions.I
   name: "ChessEngineConfig"
   objects: {
     players: Prisma.$ChessMatchPlayerPayload<ExtArgs>[]
-    searches: Prisma.$ChessEngineSearchPayload<ExtArgs>[]
     analyses: Prisma.$ChessPositionAnalysisPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -1542,7 +1405,6 @@ readonly fields: ChessEngineConfigFieldRefs;
 export interface Prisma__ChessEngineConfigClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   players<T extends Prisma.ChessEngineConfig$playersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ChessEngineConfig$playersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ChessMatchPlayerPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  searches<T extends Prisma.ChessEngineConfig$searchesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ChessEngineConfig$searchesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ChessEngineSearchPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   analyses<T extends Prisma.ChessEngineConfig$analysesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ChessEngineConfig$analysesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ChessPositionAnalysisPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -2011,30 +1873,6 @@ export type ChessEngineConfig$playersArgs<ExtArgs extends runtime.Types.Extensio
   take?: number
   skip?: number
   distinct?: Prisma.ChessMatchPlayerScalarFieldEnum | Prisma.ChessMatchPlayerScalarFieldEnum[]
-}
-
-/**
- * ChessEngineConfig.searches
- */
-export type ChessEngineConfig$searchesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the ChessEngineSearch
-   */
-  select?: Prisma.ChessEngineSearchSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the ChessEngineSearch
-   */
-  omit?: Prisma.ChessEngineSearchOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.ChessEngineSearchInclude<ExtArgs> | null
-  where?: Prisma.ChessEngineSearchWhereInput
-  orderBy?: Prisma.ChessEngineSearchOrderByWithRelationInput | Prisma.ChessEngineSearchOrderByWithRelationInput[]
-  cursor?: Prisma.ChessEngineSearchWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.ChessEngineSearchScalarFieldEnum | Prisma.ChessEngineSearchScalarFieldEnum[]
 }
 
 /**

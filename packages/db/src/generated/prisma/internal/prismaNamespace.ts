@@ -404,7 +404,6 @@ export const ModelName = {
   Audio: 'Audio',
   AudioGenOutput: 'AudioGenOutput',
   AudioGenJob: 'AudioGenJob',
-  ChessEngineSearch: 'ChessEngineSearch',
   ChessEngineConfig: 'ChessEngineConfig',
   ChessMatchContext: 'ChessMatchContext',
   ChessMatchPlayer: 'ChessMatchPlayer',
@@ -413,7 +412,6 @@ export const ModelName = {
   ChessPositionAnalysis: 'ChessPositionAnalysis',
   ChessToolUse: 'ChessToolUse',
   ChessTool: 'ChessTool',
-  ChessTurnAttempt: 'ChessTurnAttempt',
   ChessTurnBlock: 'ChessTurnBlock',
   ChessTurnRound: 'ChessTurnRound',
   ChessTurn: 'ChessTurn',
@@ -485,7 +483,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "account" | "attachmentBlock" | "attachment" | "audioRef" | "audio" | "audioGenOutput" | "audioGenJob" | "chessEngineSearch" | "chessEngineConfig" | "chessMatchContext" | "chessMatchPlayer" | "chessMatch" | "chessPlayerCapabilities" | "chessPositionAnalysis" | "chessToolUse" | "chessTool" | "chessTurnAttempt" | "chessTurnBlock" | "chessTurnRound" | "chessTurn" | "cliConfig" | "cliConversationActivity" | "conversationMemoryChunk" | "conversationMemoryContext" | "conversationMemoryStore" | "conversation" | "conversationSettings" | "dictation" | "documentRef" | "document" | "hmemGetChunkTool" | "hmemSearchToolResult" | "hmemSearchTool" | "imageRef" | "image" | "imageGenOutput" | "imageGenJob" | "inlineImageGenOutput" | "keyframe" | "localToolingResult" | "localTooling" | "messageCitation" | "message" | "messageBlock" | "poster" | "profile" | "providerStoreDocument" | "providerStore" | "attachmentProvider" | "user" | "session" | "termOriginToolResult" | "termOriginTool" | "toolUse" | "tTSJob" | "userKey" | "settings" | "userStoreDocAnnot" | "userStoreDocChunk" | "userStoreDoc" | "userStoreToolResult" | "userStoreTool" | "userStore" | "verification" | "videoRef" | "videoTrim" | "video" | "videoGenOutput" | "videoGenJob" | "webFetchToolResult" | "webFetchTool" | "webSearchToolResult" | "webSearchTool"
+    modelProps: "account" | "attachmentBlock" | "attachment" | "audioRef" | "audio" | "audioGenOutput" | "audioGenJob" | "chessEngineConfig" | "chessMatchContext" | "chessMatchPlayer" | "chessMatch" | "chessPlayerCapabilities" | "chessPositionAnalysis" | "chessToolUse" | "chessTool" | "chessTurnBlock" | "chessTurnRound" | "chessTurn" | "cliConfig" | "cliConversationActivity" | "conversationMemoryChunk" | "conversationMemoryContext" | "conversationMemoryStore" | "conversation" | "conversationSettings" | "dictation" | "documentRef" | "document" | "hmemGetChunkTool" | "hmemSearchToolResult" | "hmemSearchTool" | "imageRef" | "image" | "imageGenOutput" | "imageGenJob" | "inlineImageGenOutput" | "keyframe" | "localToolingResult" | "localTooling" | "messageCitation" | "message" | "messageBlock" | "poster" | "profile" | "providerStoreDocument" | "providerStore" | "attachmentProvider" | "user" | "session" | "termOriginToolResult" | "termOriginTool" | "toolUse" | "tTSJob" | "userKey" | "settings" | "userStoreDocAnnot" | "userStoreDocChunk" | "userStoreDoc" | "userStoreToolResult" | "userStoreTool" | "userStore" | "verification" | "videoRef" | "videoTrim" | "video" | "videoGenOutput" | "videoGenJob" | "webFetchToolResult" | "webFetchTool" | "webSearchToolResult" | "webSearchTool"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1004,80 +1002,6 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.AudioGenJobCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.AudioGenJobCountAggregateOutputType> | number
-        }
-      }
-    }
-    ChessEngineSearch: {
-      payload: Prisma.$ChessEngineSearchPayload<ExtArgs>
-      fields: Prisma.ChessEngineSearchFieldRefs
-      operations: {
-        findUnique: {
-          args: Prisma.ChessEngineSearchFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessEngineSearchPayload> | null
-        }
-        findUniqueOrThrow: {
-          args: Prisma.ChessEngineSearchFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessEngineSearchPayload>
-        }
-        findFirst: {
-          args: Prisma.ChessEngineSearchFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessEngineSearchPayload> | null
-        }
-        findFirstOrThrow: {
-          args: Prisma.ChessEngineSearchFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessEngineSearchPayload>
-        }
-        findMany: {
-          args: Prisma.ChessEngineSearchFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessEngineSearchPayload>[]
-        }
-        create: {
-          args: Prisma.ChessEngineSearchCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessEngineSearchPayload>
-        }
-        createMany: {
-          args: Prisma.ChessEngineSearchCreateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        createManyAndReturn: {
-          args: Prisma.ChessEngineSearchCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessEngineSearchPayload>[]
-        }
-        delete: {
-          args: Prisma.ChessEngineSearchDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessEngineSearchPayload>
-        }
-        update: {
-          args: Prisma.ChessEngineSearchUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessEngineSearchPayload>
-        }
-        deleteMany: {
-          args: Prisma.ChessEngineSearchDeleteManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateMany: {
-          args: Prisma.ChessEngineSearchUpdateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateManyAndReturn: {
-          args: Prisma.ChessEngineSearchUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessEngineSearchPayload>[]
-        }
-        upsert: {
-          args: Prisma.ChessEngineSearchUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessEngineSearchPayload>
-        }
-        aggregate: {
-          args: Prisma.ChessEngineSearchAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateChessEngineSearch>
-        }
-        groupBy: {
-          args: Prisma.ChessEngineSearchGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.ChessEngineSearchGroupByOutputType>[]
-        }
-        count: {
-          args: Prisma.ChessEngineSearchCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.ChessEngineSearchCountAggregateOutputType> | number
         }
       }
     }
@@ -1670,80 +1594,6 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.ChessToolCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.ChessToolCountAggregateOutputType> | number
-        }
-      }
-    }
-    ChessTurnAttempt: {
-      payload: Prisma.$ChessTurnAttemptPayload<ExtArgs>
-      fields: Prisma.ChessTurnAttemptFieldRefs
-      operations: {
-        findUnique: {
-          args: Prisma.ChessTurnAttemptFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessTurnAttemptPayload> | null
-        }
-        findUniqueOrThrow: {
-          args: Prisma.ChessTurnAttemptFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessTurnAttemptPayload>
-        }
-        findFirst: {
-          args: Prisma.ChessTurnAttemptFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessTurnAttemptPayload> | null
-        }
-        findFirstOrThrow: {
-          args: Prisma.ChessTurnAttemptFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessTurnAttemptPayload>
-        }
-        findMany: {
-          args: Prisma.ChessTurnAttemptFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessTurnAttemptPayload>[]
-        }
-        create: {
-          args: Prisma.ChessTurnAttemptCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessTurnAttemptPayload>
-        }
-        createMany: {
-          args: Prisma.ChessTurnAttemptCreateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        createManyAndReturn: {
-          args: Prisma.ChessTurnAttemptCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessTurnAttemptPayload>[]
-        }
-        delete: {
-          args: Prisma.ChessTurnAttemptDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessTurnAttemptPayload>
-        }
-        update: {
-          args: Prisma.ChessTurnAttemptUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessTurnAttemptPayload>
-        }
-        deleteMany: {
-          args: Prisma.ChessTurnAttemptDeleteManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateMany: {
-          args: Prisma.ChessTurnAttemptUpdateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateManyAndReturn: {
-          args: Prisma.ChessTurnAttemptUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessTurnAttemptPayload>[]
-        }
-        upsert: {
-          args: Prisma.ChessTurnAttemptUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChessTurnAttemptPayload>
-        }
-        aggregate: {
-          args: Prisma.ChessTurnAttemptAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateChessTurnAttempt>
-        }
-        groupBy: {
-          args: Prisma.ChessTurnAttemptGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.ChessTurnAttemptGroupByOutputType>[]
-        }
-        count: {
-          args: Prisma.ChessTurnAttemptCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.ChessTurnAttemptCountAggregateOutputType> | number
         }
       }
     }
@@ -6117,30 +5967,6 @@ export const AudioGenJobScalarFieldEnum = {
 export type AudioGenJobScalarFieldEnum = (typeof AudioGenJobScalarFieldEnum)[keyof typeof AudioGenJobScalarFieldEnum]
 
 
-export const ChessEngineSearchScalarFieldEnum = {
-  id: 'id',
-  attemptId: 'attemptId',
-  engineConfigId: 'engineConfigId',
-  depth: 'depth',
-  selDepth: 'selDepth',
-  nodes: 'nodes',
-  nodesPerSec: 'nodesPerSec',
-  hashFull: 'hashFull',
-  tbHits: 'tbHits',
-  scoreCp: 'scoreCp',
-  scoreMate: 'scoreMate',
-  wdlWin: 'wdlWin',
-  wdlDraw: 'wdlDraw',
-  wdlLoss: 'wdlLoss',
-  principalVarUci: 'principalVarUci',
-  elapsedMs: 'elapsedMs',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-} as const
-
-export type ChessEngineSearchScalarFieldEnum = (typeof ChessEngineSearchScalarFieldEnum)[keyof typeof ChessEngineSearchScalarFieldEnum]
-
-
 export const ChessEngineConfigScalarFieldEnum = {
   id: 'id',
   engine: 'engine',
@@ -6185,7 +6011,8 @@ export const ChessMatchPlayerScalarFieldEnum = {
   difficulty: 'difficulty',
   engineConfigId: 'engineConfigId',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  clockMs: 'clockMs'
 } as const
 
 export type ChessMatchPlayerScalarFieldEnum = (typeof ChessMatchPlayerScalarFieldEnum)[keyof typeof ChessMatchPlayerScalarFieldEnum]
@@ -6202,6 +6029,9 @@ export const ChessMatchScalarFieldEnum = {
   startId: 'startId',
   startFen: 'startFen',
   currentFen: 'currentFen',
+  timeControl: 'timeControl',
+  baseMs: 'baseMs',
+  incrementMs: 'incrementMs',
   ply: 'ply',
   ending: 'ending',
   winner: 'winner',
@@ -6243,6 +6073,9 @@ export const ChessPositionAnalysisScalarFieldEnum = {
   depth: 'depth',
   selDepth: 'selDepth',
   nodes: 'nodes',
+  nodesPerSec: 'nodesPerSec',
+  hashFull: 'hashFull',
+  tbHits: 'tbHits',
   elapsedMs: 'elapsedMs',
   scoreCp: 'scoreCp',
   scoreMate: 'scoreMate',
@@ -6261,7 +6094,6 @@ export type ChessPositionAnalysisScalarFieldEnum = (typeof ChessPositionAnalysis
 
 export const ChessToolUseScalarFieldEnum = {
   id: 'id',
-  attemptId: 'attemptId',
   turnBlockId: 'turnBlockId',
   ordinal: 'ordinal',
   side: 'side',
@@ -6291,6 +6123,7 @@ export const ChessToolScalarFieldEnum = {
   move: 'move',
   ply: 'ply',
   lineUci: 'lineUci',
+  clockMs: 'clockMs',
   requestedDepth: 'requestedDepth',
   analysisId: 'analysisId',
   createdAt: 'createdAt',
@@ -6300,38 +6133,13 @@ export const ChessToolScalarFieldEnum = {
 export type ChessToolScalarFieldEnum = (typeof ChessToolScalarFieldEnum)[keyof typeof ChessToolScalarFieldEnum]
 
 
-export const ChessTurnAttemptScalarFieldEnum = {
-  id: 'id',
-  turnId: 'turnId',
-  attempt: 'attempt',
-  outcome: 'outcome',
-  rejection: 'rejection',
-  reason: 'reason',
-  submittedMove: 'submittedMove',
-  elapsedMs: 'elapsedMs',
-  inputTokens: 'inputTokens',
-  outputTokens: 'outputTokens',
-  reasoningTokens: 'reasoningTokens',
-  cachedTokens: 'cachedTokens',
-  totalTokens: 'totalTokens',
-  startedAt: 'startedAt',
-  settledAt: 'settledAt',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-} as const
-
-export type ChessTurnAttemptScalarFieldEnum = (typeof ChessTurnAttemptScalarFieldEnum)[keyof typeof ChessTurnAttemptScalarFieldEnum]
-
-
 export const ChessTurnBlockScalarFieldEnum = {
   id: 'id',
-  attemptId: 'attemptId',
-  roundId: 'roundId',
+  turnId: 'turnId',
   ordinal: 'ordinal',
+  round: 'round',
   type: 'type',
   content: 'content',
-  name: 'name',
-  callId: 'callId',
   durationMs: 'durationMs',
   startedAt: 'startedAt',
   endedAt: 'endedAt',
@@ -6344,11 +6152,11 @@ export type ChessTurnBlockScalarFieldEnum = (typeof ChessTurnBlockScalarFieldEnu
 
 export const ChessTurnRoundScalarFieldEnum = {
   id: 'id',
-  attemptId: 'attemptId',
+  turnId: 'turnId',
   round: 'round',
   requestId: 'requestId',
-  containerId: 'containerId',
-  record: 'record',
+  ending: 'ending',
+  errorMessage: 'errorMessage',
   elapsedMs: 'elapsedMs',
   inputTokens: 'inputTokens',
   outputTokens: 'outputTokens',
@@ -6381,6 +6189,7 @@ export const ChessTurnScalarFieldEnum = {
   hintSan: 'hintSan',
   hintDepth: 'hintDepth',
   hintAnalysisId: 'hintAnalysisId',
+  clockMs: 'clockMs',
   startedAt: 'startedAt',
   settledAt: 'settledAt',
   createdAt: 'createdAt',
@@ -8001,6 +7810,20 @@ export type ListEnumChessMatchCompositionFieldRefInput<$PrismaModel> = FieldRefI
 
 
 /**
+ * Reference to a field of type 'ChessTimeControl'
+ */
+export type EnumChessTimeControlFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ChessTimeControl'>
+    
+
+
+/**
+ * Reference to a field of type 'ChessTimeControl[]'
+ */
+export type ListEnumChessTimeControlFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ChessTimeControl[]'>
+    
+
+
+/**
  * Reference to a field of type 'ChessEnding'
  */
 export type EnumChessEndingFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ChessEnding'>
@@ -8113,34 +7936,6 @@ export type ListEnumChessToolTypeFieldRefInput<$PrismaModel> = FieldRefInputType
 
 
 /**
- * Reference to a field of type 'ChessAttemptOutcome'
- */
-export type EnumChessAttemptOutcomeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ChessAttemptOutcome'>
-    
-
-
-/**
- * Reference to a field of type 'ChessAttemptOutcome[]'
- */
-export type ListEnumChessAttemptOutcomeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ChessAttemptOutcome[]'>
-    
-
-
-/**
- * Reference to a field of type 'ChessRejection'
- */
-export type EnumChessRejectionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ChessRejection'>
-    
-
-
-/**
- * Reference to a field of type 'ChessRejection[]'
- */
-export type ListEnumChessRejectionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ChessRejection[]'>
-    
-
-
-/**
  * Reference to a field of type 'ChessBlockType'
  */
 export type EnumChessBlockTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ChessBlockType'>
@@ -8151,6 +7946,20 @@ export type EnumChessBlockTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$P
  * Reference to a field of type 'ChessBlockType[]'
  */
 export type ListEnumChessBlockTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ChessBlockType[]'>
+    
+
+
+/**
+ * Reference to a field of type 'ChessRoundEnding'
+ */
+export type EnumChessRoundEndingFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ChessRoundEnding'>
+    
+
+
+/**
+ * Reference to a field of type 'ChessRoundEnding[]'
+ */
+export type ListEnumChessRoundEndingFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ChessRoundEnding[]'>
     
 
 
@@ -9081,7 +8890,6 @@ export type GlobalOmitConfig = {
   audio?: Prisma.AudioOmit
   audioGenOutput?: Prisma.AudioGenOutputOmit
   audioGenJob?: Prisma.AudioGenJobOmit
-  chessEngineSearch?: Prisma.ChessEngineSearchOmit
   chessEngineConfig?: Prisma.ChessEngineConfigOmit
   chessMatchContext?: Prisma.ChessMatchContextOmit
   chessMatchPlayer?: Prisma.ChessMatchPlayerOmit
@@ -9090,7 +8898,6 @@ export type GlobalOmitConfig = {
   chessPositionAnalysis?: Prisma.ChessPositionAnalysisOmit
   chessToolUse?: Prisma.ChessToolUseOmit
   chessTool?: Prisma.ChessToolOmit
-  chessTurnAttempt?: Prisma.ChessTurnAttemptOmit
   chessTurnBlock?: Prisma.ChessTurnBlockOmit
   chessTurnRound?: Prisma.ChessTurnRoundOmit
   chessTurn?: Prisma.ChessTurnOmit

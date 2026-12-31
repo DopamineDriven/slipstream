@@ -16,14 +16,12 @@ enum ChessToolCaller {
 
 model ChessToolUse {
   id               String             @id @default(cuid(2))
-  attemptId        String
-  /// The TOOL_USE block it hangs from. Null only for a user's click, which has no block.
-  turnBlockId      String?
+  /// The TOOL_USE block it hangs from.
+  turnBlockId      String
   /// Zero-based place among the uses of its block.
   ordinal          Int                @default(0)
   side             ChessToolUseIO
-  /// The provider's id for the call, shared by its INPUT and OUTPUT rows. One of each within an
-  /// attempt; a retry is a new attempt.
+  /// The provider's id for the call, shared by its INPUT and OUTPUT rows.
   toolCallId       String?
   /// The name the model called, as it wrote it.
   name             String
@@ -32,17 +30,17 @@ model ChessToolUse {
   containerId      String?
   status           ChessToolUseStatus @default(IN_PROGRESS)
   payload          String
+  /// A refused submission: MALFORMED, ILLEGAL, GAME_OVER or MULTIPLE_ACTIONS.
   errorCode        String?
   errorMessage     String?
   durationMs       Float              @default(0)
   createdAt        DateTime           @default(now())
   updatedAt        DateTime           @updatedAt
 
-  attempt   ChessTurnAttempt @relation("ChessToolUseToChessTurnAttempt", fields: [attemptId], references: [id], onDelete: Cascade)
-  turnBlock ChessTurnBlock?  @relation("ChessToolUseToChessTurnBlock", fields: [turnBlockId], references: [id], onDelete: Cascade)
-  tool      ChessTool?       @relation("ChessToolToChessToolUse")
+  turnBlock ChessTurnBlock @relation("ChessToolUseToChessTurnBlock", fields: [turnBlockId], references: [id], onDelete: Cascade)
+  tool      ChessTool?     @relation("ChessToolToChessToolUse")
 
-  @@unique([attemptId, toolCallId, side])
   @@unique([turnBlockId, ordinal])
+  @@index([toolCallId, side])
   @@index([containerId])
 }

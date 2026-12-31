@@ -29,12 +29,14 @@ export type AggregateChessTool = {
 export type ChessToolAvgAggregateOutputType = {
   elapsedMs: number | null
   ply: number | null
+  clockMs: number | null
   requestedDepth: number | null
 }
 
 export type ChessToolSumAggregateOutputType = {
   elapsedMs: number | null
   ply: number | null
+  clockMs: number | null
   requestedDepth: number | null
 }
 
@@ -47,6 +49,7 @@ export type ChessToolMinAggregateOutputType = {
   move: string | null
   ply: number | null
   lineUci: string | null
+  clockMs: number | null
   requestedDepth: number | null
   analysisId: string | null
   createdAt: Date | null
@@ -62,6 +65,7 @@ export type ChessToolMaxAggregateOutputType = {
   move: string | null
   ply: number | null
   lineUci: string | null
+  clockMs: number | null
   requestedDepth: number | null
   analysisId: string | null
   createdAt: Date | null
@@ -77,6 +81,7 @@ export type ChessToolCountAggregateOutputType = {
   move: number
   ply: number
   lineUci: number
+  clockMs: number
   requestedDepth: number
   analysisId: number
   createdAt: number
@@ -88,12 +93,14 @@ export type ChessToolCountAggregateOutputType = {
 export type ChessToolAvgAggregateInputType = {
   elapsedMs?: true
   ply?: true
+  clockMs?: true
   requestedDepth?: true
 }
 
 export type ChessToolSumAggregateInputType = {
   elapsedMs?: true
   ply?: true
+  clockMs?: true
   requestedDepth?: true
 }
 
@@ -106,6 +113,7 @@ export type ChessToolMinAggregateInputType = {
   move?: true
   ply?: true
   lineUci?: true
+  clockMs?: true
   requestedDepth?: true
   analysisId?: true
   createdAt?: true
@@ -121,6 +129,7 @@ export type ChessToolMaxAggregateInputType = {
   move?: true
   ply?: true
   lineUci?: true
+  clockMs?: true
   requestedDepth?: true
   analysisId?: true
   createdAt?: true
@@ -136,6 +145,7 @@ export type ChessToolCountAggregateInputType = {
   move?: true
   ply?: true
   lineUci?: true
+  clockMs?: true
   requestedDepth?: true
   analysisId?: true
   createdAt?: true
@@ -238,6 +248,7 @@ export type ChessToolGroupByOutputType = {
   move: string | null
   ply: number | null
   lineUci: string | null
+  clockMs: number | null
   requestedDepth: number | null
   analysisId: string | null
   createdAt: Date
@@ -276,6 +287,7 @@ export type ChessToolWhereInput = {
   move?: Prisma.StringNullableFilter<"ChessTool"> | string | null
   ply?: Prisma.IntNullableFilter<"ChessTool"> | number | null
   lineUci?: Prisma.StringNullableFilter<"ChessTool"> | string | null
+  clockMs?: Prisma.FloatNullableFilter<"ChessTool"> | number | null
   requestedDepth?: Prisma.IntNullableFilter<"ChessTool"> | number | null
   analysisId?: Prisma.StringNullableFilter<"ChessTool"> | string | null
   createdAt?: Prisma.DateTimeFilter<"ChessTool"> | Date | string
@@ -294,6 +306,7 @@ export type ChessToolOrderByWithRelationInput = {
   move?: Prisma.SortOrderInput | Prisma.SortOrder
   ply?: Prisma.SortOrderInput | Prisma.SortOrder
   lineUci?: Prisma.SortOrderInput | Prisma.SortOrder
+  clockMs?: Prisma.SortOrderInput | Prisma.SortOrder
   requestedDepth?: Prisma.SortOrderInput | Prisma.SortOrder
   analysisId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -315,6 +328,7 @@ export type ChessToolWhereUniqueInput = Prisma.AtLeast<{
   move?: Prisma.StringNullableFilter<"ChessTool"> | string | null
   ply?: Prisma.IntNullableFilter<"ChessTool"> | number | null
   lineUci?: Prisma.StringNullableFilter<"ChessTool"> | string | null
+  clockMs?: Prisma.FloatNullableFilter<"ChessTool"> | number | null
   requestedDepth?: Prisma.IntNullableFilter<"ChessTool"> | number | null
   analysisId?: Prisma.StringNullableFilter<"ChessTool"> | string | null
   createdAt?: Prisma.DateTimeFilter<"ChessTool"> | Date | string
@@ -333,6 +347,7 @@ export type ChessToolOrderByWithAggregationInput = {
   move?: Prisma.SortOrderInput | Prisma.SortOrder
   ply?: Prisma.SortOrderInput | Prisma.SortOrder
   lineUci?: Prisma.SortOrderInput | Prisma.SortOrder
+  clockMs?: Prisma.SortOrderInput | Prisma.SortOrder
   requestedDepth?: Prisma.SortOrderInput | Prisma.SortOrder
   analysisId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -356,6 +371,7 @@ export type ChessToolScalarWhereWithAggregatesInput = {
   move?: Prisma.StringNullableWithAggregatesFilter<"ChessTool"> | string | null
   ply?: Prisma.IntNullableWithAggregatesFilter<"ChessTool"> | number | null
   lineUci?: Prisma.StringNullableWithAggregatesFilter<"ChessTool"> | string | null
+  clockMs?: Prisma.FloatNullableWithAggregatesFilter<"ChessTool"> | number | null
   requestedDepth?: Prisma.IntNullableWithAggregatesFilter<"ChessTool"> | number | null
   analysisId?: Prisma.StringNullableWithAggregatesFilter<"ChessTool"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"ChessTool"> | Date | string
@@ -369,6 +385,7 @@ export type ChessToolCreateInput = {
   move?: string | null
   ply?: number | null
   lineUci?: string | null
+  clockMs?: number | null
   requestedDepth?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -386,6 +403,7 @@ export type ChessToolUncheckedCreateInput = {
   move?: string | null
   ply?: number | null
   lineUci?: string | null
+  clockMs?: number | null
   requestedDepth?: number | null
   analysisId?: string | null
   createdAt?: Date | string
@@ -399,6 +417,7 @@ export type ChessToolUpdateInput = {
   move?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ply?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   lineUci?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clockMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   requestedDepth?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -416,6 +435,7 @@ export type ChessToolUncheckedUpdateInput = {
   move?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ply?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   lineUci?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clockMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   requestedDepth?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   analysisId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -431,6 +451,7 @@ export type ChessToolCreateManyInput = {
   move?: string | null
   ply?: number | null
   lineUci?: string | null
+  clockMs?: number | null
   requestedDepth?: number | null
   analysisId?: string | null
   createdAt?: Date | string
@@ -444,6 +465,7 @@ export type ChessToolUpdateManyMutationInput = {
   move?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ply?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   lineUci?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clockMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   requestedDepth?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -458,6 +480,7 @@ export type ChessToolUncheckedUpdateManyInput = {
   move?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ply?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   lineUci?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clockMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   requestedDepth?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   analysisId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -488,6 +511,7 @@ export type ChessToolCountOrderByAggregateInput = {
   move?: Prisma.SortOrder
   ply?: Prisma.SortOrder
   lineUci?: Prisma.SortOrder
+  clockMs?: Prisma.SortOrder
   requestedDepth?: Prisma.SortOrder
   analysisId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -497,6 +521,7 @@ export type ChessToolCountOrderByAggregateInput = {
 export type ChessToolAvgOrderByAggregateInput = {
   elapsedMs?: Prisma.SortOrder
   ply?: Prisma.SortOrder
+  clockMs?: Prisma.SortOrder
   requestedDepth?: Prisma.SortOrder
 }
 
@@ -509,6 +534,7 @@ export type ChessToolMaxOrderByAggregateInput = {
   move?: Prisma.SortOrder
   ply?: Prisma.SortOrder
   lineUci?: Prisma.SortOrder
+  clockMs?: Prisma.SortOrder
   requestedDepth?: Prisma.SortOrder
   analysisId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -524,6 +550,7 @@ export type ChessToolMinOrderByAggregateInput = {
   move?: Prisma.SortOrder
   ply?: Prisma.SortOrder
   lineUci?: Prisma.SortOrder
+  clockMs?: Prisma.SortOrder
   requestedDepth?: Prisma.SortOrder
   analysisId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -533,6 +560,7 @@ export type ChessToolMinOrderByAggregateInput = {
 export type ChessToolSumOrderByAggregateInput = {
   elapsedMs?: Prisma.SortOrder
   ply?: Prisma.SortOrder
+  clockMs?: Prisma.SortOrder
   requestedDepth?: Prisma.SortOrder
 }
 
@@ -663,6 +691,7 @@ export type ChessToolCreateWithoutAnalysisInput = {
   move?: string | null
   ply?: number | null
   lineUci?: string | null
+  clockMs?: number | null
   requestedDepth?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -679,6 +708,7 @@ export type ChessToolUncheckedCreateWithoutAnalysisInput = {
   move?: string | null
   ply?: number | null
   lineUci?: string | null
+  clockMs?: number | null
   requestedDepth?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -722,6 +752,7 @@ export type ChessToolScalarWhereInput = {
   move?: Prisma.StringNullableFilter<"ChessTool"> | string | null
   ply?: Prisma.IntNullableFilter<"ChessTool"> | number | null
   lineUci?: Prisma.StringNullableFilter<"ChessTool"> | string | null
+  clockMs?: Prisma.FloatNullableFilter<"ChessTool"> | number | null
   requestedDepth?: Prisma.IntNullableFilter<"ChessTool"> | number | null
   analysisId?: Prisma.StringNullableFilter<"ChessTool"> | string | null
   createdAt?: Prisma.DateTimeFilter<"ChessTool"> | Date | string
@@ -735,6 +766,7 @@ export type ChessToolCreateWithoutToolUseInput = {
   move?: string | null
   ply?: number | null
   lineUci?: string | null
+  clockMs?: number | null
   requestedDepth?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -750,6 +782,7 @@ export type ChessToolUncheckedCreateWithoutToolUseInput = {
   move?: string | null
   ply?: number | null
   lineUci?: string | null
+  clockMs?: number | null
   requestedDepth?: number | null
   analysisId?: string | null
   createdAt?: Date | string
@@ -779,6 +812,7 @@ export type ChessToolUpdateWithoutToolUseInput = {
   move?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ply?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   lineUci?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clockMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   requestedDepth?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -794,6 +828,7 @@ export type ChessToolUncheckedUpdateWithoutToolUseInput = {
   move?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ply?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   lineUci?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clockMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   requestedDepth?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   analysisId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -807,6 +842,7 @@ export type ChessToolCreateWithoutTurnInput = {
   move?: string | null
   ply?: number | null
   lineUci?: string | null
+  clockMs?: number | null
   requestedDepth?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -822,6 +858,7 @@ export type ChessToolUncheckedCreateWithoutTurnInput = {
   move?: string | null
   ply?: number | null
   lineUci?: string | null
+  clockMs?: number | null
   requestedDepth?: number | null
   analysisId?: string | null
   createdAt?: Date | string
@@ -863,6 +900,7 @@ export type ChessToolCreateManyAnalysisInput = {
   move?: string | null
   ply?: number | null
   lineUci?: string | null
+  clockMs?: number | null
   requestedDepth?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -875,6 +913,7 @@ export type ChessToolUpdateWithoutAnalysisInput = {
   move?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ply?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   lineUci?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clockMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   requestedDepth?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -891,6 +930,7 @@ export type ChessToolUncheckedUpdateWithoutAnalysisInput = {
   move?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ply?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   lineUci?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clockMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   requestedDepth?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -905,6 +945,7 @@ export type ChessToolUncheckedUpdateManyWithoutAnalysisInput = {
   move?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ply?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   lineUci?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clockMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   requestedDepth?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -918,6 +959,7 @@ export type ChessToolCreateManyTurnInput = {
   move?: string | null
   ply?: number | null
   lineUci?: string | null
+  clockMs?: number | null
   requestedDepth?: number | null
   analysisId?: string | null
   createdAt?: Date | string
@@ -931,6 +973,7 @@ export type ChessToolUpdateWithoutTurnInput = {
   move?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ply?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   lineUci?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clockMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   requestedDepth?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -946,6 +989,7 @@ export type ChessToolUncheckedUpdateWithoutTurnInput = {
   move?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ply?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   lineUci?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clockMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   requestedDepth?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   analysisId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -960,6 +1004,7 @@ export type ChessToolUncheckedUpdateManyWithoutTurnInput = {
   move?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ply?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   lineUci?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clockMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   requestedDepth?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   analysisId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -977,6 +1022,7 @@ export type ChessToolSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   move?: boolean
   ply?: boolean
   lineUci?: boolean
+  clockMs?: boolean
   requestedDepth?: boolean
   analysisId?: boolean
   createdAt?: boolean
@@ -995,6 +1041,7 @@ export type ChessToolSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ext
   move?: boolean
   ply?: boolean
   lineUci?: boolean
+  clockMs?: boolean
   requestedDepth?: boolean
   analysisId?: boolean
   createdAt?: boolean
@@ -1013,6 +1060,7 @@ export type ChessToolSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ext
   move?: boolean
   ply?: boolean
   lineUci?: boolean
+  clockMs?: boolean
   requestedDepth?: boolean
   analysisId?: boolean
   createdAt?: boolean
@@ -1031,13 +1079,14 @@ export type ChessToolSelectScalar = {
   move?: boolean
   ply?: boolean
   lineUci?: boolean
+  clockMs?: boolean
   requestedDepth?: boolean
   analysisId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type ChessToolOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "toolUseId" | "type" | "turnId" | "elapsedMs" | "move" | "ply" | "lineUci" | "requestedDepth" | "analysisId" | "createdAt" | "updatedAt", ExtArgs["result"]["chessTool"]>
+export type ChessToolOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "toolUseId" | "type" | "turnId" | "elapsedMs" | "move" | "ply" | "lineUci" | "clockMs" | "requestedDepth" | "analysisId" | "createdAt" | "updatedAt", ExtArgs["result"]["chessTool"]>
 export type ChessToolInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   toolUse?: boolean | Prisma.ChessToolUseDefaultArgs<ExtArgs>
   turn?: boolean | Prisma.ChessTurnDefaultArgs<ExtArgs>
@@ -1085,6 +1134,10 @@ export type $ChessToolPayload<ExtArgs extends runtime.Types.Extensions.InternalA
      * The moves tried, in order, joined with `::`.
      */
     lineUci: string | null
+    /**
+     * CLOCK: the caller's time left when it asked.
+     */
+    clockMs: number | null
     /**
      * The depth asked for. Null when none was given and the player's hintDepth was used.
      */
@@ -1529,6 +1582,7 @@ export interface ChessToolFieldRefs {
   readonly move: Prisma.FieldRef<"ChessTool", 'String'>
   readonly ply: Prisma.FieldRef<"ChessTool", 'Int'>
   readonly lineUci: Prisma.FieldRef<"ChessTool", 'String'>
+  readonly clockMs: Prisma.FieldRef<"ChessTool", 'Float'>
   readonly requestedDepth: Prisma.FieldRef<"ChessTool", 'Int'>
   readonly analysisId: Prisma.FieldRef<"ChessTool", 'String'>
   readonly createdAt: Prisma.FieldRef<"ChessTool", 'DateTime'>

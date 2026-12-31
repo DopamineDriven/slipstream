@@ -4,6 +4,7 @@ import type {
   ChessEngineConfigUncheckedCreateInput,
   ChessMatchPlayerUncheckedCreateWithoutMatchInput,
   ChessPositionAnalysisUncheckedCreateInput,
+  ChessToolUncheckedCreateWithoutToolUseInput,
   ChessTurnBlockCreateManyInput,
   ChessTurnRoundCreateManyInput,
   ChessTurnUncheckedCreateInput
@@ -11,6 +12,8 @@ import type {
 import type {
   ChessMatchSingleton,
   ChessPositionAnalysisSingleton,
+  ChessToolUseSingleton,
+  ChessTurnSingleton,
   CTR,
   Rm
 } from "@slipstream/types";
@@ -23,6 +26,12 @@ import type { PrismaFlexi } from "@/prisma/types.ts";
 export type CreateChessPositionAnalysisParams = Rm<
   ChessPositionAnalysisUncheckedCreateInput,
   "id" | "createdAt" | "hintTurns"
+>;
+
+/** what a search says of a position: every column of its row but where and why it was searched */
+export type ChessPositionAnalysisFields = Rm<
+  CreateChessPositionAnalysisParams,
+  "matchId" | "engineConfigId" | "ply" | "fen" | "purpose"
 >;
 
 export type ChessMatchSeatParams = Rm<
@@ -38,6 +47,9 @@ export interface CreateChessMatchParams {
   wordingVersion?: $Enums.ChessWordingVersion;
   startId: number;
   startFen: string;
+  timeControl?: $Enums.ChessTimeControl;
+  baseMs?: number | null;
+  incrementMs?: number | null;
   white: ChessMatchSeatParams;
   black: ChessMatchSeatParams;
 }
@@ -45,13 +57,13 @@ export interface CreateChessMatchParams {
 export type ChessEngineConfigSettings = CTR<
   Rm<
     ChessEngineConfigUncheckedCreateInput,
-    "id" | "createdAt" | "players" | "searches" | "analyses"
+    "id" | "createdAt" | "players" | "analyses"
   >
 >;
 
 export type CreateChessTurnParams = Rm<
   ChessTurnUncheckedCreateInput,
-  "id" | "createdAt" | "updatedAt" | "attempts"
+  "id" | "createdAt" | "updatedAt" | "blocks" | "rounds"
 >;
 
 export interface ChessMatchFinish {
@@ -85,15 +97,13 @@ export type ChessTurnMoveFields = Rm<
 
 export type ChessTurnRoundInput = Rm<
   ChessTurnRoundCreateManyInput,
-  "id" | "attemptId" | "createdAt" | "updatedAt"
+  "id" | "turnId" | "createdAt" | "updatedAt"
 >;
 
-export interface ChessTurnBlockInput extends Rm<
+export type ChessTurnBlockInput = Rm<
   ChessTurnBlockCreateManyInput,
-  "id" | "attemptId" | "roundId" | "createdAt" | "updatedAt"
-> {
-  round: number;
-}
+  "id" | "turnId" | "createdAt" | "updatedAt"
+>;
 
 export interface ChessTokenUsage {
   inputTokens?: number | null;
@@ -103,40 +113,17 @@ export interface ChessTokenUsage {
   totalTokens?: number | null;
 }
 
-export interface ChessSubmissionRecord {
-  name: string;
-  toolCallId?: string | null;
-  caller?: $Enums.ChessToolCaller;
-  callerToolCallId?: string | null;
-  containerId?: string | null;
-  input: string;
-  output: string;
-  status: Exclude<$Enums.ChessToolUseStatus, "IN_PROGRESS">;
-  errorMessage?: string | null;
-  move?: string | null;
-  elapsedMs?: number | null;
-}
+export type ChessToolDetail = Rm<
+  ChessToolUncheckedCreateWithoutToolUseInput,
+  "id" | "turnId" | "createdAt" | "updatedAt"
+>;
 
-export interface SettleChessTurnAttemptParams extends ChessTokenUsage {
-  attemptId: string;
-  turnId: string;
-  matchId: string;
-  outcome: $Enums.ChessAttemptOutcome;
-  rejection?: $Enums.ChessRejection | null;
-  reason?: string | null;
-  submittedMove?: string | null;
-  elapsedMs?: number | null;
-  rounds: ChessTurnRoundInput[];
-  blocks: ChessTurnBlockInput[];
-  submissions: ChessSubmissionRecord[];
-  move?: ChessTurnMoveFields;
-  finish?: ChessMatchFinish;
-}
-
-export interface RecordChessToolParams {
-  attemptId: string;
-  turnId: string;
-  type: $Enums.ChessToolType;
+/** one call and its result: a TOOL_USE block holding an INPUT row and an OUTPUT row */
+export interface ChessToolUseRecord {
+  ordinal: number;
+  round?: number | null;
+  startedAt?: Date | null;
+  endedAt?: Date | null;
   name: string;
   toolCallId?: string | null;
   caller?: $Enums.ChessToolCaller;
@@ -147,13 +134,30 @@ export interface RecordChessToolParams {
   status: Exclude<$Enums.ChessToolUseStatus, "IN_PROGRESS">;
   errorCode?: string | null;
   errorMessage?: string | null;
-  durationMs: number;
-  elapsedMs?: number | null;
-  move?: string | null;
-  ply?: number | null;
-  lineUci?: string | null;
-  requestedDepth?: number | null;
-  analysisId?: string | null;
+  durationMs?: number;
+  /** set for one of chess's own tools; a provider's tool has no typed row */
+  tool?: ChessToolDetail;
+}
+
+export interface SettleChessTurnProposalParams {
+  turnId: string;
+  matchId: string;
+  rounds: ChessTurnRoundInput[];
+  blocks: ChessTurnBlockInput[];
+  toolUses: ChessToolUseRecord[];
+  move?: ChessTurnMoveFields;
+  finish?: ChessMatchFinish;
+  /** timed match: the mover's clock once this try settled */
+  clock?: ChessClockWrite;
+}
+
+export interface ChessClockWrite {
+  playerId: string;
+  clockMs: number;
+}
+
+export interface RecordChessToolParams extends ChessToolUseRecord {
+  turnId: string;
   hint?: ChessTurnHintFields;
 }
 
@@ -195,14 +199,6 @@ export type ChessTurnWithPlayerRT = PrismaFlexi<
   { include: PrismaChessService["chessTurnInclude"] }
 >;
 
-export type ChessTurnAttemptRT = PrismaFlexi<"chessTurnAttempt", "create", {}>;
-
-export type ChessTurnAttemptSettledRT = PrismaFlexi<
-  "chessTurnAttempt",
-  "update",
-  {}
->;
-
 export type ChessTurnRT = PrismaFlexi<"chessTurn", "create", {}>;
 
 export type ChessMatchReviewRT = PrismaFlexi<
@@ -211,13 +207,28 @@ export type ChessMatchReviewRT = PrismaFlexi<
   {
     include: {
       players: { include: { capabilities: true } };
-      turns: { orderBy: { ordinal: "asc" } };
+      turns: {
+        orderBy: { ordinal: "asc" };
+        include: PrismaChessService["chessTurnRecordInclude"];
+      };
       analyses: {
         where: { purpose: "EVALUATION" };
         orderBy: [{ ply: "asc" }, { createdAt: "asc" }];
       };
     };
   }
+>;
+
+export type ChessTurnRecordRT = PrismaFlexi<
+  "chessTurn",
+  "findUnique",
+  { include: PrismaChessService["chessTurnRecordInclude"] }
+>;
+
+export type ChessToolBlockRT = PrismaFlexi<
+  "chessTurnBlock",
+  "create",
+  { include: PrismaChessService["chessToolBlockInclude"] }
 >;
 
 export type ChessEngineConfigIdRT = PrismaFlexi<
@@ -245,6 +256,23 @@ export class PrismaChessService extends PrismaConvoListService {
     return { player: { include: { capabilities: true } } } as const;
   }
 
+  public get chessToolBlockInclude() {
+    return {
+      toolUses: { orderBy: { ordinal: "asc" }, include: { tool: true } }
+    } as const;
+  }
+
+  /** a turn with everything it holds: blocks in order, their tool rows, its requests */
+  public get chessTurnRecordInclude() {
+    return {
+      blocks: {
+        orderBy: { ordinal: "asc" },
+        include: this.chessToolBlockInclude
+      },
+      rounds: { orderBy: { round: "asc" } }
+    } as const;
+  }
+
   public async findChessMatch(matchId: string) {
     return (await this.prismaClient.chessMatch.findUnique({
       where: { id: matchId },
@@ -260,6 +288,9 @@ export class PrismaChessService extends PrismaConvoListService {
     wordingVersion,
     startId,
     startFen,
+    timeControl,
+    baseMs,
+    incrementMs,
     white,
     black
   }: CreateChessMatchParams) {
@@ -282,6 +313,9 @@ export class PrismaChessService extends PrismaConvoListService {
           startId,
           startFen,
           currentFen: startFen,
+          timeControl,
+          baseMs,
+          incrementMs,
           players: {
             create: [
               { ...white, color: "WHITE" },
@@ -311,6 +345,28 @@ export class PrismaChessService extends PrismaConvoListService {
       data: { status: "PAUSED", pausedReason, pausedAt: new Date(Date.now()) },
       include: this.chessMatchInclude
     })) satisfies StartChessMatchRT;
+  }
+
+  public async resumeChessMatch(matchId: string) {
+    return (await this.prismaClient.chessMatch.update({
+      where: { id: matchId },
+      data: { status: "IN_PROGRESS", pausedReason: null, pausedAt: null },
+      include: this.chessMatchInclude
+    })) satisfies StartChessMatchRT;
+  }
+
+  /** the owner's most recent match that has not ended, if there is one */
+  public async findUnfinishedChessMatchId(userId: string) {
+    const match = await this.prismaClient.chessMatch.findFirst({
+      where: {
+        userId,
+        deletedAt: null,
+        status: { in: ["QUEUED", "IN_PROGRESS", "PAUSED"] }
+      },
+      orderBy: { createdAt: "desc" },
+      select: { id: true }
+    });
+    return match?.id ?? null;
   }
 
   public async findChessTurn(matchId: string, ordinal: number) {
@@ -388,7 +444,10 @@ export class PrismaChessService extends PrismaConvoListService {
       where: { id: matchId, userId },
       include: {
         ...this.chessMatchInclude,
-        turns: { orderBy: { ordinal: "asc" } },
+        turns: {
+          orderBy: { ordinal: "asc" },
+          include: this.chessTurnRecordInclude
+        },
         analyses: {
           where: { purpose: "EVALUATION" },
           orderBy: [{ ply: "asc" }, { createdAt: "asc" }]
@@ -396,15 +455,55 @@ export class PrismaChessService extends PrismaConvoListService {
       }
     })) satisfies ChessMatchReviewRT;
     if (match === null) return null;
-    const { analyses, players, ...rest } = match;
+    const { analyses, players, turns, ...rest } = match;
     return {
       ...rest,
       players: players.map(({ capabilities, ...player }) => ({
         ...player,
         capabilities: capabilities ?? undefined
       })),
+      turns: turns.map(turn => this.chessTurnToSingleton(turn)),
       analyses: analyses.map(a => this.chessAnalysisBigIntToNum(a))
     } satisfies ChessMatchSingleton<true>;
+  }
+
+  public chessMatchToSingleton(match: CreateChessMatchRT) {
+    const { players, ...rest } = match;
+    return {
+      ...rest,
+      players: players.map(({ capabilities, ...player }) => ({
+        ...player,
+        capabilities: capabilities ?? undefined
+      }))
+    } satisfies ChessMatchSingleton<true>;
+  }
+
+  public chessToolUsesToSingleton(uses: ChessToolBlockRT["toolUses"]) {
+    return uses.map(({ tool, ...use }) => ({
+      ...use,
+      tool: tool ?? undefined
+    })) satisfies ChessToolUseSingleton<true>[];
+  }
+
+  private chessTurnToSingleton(turn: NonNullable<ChessTurnRecordRT>) {
+    const { blocks, ...rest } = turn;
+    return {
+      ...rest,
+      blocks: blocks.map(({ toolUses, ...block }) => ({
+        ...block,
+        toolUses: this.chessToolUsesToSingleton(toolUses)
+      }))
+    } satisfies ChessTurnSingleton<true>;
+  }
+
+  /** a turn as stored, for the frame that says it ended */
+  public async findChessTurnRecord(turnId: string) {
+    const turn = (await this.prismaClient.chessTurn.findUnique({
+      where: { id: turnId },
+      include: this.chessTurnRecordInclude
+    })) satisfies ChessTurnRecordRT;
+    if (turn === null) return null;
+    return this.chessTurnToSingleton(turn);
   }
 
   private chessAnalysisBigIntToNum(
@@ -412,7 +511,8 @@ export class PrismaChessService extends PrismaConvoListService {
   ) {
     return {
       ...row,
-      nodes: row.nodes === null ? null : Number(row.nodes)
+      nodes: row.nodes === null ? null : Number(row.nodes),
+      tbHits: row.tbHits === null ? null : Number(row.tbHits)
     } satisfies ChessPositionAnalysisSingleton<true>;
   }
 
@@ -423,19 +523,31 @@ export class PrismaChessService extends PrismaConvoListService {
     })) satisfies ChessTurnWithPlayerRT;
   }
 
-  public async createChessTurnAttempt(turnId: string) {
-    return await this.prismaClient.$transaction(async pr => {
-      const attempt = await pr.chessTurnAttempt.count({ where: { turnId } });
-      return (await pr.chessTurnAttempt.create({
-        data: { turnId, attempt }
-      })) satisfies ChessTurnAttemptRT;
-    });
+  /** where the next block and the next request of a turn are numbered from */
+  public async findChessTurnOffsets(turnId: string) {
+    const [blocks, rounds] = await Promise.all([
+      this.prismaClient.chessTurnBlock.aggregate({
+        where: { turnId },
+        _max: { ordinal: true, round: true }
+      }),
+      this.prismaClient.chessTurnRound.aggregate({
+        where: { turnId },
+        _max: { round: true }
+      })
+    ]);
+    return {
+      blockOffset: (blocks._max.ordinal ?? -1) + 1,
+      roundOffset:
+        Math.max(blocks._max.round ?? -1, rounds._max.round ?? -1) + 1
+    } as const;
   }
 
   public async recordChessTool({
-    attemptId,
     turnId,
-    type,
+    ordinal,
+    round,
+    startedAt,
+    endedAt,
     name,
     toolCallId,
     caller,
@@ -447,60 +559,64 @@ export class PrismaChessService extends PrismaConvoListService {
     errorCode,
     errorMessage,
     durationMs,
-    elapsedMs,
-    move,
-    ply,
-    lineUci,
-    requestedDepth,
-    analysisId,
+    tool,
     hint
   }: RecordChessToolParams) {
     return await this.prismaClient.$transaction(async pr => {
-      const call = await pr.chessToolUse.create({
+      const opened = startedAt ?? undefined;
+      const closed = endedAt ?? new Date(Date.now());
+      const block = (await pr.chessTurnBlock.create({
         data: {
-          attemptId,
-          side: "INPUT",
-          toolCallId,
-          name,
-          caller,
-          callerToolCallId,
-          containerId,
-          status,
-          payload: input,
-          errorCode,
-          errorMessage,
-          durationMs,
-          tool: {
-            create: {
-              type,
-              turnId,
-              elapsedMs,
-              move,
-              ply,
-              lineUci,
-              requestedDepth,
-              analysisId
-            }
+          turnId,
+          ordinal,
+          round,
+          type: "TOOL_USE",
+          content: "",
+          durationMs:
+            typeof opened === "undefined"
+              ? durationMs
+              : Math.max(0, closed.getTime() - opened.getTime()),
+          startedAt: opened,
+          endedAt: closed,
+          toolUses: {
+            create: [
+              {
+                ordinal: 0,
+                side: "INPUT",
+                toolCallId,
+                name,
+                caller,
+                callerToolCallId,
+                containerId,
+                status,
+                payload: input,
+                errorCode,
+                errorMessage,
+                durationMs,
+                tool:
+                  typeof tool === "undefined"
+                    ? undefined
+                    : { create: { ...tool, turnId } }
+              },
+              {
+                ordinal: 1,
+                side: "OUTPUT",
+                toolCallId,
+                name,
+                caller,
+                callerToolCallId,
+                containerId,
+                status,
+                payload: output,
+                errorCode,
+                errorMessage,
+                durationMs
+              }
+            ]
           }
         },
-        include: { tool: true }
-      });
-      const result = await pr.chessToolUse.create({
-        data: {
-          attemptId,
-          side: "OUTPUT",
-          toolCallId,
-          name,
-          caller,
-          callerToolCallId,
-          containerId,
-          status,
-          payload: output,
-          errorCode,
-          errorMessage,
-          durationMs
-        }
-      });
+        include: this.chessToolBlockInclude
+      })) satisfies ChessToolBlockRT;
       const firstHint =
         typeof hint === "undefined"
           ? 0
@@ -510,132 +626,116 @@ export class PrismaChessService extends PrismaConvoListService {
                 data: { hintUsedAt: new Date(Date.now()), ...hint }
               })
             ).count;
-      return { call, result, firstHint: firstHint === 1 } as const;
+      return {
+        block,
+        toolUses: this.chessToolUsesToSingleton(block.toolUses),
+        firstHint: firstHint === 1
+      } as const;
     });
   }
 
-  public async settleChessTurnAttempt({
-    attemptId,
+  public async settleChessTurnProposal({
     turnId,
     matchId,
-    outcome,
-    rejection,
-    reason,
-    submittedMove,
-    elapsedMs,
-    inputTokens,
-    outputTokens,
-    reasoningTokens,
-    cachedTokens,
-    totalTokens,
     rounds,
     blocks,
-    submissions,
+    toolUses,
     move,
-    finish
-  }: SettleChessTurnAttemptParams) {
+    finish,
+    clock
+  }: SettleChessTurnProposalParams) {
     return await this.prismaClient.$transaction(async pr => {
       const settledAt = new Date(Date.now());
-      const attempt = (await pr.chessTurnAttempt.update({
-        where: { id: attemptId },
-        data: {
-          outcome,
-          rejection,
-          reason,
-          submittedMove,
-          elapsedMs,
-          inputTokens,
-          outputTokens,
-          reasoningTokens,
-          cachedTokens,
-          totalTokens,
-          settledAt
-        }
-      })) satisfies ChessTurnAttemptSettledRT;
-
-      const savedRounds = await pr.chessTurnRound.createManyAndReturn({
-        data: rounds.map(r => ({ ...r, attemptId })),
-        select: { id: true, round: true }
+      const savedRounds = await pr.chessTurnRound.createMany({
+        data: rounds.map(r => ({ ...r, turnId }))
       });
-      const roundIds = new Map(savedRounds.map(r => [r.round, r.id]));
-      const blockRows = Array.of<ChessTurnBlockCreateManyInput>();
-      for (const { round, ...block } of blocks) {
-        const roundId = roundIds.get(round);
-        if (typeof roundId === "undefined")
-          throw new Error(
-            `[settleChessTurnAttempt]: block ${block.ordinal} names round ${round}, which attempt ${attemptId} has no row for`
-          );
-        blockRows.push({ ...block, attemptId, roundId });
-      }
-      const savedBlocks = await pr.chessTurnBlock.createManyAndReturn({
-        data: blockRows,
-        select: { id: true, type: true, callId: true }
+      const savedBlocks = await pr.chessTurnBlock.createMany({
+        data: blocks.map(b => ({ ...b, turnId }))
       });
 
-      for (const submission of submissions) {
-        await pr.chessToolUse.create({
+      // a use always has a block, so the two are written together
+      const toolBlocks = Array.of<ChessToolBlockRT>();
+      for (const {
+        ordinal,
+        round,
+        startedAt,
+        endedAt,
+        name,
+        toolCallId,
+        caller,
+        callerToolCallId,
+        containerId,
+        input,
+        output,
+        status,
+        errorCode,
+        errorMessage,
+        durationMs,
+        tool
+      } of toolUses) {
+        const opened = startedAt ?? undefined;
+        const closed = endedAt ?? settledAt;
+        const block = (await pr.chessTurnBlock.create({
           data: {
-            attemptId,
-            side: "INPUT",
-            toolCallId: submission.toolCallId,
-            name: submission.name,
-            caller: submission.caller,
-            callerToolCallId: submission.callerToolCallId,
-            containerId: submission.containerId,
-            status: submission.status,
-            payload: submission.input,
-            errorMessage: submission.errorMessage,
-            tool: {
-              create: {
-                type: "SUBMIT_ACTION",
-                turnId,
-                elapsedMs: submission.elapsedMs,
-                move: submission.move
-              }
+            turnId,
+            ordinal,
+            round,
+            type: "TOOL_USE",
+            content: "",
+            durationMs:
+              typeof opened === "undefined"
+                ? durationMs
+                : Math.max(0, closed.getTime() - opened.getTime()),
+            startedAt: opened,
+            endedAt: closed,
+            toolUses: {
+              create: [
+                {
+                  ordinal: 0,
+                  side: "INPUT",
+                  toolCallId,
+                  name,
+                  caller,
+                  callerToolCallId,
+                  containerId,
+                  status,
+                  payload: input,
+                  errorCode,
+                  errorMessage,
+                  durationMs,
+                  tool:
+                    typeof tool === "undefined"
+                      ? undefined
+                      : { create: { ...tool, turnId } }
+                },
+                {
+                  ordinal: 1,
+                  side: "OUTPUT",
+                  toolCallId,
+                  name,
+                  caller,
+                  callerToolCallId,
+                  containerId,
+                  status,
+                  payload: output,
+                  errorCode,
+                  errorMessage,
+                  durationMs
+                }
+              ]
             }
-          }
-        });
-        await pr.chessToolUse.create({
-          data: {
-            attemptId,
-            side: "OUTPUT",
-            toolCallId: submission.toolCallId,
-            name: submission.name,
-            caller: submission.caller,
-            callerToolCallId: submission.callerToolCallId,
-            containerId: submission.containerId,
-            status: submission.status,
-            payload: submission.output,
-            errorMessage: submission.errorMessage
-          }
-        });
+          },
+          include: this.chessToolBlockInclude
+        })) satisfies ChessToolBlockRT;
+        toolBlocks.push(block);
       }
 
-      // a tool use is written when its call happens, before its block exists
-      for (const block of savedBlocks) {
-        if (block.callId === null) continue;
-        else if (block.type === "FUNCTION_CALLED")
-          await pr.chessToolUse.updateMany({
-            where: {
-              attemptId,
-              toolCallId: block.callId,
-              side: "INPUT",
-              turnBlockId: null
-            },
-            data: { turnBlockId: block.id }
-          });
-        else if (block.type === "FUNCTION_OUTPUT")
-          await pr.chessToolUse.updateMany({
-            where: {
-              attemptId,
-              toolCallId: block.callId,
-              side: "OUTPUT",
-              turnBlockId: null
-            },
-            data: { turnBlockId: block.id }
-          });
-      }
-
+      // written before the match is read back, so its players carry the clock
+      if (typeof clock !== "undefined")
+        await pr.chessMatchPlayer.update({
+          where: { id: clock.playerId },
+          data: { clockMs: clock.clockMs }
+        });
       const turn =
         typeof move === "undefined" && typeof finish === "undefined"
           ? undefined
@@ -647,12 +747,19 @@ export class PrismaChessService extends PrismaConvoListService {
                 fenAfter: move?.fenAfter,
                 elapsedMs: move?.elapsedMs,
                 activeMs: move?.activeMs,
+                clockMs: clock?.clockMs,
                 settledAt
               }
             })) satisfies ChessTurnRT);
       const match =
         typeof move === "undefined" && typeof finish === "undefined"
-          ? undefined
+          ? typeof clock === "undefined"
+            ? undefined
+            : // a failed try on a clock: the match as it stands, with the clock just written
+              ((await pr.chessMatch.findUniqueOrThrow({
+                where: { id: matchId },
+                include: this.chessMatchInclude
+              })) satisfies StartChessMatchRT)
           : ((await pr.chessMatch.update({
               where: { id: matchId },
               data: {
@@ -668,11 +775,11 @@ export class PrismaChessService extends PrismaConvoListService {
             })) satisfies StartChessMatchRT);
 
       return {
-        attempt,
         turn,
         match,
-        rounds: savedRounds.length,
-        blocks: savedBlocks.length
+        toolBlocks,
+        rounds: savedRounds.count,
+        blocks: savedBlocks.count + toolUses.length
       } as const;
     });
   }
@@ -711,6 +818,19 @@ export class PrismaChessService extends PrismaConvoListService {
   ) {
     return this.chessAnalysisBigIntToNum(
       await this.prismaClient.chessPositionAnalysis.create({ data: params })
+    );
+  }
+
+  /** a row written when its search reached depth 12, written over when the search ends */
+  public async updateChessPositionAnalysis(
+    id: string,
+    params: ChessPositionAnalysisFields
+  ) {
+    return this.chessAnalysisBigIntToNum(
+      await this.prismaClient.chessPositionAnalysis.update({
+        where: { id },
+        data: params
+      })
     );
   }
 }

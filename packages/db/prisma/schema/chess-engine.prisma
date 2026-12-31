@@ -22,7 +22,6 @@ model ChessEngineConfig {
   moveTimeMs    Float?
   createdAt     DateTime                @default(now())
   players       ChessMatchPlayer[]      @relation("ChessPlayerEngineConfig")
-  searches      ChessEngineSearch[]     @relation("ChessSearchEngineConfig")
   analyses      ChessPositionAnalysis[] @relation("ChessAnalysisEngineConfig")
 
   @@index([engine, engineVersion])
