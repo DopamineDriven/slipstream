@@ -167,7 +167,21 @@ export class AnthropicChatService extends AnthropicVectorStoreWorkup {
       }
     }
 
-    return blocks;
+    // a server tool's result that arrived after a client tool call goes before it: the API reads a call
+    // followed by a server result as unanswered, though its tool_result is in the next message
+    const firstCall = blocks.findIndex(b => b.type === "tool_use");
+    if (firstCall === -1) return blocks;
+    const late = blocks.filter(
+      (b, i) => i > firstCall && b.type === "code_execution_tool_result"
+    );
+    if (late.length === 0) return blocks;
+    return [
+      ...blocks.slice(0, firstCall),
+      ...late,
+      ...blocks
+        .slice(firstCall)
+        .filter(b => b.type !== "code_execution_tool_result")
+    ];
   }
 
   public async handleAnthropicAiChatRequest({

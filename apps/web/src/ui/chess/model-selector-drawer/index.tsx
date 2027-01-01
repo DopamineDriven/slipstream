@@ -175,6 +175,55 @@ export function ChessModelSelectorDrawer({
                                 </Button>
                               );
                             })
+                        ) : provider === "gemini" ? (
+                          // the board seats gen 3 and gen 4 chat models only
+                          getDisplayNamesForProvider(provider)
+                            .filter(model => {
+                              const id = displayNameToModelId[provider][model];
+                              return (
+                                imgCtx.filterForGeminiGen4Models(id) ||
+                                imgCtx.filterForGeminiGen3Models(id)
+                              );
+                            })
+                            .map(model => {
+                              const modelId =
+                                displayNameToModelId[provider][model];
+                              const isSelected =
+                                value?.provider === provider &&
+                                value.model === modelId;
+                              return (
+                                <Button
+                                  key={modelId}
+                                  type="button"
+                                  variant={isSelected ? "default" : "outline"}
+                                  className={cn(
+                                    cxStyles.default,
+                                    isSelected
+                                      ? cxStyles.isSelected
+                                      : cxStyles.isNotSelected
+                                  )}
+                                  onClick={() => {
+                                    if (
+                                      typeof side === "undefined" ||
+                                      typeof value === "undefined"
+                                    )
+                                      return;
+                                    onSelect(side, {
+                                      ...value,
+                                      provider,
+                                      model: modelId
+                                    });
+                                    setDraftProvider(undefined);
+                                    onClose();
+                                  }}>
+                                  <ModelUI
+                                    model={model}
+                                    provider={provider}
+                                    isSelected={isSelected}
+                                  />
+                                </Button>
+                              );
+                            })
                         ) : (
                           getDisplayNamesForProvider(provider).map(model => {
                             const modelId =

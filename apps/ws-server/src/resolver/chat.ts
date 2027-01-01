@@ -350,7 +350,7 @@ export class ResolverChatService extends ResolverTTSService {
       switch (provider) {
         case "gemini": {
           const svc = this.providers.getRequiredInstance("gemini");
-          await svc.routeGemini({ ...commonProps, userData });
+          await svc.routeGemini("CHAT", { ...commonProps, userData });
           break;
         }
         case "mistral": {

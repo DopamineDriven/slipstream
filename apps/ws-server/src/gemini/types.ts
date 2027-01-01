@@ -1,3 +1,4 @@
+import type { ChessTurnParams } from "@/chess-engine/types.ts";
 import type { ProviderChatRequestEntity, UserData } from "@/types/index.ts";
 import type { File as GeminiFile, Interactions } from "@google/genai";
 import type { $Enums } from "@slipstream/db/node/generated/client";
@@ -291,3 +292,40 @@ export type ModelOutputVideo = ContentOutputMapped<"video">;
 export type ModelOutputImage = DX<ContentOutputMapped<"image">>;
 
 export type ModelOutputAudio = ContentOutputMapped<"audio">;
+
+/** one step of a reply as it streams: the provider's step, filled by its deltas */
+export interface GeminiChessStreamStep {
+  step: Interactions.Step;
+  /** a thought's summary or the model's output so far */
+  text: string;
+  /** a function call's arguments as the model wrote them, piece by piece */
+  argumentsText: string;
+  startedAt: number;
+  startedOn: Date;
+  closed: boolean;
+}
+
+/** a function call of the request in flight, with the place its block holds */
+export interface GeminiChessFunctionCall {
+  call: InteractionStepMap["function_call"];
+  /** the arguments as the model wrote them; the step holds them parsed */
+  payload: string;
+  ordinal: number;
+  startedOn: Date;
+}
+
+/** a program a seat ran in the provider's sandbox, until its result step comes */
+export interface GeminiChessCodeRun {
+  call: InteractionStepMap["code_execution_call"];
+  ordinal: number;
+  round: number;
+  startedOn: Date;
+  startedAt: number;
+}
+
+export type GeminiRouted<T extends "CHESS" | "CHAT" = "CHESS"> =
+  T extends "CHESS"
+    ? ChessTurnParams<"gemini">
+    : T extends "CHAT"
+      ? ProviderGeminiChatRequestEntity
+      : never;

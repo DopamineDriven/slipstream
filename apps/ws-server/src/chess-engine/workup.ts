@@ -130,7 +130,9 @@ export class ChessEngineWorkupService {
 
   /** the providers a seat can sit on today: the ones with a chess method */
   public hasLane(provider: string) {
-    return provider === "openai" || provider === "anthropic";
+    return (
+      provider === "openai" || provider === "anthropic" || provider === "gemini"
+    );
   }
 
   /** the provider a seated player's turn goes to, with the model narrowed to that provider's */
@@ -144,6 +146,13 @@ export class ChessEngineWorkupService {
       return { provider: "openai", model } as const;
     if (provider === "ANTHROPIC" && this.prisma.isAnthropicModel(model))
       return { provider: "anthropic", model } as const;
+    // gen 3 and gen 4 chat models only
+    if (
+      provider === "GEMINI" &&
+      (this.prisma.filterForGeminiGen4Models(model) ||
+        this.prisma.filterForGeminiGen3Models(model))
+    )
+      return { provider: "gemini", model } as const;
     return undefined;
   }
 
@@ -231,6 +240,17 @@ export class ChessEngineWorkupService {
           return {
             ok: false,
             reason: "generation_only",
+            provider,
+            model
+          } as const;
+        // the board seats gen 3 and gen 4 chat models: not deep research, not gen 2.5
+        if (
+          !this.prisma.filterForGeminiGen4Models(model) &&
+          !this.prisma.filterForGeminiGen3Models(model)
+        )
+          return {
+            ok: false,
+            reason: "not_supported",
             provider,
             model
           } as const;

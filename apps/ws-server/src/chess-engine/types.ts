@@ -137,6 +137,12 @@ export interface SettleTurnParams {
   depth?: number;
 }
 
+/** a turn the engine has settled: what its lane reports to the socket */
+export type ChessSettledTurn = Extract<
+  Awaited<ReturnType<ChessEngineService["settleTurn"]>>,
+  { ok: true }
+>;
+
 export interface StartModelMatchParams {
   matchId: string;
   userId: string;

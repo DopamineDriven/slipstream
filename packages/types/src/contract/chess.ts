@@ -226,6 +226,34 @@ export type ChessTurnRequest = {
   ply: number;
 };
 
+export type ChessServerToClientUnion =
+  | ChessEvaluation
+  | ChessMatchCanceled
+  | ChessMatchError
+  | ChessMatchFinished
+  | ChessMatchInterrupted
+  | ChessMatchPaused
+  | ChessMatchPausePending
+  | ChessMatchRehydrated
+  | ChessMatchResumed
+  | ChessMatchStarted
+  | ChessTurnChunk
+  | ChessTurnReady
+  | ChessTurnResponse;
+
+export type ChessServerToClientRecord<T extends boolean = false> = UTR<
+  ChessServerToClientUnion,
+  "type",
+  T
+>;
+
+export type ChessServerToClientMap<
+  T extends keyof ChessServerToClientRecord,
+  V extends boolean = false
+> = {
+  [P in T]: ChessServerToClientRecord<V>[P];
+}[T];
+
 export type ChessEventUnion =
   | ChessEvaluation
   | ChessMatchCancel

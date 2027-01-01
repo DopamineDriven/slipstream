@@ -123,8 +123,8 @@ catalogs:
   mistral:
     "@mistralai/mistralai": ^4.4.0
   motion:
-    motion: ^15.0.4
-    motion-dom: ^15.0.4
+    motion: ^15.1.0
+    motion-dom: ^15.1.0
     motion-plus: "npm:@motionplus/core@^6.2.0"
     motion-utils: ^15.0.4
   nanoid:
@@ -239,7 +239,7 @@ catalogs:
   swr:
     swr: ^2.5.1
   tanstack:
-    "@tanstack/react-virtual": ^3.15.6
+    "@tanstack/react-virtual": ^3.15.7
   test:
     "@playwright/test": ^1.66.1
   ts:
@@ -254,8 +254,8 @@ catalogs:
   tsx:
     tsx: ^4.23.18
   turbo:
-    eslint-plugin-turbo: ^2.11.18
-    turbo: ^2.11.18
+    eslint-plugin-turbo: ^2.11.19
+    turbo: ^2.11.19
   tw:
     "@tailwindcss/forms": ^0.5.11
     "@tailwindcss/postcss": ^4.3.5

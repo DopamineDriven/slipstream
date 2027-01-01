@@ -221,6 +221,16 @@ export class ResolverChessService extends ResolverCliRecentConvos {
           });
           break;
         }
+        case "gemini": {
+          const svc = this.providers.getRequiredInstance("gemini");
+          await svc.routeGemini("CHESS", {
+            ...turn.params,
+            chess: this.chessEngine,
+            ws,
+            model: turn.lane.model
+          });
+          break;
+        }
         case "openai":
         default: {
           const svc = this.providers.getRequiredInstance("openai");
