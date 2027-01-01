@@ -10,6 +10,7 @@ import type {
 } from "@google/genai";
 import type { Logger } from "pino";
 import { GoogleGenAI, PartMediaResolutionLevel, Type } from "@google/genai";
+import type { ChessEffortOrReasoning } from "@slipstream/types";
 
 export class GeminiBaseService {
   private defaultClient: GoogleGenAI;
@@ -727,6 +728,95 @@ protected isLyria4(m: string) {
         required: [...parameters.required]
       }
     } satisfies FunctionDeclaration;
+  }
+
+  /** a seat's model: a gen 3 or gen 4 chat model, nothing else */
+  protected handleModelChess(m: string | undefined) {
+    if (
+      typeof m !== "undefined" &&
+      (this.prisma.filterForGeminiGen4Models(m) ||
+        this.prisma.filterForGeminiGen3Models(m))
+    )
+      return m;
+    return "gemini-helium" as const;
+  }
+
+  /** the seat's effort as a thinking level. A level the model lacks goes up to the next it has, never down */
+  protected chessEffortGemini(
+    model: string,
+    effortOrReasoning: ChessEffortOrReasoning | undefined
+  ) {
+    // low | medium | high | xhigh (helium adds minimal)
+    if (
+      model === "gemini-helium" ||
+      model === "gemini-4-neon" ||
+      model === "gemini-4-hydrogen"
+    )
+      return effortOrReasoning === "high" ? "high" : "xhigh";
+    // low | medium | high: carbon, argon and every gen 3 model
+    return "high" as const;
+  }
+
+  /** a seat's tools: the board's functions and the provider's code execution. No search, no fetch, nothing that reads the owner's conversations and documents */
+  protected chessToolsGemini(hint: boolean, timed: boolean) {
+    const submit = this.prisma.chessSubmitActionToolOpenAI();
+    const inspect = this.prisma.chessInspectPositionToolOpenAI();
+    const arr = Array.of<Interactions.Tool>();
+    // chess_submit_action
+    arr.push({
+      type: "function",
+      name: submit.name,
+      description: submit.description,
+      parameters: {
+        type: "object",
+        properties: submit.parameters.properties,
+        required: [...submit.parameters.required],
+        additionalProperties: false
+      }
+    });
+    // chess_inspect_position
+    arr.push({
+      type: "function",
+      name: inspect.name,
+      description: inspect.description,
+      parameters: {
+        type: "object",
+        properties: inspect.parameters.properties,
+        required: [...inspect.parameters.required],
+        additionalProperties: false
+      }
+    });
+    if (hint) {
+      // chess_request_hint
+      const request = this.prisma.chessHintToolOpenAI();
+      arr.push({
+        type: "function",
+        name: request.name,
+        description: request.description,
+        parameters: {
+          type: "object",
+          properties: request.parameters.properties,
+          additionalProperties: false
+        }
+      });
+    }
+    if (timed) {
+      // chess_check_clock
+      const clock = this.prisma.chessCheckClockToolOpenAI();
+      arr.push({
+        type: "function",
+        name: clock.name,
+        description: clock.description,
+        parameters: {
+          type: "object",
+          properties: clock.parameters.properties,
+          additionalProperties: false
+        }
+      });
+    }
+    // the provider's sandbox, as an OpenAI seat has its code interpreter and a Claude seat its container
+    arr.push({ type: "code_execution" });
+    return arr;
   }
 
   protected async generateId(target: "seriesId" | "generationGroupId") {

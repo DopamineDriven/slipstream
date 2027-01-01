@@ -1,3 +1,9 @@
+import type { ChessSettledTurn } from "@/chess-engine/types.ts";
+import type { ExtractService } from "@/extract/index.ts";
+import type { LoggerService } from "@/logger/index.ts";
+import type { PrismaFlexi } from "@/prisma/types.ts";
+import type { WebSocket } from "ws";
+import { PrismaConvoListService } from "@/prisma/convo-list.ts";
 import type { PrismaDbService } from "@slipstream/db/factory";
 import type { $Enums } from "@slipstream/db/node/generated/client";
 import type {
@@ -12,16 +18,14 @@ import type {
 import type {
   ChessMatchSingleton,
   ChessPositionAnalysisSingleton,
+  ChessServerToClientMap,
+  ChessServerToClientRecord,
   ChessToolUseSingleton,
   ChessTurnSingleton,
   CTR,
   Rm
 } from "@slipstream/types";
 import type { VideoGenValidation } from "@slipstream/video-gen";
-import type { ExtractService } from "@/extract/index.ts";
-import type { LoggerService } from "@/logger/index.ts";
-import { PrismaConvoListService } from "@/prisma/convo-list.ts";
-import type { PrismaFlexi } from "@/prisma/types.ts";
 
 export type CreateChessPositionAnalysisParams = Rm<
   ChessPositionAnalysisUncheckedCreateInput,
@@ -246,6 +250,146 @@ export class PrismaChessService extends PrismaConvoListService {
     isProd: boolean
   ) {
     super(prisma, extractor, logger, videoGen, isProd);
+  }
+
+  public chessWsEvent<
+    const V extends keyof ChessServerToClientRecord =
+      keyof ChessServerToClientRecord
+  >(type: V, ev: ChessServerToClientMap<V, true>, ws: WebSocket) {
+    ws.send(JSON.stringify({ ...ev, type }));
+  }
+
+  /** S→C: a settled turn's frames, in order: stored tool blocks, the turn, what the match does next, the new position's evaluation */
+  public async chessSettledWsEvents(
+    settled: ChessSettledTurn,
+    {
+      matchId,
+      turnId,
+      ply,
+      color
+    }: {
+      matchId: string;
+      turnId: string;
+      ply: number;
+      color: $Enums.ChessColor;
+    },
+    ws: WebSocket
+  ) {
+    // what was stored at settle and not sent while the turn ran: the submitted action, a program, a call left unrun
+    for (const block of settled.toolBlocks) {
+      this.chessWsEvent(
+        "chess_turn_chunk",
+        {
+          matchId,
+          turnId,
+          ply,
+          color,
+          block: {
+            type: "TOOL_USE",
+            content: "",
+            ordinal: block.ordinal,
+            round: block.round ?? undefined,
+            durationMs: block.durationMs ?? 0,
+            toolUses: this.chessToolUsesToSingleton(block.toolUses)
+          }
+        },
+        ws
+      );
+    }
+    if (settled.record !== null) {
+      this.chessWsEvent(
+        "chess_turn_response",
+        { matchId, turn: settled.record, snapshot: settled.snapshot },
+        ws
+      );
+    }
+
+    if (settled.next === "finished") {
+      if (settled.match.ending === null) return;
+      this.chessWsEvent(
+        "chess_match_finished",
+        {
+          matchId,
+          status: "FINISHED",
+          ending: settled.match.ending,
+          winner: settled.match.winner,
+          pgn: settled.match.pgn ?? "",
+          endedAt: settled.match.endedAt?.getTime() ?? Date.now()
+        },
+        ws
+      );
+    } else if (settled.next === "canceled") {
+      this.chessWsEvent(
+        "chess_match_canceled",
+        {
+          matchId,
+          status: "STOPPED",
+          pgn: settled.match.pgn ?? "",
+          endedAt: settled.match.endedAt?.getTime() ?? Date.now()
+        },
+        ws
+      );
+    } else if (settled.next === "interrupted") {
+      this.chessWsEvent(
+        "chess_match_interrupted",
+        {
+          matchId,
+          turnId,
+          status: "PAUSED",
+          pausedReason: "ERROR",
+          message: settled.message,
+          pausedAt: settled.match.pausedAt?.getTime() ?? Date.now()
+        },
+        ws
+      );
+    } else if (settled.next === "paused") {
+      // USER_DRIVEN: socket open
+      if (settled.match.pausedReason === "USER_DRIVEN") {
+        this.chessWsEvent(
+          "chess_match_paused",
+          {
+            matchId,
+            status: "PAUSED",
+            pausedReason: "USER_DRIVEN",
+            pausedAt: settled.match.pausedAt?.getTime() ?? Date.now()
+          },
+          ws
+        );
+      }
+    } else {
+      // S→C: next turn ready
+      this.chessWsEvent(
+        "chess_turn_ready",
+        {
+          matchId,
+          color: settled.color,
+          ply: settled.ply,
+          clocks: settled.clocks
+        },
+        ws
+      );
+    }
+
+    // S→C: the new position's evaluation, at depth 12 and again when its search ends
+    if (typeof settled.evaluation !== "undefined") {
+      const first = await settled.evaluation.first;
+      if (first.ok) {
+        this.chessWsEvent(
+          "chess_evaluation",
+          { matchId, analysis: first.row },
+          ws
+        );
+      }
+      const last = await settled.evaluation.last;
+      // a search with one result gives the same one twice
+      if (last.ok && last !== first) {
+        this.chessWsEvent(
+          "chess_evaluation",
+          { matchId, analysis: last.row },
+          ws
+        );
+      }
+    }
   }
 
   public get chessMatchInclude() {

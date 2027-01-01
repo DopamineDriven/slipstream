@@ -11,7 +11,8 @@ import type {
 // the providers with a chess lane: the same list as ChessMatchService.hasLane
 export const chessLaneProviders = [
   "openai",
-  "anthropic"
+  "anthropic",
+  "gemini"
 ] as const satisfies readonly Provider[];
 
 export type ChessLaneProvider = (typeof chessLaneProviders)[number];

@@ -23,7 +23,6 @@ import type { ToolCatalogService } from "@/tool-catalog/index.ts";
 import type { Anthropic } from "@anthropic-ai/sdk";
 import { AnthropicChatService } from "@/anthropic/chat.ts";
 import type { EnhancedRedisPubSub } from "@slipstream/redis-service";
-import type { EventTypeMap } from "@slipstream/types";
 
 /**
  * Chess for Anthropic models, beside chat and never inside it: one turn of one seat, from the request for it to
@@ -102,7 +101,10 @@ export class AnthropicChessService extends AnthropicChatService {
       content: turnText
     });
     // round → provider index → the block as it streams. Outside the try: a round cut short is salvaged from it
-    const roundBlocks = new Map<number, Map<number, AnthropicChessStreamBlock>>();
+    const roundBlocks = new Map<
+      number,
+      Map<number, AnthropicChessStreamBlock>
+    >();
     // server_tool_use id → a program waiting for its result. A paused turn's result comes in a later request
     const codeRuns = new Map<string, AnthropicChessCodeRun>();
 
@@ -195,21 +197,23 @@ export class AnthropicChessService extends AnthropicChatService {
               block.type === "thinking"
             ) {
               block.thinking += chunk.delta.thinking;
-              const frame = JSON.stringify({
-                type: "chess_turn_chunk",
-                matchId,
-                turnId,
-                ply,
-                color,
-                block: {
-                  type: "THINKING",
-                  content: block.thinking,
-                  ordinal: nextOrdinal,
-                  round,
-                  durationMs: Math.max(0, performance.now() - began)
-                }
-              } satisfies EventTypeMap["chess_turn_chunk"]);
-              ws.send(frame);
+              this.prisma.chessWsEvent(
+                "chess_turn_chunk",
+                {
+                  matchId,
+                  turnId,
+                  ply,
+                  color,
+                  block: {
+                    type: "THINKING",
+                    content: block.thinking,
+                    ordinal: nextOrdinal,
+                    round,
+                    durationMs: Math.max(0, performance.now() - began)
+                  }
+                },
+                ws
+              );
             } else if (
               chunk.delta.type === "signature_delta" &&
               block.type === "thinking"
@@ -220,21 +224,23 @@ export class AnthropicChessService extends AnthropicChatService {
               block.type === "text"
             ) {
               block.text += chunk.delta.text;
-              const frame = JSON.stringify({
-                type: "chess_turn_chunk",
-                matchId,
-                turnId,
-                ply,
-                color,
-                block: {
-                  type: "TEXT",
-                  content: block.text,
-                  ordinal: nextOrdinal,
-                  round,
-                  durationMs: Math.max(0, performance.now() - began)
-                }
-              } satisfies EventTypeMap["chess_turn_chunk"]);
-              ws.send(frame);
+              this.prisma.chessWsEvent(
+                "chess_turn_chunk",
+                {
+                  matchId,
+                  turnId,
+                  ply,
+                  color,
+                  block: {
+                    type: "TEXT",
+                    content: block.text,
+                    ordinal: nextOrdinal,
+                    round,
+                    durationMs: Math.max(0, performance.now() - began)
+                  }
+                },
+                ws
+              );
             } else if (
               chunk.delta.type === "input_json_delta" &&
               (block.type === "tool_use" || block.type === "server_tool_use")
@@ -273,21 +279,24 @@ export class AnthropicChessService extends AnthropicChatService {
                   startedAt: beganOn,
                   endedAt: new Date(Date.now())
                 });
-                const frame = JSON.stringify({
-                  type: "chess_turn_chunk",
-                  matchId,
-                  turnId,
-                  ply,
-                  color,
-                  block: {
-                    type: "ENCRYPTED_THINKING",
-                    content: "",
-                    ordinal: nextOrdinal - 1,
-                    round,
-                    durationMs
-                  }
-                } satisfies EventTypeMap["chess_turn_chunk"]);
-                ws.send(frame);
+
+                this.prisma.chessWsEvent(
+                  "chess_turn_chunk",
+                  {
+                    matchId,
+                    turnId,
+                    ply,
+                    color,
+                    block: {
+                      type: "ENCRYPTED_THINKING",
+                      content: "",
+                      ordinal: nextOrdinal - 1,
+                      round,
+                      durationMs
+                    }
+                  },
+                  ws
+                );
               }
             } else if (block.type === "redacted_thinking") {
               reply.push(block);
@@ -300,21 +309,23 @@ export class AnthropicChessService extends AnthropicChatService {
                 startedAt: beganOn,
                 endedAt: new Date(Date.now())
               });
-              const frame = JSON.stringify({
-                type: "chess_turn_chunk",
-                matchId,
-                turnId,
-                ply,
-                color,
-                block: {
-                  type: "ENCRYPTED_THINKING",
-                  content: "",
-                  ordinal: nextOrdinal - 1,
-                  round,
-                  durationMs
-                }
-              } satisfies EventTypeMap["chess_turn_chunk"]);
-              ws.send(frame);
+              this.prisma.chessWsEvent(
+                "chess_turn_chunk",
+                {
+                  matchId,
+                  turnId,
+                  ply,
+                  color,
+                  block: {
+                    type: "ENCRYPTED_THINKING",
+                    content: "",
+                    ordinal: nextOrdinal - 1,
+                    round,
+                    durationMs
+                  }
+                },
+                ws
+              );
             } else if (block.type === "text") {
               // an empty text block is not one the provider takes back
               if (block.text.length > 0) {
@@ -391,7 +402,8 @@ export class AnthropicChessService extends AnthropicChatService {
                   containerId: this.chessContainerRegistry.get(turnId),
                   input: run.payload,
                   output: JSON.stringify(block.content),
-                  status: "error_code" in block.content ? "FAILED" : "COMPLETED",
+                  status:
+                    "error_code" in block.content ? "FAILED" : "COMPLETED",
                   errorCode:
                     "error_code" in block.content
                       ? block.content.error_code
@@ -405,10 +417,7 @@ export class AnthropicChessService extends AnthropicChatService {
               typeof chunk.delta.container !== "undefined" &&
               chunk.delta.container !== null
             )
-              this.chessContainerRegistry.set(
-                turnId,
-                chunk.delta.container.id
-              );
+              this.chessContainerRegistry.set(turnId, chunk.delta.container.id);
             if (chunk.delta.stop_reason !== null)
               stopReason = chunk.delta.stop_reason;
             roundOutput = chunk.usage.output_tokens;
@@ -531,22 +540,25 @@ export class AnthropicChessService extends AnthropicChatService {
             tool_use_id: call.id,
             content: ran.output
           });
-          const frame = JSON.stringify({
-            type: "chess_turn_chunk",
-            matchId,
-            turnId,
-            ply,
-            color,
-            block: {
-              type: "TOOL_USE",
-              content: "",
-              ordinal,
-              round,
-              durationMs: Math.max(0, Date.now() - calledOn.getTime()),
-              toolUses: ran.toolUses
-            }
-          } satisfies EventTypeMap["chess_turn_chunk"]);
-          ws.send(frame);
+
+          this.prisma.chessWsEvent(
+            "chess_turn_chunk",
+            {
+              matchId,
+              turnId,
+              ply,
+              color,
+              block: {
+                type: "TOOL_USE",
+                content: "",
+                ordinal,
+                round,
+                durationMs: Math.max(0, Date.now() - calledOn.getTime()),
+                toolUses: ran.toolUses
+              }
+            },
+            ws
+          );
         }
         messages = [
           ...messages,
@@ -653,110 +665,123 @@ export class AnthropicChessService extends AnthropicChatService {
 
     // what was stored at settle and not sent while the turn ran: the submitted action, a call left unrun
     for (const block of settled.toolBlocks) {
-      const frame = JSON.stringify({
-        type: "chess_turn_chunk",
-        matchId,
-        turnId,
-        ply,
-        color,
-        block: {
-          type: "TOOL_USE",
-          content: "",
-          ordinal: block.ordinal,
-          round: block.round ?? undefined,
-          durationMs: block.durationMs ?? 0,
-          toolUses: this.prisma.chessToolUsesToSingleton(block.toolUses)
-        }
-      } satisfies EventTypeMap["chess_turn_chunk"]);
-      ws.send(frame);
+      this.prisma.chessWsEvent(
+        "chess_turn_chunk",
+        {
+          matchId,
+          turnId,
+          ply,
+          color,
+          block: {
+            type: "TOOL_USE",
+            content: "",
+            ordinal: block.ordinal,
+            round: block.round ?? undefined,
+            durationMs: block.durationMs ?? 0,
+            toolUses: this.prisma.chessToolUsesToSingleton(block.toolUses)
+          }
+        },
+        ws
+      );
     }
     if (settled.record !== null) {
-      const frame = JSON.stringify({
-        type: "chess_turn_response",
-        matchId,
-        turn: settled.record,
-        snapshot: settled.snapshot
-      } satisfies EventTypeMap["chess_turn_response"]);
-      ws.send(frame);
+      this.prisma.chessWsEvent(
+        "chess_turn_response",
+        { matchId, turn: settled.record, snapshot: settled.snapshot },
+        ws
+      );
     }
 
     if (settled.next === "finished") {
       if (settled.match.ending === null) return;
-      const frame = JSON.stringify({
-        type: "chess_match_finished",
-        matchId,
-        status: "FINISHED",
-        ending: settled.match.ending,
-        winner: settled.match.winner,
-        pgn: settled.match.pgn ?? "",
-        endedAt: settled.match.endedAt?.getTime() ?? Date.now()
-      } satisfies EventTypeMap["chess_match_finished"]);
-      ws.send(frame);
+      this.prisma.chessWsEvent(
+        "chess_match_finished",
+        {
+          matchId,
+          status: "FINISHED",
+          ending: settled.match.ending,
+          winner: settled.match.winner,
+          pgn: settled.match.pgn ?? "",
+          endedAt: settled.match.endedAt?.getTime() ?? Date.now()
+        },
+        ws
+      );
     } else if (settled.next === "canceled") {
-      const frame = JSON.stringify({
-        type: "chess_match_canceled",
-        matchId,
-        status: "STOPPED",
-        pgn: settled.match.pgn ?? "",
-        endedAt: settled.match.endedAt?.getTime() ?? Date.now()
-      } satisfies EventTypeMap["chess_match_canceled"]);
-      ws.send(frame);
+      this.prisma.chessWsEvent(
+        "chess_match_canceled",
+        {
+          matchId,
+          status: "STOPPED",
+          pgn: settled.match.pgn ?? "",
+          endedAt: settled.match.endedAt?.getTime() ?? Date.now()
+        },
+        ws
+      );
     } else if (settled.next === "interrupted") {
-      ws.send(
-        JSON.stringify({
-          type: "chess_match_interrupted",
+      this.prisma.chessWsEvent(
+        "chess_match_interrupted",
+        {
           matchId,
           turnId,
           status: "PAUSED",
           pausedReason: "ERROR",
           message: settled.message,
           pausedAt: settled.match.pausedAt?.getTime() ?? Date.now()
-        } satisfies EventTypeMap["chess_match_interrupted"])
+        },
+        ws
       );
     } else if (settled.next === "paused") {
       // USER_DRIVEN: socket open
       if (settled.match.pausedReason === "USER_DRIVEN") {
-        const frame = JSON.stringify({
-          type: "chess_match_paused",
-          matchId,
-          status: "PAUSED",
-          pausedReason: "USER_DRIVEN",
-          pausedAt: settled.match.pausedAt?.getTime() ?? Date.now()
-        } satisfies EventTypeMap["chess_match_paused"]);
-        ws.send(frame);
+        this.prisma.chessWsEvent(
+          "chess_match_paused",
+          {
+            matchId,
+            status: "PAUSED",
+            pausedReason: "USER_DRIVEN",
+            pausedAt: settled.match.pausedAt?.getTime() ?? Date.now()
+          },
+          ws
+        );
       }
     } else {
       // S→C: next turn ready
-      const frame = JSON.stringify({
-        type: "chess_turn_ready",
-        matchId,
-        color: settled.color,
-        ply: settled.ply,
-        clocks: settled.clocks
-      } satisfies EventTypeMap["chess_turn_ready"]);
-      ws.send(frame);
+      this.prisma.chessWsEvent(
+        "chess_turn_ready",
+        {
+          matchId,
+          color: settled.color,
+          ply: settled.ply,
+          clocks: settled.clocks
+        },
+        ws
+      );
     }
 
     // S→C: the new position's evaluation, at depth 12 and again when its search ends
     if (typeof settled.evaluation !== "undefined") {
       const first = await settled.evaluation.first;
       if (first.ok) {
-        const frame = JSON.stringify({
-          type: "chess_evaluation",
-          matchId,
-          analysis: first.row
-        } satisfies EventTypeMap["chess_evaluation"]);
-        ws.send(frame);
+        this.prisma.chessWsEvent(
+          "chess_evaluation",
+          {
+            matchId,
+            analysis: first.row
+          },
+          ws
+        );
       }
       const last = await settled.evaluation.last;
       // a search with one result gives the same one twice
       if (last.ok && last !== first) {
-        const frame = JSON.stringify({
-          type: "chess_evaluation",
-          matchId,
-          analysis: last.row
-        } satisfies EventTypeMap["chess_evaluation"]);
-        ws.send(frame);
+        this.prisma.chessWsEvent(
+          "chess_evaluation",
+          {
+            matchId,
+            analysis: last.row
+          },
+          ws
+        );
       }
     }
   }
