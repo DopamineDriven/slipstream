@@ -4,7 +4,12 @@ import { ZaiRoster } from "@/providers/zai.ts";
 export function moonshotaiMixin<TBase extends Constructor>(Base: TBase) {
   return class MoonshotaiRosterMixinClass extends Base {
     public get chatK3MoonshotAI() {
-      return ["kimi-k3.1-pro", "kimi-k3", "kimi-k3-fast"] as const;
+      return [
+        "kimi-k3.2-flash",
+        "kimi-k3.1-pro",
+        "kimi-k3",
+        "kimi-k3-fast"
+      ] as const;
     }
 
     public get chatK2MoonshotAI() {
@@ -21,6 +26,7 @@ export function moonshotaiMixin<TBase extends Constructor>(Base: TBase) {
       return [...this.chatK3MoonshotAI, ...this.chatK2MoonshotAI] as const;
     }
     public MOONSHOTAI_NAME_OVERRIDES = {
+      "kimi-k3.2-flash": "Kimi K3.2 Flash",
       "kimi-k3.1-pro": "Kimi K3.1 Pro",
       "kimi-k3": "Kimi K3",
       "kimi-k3-fast": "Kimi K3 Fast",
@@ -33,6 +39,7 @@ export function moonshotaiMixin<TBase extends Constructor>(Base: TBase) {
 
     public filterForMoonshotAI(id: string) {
       return (
+        id === "kimi-k3.2-flash" ||
         id === "kimi-k2-thinking" ||
         id === "kimi-k2.5" ||
         id === "kimi-k2.6" ||
@@ -52,7 +59,12 @@ export function moonshotaiMixin<TBase extends Constructor>(Base: TBase) {
 }
 export class MoonshotaiRoster extends ZaiRoster {
   public get chatK3MoonshotAI() {
-    return ["kimi-k3.1-pro", "kimi-k3", "kimi-k3-fast"] as const;
+    return [
+      "kimi-k3.2-flash",
+      "kimi-k3.1-pro",
+      "kimi-k3",
+      "kimi-k3-fast"
+    ] as const;
   }
 
   public get chatK2MoonshotAI() {
@@ -69,6 +81,7 @@ export class MoonshotaiRoster extends ZaiRoster {
     return [...this.chatK3MoonshotAI, ...this.chatK2MoonshotAI] as const;
   }
   public MOONSHOTAI_NAME_OVERRIDES = {
+    "kimi-k3.2-flash": "Kimi K3.2 Flash",
     "kimi-k3.1-pro": "Kimi K3.1 Pro",
     "kimi-k3": "Kimi K3",
     "kimi-k3-fast": "Kimi K3 Fast",
@@ -81,6 +94,7 @@ export class MoonshotaiRoster extends ZaiRoster {
 
   public filterForMoonshotAI(id: string) {
     return (
+      id === "kimi-k3.2-flash" ||
       id === "kimi-k2-thinking" ||
       id === "kimi-k2.5" ||
       id === "kimi-k2.6" ||

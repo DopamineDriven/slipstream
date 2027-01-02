@@ -31,7 +31,11 @@ export class AnthropicVectorStoreWorkup extends AnthropicWorkup {
     this.memoryService = memoryService;
     this.toolCatalog = toolCatalog;
   }
-  protected chessToolsAnthropic(hint: boolean, timed: boolean) {
+  protected chessToolsAnthropic(
+    hint: boolean,
+    timed: boolean,
+    allowCodeExecution: boolean
+  ) {
     const submit = this.prisma.chessSubmitActionToolOpenAI();
     const inspect = this.prisma.chessInspectPositionToolOpenAI();
     const request = this.prisma.chessHintToolOpenAI();
@@ -83,8 +87,10 @@ export class AnthropicVectorStoreWorkup extends AnthropicWorkup {
         }
       });
     }
-    // the provider's container, as an OpenAI seat has its code interpreter. The board's tools stay direct calls
-    arr.push(this.codeExecutionTool());
+    if (allowCodeExecution) {
+      // code_execution: the provider's container. The board's tools stay direct calls
+      arr.push(this.codeExecutionTool());
+    }
     return arr satisfies Anthropic.Beta.BetaToolUnion[];
   }
 

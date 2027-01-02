@@ -36,6 +36,42 @@ export function sakanaMixin<TBase extends Constructor>(Base: TBase) {
         return this.SAKANA_NAME_OVERRIDES[id];
       } else throw new Error("error in toSakanaDisplayName");
     }
+    public reasoningKind = {
+      CONFIGURABLE: "CONFIGURABLE",
+      TOGGLE: "TOGGLE",
+      NOT_SUPPORTED: "NOT_SUPPORTED"
+    } as const;
+    public filterForSakanaEffort(s: string | undefined) {
+      return (
+        s === "high" ||
+        s === "xhigh"
+      );
+    }
+    public get sakanaReasoning() {
+      const { CONFIGURABLE, TOGGLE } = this.reasoningKind;
+      const standard = {
+        kind: CONFIGURABLE,
+        supports: ["high", "xhigh"],
+        default: "high"
+      } as const;
+
+      const ultra = {
+        ...standard,
+        default: "xhigh"
+      } as const;
+
+      return {
+        fugu: standard,
+        "fugu-max": standard,
+        "fugu-ultra": ultra,
+        "fugu-cyber": standard,
+        "sakana-namazu": {
+          kind: TOGGLE,
+          supports: [false, true],
+          default: true
+        }
+      } as const;
+    }
   };
 }
 export class SakanaRoster extends MiniMaxRoster {
@@ -71,5 +107,41 @@ export class SakanaRoster extends MiniMaxRoster {
     if (this.filterForSakana(id)) {
       return this.SAKANA_NAME_OVERRIDES[id];
     } else throw new Error("error in toSakanaDisplayName");
+  }
+  public reasoningKind = {
+    CONFIGURABLE: "CONFIGURABLE",
+    TOGGLE: "TOGGLE",
+    NOT_SUPPORTED: "NOT_SUPPORTED"
+  } as const;
+  public filterForSakanaEffort(s: string | undefined) {
+    return (
+      s === "high" ||
+      s === "xhigh"
+    );
+  }
+  public get sakanaReasoning() {
+    const { CONFIGURABLE, TOGGLE } = this.reasoningKind;
+    const standard = {
+      kind: CONFIGURABLE,
+      supports: ["high", "xhigh"],
+      default: "high"
+    } as const;
+
+    const ultra = {
+      ...standard,
+      default: "xhigh"
+    } as const;
+
+    return {
+      fugu: standard,
+      "fugu-max": standard,
+      "fugu-ultra": ultra,
+      "fugu-cyber": standard,
+      "sakana-namazu": {
+        kind: TOGGLE,
+        supports: [false, true],
+        default: true
+      }
+    } as const;
   }
 }

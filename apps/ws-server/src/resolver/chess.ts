@@ -57,7 +57,9 @@ export class ResolverChessService extends ResolverCliRecentConvos {
         blackCapabilities: event.black.capabilities,
         startId: event.startId,
         timeControl: event.timeControl,
-        depth: event.evaluationDepth
+        depth: event.evaluationDepth,
+        allowCodeExecution: event.allowCodeExecution,
+        allowPTC: event.allowPTC
       });
 
       if (!started.ok) {
@@ -224,6 +226,26 @@ export class ResolverChessService extends ResolverCliRecentConvos {
         case "gemini": {
           const svc = this.providers.getRequiredInstance("gemini");
           await svc.routeGemini("CHESS", {
+            ...turn.params,
+            chess: this.chessEngine,
+            ws,
+            model: turn.lane.model
+          });
+          break;
+        }
+        case "grok": {
+          const svc = this.providers.getRequiredInstance("grok");
+          await svc.routeXai("CHESS", {
+            ...turn.params,
+            chess: this.chessEngine,
+            ws,
+            model: turn.lane.model
+          });
+          break;
+        }
+        case "sakana": {
+          const svc = this.providers.getRequiredInstance("sakana");
+          await svc.routeSakana("CHESS", {
             ...turn.params,
             chess: this.chessEngine,
             ws,

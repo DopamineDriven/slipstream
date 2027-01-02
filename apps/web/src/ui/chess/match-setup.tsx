@@ -22,14 +22,17 @@ import {
 import { ChessModelSelectorDrawer } from "@/ui/chess/model-selector-drawer";
 import { useChessPlacement } from "@/ui/chess/placement";
 import { ChessProviderModelSelector } from "@/ui/chess/provider-model-selector";
-import { chessTimeControls } from "@/ui/chess/seat";
+import { chessDefaultEffort, chessTimeControls } from "@/ui/chess/seat";
 import { WhiteKnight } from "@d0paminedriven/icons";
-import { Button, Slider } from "@slipstream/ui";
+import { Button, Label, Slider, Switch } from "@slipstream/ui";
 
 const defaultChessSeat = {
   provider: "openai",
   model: defaultModelIdByProvider.openai,
-  effortOrReasoning: "high",
+  effortOrReasoning: chessDefaultEffort(
+    "openai",
+    defaultModelIdByProvider.openai
+  ),
   capabilities: { hint: false, hintDepth: 12, hintMaxDepth: 20 }
 } as const satisfies ChessSeatDraft;
 
@@ -117,6 +120,8 @@ function ChessMatchSetupForm({
   const [position, setPosition] = useState("");
   const [timeControl, setTimeControl] = useState<ChessTimeControl>("BLITZ_5_0");
   const [evaluationDepth, setEvaluationDepth] = useState(20);
+  const [allowCodeExecution, setAllowCodeExecution] = useState(false);
+  const [allowPTC, setAllowPTC] = useState(false);
 
   return (
     <form
@@ -131,6 +136,9 @@ function ChessMatchSetupForm({
               : Number(position),
           timeControl,
           evaluationDepth,
+          allowCodeExecution,
+          // programs call tools from inside the sandbox: nothing without it
+          allowPTC: allowCodeExecution && allowPTC,
           white: seats.white,
           black: seats.black
         });
@@ -148,6 +156,29 @@ function ChessMatchSetupForm({
         onChange={black => onSeatsChange({ ...seats, black })}
         onOpenDrawer={() => setChoosing("black")}
       />
+      <div className="flex items-center gap-3 px-3">
+        <Label
+          htmlFor="chess-code-execution"
+          className="text-brand-text-muted text-xs">
+          Code execution
+        </Label>
+        <Switch
+          id="chess-code-execution"
+          checked={allowCodeExecution}
+          onCheckedChange={setAllowCodeExecution}
+        />
+        <Label
+          htmlFor="chess-ptc"
+          className="text-brand-text-muted ml-auto text-xs">
+          Programmatic tool calling
+        </Label>
+        <Switch
+          id="chess-ptc"
+          checked={allowCodeExecution && allowPTC}
+          disabled={!allowCodeExecution}
+          onCheckedChange={setAllowPTC}
+        />
+      </div>
       <fieldset className="flex flex-wrap gap-2">
         <legend className="text-brand-text-muted mb-2 text-xs">
           Time control
@@ -206,7 +237,16 @@ function ChessMatchSetupForm({
       <ChessModelSelectorDrawer
         side={choosing}
         seats={seats}
-        onSelect={(side, next) => onSeatsChange({ ...seats, [side]: next })}
+        onSelect={(side, next) =>
+          onSeatsChange({
+            ...seats,
+            // a newly picked model starts at its provider's own default level
+            [side]: {
+              ...next,
+              effortOrReasoning: chessDefaultEffort(next.provider, next.model)
+            }
+          })
+        }
         onClose={() => setChoosing(undefined)}
       />
     </form>

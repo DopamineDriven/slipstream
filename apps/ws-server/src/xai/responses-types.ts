@@ -7,6 +7,7 @@ import type { $Enums } from "@slipstream/db/node/generated/client";
 import type {
   CanonicalToolDefinition,
   GrokModelIdUnion,
+  Include,
   LocalToolName,
   MessageSingleton,
   UTR,
@@ -61,7 +62,7 @@ export type ResponsesRole = "user" | "assistant" | "developer" | "system";
 
 export type ReasoningEffort = "low" | "medium" | "high" | "xhigh";
 
-export type ReasoningEffortGrok4_3 = "none" | Exclude<ReasoningEffort, "xhigh">;
+export type ReasoningEffortGrok4_3 = "none" | ReasoningEffort;
 
 /**
  * `from_date` and `to_date` *must* be in ISO8601 format, e.g., "YYYY-MM-DD" if included
@@ -120,6 +121,81 @@ export type SlatherUserStoreTool = {
       };
     };
     required: ["query"];
+  };
+  strict?: boolean | null;
+};
+
+export type ChessSubmitActionTool = {
+  type: "function";
+  name: "chess_submit_action";
+  description: string;
+  parameters: {
+    type: "object";
+    properties: {
+      move: {
+        type: "string";
+        description: string;
+      };
+    };
+    required: readonly ["move"];
+    additionalProperties: false;
+  };
+  strict?: boolean | null;
+};
+
+export type ChessInspectPositionTool = {
+  type: "function";
+  name: "chess_inspect_position";
+  description: string;
+  parameters: {
+    type: "object";
+    properties: {
+      ply: {
+        type: "integer";
+        minimum: 0;
+        description: string;
+      };
+    };
+    required: readonly ["ply"];
+    additionalProperties: false;
+  };
+  strict?: boolean | null;
+};
+
+export type ChessRequestHintTool = {
+  type: "function";
+  name: "chess_request_hint";
+  description: string;
+  parameters: {
+    type: "object";
+    properties: {
+      depth: {
+        type: "integer";
+        minimum: 1;
+        maximum: 20;
+        description: string;
+      };
+      ply: {
+        type: "integer";
+        minimum: 0;
+        description: string;
+      };
+    };
+    required: readonly [];
+    additionalProperties: false;
+  };
+  strict?: boolean | null;
+};
+
+export type ChessCheckClockTool = {
+  type: "function";
+  name: "chess_check_clock";
+  description: string;
+  parameters: {
+    type: "object";
+    properties: Record<string, never>;
+    required: readonly [];
+    additionalProperties: false;
   };
   strict?: boolean | null;
 };
@@ -218,6 +294,107 @@ export type LocalToolFunctionTool = {
   strict?: boolean | null;
 };
 
+export type ConversationMemoryGetChunkTool = {
+  type: "function";
+  name: "conversation_memory_get_chunk";
+  description: string;
+  parameters: {
+    type: "object";
+    properties: {
+      chunk_id: {
+        type: "string";
+        description: string;
+      };
+      conversation_id: {
+        type: "string";
+        description: string;
+      };
+      ordinal: {
+        type: "number";
+        description: string;
+      };
+      direction: {
+        type: "string";
+        enum: readonly ["previous", "next"];
+        description: string;
+      };
+    };
+    /** The parser accepts either chunk_id or conversation_id with ordinal. */
+    required?:
+  | readonly ["chunk_id"]
+  | readonly ["conversation_id", "ordinal"];
+  };
+  strict?: boolean | null;
+};
+export type ConversationMemorySearchTool = {
+  type: "function";
+  name: "conversation_memory_search";
+  description: string;
+  parameters: {
+    type: "object";
+    properties: {
+      query: {
+        type: "string";
+        description: string;
+      };
+      search_terms: {
+        type: "string";
+        description: string;
+      };
+      scope: {
+        type: "string";
+        enum: readonly ["current_conversation", "all_conversations"];
+        description: string;
+      };
+      conversation_title: {
+        type: "string";
+        description: string;
+      };
+      max_results: {
+        type: "number";
+        description: string;
+      };
+      threshold: {
+        type: "number";
+        description: string;
+      };
+    };
+    required: readonly ["query"];
+  };
+  strict?: boolean | null;
+};
+export type TermOriginTool = {
+  type: "function";
+  name: "term_origin";
+  description: string;
+  parameters: {
+    type: "object";
+    properties: {
+      term: {
+        type: "string";
+        description: string;
+      };
+      case_sensitive: {
+        type: "boolean";
+        default: true;
+        description: string;
+      };
+      whole_word: {
+        type: "boolean";
+        default: true;
+        description: string;
+      };
+      max_results: {
+        type: "integer";
+        enum: readonly [1, 2, 3],
+        default: 1,
+        description: string;
+      };
+    };
+    required: readonly ["term"];
+  };
+  strict?: boolean | null;
+};
 export type ToolUnion =
   | RemoteMCPTool
   | WebSearchTool
@@ -227,7 +404,11 @@ export type ToolUnion =
   | SlatherUserStoreTool
   | ImageGenerationTool
   | MemoryFunctionTool
-  | LocalToolFunctionTool;
+  | LocalToolFunctionTool
+  | ChessSubmitActionTool
+  | ChessInspectPositionTool
+  | ChessRequestHintTool
+  | ChessCheckClockTool;
 
 export type ToolUnionRecord = UTR<ToolUnion, "type">;
 
@@ -303,15 +484,11 @@ export type InputReasoningProps<T extends GrokModelIdUnion = "grok-4.7"> =
     ? undefined
     : {
         /**
-         * grok-4.3 accepts `"none" | "low" | "medium" | "high"`
+         * grok-4.3 accepts `"none" | "low" | "medium" | "high" | "xhigh"`
          *
          * grok-4.20-multiagent, grok-4.5, grok-4.6, and grok-4.7: accept `"low" | "medium" | "high" | "xhigh"`
          */
-        effort?: T extends "grok-4.3"
-          ? ReasoningEffortGrok4_3
-          : T extends "grok-4.5"
-            ? Exclude<ReasoningEffort, "xhigh">
-            : ReasoningEffort;
+        effort?: T extends "grok-4.3" ? ReasoningEffortGrok4_3 : ReasoningEffort;
       };
 
 export type TextFormat = {
@@ -337,14 +514,14 @@ export type ResponsesContentWorkup = {
   logprobs?: boolean | null;
   max_output_tokens?: null | number;
   model: GrokModelIdUnion;
-  include: ["reasoning.encrypted_content"] | null; // "reasoning.encrypted_content"
+  include: ["reasoning.encrypted_content", "code_interpreter_call.outputs"] | ["reasoning.encrypted_content"] | ["code_interpreter_call.outputs"] | null; // "reasoning.encrypted_content"
   /**
    * An alternate way to specify the system prompt. Note that this cannot be used alongside `previous_response_id`, where the system prompt of the previous message will be used.
    */
   instructions?: string | null;
   parallel_tool_calls?: boolean | null;
   previous_response_id?: string | null;
-  reasoning?: InputReasoningProps;
+  reasoning?: InputReasoningProps<GrokReasoningModel>;
   /**
    * defaults to true
    **/
@@ -487,6 +664,11 @@ export type XAIResponsesEvent<
   | xAIResponses.ReasoningSummaryPart.Done
   | xAIResponses.ReasoningSummaryText.Delta
   | xAIResponses.ReasoningSummaryText.Done
+  | xAIResponses.CodeInterpreterCall.InProgress
+  | xAIResponses.CodeInterpreterCallCode.Delta
+  | xAIResponses.CodeInterpreterCallCode.Done
+  | xAIResponses.CodeInterpreterCall.Interpreting
+  | xAIResponses.CodeInterpreterCall.Completed
   | xAIResponses.WebSearchCall.InProgress
   | xAIResponses.WebSearchCall.Searching
   | xAIResponses.WebSearchCall.Completed
@@ -559,7 +741,7 @@ export interface ResponsesApiInputWorkupParams {
   userId: string;
   msgs: MessageSingleton<true>[];
   keyFingerprint: string;
-  include?: readonly ["reasoning.encrypted_content"];
+  include?: readonly ["reasoning.encrypted_content", "code_interpreter_call.outputs"] | readonly ["code_interpreter_call.outputs"] | readonly ["reasoning.encrypted_content"];
   systemPrompt?: string;
   max_output_tokens?: number;
   tool_choice?: ToolChoiceUnion;
@@ -626,3 +808,27 @@ export type FunctionCallOutput<T = string | object> = {
   output: T;
 };
 
+/** the block of a chess turn that is open while a reply streams */
+export interface GrokActiveChessBlock {
+  content: string;
+  startedAt: number;
+  startedOn: Date;
+  type: Include<$Enums.ChessBlockType, "TEXT" | "THINKING">;
+}
+
+/** a function call of the request in flight, with the place its block holds */
+export interface GrokChessFunctionCall {
+  call: FunctionCallContext;
+  ordinal: number;
+  startedOn: Date;
+}
+
+/** a program a seat is running in xAI's sandbox, until its item is done */
+export interface GrokChessCodeRun {
+  /** the source as it has streamed so far */
+  code: string;
+  ordinal: number;
+  round: number;
+  startedOn: Date;
+  startedAt: number;
+}

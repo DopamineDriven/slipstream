@@ -69,14 +69,15 @@ export class GeminiChessService extends GeminiInteractionsSseService {
     turnText,
     hint,
     timed,
+    allowCodeExecution,
     signal
   }: ChessTurnParams<"gemini">) {
     const model = this.handleModelChess(m);
     const gemini = this.getClient(apiKey);
 
-    // a seat has the board's tools and the provider's code execution: no web, none of the function tools that
-    // read the owner's conversations and documents
-    const tools = this.chessToolsGemini(hint, timed);
+    // a seat has the board's tools and, when the match allows it, the provider's code execution: no web, none of
+    // the function tools that read the owner's conversations and documents
+    const tools = this.chessToolsGemini(hint, timed, allowCodeExecution);
 
     const submissions = Array.of<ChessSubmissionCall>();
     const rounds = Array.of<ChessTurnRoundInput>();
@@ -123,7 +124,8 @@ export class GeminiChessService extends GeminiInteractionsSseService {
             generation_config: {
               tool_choice: "auto",
               thinking_summaries: "auto",
-              thinking_level: this.chessEffortGemini(model, effortOrReasoning)
+              // the seat's level as sent
+              thinking_level: effortOrReasoning
             }
           } satisfies Interactions.CreateModelInteractionParamsStreaming,
           { signal }

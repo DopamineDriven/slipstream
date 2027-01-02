@@ -173,7 +173,7 @@ export class GrokResponsesApiLinearService extends GrokImgGenService {
         web_enable_image_understanding: true,
         x_enable_image_understanding: true,
         x_enable_video_understanding: true,
-        include: ["reasoning.encrypted_content"],
+        include: ["reasoning.encrypted_content", "code_interpreter_call.outputs"],
         localToolNames
       });
 

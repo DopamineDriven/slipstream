@@ -419,7 +419,7 @@ export class GrokStreamWorkupService extends GrokUserStoreService {
     x_enable_image_understanding = true,
     x_enable_video_understanding = true,
     parallel_tool_calls = true,
-    include = ["reasoning.encrypted_content"],
+    include = ["reasoning.encrypted_content", "code_interpreter_call.outputs"],
     localToolNames = []
   }: ResponsesApiInputWorkupParams) {
     const systemInstruction = this.prisma.formatSysNote(systemPrompt);
@@ -603,7 +603,7 @@ export class GrokStreamWorkupService extends GrokUserStoreService {
           x_enable_image_understanding,
           x_enable_video_understanding,
           parallel_tool_calls: parallel_tool_calling ?? undefined,
-          include: ["reasoning.encrypted_content"],
+          include: ["reasoning.encrypted_content", "code_interpreter_call.outputs"],
           localToolNames
         });
 
@@ -620,7 +620,7 @@ export class GrokStreamWorkupService extends GrokUserStoreService {
       logprobs,
       max_output_tokens,
       tools,
-      include: ["reasoning.encrypted_content"] as const,
+      include: ["reasoning.encrypted_content", "code_interpreter_call.outputs"] as const,
       tool_choice,
       parallel_tool_calls
     } satisfies ResponsesContentWorkup;

@@ -757,8 +757,12 @@ protected isLyria4(m: string) {
     return "high" as const;
   }
 
-  /** a seat's tools: the board's functions and the provider's code execution. No search, no fetch, nothing that reads the owner's conversations and documents */
-  protected chessToolsGemini(hint: boolean, timed: boolean) {
+  /** a seat's tools: the board's functions and, when the match allows it, the provider's code execution. No search, no fetch, nothing that reads the owner's conversations and documents */
+  protected chessToolsGemini(
+    hint: boolean,
+    timed: boolean,
+    allowCodeExecution: boolean
+  ) {
     const submit = this.prisma.chessSubmitActionToolOpenAI();
     const inspect = this.prisma.chessInspectPositionToolOpenAI();
     const arr = Array.of<Interactions.Tool>();
@@ -814,8 +818,10 @@ protected isLyria4(m: string) {
         }
       });
     }
-    // the provider's sandbox, as an OpenAI seat has its code interpreter and a Claude seat its container
-    arr.push({ type: "code_execution" });
+    if (allowCodeExecution) {
+      // code_execution: the provider's sandbox
+      arr.push({ type: "code_execution" });
+    }
     return arr;
   }
 

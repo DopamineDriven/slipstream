@@ -2,8 +2,9 @@
 
 import { getModelDisplayName, providerMetadata } from "@/lib/models";
 import { cn } from "@/lib/utils";
-import { chessEfforts } from "@/ui/chess/seat";
+import { chessEffortLevels, chessSeatReasoning } from "@/ui/chess/seat";
 import type { ChessSeatDraft, ChessSeatSide } from "@/ui/chess/seat";
+import type { ChessEffortOrReasoning } from "@slipstream/types";
 import {
   Button,
   ChevronDown,
@@ -34,6 +35,15 @@ export function ChessProviderModelSelector({
 }: ChessProviderModelSelectorProps) {
   const currentMeta = providerMetadata[value.provider];
   const { hint, hintDepth, hintMaxDepth } = value.capabilities;
+  const reasoning = chessSeatReasoning(value.provider, value.model);
+  // the levels this model takes, in its table's order
+  const levels = Array.of<ChessEffortOrReasoning>();
+  if (typeof reasoning !== "undefined") {
+    for (const supported of reasoning.supports) {
+      const level = chessEffortLevels.find(l => l === String(supported));
+      if (typeof level !== "undefined") levels.push(level);
+    }
+  }
 
   return (
     <div className={cn("flex min-w-0 flex-col gap-3", className)}>
@@ -59,33 +69,56 @@ export function ChessProviderModelSelector({
       </Button>
 
       <div className="flex items-center gap-3 px-3">
-        <Label
-          htmlFor={`chess-${side}-effort`}
-          className="text-brand-text-muted text-xs">
-          Effort
-        </Label>
-        <Select
-          value={value.effortOrReasoning}
-          onValueChange={picked => {
-            const effortOrReasoning = chessEfforts.find(
-              effort => effort === picked
-            );
-            if (typeof effortOrReasoning === "undefined") return;
-            onChange({ ...value, effortOrReasoning });
-          }}>
-          <SelectTrigger
-            id={`chess-${side}-effort`}
-            className="bg-brand-component border-brand-border w-24">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent className="bg-brand-component border-brand-border">
-            {chessEfforts.map(effort => (
-              <SelectItem key={effort} value={effort}>
-                {effort}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+        {reasoning?.kind === "CONFIGURABLE" && (
+          <>
+            <Label
+              htmlFor={`chess-${side}-effort`}
+              className="text-brand-text-muted text-xs">
+              Effort
+            </Label>
+            <Select
+              value={value.effortOrReasoning}
+              onValueChange={picked => {
+                const effortOrReasoning = levels.find(
+                  level => level === picked
+                );
+                if (typeof effortOrReasoning === "undefined") return;
+                onChange({ ...value, effortOrReasoning });
+              }}>
+              <SelectTrigger
+                id={`chess-${side}-effort`}
+                className="bg-brand-component border-brand-border w-24">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent className="bg-brand-component border-brand-border">
+                {levels.map(level => (
+                  <SelectItem key={level} value={level}>
+                    {level}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </>
+        )}
+        {reasoning?.kind === "TOGGLE" && (
+          <>
+            <Label
+              htmlFor={`chess-${side}-reasoning`}
+              className="text-brand-text-muted text-xs">
+              Reasoning
+            </Label>
+            <Switch
+              id={`chess-${side}-reasoning`}
+              checked={value.effortOrReasoning === "true"}
+              onCheckedChange={next =>
+                onChange({
+                  ...value,
+                  effortOrReasoning: next ? "true" : "false"
+                })
+              }
+            />
+          </>
+        )}
 
         <Label
           htmlFor={`chess-${side}-hints`}

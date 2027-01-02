@@ -156,6 +156,92 @@ export function grokMixin<TBase extends Constructor>(Base: TBase) {
         return this.GROK_NAME_OVERRIDES[id];
       } else throw new Error("error in toGrokDisplayName");
     }
+    public reasoningKind = {
+      CONFIGURABLE: "CONFIGURABLE",
+      TOGGLE: "TOGGLE",
+      NOT_SUPPORTED: "NOT_SUPPORTED"
+    } as const;
+
+    public filterForGrokEffort(s: string | undefined) {
+      return (
+        s === "none" ||
+        s === "low" ||
+        s === "medium" ||
+        s === "high" ||
+        s === "xhigh"
+      );
+    }
+    public get xaiReasoning() {
+      const { CONFIGURABLE, NOT_SUPPORTED } = this.reasoningKind;
+
+      return {
+        "grok-4.7": {
+          kind: CONFIGURABLE,
+          supports: ["low", "medium", "high", "xhigh"],
+          default: "high"
+        },
+        "grok-4.6": {
+          kind: CONFIGURABLE,
+          supports: ["low", "medium", "high", "xhigh"],
+          default: "high"
+        },
+        "grok-4.5": {
+          kind: CONFIGURABLE,
+          supports: ["low", "medium", "high", "xhigh"],
+          default: "high"
+        },
+        "grok-4.3": {
+          kind: CONFIGURABLE,
+          supports: ["none", "low", "medium", "high", "xhigh"],
+          default: "low"
+        },
+        "grok-4.20-multi-agent-0309": {
+          kind: CONFIGURABLE,
+          supports: ["low", "medium", "high", "xhigh"],
+          default: "low"
+        },
+        "grok-4.20-0309-reasoning": {
+          kind: NOT_SUPPORTED,
+          supports: [],
+          default: undefined
+        },
+        "grok-4.20-0309-non-reasoning": {
+          kind: NOT_SUPPORTED,
+          supports: [],
+          default: undefined
+        },
+        "grok-build-0.1": {
+          kind: NOT_SUPPORTED,
+          supports: [],
+          default: undefined
+        },
+        "grok-imagine-image-2.0": {
+          kind: NOT_SUPPORTED,
+          supports: [],
+          default: undefined
+        },
+        "grok-imagine-image": {
+          kind: NOT_SUPPORTED,
+          supports: [],
+          default: undefined
+        },
+        "grok-imagine-video-1.5": {
+          kind: NOT_SUPPORTED,
+          supports: [],
+          default: undefined
+        },
+        "grok-imagine-video-1.5-lite": {
+          kind: NOT_SUPPORTED,
+          supports: [],
+          default: undefined
+        },
+        "grok-imagine-video": {
+          kind: NOT_SUPPORTED,
+          supports: [],
+          default: undefined
+        }
+      } as const;
+    }
   };
 }
 
@@ -308,5 +394,92 @@ export class GrokRoster extends GeminiRoster {
 
   public filterForGrokImgGenFacilitatingModel(id: string) {
     return id === "grok-4.7" || id === "grok-4.6";
+  }
+
+  public reasoningKind = {
+    CONFIGURABLE: "CONFIGURABLE",
+    TOGGLE: "TOGGLE",
+    NOT_SUPPORTED: "NOT_SUPPORTED"
+  } as const;
+
+  public filterForGrokEffort(s: string | undefined) {
+    return (
+      s === "none" ||
+      s === "low" ||
+      s === "medium" ||
+      s === "high" ||
+      s === "xhigh"
+    );
+  }
+  public get xaiReasoning() {
+    const { CONFIGURABLE, NOT_SUPPORTED } = this.reasoningKind;
+
+    return {
+      "grok-4.7": {
+        kind: CONFIGURABLE,
+        supports: ["low", "medium", "high", "xhigh"],
+        default: "high"
+      },
+      "grok-4.6": {
+        kind: CONFIGURABLE,
+        supports: ["low", "medium", "high", "xhigh"],
+        default: "high"
+      },
+      "grok-4.5": {
+        kind: CONFIGURABLE,
+        supports: ["low", "medium", "high", "xhigh"],
+        default: "high"
+      },
+      "grok-4.3": {
+        kind: CONFIGURABLE,
+        supports: ["none", "low", "medium", "high", "xhigh"],
+        default: "low"
+      },
+      "grok-4.20-multi-agent-0309": {
+        kind: CONFIGURABLE,
+        supports: ["low", "medium", "high", "xhigh"],
+        default: "low"
+      },
+      "grok-4.20-0309-reasoning": {
+        kind: NOT_SUPPORTED,
+        supports: [],
+        default: undefined
+      },
+      "grok-4.20-0309-non-reasoning": {
+        kind: NOT_SUPPORTED,
+        supports: [],
+        default: undefined
+      },
+      "grok-build-0.1": {
+        kind: NOT_SUPPORTED,
+        supports: [],
+        default: undefined
+      },
+      "grok-imagine-image-2.0": {
+        kind: NOT_SUPPORTED,
+        supports: [],
+        default: undefined
+      },
+      "grok-imagine-image": {
+        kind: NOT_SUPPORTED,
+        supports: [],
+        default: undefined
+      },
+      "grok-imagine-video-1.5": {
+        kind: NOT_SUPPORTED,
+        supports: [],
+        default: undefined
+      },
+      "grok-imagine-video-1.5-lite": {
+        kind: NOT_SUPPORTED,
+        supports: [],
+        default: undefined
+      },
+      "grok-imagine-video": {
+        kind: NOT_SUPPORTED,
+        supports: [],
+        default: undefined
+      }
+    } as const;
   }
 }

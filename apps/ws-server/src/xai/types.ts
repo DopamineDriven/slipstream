@@ -1,3 +1,4 @@
+import type { ChessTurnParams } from "@/chess-engine/types.ts";
 import type {
   ProviderChatRequestEntity,
   S3FinalizePayload
@@ -357,3 +358,10 @@ export interface CreateManyGrokProviderStoreDocsProps {
   totalBytes: bigint;
   data: CreatManyGrokProviderStoreDocSingleton[];
 }
+
+export type GrokRouted<T extends "CHESS" | "CHAT" = "CHESS"> =
+  T extends "CHESS"
+    ? ChessTurnParams<"grok">
+    : T extends "CHAT"
+      ? ProviderChatRequestEntity
+      : never;

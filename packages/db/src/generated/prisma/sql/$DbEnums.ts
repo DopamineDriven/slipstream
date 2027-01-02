@@ -23,7 +23,7 @@ export interface $DbEnums {
   ChessEnding: "CHECKMATE" | "STALEMATE" | "INSUFFICIENT_MATERIAL" | "FIVEFOLD_REPETITION" | "SEVENTY_FIVE_MOVES" | "RESIGNATION" | "TIMEOUT"
   ChessMatchComposition: "MODEL_USER" | "MODEL_MODEL" | "MODEL_ENGINE" | "USER_ENGINE" | "USER_USER"
   ChessTimeControl: "BULLET_1_0" | "BLITZ_3_0" | "BLITZ_5_0" | "RAPID_10_0" | "UNLIMITED"
-  ChessWordingVersion: "v1_0" | "v1_1" | "v1_2" | "v1_3"
+  ChessWordingVersion: "v1_0" | "v1_1" | "v1_2" | "v1_3" | "v1_4"
   ChessAnalysisPurpose: "EVALUATION" | "HINT" | "POST_GAME" | "ENGINE_MOVE"
   ChessToolUseIO: "INPUT" | "OUTPUT"
   ChessToolUseStatus: "IN_PROGRESS" | "COMPLETED" | "FAILED"

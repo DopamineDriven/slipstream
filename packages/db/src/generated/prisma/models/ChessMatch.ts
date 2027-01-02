@@ -54,6 +54,8 @@ export type ChessMatchMinAggregateOutputType = {
   startFen: string | null
   currentFen: string | null
   timeControl: $Enums.ChessTimeControl | null
+  allowCodeExecution: boolean | null
+  allowPTC: boolean | null
   baseMs: number | null
   incrementMs: number | null
   ply: number | null
@@ -82,6 +84,8 @@ export type ChessMatchMaxAggregateOutputType = {
   startFen: string | null
   currentFen: string | null
   timeControl: $Enums.ChessTimeControl | null
+  allowCodeExecution: boolean | null
+  allowPTC: boolean | null
   baseMs: number | null
   incrementMs: number | null
   ply: number | null
@@ -110,6 +114,8 @@ export type ChessMatchCountAggregateOutputType = {
   startFen: number
   currentFen: number
   timeControl: number
+  allowCodeExecution: number
+  allowPTC: number
   baseMs: number
   incrementMs: number
   ply: number
@@ -156,6 +162,8 @@ export type ChessMatchMinAggregateInputType = {
   startFen?: true
   currentFen?: true
   timeControl?: true
+  allowCodeExecution?: true
+  allowPTC?: true
   baseMs?: true
   incrementMs?: true
   ply?: true
@@ -184,6 +192,8 @@ export type ChessMatchMaxAggregateInputType = {
   startFen?: true
   currentFen?: true
   timeControl?: true
+  allowCodeExecution?: true
+  allowPTC?: true
   baseMs?: true
   incrementMs?: true
   ply?: true
@@ -212,6 +222,8 @@ export type ChessMatchCountAggregateInputType = {
   startFen?: true
   currentFen?: true
   timeControl?: true
+  allowCodeExecution?: true
+  allowPTC?: true
   baseMs?: true
   incrementMs?: true
   ply?: true
@@ -327,6 +339,8 @@ export type ChessMatchGroupByOutputType = {
   startFen: string
   currentFen: string
   timeControl: $Enums.ChessTimeControl
+  allowCodeExecution: boolean
+  allowPTC: boolean
   baseMs: number | null
   incrementMs: number | null
   ply: number
@@ -378,6 +392,8 @@ export type ChessMatchWhereInput = {
   startFen?: Prisma.StringFilter<"ChessMatch"> | string
   currentFen?: Prisma.StringFilter<"ChessMatch"> | string
   timeControl?: Prisma.EnumChessTimeControlFilter<"ChessMatch"> | $Enums.ChessTimeControl
+  allowCodeExecution?: Prisma.BoolFilter<"ChessMatch"> | boolean
+  allowPTC?: Prisma.BoolFilter<"ChessMatch"> | boolean
   baseMs?: Prisma.FloatNullableFilter<"ChessMatch"> | number | null
   incrementMs?: Prisma.FloatNullableFilter<"ChessMatch"> | number | null
   ply?: Prisma.IntFilter<"ChessMatch"> | number
@@ -412,6 +428,8 @@ export type ChessMatchOrderByWithRelationInput = {
   startFen?: Prisma.SortOrder
   currentFen?: Prisma.SortOrder
   timeControl?: Prisma.SortOrder
+  allowCodeExecution?: Prisma.SortOrder
+  allowPTC?: Prisma.SortOrder
   baseMs?: Prisma.SortOrderInput | Prisma.SortOrder
   incrementMs?: Prisma.SortOrderInput | Prisma.SortOrder
   ply?: Prisma.SortOrder
@@ -451,6 +469,8 @@ export type ChessMatchWhereUniqueInput = Prisma.AtLeast<{
   startFen?: Prisma.StringFilter<"ChessMatch"> | string
   currentFen?: Prisma.StringFilter<"ChessMatch"> | string
   timeControl?: Prisma.EnumChessTimeControlFilter<"ChessMatch"> | $Enums.ChessTimeControl
+  allowCodeExecution?: Prisma.BoolFilter<"ChessMatch"> | boolean
+  allowPTC?: Prisma.BoolFilter<"ChessMatch"> | boolean
   baseMs?: Prisma.FloatNullableFilter<"ChessMatch"> | number | null
   incrementMs?: Prisma.FloatNullableFilter<"ChessMatch"> | number | null
   ply?: Prisma.IntFilter<"ChessMatch"> | number
@@ -485,6 +505,8 @@ export type ChessMatchOrderByWithAggregationInput = {
   startFen?: Prisma.SortOrder
   currentFen?: Prisma.SortOrder
   timeControl?: Prisma.SortOrder
+  allowCodeExecution?: Prisma.SortOrder
+  allowPTC?: Prisma.SortOrder
   baseMs?: Prisma.SortOrderInput | Prisma.SortOrder
   incrementMs?: Prisma.SortOrderInput | Prisma.SortOrder
   ply?: Prisma.SortOrder
@@ -521,6 +543,8 @@ export type ChessMatchScalarWhereWithAggregatesInput = {
   startFen?: Prisma.StringWithAggregatesFilter<"ChessMatch"> | string
   currentFen?: Prisma.StringWithAggregatesFilter<"ChessMatch"> | string
   timeControl?: Prisma.EnumChessTimeControlWithAggregatesFilter<"ChessMatch"> | $Enums.ChessTimeControl
+  allowCodeExecution?: Prisma.BoolWithAggregatesFilter<"ChessMatch"> | boolean
+  allowPTC?: Prisma.BoolWithAggregatesFilter<"ChessMatch"> | boolean
   baseMs?: Prisma.FloatNullableWithAggregatesFilter<"ChessMatch"> | number | null
   incrementMs?: Prisma.FloatNullableWithAggregatesFilter<"ChessMatch"> | number | null
   ply?: Prisma.IntWithAggregatesFilter<"ChessMatch"> | number
@@ -546,6 +570,8 @@ export type ChessMatchCreateInput = {
   startFen: string
   currentFen: string
   timeControl?: $Enums.ChessTimeControl
+  allowCodeExecution?: boolean
+  allowPTC?: boolean
   baseMs?: number | null
   incrementMs?: number | null
   ply?: number
@@ -580,6 +606,8 @@ export type ChessMatchUncheckedCreateInput = {
   startFen: string
   currentFen: string
   timeControl?: $Enums.ChessTimeControl
+  allowCodeExecution?: boolean
+  allowPTC?: boolean
   baseMs?: number | null
   incrementMs?: number | null
   ply?: number
@@ -608,6 +636,8 @@ export type ChessMatchUpdateInput = {
   startFen?: Prisma.StringFieldUpdateOperationsInput | string
   currentFen?: Prisma.StringFieldUpdateOperationsInput | string
   timeControl?: Prisma.EnumChessTimeControlFieldUpdateOperationsInput | $Enums.ChessTimeControl
+  allowCodeExecution?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowPTC?: Prisma.BoolFieldUpdateOperationsInput | boolean
   baseMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   incrementMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   ply?: Prisma.IntFieldUpdateOperationsInput | number
@@ -642,6 +672,8 @@ export type ChessMatchUncheckedUpdateInput = {
   startFen?: Prisma.StringFieldUpdateOperationsInput | string
   currentFen?: Prisma.StringFieldUpdateOperationsInput | string
   timeControl?: Prisma.EnumChessTimeControlFieldUpdateOperationsInput | $Enums.ChessTimeControl
+  allowCodeExecution?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowPTC?: Prisma.BoolFieldUpdateOperationsInput | boolean
   baseMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   incrementMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   ply?: Prisma.IntFieldUpdateOperationsInput | number
@@ -673,6 +705,8 @@ export type ChessMatchCreateManyInput = {
   startFen: string
   currentFen: string
   timeControl?: $Enums.ChessTimeControl
+  allowCodeExecution?: boolean
+  allowPTC?: boolean
   baseMs?: number | null
   incrementMs?: number | null
   ply?: number
@@ -698,6 +732,8 @@ export type ChessMatchUpdateManyMutationInput = {
   startFen?: Prisma.StringFieldUpdateOperationsInput | string
   currentFen?: Prisma.StringFieldUpdateOperationsInput | string
   timeControl?: Prisma.EnumChessTimeControlFieldUpdateOperationsInput | $Enums.ChessTimeControl
+  allowCodeExecution?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowPTC?: Prisma.BoolFieldUpdateOperationsInput | boolean
   baseMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   incrementMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   ply?: Prisma.IntFieldUpdateOperationsInput | number
@@ -726,6 +762,8 @@ export type ChessMatchUncheckedUpdateManyInput = {
   startFen?: Prisma.StringFieldUpdateOperationsInput | string
   currentFen?: Prisma.StringFieldUpdateOperationsInput | string
   timeControl?: Prisma.EnumChessTimeControlFieldUpdateOperationsInput | $Enums.ChessTimeControl
+  allowCodeExecution?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowPTC?: Prisma.BoolFieldUpdateOperationsInput | boolean
   baseMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   incrementMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   ply?: Prisma.IntFieldUpdateOperationsInput | number
@@ -779,6 +817,8 @@ export type ChessMatchCountOrderByAggregateInput = {
   startFen?: Prisma.SortOrder
   currentFen?: Prisma.SortOrder
   timeControl?: Prisma.SortOrder
+  allowCodeExecution?: Prisma.SortOrder
+  allowPTC?: Prisma.SortOrder
   baseMs?: Prisma.SortOrder
   incrementMs?: Prisma.SortOrder
   ply?: Prisma.SortOrder
@@ -815,6 +855,8 @@ export type ChessMatchMaxOrderByAggregateInput = {
   startFen?: Prisma.SortOrder
   currentFen?: Prisma.SortOrder
   timeControl?: Prisma.SortOrder
+  allowCodeExecution?: Prisma.SortOrder
+  allowPTC?: Prisma.SortOrder
   baseMs?: Prisma.SortOrder
   incrementMs?: Prisma.SortOrder
   ply?: Prisma.SortOrder
@@ -843,6 +885,8 @@ export type ChessMatchMinOrderByAggregateInput = {
   startFen?: Prisma.SortOrder
   currentFen?: Prisma.SortOrder
   timeControl?: Prisma.SortOrder
+  allowCodeExecution?: Prisma.SortOrder
+  allowPTC?: Prisma.SortOrder
   baseMs?: Prisma.SortOrder
   incrementMs?: Prisma.SortOrder
   ply?: Prisma.SortOrder
@@ -1072,6 +1116,8 @@ export type ChessMatchCreateWithoutContextInput = {
   startFen: string
   currentFen: string
   timeControl?: $Enums.ChessTimeControl
+  allowCodeExecution?: boolean
+  allowPTC?: boolean
   baseMs?: number | null
   incrementMs?: number | null
   ply?: number
@@ -1104,6 +1150,8 @@ export type ChessMatchUncheckedCreateWithoutContextInput = {
   startFen: string
   currentFen: string
   timeControl?: $Enums.ChessTimeControl
+  allowCodeExecution?: boolean
+  allowPTC?: boolean
   baseMs?: number | null
   incrementMs?: number | null
   ply?: number
@@ -1164,6 +1212,8 @@ export type ChessMatchScalarWhereInput = {
   startFen?: Prisma.StringFilter<"ChessMatch"> | string
   currentFen?: Prisma.StringFilter<"ChessMatch"> | string
   timeControl?: Prisma.EnumChessTimeControlFilter<"ChessMatch"> | $Enums.ChessTimeControl
+  allowCodeExecution?: Prisma.BoolFilter<"ChessMatch"> | boolean
+  allowPTC?: Prisma.BoolFilter<"ChessMatch"> | boolean
   baseMs?: Prisma.FloatNullableFilter<"ChessMatch"> | number | null
   incrementMs?: Prisma.FloatNullableFilter<"ChessMatch"> | number | null
   ply?: Prisma.IntFilter<"ChessMatch"> | number
@@ -1189,6 +1239,8 @@ export type ChessMatchCreateWithoutPlayersInput = {
   startFen: string
   currentFen: string
   timeControl?: $Enums.ChessTimeControl
+  allowCodeExecution?: boolean
+  allowPTC?: boolean
   baseMs?: number | null
   incrementMs?: number | null
   ply?: number
@@ -1222,6 +1274,8 @@ export type ChessMatchUncheckedCreateWithoutPlayersInput = {
   startFen: string
   currentFen: string
   timeControl?: $Enums.ChessTimeControl
+  allowCodeExecution?: boolean
+  allowPTC?: boolean
   baseMs?: number | null
   incrementMs?: number | null
   ply?: number
@@ -1265,6 +1319,8 @@ export type ChessMatchUpdateWithoutPlayersInput = {
   startFen?: Prisma.StringFieldUpdateOperationsInput | string
   currentFen?: Prisma.StringFieldUpdateOperationsInput | string
   timeControl?: Prisma.EnumChessTimeControlFieldUpdateOperationsInput | $Enums.ChessTimeControl
+  allowCodeExecution?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowPTC?: Prisma.BoolFieldUpdateOperationsInput | boolean
   baseMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   incrementMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   ply?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1298,6 +1354,8 @@ export type ChessMatchUncheckedUpdateWithoutPlayersInput = {
   startFen?: Prisma.StringFieldUpdateOperationsInput | string
   currentFen?: Prisma.StringFieldUpdateOperationsInput | string
   timeControl?: Prisma.EnumChessTimeControlFieldUpdateOperationsInput | $Enums.ChessTimeControl
+  allowCodeExecution?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowPTC?: Prisma.BoolFieldUpdateOperationsInput | boolean
   baseMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   incrementMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   ply?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1325,6 +1383,8 @@ export type ChessMatchCreateWithoutAnalysesInput = {
   startFen: string
   currentFen: string
   timeControl?: $Enums.ChessTimeControl
+  allowCodeExecution?: boolean
+  allowPTC?: boolean
   baseMs?: number | null
   incrementMs?: number | null
   ply?: number
@@ -1358,6 +1418,8 @@ export type ChessMatchUncheckedCreateWithoutAnalysesInput = {
   startFen: string
   currentFen: string
   timeControl?: $Enums.ChessTimeControl
+  allowCodeExecution?: boolean
+  allowPTC?: boolean
   baseMs?: number | null
   incrementMs?: number | null
   ply?: number
@@ -1401,6 +1463,8 @@ export type ChessMatchUpdateWithoutAnalysesInput = {
   startFen?: Prisma.StringFieldUpdateOperationsInput | string
   currentFen?: Prisma.StringFieldUpdateOperationsInput | string
   timeControl?: Prisma.EnumChessTimeControlFieldUpdateOperationsInput | $Enums.ChessTimeControl
+  allowCodeExecution?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowPTC?: Prisma.BoolFieldUpdateOperationsInput | boolean
   baseMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   incrementMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   ply?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1434,6 +1498,8 @@ export type ChessMatchUncheckedUpdateWithoutAnalysesInput = {
   startFen?: Prisma.StringFieldUpdateOperationsInput | string
   currentFen?: Prisma.StringFieldUpdateOperationsInput | string
   timeControl?: Prisma.EnumChessTimeControlFieldUpdateOperationsInput | $Enums.ChessTimeControl
+  allowCodeExecution?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowPTC?: Prisma.BoolFieldUpdateOperationsInput | boolean
   baseMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   incrementMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   ply?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1461,6 +1527,8 @@ export type ChessMatchCreateWithoutTurnsInput = {
   startFen: string
   currentFen: string
   timeControl?: $Enums.ChessTimeControl
+  allowCodeExecution?: boolean
+  allowPTC?: boolean
   baseMs?: number | null
   incrementMs?: number | null
   ply?: number
@@ -1494,6 +1562,8 @@ export type ChessMatchUncheckedCreateWithoutTurnsInput = {
   startFen: string
   currentFen: string
   timeControl?: $Enums.ChessTimeControl
+  allowCodeExecution?: boolean
+  allowPTC?: boolean
   baseMs?: number | null
   incrementMs?: number | null
   ply?: number
@@ -1537,6 +1607,8 @@ export type ChessMatchUpdateWithoutTurnsInput = {
   startFen?: Prisma.StringFieldUpdateOperationsInput | string
   currentFen?: Prisma.StringFieldUpdateOperationsInput | string
   timeControl?: Prisma.EnumChessTimeControlFieldUpdateOperationsInput | $Enums.ChessTimeControl
+  allowCodeExecution?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowPTC?: Prisma.BoolFieldUpdateOperationsInput | boolean
   baseMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   incrementMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   ply?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1570,6 +1642,8 @@ export type ChessMatchUncheckedUpdateWithoutTurnsInput = {
   startFen?: Prisma.StringFieldUpdateOperationsInput | string
   currentFen?: Prisma.StringFieldUpdateOperationsInput | string
   timeControl?: Prisma.EnumChessTimeControlFieldUpdateOperationsInput | $Enums.ChessTimeControl
+  allowCodeExecution?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowPTC?: Prisma.BoolFieldUpdateOperationsInput | boolean
   baseMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   incrementMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   ply?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1597,6 +1671,8 @@ export type ChessMatchCreateWithoutConversationInput = {
   startFen: string
   currentFen: string
   timeControl?: $Enums.ChessTimeControl
+  allowCodeExecution?: boolean
+  allowPTC?: boolean
   baseMs?: number | null
   incrementMs?: number | null
   ply?: number
@@ -1629,6 +1705,8 @@ export type ChessMatchUncheckedCreateWithoutConversationInput = {
   startFen: string
   currentFen: string
   timeControl?: $Enums.ChessTimeControl
+  allowCodeExecution?: boolean
+  allowPTC?: boolean
   baseMs?: number | null
   incrementMs?: number | null
   ply?: number
@@ -1683,6 +1761,8 @@ export type ChessMatchCreateWithoutUserInput = {
   startFen: string
   currentFen: string
   timeControl?: $Enums.ChessTimeControl
+  allowCodeExecution?: boolean
+  allowPTC?: boolean
   baseMs?: number | null
   incrementMs?: number | null
   ply?: number
@@ -1715,6 +1795,8 @@ export type ChessMatchUncheckedCreateWithoutUserInput = {
   startFen: string
   currentFen: string
   timeControl?: $Enums.ChessTimeControl
+  allowCodeExecution?: boolean
+  allowPTC?: boolean
   baseMs?: number | null
   incrementMs?: number | null
   ply?: number
@@ -1771,6 +1853,8 @@ export type ChessMatchCreateManyContextInput = {
   startFen: string
   currentFen: string
   timeControl?: $Enums.ChessTimeControl
+  allowCodeExecution?: boolean
+  allowPTC?: boolean
   baseMs?: number | null
   incrementMs?: number | null
   ply?: number
@@ -1796,6 +1880,8 @@ export type ChessMatchUpdateWithoutContextInput = {
   startFen?: Prisma.StringFieldUpdateOperationsInput | string
   currentFen?: Prisma.StringFieldUpdateOperationsInput | string
   timeControl?: Prisma.EnumChessTimeControlFieldUpdateOperationsInput | $Enums.ChessTimeControl
+  allowCodeExecution?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowPTC?: Prisma.BoolFieldUpdateOperationsInput | boolean
   baseMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   incrementMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   ply?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1828,6 +1914,8 @@ export type ChessMatchUncheckedUpdateWithoutContextInput = {
   startFen?: Prisma.StringFieldUpdateOperationsInput | string
   currentFen?: Prisma.StringFieldUpdateOperationsInput | string
   timeControl?: Prisma.EnumChessTimeControlFieldUpdateOperationsInput | $Enums.ChessTimeControl
+  allowCodeExecution?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowPTC?: Prisma.BoolFieldUpdateOperationsInput | boolean
   baseMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   incrementMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   ply?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1858,6 +1946,8 @@ export type ChessMatchUncheckedUpdateManyWithoutContextInput = {
   startFen?: Prisma.StringFieldUpdateOperationsInput | string
   currentFen?: Prisma.StringFieldUpdateOperationsInput | string
   timeControl?: Prisma.EnumChessTimeControlFieldUpdateOperationsInput | $Enums.ChessTimeControl
+  allowCodeExecution?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowPTC?: Prisma.BoolFieldUpdateOperationsInput | boolean
   baseMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   incrementMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   ply?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1885,6 +1975,8 @@ export type ChessMatchCreateManyConversationInput = {
   startFen: string
   currentFen: string
   timeControl?: $Enums.ChessTimeControl
+  allowCodeExecution?: boolean
+  allowPTC?: boolean
   baseMs?: number | null
   incrementMs?: number | null
   ply?: number
@@ -1910,6 +2002,8 @@ export type ChessMatchUpdateWithoutConversationInput = {
   startFen?: Prisma.StringFieldUpdateOperationsInput | string
   currentFen?: Prisma.StringFieldUpdateOperationsInput | string
   timeControl?: Prisma.EnumChessTimeControlFieldUpdateOperationsInput | $Enums.ChessTimeControl
+  allowCodeExecution?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowPTC?: Prisma.BoolFieldUpdateOperationsInput | boolean
   baseMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   incrementMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   ply?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1942,6 +2036,8 @@ export type ChessMatchUncheckedUpdateWithoutConversationInput = {
   startFen?: Prisma.StringFieldUpdateOperationsInput | string
   currentFen?: Prisma.StringFieldUpdateOperationsInput | string
   timeControl?: Prisma.EnumChessTimeControlFieldUpdateOperationsInput | $Enums.ChessTimeControl
+  allowCodeExecution?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowPTC?: Prisma.BoolFieldUpdateOperationsInput | boolean
   baseMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   incrementMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   ply?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1972,6 +2068,8 @@ export type ChessMatchUncheckedUpdateManyWithoutConversationInput = {
   startFen?: Prisma.StringFieldUpdateOperationsInput | string
   currentFen?: Prisma.StringFieldUpdateOperationsInput | string
   timeControl?: Prisma.EnumChessTimeControlFieldUpdateOperationsInput | $Enums.ChessTimeControl
+  allowCodeExecution?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowPTC?: Prisma.BoolFieldUpdateOperationsInput | boolean
   baseMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   incrementMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   ply?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1999,6 +2097,8 @@ export type ChessMatchCreateManyUserInput = {
   startFen: string
   currentFen: string
   timeControl?: $Enums.ChessTimeControl
+  allowCodeExecution?: boolean
+  allowPTC?: boolean
   baseMs?: number | null
   incrementMs?: number | null
   ply?: number
@@ -2024,6 +2124,8 @@ export type ChessMatchUpdateWithoutUserInput = {
   startFen?: Prisma.StringFieldUpdateOperationsInput | string
   currentFen?: Prisma.StringFieldUpdateOperationsInput | string
   timeControl?: Prisma.EnumChessTimeControlFieldUpdateOperationsInput | $Enums.ChessTimeControl
+  allowCodeExecution?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowPTC?: Prisma.BoolFieldUpdateOperationsInput | boolean
   baseMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   incrementMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   ply?: Prisma.IntFieldUpdateOperationsInput | number
@@ -2056,6 +2158,8 @@ export type ChessMatchUncheckedUpdateWithoutUserInput = {
   startFen?: Prisma.StringFieldUpdateOperationsInput | string
   currentFen?: Prisma.StringFieldUpdateOperationsInput | string
   timeControl?: Prisma.EnumChessTimeControlFieldUpdateOperationsInput | $Enums.ChessTimeControl
+  allowCodeExecution?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowPTC?: Prisma.BoolFieldUpdateOperationsInput | boolean
   baseMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   incrementMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   ply?: Prisma.IntFieldUpdateOperationsInput | number
@@ -2086,6 +2190,8 @@ export type ChessMatchUncheckedUpdateManyWithoutUserInput = {
   startFen?: Prisma.StringFieldUpdateOperationsInput | string
   currentFen?: Prisma.StringFieldUpdateOperationsInput | string
   timeControl?: Prisma.EnumChessTimeControlFieldUpdateOperationsInput | $Enums.ChessTimeControl
+  allowCodeExecution?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowPTC?: Prisma.BoolFieldUpdateOperationsInput | boolean
   baseMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   incrementMs?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   ply?: Prisma.IntFieldUpdateOperationsInput | number
@@ -2163,6 +2269,8 @@ export type ChessMatchSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   startFen?: boolean
   currentFen?: boolean
   timeControl?: boolean
+  allowCodeExecution?: boolean
+  allowPTC?: boolean
   baseMs?: boolean
   incrementMs?: boolean
   ply?: boolean
@@ -2198,6 +2306,8 @@ export type ChessMatchSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   startFen?: boolean
   currentFen?: boolean
   timeControl?: boolean
+  allowCodeExecution?: boolean
+  allowPTC?: boolean
   baseMs?: boolean
   incrementMs?: boolean
   ply?: boolean
@@ -2229,6 +2339,8 @@ export type ChessMatchSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   startFen?: boolean
   currentFen?: boolean
   timeControl?: boolean
+  allowCodeExecution?: boolean
+  allowPTC?: boolean
   baseMs?: boolean
   incrementMs?: boolean
   ply?: boolean
@@ -2260,6 +2372,8 @@ export type ChessMatchSelectScalar = {
   startFen?: boolean
   currentFen?: boolean
   timeControl?: boolean
+  allowCodeExecution?: boolean
+  allowPTC?: boolean
   baseMs?: boolean
   incrementMs?: boolean
   ply?: boolean
@@ -2276,7 +2390,7 @@ export type ChessMatchSelectScalar = {
   updatedAt?: boolean
 }
 
-export type ChessMatchOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "contextId" | "conversationId" | "ordinal" | "status" | "composition" | "startId" | "startFen" | "currentFen" | "timeControl" | "baseMs" | "incrementMs" | "ply" | "ending" | "winner" | "pgn" | "pausedReason" | "pausedAt" | "startedAt" | "endedAt" | "wordingVersion" | "deletedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["chessMatch"]>
+export type ChessMatchOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "contextId" | "conversationId" | "ordinal" | "status" | "composition" | "startId" | "startFen" | "currentFen" | "timeControl" | "allowCodeExecution" | "allowPTC" | "baseMs" | "incrementMs" | "ply" | "ending" | "winner" | "pgn" | "pausedReason" | "pausedAt" | "startedAt" | "endedAt" | "wordingVersion" | "deletedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["chessMatch"]>
 export type ChessMatchInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   context?: boolean | Prisma.ChessMatchContextDefaultArgs<ExtArgs>
@@ -2319,6 +2433,8 @@ export type $ChessMatchPayload<ExtArgs extends runtime.Types.Extensions.Internal
     startFen: string
     currentFen: string
     timeControl: $Enums.ChessTimeControl
+    allowCodeExecution: boolean
+    allowPTC: boolean
     /**
      * Time each side starts with. Null = untimed.
      */
@@ -2785,6 +2901,8 @@ export interface ChessMatchFieldRefs {
   readonly startFen: Prisma.FieldRef<"ChessMatch", 'String'>
   readonly currentFen: Prisma.FieldRef<"ChessMatch", 'String'>
   readonly timeControl: Prisma.FieldRef<"ChessMatch", 'ChessTimeControl'>
+  readonly allowCodeExecution: Prisma.FieldRef<"ChessMatch", 'Boolean'>
+  readonly allowPTC: Prisma.FieldRef<"ChessMatch", 'Boolean'>
   readonly baseMs: Prisma.FieldRef<"ChessMatch", 'Float'>
   readonly incrementMs: Prisma.FieldRef<"ChessMatch", 'Float'>
   readonly ply: Prisma.FieldRef<"ChessMatch", 'Int'>

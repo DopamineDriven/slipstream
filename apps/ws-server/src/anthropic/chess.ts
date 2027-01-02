@@ -73,14 +73,15 @@ export class AnthropicChessService extends AnthropicChatService {
     turnText,
     hint,
     timed,
+    allowCodeExecution,
     signal
   }: ChessTurnParams<"anthropic">) {
     const model = this.handleModelChess(m);
     const client = this.getClient(apiKey);
 
-    // a seat has the board's tools and the provider's code execution: no web, none of the function tools that
-    // read the owner's conversations and documents
-    const tools = this.chessToolsAnthropic(hint, timed);
+    // a seat has the board's tools and, when the match allows it, the provider's code execution: no web, none of
+    // the function tools that read the owner's conversations and documents
+    const tools = this.chessToolsAnthropic(hint, timed, allowCodeExecution);
     const { max_tokens, thinking } = this.handleMaxTokensAndThinking(model);
 
     const submissions = Array.of<ChessSubmissionCall>();
@@ -125,11 +126,21 @@ export class AnthropicChessService extends AnthropicChatService {
             model,
             max_tokens,
             thinking,
-            system: [{ type: "text", text: system }],
+            // tools + system: the same on every turn of a seat. Ignored below the model's cache minimum
+            system: [
+              {
+                type: "text",
+                text: system,
+                cache_control: { type: "ephemeral" }
+              }
+            ],
             messages,
             tools,
             tool_choice: { type: "auto" },
-            output_config: this.chessEffortAnthropic(model, effortOrReasoning),
+            // the seat's level as sent; none = the model's own default
+            output_config: this.prisma.filterForAnthropicEffort(effortOrReasoning)
+              ? { effort: effortOrReasoning }
+              : undefined,
             metadata: { user_id: userId },
             service_tier: "auto",
             container: this.chessContainerRegistry.get(turnId),

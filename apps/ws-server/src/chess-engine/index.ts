@@ -10,20 +10,19 @@ import type {
 import type { LoggerService } from "@/logger/index.ts";
 import type { CreateChessMatchRT } from "@/prisma/chess.ts";
 import type { PrismaService } from "@/prisma/index.ts";
-import { ChessDown } from "@d0paminedriven/chessdown-stocked";
 import type { Engine } from "@d0paminedriven/chessdown-stocked";
+import { ChessDown } from "@d0paminedriven/chessdown-stocked";
 import type { EnhancedRedisPubSub } from "@slipstream/redis-service";
 import { ChessEngineWorkupService } from "./workup.ts";
 
 export class ChessEngineService extends ChessEngineWorkupService {
   constructor(
     logger: LoggerService,
-     prisma: PrismaService,
-      redis: EnhancedRedisPubSub,
-      engine: Engine
+    prisma: PrismaService,
+    redis: EnhancedRedisPubSub,
+    engine: Engine
   ) {
-    super(logger,prisma, redis, engine)
-
+    super(logger, prisma, redis, engine);
   }
 
   public async startModelMatch({
@@ -37,7 +36,9 @@ export class ChessEngineService extends ChessEngineWorkupService {
     wordingVersion = this.currentWording,
     startId,
     timeControl = "UNLIMITED",
-    depth = this.evaluationDepth
+    depth = this.evaluationDepth,
+    allowCodeExecution = false,
+    allowPTC = false
   }: StartModelMatchParams) {
     if (!this.isValidStartId(startId))
       return { ok: false, reason: "invalid_start", startId } as const;
@@ -106,6 +107,9 @@ export class ChessEngineService extends ChessEngineWorkupService {
       timeControl,
       baseMs,
       incrementMs: control === null ? null : control.incrementMs,
+      // written every time: the column's default is for matches older than the setting
+      allowCodeExecution,
+      allowPTC,
       white: {
         type: "MODEL",
         provider: this.prisma.providerToPrismaFormat(whiteSeat.seat.provider),
@@ -320,9 +324,7 @@ export class ChessEngineService extends ChessEngineWorkupService {
       userId,
       game: found.game,
       match,
-      evaluationDepth: this.resolveDepth(
-        first?.depth ?? this.evaluationDepth
-      ),
+      evaluationDepth: this.resolveDepth(first?.depth ?? this.evaluationDepth),
       failures: 0
     };
     this.matchRegistry.set(matchId, live);
@@ -420,12 +422,7 @@ export class ChessEngineService extends ChessEngineWorkupService {
         color: turn.color,
         blockOffset,
         roundOffset,
-        effortOrReasoning:
-          player.effort === "high" ||
-          player.effort === "xhigh" ||
-          player.effort === "max"
-            ? player.effort
-            : undefined,
+        effortOrReasoning: player.effort ?? undefined,
         apiKey,
         system: this.systemText(
           snapshot.live.turn,
@@ -445,6 +442,8 @@ export class ChessEngineService extends ChessEngineWorkupService {
         ),
         hint: player.capabilities?.hint === true,
         timed: typeof clockMs !== "undefined",
+        allowCodeExecution: live.match.allowCodeExecution,
+        allowPTC: live.match.allowPTC,
         // a stop or the clock running out: either ends the provider's call
         signal:
           typeof running.deadline === "undefined"
@@ -692,7 +691,7 @@ export class ChessEngineService extends ChessEngineWorkupService {
       played?.type === "played" ? played.snapshot : game.snapshot();
     const move = played?.type === "played" ? snapshot.live.lastMove : null;
 
-    const { outcome, reason, rejection, ending, winner } =
+    const { outcome, reason, rejection, ending, winner, errorCode, accepted } =
       this.settleOutcomeRejectionReasonEndingWinner(
         submissions,
         resigning,
@@ -747,7 +746,7 @@ export class ChessEngineService extends ChessEngineWorkupService {
               : Math.max(0, running.clockMs - turnElapsedMs) +
                 (move === null ? 0 : (match.incrementMs ?? 0))
           };
-    const accepted = outcome === "MOVE" || outcome === "RESIGN";
+
     const result = JSON.stringify({
       outcome,
       san: move?.san,
@@ -755,13 +754,6 @@ export class ChessEngineService extends ChessEngineWorkupService {
       reason
     });
 
-    // what the board refused is kept on the submit call's own rows
-    const errorCode =
-      outcome === "REJECTED"
-        ? rejection
-        : outcome === "MULTIPLE_ACTIONS" || outcome === "TIMED_OUT"
-          ? outcome
-          : undefined;
     const settled = await this.prisma
       .settleChessTurnProposal({
         turnId,

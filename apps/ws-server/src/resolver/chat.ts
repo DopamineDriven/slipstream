@@ -398,7 +398,7 @@ export class ResolverChatService extends ResolverTTSService {
         }
         case "grok": {
           const svc = this.providers.getRequiredInstance("grok");
-          await svc.routeXai(commonProps);
+          await svc.routeXai("CHAT", commonProps);
           break;
         }
         case "alibaba": {
@@ -413,7 +413,7 @@ export class ResolverChatService extends ResolverTTSService {
         }
         case "sakana": {
           const svc = this.providers.getRequiredInstance("sakana");
-          await svc.routeSakana({ ...commonProps, user_location });
+          await svc.routeSakana("CHAT", { ...commonProps, user_location });
           break;
         }
         case "openai":
