@@ -95,7 +95,7 @@ export class ChessEngineWorkupService {
 
   /** the wording new matches are played under. Bump with the system text, the turn text or a tool description */
   protected get currentWording() {
-    return "v1_3" as const satisfies $Enums.ChessWordingVersion;
+    return "v1_4" as const satisfies $Enums.ChessWordingVersion;
   }
 
   /** each control's figures; UNLIMITED has none */
@@ -1073,6 +1073,8 @@ export class ChessEngineWorkupService {
     const output = JSON.stringify({
       ply: view.ply,
       fen: view.fen,
+      // the same lines a turn's text carries: the grid, then each side's pieces
+      board: this.boardLines(view.fen),
       turn: view.turn,
       check: view.check,
       last_move:
@@ -1548,6 +1550,64 @@ export class ChessEngineWorkupService {
         : "even";
   }
 
+  /** one of the 960 starting positions is standard chess's own: a match from it is not told otherwise */
+  public isStandardStart(startFen: string) {
+    return startFen.startsWith("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR ");
+  }
+
+  /**
+   * the position as a seat reads it: the board from White's side, the same for both seats, then each side's
+   * pieces by square. What is on the board and nothing that follows from it
+   */
+  public boardLines(fen: string) {
+    const files = "abcdefgh";
+    // rank 8 first, as the FEN lists them
+    const rows = Array.of<string[]>();
+    for (const rank of (fen.split(" ")[0] ?? "").split("/")) {
+      const row = Array.of<string>();
+      for (const c of rank) {
+        const empty = Number(c);
+        if (Number.isInteger(empty)) {
+          for (let i = 0; i < empty; i++) row.push(".");
+        } else row.push(c);
+      }
+      rows.push(row);
+    }
+
+    const lines = Array.of<string>(
+      "The board, White at the bottom. Uppercase is White, lowercase is Black, a dot is an empty square:",
+      "    a b c d e f g h"
+    );
+    for (const [i, row] of rows.entries())
+      lines.push(` ${8 - i}  ${row.join(" ")}  ${8 - i}`);
+    lines.push("    a b c d e f g h");
+
+    for (const side of ["White", "Black"] as const) {
+      // king, queens, rooks, bishops, knights; each kind from the a-file across, rank 1 upward
+      const pieces = Array.of<string>();
+      for (const letter of ["K", "Q", "R", "B", "N"] as const) {
+        const onBoard = side === "White" ? letter : letter.toLowerCase();
+        for (let file = 0; file < 8; file++) {
+          for (let row = 7; row >= 0; row--) {
+            if (rows[row]?.[file] === onBoard)
+              pieces.push(`${letter}${files.charAt(file)}${8 - row}`);
+          }
+        }
+      }
+      const pawns = Array.of<string>();
+      const pawn = side === "White" ? "P" : "p";
+      for (let file = 0; file < 8; file++) {
+        for (let row = 7; row >= 0; row--) {
+          if (rows[row]?.[file] === pawn)
+            pawns.push(`${files.charAt(file)}${8 - row}`);
+        }
+      }
+      if (pawns.length > 0) pieces.push(`pawns ${pawns.join(" ")}`);
+      lines.push(`${side}'s pieces: ${pieces.join(", ")}`);
+    }
+    return lines;
+  }
+
   /** Q, N, P: what a side has taken, as a scoresheet writes its pieces */
   protected capturedText(roles: readonly Role[]) {
     if (roles.length === 0) return "nothing";
@@ -1601,23 +1661,65 @@ export class ChessEngineWorkupService {
     } as const;
   }
 
-  public systemText(color: Color, timed: boolean) {
+  public systemText(
+    color: Color,
+    timed: boolean,
+    startFen: string,
+    hint: boolean,
+    allowCodeExecution: boolean
+  ) {
     const side = color === "white" ? "White" : "Black";
-    return (
+    const paragraphs = Array.of<string>();
+    paragraphs.push(
       `You are playing a game of Chess960 (Fischer random chess) as ${side}. ` +
-      "On each turn you are given the position and choose one move.\n\n" +
+        "On each turn you are given the position and choose one move."
+    );
+    if (!this.isStandardStart(startFen)) {
+      paragraphs.push(
+        "This is Chess960, not standard chess. The pieces on the back rank start on different " +
+          "squares, so standard chess openings and the positions you know from them do not apply " +
+          "here. Do not reason from standard opening theory. Read the board you are given on each " +
+          "turn."
+      );
+    }
+    paragraphs.push(
       "End your turn by calling chess_submit_action exactly once, with a move in UCI form taken " +
-      "from the list of legal moves, or with the word resign to resign the game. A reply without " +
-      "that call leaves the board unchanged. A castle is written as the king's square followed by " +
-      "its rook's square." +
-      (timed
-        ? "\n\nThis game is played on a clock. Tick tock: your timer is running from the moment it is your " +
+        "from the list of legal moves, or with the word resign to resign the game. A reply without " +
+        "that call leaves the board unchanged. A castle is written as the king's square followed by " +
+        "its rook's square."
+    );
+    // what the seat has at the board, said plainly. When to use one is the seat's call
+    const tools = Array.of<string>("The board's tools:");
+    tools.push(
+      "- chess_submit_action: ends your turn with a move, or resigns the game."
+    );
+    tools.push(
+      "- chess_inspect_position: shows an earlier position of this game."
+    );
+    if (hint) {
+      tools.push(
+        "- chess_request_hint: asks the chess engine what it would play."
+      );
+    }
+    if (timed) {
+      tools.push("- chess_check_clock: reads both clocks.");
+    }
+    if (!allowCodeExecution) {
+      tools.push(
+        "This match does not allow code execution: you have no sandbox to run programs in."
+      );
+    }
+    paragraphs.push(tools.join("\n"));
+    if (timed) {
+      paragraphs.push(
+        "This game is played on a clock. Tick tock: your timer is running from the moment it is your " +
           "move until your move is accepted. Every second you spend thinking or calling tools comes off " +
           "your time, and a player whose clock reaches zero loses. Time is the scarcest resource you " +
           "have in this game: manage it closely on every move. chess_check_clock reads the clocks at " +
           "any point in your turn."
-        : "")
-    );
+      );
+    }
+    return paragraphs.join("\n\n");
   }
 
   public turnText(context: TurnContextRT, retryReason?: string) {
@@ -1644,8 +1746,15 @@ export class ChessEngineWorkupService {
       typeof context.clock === "undefined"
         ? Array.of<string>()
         : this.clockLines(context.clock);
+    // said again on every turn: seats reason from standard openings otherwise
+    const variant = Array.of<string>();
+    if (!this.isStandardStart(context.startFen))
+      variant.push(
+        "This is Chess960, not standard chess: standard openings do not apply here."
+      );
     const lines = [
       `You are ${side}. Your opponent is ${other}. It is your move.`,
+      ...variant,
       context.lastMove === null
         ? "No move has been played yet."
         : `Your opponent's last move: ${context.lastMove.san} (${context.lastMove.uci})`,
@@ -1654,6 +1763,7 @@ export class ChessEngineWorkupService {
       `Material: ${this.materialText(context.material)}.`,
       `Start position (FEN): ${context.startFen}`,
       `Current position (FEN): ${context.currentFen}`,
+      ...this.boardLines(context.currentFen),
       ...scoresheet,
       `Moves so far (UCI): ${playedUci}`,
       `Times this position has occurred: ${context.repetitions}`,

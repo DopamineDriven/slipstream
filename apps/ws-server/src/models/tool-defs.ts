@@ -559,8 +559,9 @@ export class ModelToolDefsService extends ModelServiceWorkup {
         name: "chess_inspect_position",
         description:
           "Look at an earlier position of this game. Returns the position after the given number " +
-          "of moves: its FEN, the side to move, whether that side is in check, the move that led " +
-          "to it, and the material balance at that point. Nothing on the board is changed.",
+          "of moves: its FEN, the board drawn from White's side with each side's pieces listed, the " +
+          "side to move, whether that side is in check, the move that led to it, and the material " +
+          "balance at that point. Nothing on the board is changed.",
         parameters: {
           type: "object",
           properties: {
@@ -584,8 +585,9 @@ export class ModelToolDefsService extends ModelServiceWorkup {
       name: "chess_inspect_position",
       description:
         "Look at an earlier position of this game. Returns the position after the given number " +
-        "of moves: its FEN, the side to move, whether that side is in check, the move that led " +
-        "to it, and the material balance at that point. Nothing on the board is changed.",
+        "of moves: its FEN, the board drawn from White's side with each side's pieces listed, the " +
+        "side to move, whether that side is in check, the move that led to it, and the material " +
+        "balance at that point. Nothing on the board is changed.",
       strict: false,
       parameters: {
         type: "object",
