@@ -306,6 +306,100 @@ export function openaiMixin<TBase extends Constructor>(Base: TBase) {
         return this.OPENAI_NAME_OVERRIDES[id];
       } else throw new Error("error in toOpenAIDisplayName");
     }
+    public reasoningKind = {
+      CONFIGURABLE: "CONFIGURABLE",
+      TOGGLE: "TOGGLE",
+      NOT_SUPPORTED: "NOT_SUPPORTED"
+    } as const;
+    public filterForOpenAIEffort(s: string | undefined) {
+      return (
+        s === "none" ||
+        s === "minimal" ||
+        s === "low" ||
+        s === "medium" ||
+        s === "high" ||
+        s === "xhigh" ||
+        s === "max"
+      );
+    }
+    public get openAIReasoning() {
+      const { CONFIGURABLE, NOT_SUPPORTED } = this.reasoningKind;
+      const lowToMax = {
+        kind: CONFIGURABLE,
+        supports: ["low", "medium", "high", "xhigh", "max"],
+        default: "medium"
+      } as const;
+
+      const noneToMax = {
+        kind: CONFIGURABLE,
+        supports: ["none", ...lowToMax.supports],
+        default: "medium"
+      } as const;
+
+      const noneToXhigh = {
+        kind: CONFIGURABLE,
+        supports: ["none", "low", "medium", "high", "xhigh"],
+        default: "none"
+      } as const;
+
+      const pro = {
+        kind: CONFIGURABLE,
+        supports: ["medium", "high", "xhigh"],
+        default: "medium"
+      } as const;
+
+      const unsupported = {
+        kind: NOT_SUPPORTED,
+        supports: [],
+        default: undefined
+      } as const;
+
+      return {
+        "gpt-6.3-astra-healthcare": lowToMax,
+        "gpt-6.3-astra": lowToMax,
+        "gpt-6.2-astra": lowToMax,
+        "gpt-6.2-astra-healthcare": lowToMax,
+        "gpt-6.2-sol": lowToMax,
+        "gpt-6.2-sol-healthcare": lowToMax,
+        "gpt-6.1-sol": lowToMax,
+        "gpt-6.1-sol-healthcare": lowToMax,
+        "gpt-6.1-terra": noneToMax,
+        "gpt-6-astra": lowToMax,
+        "gpt-6-astra-healthcare": lowToMax,
+        "gpt-6-sol": noneToMax,
+        "gpt-6-luna": noneToMax,
+        "gpt-5.6-sol": noneToMax,
+        "gpt-5.6-terra": noneToMax,
+        "gpt-5.6-luna": noneToMax,
+        "gpt-5.5": { ...noneToXhigh, default: "medium" },
+        "gpt-5.5-pro": { ...pro, default: "high" },
+        "gpt-5.4": noneToXhigh,
+        "gpt-5.4-pro": pro,
+        "gpt-5.4-mini": noneToXhigh,
+        "gpt-5.4-nano": noneToXhigh,
+        "gpt-5.3-codex": {
+          kind: "CONFIGURABLE",
+          supports: ["low", "medium", "high", "xhigh"],
+          default: "medium"
+        },
+        "gpt-5.2": noneToXhigh,
+        "gpt-5.2-pro": pro,
+        "gpt-5.1": {
+          kind: "CONFIGURABLE",
+          supports: ["none", "low", "medium", "high"],
+          default: "none"
+        },
+        "gpt-4.1": unsupported,
+        "gpt-4.1-mini": unsupported,
+        "gpt-4o": unsupported,
+        "gpt-4o-mini": unsupported,
+        "gpt-image-2.6-sunburst": unsupported,
+        "gpt-image-2.6-flare": unsupported,
+        "gpt-image-2.5-sunburst": unsupported,
+        "gpt-image-2.5-flare": unsupported,
+        "gpt-image-2": unsupported
+      } as const;
+    }
   };
 }
 
@@ -606,5 +700,100 @@ export class OpenAIRoster extends MetaRoster {
       this.filterForOpenAIImgModel(s) ||
       this.filterForOpenAIImgFacilitatingModel(s)
     );
+  }
+  public reasoningKind = {
+    CONFIGURABLE: "CONFIGURABLE",
+    TOGGLE: "TOGGLE",
+    NOT_SUPPORTED: "NOT_SUPPORTED"
+  } as const;
+
+  public filterForOpenAIEffort(s: string | undefined) {
+    return (
+      s === "none" ||
+      s === "minimal" ||
+      s === "low" ||
+      s === "medium" ||
+      s === "high" ||
+      s === "xhigh" ||
+      s === "max"
+    );
+  }
+  public get openAIReasoning() {
+    const { CONFIGURABLE, NOT_SUPPORTED } = this.reasoningKind;
+    const lowToMax = {
+      kind: CONFIGURABLE,
+      supports: ["low", "medium", "high", "xhigh", "max"],
+      default: "medium"
+    } as const;
+
+    const noneToMax = {
+      kind: CONFIGURABLE,
+      supports: ["none", ...lowToMax.supports],
+      default: "medium"
+    } as const;
+
+    const noneToXhigh = {
+      kind: CONFIGURABLE,
+      supports: ["none", "low", "medium", "high", "xhigh"],
+      default: "none"
+    } as const;
+
+    const pro = {
+      kind: CONFIGURABLE,
+      supports: ["medium", "high", "xhigh"],
+      default: "medium"
+    } as const;
+
+    const unsupported = {
+      kind: NOT_SUPPORTED,
+      supports: [],
+      default: undefined
+    } as const;
+
+    return {
+      "gpt-6.3-astra-healthcare": lowToMax,
+      "gpt-6.3-astra": lowToMax,
+      "gpt-6.2-astra": lowToMax,
+      "gpt-6.2-astra-healthcare": lowToMax,
+      "gpt-6.2-sol": lowToMax,
+      "gpt-6.2-sol-healthcare": lowToMax,
+      "gpt-6.1-sol": lowToMax,
+      "gpt-6.1-sol-healthcare": lowToMax,
+      "gpt-6.1-terra": noneToMax,
+      "gpt-6-astra": lowToMax,
+      "gpt-6-astra-healthcare": lowToMax,
+      "gpt-6-sol": noneToMax,
+      "gpt-6-luna": noneToMax,
+      "gpt-5.6-sol": noneToMax,
+      "gpt-5.6-terra": noneToMax,
+      "gpt-5.6-luna": noneToMax,
+      "gpt-5.5": { ...noneToXhigh, default: "medium" },
+      "gpt-5.5-pro": { ...pro, default: "high" },
+      "gpt-5.4": noneToXhigh,
+      "gpt-5.4-pro": pro,
+      "gpt-5.4-mini": noneToXhigh,
+      "gpt-5.4-nano": noneToXhigh,
+      "gpt-5.3-codex": {
+        kind: "CONFIGURABLE",
+        supports: ["low", "medium", "high", "xhigh"],
+        default: "medium"
+      },
+      "gpt-5.2": noneToXhigh,
+      "gpt-5.2-pro": pro,
+      "gpt-5.1": {
+        kind: "CONFIGURABLE",
+        supports: ["none", "low", "medium", "high"],
+        default: "none"
+      },
+      "gpt-4.1": unsupported,
+      "gpt-4.1-mini": unsupported,
+      "gpt-4o": unsupported,
+      "gpt-4o-mini": unsupported,
+      "gpt-image-2.6-sunburst": unsupported,
+      "gpt-image-2.6-flare": unsupported,
+      "gpt-image-2.5-sunburst": unsupported,
+      "gpt-image-2.5-flare": unsupported,
+      "gpt-image-2": unsupported
+    } as const;
   }
 }

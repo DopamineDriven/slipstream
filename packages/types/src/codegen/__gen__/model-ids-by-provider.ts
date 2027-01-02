@@ -64,8 +64,6 @@ export const modelIdsByProvider = {
     "gemini-omni-1.2-flash",
     "gemini-omni-1.1-flash",
     "gemini-omni-flash-preview",
-    "gemini-2.5-pro",
-    "gemini-2.5-flash",
     "gemini-2.5-flash-lite",
     "deep-research-max-preview-04-2026",
     "deep-research-preview-04-2026"
@@ -116,6 +114,8 @@ export const modelIdsByProvider = {
   ],
   vercel: ["v0-1.5-md", "v0-1.0-md"],
   mistral: [
+    "mistral-5-flash",
+    "mistral-5-nano",
     "mistral-large-4",
     "mistral-medium-3",
     "mistral-medium-3.5",
@@ -127,6 +127,7 @@ export const modelIdsByProvider = {
     "command-a-03-2025"
   ],
   moonshotai: [
+    "kimi-k3.2-flash",
     "kimi-k3.1-pro",
     "kimi-k3",
     "kimi-k3-fast",

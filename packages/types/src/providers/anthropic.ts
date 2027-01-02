@@ -118,6 +118,107 @@ export function anthropicMixin<TBase extends Constructor>(Base: TBase) {
         return this.ANTHROPIC_NAME_OVERRIDES[id];
       } else throw new Error("error in toAnthropicDisplayName");
     }
+
+    public reasoningKind = {
+      CONFIGURABLE: "CONFIGURABLE",
+      TOGGLE: "TOGGLE",
+      NOT_SUPPORTED: "NOT_SUPPORTED"
+    } as const;
+    public filterForAnthropicEffort(s: string | undefined) {
+      return (
+        s === "low" ||
+        s === "medium" ||
+        s === "high" ||
+        s === "xhigh" ||
+        s === "max"
+      );
+    }
+    public get anthropicReasoning() {
+      const { CONFIGURABLE, TOGGLE } = this.reasoningKind;
+      return {
+        "claude-opus-5-6": {
+          kind: CONFIGURABLE,
+          supports: ["low", "medium", "high", "xhigh", "max"],
+          default: "medium"
+        },
+        "claude-sonnet-5-6": {
+          kind: CONFIGURABLE,
+          supports: ["low", "medium", "high", "xhigh", "max"],
+          default: "medium"
+        },
+        "claude-fable-5-2": {
+          kind: CONFIGURABLE,
+          supports: ["low", "medium", "high", "xhigh", "max"],
+          default: "high"
+        },
+        "claude-haiku-5-5": {
+          kind: CONFIGURABLE,
+          supports: ["low", "medium", "high", "xhigh", "max"],
+          default: "medium"
+        },
+        "claude-sonnet-5-5": {
+          kind: CONFIGURABLE,
+          supports: ["low", "medium", "high", "xhigh", "max"],
+          default: "high"
+        },
+        "claude-opus-5-5": {
+          kind: CONFIGURABLE,
+          supports: ["low", "medium", "high", "xhigh", "max"],
+          default: "medium"
+        },
+        "claude-fable-5-1": {
+          kind: CONFIGURABLE,
+          supports: ["low", "medium", "high", "xhigh", "max"],
+          default: "high"
+        },
+        "claude-opus-5": {
+          kind: CONFIGURABLE,
+          supports: ["low", "medium", "high", "xhigh", "max"],
+          default: "high"
+        },
+        "claude-sonnet-5": {
+          kind: CONFIGURABLE,
+          supports: ["low", "medium", "high", "xhigh", "max"],
+          default: "high"
+        },
+        "claude-fable-5": {
+          kind: CONFIGURABLE,
+          supports: ["low", "medium", "high", "xhigh", "max"],
+          default: "high"
+        },
+        "claude-opus-4-8": {
+          kind: CONFIGURABLE,
+          supports: ["low", "medium", "high", "xhigh", "max"],
+          default: "high"
+        },
+        "claude-opus-4-7": {
+          kind: CONFIGURABLE,
+          supports: ["low", "medium", "high", "xhigh", "max"],
+          default: "high"
+        },
+        "claude-opus-4-6": {
+          kind: CONFIGURABLE,
+          supports: ["low", "medium", "high", "max"],
+          default: "high"
+        },
+        "claude-sonnet-4-6": {
+          kind: CONFIGURABLE,
+          supports: ["low", "medium", "high", "max"],
+          default: "high"
+        },
+        "claude-opus-4-5-20251101": {
+          kind: CONFIGURABLE,
+          supports: ["low", "medium", "high"],
+          default: "high"
+        },
+        // thinking on or off; no effort levels
+        "claude-haiku-4-5-20251001": {
+          kind: TOGGLE,
+          supports: [false, true],
+          default: false
+        }
+      } as const;
+    }
   };
 }
 
@@ -233,5 +334,105 @@ export class AnthropicRoster extends MoonshotaiRoster {
     if (this.filterForAnthropic(id)) {
       return this.ANTHROPIC_NAME_OVERRIDES[id];
     } else throw new Error("error in toAnthropicDisplayName");
+  }
+  public reasoningKind = {
+    CONFIGURABLE: "CONFIGURABLE",
+    TOGGLE: "TOGGLE",
+    NOT_SUPPORTED: "NOT_SUPPORTED"
+  } as const;
+  public filterForAnthropicEffort(s: string | undefined) {
+    return (
+      s === "low" ||
+      s === "medium" ||
+      s === "high" ||
+      s === "xhigh" ||
+      s === "max"
+    );
+  }
+  public get anthropicReasoning() {
+    const { CONFIGURABLE, TOGGLE } = this.reasoningKind;
+    return {
+      "claude-opus-5-6": {
+        kind: CONFIGURABLE,
+        supports: ["low", "medium", "high", "xhigh", "max"],
+        default: "medium"
+      },
+      "claude-sonnet-5-6": {
+        kind: CONFIGURABLE,
+        supports: ["low", "medium", "high", "xhigh", "max"],
+        default: "medium"
+      },
+      "claude-fable-5-2": {
+        kind: CONFIGURABLE,
+        supports: ["low", "medium", "high", "xhigh", "max"],
+        default: "high"
+      },
+      "claude-haiku-5-5": {
+        kind: CONFIGURABLE,
+        supports: ["low", "medium", "high", "xhigh", "max"],
+        default: "medium"
+      },
+      "claude-sonnet-5-5": {
+        kind: CONFIGURABLE,
+        supports: ["low", "medium", "high", "xhigh", "max"],
+        default: "high"
+      },
+      "claude-opus-5-5": {
+        kind: CONFIGURABLE,
+        supports: ["low", "medium", "high", "xhigh", "max"],
+        default: "medium"
+      },
+      "claude-fable-5-1": {
+        kind: CONFIGURABLE,
+        supports: ["low", "medium", "high", "xhigh", "max"],
+        default: "high"
+      },
+      "claude-opus-5": {
+        kind: CONFIGURABLE,
+        supports: ["low", "medium", "high", "xhigh", "max"],
+        default: "high"
+      },
+      "claude-sonnet-5": {
+        kind: CONFIGURABLE,
+        supports: ["low", "medium", "high", "xhigh", "max"],
+        default: "high"
+      },
+      "claude-fable-5": {
+        kind: CONFIGURABLE,
+        supports: ["low", "medium", "high", "xhigh", "max"],
+        default: "high"
+      },
+      "claude-opus-4-8": {
+        kind: CONFIGURABLE,
+        supports: ["low", "medium", "high", "xhigh", "max"],
+        default: "high"
+      },
+      "claude-opus-4-7": {
+        kind: CONFIGURABLE,
+        supports: ["low", "medium", "high", "xhigh", "max"],
+        default: "high"
+      },
+      "claude-opus-4-6": {
+        kind: CONFIGURABLE,
+        supports: ["low", "medium", "high", "max"],
+        default: "high"
+      },
+      "claude-sonnet-4-6": {
+        kind: CONFIGURABLE,
+        supports: ["low", "medium", "high", "max"],
+        default: "high"
+      },
+      "claude-opus-4-5-20251101": {
+        kind: CONFIGURABLE,
+        supports: ["low", "medium", "high"],
+        default: "high"
+      },
+      // thinking on or off; no effort levels
+      "claude-haiku-4-5-20251001": {
+        kind: TOGGLE,
+        supports: [false, true],
+        default: false
+      }
+    } as const;
   }
 }

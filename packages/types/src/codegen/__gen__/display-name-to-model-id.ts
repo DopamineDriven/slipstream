@@ -64,8 +64,6 @@ export const displayNameToModelId = {
     "Gemini Omni 1.2 Flash": "gemini-omni-1.2-flash",
     "Gemini Omni 1.1 Flash": "gemini-omni-1.1-flash",
     "Gemini Omni Flash Preview": "gemini-omni-flash-preview",
-    "Gemini 2.5 Pro": "gemini-2.5-pro",
-    "Gemini 2.5 Flash": "gemini-2.5-flash",
     "Gemini 2.5 Flash-Lite": "gemini-2.5-flash-lite",
     "Deep Research Max Preview (Apr-21-2026)":
       "deep-research-max-preview-04-2026",
@@ -120,6 +118,8 @@ export const displayNameToModelId = {
     "v0 medium (legacy)": "v0-1.0-md"
   },
   mistral: {
+    "Mistral 5 Flash": "mistral-5-flash",
+    "Mistral 5 Nano": "mistral-5-nano",
     "Mistral Large 4": "mistral-large-4",
     "Mistral Medium 3": "mistral-medium-3",
     "Mistral Medium 3.5": "mistral-medium-3.5",
@@ -131,6 +131,7 @@ export const displayNameToModelId = {
     "Command A": "command-a-03-2025"
   },
   moonshotai: {
+    "Kimi K3.2 Flash": "kimi-k3.2-flash",
     "Kimi K3.1 Pro": "kimi-k3.1-pro",
     "Kimi K3": "kimi-k3",
     "Kimi K3 Fast": "kimi-k3-fast",

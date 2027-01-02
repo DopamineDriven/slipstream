@@ -76,6 +76,46 @@ export class OpenAIResponsesChessService extends OpenAIResponsesChatService {
     );
   }
 
+  /** a seat's tools: the board's functions and, when the match allows them, the provider's code interpreter and programmatic tool calling. No web search, none of the function tools that read the owner's conversations and documents */
+  protected chessToolsOpenAI(
+    model: string,
+    hint: boolean,
+    timed: boolean,
+    allowCodeExecution: boolean,
+    allowPTC: boolean
+  ) {
+    const arr = Array.of<OpenAI.Responses.Tool>();
+    // chess_submit_action
+    arr.push(this.prisma.chessSubmitActionToolOpenAI());
+    // chess_inspect_position
+    arr.push(this.prisma.chessInspectPositionToolOpenAI());
+    if (hint) {
+      // chess_request_hint
+      arr.push(this.prisma.chessHintToolOpenAI());
+    }
+    if (timed) {
+      // chess_check_clock
+      arr.push(this.prisma.chessCheckClockToolOpenAI());
+    }
+    // gpt-5.5 and below get neither tool, as in the chat lane
+    if (allowCodeExecution && !this.lacksProgrammaticToolCalling(model)) {
+      if (allowPTC) {
+        // code_interpreter, which a program may call too
+        arr.push({
+          type: "code_interpreter",
+          container: { type: "auto" },
+          allowed_callers: ["direct", "programmatic"]
+        });
+        // programmatic_tool_calling
+        arr.push({ type: "programmatic_tool_calling" });
+      } else {
+        // code_interpreter
+        arr.push({ type: "code_interpreter", container: { type: "auto" } });
+      }
+    }
+    return arr;
+  }
+
   protected async handleOpenaiChessTurn({
     chess,
     game,
@@ -94,26 +134,18 @@ export class OpenAIResponsesChessService extends OpenAIResponsesChatService {
     turnText,
     hint,
     timed,
+    allowCodeExecution,
+    allowPTC,
     signal
   }: ChessTurnParams<"openai">) {
     const client = this.getClient(apiKey);
-    // a seat keeps the provider's tools for computing. Searching or fetching
-    // the web is off at the board, and so are the function tools that read the
-    // owner's conversations and documents
-    const tools = [
-      ...this.handleTooling(model, false).filter(
-        t => t.type !== "function" && t.type !== "web_search"
-      ),
-      this.prisma.chessSubmitActionToolOpenAI(),
-      this.prisma.chessInspectPositionToolOpenAI(),
-      ...(hint ? [this.prisma.chessHintToolOpenAI()] : []),
-      ...(timed ? [this.prisma.chessCheckClockToolOpenAI()] : [])
-    ] satisfies OpenAI.Responses.Tool[];
-    const effort =
-      typeof effortOrReasoning === "undefined" || effortOrReasoning === "max"
-        ? "xhigh"
-        : effortOrReasoning;
-
+    const tools = this.chessToolsOpenAI(
+      model,
+      hint,
+      timed,
+      allowCodeExecution,
+      allowPTC
+    );
     const submissions = Array.of<ChessSubmissionCall>();
     const rounds = Array.of<ChessTurnRoundInput>();
     const blocks = Array.of<ChessTurnBlockInput>();
@@ -157,7 +189,12 @@ export class OpenAIResponsesChessService extends OpenAIResponsesChatService {
               "code_interpreter_call.outputs"
             ],
             safety_identifier: userId,
-            reasoning: this.openaiReasoning(model, effort, "auto", false),
+            // the seat's level as sent; none = the model's own default
+            reasoning: !this.prisma.isOpenAIReasoningModel(model)
+              ? undefined
+              : this.prisma.filterForOpenAIEffort(effortOrReasoning)
+                ? { effort: effortOrReasoning, summary: "auto" }
+                : { summary: "auto" },
             parallel_tool_calls: true,
             tools
           },

@@ -10,6 +10,64 @@ export namespace xAIResponses {
   export interface Created extends ResponseInitType<"created"> {}
   export interface InProgress extends ResponseInitType<"in_progress"> {}
   export interface Completed extends ResponseInitType<"completed"> {}
+
+  export namespace CodeInterpreterCall {
+    export interface InProgress {
+      type: "response.code_interpreter_call.in_progress";
+      sequence_number: number;
+      output_index: number;
+      /**
+       * starts with "ci_"
+       */
+      item_id: string;
+    }
+    export interface Interpreting {
+      type: "response.code_interpreter_call.interpreting";
+      sequence_number: number;
+      output_index: number;
+      /**
+       * starts with "ci_"
+       */
+      item_id: string;
+    }
+    export interface Completed {
+      type: "response.code_interpreter_call.completed";
+      sequence_number: number;
+      output_index: number;
+      /**
+       * starts with "ci_"
+       */
+      item_id: string;
+    }
+  }
+  export namespace CodeInterpreterCallCode {
+    export interface Delta {
+      type: "response.code_interpreter_call_code.delta";
+      sequence_number: number;
+      output_index: number;
+      /**
+       * starts with "ci_"
+       */
+      item_id: string;
+      /**
+       * Incremental Python source code.
+       */
+      delta: string;
+    }
+    export interface Done {
+      type: "response.code_interpreter_call_code.done";
+      sequence_number: number;
+      output_index: number;
+      /**
+       * starts with "ci_"
+       */
+      item_id: string;
+      /**
+       * Complete Python source code before execution.
+       */
+      code: string;
+    }
+  }
   export namespace ReasoningSummaryText {
     export interface Delta {
       sequence_number: number;
@@ -147,9 +205,7 @@ export namespace xAIResponses {
     }
     export type Arguments = Arguments.Delta | Arguments.Done;
   }
-  export type MCP =
-    | MCP.Arguments
-    | MCP.Call;
+  export type MCP = MCP.Arguments | MCP.Call;
   export namespace ImageGenerationCall {
     export interface InProgress {
       type: "response.image_generation_call.in_progress";
@@ -289,6 +345,15 @@ export namespace xAIResponses {
         id: string;
         role: "assistant";
       }
+
+      export interface CodeInterpreterCall {
+        /** id starts with `ci_` */
+        id: string;
+        type: "code_interpreter_call";
+        status: "in_progress";
+        code: "";
+        outputs: [];
+      }
       export interface FileSearchCall {
         /**
          * id starts with `fs_`
@@ -373,6 +438,7 @@ export namespace xAIResponses {
       type: "response.output_item.added";
       item:
         | Added.Reasoning
+        | Added.CodeInterpreterCall
         | Added.Message
         | Added.FileSearchCall
         | Added.WebSearchCall
@@ -440,6 +506,53 @@ export namespace xAIResponses {
          * stringified object, use `JSON.parse<T>(output)`
          */
         output: T extends "failed" ? null : string;
+      }
+
+      export namespace CodeInterpreterCall {
+        export interface OutputFile {
+          file_name: string;
+          mime_type: string;
+          /** File size in bytes */
+          size: number;
+          /** Absolute path within the execution sandbox */
+          file_path: string;
+          /** Raw file bytes */
+          data: number[];
+        }
+
+        /**
+         * JSON.parse<ProcessLog>(logs) for process-shaped logs.
+         */
+        export interface ProcessLog {
+          stdout: string;
+          stderr: string;
+          exit_code: number;
+          command_timed_out: boolean;
+          output_files: OutputFile[];
+        }
+
+        export interface Logs {
+          type: "logs";
+          /** Stringified ProcessLog in both captured responses */
+          logs: string;
+        }
+
+        export interface Image {
+          type: "image";
+          url: string;
+        }
+
+        export type Output = Logs | Image;
+      }
+      export interface CodeInterpreterCall<
+        T extends "completed" | "failed" = "completed" | "failed"
+      > {
+        /** id starts with `ci_` */
+        id: string;
+        type: "code_interpreter_call";
+        status: T;
+        code: string;
+        outputs: CodeInterpreterCall.Output[];
       }
       export namespace Reasoning {
         export interface SummaryText {
@@ -551,6 +664,7 @@ export namespace xAIResponses {
       type: "response.output_item.done";
       item:
         | Done.MCPCall<T>
+        | Done.CodeInterpreterCall<T>
         | Done.ImageGenerationCall<T>
         | Done.Reasoning
         | Done.Message

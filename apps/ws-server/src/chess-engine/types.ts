@@ -14,7 +14,6 @@ import type {
 import type { WebSocket } from "ws";
 import type { $Enums } from "@slipstream/db/node/generated/client";
 import type {
-  ChessEffortOrReasoning,
   ChessPositionAnalysisSingleton,
   ChessSeat,
   Include,
@@ -156,6 +155,10 @@ export interface StartModelMatchParams {
   /** omitted = UNLIMITED */
   timeControl?: $Enums.ChessTimeControl;
   depth?: number;
+  /** omitted = false */
+  allowCodeExecution?: boolean;
+  /** omitted = false */
+  allowPTC?: boolean;
   signal?: AbortSignal;
 }
 
@@ -192,13 +195,17 @@ export interface ChessTurnParams<P extends Lowercase<$Enums.Provider>> {
   /** where this run numbers its requests from */
   roundOffset: number;
   model: ModelMap[P];
-  effortOrReasoning: ChessEffortOrReasoning | undefined;
+  effortOrReasoning: string | undefined;
   apiKey: string;
   system: string;
   turnText: string;
   hint: boolean;
   /** a match on a clock: the seat is offered chess_check_clock */
   timed: boolean;
+  /** the match lets its seats run code in the provider's sandbox */
+  allowCodeExecution: boolean;
+  /** the match lets that code call tools */
+  allowPTC: boolean;
   signal: AbortSignal;
 }
 
@@ -225,3 +232,20 @@ export type TurnContextRT = {
   /** absent = untimed */
   clock?: ChessTurnClock;
 };
+export type OutcomeUnion =
+  | "MOVE"
+  | "MULTIPLE_ACTIONS"
+  | "NO_ACTION"
+  | "REJECTED"
+  | "RESIGN"
+  | Include<
+      $Enums.ChessRoundEnding,
+      "CANCELLED" | "INTERRUPTED" | "REFUSED" | "TIMED_OUT"
+    >;
+export type ChessErrorCode =
+  | "GAME_OVER"
+  | "ILLEGAL"
+  | "MALFORMED"
+  | "MULTIPLE_ACTIONS"
+  | "TIMED_OUT"
+  | undefined;

@@ -224,6 +224,97 @@ export function ChessModelSelectorDrawer({
                                 </Button>
                               );
                             })
+                        ) : provider === "grok" ? (
+                          // the board seats Grok's chat models: not image, video, multi-agent or build
+                          getDisplayNamesForProvider(provider)
+                            .filter(model => {
+                              const id = displayNameToModelId[provider][model];
+                              return (
+                                !imgCtx.filterForGrokImgModel(id) &&
+                                !imgCtx.filterForGrokVideoGenModel(id) &&
+                                id !== "grok-4.20-multi-agent-0309" &&
+                                id !== "grok-build-0.1"
+                              );
+                            })
+                            .map(model => {
+                              const modelId =
+                                displayNameToModelId[provider][model];
+                              const isSelected =
+                                value?.provider === provider &&
+                                value.model === modelId;
+                              return (
+                                <Button
+                                  key={modelId}
+                                  type="button"
+                                  variant={isSelected ? "default" : "outline"}
+                                  className={cn(
+                                    cxStyles.default,
+                                    isSelected
+                                      ? cxStyles.isSelected
+                                      : cxStyles.isNotSelected
+                                  )}
+                                  onClick={() => {
+                                    if (
+                                      typeof side === "undefined" ||
+                                      typeof value === "undefined"
+                                    )
+                                      return;
+                                    onSelect(side, {
+                                      ...value,
+                                      provider,
+                                      model: modelId
+                                    });
+                                    setDraftProvider(undefined);
+                                    onClose();
+                                  }}>
+                                  <ModelUI
+                                    model={model}
+                                    provider={provider}
+                                    isSelected={isSelected}
+                                  />
+                                </Button>
+                              );
+                            })
+                        ) : provider === "sakana" ? (
+                          getDisplayNamesForProvider(provider).map(model => {
+                            const modelId =
+                              displayNameToModelId[provider][model];
+                            const isSelected =
+                              value?.provider === provider &&
+                              value.model === modelId;
+                            return (
+                              <Button
+                                key={modelId}
+                                type="button"
+                                variant={isSelected ? "default" : "outline"}
+                                className={cn(
+                                  cxStyles.default,
+                                  isSelected
+                                    ? cxStyles.isSelected
+                                    : cxStyles.isNotSelected
+                                )}
+                                onClick={() => {
+                                  if (
+                                    typeof side === "undefined" ||
+                                    typeof value === "undefined"
+                                  )
+                                    return;
+                                  onSelect(side, {
+                                    ...value,
+                                    provider,
+                                    model: modelId
+                                  });
+                                  setDraftProvider(undefined);
+                                  onClose();
+                                }}>
+                                <ModelUI
+                                  model={model}
+                                  provider={provider}
+                                  isSelected={isSelected}
+                                />
+                              </Button>
+                            );
+                          })
                         ) : (
                           getDisplayNamesForProvider(provider).map(model => {
                             const modelId =

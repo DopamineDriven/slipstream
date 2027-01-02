@@ -54,6 +54,8 @@ export interface CreateChessMatchParams {
   timeControl?: $Enums.ChessTimeControl;
   baseMs?: number | null;
   incrementMs?: number | null;
+  allowCodeExecution: boolean;
+  allowPTC: boolean;
   white: ChessMatchSeatParams;
   black: ChessMatchSeatParams;
 }
@@ -435,6 +437,8 @@ export class PrismaChessService extends PrismaConvoListService {
     timeControl,
     baseMs,
     incrementMs,
+    allowCodeExecution,
+    allowPTC,
     white,
     black
   }: CreateChessMatchParams) {
@@ -460,6 +464,8 @@ export class PrismaChessService extends PrismaConvoListService {
           timeControl,
           baseMs,
           incrementMs,
+          allowCodeExecution,
+          allowPTC,
           players: {
             create: [
               { ...white, color: "WHITE" },

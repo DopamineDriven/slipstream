@@ -10,7 +10,8 @@ import type { Rm, UTR } from "@/utils.ts";
 import type { GameSnapshot } from "@d0paminedriven/chessdown";
 import type { $Enums } from "@slipstream/db/node/generated/client";
 
-export type ChessEffortOrReasoning = "high" | "xhigh" | "max";
+export type ChessEffortOrReasoning =
+  "none" | "minimal" | "low" | "medium" | "high" | "xhigh" | "max" | `${boolean}`;
 
 export type ChessSeatCapabilities = {
   hint?: boolean;
@@ -46,6 +47,8 @@ export type ChessMatchStart<
   timeControl?: $Enums.ChessTimeControl;
   /** 1-20; omitted = 20 */
   evaluationDepth?: number;
+  allowCodeExecution?: boolean;
+  allowPTC?: boolean;
   white: ChessSeat<T>;
   black: ChessSeat<P>;
 };

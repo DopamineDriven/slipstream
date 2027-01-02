@@ -49,44 +49,47 @@ enum ChessWordingVersion {
   v1_1
   v1_2
   v1_3
+  v1_4
 }
 
 model ChessMatch {
-  id             String                  @id @default(cuid(2))
-  userId         String
-  contextId      String
-  conversationId String?
-  ordinal        Int
-  status         ChessMatchStatus        @default(QUEUED)
-  composition    ChessMatchComposition
-  startId        Int
-  startFen       String
-  currentFen     String
-  timeControl ChessTimeControl @default(UNLIMITED)
-    /// Time each side starts with. Null = untimed.
-  baseMs      Float?
+  id                 String                  @id @default(cuid(2))
+  userId             String
+  contextId          String
+  conversationId     String?
+  ordinal            Int
+  status             ChessMatchStatus        @default(QUEUED)
+  composition        ChessMatchComposition
+  startId            Int
+  startFen           String
+  currentFen         String
+  timeControl        ChessTimeControl        @default(UNLIMITED)
+  allowCodeExecution Boolean                 @default(false)
+  allowPTC           Boolean                 @default(false)
+  /// Time each side starts with. Null = untimed.
+  baseMs             Float?
   /// Added to the mover's clock after each landed move. Null = untimed.
-  incrementMs Float?
+  incrementMs        Float?
   /// Number of accepted half-moves. The initial position has ply 0.
-  ply            Int                     @default(0)
-  ending         ChessEnding?
-  winner         ChessColor?
-  pgn            String?
-  pausedReason   ChessPausedReason?
-  pausedAt       DateTime?
-  startedAt      DateTime?
-  endedAt        DateTime?
-  wordingVersion ChessWordingVersion     @default(v1_0)
+  ply                Int                     @default(0)
+  ending             ChessEnding?
+  winner             ChessColor?
+  pgn                String?
+  pausedReason       ChessPausedReason?
+  pausedAt           DateTime?
+  startedAt          DateTime?
+  endedAt            DateTime?
+  wordingVersion     ChessWordingVersion     @default(v1_0)
   /// Soft delete. The row, its ordinal and the owner's matchCount all stay.
-  deletedAt      DateTime?
-  createdAt      DateTime                @default(now())
-  updatedAt      DateTime                @updatedAt
-  user           User                    @relation("ChessMatchToUser", fields: [userId], references: [id], onDelete: Cascade)
-  context        ChessMatchContext       @relation("ChessMatchToChessMatchContext", fields: [contextId], references: [id], onDelete: Cascade)
-  conversation   Conversation?           @relation("ChessMatchToConversation", fields: [conversationId], references: [id], onDelete: SetNull)
-  players        ChessMatchPlayer[]      @relation("ChessMatchPlayerToChessMatch")
-  turns          ChessTurn[]             @relation("ChessTurnToChessMatch")
-  analyses       ChessPositionAnalysis[] @relation("ChessPositionAnalysisToChessMatch")
+  deletedAt          DateTime?
+  createdAt          DateTime                @default(now())
+  updatedAt          DateTime                @updatedAt
+  user               User                    @relation("ChessMatchToUser", fields: [userId], references: [id], onDelete: Cascade)
+  context            ChessMatchContext       @relation("ChessMatchToChessMatchContext", fields: [contextId], references: [id], onDelete: Cascade)
+  conversation       Conversation?           @relation("ChessMatchToConversation", fields: [conversationId], references: [id], onDelete: SetNull)
+  players            ChessMatchPlayer[]      @relation("ChessMatchPlayerToChessMatch")
+  turns              ChessTurn[]             @relation("ChessTurnToChessMatch")
+  analyses           ChessPositionAnalysis[] @relation("ChessPositionAnalysisToChessMatch")
 
   @@unique([contextId, ordinal])
   @@unique([userId, ordinal])

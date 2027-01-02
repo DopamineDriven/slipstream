@@ -1,5 +1,6 @@
 import type {
   ChessClockedMatch,
+  ChessErrorCode,
   ChessEvaluationStep,
   ChessLiveMatch,
   ChessLiveTurn,
@@ -8,6 +9,7 @@ import type {
   ChessSubmissionCall,
   ChessToolCallParams,
   ChessTurnClock,
+  OutcomeUnion,
   TurnContextRT
 } from "@/chess-engine/types.ts";
 import type { LoggerService } from "@/logger/index.ts";
@@ -37,20 +39,9 @@ import type { EnhancedRedisPubSub } from "@slipstream/redis-service";
 import type {
   ChessPositionAnalysisSingleton,
   ChessSeat,
-  Include,
   Rm
 } from "@slipstream/types";
 
-type OutcomeUnion =
-  | "MOVE"
-  | "MULTIPLE_ACTIONS"
-  | "NO_ACTION"
-  | "REJECTED"
-  | "RESIGN"
-  | Include<
-      $Enums.ChessRoundEnding,
-      "CANCELLED" | "INTERRUPTED" | "REFUSED" | "TIMED_OUT"
-    >;
 export class ChessEngineWorkupService {
   protected logger: PinoLogger;
   // evaluation depth -> the ChessEngineConfig id of the evaluator at that depth
@@ -60,7 +51,10 @@ export class ChessEngineWorkupService {
   // `${userId}~${matchId}~${ply}` -> the turn in flight at that position
   protected turnRegistry = new Map<string, ChessLiveTurn>();
   // `${matchId}~${ply}` -> the search of that position while it runs
-  protected evaluationRegistry = new Map<string, Promise<ChessEvaluationStep>>();
+  protected evaluationRegistry = new Map<
+    string,
+    Promise<ChessEvaluationStep>
+  >();
   constructor(
     logger: LoggerService,
     protected prisma: PrismaService,
@@ -131,7 +125,11 @@ export class ChessEngineWorkupService {
   /** the providers a seat can sit on today: the ones with a chess method */
   public hasLane(provider: string) {
     return (
-      provider === "openai" || provider === "anthropic" || provider === "gemini"
+      provider === "openai" ||
+      provider === "anthropic" ||
+      provider === "gemini" ||
+      provider === "sakana" ||
+      provider === "grok"
     );
   }
 
@@ -153,6 +151,18 @@ export class ChessEngineWorkupService {
         this.prisma.filterForGeminiGen3Models(model))
     )
       return { provider: "gemini", model } as const;
+    if (provider === "SAKANA" && this.prisma.isSakanaModel(model))
+      return { provider: "sakana", model } as const;
+    // chat models only: not image, video, multi-agent or build
+    if (
+      provider === "GROK" &&
+      this.prisma.isGrokModel(model) &&
+      !this.prisma.isGrokImgModel(model) &&
+      !this.prisma.isGrokVideoModel(model) &&
+      !this.prisma.isGrokMultiAgentModel(model) &&
+      !this.prisma.isGrokBuild(model)
+    )
+      return { provider: "grok", model } as const;
     return undefined;
   }
 
@@ -282,6 +292,13 @@ export class ChessEngineWorkupService {
           return {
             ok: false,
             reason: "no_function_tools",
+            provider,
+            model
+          } as const;
+        if (this.prisma.isGrokBuild(model))
+          return {
+            ok: false,
+            reason: "not_supported",
             provider,
             model
           } as const;
@@ -1228,8 +1245,32 @@ export class ChessEngineWorkupService {
     /** ending */
     const ending =
       move === null ? undefined : this.matchEnding(snapshot.status);
+
+    /** winner */
     const winner = resigner === "white" ? "BLACK" : "WHITE";
-    return { outcome, rejection, reason, ending, winner } as const;
+
+    /** error code */
+    let errorCode: ChessErrorCode;
+
+    if (outcome === "REJECTED") {
+      errorCode = rejection;
+    } else if (outcome === "MULTIPLE_ACTIONS" || outcome === "TIMED_OUT") {
+      errorCode = outcome;
+    } else {
+      errorCode = undefined;
+    }
+    /** accepted */
+    const accepted = outcome === "MOVE" || outcome === "RESIGN";
+
+    return {
+      outcome,
+      rejection,
+      reason,
+      ending,
+      winner,
+      errorCode,
+      accepted
+    } as const;
   }
 
   /** both clocks as the match's rows hold them; undefined for an untimed match */
@@ -1400,7 +1441,8 @@ export class ChessEngineWorkupService {
       else {
         const { engineConfigId } = evaluator;
         // the row as first written, once the search has got to depth 12
-        const written = Array.of<Promise<ChessPositionAnalysisSingleton<true>>>();
+        const written =
+          Array.of<Promise<ChessPositionAnalysisSingleton<true>>>();
         const answered = await this.engine.ask(
           game,
           {
@@ -1543,7 +1585,10 @@ export class ChessEngineWorkupService {
       lastMove:
         snapshot.live.lastMove === null
           ? null
-          : { uci: snapshot.live.lastMove.uci, san: snapshot.live.lastMove.san },
+          : {
+              uci: snapshot.live.lastMove.uci,
+              san: snapshot.live.lastMove.san
+            },
       castling: snapshot.live.castling,
       startFen: snapshot.startFen,
       currentFen: snapshot.live.fen,
@@ -1575,10 +1620,7 @@ export class ChessEngineWorkupService {
     );
   }
 
-  public turnText(
-    context: TurnContextRT,
-    retryReason?: string
-  ) {
+  public turnText(context: TurnContextRT, retryReason?: string) {
     const side = context.color === "white" ? "White" : "Black";
     const other = context.color === "white" ? "Black" : "White";
     const own = context.castling[context.color];

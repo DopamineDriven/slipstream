@@ -1,7 +1,9 @@
+import type { ChessTurnParams } from "@/chess-engine/types.ts";
 import type { ProviderChatRequestEntity } from "@/types/index.ts";
 import type { $Enums } from "@slipstream/db/node/generated/client";
 import type {
   AttachmentSingleton,
+  Include,
   SakanaModelIdUnion,
   UTR
 } from "@slipstream/types";
@@ -55,3 +57,25 @@ export interface SakanaFinalizedMessageBlock {
 }
 
 export type StreamEvents = UTR<OpenAI.Responses.ResponseStreamEvent, "type">;
+
+/** the block of a chess turn that is open while a reply streams */
+export interface SakanaActiveChessBlock {
+  content: string;
+  startedAt: number;
+  startedOn: Date;
+  type: Include<$Enums.ChessBlockType, "TEXT" | "THINKING" | "TOOL_USE">;
+}
+
+/** a function call of the request in flight, with the place its block holds */
+export interface SakanaChessFunctionCall {
+  call: OpenAI.Responses.ResponseFunctionToolCall;
+  ordinal: number;
+  startedOn: Date;
+}
+
+export type SakanaRouted<T extends "CHESS" | "CHAT" = "CHESS"> =
+  T extends "CHESS"
+    ? ChessTurnParams<"sakana">
+    : T extends "CHAT"
+      ? SakanaRouteRequestEntity
+      : never;

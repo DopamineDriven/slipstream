@@ -47,28 +47,21 @@ export class MistralWorkupService extends MistralStreamContentService {
     return this.defaultClient;
   }
 
-  protected isMistralModel(model = "mistral-large-4") {
-    return (
-      model === "mistral-small-latest" ||
-      model === "mistral-medium-3" ||
-      model === "mistral-medium-3.5" ||
-      model === "mistral-large-4"
-    );
-  }
-
   protected resolveModel(model = "mistral-large-4") {
-    if (this.isMistralModel(model)) {
+    if (this.prisma.isMistralModel(model)) {
       return model;
     }
 
-    return "mistral-large-4" satisfies MistralModelIdUnion;
+    return "mistral-5-flash" satisfies MistralModelIdUnion;
   }
 
   protected handleReasoning(m: MistralModelIdUnion) {
-    if (m==="mistral-large-4") return "high";
-    if (m === "mistral-small-latest") return "high";
-    if (m === "mistral-medium-3") return "high";
-    if (m === "mistral-medium-3.5") return "high";
+    if (m === "mistral-large-4") return "high";
+    else if (m === "mistral-small-latest") return "high";
+    else if (m === "mistral-medium-3") return "high";
+    else if (m === "mistral-medium-3.5") return "high";
+    else if (m === "mistral-5-flash") return "max";
+    else if (m === "mistral-5-nano") return "max";
     else return;
   }
 

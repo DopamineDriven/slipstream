@@ -6030,6 +6030,8 @@ export const ChessMatchScalarFieldEnum = {
   startFen: 'startFen',
   currentFen: 'currentFen',
   timeControl: 'timeControl',
+  allowCodeExecution: 'allowCodeExecution',
+  allowPTC: 'allowPTC',
   baseMs: 'baseMs',
   incrementMs: 'incrementMs',
   ply: 'ply',

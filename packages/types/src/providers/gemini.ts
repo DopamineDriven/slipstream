@@ -128,11 +128,7 @@ export function geminiMixin<TBase extends Constructor>(Base: TBase) {
     }
 
     public filterForGeminiGen2Models(id: string) {
-      return (
-        id === "gemini-2.5-pro" ||
-        id === "gemini-2.5-flash" ||
-        id === "gemini-2.5-flash-lite"
-      );
+      return id === "gemini-2.5-flash-lite";
     }
 
     public get chatGen3Gemini() {
@@ -150,11 +146,7 @@ export function geminiMixin<TBase extends Constructor>(Base: TBase) {
     }
 
     public get chatGen2Gemini() {
-      return [
-        "gemini-2.5-pro",
-        "gemini-2.5-flash",
-        "gemini-2.5-flash-lite"
-      ] as const;
+      return ["gemini-2.5-flash-lite"] as const;
     }
 
     public get chatGemini() {
@@ -198,8 +190,6 @@ export function geminiMixin<TBase extends Constructor>(Base: TBase) {
       "gemini-omni-1.2-flash": "Gemini Omni 1.2 Flash",
       "gemini-omni-1.1-flash": "Gemini Omni 1.1 Flash",
       "gemini-omni-flash-preview": "Gemini Omni Flash Preview",
-      "gemini-2.5-pro": "Gemini 2.5 Pro",
-      "gemini-2.5-flash": "Gemini 2.5 Flash",
       "gemini-2.5-flash-lite": "Gemini 2.5 Flash-Lite",
       "deep-research-max-preview-04-2026":
         "Deep Research Max Preview (Apr-21-2026)",
@@ -235,8 +225,6 @@ export function geminiMixin<TBase extends Constructor>(Base: TBase) {
         id === "gemini-omni-1.2-flash" ||
         id === "gemini-omni-1.1-flash" ||
         id === "gemini-omni-flash-preview" ||
-        id === "gemini-2.5-pro" ||
-        id === "gemini-2.5-flash" ||
         id === "gemini-2.5-flash-lite" ||
         id === "deep-research-max-preview-04-2026" ||
         id === "deep-research-preview-04-2026"
@@ -245,6 +233,8 @@ export function geminiMixin<TBase extends Constructor>(Base: TBase) {
     public GEMINI_NAME_OVERRIDES_HISTORIC = {
       ...this.GEMINI_NAME_OVERRIDES,
       "gemini-3-pro-preview": "Gemini 3 Pro Preview",
+      "gemini-2.5-pro": "Gemini 2.5 Pro",
+      "gemini-2.5-flash": "Gemini 2.5 Flash",
       "gemini-2.5-flash-image-preview": "Nano Banana Preview",
       "gemini-2.0-flash-preview-image-generation":
         "Gemini 2.0 Flash Preview Image Generation",
@@ -305,6 +295,8 @@ export function geminiMixin<TBase extends Constructor>(Base: TBase) {
       return (
         this.filterForGemini(id) ||
         id === "gemini-3-pro-preview" ||
+        id === "gemini-2.5-pro" ||
+        id === "gemini-2.5-flash" ||
         id === "gemini-2.5-flash-image-preview" ||
         id === "gemini-2.0-flash-preview-image-generation" ||
         id === "gemini-2.0-flash-exp-image-generation" ||
@@ -364,6 +356,161 @@ export function geminiMixin<TBase extends Constructor>(Base: TBase) {
       if (this.filterForGemini(id)) {
         return this.GEMINI_NAME_OVERRIDES[id];
       } else throw new Error("error in toGeminiDisplayName");
+    }
+
+    public reasoningKind = {
+      CONFIGURABLE: "CONFIGURABLE",
+      TOGGLE: "TOGGLE",
+      NOT_SUPPORTED: "NOT_SUPPORTED"
+    } as const;
+
+    public get geminiReasoning() {
+      const { CONFIGURABLE, NOT_SUPPORTED } = this.reasoningKind;
+      return {
+        "gemini-helium": {
+          kind: CONFIGURABLE,
+          supports: ["minimal", "low", "medium", "high", "xhigh"],
+          default: "high"
+        },
+        "gemini-4-neon": {
+          kind: CONFIGURABLE,
+          supports: ["low", "medium", "high", "xhigh"],
+          default: "high"
+        },
+        "gemini-4-hydrogen": {
+          kind: CONFIGURABLE,
+          supports: ["low", "medium", "high", "xhigh"],
+          default: "high"
+        },
+        "gemini-4-carbon": {
+          kind: CONFIGURABLE,
+          supports: ["low", "medium", "high"],
+          default: "medium"
+        },
+        "gemini-4-argon": {
+          kind: CONFIGURABLE,
+          supports: ["low", "medium", "high"],
+          default: "medium"
+        },
+        "gemini-3.8-flash": {
+          kind: CONFIGURABLE,
+          supports: ["low", "medium", "high"],
+          default: "medium"
+        },
+        "gemini-3.7-flash": {
+          kind: CONFIGURABLE,
+          supports: ["low", "medium", "high"],
+          default: "medium"
+        },
+        "gemini-3.6-flash": {
+          kind: CONFIGURABLE,
+          supports: ["minimal", "low", "medium", "high"],
+          default: "medium"
+        },
+        "gemini-3.5-flash": {
+          kind: CONFIGURABLE,
+          supports: ["minimal", "low", "medium", "high"],
+          default: "medium"
+        },
+        "gemini-3.5-flash-lite": {
+          kind: CONFIGURABLE,
+          supports: ["minimal", "low", "medium", "high"],
+          default: "minimal"
+        },
+        "gemini-3.1-pro-preview": {
+          kind: CONFIGURABLE,
+          supports: ["low", "medium", "high"],
+          default: "high"
+        },
+        "gemini-3.1-pro-preview-customtools": {
+          kind: CONFIGURABLE,
+          supports: ["low", "medium", "high"],
+          default: "high"
+        },
+        "gemini-3.1-flash-lite-preview": {
+          kind: CONFIGURABLE,
+          supports: ["minimal", "low", "medium", "high"],
+          default: "minimal"
+        },
+        "gemini-3-flash-preview": {
+          kind: CONFIGURABLE,
+          supports: ["minimal", "low", "medium", "high"],
+          default: "high"
+        },
+        "gemini-nano-banana-3": {
+          kind: CONFIGURABLE,
+          supports: ["minimal", "medium", "high"],
+          default: "medium"
+        },
+        "gemini-nano-banana-2.1": {
+          kind: CONFIGURABLE,
+          supports: ["minimal", "medium", "high"],
+          default: "medium"
+        },
+        "gemini-3.1-flash-lite-image": {
+          kind: CONFIGURABLE,
+          supports: ["minimal", "high"],
+          default: "minimal"
+        },
+        "gemini-3.1-flash-image-preview": {
+          kind: CONFIGURABLE,
+          supports: ["minimal", "high"],
+          default: "minimal"
+        },
+        "gemini-3-pro-image-preview": {
+          kind: CONFIGURABLE,
+          supports: ["high"],
+          default: "high"
+        },
+        "gemini-2.5-flash-image": {
+          kind: "NOT_SUPPORTED",
+          supports: [],
+          default: undefined
+        },
+        /**
+         * https://colab.research.google.com/github/google-gemini/cookbook/blob/main/quickstarts/Get_started_Omni.ipynb#scrollTo=a651ee338a83
+         */
+        "gemini-omni-1.2-flash": {
+          kind: CONFIGURABLE,
+          supports: ["low", "high"],
+          default: "high"
+        },
+        "gemini-omni-1.1-flash": {
+          kind: CONFIGURABLE,
+          supports: ["low", "high"],
+          default: "high"
+        },
+        "gemini-omni-flash-preview": {
+          kind: CONFIGURABLE,
+          supports: ["low", "high"],
+          default: "high"
+        },
+        "lyria-3-clip-preview": {
+          kind: NOT_SUPPORTED,
+          supports: [],
+          default: undefined
+        },
+        "lyria-3-pro-preview": {
+          kind: NOT_SUPPORTED,
+          supports: [],
+          default: undefined
+        },
+        "lyria-3.5": {
+          kind: NOT_SUPPORTED,
+          supports: [],
+          default: undefined
+        },
+        "lyria-4": {
+          kind: NOT_SUPPORTED,
+          supports: [],
+          default: undefined
+        },
+        "gemini-2.5-flash-lite": {
+          kind: CONFIGURABLE,
+          supports: ["none", "low", "medium", "high"],
+          default: "none"
+        }
+      } as const;
     }
   };
 }
@@ -440,11 +587,7 @@ export class GeminiRoster extends AnthropicRoster {
   }
 
   public get chatGen2Gemini() {
-    return [
-      "gemini-2.5-pro",
-      "gemini-2.5-flash",
-      "gemini-2.5-flash-lite"
-    ] as const;
+    return ["gemini-2.5-flash-lite"] as const;
   }
 
   public get chatGemini() {
@@ -487,8 +630,6 @@ export class GeminiRoster extends AnthropicRoster {
     "gemini-omni-1.2-flash": "Gemini Omni 1.2 Flash",
     "gemini-omni-1.1-flash": "Gemini Omni 1.1 Flash",
     "gemini-omni-flash-preview": "Gemini Omni Flash Preview",
-    "gemini-2.5-pro": "Gemini 2.5 Pro",
-    "gemini-2.5-flash": "Gemini 2.5 Flash",
     "gemini-2.5-flash-lite": "Gemini 2.5 Flash-Lite",
     "deep-research-max-preview-04-2026":
       "Deep Research Max Preview (Apr-21-2026)",
@@ -524,8 +665,6 @@ export class GeminiRoster extends AnthropicRoster {
       id === "gemini-omni-1.2-flash" ||
       id === "gemini-omni-1.1-flash" ||
       id === "gemini-omni-flash-preview" ||
-      id === "gemini-2.5-pro" ||
-      id === "gemini-2.5-flash" ||
       id === "gemini-2.5-flash-lite" ||
       id === "deep-research-max-preview-04-2026" ||
       id === "deep-research-preview-04-2026"
@@ -534,6 +673,8 @@ export class GeminiRoster extends AnthropicRoster {
   public GEMINI_NAME_OVERRIDES_HISTORIC = {
     ...this.GEMINI_NAME_OVERRIDES,
     "gemini-3-pro-preview": "Gemini 3 Pro Preview",
+    "gemini-2.5-pro": "Gemini 2.5 Pro",
+    "gemini-2.5-flash": "Gemini 2.5 Flash",
     "gemini-2.5-flash-image-preview": "Nano Banana Preview",
     "gemini-2.0-flash-preview-image-generation":
       "Gemini 2.0 Flash Preview Image Generation",
@@ -592,6 +733,8 @@ export class GeminiRoster extends AnthropicRoster {
   public filterForGeminiHistoric(id: string) {
     return (
       this.filterForGemini(id) ||
+      id === "gemini-2.5-pro" ||
+      id === "gemini-2.5-flash" ||
       id === "gemini-3-pro-preview" ||
       id === "gemini-2.5-flash-image-preview" ||
       id === "gemini-2.0-flash-preview-image-generation" ||
@@ -703,5 +846,159 @@ export class GeminiRoster extends AnthropicRoster {
       id === "gemini-omni-1.1-flash" ||
       id === "gemini-omni-flash-preview"
     );
+  }
+
+  public reasoningKind = {
+    CONFIGURABLE: "CONFIGURABLE",
+    TOGGLE: "TOGGLE",
+    NOT_SUPPORTED: "NOT_SUPPORTED"
+  } as const;
+  public get geminiReasoning() {
+    const { CONFIGURABLE, NOT_SUPPORTED } = this.reasoningKind;
+    return {
+      "gemini-helium": {
+        kind: CONFIGURABLE,
+        supports: ["minimal", "low", "medium", "high", "xhigh"],
+        default: "high"
+      },
+      "gemini-4-neon": {
+        kind: CONFIGURABLE,
+        supports: ["low", "medium", "high", "xhigh"],
+        default: "high"
+      },
+      "gemini-4-hydrogen": {
+        kind: CONFIGURABLE,
+        supports: ["low", "medium", "high", "xhigh"],
+        default: "high"
+      },
+      "gemini-4-carbon": {
+        kind: CONFIGURABLE,
+        supports: ["low", "medium", "high"],
+        default: "medium"
+      },
+      "gemini-4-argon": {
+        kind: CONFIGURABLE,
+        supports: ["low", "medium", "high"],
+        default: "medium"
+      },
+      "gemini-3.8-flash": {
+        kind: CONFIGURABLE,
+        supports: ["low", "medium", "high"],
+        default: "medium"
+      },
+      "gemini-3.7-flash": {
+        kind: CONFIGURABLE,
+        supports: ["low", "medium", "high"],
+        default: "medium"
+      },
+      "gemini-3.6-flash": {
+        kind: CONFIGURABLE,
+        supports: ["minimal", "low", "medium", "high"],
+        default: "medium"
+      },
+      "gemini-3.5-flash": {
+        kind: CONFIGURABLE,
+        supports: ["minimal", "low", "medium", "high"],
+        default: "medium"
+      },
+      "gemini-3.5-flash-lite": {
+        kind: CONFIGURABLE,
+        supports: ["minimal", "low", "medium", "high"],
+        default: "minimal"
+      },
+      "gemini-3.1-pro-preview": {
+        kind: CONFIGURABLE,
+        supports: ["low", "medium", "high"],
+        default: "high"
+      },
+      "gemini-3.1-pro-preview-customtools": {
+        kind: CONFIGURABLE,
+        supports: ["low", "medium", "high"],
+        default: "high"
+      },
+      "gemini-3.1-flash-lite-preview": {
+        kind: CONFIGURABLE,
+        supports: ["minimal", "low", "medium", "high"],
+        default: "minimal"
+      },
+      "gemini-3-flash-preview": {
+        kind: CONFIGURABLE,
+        supports: ["minimal", "low", "medium", "high"],
+        default: "high"
+      },
+      "gemini-nano-banana-3": {
+        kind: CONFIGURABLE,
+        supports: ["minimal", "medium", "high"],
+        default: "medium"
+      },
+      "gemini-nano-banana-2.1": {
+        kind: CONFIGURABLE,
+        supports: ["minimal", "medium", "high"],
+        default: "medium"
+      },
+      "gemini-3.1-flash-lite-image": {
+        kind: CONFIGURABLE,
+        supports: ["minimal", "high"],
+        default: "minimal"
+      },
+      "gemini-3.1-flash-image-preview": {
+        kind: CONFIGURABLE,
+        supports: ["minimal", "high"],
+        default: "minimal"
+      },
+      "gemini-3-pro-image-preview": {
+        kind: CONFIGURABLE,
+        supports: ["high"],
+        default: "high"
+      },
+      "gemini-2.5-flash-image": {
+        kind: "NOT_SUPPORTED",
+        supports: [],
+        default: undefined
+      },
+      /**
+       * https://colab.research.google.com/github/google-gemini/cookbook/blob/main/quickstarts/Get_started_Omni.ipynb#scrollTo=a651ee338a83
+       */
+      "gemini-omni-1.2-flash": {
+        kind: CONFIGURABLE,
+        supports: ["low", "high"],
+        default: "high"
+      },
+      "gemini-omni-1.1-flash": {
+        kind: CONFIGURABLE,
+        supports: ["low", "high"],
+        default: "high"
+      },
+      "gemini-omni-flash-preview": {
+        kind: CONFIGURABLE,
+        supports: ["low", "high"],
+        default: "high"
+      },
+      "lyria-3-clip-preview": {
+        kind: NOT_SUPPORTED,
+        supports: [],
+        default: undefined
+      },
+      "lyria-3-pro-preview": {
+        kind: NOT_SUPPORTED,
+        supports: [],
+        default: undefined
+      },
+      "lyria-3.5": {
+        kind: NOT_SUPPORTED,
+        supports: [],
+        default: undefined
+      },
+      "lyria-4": {
+        kind: NOT_SUPPORTED,
+        supports: [],
+        default: undefined
+      },
+      "gemini-2.5-flash-lite": {
+        kind: CONFIGURABLE,
+        supports: ["none", "low", "medium", "high"],
+        default: "none"
+      }
+    } as const;
   }
 }

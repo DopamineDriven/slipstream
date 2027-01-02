@@ -13,6 +13,8 @@ export interface ChessStartParams {
   startId: number;
   timeControl: NonNullable<EventTypeMap["chess_match_start"]["timeControl"]>;
   evaluationDepth: number;
+  allowCodeExecution: boolean;
+  allowPTC: boolean;
   white: EventTypeMap["chess_match_start"]["white"];
   black: EventTypeMap["chess_match_start"]["black"];
 }
@@ -71,6 +73,8 @@ export function ChessProvider({
           startId,
           timeControl,
           evaluationDepth,
+          allowCodeExecution,
+          allowPTC,
           white,
           black
         }) => {
@@ -83,6 +87,8 @@ export function ChessProvider({
             startId,
             timeControl,
             evaluationDepth,
+            allowCodeExecution,
+            allowPTC,
             white,
             black
           });
