@@ -426,7 +426,10 @@ export class ChessEngineService extends ChessEngineWorkupService {
         apiKey,
         system: this.systemText(
           snapshot.live.turn,
-          typeof clockMs !== "undefined"
+          typeof clockMs !== "undefined",
+          snapshot.startFen,
+          player.capabilities?.hint === true,
+          live.match.allowCodeExecution
         ),
         turnText: this.turnText(
           this.turnContext(
